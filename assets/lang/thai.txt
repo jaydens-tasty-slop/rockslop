@@ -83,6 +83,20 @@ OR
 = หรือ
 hold DOWN and tap RESET
 = กด DOWN ค้างแล้วกด RESET
+WHICH ONE?
+= เครื่องไหน?
+HOLD LEFT
+= กด LEFT ค้าง
+left of the round pad
+= ซ้ายของแผ่นกลม
+HOLD RIGHT
+= กด RIGHT ค้าง
+right of the round pad
+= ขวาของแผ่นกลม
+unplugged: slide the power switch off
+= ถอดสาย: เลื่อนสวิตช์เปิดปิดไปที่ปิด
+unplug it and try again: release only once it links
+= ถอดสายแล้วลองใหม่: ปล่อยเมื่อเชื่อมต่อแล้วเท่านั้น
 STAND BY
 = รอสักครู่
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ถูกปฏิเสธ
 BUILD
 = รุ่นที่สร้าง
+MODEL
+= รุ่น
+{0}: not in this release
+= {0}: ไม่มีในเวอร์ชันนี้
 FLASH
 = แฟลช
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = แฟลชก็ต่อเมื่อมั่นใจว่ามาจาก {0} จริงๆ
 FLASH ANYWAY
 = แฟลชต่อไป
+UNKNOWN PLAYER
+= เครื่องเล่นไม่รู้จัก
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ไม่รู้จักเครื่องเล่นในตระกูล {0} เครื่องนี้ อาจเป็นรุ่นอื่นที่หน้าตาเหมือนกัน เฟิร์มแวร์นี้อาจไม่บูตบนเครื่องนี้ ระบบจะสำรองข้อมูลก่อน และโหมดดาวน์โหลดน่าจะกู้เครื่องกลับมาได้
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = โฟลเดอร์ .rockbox ถูกซ่อนอยู่ ให้เปิดการแสดงไฟล์ที่ซ่อนในตัวจัดการไฟล์ของคุณเพื่อดู
 stock firmware copied to the card: {0}

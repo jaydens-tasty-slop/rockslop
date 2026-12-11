@@ -83,6 +83,20 @@ OR
 = EDO
 hold DOWN and tap RESET
 = eutsi DOWN eta sakatu RESET
+WHICH ONE?
+= ZEIN DA?
+HOLD LEFT
+= EUTSI LEFT
+left of the round pad
+= pad borobilaren ezkerrean
+HOLD RIGHT
+= EUTSI RIGHT
+right of the round pad
+= pad borobilaren eskuinean
+unplugged: slide the power switch off
+= deskonektatuta: irristatu pizte-etengailua itzalita
+unplug it and try again: release only once it links
+= deskonektatu eta saiatu berriro: askatu konektatzen denean bakarrik
 STAND BY
 = ITXARON
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ARRAZATUA
 BUILD
 = BUILD
+MODEL
+= EREDUA
+{0}: not in this release
+= {0}: ez dago bertsio honetan
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashatu soilik {0} batetik datorrela ziur bazaude.
 FLASH ANYWAY
 = FLASHATU HALA ERE
+UNKNOWN PLAYER
+= ERREPRODUZITZAILE EZEZAGUNA
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop-ek ez du ezagutzen {0} familiako erreproduzitzaile hau: baliteke antzekoa baino ez den beste eredu bat izatea. Baliteke firmware hau ez abiatzea. Babeskopia lehenengo egiten da, eta deskarga moduak lehengoratu beharko luke.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox karpeta ezkutuan dago: aktibatu fitxategi ezkutuak zure fitxategi-arakatzailean ikusteko.
 stock firmware copied to the card: {0}

@@ -1,6 +1,7 @@
 //! Demo backend: a convincing fake player, for `--demo` and screenshots.
 //! Nothing here touches USB.
 
+use super::board;
 use super::*;
 use crate::pkg::Package;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -25,6 +26,12 @@ pub struct Sim {
     /// the player first turns up running Rockbox, is unplugged, and comes
     /// back in download mode
     pub rockbox: bool,
+    /// which YP3-family model it plays (`--board`): None, the YP3; an
+    /// empty list, a player rockslop doesn't know
+    pub board: Option<Vec<board::Board>>,
+    /// with an unknown board: a device record rockslop doesn't know (the
+    /// probe says so), else none (only the backup can tell)
+    pub odd_record: bool,
     /// the TS17 has the rescue stub (since its first flash here)
     rescue: bool,
     /// the card holds a package already (since the first sync here): most
@@ -44,6 +51,8 @@ impl Sim {
             base: Instant::now(),
             fail: false,
             rockbox: false,
+            board: None,
+            odd_record: false,
             rescue: false,
             synced: false,
         }
@@ -119,6 +128,38 @@ impl Sim {
             self.nap(260);
             ev.probe(k, v, ok);
         }
+        self.nap(260);
+        let id = self.ident(kind, false);
+        ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
+        ev.send(Event::Board(id));
+    }
+
+    /// What the probe (a hint, from the device record) or the backup (the
+    /// stock firmware) says it is.
+    fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
+        let boards = match (kind, &self.board) {
+            (Kind::Ts17, _) => vec![board::Board::Ts17],
+            (Kind::Yp3, None) => vec![board::Board::Yp3],
+            (Kind::Yp3, Some(b)) => b.clone(),
+        };
+        let why = match (kind, boards.as_slice()) {
+            (Kind::Ts17, _) => "model TS17",
+            (_, [board::Board::Yp3]) => "device record T90026",
+            (_, [board::Board::Yp3T28m]) => "device record T90008",
+            (_, []) if self.odd_record && !dumped => "device record T90099",
+            (_, []) if self.odd_record => "unknown stock firmware, device record T90099",
+            _ if !dumped => "no device record",
+            (_, []) => "unknown stock firmware, no device record",
+            _ => "stock yp3_2.0.43",
+        };
+        // with no record, the probe can only say "YP3-S or YP3-A"
+        let boards =
+            if !dumped && kind == Kind::Yp3 && !self.odd_record && !matches!(boards[..], [board::Board::Yp3] | [board::Board::Yp3T28m]) {
+                vec![board::Board::Yp3S, board::Board::Yp3A]
+            } else {
+                boards
+            };
+        board::Ident { kind, boards, why: why.into() }
     }
 }
 
@@ -196,15 +237,15 @@ impl Backend for Sim {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package } => self.flash(kind, Some(package), ev),
-            Cmd::Restore { kind, .. } => self.flash(kind, None, ev),
+            Cmd::Flash { kind, package, any_board } => self.flash(kind, Some(package), any_board, ev),
+            Cmd::Restore { kind, .. } => self.flash(kind, None, false, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
         }
     }
 }
 
 impl Sim {
-    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, ev: &Sink) -> Result<(), String> {
         let restoring = package.is_none();
         let pkg = package.as_ref().and_then(|p| Package::open(p).ok());
         let (sectors, sector_size) = match kind {
@@ -240,6 +281,15 @@ impl Sim {
                 ev.progress(i as f32 / sectors as f32);
             }
             ev.ok("backup -> ~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin");
+            let id = self.ident(kind, true);
+            ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
+            ev.send(Event::Board(id.clone()));
+            if !id.known() {
+                if !any_board {
+                    return Err(board::unknown(&id));
+                }
+                ev.warn(format!("{}: flashing anyway, as asked", id.label()));
+            }
             ev.phase(Phase::Verify);
             ev.info("re-reading CRC32 of every sector");
             for i in 0..=20 {

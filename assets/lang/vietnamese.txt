@@ -83,6 +83,20 @@ OR
 = HOẶC
 hold DOWN and tap RESET
 = giữ DOWN và chạm RESET
+WHICH ONE?
+= CÁI NÀO?
+HOLD LEFT
+= GIỮ LEFT
+left of the round pad
+= bên trái vòng xoay
+HOLD RIGHT
+= GIỮ RIGHT
+right of the round pad
+= bên phải vòng xoay
+unplugged: slide the power switch off
+= chưa cắm: gạt công tắc nguồn sang tắt
+unplug it and try again: release only once it links
+= rút ra rồi thử lại: chỉ nhả khi đã liên kết
 STAND BY
 = CHỜ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = BỊ TỪ CHỐI
 BUILD
 = BẢN DỰNG
+MODEL
+= MẪU MÁY
+{0}: not in this release
+= {0}: không có trong bản này
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Chỉ flash nếu bạn chắc nó đến từ một {0}.
 FLASH ANYWAY
 = VẪN FLASH
+UNKNOWN PLAYER
+= MÁY LẠ
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop không biết máy dòng {0} này: có thể là mẫu khác trông giống hệt. Firmware này có thể không khởi động trên đó. Bản sao lưu được làm trước, và chế độ tải xuống vẫn nên cứu được nó.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Thư mục .rockbox bị ẩn: hãy bật hiện tệp ẩn trong trình quản lý tệp để thấy nó.
 stock firmware copied to the card: {0}

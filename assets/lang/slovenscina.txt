@@ -83,6 +83,20 @@ OR
 = ALI
 hold DOWN and tap RESET
 = drži DOL in tapni RESET
+WHICH ONE?
+= KATERI?
+HOLD LEFT
+= DRŽI LEVO
+left of the round pad
+= levo od okroglega pada
+HOLD RIGHT
+= DRŽI DESNO
+right of the round pad
+= desno od okroglega pada
+unplugged: slide the power switch off
+= odklopljeno: potisni stikalo za napajanje na izklopljeno
+unplug it and try again: release only once it links
+= odklopi ga in poskusi znova: spusti šele, ko se poveže
 STAND BY
 = POČAKAJ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ZAVRNJENO
 BUILD
 = BUILD
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: ni v tej izdaji
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashaj ga le, če si prepričan, da je iz {0}.
 FLASH ANYWAY
 = VSEENO FLASHAJ
+UNKNOWN PLAYER
+= NEZNAN PREDVAJALNIK
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ne pozna tega predvajalnika iz družine {0}: lahko je drug model, ki le izgleda enako. Ta firmware se na njem morda ne bo zagnal. Varnostna kopija se naredi najprej, način prenosa pa bi ga moral še vedno obnoviti.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Mapa .rockbox je skrita: v upravitelju datotek vklopi prikaz skritih datotek, da jo vidiš.
 stock firmware copied to the card: {0}

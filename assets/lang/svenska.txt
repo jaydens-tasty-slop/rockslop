@@ -83,6 +83,20 @@ OR
 = ELLER
 hold DOWN and tap RESET
 = håll DOWN och tryck på RESET
+WHICH ONE?
+= VILKEN?
+HOLD LEFT
+= HÅLL LEFT
+left of the round pad
+= till vänster om den runda paden
+HOLD RIGHT
+= HÅLL RIGHT
+right of the round pad
+= till höger om den runda paden
+unplugged: slide the power switch off
+= urkopplad: skjut strömbrytaren till av
+unplug it and try again: release only once it links
+= koppla ur och försök igen: släpp först när den länkar
 STAND BY
 = VÄNTA
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = NEKAD
 BUILD
 = BUILD
+MODEL
+= MODELL
+{0}: not in this release
+= {0}: inte i den här utgåvan
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flasha den bara om du är säker på att den kommer från en {0}.
 FLASH ANYWAY
 = FLASHA ÄNDÅ
+UNKNOWN PLAYER
+= OKÄND SPELARE
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop känner inte igen den här {0}-spelaren: det kan vara en annan modell som bara ser likadan ut. Den här firmwaren startar kanske inte på den. Säkerhetskopian tas först, och nedladdningsläget bör fortfarande kunna få tillbaka den.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Mappen .rockbox är dold: slå på visning av dolda filer i din filhanterare för att se den.
 stock firmware copied to the card: {0}

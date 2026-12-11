@@ -2,6 +2,7 @@
 //! thread, and the events they report to the UI.
 
 pub mod backup;
+pub mod board;
 pub mod bot;
 pub mod rdm;
 pub mod real;
@@ -167,6 +168,9 @@ pub enum Event {
     NeedCard(bool),
     /// Rockbox is up but shows no USB disk: its USB Mode may be Charge Only
     NeedDisk(bool),
+    /// which board the player is, as far as its flash tells (at probe, from
+    /// the settings sector; again after the backup, from the whole flash)
+    Board(board::Ident),
     /// a kick (stock -> download mode) or probe finished
     Ready,
     Done(Outcome),
@@ -193,6 +197,8 @@ pub enum Cmd {
     Flash {
         kind: Kind,
         package: PathBuf,
+        /// go ahead on a player rockslop doesn't know (the user said so)
+        any_board: bool,
     },
     Restore {
         kind: Kind,
@@ -417,7 +423,7 @@ mod tests {
 
         let mut sim = sim::Sim::new(1000.0, None);
         sim.fail = true;
-        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into() });
+        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false });
         assert_eq!(e, "E315: sector 0x047000: verify failed (crc 3fa2e1c9, want 8d1c2f70)");
     }
 }

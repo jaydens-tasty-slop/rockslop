@@ -7,6 +7,7 @@
 //! copy the card files over Rockbox's own USB disk, read them back, eject.
 
 use super::backup::{self, Backup};
+use super::board;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
 use super::ts17::{self, Ts17};
@@ -168,9 +169,9 @@ impl Backend for Real {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package } => {
+            Cmd::Flash { kind, package, any_board } => {
                 let _l = dev_lock(kind)?;
-                let r = self.flash(kind, &package, ev);
+                let r = self.flash(kind, &package, any_board, ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -221,7 +222,10 @@ fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
             ev.send(Event::Ready);
             Ok(())
         }
-        Kind::Yp3 => Err(err!(E252, "the YP3 enters download mode by hand: hold Down while connecting USB")),
+        Kind::Yp3 => Err(err!(
+            E252,
+            "the YP3 enters download mode by hand: hold its boot key while connecting USB (YP3 Down, YP3-S Left, YP3-A Right)"
+        )),
     }
 }
 
@@ -270,6 +274,10 @@ impl Real {
                     return Err(err!(E263, "FLASH check failed: {}", fail("FLASH", v)));
                 }
                 ev.probe("FLASH", format!("P25Q16H 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true));
+                // which board: the settings sector's record (a hint; the
+                // backup's stock firmware decides, in flash)
+                let id = board::from_settings(Kind::Yp3, &y.read_sector(Kind::Yp3.geometry().unit.0)?);
+                model_line(&id, ev);
                 let (mv, charging, stopped) = y.battery_guard()?;
                 let what = if stopped {
                     "CHARGER STOPPED"
@@ -304,7 +312,9 @@ impl Real {
                 }
                 // the TS28 has the same chip and layout: only its model name differs
                 match ts17::model(&head) {
-                    Some(m) if ts17::is_ts17(&m) => {}
+                    Some(m) if ts17::is_ts17(&m) => {
+                        model_line(&board::Ident { kind: Kind::Ts17, boards: vec![board::Board::Ts17], why: format!("model {m}") }, ev)
+                    }
                     m => {
                         let v = format!("model {}, not a TS17", m.as_deref().unwrap_or("unnamed"));
                         return Err(err!(E266, "NOR check failed: {}", fail("NOR", v)));
@@ -579,7 +589,7 @@ impl Real {
         Ok(())
     }
 
-    fn flash(&mut self, kind: Kind, path: &Path, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let mut pkg = package_for(kind, path)?;
         ev.phase(Phase::Connect);
@@ -591,6 +601,22 @@ impl Real {
 
         let cur = self.dump(&mut d, ev)?;
         let bk = self.keep_backup(kind, &cur, ev)?;
+        // which board, from the whole flash: is the package for it?
+        let id = identify(kind, &cur);
+        model_line(&id, ev);
+        match board::fits(&pkg.boards(), &id) {
+            Ok(()) => {}
+            Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
+            Err(None) => return Err(board::unknown(&id)),
+            Err(Some(b)) => {
+                return Err(err!(
+                    E156,
+                    "this package is not for the {} (it is for {}): get a newer release. Nothing was written",
+                    b.name(),
+                    pkg.boards().join(", ")
+                ))
+            }
+        }
         // what goes on the card for the way back
         let stock = if bk.stock { Some(bk.clone()) } else { backup::stock_for(kind, Some(bk.fingerprint)) };
         match &stock {
@@ -678,13 +704,40 @@ impl Real {
         }
         self.probe(&mut d, ev)?;
         ev.phase(Phase::Verify);
-        let img = backup::load(image, g.size as usize)?;
+        let mut img = backup::load(image, g.size as usize)?;
         ev.ok(format!("{} loaded, checksum OK", image.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
-        match backup::known(kind, &img) {
-            Some(v) => ev.ok(format!("known stock firmware: {v}")),
+        let known = backup::known(kind, &img);
+        match known {
+            Some((_, v)) => ev.ok(format!("known stock firmware: {v}")),
             None => ev.warn("rockslop does not recognise this firmware"),
         }
         let cur = self.dump(&mut d, ev)?;
+        // the way back goes to this board's own firmware: another board's
+        // stock may not even start on it
+        let id = identify(kind, &cur);
+        model_line(&id, ev);
+        if id.boards.len() > 1 {
+            if let Some((b, _)) = known {
+                ev.warn(format!("with Rockbox on it, the {} can't be told apart: this is the {} firmware", id.label(), b.name()));
+            }
+        }
+        if let Some((b, v)) = known.filter(|(b, _)| id.known() && !id.boards.contains(b)) {
+            // a stock backup here that is for this board, if any
+            match backup::stock_of(kind, &id.boards, backup::fingerprint(kind, &cur)) {
+                Some((own, data)) => {
+                    ev.warn(format!("that image is the {} stock firmware: taking {} instead, this board's", b.name(), own.path.display()));
+                    img = data;
+                }
+                None => {
+                    return Err(err!(
+                        E427,
+                        "this image is the {} stock firmware ({v}), and this player is the {}: nothing was written",
+                        b.name(),
+                        id.label()
+                    ))
+                }
+            }
+        }
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
             ev.warn("backup is from another unit; its per-unit sectors are left alone");
         }
@@ -698,6 +751,30 @@ impl Real {
         ev.send(Event::Done(Outcome { restored: true, ..Default::default() }));
         Ok(())
     }
+}
+
+/// Which board, from the whole flash. With Rockbox on it a YP3-S and a
+/// YP3-A look the same: this unit's own stock backup, if this computer has
+/// one, says which.
+fn identify(kind: Kind, cur: &[u8]) -> board::Ident {
+    let id = board::from_image(kind, cur);
+    if id.boards.len() < 2 {
+        return id;
+    }
+    let fp = backup::fingerprint(kind, cur);
+    match backup::stock_of(kind, &id.boards, fp).filter(|(b, _)| b.fingerprint == fp) {
+        Some((_, img)) => match backup::known(kind, &img) {
+            Some((b, v)) => board::Ident { kind, boards: vec![b], why: format!("{}; its stock backup is {v}", id.why) },
+            None => id,
+        },
+        None => id,
+    }
+}
+
+/// The probe panel's MODEL line, and the board for the UI.
+fn model_line(id: &board::Ident, ev: &Sink) {
+    ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
+    ev.send(Event::Board(id.clone()));
 }
 
 fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {

@@ -83,6 +83,20 @@ OR
 = EÐA
 hold DOWN and tap RESET
 = haltu DOWN og ýttu á RESET
+WHICH ONE?
+= HVER ÞEIRRA?
+HOLD LEFT
+= HALDA LEFT
+left of the round pad
+= vinstra megin við kringlótta flötinn
+HOLD RIGHT
+= HALDA RIGHT
+right of the round pad
+= hægra megin við kringlótta flötinn
+unplugged: slide the power switch off
+= úr sambandi: renndu aflrofanum á slökkt
+unplug it and try again: release only once it links
+= taktu úr sambandi og reyndu aftur: slepptu ekki fyrr en hann tengist
 STAND BY
 = BÍÐA
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = HAFNAÐ
 BUILD
 = ÚTGÁFA
+MODEL
+= GERÐ
+{0}: not in this release
+= {0}: ekki í þessari útgáfu
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashaðu það aðeins ef þú ert viss um að það komi úr {0}.
 FLASH ANYWAY
 = FLASHA SAMT
+UNKNOWN PLAYER
+= ÓÞEKKTUR SPILARI
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop þekkir ekki þennan spilara úr {0}-fjölskyldunni: hann gæti verið önnur gerð sem lítur bara eins út. Þetta firmware ræsist kannski ekki á honum. Öryggisafrit er tekið fyrst, og niðurhalsstilling ætti samt að bjarga honum.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Möppan .rockbox er falin: kveiktu á földum skrám í skráastjóranum þínum til að sjá hana.
 stock firmware copied to the card: {0}

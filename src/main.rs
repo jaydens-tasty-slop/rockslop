@@ -139,6 +139,10 @@ async fn run(args: Vec<String>) {
         let mut sim = Sim::new(speed, clock.clone());
         sim.fail = has("--fail");
         sim.rockbox = has("--rockbox");
+        // --board yp3-s (a model); unknown (a device record rockslop doesn't
+        // know), lookalike (none, and stock firmware it doesn't know)
+        sim.board = arg(&args, "--board").map(|b| rockslop::device::board::Board::from_id(&b).into_iter().collect());
+        sim.odd_record = arg(&args, "--board").as_deref() == Some("unknown");
         Hub::start(Box::new(sim))
     } else {
         Hub::start(Box::new(Real::new()))
@@ -151,6 +155,7 @@ async fn run(args: Vec<String>) {
         demo,
         auto: has("--auto"),
         kind,
+        board: arg(&args, "--board").and_then(|b| rockslop::device::board::Board::from_id(&b)),
         package: arg(&args, "--package").map(Into::into),
         mouse,
         tips_now: has("--tips-now"),

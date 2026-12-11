@@ -83,6 +83,20 @@ OR
 = או
 hold DOWN and tap RESET
 = החזק DOWN ולחץ RESET
+WHICH ONE?
+= איזה מהם?
+HOLD LEFT
+= החזק LEFT
+left of the round pad
+= משמאל לפד העגול
+HOLD RIGHT
+= החזק RIGHT
+right of the round pad
+= מימין לפד העגול
+unplugged: slide the power switch off
+= מנותק: החלק את מתג ההפעלה למצב כבוי
+unplug it and try again: release only once it links
+= נתק ונסה שוב: שחרר רק אחרי שהוא מתחבר
 STAND BY
 = המתן
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = נדחתה
 BUILD
 = בנייה
+MODEL
+= דגם
+{0}: not in this release
+= {0}: לא בגרסה הזו
 FLASH
 = פלאש
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = צרוב אותה רק אם אתה בטוח שהיא מגיעה מ-{0}.
 FLASH ANYWAY
 = צרוב בכל זאת
+UNKNOWN PLAYER
+= נגן לא מוכר
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop לא מכיר את הנגן הזה ממשפחת {0}: ייתכן שזה דגם אחר שרק נראה אותו דבר. ייתכן שהקושחה הזו לא תעלה עליו. הגיבוי נלקח קודם, ומצב ההורדה אמור עדיין להחזיר אותו לחיים.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = התיקייה ‎.rockbox מוסתרת: הפעל הצגת קבצים מוסתרים במנהל הקבצים שלך כדי לראות אותה.
 stock firmware copied to the card: {0}

@@ -88,6 +88,17 @@ once linked
 # alternative route: "OR  hold DOWN and tap RESET"
 OR
 hold DOWN and tap RESET
+# the YP3 comes in models with different keys: the user picks theirs
+WHICH ONE?
+# the YP3-S and YP3-A: their boot key is Left or Right of a round pad
+HOLD LEFT
+left of the round pad
+HOLD RIGHT
+right of the round pad
+# they have a power slide switch, and no reset button
+unplugged: slide the power switch off
+# the alternative when it didn't link: start over
+unplug it and try again: release only once it links
 
 ## Download-mode instructions (TS17)
 POWER ON
@@ -138,8 +149,12 @@ or drop it here
 IMAGE
 # the package was refused
 REJECTED
-# the player model it is built for
+# the firmware build in the package: its version, such as "4.0-yp3 (8d1c2f7)"
 BUILD
+# the player's model, as rockslop tells it from its flash ("YP3-S")
+MODEL
+# {0} = a player model, or "YP3-S or YP3-A": this release doesn't run on it
+{0}: not in this release
 FLASH
 CARD
 # {0} = a number of files, {1} = a size such as "3.4 MiB"
@@ -202,6 +217,11 @@ It has Rockbox in it, so it isn't stock firmware.
 # {0} = a player name
 Flash it only if you're sure it came from a {0}.
 FLASH ANYWAY
+# a player that answers like a supported one, but whose firmware rockslop
+# has never seen: a big warning before flashing it
+UNKNOWN PLAYER
+# {0} = a player family's name, such as "YP3"
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
 
 ## The waiver: the first FLASH on a computer (every one in the demo) opens
 # it. It must be read as a warning, plainly and seriously: no jokes, no

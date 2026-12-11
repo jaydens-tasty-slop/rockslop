@@ -83,6 +83,20 @@ OR
 = TAI
 hold DOWN and tap RESET
 = pidä ALAS ja napauta RESET
+WHICH ONE?
+= MIKÄ NÄISTÄ?
+HOLD LEFT
+= PIDÄ VASENTA
+left of the round pad
+= pyöreän ohjaimen vasemmalla puolella
+HOLD RIGHT
+= PIDÄ OIKEAA
+right of the round pad
+= pyöreän ohjaimen oikealla puolella
+unplugged: slide the power switch off
+= irrotettu: liu'uta virtakytkin pois päältä
+unplug it and try again: release only once it links
+= irrota se ja yritä uudelleen: päästä irti vasta, kun yhteys on muodostunut
 STAND BY
 = ODOTA
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = HYLÄTTY
 BUILD
 = BUILD
+MODEL
+= MALLI
+{0}: not in this release
+= {0}: ei tässä julkaisussa
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashaa se vain, jos olet varma, että se on peräisin laitteesta {0}.
 FLASH ANYWAY
 = FLASHAA SILTI
+UNKNOWN PLAYER
+= TUNTEMATON SOITIN
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ei tunne tätä {0}-sarjan soitinta: se voi olla toinen malli, joka vain näyttää samalta. Tämä firmware ei välttämättä käynnisty siinä. Varmuuskopio otetaan ensin, ja lataustilan pitäisi silti saada se takaisin.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox-kansio on piilotettu: ota piilotetut tiedostot näkyviin tiedostonhallinnassa, niin näet sen.
 stock firmware copied to the card: {0}

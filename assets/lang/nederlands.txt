@@ -83,6 +83,20 @@ OR
 = OF
 hold DOWN and tap RESET
 = houd DOWN ingedrukt en tik op RESET
+WHICH ONE?
+= WELKE?
+HOLD LEFT
+= HOUD LEFT
+left of the round pad
+= links van het ronde pad
+HOLD RIGHT
+= HOUD RIGHT
+right of the round pad
+= rechts van het ronde pad
+unplugged: slide the power switch off
+= losgekoppeld: schuif de aan/uit-schakelaar op uit
+unplug it and try again: release only once it links
+= koppel los en probeer opnieuw: laat pas los zodra hij verbindt
 STAND BY
 = STAND-BY
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = GEWEIGERD
 BUILD
 = BUILD
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: niet in deze release
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flash het alleen als je zeker weet dat het van een {0} komt.
 FLASH ANYWAY
 = TOCH FLASHEN
+UNKNOWN PLAYER
+= ONBEKENDE SPELER
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop kent deze speler uit de {0}-familie niet: het kan een ander model zijn dat er alleen hetzelfde uitziet. Deze firmware start er mogelijk niet op. De back-up wordt eerst gemaakt, en de downloadmodus zou hem nog steeds moeten terugbrengen.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = De map .rockbox is verborgen: zet verborgen bestanden aan in je bestandsbeheer om hem te zien.
 stock firmware copied to the card: {0}

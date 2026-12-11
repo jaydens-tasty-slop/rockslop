@@ -83,6 +83,20 @@ OR
 = または
 hold DOWN and tap RESET
 = 下キーを押しながら RESET をタップ
+WHICH ONE?
+= どれ？
+HOLD LEFT
+= 左キーを長押し
+left of the round pad
+= 丸いパッドの左
+HOLD RIGHT
+= 右キーを長押し
+right of the round pad
+= 丸いパッドの右
+unplugged: slide the power switch off
+= 未接続：電源スイッチをオフにスライド
+unplug it and try again: release only once it links
+= 抜いてやり直し：リンクしてから離す
 STAND BY
 = 待機
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = 拒否
 BUILD
-= 機種
+= ビルド
+MODEL
+= 型番
+{0}: not in this release
+= {0}：このリリースでは非対応
 FLASH
 = フラッシュ
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = {0} のものだと確信できる場合にだけ書き込んでください。
 FLASH ANYWAY
 = それでも書き込む
+UNKNOWN PLAYER
+= 不明なプレーヤー
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop はこの {0} 系のプレーヤーを知りません：見た目だけ同じ別機種かもしれません。このファームウェアは起動しない可能性があります。バックアップは最初に取られ、ダウンロードモードで復旧できるはずです。
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox フォルダーは非表示です：見るにはファイルブラウザーで隠しファイルを表示してください。
 stock firmware copied to the card: {0}

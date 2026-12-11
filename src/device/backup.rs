@@ -7,6 +7,7 @@
 //! A flash also leaves a copy of the stock backup on the player's card, as
 //! `.rockbox/<the same name>`, so it can be found from another computer.
 
+use super::board::Board;
 use super::rdm::{Rdm, BOOT_RUN, XIP_RUN};
 use super::sdcard::{self, Look};
 use super::yp3::crc32;
@@ -84,9 +85,22 @@ pub fn list(kind: Kind) -> Vec<Backup> {
     v
 }
 
+/// A stock backup on this computer for one of `boards` (by its known stock
+/// firmware): the unit's own (`fingerprint`) if there is one.
+pub fn stock_of(kind: Kind, boards: &[Board], fingerprint: u32) -> Option<(Backup, Vec<u8>)> {
+    let mut all = list(kind);
+    all.sort_by_key(|b| b.fingerprint != fingerprint);
+    all.into_iter().filter(|b| b.stock).find_map(|b| {
+        let img = load(&b.path, kind.geometry().size as usize).ok()?;
+        known(kind, &img).is_some_and(|(x, _)| boards.contains(&x)).then_some((b, img))
+    })
+}
+
 /// The image to return this unit to stock: its own stock backup if we have
 /// one, else any stock backup of the same player (the per-unit sectors are
-/// never rewritten, so another unit's firmware region is equivalent).
+/// never rewritten, so another unit's firmware region is equivalent). In a
+/// family of several boards that may be another board's: the restore then
+/// takes this board's own (stock_of), or refuses.
 pub fn stock_for(kind: Kind, fingerprint: Option<u32>) -> Option<Backup> {
     let all = list(kind);
     let mine = all.iter().find(|b| b.stock && Some(b.fingerprint) == fingerprint);
@@ -127,25 +141,28 @@ fn has_table(kind: Kind, img: &[u8]) -> bool {
 }
 
 /// Stock firmware rockslop knows, by the SHA-256 of its firmware window
-/// (what a restore writes; it is the same on every unit). Add versions as
-/// they turn up.
-const KNOWN: &[(Kind, &str, &str)] = &[
-    (Kind::Yp3, "yp3_2.0.43", "72c3484c208998740a8f7e5e69856947b81dce7a57ade8bc55a4b6f5ac9a9d44"),
-    (Kind::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
+/// (what a restore writes; it is the same on every unit of a board). It
+/// also tells the boards of a family apart. Add versions as they turn up.
+const KNOWN: &[(Board, &str, &str)] = &[
+    (Board::Yp3, "yp3_2.0.43", "72c3484c208998740a8f7e5e69856947b81dce7a57ade8bc55a4b6f5ac9a9d44"),
+    (Board::Yp3S, "yp3_2.0.43", "c5a3e26f050372be223dbdbf9adbfacaf7d84e457d95b4cd1914ccbd4dded338"),
+    (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
+    (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
+    (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
 ];
 
-/// The known stock firmware an image holds, if any.
-pub fn known(kind: Kind, img: &[u8]) -> Option<&'static str> {
+/// The known stock firmware an image holds, if any: its board and version.
+pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
     let (a, b) = kind.geometry().writable;
-    let h = hex(&sha256(&img[a as usize..b as usize]));
-    KNOWN.iter().find(|k| k.0 == kind && k.2 == h).map(|k| k.1)
+    let h = hex(&sha256(img.get(a as usize..b as usize)?));
+    KNOWN.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1))
 }
 
 /// An image from outside the backups folder, checked.
 pub struct Checked {
     pub data: Vec<u8>,
-    /// the known stock firmware it holds
-    pub known: Option<&'static str>,
+    /// the known stock firmware it holds: its board and version
+    pub known: Option<(Board, &'static str)>,
     pub stock: bool,
 }
 

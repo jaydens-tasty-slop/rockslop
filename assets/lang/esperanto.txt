@@ -83,6 +83,20 @@ OR
 = AŬ
 hold DOWN and tap RESET
 = tenu DOWN kaj premu RESET
+WHICH ONE?
+= KIU?
+HOLD LEFT
+= TENU LEFT
+left of the round pad
+= maldekstre de la ronda butonaro
+HOLD RIGHT
+= TENU RIGHT
+right of the round pad
+= dekstre de la ronda butonaro
+unplugged: slide the power switch off
+= malkonektita: movu la ŝaltilon al malŝaltita
+unplug it and try again: release only once it links
+= malkonektu ĝin kaj reprovu: LASU nur kiam ĝi ligiĝas
 STAND BY
 = ATENDU
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = REFUZITA
 BUILD
+= KONSTRUO
+MODEL
 = MODELO
+{0}: not in this release
+= {0}: ne en ĉi tiu eldono
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flash-skribu ĝin nur se vi certas, ke ĝi venis de {0}.
 FLASH ANYWAY
 = TAMEN FLASH-SKRIBI
+UNKNOWN PLAYER
+= NEKONATA APARATO
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ne konas ĉi tiun aparaton de la familio {0}: ĝi povas esti alia modelo, kiu nur aspektas same. Ĉi tiu programaro eble ne ekfunkcios sur ĝi. La savkopio estas farata unue, kaj elŝuta reĝimo ankoraŭ devus revivigi ĝin.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = La dosierujo .rockbox estas kaŝita: ŝaltu kaŝitajn dosierojn en via dosieradministrilo por vidi ĝin.
 stock firmware copied to the card: {0}

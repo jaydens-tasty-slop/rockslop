@@ -83,6 +83,20 @@ OR
 = VÕI
 hold DOWN and tap RESET
 = hoia ALL ja puuduta RESET
+WHICH ONE?
+= MILLINE?
+HOLD LEFT
+= HOIA VASAKUT
+left of the round pad
+= ümara nupuploki vasakul
+HOLD RIGHT
+= HOIA PAREMAT
+right of the round pad
+= ümara nupuploki paremal
+unplugged: slide the power switch off
+= lahti ühendatud: lükka toitelüliti välja
+unplug it and try again: release only once it links
+= ühenda lahti ja proovi uuesti: lase lahti alles pärast ühenduse loomist
 STAND BY
 = OODA
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = KEELATUD
 BUILD
 = BUILD
+MODEL
+= MUDEL
+{0}: not in this release
+= {0}: pole selles väljaandes
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashi seda ainult siis, kui oled kindel, et see pärineb mängijalt {0}.
 FLASH ANYWAY
 = FLASHI IGAL JUHUL
+UNKNOWN PLAYER
+= TUNDMATU PLEIER
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ei tunne seda {0}-seeria pleierit: see võib olla mõni muu mudel, mis lihtsalt näeb samasugune välja. See firmware ei pruugi sellel käivituda. Varukoopia tehakse enne ja allalaadimisrežiim peaks selle ikkagi tagasi tooma.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Kaust .rockbox on peidetud: lülita failihalduris peidetud failide kuvamine sisse, et seda näha.
 stock firmware copied to the card: {0}

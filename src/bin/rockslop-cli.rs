@@ -21,7 +21,12 @@
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
 //! --no-backsies (sign the first flash's waiver without typing it: --yes
-//! doesn't).
+//! doesn't), --any-board (flash a player rockslop doesn't know: one that
+//! looks like a supported model but whose stock firmware it hasn't seen).
+//!
+//! Players of one family can be different models (the YP3, YP3-S and
+//! YP3-A share one download mode): the probe names the model, and a
+//! package only goes on the models it lists.
 //!
 //! The TS17 gets Rockbox's rescue stub ahead of Rockbox on its first flash
 //! (rockslop carries it; it's frozen, and a stub already there is never
@@ -33,8 +38,9 @@
 //! needs it signed: NO BACKSIES typed at the prompt, or --no-backsies. The
 //! GUI shares the signature.
 
-use rockslop::device::sdcard::{self, Look};
 use rockslop::consent;
+use rockslop::device::board::Board;
+use rockslop::device::sdcard::{self, Look};
 use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, Kind, Lvl, Mode, Phase};
 use rockslop::err;
 use rockslop::pkg::Package;
@@ -48,6 +54,8 @@ struct Opts {
     wait: Duration,
     demo: bool,
     no_backsies: bool,
+    /// flash a player rockslop doesn't know (a lookalike, say)
+    any_board: bool,
 }
 
 fn usage() -> ExitCode {
@@ -56,7 +64,7 @@ fn usage() -> ExitCode {
          flash yp3|ts17 [VERSION] | releases [yp3|ts17] | fetch yp3|ts17 [VERSION] |\n       \
          sync PACKAGE | sync yp3|ts17 [VERSION] |\n       \
          restore yp3|ts17 [IMAGE] | backups [yp3|ts17] | card\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --version\n\
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
         rockslop::ISSUES
@@ -80,7 +88,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -94,6 +102,10 @@ fn main() -> ExitCode {
             }
             "--no-backsies" => {
                 o.no_backsies = true;
+                args.remove(i);
+            }
+            "--any-board" => {
+                o.any_board = true;
                 args.remove(i);
             }
             "--wait" if i + 1 < args.len() => {
@@ -208,6 +220,12 @@ fn check(path: &Path) -> Result<Package, String> {
     p.verify(|f, _| bar.set("checking", f))?;
     bar.done();
     println!("target   {}", p.get("target").unwrap_or("?"));
+    let models: Vec<String> = p.boards().iter().map(|b| Board::from_id(b).map_or(b.clone(), |b| b.name().to_string())).collect();
+    println!(
+        "models   {}{}",
+        models.join(", "),
+        if p.get("boards").is_none() { "  (no boards line: the target's first model only)" } else { "" }
+    );
     if let Some(v) = p.get("version") {
         println!("version  {v}");
     }
@@ -456,8 +474,14 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
     let mut h = hub(o);
     wait_rom(o, &mut h, kind)?;
     confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
-    h.send(Cmd::Flash { kind, package: path.to_path_buf() });
-    run(&mut h, true, Some(path))?;
+    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board });
+    run(&mut h, true, Some(path)).map_err(|e| {
+        if e.starts_with("E158") {
+            format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
+        } else {
+            e
+        }
+    })?;
     if kind == Kind::Ts17 {
         println!();
         for l in wrap(ts17::HELP, 74) {
@@ -488,7 +512,7 @@ fn restore(o: &Opts, kind: Kind, image: Option<PathBuf>) -> Result<(), String> {
             // any image will do (an older Rockbox, say), once it passes the checks
             let c = backup::check_image(kind, &p)?;
             match (c.known, c.stock) {
-                (Some(v), true) => println!("firmware {v} (known stock)"),
+                (Some((b, v)), true) => println!("firmware {v} (known {} stock)", b.name()),
                 (_, true) => println!("firmware not a stock version rockslop knows"),
                 (_, false) => println!("firmware has Rockbox in it: not stock"),
             }

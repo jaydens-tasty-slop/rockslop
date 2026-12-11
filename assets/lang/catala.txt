@@ -83,6 +83,20 @@ OR
 = O
 hold DOWN and tap RESET
 = mantén DOWN i prem RESET
+WHICH ONE?
+= QUIN ÉS?
+HOLD LEFT
+= MANTÉN LEFT
+left of the round pad
+= a l'esquerra del pad rodó
+HOLD RIGHT
+= MANTÉN RIGHT
+right of the round pad
+= a la dreta del pad rodó
+unplugged: slide the power switch off
+= desconnectat: posa l'interruptor d'encesa en apagat
+unplug it and try again: release only once it links
+= desconnecta'l i torna-ho a provar: allibera només quan s'enllaci
 STAND BY
 = ESPERA
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = REBUTJAT
 BUILD
+= COMPILACIÓ
+MODEL
 = MODEL
+{0}: not in this release
+= {0}: no és en aquesta versió
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Grava'l només si estàs segur que ve d'un {0}.
 FLASH ANYWAY
 = GRAVA'L IGUALMENT
+UNKNOWN PLAYER
+= REPRODUCTOR DESCONEGUT
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop no coneix aquest reproductor de la família {0}: pot ser un altre model que només s'hi assembla. Potser aquest firmware no s'hi inicia. Primer es fa la còpia de seguretat, i el mode de baixada hauria de poder recuperar-lo.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = La carpeta .rockbox està amagada: activa els fitxers ocults al gestor de fitxers per veure-la.
 stock firmware copied to the card: {0}

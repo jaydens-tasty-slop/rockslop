@@ -18,6 +18,7 @@ use crate::waiver::{self, Waiver};
 use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
+use rockslop::device::board::{self, Board, Ident};
 use rockslop::device::{real::Real, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
 use rockslop::pkg::Package;
 use rockslop::releases::{self, Asset, List, Release};
@@ -44,6 +45,8 @@ pub struct Opts {
     /// click through the flow by itself (demo / screenshots)
     pub auto: bool,
     pub kind: Kind,
+    /// the YP3 model whose steps to show first (the demo's `--board`)
+    pub board: Option<Board>,
     pub package: Option<PathBuf>,
     /// a fixed pointer position (screenshots)
     pub mouse: Option<Vec2>,
@@ -185,6 +188,8 @@ struct PkgView {
     name: String,
     state: PkgState,
     target: String,
+    /// the boards it runs on (MANIFEST boards=)
+    boards: Vec<String>,
     version: String,
     flash: u64,
     card: u64,
@@ -389,6 +394,14 @@ pub struct App {
     bottom_free: (f32, f32),
     /// when a report was last copied to the clipboard
     copied: f32,
+    /// which board the player is, from its last probe
+    board: Option<Ident>,
+    /// whose download-mode steps the link screen shows (the YP3 family's
+    /// boards each have their own key)
+    link_board: Board,
+    /// the user read the warning for a player rockslop doesn't know, and
+    /// flashes it anyway
+    any_board: bool,
     /// RETURN TO STOCK was picked before the player was linked: restore as
     /// soon as it is (instead of showing the package again)
     to_stock: bool,
@@ -489,6 +502,7 @@ fn mib(b: u64) -> String {
 
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
+        let link_board = opts.board.filter(|b| b.kind() == Kind::Yp3).unwrap_or(Board::Yp3);
         let lcd = render_target(128, 160);
         lcd.texture.set_filter(FilterMode::Nearest);
         let lcd_light = render_target(128, 160);
@@ -548,6 +562,9 @@ impl App {
             credits_due: false,
             bottom_free: (0.0, 0.0),
             copied: -10.0,
+            board: None,
+            link_board,
+            any_board: false,
             to_stock: false,
             clippy: Clippy::new(),
             spun: false,
@@ -621,6 +638,8 @@ impl App {
         match s {
             Screen::Select => {
                 self.to_stock = false;
+                self.any_board = false;
+                self.board = None;
                 self.stock_note = None;
                 self.unknown = None;
                 self.hub.send(Cmd::Watch(None));
@@ -903,6 +922,13 @@ impl App {
                     }
                     self.job.need_card = b;
                 }
+                Event::Board(id) => {
+                    // the steps to show next time: this player's own
+                    if let [b] = id.boards[..] {
+                        self.link_board = b;
+                    }
+                    self.board = Some(id);
+                }
                 Event::NeedDisk(b) => {
                     if b && !self.job.need_disk {
                         self.kick = 0.7;
@@ -1142,7 +1168,12 @@ impl App {
                         let p = self.opts.package.clone().unwrap_or_else(|| self.demo_package());
                         self.picked(p);
                     }
-                    if matches!(self.pkg.as_ref().map(|p| &p.state), Some(PkgState::Ok)) && self.screen_t > 4.2 && self.waiver.is_none() {
+                    let fits = self.pkg.as_ref().is_some_and(|p| self.board_fit(p).is_ok());
+                    if matches!(self.pkg.as_ref().map(|p| &p.state), Some(PkgState::Ok))
+                        && fits
+                        && self.screen_t > 4.2
+                        && self.waiver.is_none()
+                    {
                         self.flash_pressed();
                     }
                 }
@@ -1263,9 +1294,20 @@ impl App {
         }
         match self.kind() {
             Kind::Yp3 => {
-                steps.push(st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None));
-                steps.push(st(tr("HOLD DOWN"), tr("bottom of the wheel"), Some(Feature::Down), None));
-                steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(Feature::Down)));
+                // the boot key: the ROM reads one pin, wired to another key
+                // on each board; the S and A switch off with a slide switch
+                let (key, sub, feat) = match self.link_board {
+                    Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
+                    Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
+                    _ => (tr("HOLD DOWN"), tr("bottom of the wheel"), Feature::Down),
+                };
+                if matches!(self.link_board, Board::Yp3S | Board::Yp3A) {
+                    steps.push(st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None));
+                } else {
+                    steps.push(st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None));
+                }
+                steps.push(st(key, sub, Some(feat), None));
+                steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(feat)));
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
             Kind::Ts17 if os => {
@@ -1638,6 +1680,7 @@ impl App {
             name,
             state,
             target: String::new(),
+            boards: Vec::new(),
             version: String::new(),
             flash: 0,
             card: 0,
@@ -1647,6 +1690,12 @@ impl App {
         });
         self.pkg_rx = Some(rx);
         self.kick = 0.3;
+    }
+
+    /// Whether the package is for the player's board, as far as the probe
+    /// knows (Ok before any probe: the flash checks again after the backup).
+    fn board_fit(&self, p: &PkgView) -> Result<(), Option<Board>> {
+        self.board.as_ref().map_or(Ok(()), |id| board::fits(&p.boards, id))
     }
 
     /// Forget the package, and stop its download.
@@ -1725,6 +1774,7 @@ impl App {
                 PkgMsg::Progress(f, s) => v.state = PkgState::Checking(f, s),
                 PkgMsg::Done(Ok(p)) => {
                     v.target = p.get("target").unwrap_or("?").to_uppercase();
+                    v.boards = p.boards();
                     v.version = p.get("version").unwrap_or("").to_string();
                     v.flash = p.flash_bytes();
                     v.card = p.card_bytes();
@@ -1739,6 +1789,7 @@ impl App {
                 }
                 PkgMsg::Done(Err(e)) if e.starts_with("demo:") => {
                     v.target = e[5..].to_uppercase();
+                    v.boards = Board::of(kind).map(|b| b.id().to_string()).collect();
                     v.version = v.from.as_ref().map_or_else(|| format!("v4.0-{} (8d1c2f7)", kind.id()), |f| f.rel.tag.clone());
                     v.flash = 1_373_184;
                     let card = rockslop::device::sim::demo_card();
@@ -1952,7 +2003,9 @@ impl App {
         let Some(p) = &self.pkg else { return };
         let path = p.path.clone();
         self.reset_job(false);
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path });
+        // FLASH ANYWAY counts for this one go
+        let any_board = std::mem::take(&mut self.any_board);
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board });
         self.go(Screen::Execute);
     }
 
@@ -3044,6 +3097,29 @@ impl App {
                 }
             }
         }
+        // which YP3: each board has its own boot key
+        if kind == Kind::Yp3 {
+            let ta = window(st, 0.25, 0.5);
+            text::draw_spaced(
+                &self.g,
+                Face::Semi,
+                tr("WHICH ONE?"),
+                vec2(panel.x, panel.y - 22.0),
+                10.0,
+                pal::alpha(pal::DIM, ta),
+                Align::Left,
+                2.0,
+            );
+            let mut x = panel.x + text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
+            for b in [Board::Yp3, Board::Yp3S, Board::Yp3A] {
+                let w = ui::button_width(&self.g, b.name(), 28.0).max(72.0);
+                let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
+                if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {
+                    self.link_board = b;
+                }
+                x += w + 8.0;
+            }
+        }
         // steps
         let (steps, active, done_n) = self.link_plan();
         let pitch = if steps.len() > 4 { 54.0 } else { 60.0 };
@@ -3104,6 +3180,7 @@ impl App {
         // alternative route
         let menu;
         let alt = match kind {
+            Kind::Yp3 if self.link_board != Board::Yp3 => (tr("OR"), tr("unplug it and try again: release only once it links"), None),
             Kind::Yp3 => (tr("OR"), tr("hold DOWN and tap RESET"), Some(Feature::Reset)),
             Kind::Ts17 if self.from_os() => {
                 // the player's debug menu entry is English in every language
@@ -3299,6 +3376,7 @@ impl App {
         let mut flash_ok = false;
         let mut pick = false;
         let mut anyway = None;
+        let mut unknown_board = false;
         let mut retry_list = false;
         let mut retry_pkg = false;
         let mut chip_at = None;
@@ -3421,14 +3499,24 @@ impl App {
                         }
                     }
                     PkgState::Ok => {
-                        flash_ok = true;
+                        // the player's board (from the probe): is this
+                        // package for it? An unknown one may go ahead, warned
+                        let fit = self.board.as_ref().map(|id| (board_label(id), self.board_fit(p)));
+                        flash_ok = !matches!(fit, Some((_, Err(_))));
+                        unknown_board = matches!(fit, Some((_, Err(None))));
+                        let model = match &fit {
+                            None => (tr("TARGET"), p.target.clone(), Some(true)),
+                            Some((l, Ok(()))) => (tr("MODEL"), l.clone(), Some(true)),
+                            Some((l, Err(None))) => (tr("MODEL"), l.clone(), Some(false)),
+                            Some((l, Err(Some(_)))) => (tr("MODEL"), tf("{0}: not in this release", &[l]), Some(false)),
+                        };
                         let rows = [
-                            (tr("TARGET"), p.target.clone(), true),
-                            (tr("BUILD"), if p.version.is_empty() { "-".to_string() } else { p.version.clone() }, false),
-                            (tr("FLASH"), mib(p.flash), false),
-                            (tr("CARD"), tf("{0} files  \u{b7}  {1}", &[&p.files, &mib(p.card)]), false),
-                            ("SHA-256", tr("every member verified").to_string(), true),
-                            (tr("BACKUP"), tr("stock flash saved first").to_string(), true),
+                            model,
+                            (tr("BUILD"), if p.version.is_empty() { "-".to_string() } else { p.version.clone() }, None),
+                            (tr("FLASH"), mib(p.flash), None),
+                            (tr("CARD"), tf("{0} files  \u{b7}  {1}", &[&p.files, &mib(p.card)]), None),
+                            ("SHA-256", tr("every member verified").to_string(), Some(true)),
+                            (tr("BACKUP"), tr("stock flash saved first").to_string(), Some(true)),
                         ];
                         for (k, (key, val, ok)) in rows.iter().enumerate() {
                             let ra = clamp01((t - p.t - 0.1 * k as f32) * 4.0) * ap;
@@ -3440,12 +3528,14 @@ impl App {
                                 &v,
                                 vec2(inner.x + kw, y),
                                 13.0,
-                                pal::alpha(pal::ICE, ra),
+                                pal::alpha(if *ok == Some(false) { pal::RED } else { pal::ICE }, ra),
                                 Align::Left,
                                 inner.w - kw - 22.0,
                             );
-                            if *ok {
-                                check(vec2(inner.x + inner.w - 10.0, y - 4.0), pal::ACID, ra);
+                            match ok {
+                                Some(true) => check(vec2(inner.x + inner.w - 10.0, y - 4.0), pal::ACID, ra),
+                                Some(false) => cross(vec2(inner.x + inner.w - 10.0, y - 4.0), pal::RED, ra),
+                                None => {}
                             }
                             y += 24.0;
                         }
@@ -3472,6 +3562,41 @@ impl App {
                         layout_bar(&self.g, lr, self.kind(), &p.segs, clamp01((t - p.t - 0.6) * 2.0) * ap, t);
                     }
                 }
+                if unknown_board {
+                    // where the layout goes: the warning, loud
+                    let why = tf(
+                        "rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.",
+                        &[&self.kind().name()],
+                    );
+                    let lines = ui::wrap(&self.g, Face::Mono, &why, 11.0, inner.w - 28.0);
+                    let room = (inner.y + inner.h + 30.0 - y - 8.0).max(60.0);
+                    let wr = Rect::new(inner.x, y + 8.0, inner.w, (56.0 + lines.len() as f32 * 14.0).min(room));
+                    let pulse = 0.6 + 0.4 * (t * 5.0).sin().abs();
+                    ui::panel(wr, pal::RED, ap * pulse);
+                    text::glitch_title(
+                        &self.g,
+                        tr("UNKNOWN PLAYER"),
+                        vec2(wr.x + 14.0, wr.y + 26.0),
+                        18.0,
+                        pal::RED,
+                        Align::Left,
+                        0.15,
+                        t,
+                        4.0,
+                        wr.w - 28.0,
+                    );
+                    for (k, l) in lines.iter().take(((wr.h - 40.0) / 14.0).max(1.0) as usize).enumerate() {
+                        text::draw(
+                            &self.g,
+                            Face::Mono,
+                            l,
+                            vec2(wr.x + 14.0, wr.y + 46.0 + k as f32 * 14.0),
+                            11.0,
+                            pal::alpha(pal::ICE, ap),
+                            Align::Left,
+                        );
+                    }
+                }
             }
         }
         if pick {
@@ -3494,6 +3619,11 @@ impl App {
         if let Some(path) = anyway {
             if ui::button(&mut self.ui, &self.g, fb, tr("FLASH ANYWAY"), Tone::Primary, ap, true) {
                 self.restore_from(path);
+            }
+        } else if unknown_board {
+            if ui::button(&mut self.ui, &self.g, fb, tr("FLASH ANYWAY"), Tone::Primary, window(st, 0.2, 0.5), true) {
+                self.any_board = true;
+                self.flash_pressed();
             }
         } else if !flash_ok {
             ui::panel(fb, pal::DIM, 0.35 * ap);
@@ -4463,7 +4593,18 @@ impl App {
         let ba = window(st, 0.8, 0.5);
         // the flash is done when only the card failed: that alone again
         let card_only = !self.job.restoring && self.pkg.is_some() && matches!(self.job.phase, Some(Phase::Sync | Phase::Eject));
+        // a player rockslop doesn't know: nothing was written, it is still
+        // in download mode, and the user may go ahead
+        let unknown = !self.job.restoring && self.pkg.is_some() && e.starts_with("E158");
         let mut by = r.y + r.h + 30.0;
+        if unknown {
+            let sw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 48.0).clamp(240.0, w);
+            if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("FLASH ANYWAY"), Tone::Primary, ba, true) {
+                self.any_board = true;
+                self.start_flash();
+            }
+            by += 64.0;
+        }
         if card_only {
             let sw = ui::button_width(&self.g, tr("SYNC THE CARD"), 48.0).clamp(240.0, w);
             if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("SYNC THE CARD"), Tone::Primary, ba, true) {
@@ -4471,8 +4612,8 @@ impl App {
             }
             by += 64.0;
         }
-        let rh = if card_only { 40.0 } else { 48.0 };
-        let tone = if card_only { Tone::Secondary } else { Tone::Primary };
+        let rh = if card_only || unknown { 40.0 } else { 48.0 };
+        let tone = if card_only || unknown { Tone::Secondary } else { Tone::Primary };
         if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, 180.0, rh), tr("RETRY"), tone, ba, true) {
             // the same job again: a failed restore restores
             self.to_stock = self.job.restoring;
@@ -4541,6 +4682,14 @@ fn permission_hint() -> &'static str {
 }
 
 /// The fault panel's title: FAULT, and the error's number if it has one.
+/// A board, or the boards it may be ("YP3-S / YP3-A"), for the GUI.
+fn board_label(id: &Ident) -> String {
+    match id.boards.as_slice() {
+        [] => tr("UNKNOWN PLAYER").to_string(),
+        b => b.iter().map(|b| b.name()).collect::<Vec<_>>().join(" / "),
+    }
+}
+
 fn fault_title(e: &str) -> String {
     match i18n::code(e) {
         Some(c) => format!("{}  //  {c}", tr("FAULT")),

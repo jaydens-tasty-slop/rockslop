@@ -6,7 +6,9 @@
 //! flash/0x0000e000.bin  a flash image, written at the offset in its name
 //! card/.rockbox/...     the SD card tree, copied to the card root
 //! ```
-//! MANIFEST keys: `format=N`, `target=yp3|ts17`, free-form metadata shown
+//! MANIFEST keys: `format=N`, `target=yp3|ts17`, `boards=` (the player
+//! models it runs on, `yp3,yp3-s,yp3-a`; without it, the target's first
+//! board alone: device::board), free-form metadata shown
 //! in the UI (`title`, `version`, `built`, ...), and any number of
 //! `expect=OFFSET SIZE SHA256` lines: the player's own flash must match
 //! these before anything is written (bootloader/partition checks).
@@ -171,6 +173,13 @@ fn flash_offset(name: &str) -> Option<u32> {
     num(stem).and_then(|v| u32::try_from(v).ok())
 }
 
+pub fn boards_of(boards: Option<&str>, target: &str) -> Vec<String> {
+    match boards {
+        Some(b) => b.split([',', ' ']).filter(|x| !x.is_empty()).map(str::to_string).collect(),
+        None => vec![target.to_string()],
+    }
+}
+
 fn get<'a>(meta: &'a [(String, String)], key: &str) -> Option<&'a str> {
     meta.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
 }
@@ -276,6 +285,13 @@ impl Package {
 
     pub fn get(&self, key: &str) -> Option<&str> {
         get(&self.meta, key)
+    }
+
+    /// The boards it is for (MANIFEST `boards=yp3,yp3-s,yp3-a`). A package
+    /// without the line is for its target's first board only: the yp3
+    /// packages from before the YP3-S and YP3-A could run them.
+    pub fn boards(&self) -> Vec<String> {
+        boards_of(self.get("boards"), self.get("target").unwrap_or(""))
     }
 
     pub fn flash_bytes(&self) -> u64 {

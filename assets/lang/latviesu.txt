@@ -83,6 +83,20 @@ OR
 = VAI
 hold DOWN and tap RESET
 = turi DOWN un piespied RESET
+WHICH ONE?
+= KURŠ?
+HOLD LEFT
+= TURI LEFT
+left of the round pad
+= pa kreisi no apaļā paneļa
+HOLD RIGHT
+= TURI RIGHT
+right of the round pad
+= pa labi no apaļā paneļa
+unplugged: slide the power switch off
+= atvienots: pārslēdz barošanas slēdzi izslēgtā stāvoklī
+unplug it and try again: release only once it links
+= atvieno to un mēģini vēlreiz: atlaid tikai tad, kad izveidojas savienojums
 STAND BY
 = GAIDI
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = NOLIEGTS
 BUILD
 = BŪVE
+MODEL
+= MODELIS
+{0}: not in this release
+= {0}: nav šajā laidienā
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Ieflešo to tikai tad, ja esi drošs, ka tas nāk no {0}.
 FLASH ANYWAY
 = IEFLEŠOT TOMĒR
+UNKNOWN PLAYER
+= NEZINĀMS ATSKAŅOTĀJS
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop nepazīst šo {0} saimes atskaņotāju: tas var būt cits modelis, kas tikai izskatās tāds pats. Šis firmware uz tā var nestartēt. Rezerves kopija tiek veikta vispirms, un lejupielādes režīmam to tomēr vajadzētu atgūt.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Mape .rockbox ir slēpta: ieslēdz slēpto failu rādīšanu savā failu pārlūkā, lai to redzētu.
 stock firmware copied to the card: {0}

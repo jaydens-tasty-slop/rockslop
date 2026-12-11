@@ -530,14 +530,15 @@ mod tests {
         let srcs = [include_str!("app.rs"), include_str!("clippy.rs"), include_str!("ui.rs"), include_str!("credits.rs"), include_str!("main.rs"), include_str!("picker.rs"), include_str!("nowplaying.rs"), include_str!("waiver.rs")];
         let mut missing = Vec::new();
         for src in srcs {
-            for pat in ["tr(\"", "tf(\""] {
+            for pat in ["tr(", "tf("] {
                 for (i, _) in src.match_indices(pat) {
                     // only the i18n calls, not e.g. "set(\""
                     let before = src[..i].chars().last().unwrap_or(' ');
                     if before.is_alphanumeric() || before == '_' {
                         continue;
                     }
-                    let lit = &src[i + pat.len()..];
+                    // the literal may be on the next line (a long call)
+                    let Some(lit) = src[i + pat.len()..].trim_start().strip_prefix('"') else { continue };
                     let end = lit.find('"').unwrap();
                     let s = unescape(&lit[..end]);
                     if !keys.contains(s.as_str()) {

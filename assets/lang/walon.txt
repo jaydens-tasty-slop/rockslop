@@ -83,6 +83,20 @@ OR
 = OU
 hold DOWN and tap RESET
 = tinez DOWN et clitchîz RESET
+WHICH ONE?
+= LÎQUEL?
+HOLD LEFT
+= TINEZ LEFT
+left of the round pad
+= a hintche do rond pad
+HOLD RIGHT
+= TINEZ RIGHT
+right of the round pad
+= a droete do rond pad
+unplugged: slide the power switch off
+= distchaedjî: poussez l' enteroptoe d' alumaedje so distindu
+unplug it and try again: release only once it links
+= distchaedjîz-le et rissayîz: lâchîz seulmint cwand i s' lîye
 STAND BY
 = RATINDEZ
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = RIFUSÉ
 BUILD
+= BUILD
+MODEL
 = MODÈLE
+{0}: not in this release
+= {0}: nén dins cisse sortîye-ci
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Ni flashîz-le ki si vos estoz seur k' il vént d' on {0}.
 FLASH ANYWAY
 = FLASHER TOT PARÈY
+UNKNOWN PLAYER
+= APARÈY NEN CONOGNU
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ni conoxh nén cist aparey d' famile {0}: ç' pout esse èn ôte modèle ki lyi ravize seulmint. Ci firmware chal ni dimaerè nén forcî so li. Li copeye di sûreté est fwaite d' prumî, et l' môde di discharjmint dveûreut co l' rimette.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Li lisse .rockbox est catchî: mostrez les fitchîs catchîs dins vosse manaedjeu di fitchîs po l' vey.
 stock firmware copied to the card: {0}

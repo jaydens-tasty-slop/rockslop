@@ -83,6 +83,20 @@ OR
 = या
 hold DOWN and tap RESET
 = DOWN दबाकर RESET दबाएँ
+WHICH ONE?
+= कौन-सा?
+HOLD LEFT
+= LEFT दबाएँ
+left of the round pad
+= गोल पैड के बाईं ओर
+HOLD RIGHT
+= RIGHT दबाएँ
+right of the round pad
+= गोल पैड के दाईं ओर
+unplugged: slide the power switch off
+= अनप्लग: पावर स्विच को बंद की ओर स्लाइड करें
+unplug it and try again: release only once it links
+= अनप्लग करके फिर कोशिश करें: लिंक होने पर ही छोड़ें
 STAND BY
 = रुकिए
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = अस्वीकृत
 BUILD
 = बिल्ड
+MODEL
+= मॉडल
+{0}: not in this release
+= {0}: इस रिलीज़ में नहीं है
 FLASH
 = फ़्लैश
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = इसे तभी फ़्लैश करें जब आपको पक्का यक़ीन हो कि यह {0} से आया है।
 FLASH ANYWAY
 = फिर भी फ़्लैश करें
+UNKNOWN PLAYER
+= अज्ञात प्लेयर
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop इस {0}-परिवार के प्लेयर को नहीं पहचानता: हो सकता है यह कोई और मॉडल हो जो बस वैसा दिखता है। हो सकता है यह फ़र्मवेयर इस पर चालू न हो। बैकअप पहले लिया जाता है, और डाउनलोड मोड फिर भी इसे वापस ला देगा।
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox फ़ोल्डर छिपा हुआ है: उसे देखने के लिए अपने फ़ाइल ब्राउज़र में छिपी हुई फ़ाइलें दिखाना चालू करें।
 stock firmware copied to the card: {0}

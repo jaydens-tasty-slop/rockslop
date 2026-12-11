@@ -83,6 +83,20 @@ OR
 = 或
 hold DOWN and tap RESET
 = 按住 下鍵 並輕按 RESET
+WHICH ONE?
+= 是哪一個？
+HOLD LEFT
+= 按住 左鍵
+left of the round pad
+= 圓形按鍵區左側
+HOLD RIGHT
+= 按住 右鍵
+right of the round pad
+= 圓形按鍵區右側
+unplugged: slide the power switch off
+= 未接 USB：把電源開關撥到關
+unplug it and try again: release only once it links
+= 拔下後重試：連上後再放開
 STAND BY
 = 稍候
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = 已拒絕
 BUILD
-= 機型
+= 建置
+MODEL
+= 型號
+{0}: not in this release
+= {0}：不在此版本中
 FLASH
 = 快閃
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = 只有確定它來自 {0} 時才刷寫。
 FLASH ANYWAY
 = 仍然刷寫
+UNKNOWN PLAYER
+= 未知播放器
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop 不認得這台 {0} 系列播放器：它可能是外觀相同的另一種機型。此韌體可能無法在它上面啟動。會先做好備份，下載模式應該仍能救回它。
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox 資料夾是隱藏的：請在檔案管理員中開啟顯示隱藏檔案才能看到。
 stock firmware copied to the card: {0}

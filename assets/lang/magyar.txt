@@ -83,6 +83,20 @@ OR
 = VAGY
 hold DOWN and tap RESET
 = tartsd LENT és koppints RESET
+WHICH ONE?
+= MELYIK?
+HOLD LEFT
+= TARTSD BALRA
+left of the round pad
+= a kerek pad bal oldalán
+HOLD RIGHT
+= TARTSD JOBBRA
+right of the round pad
+= a kerek pad jobb oldalán
+unplugged: slide the power switch off
+= leválasztva: told a tápkapcsolót kikapcsolt állásba
+unplug it and try again: release only once it links
+= húzd ki, és próbáld újra: csak a csatlakozás után engedd el
 STAND BY
 = VÁRJ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ELUTASÍTVA
 BUILD
 = BUILD
+MODEL
+= MODELL
+{0}: not in this release
+= {0}: nincs ebben a kiadásban
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Csak akkor told fel, ha biztos vagy benne, hogy {0} lejátszóból származik.
 FLASH ANYWAY
 = FELÍRÁS MÉGIS
+UNKNOWN PLAYER
+= ISMERETLEN LEJÁTSZÓ
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= A rockslop nem ismeri ezt a {0}-családbeli lejátszót: lehet, hogy egy másik modell, ami csak hasonlít. Lehet, hogy ez a firmware nem indul el rajta. A mentés készül el először, és a letöltő mód még mindig vissza tudja hozni.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = A .rockbox mappa rejtett: kapcsold be a rejtett fájlok megjelenítését a fájlkezelődben, hogy lásd.
 stock firmware copied to the card: {0}

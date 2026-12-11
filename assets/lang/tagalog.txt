@@ -83,6 +83,20 @@ OR
 = O
 hold DOWN and tap RESET
 = hawakan ang DOWN at i-tap ang RESET
+WHICH ONE?
+= ALIN?
+HOLD LEFT
+= HAWAKAN ANG LEFT
+left of the round pad
+= kaliwa ng bilog na pad
+HOLD RIGHT
+= HAWAKAN ANG RIGHT
+right of the round pad
+= kanan ng bilog na pad
+unplugged: slide the power switch off
+= nakatanggal: i-slide ang power switch sa off
+unplug it and try again: release only once it links
+= tanggalin at subukan ulit: bitawan lang kapag nag-link na
 STAND BY
 = HINTAY
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = TINANGGIHAN
 BUILD
 = BUILD
+MODEL
+= MODELO
+{0}: not in this release
+= {0}: wala sa release na ito
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = I-flash lang ito kung sigurado kang galing ito sa isang {0}.
 FLASH ANYWAY
 = I-FLASH PA RIN
+UNKNOWN PLAYER
+= HINDI KILALANG PLAYER
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= Hindi kilala ni rockslop ang {0}-family na player na ito: maaaring ibang modelo ito na kamukha lang. Maaaring hindi mag-start ang firmware na ito rito. Ang backup ang unang gagawin, at dapat pa rin itong maibalik ng download mode.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Nakatago ang .rockbox folder: i-on ang hidden files sa file browser mo para makita ito.
 stock firmware copied to the card: {0}

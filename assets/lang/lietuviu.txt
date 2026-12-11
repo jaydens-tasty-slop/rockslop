@@ -83,6 +83,20 @@ OR
 = ARBA
 hold DOWN and tap RESET
 = laikyk DOWN ir spustelėk RESET
+WHICH ONE?
+= KURIS?
+HOLD LEFT
+= LAIKYK LEFT
+left of the round pad
+= apvalaus mygtukų bloko kairėje
+HOLD RIGHT
+= LAIKYK RIGHT
+right of the round pad
+= apvalaus mygtukų bloko dešinėje
+unplugged: slide the power switch off
+= atjungta: perstumk maitinimo jungiklį į išjungta
+unplug it and try again: release only once it links
+= atjunk ir bandyk iš naujo: atleisk tik jam prisijungus
 STAND BY
 = PALAUK
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ATMESTA
 BUILD
 = VERSIJA
+MODEL
+= MODELIS
+{0}: not in this release
+= {0}: nėra šiame leidime
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Įrašyk jį tik jei tikrai žinai, kad jis iš {0}.
 FLASH ANYWAY
 = ĮRAŠYTI VIS TIEK
+UNKNOWN PLAYER
+= NEŽINOMAS GROTUVAS
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop nepažįsta šio {0} šeimos grotuvo: tai gali būti kitas modelis, kuris tik atrodo panašus. Šis firmware gali jame nepasileisti. Atsarginė kopija daroma pirmiausia, o atsisiuntimo režimas vis tiek turėtų jį atgaivinti.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Aplankas .rockbox yra paslėptas: failų naršyklėje įjunk paslėptų failų rodymą, kad jį pamatytum.
 stock firmware copied to the card: {0}

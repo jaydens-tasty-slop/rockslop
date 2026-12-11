@@ -83,6 +83,20 @@ OR
 = ALEBO
 hold DOWN and tap RESET
 = podrž DOLE a klepni RESET
+WHICH ONE?
+= KTORÝ?
+HOLD LEFT
+= PODRŽ VĽAVO
+left of the round pad
+= vľavo od okrúhleho padu
+HOLD RIGHT
+= PODRŽ VPRAVO
+right of the round pad
+= vpravo od okrúhleho padu
+unplugged: slide the power switch off
+= odpojené: prepni vypínač napájania do polohy vypnuté
+unplug it and try again: release only once it links
+= odpoj ho a skús znova: pusti, až keď sa prepojí
 STAND BY
 = POČKAJ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ODMIETNUTÉ
 BUILD
 = BUILD
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: nie je v tomto vydaní
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashuj ho, len ak si si istý, že pochádza z {0}.
 FLASH ANYWAY
 = FLASHOVAŤ AJ TAK
+UNKNOWN PLAYER
+= NEZNÁMY PREHRÁVAČ
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop nepozná tento prehrávač rodiny {0}: môže to byť iný model, ktorý len vyzerá rovnako. Tento firmware sa na ňom nemusí spustiť. Záloha sa robí ako prvá a režim sťahovania by ho mal stále vrátiť.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Priečinok .rockbox je skrytý: zapni zobrazovanie skrytých súborov vo svojom správcovi súborov, aby si ho videl.
 stock firmware copied to the card: {0}

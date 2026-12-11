@@ -83,6 +83,20 @@ OR
 = АБО
 hold DOWN and tap RESET
 = тримай ВНИЗ і натисни RESET
+WHICH ONE?
+= ЯКИЙ?
+HOLD LEFT
+= ТРИМАЙ ВЛІВО
+left of the round pad
+= ліворуч від круглої панелі
+HOLD RIGHT
+= ТРИМАЙ ВПРАВО
+right of the round pad
+= праворуч від круглої панелі
+unplugged: slide the power switch off
+= відключено: пересунь перемикач живлення в положення «вимк.»
+unplug it and try again: release only once it links
+= відключи і спробуй знову: відпускай, лише коли він зв'яжеться
 STAND BY
 = ЧЕКАЙ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ВІДХИЛЕНО
 BUILD
 = ЗБІРКА
+MODEL
+= МОДЕЛЬ
+{0}: not in this release
+= {0}: немає в цьому випуску
 FLASH
 = ФЛЕШ
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Прошивай, лише якщо певен, що вона від {0}.
 FLASH ANYWAY
 = ВСЕ ОДНО
+UNKNOWN PLAYER
+= НЕВІДОМИЙ ПЛЕЄР
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop не знає цей плеєр родини {0}: можливо, це інша модель, яка лише так виглядає. Ця прошивка може на ньому не запуститися. Резервна копія робиться першою, а режим завантаження все одно має його повернути.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Папка .rockbox прихована: увімкни показ прихованих файлів у файловому менеджері, щоб її побачити.
 stock firmware copied to the card: {0}

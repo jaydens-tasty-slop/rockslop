@@ -83,6 +83,20 @@ OR
 = أو
 hold DOWN and tap RESET
 = اضغط DOWN واضغط RESET
+WHICH ONE?
+= أيها؟
+HOLD LEFT
+= اضغط LEFT
+left of the round pad
+= يسار اللوحة الدائرية
+HOLD RIGHT
+= اضغط RIGHT
+right of the round pad
+= يمين اللوحة الدائرية
+unplugged: slide the power switch off
+= بلا كابل: حرّك مفتاح الطاقة إلى وضع الإيقاف
+unplug it and try again: release only once it links
+= افصله وحاول مجددًا: اترك فقط بعد أن يتصل
 STAND BY
 = انتظر
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = مرفوضة
 BUILD
 = البناء
+MODEL
+= الطراز
+{0}: not in this release
+= {0}: غير متوفر في هذا الإصدار
 FLASH
 = فلاش
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = اكتبه على المشغل فقط إذا كنت متأكدًا من أنه جاء من {0}.
 FLASH ANYWAY
 = اكتبه على أي حال
+UNKNOWN PLAYER
+= مشغل غير معروف
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= لا يعرف rockslop هذا المشغل من عائلة {0}: قد يكون طرازًا آخر يشبهه فقط. قد لا يعمل هذا البرنامج عليه. تؤخذ النسخة الاحتياطية أولًا، ووضع التنزيل يجب أن يعيده.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = المجلد ‎.rockbox مخفي: فعّل عرض الملفات المخفية في متصفح الملفات لتراه.
 stock firmware copied to the card: {0}

@@ -83,6 +83,20 @@ OR
 = 또는
 hold DOWN and tap RESET
 = 아래 키를 누른 채 RESET 탭
+WHICH ONE?
+= 어느 것?
+HOLD LEFT
+= 왼쪽 키 길게
+left of the round pad
+= 원형 패드 왼쪽
+HOLD RIGHT
+= 오른쪽 키 길게
+right of the round pad
+= 원형 패드 오른쪽
+unplugged: slide the power switch off
+= 연결 해제: 전원 스위치를 끔으로 밀기
+unplug it and try again: release only once it links
+= 뽑고 다시 시도: 연결된 뒤에만 놓기
 STAND BY
 = 대기
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = 거부됨
 BUILD
 = 모델
+MODEL
+= 모델
+{0}: not in this release
+= {0}: 이 릴리스에 없음
 FLASH
 = 플래시
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = {0}에서 나온 것이 확실할 때만 플래시하세요.
 FLASH ANYWAY
 = 그래도 플래시
+UNKNOWN PLAYER
+= 알 수 없는 플레이어
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop이 이 {0} 계열 플레이어를 알지 못합니다: 겉모습만 같은 다른 모델일 수 있습니다. 이 펌웨어가 시작되지 않을 수 있습니다. 백업을 먼저 받고, 다운로드 모드로 복구할 수 있을 것입니다.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox 폴더는 숨겨져 있습니다: 보려면 파일 브라우저에서 숨김 파일 표시를 켜세요.
 stock firmware copied to the card: {0}

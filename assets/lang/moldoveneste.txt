@@ -83,6 +83,20 @@ OR
 = SAU
 hold DOWN and tap RESET
 = ține DOWN și apasă RESET
+WHICH ONE?
+= CARE?
+HOLD LEFT
+= ȚINE LEFT
+left of the round pad
+= în stânga padului rotund
+HOLD RIGHT
+= ȚINE RIGHT
+right of the round pad
+= în dreapta padului rotund
+unplugged: slide the power switch off
+= deconectat: glisează comutatorul de alimentare pe oprit
+unplug it and try again: release only once it links
+= deconectează-l și încearcă din nou: eliberează abia după ce se leagă
 STAND BY
 = AȘTEAPTĂ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = RESPINS
 BUILD
 = BUILD
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: nu este în această versiune
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flashează-l doar dacă ești sigur că provine de la un {0}.
 FLASH ANYWAY
 = FLASHEAZĂ TOTUȘI
+UNKNOWN PLAYER
+= PLAYER NECUNOSCUT
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop nu cunoaște acest player din familia {0}: poate fi alt model care doar seamănă. Este posibil ca acest firmware să nu pornească pe el. Copia de siguranță se face prima, iar modul de descărcare ar trebui totuși să-l recupereze.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Dosarul .rockbox este ascuns: activează afișarea fișierelor ascunse în managerul de fișiere ca să-l vezi.
 stock firmware copied to the card: {0}

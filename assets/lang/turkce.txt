@@ -83,6 +83,20 @@ OR
 = YA DA
 hold DOWN and tap RESET
 = DOWN'a basılı tut ve RESET'e dokun
+WHICH ONE?
+= HANGİSİ?
+HOLD LEFT
+= LEFT'E BAS
+left of the round pad
+= yuvarlak pedin solu
+HOLD RIGHT
+= RIGHT'A BAS
+right of the round pad
+= yuvarlak pedin sağı
+unplugged: slide the power switch off
+= bağlı değil: güç düğmesini kapalıya kaydır
+unplug it and try again: release only once it links
+= çıkar ve yeniden dene: ancak bağlandığında bırak
 STAND BY
 = BEKLE
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = REDDEDİLDİ
 BUILD
 = SÜRÜM
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: bu sürümde yok
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Yalnızca bir {0} cihazından geldiğinden eminsen flashla.
 FLASH ANYWAY
 = YİNE DE FLASHLA
+UNKNOWN PLAYER
+= BİLİNMEYEN OYNATICI
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop bu {0} ailesinden oynatıcıyı tanımıyor: yalnızca aynı görünen başka bir model olabilir. Bu firmware üzerinde başlamayabilir. Yedek önce alınır ve indirme modu yine de onu geri getirmelidir.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = .rockbox klasörü gizli: görmek için dosya yöneticinde gizli dosyaları göstermeyi aç.
 stock firmware copied to the card: {0}

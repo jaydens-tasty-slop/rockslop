@@ -83,6 +83,20 @@ OR
 = OU
 hold DOWN and tap RESET
 = maintenir DOWN et appuyer sur RESET
+WHICH ONE?
+= LEQUEL ?
+HOLD LEFT
+= MAINTENIR LEFT
+left of the round pad
+= à gauche du pavé rond
+HOLD RIGHT
+= MAINTENIR RIGHT
+right of the round pad
+= à droite du pavé rond
+unplugged: slide the power switch off
+= débranché : mettre l'interrupteur d'alimentation sur arrêt
+unplug it and try again: release only once it links
+= débrancher et réessayer : ne relâcher qu'une fois lié
 STAND BY
 = PATIENTEZ
 it reboots into download mode
@@ -132,7 +146,11 @@ IMAGE
 REJECTED
 = REFUSÉ
 BUILD
+= COMPILATION
+MODEL
 = MODÈLE
+{0}: not in this release
+= {0} : absent de cette version
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Ne le flashez que si vous êtes sûr qu'il vient d'un {0}.
 FLASH ANYWAY
 = FLASHER QUAND MÊME
+UNKNOWN PLAYER
+= LECTEUR INCONNU
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop ne connaît pas ce lecteur de la famille {0} : il peut s'agir d'un autre modèle qui lui ressemble seulement. Ce firmware risque de ne pas démarrer dessus. La sauvegarde est faite d'abord, et le mode téléchargement devrait pouvoir le récupérer.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Le dossier .rockbox est caché : activez l'affichage des fichiers cachés dans votre gestionnaire de fichiers pour le voir.
 stock firmware copied to the card: {0}

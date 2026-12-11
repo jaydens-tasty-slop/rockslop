@@ -83,6 +83,20 @@ OR
 = ELLER
 hold DOWN and tap RESET
 = hold DOWN nede og tryk på RESET
+WHICH ONE?
+= HVILKEN?
+HOLD LEFT
+= HOLD LEFT
+left of the round pad
+= til venstre for den runde pad
+HOLD RIGHT
+= HOLD RIGHT
+right of the round pad
+= til højre for den runde pad
+unplugged: slide the power switch off
+= frakoblet: skub strømkontakten til slukket
+unplug it and try again: release only once it links
+= tag stikket ud og prøv igen: slip først, når den er forbundet
 STAND BY
 = STAND BY
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = AFVIST
 BUILD
 = BUILD
+MODEL
+= MODEL
+{0}: not in this release
+= {0}: ikke i denne udgave
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Flash den kun, hvis du er sikker på, at den stammer fra en {0}.
 FLASH ANYWAY
 = FLASH ALLIGEVEL
+UNKNOWN PLAYER
+= UKENDT AFSPILLER
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= rockslop kender ikke denne afspiller i {0}-familien: det kan være en anden model, der bare ligner. Denne firmware starter måske ikke på den. Sikkerhedskopien tages først, og download-tilstand burde stadig kunne bringe den tilbage.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Mappen .rockbox er skjult: slå skjulte filer til i din filhåndtering for at se den.
 stock firmware copied to the card: {0}

@@ -20,6 +20,8 @@ pub enum Feature {
     Power,
     Down,
     Up,
+    Left,
+    Right,
     Select,
     Screen,
     Speaker,
@@ -296,12 +298,16 @@ impl Player {
         }
         anchors.push(Anchor { feature: Feature::Down, pos: down, normal: Vec3::Z });
         anchors.push(Anchor { feature: Feature::Up, pos: up, normal: Vec3::Z });
+        anchors.push(Anchor { feature: Feature::Left, pos: wc + vec3(-gr, 0.0, 0.0), normal: Vec3::Z });
+        anchors.push(Anchor { feature: Feature::Right, pos: wc + vec3(gr, 0.0, 0.0), normal: Vec3::Z });
         anchors.push(Anchor { feature: Feature::Select, pos: wc, normal: Vec3::Z });
         anchors.push(Anchor { feature: Feature::Screen, pos: lcd_center + vec3(lcd_size.x * 0.5, lcd_size.y * 0.3, 0.0), normal: Vec3::Z });
         // quarter-arc segments of the ring: the D-pad zones (for highlights)
         let quarter = |a: f32| arc(wc, wheel_r - 0.14, a - 0.55, a + 0.55, 14);
         polys.push(Poly { pts: quarter(-FRAC_PI_2), closed: false, part: Part::Button(Feature::Down) });
         polys.push(Poly { pts: quarter(FRAC_PI_2), closed: false, part: Part::Button(Feature::Up) });
+        polys.push(Poly { pts: quarter(PI), closed: false, part: Part::Button(Feature::Left) });
+        polys.push(Poly { pts: quarter(0.0), closed: false, part: Part::Button(Feature::Right) });
 
         // --- bottom edge ports
         let yb = -hh - 0.004;

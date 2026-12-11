@@ -7,6 +7,13 @@ A completely normal [Rockbox](https://www.rockbox.org) flasher. It installs
 Rockbox on two cheap MP3 players, and puts them back to stock:
 
 - **YP3**: SmartLink SL6801, 2 MiB SPI NOR, 128x160 LCD, firmware `yp3_*`.
+  It comes as several models that look the same on USB: the YP3 (click
+  wheel, reset button), the YP3-S and the YP3-A (round pad, power slide
+  switch). rockslop tells them apart by their stock firmware (and the
+  device record in their settings sector), shows the model, and only
+  flashes a release onto the models it lists. A YP3-family player whose
+  firmware rockslop has never seen gets a big warning; you can still go
+  ahead (`--any-board` in the CLI).
 - **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR.
 
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
@@ -96,6 +103,8 @@ power button about 7 seconds restarts the player.
 | player | how |
 |---|---|
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
+| YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
+| YP3-A | the same, holding **Right**. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.
@@ -245,6 +254,7 @@ A package is a plain `.tar.xz`:
 
 ```
 MANIFEST              format=2, target=yp3|ts17, version, built, title,
+                      boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       expect=OFFSET SIZE SHA256  (flash that must already match)
 SHA256SUMS            sha256sum format, one line per file below
 flash/0x0000e000.bin  an image, written at the offset in its name
@@ -253,7 +263,10 @@ card/.rockbox/...     copied to the root of the SD card
 
 `format` is the layout version: rockslop refuses a package in a format it
 doesn't read, and says whether rockslop or the package needs updating. A
-package is only flashed onto the player its `target` names. YP3 packages
+package is only flashed onto the player its `target` names, and only onto
+the models its `boards` line lists (`--boards` in mkpkg.py; a package
+without the line runs on the target's first model alone, so the YP3
+packages from before the YP3-S and YP3-A stay off them). YP3 packages
 may still be format 1. A TS17 package must be format 2: one image,
 `flash/0x00015000.bin`, which is Rockbox without the rescue stub. The stub
 comes from rockslop itself, never from a package.

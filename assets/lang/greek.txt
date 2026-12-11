@@ -83,6 +83,20 @@ OR
 = Η
 hold DOWN and tap RESET
 = κράτα DOWN και πάτα RESET
+WHICH ONE?
+= ΠΟΙΟ ΕΙΝΑΙ;
+HOLD LEFT
+= ΚΡΑΤΑ LEFT
+left of the round pad
+= αριστερά από το στρογγυλό pad
+HOLD RIGHT
+= ΚΡΑΤΑ RIGHT
+right of the round pad
+= δεξιά από το στρογγυλό pad
+unplugged: slide the power switch off
+= αποσυνδεδεμένο: γλίστρησε τον διακόπτη ρεύματος στο off
+unplug it and try again: release only once it links
+= αποσύνδεσέ το και ξαναδοκίμασε: άφησε μόνο όταν συνδεθεί
 STAND BY
 = ΠΕΡΙΜΕΝΕ
 it reboots into download mode
@@ -133,6 +147,10 @@ REJECTED
 = ΑΠΟΡΡΙΦΘΗΚΕ
 BUILD
 = ΕΚΔΟΣΗ
+MODEL
+= ΜΟΝΤΕΛΟ
+{0}: not in this release
+= {0}: δεν υπάρχει σε αυτή την έκδοση
 FLASH
 = FLASH
 CARD
@@ -610,6 +628,10 @@ Flash it only if you're sure it came from a {0}.
 = Κάνε flash μόνο αν είσαι σίγουρος ότι προέρχεται από {0}.
 FLASH ANYWAY
 = FLASH ΟΠΩΣΔΗΠΟΤΕ
+UNKNOWN PLAYER
+= ΑΓΝΩΣΤΗ ΣΥΣΚΕΥΗ
+rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.
+= Το rockslop δεν αναγνωρίζει αυτή τη συσκευή της οικογένειας {0}: ίσως είναι άλλο μοντέλο που απλώς μοιάζει. Αυτό το firmware μπορεί να μην ξεκινήσει σε αυτήν. Πρώτα παίρνεται το αντίγραφο ασφαλείας και η λειτουργία λήψης θα πρέπει να την επαναφέρει.
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.
 = Ο φάκελος .rockbox είναι κρυφός: ενεργοποίησε την εμφάνιση κρυφών αρχείων στον διαχειριστή αρχείων σου για να τον δεις.
 stock firmware copied to the card: {0}

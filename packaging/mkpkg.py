@@ -51,6 +51,8 @@ HERE = Path(__file__).resolve().parent
 # The package layout's version (rockslop's pkg::FORMAT): bump both together
 # when a flasher that ignored a change would do the wrong thing.
 FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
+# the boards of each target (rockslop's device::board), for --boards
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
 YP3_CODECS = 0xE0000                # XIP_CODEC_AREA_START - 0xC00000
@@ -174,6 +176,8 @@ def main():
     p.add_argument("--codecs")
     p.add_argument("--placer")
     p.add_argument("--target", choices=("yp3", "ts17"))
+    p.add_argument("--boards", help="the player models it runs on, comma-separated (yp3,yp3-s,yp3-a); "
+                   "without it, rockslop takes the target's first board alone")
     p.add_argument("--flash", action="append", help="OFFSET:FILE")
     p.add_argument("--expect", action="append", help="OFFSET:SIZE:FILE (hash that range of FILE)")
     a = p.parse_args()
@@ -222,6 +226,11 @@ def main():
     manifest = [f"format={FORMAT}", f"target={target}", f"version={a.version}", f"built={built}"]
     if a.title:
         manifest.append(f"title={a.title}")
+    if a.boards:
+        boards = [b.strip() for b in a.boards.split(",") if b.strip()]
+        if not boards or any(b not in BOARDS.get(target, ()) for b in boards):
+            sys.exit(f"--boards {a.boards}: {target} boards are {', '.join(BOARDS.get(target, ()))}")
+        manifest.append("boards=" + ",".join(boards))
     manifest += [f"expect=0x{off:x} 0x{n:x} {h}" for off, n, h in expect]
     sums = [f"{sha(data)}  flash/0x{off:08x}.bin" for off, data in segs]
     for rel, full in card:
