@@ -20,6 +20,14 @@ Rockbox on two cheap MP3 players, and puts them back to stock:
   (`xlx_..._TS17_...` / `xlx_TS28`), and by Rockbox's USB id once it runs
   Rockbox, and takes the matching release (`rockbox-ts28-*`).
 
+Touch players (the TS28 first) ship two builds in each release:
+**enhanced** (our gestures and themes; the default) and **vanilla**
+(Rockbox's own touch controls and themes). rockslop offers the choice on
+the payload panel (`--vanilla` / `--enhanced` in the CLI) and remembers it.
+Switching is an ordinary flash: the firmware is rewritten, and on the card
+only stale plugins and codecs are removed, so settings, themes and
+playlists stay.
+
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
 one. Both are single native binaries for Linux and Windows (x86-64 and
 arm64) and macOS (universal).
@@ -260,6 +268,7 @@ A package is a plain `.tar.xz`:
 ```
 MANIFEST              format=2, target=yp3|ts17|ts28, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
+                      flavour=enhanced|vanilla  (a touch player's build),
                       expect=OFFSET SIZE SHA256  (flash that must already match)
 SHA256SUMS            sha256sum format, one line per file below
 flash/0x0000e000.bin  an image, written at the offset in its name
@@ -283,7 +292,8 @@ and gives reproducible output under `SOURCE_DATE_EPOCH`:
 packaging/mkpkg.py yp3 --elf rockbox.elf \
     --codecs codecs.flash --card CARD --version 4.0-yp3 -o rockbox-yp3-4.0.tar.xz
 packaging/mkpkg.py ts17 --bin rockbox.bin --card CARD --version 4.0-ts17 -o rockbox-ts17-4.0.tar.xz
-packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 -o rockbox-ts28-4.0.tar.xz
+packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 --flavour enhanced \
+    -o rockbox-ts28-enhanced-4.0.tar.xz      # and --flavour vanilla: rockbox-ts28-vanilla-4.0.tar.xz
 packaging/mkpkg.py --help
 ```
 

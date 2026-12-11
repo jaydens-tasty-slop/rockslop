@@ -157,6 +157,16 @@ MODEL
 = MODELL
 {0}: not in this release
 = {0}: inte i den här utgåvan
+FLAVOUR
+= VARIANT
+ENHANCED
+= FÖRBÄTTRAD
+our gestures and themes, made for this touchscreen
+= våra gester och teman, gjorda för den här pekskärmen
+VANILLA
+= STANDARD
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockboxs egna touchkontroller och teman, som projektet levererar dem
 FLASH
 = FLASH
 CARD

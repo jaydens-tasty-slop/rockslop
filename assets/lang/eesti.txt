@@ -157,6 +157,16 @@ MODEL
 = MUDEL
 {0}: not in this release
 = {0}: pole selles väljaandes
+FLAVOUR
+= VARIANT
+ENHANCED
+= TÄIUSTATUD
+our gestures and themes, made for this touchscreen
+= meie liigutused ja teemad, tehtud sellele puuteekraanile
+VANILLA
+= STANDARDNE
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockboxi enda puutejuhtimine ja teemad, nagu projekt neid välja annab
 FLASH
 = FLASH
 CARD

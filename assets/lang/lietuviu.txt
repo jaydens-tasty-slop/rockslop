@@ -157,6 +157,16 @@ MODEL
 = MODELIS
 {0}: not in this release
 = {0}: nėra šiame leidime
+FLAVOUR
+= VARIANTAS
+ENHANCED
+= PAGERINTAS
+our gestures and themes, made for this touchscreen
+= mūsų gestai ir temos, sukurti šiam jutikliniam ekranui
+VANILLA
+= STANDARTINIS
+Rockbox's own touch controls and themes, as upstream ships them
+= paties Rockbox jutiklinis valdymas ir temos, kaip jas pateikia projektas
 FLASH
 = FLASH
 CARD

@@ -157,6 +157,16 @@ MODEL
 = MODELIS
 {0}: not in this release
 = {0}: nav šajā laidienā
+FLAVOUR
+= VARIANTS
+ENHANCED
+= UZLABOTS
+our gestures and themes, made for this touchscreen
+= mūsu žesti un tēmas, veidotas šim skārienekrānam
+VANILLA
+= STANDARTA
+Rockbox's own touch controls and themes, as upstream ships them
+= paša Rockbox skārienvadība un tēmas, kādas tās piegādā projekts
 FLASH
 = FLASH
 CARD

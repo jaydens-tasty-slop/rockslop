@@ -157,6 +157,16 @@ MODEL
 = МОДЕЛ
 {0}: not in this release
 = {0}: не е в това издание
+FLAVOUR
+= ВАРИАНТ
+ENHANCED
+= ПОДОБРЕН
+our gestures and themes, made for this touchscreen
+= нашите жестове и теми, за този сензорен екран
+VANILLA
+= СТАНДАРТЕН
+Rockbox's own touch controls and themes, as upstream ships them
+= сензорното управление и темите на Rockbox, както ги издава проектът
 FLASH
 = ФЛАШ
 CARD

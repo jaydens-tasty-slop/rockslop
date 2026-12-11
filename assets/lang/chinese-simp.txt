@@ -157,6 +157,16 @@ MODEL
 = 型号
 {0}: not in this release
 = {0}：不在此版本中
+FLAVOUR
+= 变体
+ENHANCED
+= 增强版
+our gestures and themes, made for this touchscreen
+= 我们的手势和主题，专为此触摸屏打造
+VANILLA
+= 原版
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox 官方的触控操作和主题，与上游发布的一致
 FLASH
 = 闪存
 CARD

@@ -21,7 +21,7 @@ use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
 use rockslop::device::{real::Real, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
 use rockslop::pkg::Package;
-use rockslop::releases::{self, Asset, List, Release};
+use rockslop::releases::{self, Asset, Flavour, List, Release};
 use std::f32::consts::{PI, TAU};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -399,6 +399,8 @@ pub struct App {
     /// whose download-mode steps the link screen shows (the YP3 family's
     /// boards each have their own key)
     link_board: Board,
+    /// a touch player's build, per package target (remembered)
+    flavours: std::collections::HashMap<&'static str, Flavour>,
     /// the user read the warning for a player rockslop doesn't know, and
     /// flashes it anyway
     any_board: bool,
@@ -564,6 +566,7 @@ impl App {
             copied: -10.0,
             board: None,
             link_board,
+            flavours: Board::ALL.iter().map(|b| (b.target(), releases::chosen_flavour(b.target()))).collect(),
             any_board: false,
             to_stock: false,
             clippy: Clippy::new(),
@@ -1642,7 +1645,7 @@ impl App {
     fn load_release(&mut self, rel: Release, asset: Asset) {
         self.drop_pkg();
         let kind = self.kind();
-        let latest = matches!(&self.rels, Rels::Ready(l) if l.latest(self.target()).is_some_and(|(r, _)| r.id == rel.id));
+        let latest = matches!(&self.rels, Rels::Ready(l) if l.latest(self.target(), self.flavour()).is_some_and(|(r, _)| r.id == rel.id));
         let stop = Arc::new(AtomicBool::new(false));
         self.fetch_stop = stop.clone();
         let (tx, rx) = channel();
@@ -1731,12 +1734,32 @@ impl App {
         }
     }
 
+    /// The build picked for this target, of a touch player's two.
+    fn flavour(&self) -> Flavour {
+        self.flavours.get(self.target()).copied().unwrap_or_default()
+    }
+
     /// The model changed (picked, or found by the probe): a release of the
     /// other model's goes, and this one's latest comes instead.
     fn retarget(&mut self) {
         let t = self.target();
-        if !self.manual && self.pkg.as_ref().and_then(|p| p.from.as_ref()).is_some_and(|f| !rockslop::releases::is_for(&f.asset.name, t)) {
+        if !self.manual && self.pkg.as_ref().and_then(|p| p.from.as_ref()).is_some_and(|f| !releases::is_for(&f.asset.name, t)) {
             self.drop_pkg();
+        }
+    }
+
+    /// The user picked a touch player's other build: remembered, and this
+    /// release's package of it fetched instead.
+    fn pick_flavour(&mut self, f: Flavour) {
+        let t = self.target();
+        if !self.opts.demo {
+            releases::choose_flavour(t, f);
+        }
+        self.flavours.insert(t, f);
+        if let Some(from) = self.pkg.as_ref().and_then(|p| p.from.clone()) {
+            if let Some(a) = from.rel.asset(t, f).cloned() {
+                self.load_release(from.rel, a);
+            }
         }
     }
 
@@ -1803,7 +1826,7 @@ impl App {
             return;
         }
         let Rels::Ready(l) = &self.rels else { return };
-        if let Some((r, a)) = l.latest(self.target()) {
+        if let Some((r, a)) = l.latest(self.target(), self.flavour()) {
             let (r, a) = (r.clone(), a.clone());
             self.load_release(r, a);
         }
@@ -3437,6 +3460,7 @@ impl App {
         let mut unknown_board = false;
         let mut retry_list = false;
         let mut retry_pkg = false;
+        let mut flavour_pick = None;
         let mut chip_at = None;
         match &self.pkg {
             _ if self.to_stock => (pick, anyway) = self.stock_panel(inner, st),
@@ -3490,6 +3514,35 @@ impl App {
                     }
                 }
                 y += 26.0;
+                // a touch player's two builds: which one (enhanced unless
+                // the user said otherwise)
+                let target = self.target();
+                if p.from.as_ref().is_some_and(|f| f.rel.flavours(target)) {
+                    y += 6.0;
+                    let cur = self.flavour();
+                    text::draw_fit(&self.g, Face::Mono, tr("FLAVOUR"), vec2(inner.x, y), 11.0, pal::alpha(pal::DIM, a), Align::Left, kw - 8.0);
+                    let x0 = inner.x + kw - 10.0;
+                    let bw = (inner.x + inner.w - x0 - 8.0) / 2.0;
+                    let mut lines = 0;
+                    for (k, f) in Flavour::ALL.into_iter().enumerate() {
+                        let (label, what) = match f {
+                            Flavour::Enhanced => (tr("ENHANCED"), tr("our gestures and themes, made for this touchscreen")),
+                            Flavour::Vanilla => (tr("VANILLA"), tr("Rockbox's own touch controls and themes, as upstream ships them")),
+                        };
+                        let r = Rect::new(x0 + k as f32 * (bw + 8.0), y - 18.0, bw, 28.0);
+                        let tone = if f == cur { Tone::Primary } else { Tone::Secondary };
+                        if ui::button(&mut self.ui, &self.g, r, label, tone, a, true) && f != cur {
+                            flavour_pick = Some(f);
+                        }
+                        let w = ui::wrap(&self.g, Face::Mono, what, 10.0, bw - 6.0);
+                        for (n, l) in w.iter().take(3).enumerate() {
+                            let c = if f == cur { pal::ICE } else { pal::DIM };
+                            text::draw(&self.g, Face::Mono, l, vec2(r.x + 3.0, r.y + r.h + 14.0 + n as f32 * 12.0), 10.0, pal::alpha(c, a), Align::Left);
+                        }
+                        lines = lines.max(w.len().min(3));
+                    }
+                    y += 18.0 + lines as f32 * 12.0 + 16.0;
+                }
                 match &p.state {
                     PkgState::Fetching(n, of) => {
                         let f = *n as f32 / (*of).max(1) as f32;
@@ -3663,6 +3716,9 @@ impl App {
         if retry_list {
             self.ask_releases();
         }
+        if let Some(f) = flavour_pick {
+            self.pick_flavour(f);
+        }
         if retry_pkg {
             if let Some(f) = self.pkg.as_ref().and_then(|p| p.from.clone()) {
                 self.load_release(f.rel, f.asset);
@@ -3821,7 +3877,7 @@ impl App {
         let target = self.target();
         let a = window(st, 0.3, 0.5);
         match &self.rels {
-            Rels::Ready(l) if l.latest(target).is_none() => {
+            Rels::Ready(l) if l.latest(target, self.flavour()).is_none() => {
                 let note = tf("no {0} release on GitHub yet: use a package file", &[&Board::from_id(target).map_or("?", Board::name)]);
                 (self.drop_zone(inner, st, Some((Lvl::Warn, note))), false)
             }
@@ -3858,8 +3914,9 @@ impl App {
             self.versions = None;
             return;
         };
-        let rows: Vec<(Release, Asset)> = l.for_target(target).map(|(r, a)| (r.clone(), a.clone())).collect();
-        let latest = l.latest(target).map(|(r, _)| r.id);
+        let flavour = self.flavour();
+        let rows: Vec<(Release, Asset)> = l.for_target(target, flavour).map(|(r, a)| (r.clone(), a.clone())).collect();
+        let latest = l.latest(target, flavour).map(|(r, _)| r.id);
         let cur = self.pkg.as_ref().and_then(|p| p.from.as_ref()).map(|f| f.rel.id);
         let Some(v) = &mut self.versions else { return };
         let cached = v.cached.get_or_insert_with(|| rows.iter().filter(|(r, a)| releases::cached(r, a).is_some()).map(|(r, _)| r.id).collect()).clone();
@@ -4720,7 +4777,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
-            assets: ["yp3", "ts17", "ts28"]
+            assets: ["yp3", "ts17", "ts28-enhanced", "ts28-vanilla"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })
                 .collect(),

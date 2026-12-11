@@ -157,6 +157,16 @@ MODEL
 = MODELO
 {0}: not in this release
 = {0}: wala sa release na ito
+FLAVOUR
+= URI
+ENHANCED
+= PINAHUSAY
+our gestures and themes, made for this touchscreen
+= ang aming mga galaw at theme, ginawa para sa touchscreen na ito
+VANILLA
+= STANDARD
+Rockbox's own touch controls and themes, as upstream ships them
+= ang sariling touch controls at theme ng Rockbox, gaya ng ipinapadala ng proyekto
 FLASH
 = FLASH
 CARD

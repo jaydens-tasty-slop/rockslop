@@ -157,6 +157,16 @@ MODEL
 = MODEL
 {0}: not in this release
 = {0}: bu sürümde yok
+FLAVOUR
+= VARYANT
+ENHANCED
+= GELİŞTİRİLMİŞ
+our gestures and themes, made for this touchscreen
+= bu dokunmatik ekran için yaptığımız hareketler ve temalar
+VANILLA
+= STANDART
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox'ın kendi dokunmatik denetimleri ve temaları, proje nasıl sunuyorsa öyle
 FLASH
 = FLASH
 CARD

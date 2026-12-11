@@ -157,6 +157,16 @@ MODEL
 = الطراز
 {0}: not in this release
 = {0}: غير متوفر في هذا الإصدار
+FLAVOUR
+= النسخة
+ENHANCED
+= محسّنة
+our gestures and themes, made for this touchscreen
+= إيماءاتنا وسماتنا، مصمّمة لهذه الشاشة اللمسية
+VANILLA
+= قياسية
+Rockbox's own touch controls and themes, as upstream ships them
+= عناصر لمس Rockbox وسماته كما يوزّعها المشروع الأصلي
 FLASH
 = فلاش
 CARD

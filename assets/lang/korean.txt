@@ -152,11 +152,21 @@ IMAGE
 REJECTED
 = 거부됨
 BUILD
-= 모델
+= 빌드
 MODEL
 = 모델
 {0}: not in this release
 = {0}: 이 릴리스에 없음
+FLAVOUR
+= 종류
+ENHANCED
+= 확장판
+our gestures and themes, made for this touchscreen
+= 이 터치스크린용 자체 제스처와 테마
+VANILLA
+= 표준판
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox 공식 터치 조작과 테마, 원본 그대로
 FLASH
 = 플래시
 CARD

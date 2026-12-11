@@ -157,6 +157,16 @@ MODEL
 = 型號
 {0}: not in this release
 = {0}：不在此版本中
+FLAVOUR
+= 變體
+ENHANCED
+= 加強版
+our gestures and themes, made for this touchscreen
+= 我們的手勢和主題，專為此觸控螢幕打造
+VANILLA
+= 原版
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox 官方的觸控操作和主題，與上游發佈的一致
 FLASH
 = 快閃
 CARD

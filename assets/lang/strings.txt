@@ -160,6 +160,15 @@ BUILD
 MODEL
 # {0} = a player model, or "YP3-S or YP3-A": this release doesn't run on it
 {0}: not in this release
+# touch players come in two builds; the user picks one (like ice cream: the
+# plain one, or one with extras)
+FLAVOUR
+# ours: extra touch gestures and themes
+ENHANCED
+our gestures and themes, made for this touchscreen
+# Rockbox as its project ships it
+VANILLA
+Rockbox's own touch controls and themes, as upstream ships them
 FLASH
 CARD
 # {0} = a number of files, {1} = a size such as "3.4 MiB"

@@ -157,6 +157,16 @@ MODEL
 = MALLI
 {0}: not in this release
 = {0}: ei tässä julkaisussa
+FLAVOUR
+= VARIANTTI
+ENHANCED
+= PARANNETTU
+our gestures and themes, made for this touchscreen
+= omat eleemme ja teemamme, tehty tälle kosketusnäytölle
+VANILLA
+= VAKIO
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockboxin omat kosketusohjaimet ja teemat sellaisina kuin projekti ne toimittaa
 FLASH
 = FLASH
 CARD

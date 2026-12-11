@@ -68,17 +68,84 @@ pub struct Release {
     pub assets: Vec<Asset>,
 }
 
-impl Release {
-    /// Its package for `target` (`yp3`, `ts17`).
-    pub fn asset(&self, target: &str) -> Option<&Asset> {
-        self.assets.iter().find(|a| is_for(&a.name, target))
+/// A touch player's two builds: ours (gestures, themes) or Rockbox's own.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Flavour {
+    #[default]
+    Enhanced,
+    Vanilla,
+}
+
+impl Flavour {
+    pub const ALL: [Flavour; 2] = [Flavour::Enhanced, Flavour::Vanilla];
+
+    /// As asset names and MANIFESTs (`flavour=`) spell it.
+    pub fn id(self) -> &'static str {
+        match self {
+            Flavour::Enhanced => "enhanced",
+            Flavour::Vanilla => "vanilla",
+        }
+    }
+
+    pub fn from_id(s: &str) -> Option<Flavour> {
+        Flavour::ALL.into_iter().find(|f| f.id() == s)
     }
 }
 
-/// `rockbox-<target>-<version>.tar.xz`: the target exactly (a variant
-/// would be `rockbox-yp3dev-...`), and not the `.sha256` beside it.
+impl Release {
+    /// Its package for `target` (`yp3`, `ts17`): of a touch player's two
+    /// builds the `flavour` one, else its only one.
+    pub fn asset(&self, target: &str, flavour: Flavour) -> Option<&Asset> {
+        let mut plain = None;
+        for a in &self.assets {
+            match package_for(&a.name, target) {
+                Some(Some(f)) if f == flavour => return Some(a),
+                Some(None) => plain = plain.or(Some(a)),
+                _ => {}
+            }
+        }
+        plain
+    }
+
+    /// Whether it has `target`'s two builds to choose from.
+    pub fn flavours(&self, target: &str) -> bool {
+        Flavour::ALL.iter().all(|&f| self.assets.iter().any(|a| package_for(&a.name, target) == Some(Some(f))))
+    }
+}
+
+/// `rockbox-<target>-<version>.tar.xz`, or a touch player's
+/// `rockbox-<target>-enhanced-<version>.tar.xz` (or `-vanilla-`): the target
+/// exactly (a variant would be `rockbox-yp3dev-...`), and not the `.sha256`
+/// beside it. Its flavour, if it is one of `target`'s packages.
+pub fn package_for(name: &str, target: &str) -> Option<Option<Flavour>> {
+    let rest = name.strip_prefix("rockbox-")?.strip_prefix(target)?.strip_prefix('-')?;
+    if !name.ends_with(".tar.xz") {
+        return None;
+    }
+    Some(Flavour::ALL.into_iter().find(|f| rest.strip_prefix(f.id()).is_some_and(|r| r.starts_with('-'))))
+}
+
 pub fn is_for(name: &str, target: &str) -> bool {
-    name.strip_prefix("rockbox-").and_then(|r| r.strip_prefix(target)).is_some_and(|r| r.starts_with('-')) && name.ends_with(".tar.xz")
+    package_for(name, target).is_some()
+}
+
+fn flavour_file(target: &str) -> PathBuf {
+    crate::device::backup::data_dir().join(format!("flavour-{target}"))
+}
+
+/// The build last picked for `target` on this computer (enhanced unless
+/// the user said otherwise).
+pub fn chosen_flavour(target: &str) -> Flavour {
+    std::fs::read_to_string(flavour_file(target)).ok().and_then(|s| Flavour::from_id(s.trim())).unwrap_or_default()
+}
+
+/// Remember the pick (best effort).
+pub fn choose_flavour(target: &str, f: Flavour) {
+    let p = flavour_file(target);
+    if let Some(d) = p.parent() {
+        let _ = std::fs::create_dir_all(d);
+    }
+    let _ = std::fs::write(p, format!("{}\n", f.id()));
 }
 
 #[derive(Clone, Debug, Default)]
@@ -90,21 +157,22 @@ pub struct List {
 }
 
 impl List {
-    /// The releases with a package for `target`, newest first.
-    pub fn for_target(&self, target: &str) -> impl Iterator<Item = (&Release, &Asset)> {
+    /// The releases with a package for `target` (the `flavour` build, of
+    /// two), newest first.
+    pub fn for_target(&self, target: &str, flavour: Flavour) -> impl Iterator<Item = (&Release, &Asset)> {
         let target = target.to_string();
-        self.releases.iter().filter_map(move |r| Some((r, r.asset(&target)?)))
+        self.releases.iter().filter_map(move |r| Some((r, r.asset(&target, flavour)?)))
     }
 
     /// The one to flash unless told otherwise: the newest that isn't a
     /// prerelease.
-    pub fn latest(&self, target: &str) -> Option<(&Release, &Asset)> {
-        self.for_target(target).find(|(r, _)| !r.prerelease)
+    pub fn latest(&self, target: &str, flavour: Flavour) -> Option<(&Release, &Asset)> {
+        self.for_target(target, flavour).find(|(r, _)| !r.prerelease)
     }
 
     /// The release tagged `tag`, with its package for `target`.
-    pub fn find(&self, target: &str, tag: &str) -> Option<(&Release, &Asset)> {
-        self.for_target(target).find(|(r, _)| r.tag == tag)
+    pub fn find(&self, target: &str, tag: &str, flavour: Flavour) -> Option<(&Release, &Asset)> {
+        self.for_target(target, flavour).find(|(r, _)| r.tag == tag)
     }
 }
 
@@ -368,6 +436,11 @@ mod tests {
         assert!(!is_for("rockbox-yp3dev-d0ca50f732-261121.tar.xz", "yp3"));
         assert!(!is_for("rockbox-yp3-d0ca50f732-261121.tar.xz", "ts17"));
         assert!(!is_for("yp3-assets-1.tar.xz", "yp3"));
+        // a touch player's two builds
+        assert_eq!(package_for("rockbox-ts28-enhanced-d0ca50f732-261121.tar.xz", "ts28"), Some(Some(Flavour::Enhanced)));
+        assert_eq!(package_for("rockbox-ts28-vanilla-d0ca50f732-261121.tar.xz", "ts28"), Some(Some(Flavour::Vanilla)));
+        assert_eq!(package_for("rockbox-ts28-d0ca50f732-261121.tar.xz", "ts28"), Some(None));
+        assert_eq!(package_for("rockbox-ts28-vanillax-1.tar.xz", "ts28"), Some(None), "a tag, not a flavour");
         assert!(safe_name("rockbox-yp3-d0ca50f732-261121.tar.xz"));
         assert!(!safe_name("../x.tar.xz") && !safe_name("a/b.tar.xz") && !safe_name(".hidden") && !safe_name("a\\b"));
     }
@@ -398,15 +471,31 @@ mod tests {
         ]"#;
         let l = List { releases: parse(body).unwrap(), stale: None };
         assert_eq!(l.releases.len(), 3);
-        let (r, a) = l.latest("yp3").unwrap();
+        let (r, a) = l.latest("yp3", Flavour::Enhanced).unwrap();
         assert_eq!((r.tag.as_str(), r.date.as_str(), a.size), ("d0ca50f732-261121", "2026-11-21", 34000000));
         assert_eq!(a.sha256.map(|s| hex(&s)).as_deref(), Some("47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af"));
         // the build inputs aren't firmware; an asset still uploading isn't there
-        assert_eq!(l.for_target("yp3").count(), 1);
+        assert_eq!(l.for_target("yp3", Flavour::Vanilla).count(), 1);
         assert_eq!(l.releases[2].date, "2026-11-19");
-        assert!(l.latest("ts17").is_none());
+        assert!(l.latest("ts17", Flavour::Enhanced).is_none());
         // hidden on GitHub, in the notes or the title: not there
-        assert!(l.find("yp3", "5555555555-261122").is_none() && l.find("yp3", "4444444444-261122").is_none());
+        assert!(l.find("yp3", "5555555555-261122", Flavour::Enhanced).is_none() && l.find("yp3", "4444444444-261122", Flavour::Enhanced).is_none());
         assert!(parse("{\"message\": \"Not Found\"}").is_err());
+    }
+
+    #[test]
+    fn flavours() {
+        let asset = |n: &str| Asset { name: n.into(), url: String::new(), size: 1, sha256: None };
+        let r = |tag: &str, names: &[&str]| Release { id: 1, tag: tag.into(), date: String::new(), prerelease: false, assets: names.iter().map(|n| asset(n)).collect() };
+        let both = r("2", &["rockbox-ts28-enhanced-2.tar.xz", "rockbox-ts28-vanilla-2.tar.xz", "rockbox-ts17-2.tar.xz"]);
+        assert!(both.flavours("ts28") && !both.flavours("ts17"));
+        assert_eq!(both.asset("ts28", Flavour::Vanilla).unwrap().name, "rockbox-ts28-vanilla-2.tar.xz");
+        assert_eq!(both.asset("ts28", Flavour::Enhanced).unwrap().name, "rockbox-ts28-enhanced-2.tar.xz");
+        // a button player's only build, whatever was picked
+        assert_eq!(both.asset("ts17", Flavour::Vanilla).unwrap().name, "rockbox-ts17-2.tar.xz");
+        // before the split: the one build
+        let one = r("1", &["rockbox-ts28-1.tar.xz"]);
+        assert_eq!(one.asset("ts28", Flavour::Vanilla).unwrap().name, "rockbox-ts28-1.tar.xz");
+        assert!(!one.flavours("ts28"));
     }
 }

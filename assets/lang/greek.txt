@@ -157,6 +157,16 @@ MODEL
 = ΜΟΝΤΕΛΟ
 {0}: not in this release
 = {0}: δεν υπάρχει σε αυτή την έκδοση
+FLAVOUR
+= ΠΑΡΑΛΛΑΓΗ
+ENHANCED
+= ΕΠΕΚΤΑΜΕΝΗ
+our gestures and themes, made for this touchscreen
+= οι δικές μας κινήσεις και θέματα, φτιαγμένα για αυτήν την οθόνη αφής
+VANILLA
+= ΤΥΠΙΚΗ
+Rockbox's own touch controls and themes, as upstream ships them
+= τα δικά του χειριστήρια αφής και θέματα του Rockbox, όπως τα διανέμει το έργο
 FLASH
 = FLASH
 CARD

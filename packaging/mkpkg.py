@@ -26,6 +26,9 @@ Usage (run from anywhere; paths are ordinary paths):
   TS28: the TS17's rules (same chip, layout and stub), its own target:
     mkpkg.py ts28 --bin rockbox.bin --card CARD --version V -o out.tar.xz
 
+  Touch players ship two builds per release, --flavour enhanced (ours) and
+  --flavour vanilla (Rockbox's own), as rockbox-<target>-<flavour>-<tag>.tar.xz.
+
     The image's first sector is the rescue stub, frozen for good: it must
     hash to TS17_RESCUE_SHA256, and is left out (rockslop carries its own
     copy and writes it once, where a player has none). The package holds
@@ -179,6 +182,9 @@ def main():
     p.add_argument("--codecs")
     p.add_argument("--placer")
     p.add_argument("--target", choices=("yp3", "ts17", "ts28"))
+    p.add_argument("--flavour", choices=("enhanced", "vanilla"),
+                   help="a touch player's build: ours (gestures, themes) or Rockbox's own; name the "
+                        "release asset rockbox-<target>-<flavour>-<tag>.tar.xz")
     p.add_argument("--boards", help="the player models it runs on, comma-separated (yp3,yp3-s,yp3-a); "
                    "without it, rockslop takes the target's first board alone")
     p.add_argument("--flash", action="append", help="OFFSET:FILE")
@@ -234,6 +240,8 @@ def main():
         if not boards or any(b not in BOARDS.get(target, ()) for b in boards):
             sys.exit(f"--boards {a.boards}: {target} boards are {', '.join(BOARDS.get(target, ()))}")
         manifest.append("boards=" + ",".join(boards))
+    if a.flavour:
+        manifest.append(f"flavour={a.flavour}")
     manifest += [f"expect=0x{off:x} 0x{n:x} {h}" for off, n, h in expect]
     sums = [f"{sha(data)}  flash/0x{off:08x}.bin" for off, data in segs]
     for rel, full in card:

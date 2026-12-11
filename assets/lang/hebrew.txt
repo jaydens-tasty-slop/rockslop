@@ -157,6 +157,16 @@ MODEL
 = דגם
 {0}: not in this release
 = {0}: לא בגרסה הזו
+FLAVOUR
+= וריאנט
+ENHANCED
+= משופרת
+our gestures and themes, made for this touchscreen
+= המחוות והערכות הנושא שלנו, שנוצרו למסך מגע זה
+VANILLA
+= רגילה
+Rockbox's own touch controls and themes, as upstream ships them
+= בקרות המגע וערכות הנושא של Rockbox עצמו, כפי שהפרויקט מפיץ אותן
 FLASH
 = פלאש
 CARD

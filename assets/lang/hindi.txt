@@ -157,6 +157,16 @@ MODEL
 = मॉडल
 {0}: not in this release
 = {0}: इस रिलीज़ में नहीं है
+FLAVOUR
+= प्रकार
+ENHANCED
+= उन्नत
+our gestures and themes, made for this touchscreen
+= हमारे जेस्चर और थीम, इस टचस्क्रीन के लिए बने
+VANILLA
+= मानक
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox के अपने टच नियंत्रण और थीम, जैसे प्रोजेक्ट भेजता है
 FLASH
 = फ़्लैश
 CARD

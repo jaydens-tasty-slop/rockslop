@@ -18,7 +18,10 @@
 //!   rockslop-cli backups [yp3|ts17|ts28]       list firmware backups
 //!   rockslop-cli card                          where Rockbox's USB disk is mounted
 //!
-//! A model's name (yp3-s, yp3-a) works where a player's does.
+//! A model's name (yp3-s, yp3-a) works where a player's does. Touch
+//! players have two builds in a release: --enhanced (ours: gestures,
+//! themes; the default) or --vanilla (Rockbox's own). The pick is
+//! remembered, and switching is an ordinary flash: settings stay.
 //!
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
@@ -42,6 +45,7 @@
 
 use rockslop::consent;
 use rockslop::device::board::Board;
+use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
 use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, Kind, Lvl, Mode, Phase};
 use rockslop::err;
@@ -58,6 +62,8 @@ struct Opts {
     no_backsies: bool,
     /// flash a player rockslop doesn't know (a lookalike, say)
     any_board: bool,
+    /// a touch player's build, if named (else the one picked last time)
+    flavour: Option<Flavour>,
 }
 
 fn usage() -> ExitCode {
@@ -66,7 +72,7 @@ fn usage() -> ExitCode {
          flash yp3|ts17|ts28 [VERSION] | releases [yp3|ts17|ts28] | fetch yp3|ts17|ts28 [VERSION] |\n       \
          sync PACKAGE | sync yp3|ts17|ts28 [VERSION] |\n       \
          restore yp3|ts17|ts28 [IMAGE] | backups [yp3|ts17|ts28] | card\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --version\n\
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --vanilla|--enhanced  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
         rockslop::ISSUES
@@ -98,7 +104,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, flavour: None };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -116,6 +122,10 @@ fn main() -> ExitCode {
             }
             "--any-board" => {
                 o.any_board = true;
+                args.remove(i);
+            }
+            "--vanilla" | "--enhanced" => {
+                o.flavour = Flavour::from_id(&args[i][2..]);
                 args.remove(i);
             }
             "--wait" if i + 1 < args.len() => {
@@ -145,12 +155,12 @@ fn main() -> ExitCode {
         // a player's name, unless there's a file by that name
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
-            fetch(target, args.get(2).map(String::as_str)).and_then(|p| flash(&o, &p))
+            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p))
         }
         Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1])),
         Some("sync") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
-            fetch(target, args.get(2).map(String::as_str)).and_then(|p| sync(&o, &p))
+            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
         }
         Some("sync") if args.len() == 2 => sync(&o, Path::new(&args[1])),
         Some("releases") if args.len() == 1 => releases(None),
@@ -159,7 +169,7 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         Some("fetch") if args.len() <= 3 => match target_arg(args.get(1)) {
-            Some(t) => fetch(t, args.get(2).map(String::as_str)).map(|p| println!("{}", p.display())),
+            Some(t) => fetch(t, args.get(2).map(String::as_str), o.flavour).map(|p| println!("{}", p.display())),
             None => return usage(),
         },
         Some("restore") => match kind_arg(args.get(1)) {
@@ -238,6 +248,9 @@ fn check(path: &Path) -> Result<Package, String> {
     );
     if let Some(v) = p.get("version") {
         println!("version  {v}");
+    }
+    if let Some(f) = p.get("flavour") {
+        println!("flavour  {f}");
     }
     println!("flash    {} bytes in {} image(s)", p.flash_bytes(), p.flash.len());
     println!("card     {} files, {} bytes", p.files.len(), p.card_bytes());
@@ -421,11 +434,20 @@ fn releases(target: Option<&str>) -> Result<(), String> {
     }
     let targets = target.map_or(vec!["yp3", "ts17", "ts28"], |t| vec![t]);
     let mut any = false;
-    for t in targets {
-        let latest = list.latest(t).map(|(r, _)| r.id);
-        for (r, a) in list.for_target(t) {
+    // a touch player's two builds: a line each
+    let pairs = targets.into_iter().flat_map(|t| Flavour::ALL.map(|f| (t, f)));
+    for (t, f) in pairs {
+        let latest = list.latest(t, f).map(|(r, _)| r.id);
+        for (r, a) in list.for_target(t, f) {
+            let two = r.flavours(t);
+            if f != Flavour::Enhanced && !two {
+                continue;
+            }
             any = true;
             let mut notes = Vec::new();
+            if two {
+                notes.push(f.id());
+            }
             if Some(r.id) == latest {
                 notes.push("latest");
             }
@@ -446,18 +468,29 @@ fn releases(target: Option<&str>) -> Result<(), String> {
 
 /// Release `version` (the latest without one) of `kind`'s package,
 /// downloaded unless it is here already.
-fn fetch(target: &str, version: Option<&str>) -> Result<PathBuf, String> {
+/// `flavour`: a touch player's build, if named (remembered then); else the
+/// one picked last time, enhanced at first.
+fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Result<PathBuf, String> {
     let name = target_name(target);
+    if let Some(f) = flavour {
+        rockslop::releases::choose_flavour(target, f);
+    }
+    let flavour = flavour.unwrap_or_else(|| rockslop::releases::chosen_flavour(target));
     let list = rockslop::releases::list()?;
     if let Some(e) = &list.stale {
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
     let found = match version {
-        Some(v) => list.find(target, v).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
-        None => list.latest(target).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
+        Some(v) => list.find(target, v, flavour).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
+        None => list.latest(target, flavour).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
     let (r, a) = found;
-    println!("{name} {}, {}", r.tag, r.date);
+    if r.flavours(target) {
+        let other = if flavour == Flavour::Enhanced { "--vanilla" } else { "--enhanced" };
+        println!("{name} {}, {}, the {} build (the other: {other})", r.tag, r.date, flavour.id());
+    } else {
+        println!("{name} {}, {}", r.tag, r.date);
+    }
     rockslop::log::line("FETCH", &format!("{} {} from {}", a.name, r.date, a.url));
     let mut bar = Bar::new();
     let stop = std::sync::atomic::AtomicBool::new(false);

@@ -157,6 +157,16 @@ MODEL
 = MODÈLE
 {0}: not in this release
 = {0} : absent de cette version
+FLAVOUR
+= VARIANTE
+ENHANCED
+= AMÉLIORÉE
+our gestures and themes, made for this touchscreen
+= nos gestes et thèmes, conçus pour cet écran tactile
+VANILLA
+= STANDARD
+Rockbox's own touch controls and themes, as upstream ships them
+= les commandes tactiles et thèmes propres à Rockbox, tels que le projet les livre
 FLASH
 = FLASH
 CARD

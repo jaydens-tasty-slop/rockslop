@@ -157,6 +157,16 @@ MODEL
 = MODÈLE
 {0}: not in this release
 = {0}: nén dins cisse sortîye-ci
+FLAVOUR
+= VARIANTE
+ENHANCED
+= ASSOTIÎ
+our gestures and themes, made for this touchscreen
+= nos jestes et tinmes, faits po cist waitroûle tactile
+VANILLA
+= STANDÅR
+Rockbox's own touch controls and themes, as upstream ships them
+= les controles tactiles et tinmes di Rockbox, come li projet les dene
 FLASH
 = FLASH
 CARD

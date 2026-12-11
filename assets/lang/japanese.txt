@@ -157,6 +157,16 @@ MODEL
 = 型番
 {0}: not in this release
 = {0}：このリリースでは非対応
+FLAVOUR
+= バリアント
+ENHANCED
+= 拡張版
+our gestures and themes, made for this touchscreen
+= 独自のジェスチャーとテーマ、このタッチ画面向け
+VANILLA
+= 標準版
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox 本家のタッチ操作とテーマ、配布元のまま
 FLASH
 = フラッシュ
 CARD

@@ -157,6 +157,16 @@ MODEL
 = EREDUA
 {0}: not in this release
 = {0}: ez dago bertsio honetan
+FLAVOUR
+= ALDAERA
+ENHANCED
+= HOBETUA
+our gestures and themes, made for this touchscreen
+= gure keinuak eta gaiak, ukipen-pantaila honetarako eginak
+VANILLA
+= STANDARD
+Rockbox's own touch controls and themes, as upstream ships them
+= Rockbox-en ukipen-kontrolak eta gaiak, jatorrizko proiektuak banatzen dituen bezala
 FLASH
 = FLASH
 CARD
