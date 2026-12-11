@@ -26,7 +26,14 @@ Touch players (the TS28 first) ship two builds in each release:
 the payload panel (`--vanilla` / `--enhanced` in the CLI) and remembers it.
 Switching is an ordinary flash: the firmware is rewritten, and on the card
 only stale plugins and codecs are removed, so settings, themes and
-playlists stay.
+playlists stay. One exception: vanilla can't load the enhanced themes, so
+a switch to it drops the theme settings its package names (`reset=`) from
+`config.cfg` (and Rockbox's pending `config.cfg.new`). A build that loads
+its settings again when USB lets go (`usb-reload=yes`) shows the new look
+at once; with an older one, restart the player before changing any
+setting, as the build running during the sync has the old ones in memory. rockslop
+notes the installed build in `.rockbox/rockslop.txt` on the card, so an
+upgrade of the same build keeps everything.
 
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
 one. Both are single native binaries for Linux and Windows (x86-64 and
@@ -269,6 +276,10 @@ A package is a plain `.tar.xz`:
 MANIFEST              format=2, target=yp3|ts17|ts28, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       flavour=enhanced|vanilla  (a touch player's build),
+                      reset=wps,sbs,...  (config.cfg settings dropped on a
+                                          switch from another build),
+                      usb-reload=yes  (the build loads its settings again
+                                       when USB lets go: no restart),
                       expect=OFFSET SIZE SHA256  (flash that must already match)
 SHA256SUMS            sha256sum format, one line per file below
 flash/0x0000e000.bin  an image, written at the offset in its name

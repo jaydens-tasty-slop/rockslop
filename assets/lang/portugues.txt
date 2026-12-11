@@ -167,6 +167,10 @@ VANILLA
 = PADRÃO
 Rockbox's own touch controls and themes, as upstream ships them
 = os controlos táteis e temas do próprio Rockbox, tal como o projeto os distribui
+THEME
+= TEMA
+reset: restart the player before changing any setting
+= reposto: reinicie antes de alterar qualquer definição
 FLASH
 = FLASH
 CARD

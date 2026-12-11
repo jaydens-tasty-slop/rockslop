@@ -156,6 +156,7 @@ async fn run(args: Vec<String>) {
         auto: has("--auto"),
         kind,
         board: arg(&args, "--board").and_then(|b| rockslop::device::board::Board::from_id(&b)),
+        flavour: arg(&args, "--flavour").and_then(|f| rockslop::releases::Flavour::from_id(&f)),
         package: arg(&args, "--package").map(Into::into),
         mouse,
         tips_now: has("--tips-now"),

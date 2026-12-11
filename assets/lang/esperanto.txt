@@ -167,6 +167,10 @@ VANILLA
 = STANDARDA
 Rockbox's own touch controls and themes, as upstream ships them
 = la propraj tuŝregiloj kaj etosoj de Rockbox, kiel la projekto liveras ilin
+THEME
+= ETOSO
+reset: restart the player before changing any setting
+= restarigita: restartigu antaŭ ol ŝanĝi agordon
 FLASH
 = FLASH
 CARD

@@ -187,6 +187,11 @@ pub struct Outcome {
     pub files: usize,
     pub bytes: u64,
     pub card: bool,
+    /// config.cfg settings dropped for a switch to another build
+    pub reset: usize,
+    /// and the build won't load them until it restarts: before any setting
+    /// changes, which would write the old ones back
+    pub restart: bool,
 }
 
 #[derive(Clone, Debug)]

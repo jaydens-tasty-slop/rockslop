@@ -167,6 +167,10 @@ VANILLA
 = רגילה
 Rockbox's own touch controls and themes, as upstream ships them
 = בקרות המגע וערכות הנושא של Rockbox עצמו, כפי שהפרויקט מפיץ אותן
+THEME
+= ערכת נושא
+reset: restart the player before changing any setting
+= אותחל: הפעל מחדש את הנגן לפני שינוי הגדרה
 FLASH
 = פלאש
 CARD

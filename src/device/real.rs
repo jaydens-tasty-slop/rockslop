@@ -669,9 +669,8 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
-        let (files, bytes) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
-        out.files = files;
-        out.bytes = bytes;
+        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
+        out.restart = out.reset > 0 && !pkg.usb_reload();
         out.card = true;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
@@ -685,10 +684,11 @@ impl Real {
         let t0 = Instant::now();
         let pkg = package_for(kind, path)?;
         let stock = self.stock.get(&kind).cloned().or_else(|| backup::stock_for(kind, None));
-        let (files, bytes) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
+        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
-        ev.send(Event::Done(Outcome { files, bytes, card: true, ..Default::default() }));
+        let restart = reset > 0 && !pkg.usb_reload();
+        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, restart, ..Default::default() }));
         Ok(())
     }
 
@@ -784,7 +784,8 @@ fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
 /// already, unchanged, stays as it is) and read what was written back;
 /// then put the stock backup there too, or take it from there when this
 /// computer has none.
-fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Result<(usize, u64), String> {
+/// Returns the files and bytes on the card, and the settings reset.
+fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Result<(usize, u64, usize), String> {
     ev.phase(Phase::Sync);
     ev.info("waiting for Rockbox's USB disk");
     let mut asked = false;
@@ -841,6 +842,19 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     if stale > 0 {
         ev.dim(format!("removed {stale} stale plugin/codec files"));
     }
+    // a switch to another build: what it can't use goes back to its default
+    let reset = match reset_settings(&card.mount, &pkg.reset(), pkg.get("flavour")) {
+        Ok(0) => 0,
+        Ok(n) => {
+            let what = pkg.get("flavour").map_or(String::new(), |f| format!(" for the {f} build"));
+            ev.ok(format!("reset {n} theme settings{what}: settings, playlists and the rest stay"));
+            n
+        }
+        Err(e) => {
+            ev.warn(format!("could not reset the theme settings ({e}): pick a theme in Settings > Theme Settings"));
+            0
+        }
+    };
     for dir in &pkg.dirs {
         let _ = std::fs::create_dir_all(card.mount.join(dir));
     }
@@ -920,12 +934,84 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
             ev.ok(format!("stock firmware found on the card: {}", b.path.display()));
         }
     }
+    if let Err(e) = write_record(&card.mount, |k| pkg.get(k)) {
+        ev.warn(format!("could not note the build on the card ({e}): the next switch resets the theme again"));
+    }
     ev.phase(Phase::Eject);
     match sdcard::eject(&card) {
         Ok(()) => ev.ok("card ejected"),
         Err(e) => ev.warn(format!("could not eject the card ({e}); eject it before unplugging")),
     }
-    Ok((sums.len() + same, total))
+    if reset > 0 && pkg.usb_reload() {
+        ev.ok("the player loads the reset theme when USB lets go");
+    } else if reset > 0 {
+        // the running build loaded the old settings before the card was
+        // touched, and writes them back when any setting changes
+        ev.warn("restart the player before changing any setting: that loads the reset theme");
+    }
+    Ok((sums.len() + same, total, reset))
+}
+
+/// The card's note of the package it was last set up from (Rockbox
+/// ignores it): which of a touch player's builds it has.
+const RECORD: &str = ".rockbox/rockslop.txt";
+
+fn write_record<'a>(mount: &Path, meta: impl Fn(&str) -> Option<&'a str>) -> std::io::Result<()> {
+    let mut s = String::from("# rockslop: the package this card was last set up from\n");
+    for k in ["target", "version", "flavour"] {
+        if let Some(v) = meta(k) {
+            s += &format!("{k}={v}\n");
+        }
+    }
+    let mut f = std::fs::File::create(mount.join(RECORD))?;
+    std::io::Write::write_all(&mut f, s.as_bytes())?;
+    sdcard::sync_file(&f)
+}
+
+/// A switch to a build that can't use the other's theme: the package's
+/// `reset=` names the config.cfg settings to drop, so Rockbox uses its
+/// defaults for them. Only on a switch (the card's note names another
+/// build, or none): an upgrade keeps every setting.
+fn reset_settings(mount: &Path, keys: &[String], flavour: Option<&str>) -> Result<usize, String> {
+    if keys.is_empty() {
+        return Ok(0);
+    }
+    let note = std::fs::read_to_string(mount.join(RECORD)).unwrap_or_default();
+    let had = note.lines().find_map(|l| l.strip_prefix("flavour="));
+    if had.is_some() && had == flavour {
+        return Ok(0);
+    }
+    // Rockbox writes changed settings to config.cfg.new, and the next
+    // boot renames that over config.cfg: both, then
+    let mut most = 0;
+    for name in [".rockbox/config.cfg", ".rockbox/config.cfg.new"] {
+        let p = mount.join(name);
+        let Ok(cfg) = std::fs::read(&p) else { continue };
+        let (kept, n) = drop_settings(&cfg, keys);
+        if n > 0 {
+            let mut f = std::fs::File::create(&p).map_err(|e| format!("{name}: {e}"))?;
+            std::io::Write::write_all(&mut f, &kept).map_err(|e| format!("{name}: {e}"))?;
+            sdcard::sync_file(&f).map_err(|e| format!("{name}: {e}"))?;
+        }
+        most = most.max(n);
+    }
+    Ok(most)
+}
+
+/// config.cfg without the lines that set `keys` (`name: value`, names
+/// matched as Rockbox does, case aside); every other byte as it was.
+fn drop_settings(cfg: &[u8], keys: &[String]) -> (Vec<u8>, usize) {
+    let mut n = 0;
+    let mut out = Vec::with_capacity(cfg.len());
+    for line in cfg.split_inclusive(|&b| b == b'\n') {
+        let name = line.iter().position(|&b| b == b':').map(|i| line[..i].trim_ascii());
+        if name.is_some_and(|k| keys.iter().any(|x| x.as_bytes().eq_ignore_ascii_case(k))) {
+            n += 1;
+        } else {
+            out.extend_from_slice(line);
+        }
+    }
+    (out, n)
 }
 
 type Chunks = Box<dyn FnMut(&[u8]) -> Result<(), String>>;
@@ -1057,6 +1143,56 @@ fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn settings_reset() {
+        let cfg = b"# .cfg file created by rockbox\r\nwps: /.rockbox/wps/Liquid Rock.wps\r\nvolume: -20\r\nUI Viewport : -\r\n# wps: kept, a comment\r\nicon tint: on\nlang: /.rockbox/langs/deutsch.lng";
+        let keys: Vec<String> = ["wps", "ui viewport", "icon tint"].map(String::from).to_vec();
+        let (kept, n) = drop_settings(cfg, &keys);
+        assert_eq!(n, 3);
+        assert_eq!(kept, b"# .cfg file created by rockbox\r\nvolume: -20\r\n# wps: kept, a comment\r\nlang: /.rockbox/langs/deutsch.lng");
+        assert_eq!(drop_settings(cfg, &[]).0, cfg);
+    }
+
+    /// A card switching builds and back, then upgraded: the theme settings
+    /// go only when it switches to the build that can't use them.
+    #[test]
+    fn settings_reset_on_switch_only() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-switch-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join(".rockbox")).unwrap();
+        let cfg = dir.join(".rockbox/config.cfg");
+        let themed = "wps: /.rockbox/wps/Rock You.wps\nvolume: -20\n";
+        let keys = vec!["wps".to_string()];
+        let set_up = |f: Option<&'static str>| write_record(&dir, move |k| if k == "flavour" { f } else { Some("x") }).unwrap();
+        std::fs::write(&cfg, themed).unwrap();
+        // no note (a card from before): reset
+        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        assert_eq!(std::fs::read_to_string(&cfg).unwrap(), "volume: -20\n");
+        set_up(Some("vanilla"));
+        // vanilla again (an upgrade): kept
+        std::fs::write(&cfg, themed).unwrap();
+        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 0);
+        assert_eq!(std::fs::read_to_string(&cfg).unwrap(), themed);
+        // enhanced has no list: kept
+        assert_eq!(reset_settings(&dir, &[], Some("enhanced")).unwrap(), 0);
+        set_up(Some("enhanced"));
+        // and back to vanilla: reset
+        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        // a setting changed since boot: Rockbox's config.cfg.new, which
+        // the next boot renames over config.cfg, is reset as well
+        set_up(Some("enhanced"));
+        let new = dir.join(".rockbox/config.cfg.new");
+        std::fs::write(&cfg, themed).unwrap();
+        std::fs::write(&new, "wps: /.rockbox/wps/Rock You.wps\nvolume: -12\n").unwrap();
+        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        assert_eq!(std::fs::read_to_string(&new).unwrap(), "volume: -12\n");
+        assert_eq!(std::fs::read_to_string(&cfg).unwrap(), "volume: -20\n");
+        // no config.cfg at all (a fresh card): nothing to do
+        std::fs::remove_file(&cfg).unwrap();
+        std::fs::remove_file(&new).unwrap();
+        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 0);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     /// Feeds `chunks` to a card file at `p` the way a sync does; says
     /// whether it wrote and how often `writing` ran.

@@ -167,6 +167,10 @@ VANILLA
 = VAKIO
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockboxin omat kosketusohjaimet ja teemat sellaisina kuin projekti ne toimittaa
+THEME
+= TEEMA
+reset: restart the player before changing any setting
+= nollattu: käynnistä soitin uudelleen ennen asetusten muuttamista
 FLASH
 = FLASH
 CARD

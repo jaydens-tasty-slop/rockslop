@@ -47,6 +47,8 @@ pub struct Opts {
     pub kind: Kind,
     /// the YP3 model whose steps to show first (the demo's `--board`)
     pub board: Option<Board>,
+    /// the touch build picked to start with (the demo's `--flavour`)
+    pub flavour: Option<Flavour>,
     pub package: Option<PathBuf>,
     /// a fixed pointer position (screenshots)
     pub mouse: Option<Vec2>,
@@ -504,6 +506,7 @@ fn mib(b: u64) -> String {
 
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
+        let flavours = Board::ALL.iter().map(|b| (b.target(), opts.flavour.unwrap_or_else(|| releases::chosen_flavour(b.target())))).collect();
         let link_board = opts.board.filter(|b| b.kind() == Kind::Yp3).unwrap_or(Board::Yp3);
         let lcd = render_target(128, 160);
         lcd.texture.set_filter(FilterMode::Nearest);
@@ -566,7 +569,7 @@ impl App {
             copied: -10.0,
             board: None,
             link_board,
-            flavours: Board::ALL.iter().map(|b| (b.target(), releases::chosen_flavour(b.target()))).collect(),
+            flavours,
             any_board: false,
             to_stock: false,
             clippy: Clippy::new(),
@@ -4568,11 +4571,12 @@ impl App {
             Align::Left,
             sz.x - x0 - 40.0,
         );
-        let r = Rect::new(x0, ty + 66.0, w, 186.0);
+        let o = self.job.outcome.clone().unwrap_or_default();
+        // a switch's reset theme, which wants a restart: one more row
+        let r = Rect::new(x0, ty + 66.0, w, if o.restart { 214.0 } else { 186.0 });
         let pa = window(st, 0.5, 0.5);
         ui::panel(r, pal::ACID, pa);
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 28.0), r.w - 44.0, tr("SESSION"), pal::ACID, pa, t);
-        let o = self.job.outcome.clone().unwrap_or_default();
         let el = self.job.ended.unwrap_or(t) - self.job.started;
         let mut rows: Vec<(&str, String)> = Vec::new();
         if let Some(b) = &o.backup {
@@ -4588,6 +4592,9 @@ impl App {
                     tr("not updated").to_string()
                 },
             ));
+            if o.restart {
+                rows.push((tr("THEME"), tr("reset: restart the player before changing any setting").to_string()));
+            }
         }
         rows.push((tr("TIME"), format!("{:02}:{:05.2}", (el / 60.0) as u32, el % 60.0)));
         let keys: Vec<&str> = rows.iter().map(|r| r.0).collect();

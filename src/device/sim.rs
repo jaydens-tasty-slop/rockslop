@@ -366,6 +366,19 @@ impl Sim {
             ev.send(Event::NeedCard(false));
             (out.files, out.bytes) = self.sync(kind, pkg.as_ref(), (sectors * sector_size) as u64, ev);
             out.card = true;
+            // the demo card had the other build: a switch to vanilla resets
+            // the theme
+            let vanilla = package.as_ref().is_some_and(|p| p.to_string_lossy().contains("-vanilla-"));
+            if vanilla || pkg.as_ref().is_some_and(|p| !p.reset().is_empty()) {
+                out.reset = 32;
+                out.restart = !pkg.as_ref().is_some_and(|p| p.usb_reload());
+                ev.ok("reset 32 theme settings for the vanilla build: settings, playlists and the rest stay");
+                if out.restart {
+                    ev.warn("restart the player before changing any setting: that loads the reset theme");
+                } else {
+                    ev.ok("the player loads the reset theme when USB lets go");
+                }
+            }
             out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin"));
         }
         ev.phase(Phase::Done);

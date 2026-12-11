@@ -167,6 +167,10 @@ VANILLA
 = STANDARDNÍ
 Rockbox's own touch controls and themes, as upstream ships them
 = dotykové ovládání a motivy samotného Rockboxu, jak je vydává projekt
+THEME
+= MOTIV
+reset: restart the player before changing any setting
+= obnoveno: před změnou nastavení restartuj přehrávač
 FLASH
 = FLASH
 CARD

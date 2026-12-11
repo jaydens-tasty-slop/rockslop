@@ -167,6 +167,10 @@ VANILLA
 = 原版
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockbox 官方的觸控操作和主題，與上游發佈的一致
+THEME
+= 主題
+reset: restart the player before changing any setting
+= 已重設：變更任何設定前請先重新啟動播放器
 FLASH
 = 快閃
 CARD

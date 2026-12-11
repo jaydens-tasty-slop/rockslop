@@ -167,6 +167,10 @@ VANILLA
 = STANDART
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockbox'ın kendi dokunmatik denetimleri ve temaları, proje nasıl sunuyorsa öyle
+THEME
+= TEMA
+reset: restart the player before changing any setting
+= sıfırlandı: ayar değiştirmeden önce yeniden başlat
 FLASH
 = FLASH
 CARD

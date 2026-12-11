@@ -167,6 +167,10 @@ VANILLA
 = STANDARD
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockboxs egna touchkontroller och teman, som projektet levererar dem
+THEME
+= TEMA
+reset: restart the player before changing any setting
+= återställt: starta om spelaren innan du ändrar inställningar
 FLASH
 = FLASH
 CARD

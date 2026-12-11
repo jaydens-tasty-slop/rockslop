@@ -252,6 +252,11 @@ fn check(path: &Path) -> Result<Package, String> {
     if let Some(f) = p.get("flavour") {
         println!("flavour  {f}");
     }
+    let reset = p.reset();
+    if !reset.is_empty() {
+        let when = if p.usb_reload() { "loaded when USB lets go" } else { "loaded at the next restart" };
+        println!("reset    {} settings, on a switch from another build ({when}): {}", reset.len(), reset.join(", "));
+    }
     println!("flash    {} bytes in {} image(s)", p.flash_bytes(), p.flash.len());
     println!("card     {} files, {} bytes", p.files.len(), p.card_bytes());
     println!("sha256   all members match SHA256SUMS");

@@ -28,6 +28,8 @@ Usage (run from anywhere; paths are ordinary paths):
 
   Touch players ship two builds per release, --flavour enhanced (ours) and
   --flavour vanilla (Rockbox's own), as rockbox-<target>-<flavour>-<tag>.tar.xz.
+  The vanilla one names the enhanced themes' settings with --reset: they are
+  dropped from config.cfg when a card switches to it.
 
     The image's first sector is the rescue stub, frozen for good: it must
     hash to TS17_RESCUE_SHA256, and is left out (rockslop carries its own
@@ -185,6 +187,12 @@ def main():
     p.add_argument("--flavour", choices=("enhanced", "vanilla"),
                    help="a touch player's build: ours (gestures, themes) or Rockbox's own; name the "
                         "release asset rockbox-<target>-<flavour>-<tag>.tar.xz")
+    p.add_argument("--reset", metavar="SETTINGS",
+                   help="config.cfg settings to drop when the card had another build (comma-separated, "
+                        "e.g. 'wps,sbs,ui viewport'): a vanilla build's list of the enhanced themes' settings")
+    p.add_argument("--usb-reload", action="store_true",
+                   help="the build loads its settings again when a USB session ends "
+                        "(HAVE_USB_SETTINGS_RELOAD): a --reset needs no restart")
     p.add_argument("--boards", help="the player models it runs on, comma-separated (yp3,yp3-s,yp3-a); "
                    "without it, rockslop takes the target's first board alone")
     p.add_argument("--flash", action="append", help="OFFSET:FILE")
@@ -242,6 +250,14 @@ def main():
         manifest.append("boards=" + ",".join(boards))
     if a.flavour:
         manifest.append(f"flavour={a.flavour}")
+    if a.reset:
+        keys = [k.strip() for k in a.reset.split(",") if k.strip()]
+        bad = [k for k in keys if any(c in k for c in ":=#\n")]
+        if not keys or bad:
+            sys.exit(f"--reset: config.cfg setting names, comma-separated (not {', '.join(bad) or 'empty'})")
+        manifest.append("reset=" + ",".join(keys))
+    if a.usb_reload:
+        manifest.append("usb-reload=yes")
     manifest += [f"expect=0x{off:x} 0x{n:x} {h}" for off, n, h in expect]
     sums = [f"{sha(data)}  flash/0x{off:08x}.bin" for off, data in segs]
     for rel, full in card:

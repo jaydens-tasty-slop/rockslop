@@ -169,6 +169,10 @@ our gestures and themes, made for this touchscreen
 # Rockbox as its project ships it
 VANILLA
 Rockbox's own touch controls and themes, as upstream ships them
+# done screen, after a switch to the other build: its theme settings were
+# reset, and only a restart loads them (changing a setting first undoes it)
+THEME
+reset: restart the player before changing any setting
 FLASH
 CARD
 # {0} = a number of files, {1} = a size such as "3.4 MiB"

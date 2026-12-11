@@ -167,6 +167,10 @@ VANILLA
 = 標準版
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockbox 本家のタッチ操作とテーマ、配布元のまま
+THEME
+= テーマ
+reset: restart the player before changing any setting
+= リセット済み：設定を変更する前に再起動してください
 FLASH
 = フラッシュ
 CARD

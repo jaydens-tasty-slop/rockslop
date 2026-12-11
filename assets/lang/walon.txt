@@ -167,6 +167,10 @@ VANILLA
 = STANDÅR
 Rockbox's own touch controls and themes, as upstream ships them
 = les controles tactiles et tinmes di Rockbox, come li projet les dene
+THEME
+= TINME
+reset: restart the player before changing any setting
+= rimetou a zero: rlancez l' aparey divant di candjî ene dene
 FLASH
 = FLASH
 CARD

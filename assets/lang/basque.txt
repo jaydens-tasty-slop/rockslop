@@ -167,6 +167,10 @@ VANILLA
 = STANDARD
 Rockbox's own touch controls and themes, as upstream ships them
 = Rockbox-en ukipen-kontrolak eta gaiak, jatorrizko proiektuak banatzen dituen bezala
+THEME
+= GAIA
+reset: restart the player before changing any setting
+= berrezarrita: berrabiarazi ezarpenak aldatu aurretik
 FLASH
 = FLASH
 CARD

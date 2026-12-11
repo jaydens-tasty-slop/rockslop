@@ -167,6 +167,10 @@ VANILLA
 = ΤΥΠΙΚΗ
 Rockbox's own touch controls and themes, as upstream ships them
 = τα δικά του χειριστήρια αφής και θέματα του Rockbox, όπως τα διανέμει το έργο
+THEME
+= ΘΕΜΑ
+reset: restart the player before changing any setting
+= επαναφορά: κάνε επανεκκίνηση πριν αλλάξεις ρύθμιση
 FLASH
 = FLASH
 CARD

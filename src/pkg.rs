@@ -294,6 +294,19 @@ impl Package {
         boards_of(self.get("boards"), self.get("target").unwrap_or(""))
     }
 
+    /// The config.cfg settings to drop when the card had another build of
+    /// this player (MANIFEST `reset=wps,sbs,ui viewport`): a touch player's
+    /// vanilla build can't load the enhanced one's themes.
+    pub fn reset(&self) -> Vec<String> {
+        self.get("reset").map(|v| v.split(',').map(str::trim).filter(|k| !k.is_empty()).map(String::from).collect()).unwrap_or_default()
+    }
+
+    /// The build loads its settings again when a USB session ends
+    /// (MANIFEST `usb-reload=yes`), so a reset needs no restart.
+    pub fn usb_reload(&self) -> bool {
+        self.get("usb-reload") == Some("yes")
+    }
+
     pub fn flash_bytes(&self) -> u64 {
         self.flash.iter().map(|s| s.size as u64).sum()
     }

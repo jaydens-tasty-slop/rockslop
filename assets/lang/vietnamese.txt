@@ -167,6 +167,10 @@ VANILLA
 = TIÊU CHUẨN
 Rockbox's own touch controls and themes, as upstream ships them
 = điều khiển cảm ứng và giao diện gốc của Rockbox, như dự án phát hành
+THEME
+= GIAO DIỆN
+reset: restart the player before changing any setting
+= đã đặt lại: khởi động lại máy trước khi đổi cài đặt
 FLASH
 = FLASH
 CARD
