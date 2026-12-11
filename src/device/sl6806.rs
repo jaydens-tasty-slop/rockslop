@@ -1,12 +1,20 @@
-//! SmartLink SL6806 players (YP4, M7, D30): what rockslop knows so far,
-//! from the yp4 port's measurements. Not wired in yet: flashing waits
-//! for the 6806 service payload.
+//! SmartLink SL6806 players (YP4, M7, D30), from the yp4 port's
+//! measurements (docs/yp4/README.md). Not wired in yet.
 //!
 //! The boot ROM's download mode (hold M while connecting USB) answers as
 //! 301a:2800 like the SL6801's, told apart by its serial
-//! (`yp3::SERIAL_SL6806`). Its WRITERAM erases and programs NOR sector
-//! `STAGE` as it goes, so nothing is staged before the whole flash has
-//! been read and kept, and `STAGE` is written back last.
+//! (`yp3::SERIAL_SL6806`). rockslop drives the flash with the ROM's own
+//! commands, and only five of them (`Op`): after INIT, its read, 4 KiB
+//! erase, 4 KiB program and CRC all work in both download modes. Nothing
+//! is staged in RAM: the ROM's WRITERAM programs NOR sector `STAGE` as it
+//! goes. The M-key mode is the ROM's, so a flash cut short is recovered
+//! by holding M while connecting again.
+
+use super::bot::{Bot, Data, Pipe};
+use super::usb::Link;
+use super::yp3::{PID_ROM, SERIAL_SL6806, VID};
+use crate::err;
+use std::time::Duration;
 
 pub const FLASH_SIZE: u32 = 4 << 20;
 pub const SECTOR: u32 = 4096;
@@ -16,6 +24,134 @@ pub const WRITABLE: (u32, u32) = (0x10000, 0x3fc000);
 /// The sector the ROM's WRITERAM programs: the gap between TONE and
 /// PSMP, outside every partition (blank in the YP4's stock).
 pub const STAGE: u32 = 0x3fb000;
+
+/// The ROM commands rockslop sends, and no others (smtlink_dump's
+/// encodings). yp4 found 04 hangs the ROM, 06 erases the whole chip, 0x83
+/// and up hang it, and WRITERAM (09) programs NOR: none can be expressed.
+#[derive(Clone, Copy, Debug)]
+enum Op {
+    Program = 2,
+    Erase4k = 3,
+    Read = 7,
+    Init = 0x81,
+    Crc = 0x82,
+}
+
+fn cdb(op: Op, len: u32, addr: u32) -> [u8; 16] {
+    let mut c = [0u8; 16];
+    c[0] = 0xc0;
+    c[1] = op as u8;
+    c[2..6].copy_from_slice(&len.to_le_bytes());
+    c[6..10].copy_from_slice(&addr.to_le_bytes());
+    c
+}
+
+/// The ROM's flash checksum: CRC-16, polynomial 0x1021, from 0xffff.
+pub fn crc16(d: &[u8]) -> u16 {
+    d.iter().fold(0xffffu16, |crc, &b| {
+        let mut t = (crc >> 8) ^ b as u16;
+        t ^= t >> 4;
+        (crc << 8) ^ t ^ (t << 5) ^ (t << 12)
+    })
+}
+
+/// What a sector needs to hold `new`: nothing, or erasing, then
+/// programming unless the new contents are blank.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Plan {
+    Same,
+    Rewrite { program: bool },
+}
+
+pub fn plan(old: &[u8], new: &[u8]) -> Plan {
+    if old == new {
+        Plan::Same
+    } else {
+        Plan::Rewrite { program: new.iter().any(|&b| b != 0xff) }
+    }
+}
+
+/// The SL6806 boot ROM in download mode.
+pub struct Rom {
+    bot: Bot,
+    ready: bool,
+}
+
+impl Rom {
+    /// Opens 301a:2800, and only an SL6806's: nothing is sent to another chip.
+    pub fn open() -> Result<Rom, String> {
+        let pipe = match Link::open(VID, PID_ROM) {
+            Ok(link) => Pipe::Usb(link),
+            #[cfg(windows)]
+            Err(_) if super::spt::reachable(VID, PID_ROM) => Pipe::Disk(super::spt::Disk::open(VID, PID_ROM)?),
+            Err(e) => return Err(e),
+        };
+        let mut bot = Bot::new(pipe, false, true);
+        bot.drain();
+        match bot.serial() {
+            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false }),
+            s => Err(err!(E280, "the player in download mode is not an SL6806 (serial {}): nothing was sent to it", s.unwrap_or_else(|| "unknown".into()))),
+        }
+    }
+
+    pub fn serial(&self) -> Option<String> {
+        self.bot.serial()
+    }
+
+    fn exec(&mut self, op: Op, len: u32, addr: u32, data: Data, timeout: Duration) -> Result<Vec<u8>, String> {
+        // the NOR is set up by INIT, before any other flash command: without
+        // it a program or CRC can wedge the ROM's USB until M+USB
+        if !self.ready {
+            self.bot.exec(&cdb(Op::Init, 2, 0), 16, Data::None, Duration::from_secs(2))?;
+            self.ready = true;
+        }
+        self.bot.exec(&cdb(op, len, addr), 16, data, timeout)
+    }
+
+    /// Up to a sector from `addr`.
+    pub fn read(&mut self, addr: u32, n: u32) -> Result<Vec<u8>, String> {
+        let n = n.min(SECTOR);
+        self.exec(Op::Read, n, addr, Data::In(n as usize), Duration::from_secs(2))
+    }
+
+    /// The whole flash, a sector at a time (~5 s).
+    pub fn read_all(&mut self, mut progress: impl FnMut(f32)) -> Result<Vec<u8>, String> {
+        let mut img = Vec::with_capacity(FLASH_SIZE as usize);
+        for a in (0..FLASH_SIZE).step_by(SECTOR as usize) {
+            img.extend(self.read(a, SECTOR)?);
+            progress((a + SECTOR) as f32 / FLASH_SIZE as f32);
+        }
+        Ok(img)
+    }
+
+    /// The ROM's CRC-16 of `n` bytes from `addr`.
+    pub fn crc(&mut self, addr: u32, n: u32) -> Result<u16, String> {
+        let d = self.exec(Op::Crc, n, addr, Data::In(2), Duration::from_secs(5))?;
+        Ok(u16::from_le_bytes([d[0], d[1]]))
+    }
+
+    /// One sector to `data`: left as it is if it holds it already, else
+    /// erased, programmed and checked by the ROM's CRC. Only inside
+    /// `WRITABLE`. Says whether it wrote.
+    pub fn write_sector(&mut self, addr: u32, data: &[u8]) -> Result<bool, String> {
+        if data.len() != SECTOR as usize || addr % SECTOR != 0 || addr < WRITABLE.0 || addr + SECTOR > WRITABLE.1 {
+            return Err(err!(E281, "refused a write of {} bytes at 0x{addr:06x}: outside 0x{:06x}..0x{:06x}", data.len(), WRITABLE.0, WRITABLE.1));
+        }
+        let old = self.read(addr, SECTOR)?;
+        let Plan::Rewrite { program } = plan(&old, data) else { return Ok(false) };
+        self.exec(Op::Erase4k, SECTOR, addr, Data::None, Duration::from_secs(3))?;
+        std::thread::sleep(Duration::from_millis(2));
+        if program {
+            self.exec(Op::Program, SECTOR, addr, Data::Out(data), Duration::from_secs(3))?;
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let (got, want) = (self.crc(addr, SECTOR)?, crc16(data));
+        if got != want {
+            return Err(err!(E282, "sector 0x{addr:06x} did not verify (CRC {got:04x}, expected {want:04x})"));
+        }
+        Ok(true)
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Part {
@@ -122,6 +258,19 @@ mod tests {
         // the staging sector is outside every partition
         assert!(parts.iter().all(|p| STAGE + SECTOR <= p.offset || STAGE >= p.offset + p.length));
         assert_eq!(boards(&image(0xb000, &YP4)), ["m7"]);
+    }
+
+    #[test]
+    fn rom_commands() {
+        // CRC-16/CCITT-FALSE's check value
+        assert_eq!(crc16(b"123456789"), 0x29b1);
+        assert_eq!(crc16(&[]), 0xffff);
+        assert_eq!(cdb(Op::Crc, 0x1000, 0x3f9000)[..10], [0xc0, 0x82, 0, 0x10, 0, 0, 0, 0x90, 0x3f, 0]);
+        assert_eq!(cdb(Op::Init, 2, 0)[..3], [0xc0, 0x81, 2]);
+        let (blank, data) = (vec![0xffu8; 4096], vec![0x5au8; 4096]);
+        assert_eq!(plan(&data, &data), Plan::Same);
+        assert_eq!(plan(&blank, &data), Plan::Rewrite { program: true });
+        assert_eq!(plan(&data, &blank), Plan::Rewrite { program: false });
     }
 
     #[test]

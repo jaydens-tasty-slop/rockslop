@@ -79,6 +79,9 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E266 | (Older rockslop.) TS17: the flash's model name was not a TS17's. rockslop now knows the TS28, and gives other models E158. | Update rockslop. |
 | E267 | An SL6806 player (YP4, M7, D30) in download mode: it has the YP3's USB id, and rockslop stops before writing anything. Nothing was written. | Update rockslop once it supports these players. |
 | E270 | Battery too low to flash. | Charge it, then retry. |
+| E280 | SL6806: the player in download mode is not an SL6806 (its USB serial says otherwise). Nothing was sent. | Check it is a YP4, M7 or D30 in download mode. |
+| E281 | SL6806: rockslop refused to write outside the Rockbox area (0x10000..0x3fc000). An internal check: nothing was written there. | Report it. |
+| E282 | SL6806: a sector did not verify after writing. | Connect it again holding M and flash again: the download mode is in the chip's ROM, so the player always comes back. |
 | E301 | The player's bootloader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match. |
 | E310 | YP3: a write to a protected sector was refused. | Should not happen. Report it. |
 | E311 | TS17: a write to a protected sector was refused. | Should not happen. Report it. |
