@@ -19,6 +19,7 @@ pub const VID: u16 = 0x10d6;
 pub const PID_ADFU: u16 = 0x10d6;
 pub const PID_STOCK: u16 = 0xb00b;
 pub const PID_ROCKBOX: u16 = 0x0002; // VID 0x1209
+pub const PID_ROCKBOX_TS28: u16 = 0x0003;
 
 pub const FLASH_SIZE: u32 = 0x40_0000;
 pub const SECTOR: u32 = 0x1000;
@@ -58,6 +59,17 @@ fn word(b: &[u8], o: u32) -> u32 {
 /// hardware, 2026-11-14). English: the GUI translates it (a key in
 /// strings.txt), the CLI prints it.
 pub const HELP: &str = "If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.";
+/// The same on the TS28: the stub's "Down" window holds its Vol+ key.
+pub const HELP_TS28: &str = "If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.";
+
+/// The rescue help for a package target's model.
+pub fn help(target: &str) -> &'static str {
+    if target == "ts28" {
+        HELP_TS28
+    } else {
+        HELP
+    }
+}
 
 /// The frozen stub, once its bytes match the pin (checked at startup).
 pub fn stub() -> Result<&'static [u8], String> {
@@ -118,7 +130,8 @@ pub const CPUID: u32 = 0x410F_C241;
 
 /// The model name in the flash's version block (NOR 0x1338, descrambled):
 /// "xlx_58209_TS17_01" on the TS17, "xlx_TS28" on the TS28, which has the
-/// same chip, boot chain and fw0_sys place, so nothing else tells them apart.
+/// same chip, boot chain and fw0_sys place, so nothing else tells them apart
+/// (device::board).
 pub fn model(head: &[u8]) -> Option<String> {
     let b = head.get(0x1338..0x1358)?;
     let b = &b[..b.iter().position(|&c| c == 0).unwrap_or(b.len())];
@@ -127,6 +140,11 @@ pub fn model(head: &[u8]) -> Option<String> {
 
 pub fn is_ts17(model: &str) -> bool {
     model.split('_').any(|w| w == "TS17")
+}
+
+/// "xlx_TS28": the whole text, or its end.
+pub fn is_ts28(model: &str) -> bool {
+    model == "xlx_TS28" || model.ends_with("_TS28")
 }
 
 const CMD_READRAM: u32 = 0x93;

@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX ?
 switch it off, then hold POWER ~4 s while connecting
 = distindez-l, puis tinez POWER ~4 s tot conectant
+HOLD VOL+
+= TINEZ VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= distindez-l, puis tinez VOL+ ~4 s tot conectant
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= distindez-l, puis tinez POWER (TS28: VOL+) ~4 s tot conectant
 LINK FAILED
 = LYÉN BERWETE
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Il a Rockbox dvins, don ç' n' est nén do firmware d' oridjine.
 Flash it only if you're sure it came from a {0}.
 = Ni flashîz-le ki si vos estoz seur k' il vént d' on {0}.
+also {0}
+= ossi {0}
 FLASH ANYWAY
 = FLASHER TOT PARÈY
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = C' est on flasheu. I flashe.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Si l' aparey ni s' enonde nén: tinoz l' boton Dizo del crou (ou l' boton d' aloumaedje), metoz l' USB et tinoz co 3 segondes a pô près. L' waitroûle dimeure noere; rockslop l' trovrè. Tni l' boton d' aloumaedje 7 segondes a pô près rlance l' aparey.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Si l' aparey ni s' enonde nén: tinoz l' boton Vol+ (li d' en haut, å costé droet), metoz l' USB et tinoz co 3 segondes a pô près. L' waitroûle dimeure noere; rockslop l' trovrè. Tni l' boton d' aloumaedje 7 segondes a pô près rlance l' aparey.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = ci paket TS17 la est dins on vî format ({0}) ki rockslop ni scrît pus: prindoz ene pus novele modêye
 new install: the rescue stub goes in first

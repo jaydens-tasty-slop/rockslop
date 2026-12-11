@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = sammuta, sitten pidä VIRTA ~4 s liittäessä
+HOLD VOL+
+= PIDÄ VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= sammuta, sitten pidä VOL+ ~4 s liittäessä
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= sammuta, sitten pidä VIRTA (TS28: VOL+) ~4 s liittäessä
 LINK FAILED
 = LINKKIVIRHE
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Siinä on Rockbox, joten se ei ole tehdasfirmware.
 Flash it only if you're sure it came from a {0}.
 = Flashaa se vain, jos olet varma, että se on peräisin laitteesta {0}.
+also {0}
+= myös {0}
 FLASH ANYWAY
 = FLASHAA SILTI
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Se on flashaaja. Se välkkyy.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Jos soitin ei käynnisty: pidä ristiohjaimen Alas-painiketta (tai virtapainiketta) pohjassa, kytke USB ja jatka painamista noin 3 sekuntia. Näyttö pysyy pimeänä; rockslop löytää sen. Virtapainikkeen pitäminen pohjassa noin 7 sekuntia käynnistää soittimen uudelleen.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Jos soitin ei käynnisty: pidä Vol+-painiketta (oikean sivun ylempi painike) pohjassa, kytke USB ja jatka painamista noin 3 sekuntia. Näyttö pysyy pimeänä; rockslop löytää sen. Virtapainikkeen pitäminen pohjassa noin 7 sekuntia käynnistää soittimen uudelleen.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = tämä TS17-paketti on vanhemmassa muodossa ({0}), jota rockslop ei enää flashaa: hae uudempi julkaisu
 new install: the rescue stub goes in first

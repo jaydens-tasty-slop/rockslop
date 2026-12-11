@@ -86,13 +86,14 @@ pub fn list(kind: Kind) -> Vec<Backup> {
 }
 
 /// A stock backup on this computer for one of `boards` (by its known stock
-/// firmware): the unit's own (`fingerprint`) if there is one.
+/// firmware, or its model text): the unit's own (`fingerprint`) if there is
+/// one.
 pub fn stock_of(kind: Kind, boards: &[Board], fingerprint: u32) -> Option<(Backup, Vec<u8>)> {
     let mut all = list(kind);
     all.sort_by_key(|b| b.fingerprint != fingerprint);
     all.into_iter().filter(|b| b.stock).find_map(|b| {
         let img = load(&b.path, kind.geometry().size as usize).ok()?;
-        known(kind, &img).is_some_and(|(x, _)| boards.contains(&x)).then_some((b, img))
+        super::board::of_image(kind, &img).is_some_and(|x| boards.contains(&x)).then_some((b, img))
     })
 }
 
@@ -115,8 +116,8 @@ pub fn find_same(kind: Kind, fingerprint: u32, image: &[u8]) -> Option<Backup> {
 
 /// Which unit an image is from: its per-unit sectors' CRC32.
 pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
-    let g = kind.geometry();
-    crc32(&img[g.unit.0 as usize..g.unit.1 as usize])
+    let (a, b) = super::board::unit_of(kind, img);
+    crc32(&img[a as usize..b as usize])
 }
 
 /// No Rockbox anywhere in it: raw, or (TS17) the firmware window as XIP

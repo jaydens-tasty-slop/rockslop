@@ -220,7 +220,7 @@ fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>), Strin
     };
     match get(&meta, "target") {
         None => return Err(err!(E115, "MANIFEST names no target")),
-        Some("ts17") if format < OLDEST_TS17 => {
+        Some("ts17" | "ts28") if format < OLDEST_TS17 => {
             return Err(err!(E117, "this TS17 package is in an older format ({format}) that rockslop no longer flashes: get a newer release"))
         }
         _ => {}
@@ -474,6 +474,8 @@ mod tests {
         // format 1 is fine for the YP3; a TS17 one carried its own stub
         assert!(parse_manifest("format=1\ntarget=yp3").is_ok());
         assert!(parse_manifest("format=1\ntarget=ts17").unwrap_err().starts_with("E117"));
+        assert!(parse_manifest("format=1\ntarget=ts28").unwrap_err().starts_with("E117"), "the TS28 has the TS17's rules");
+        assert!(parse_manifest("format=2\ntarget=ts28").is_ok());
     }
 
     #[test]

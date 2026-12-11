@@ -25,10 +25,12 @@ use std::time::Instant;
 
 const ROCKBOX_VID: u16 = 0x1209;
 
-fn ident(kind: Kind) -> (u16, u16, u16, u16) {
+/// VID, download-mode PID, stock PID, and Rockbox's PIDs (VID 0x1209:
+/// one per model where the models' builds differ).
+fn ident(kind: Kind) -> (u16, u16, u16, &'static [u16]) {
     match kind {
-        Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, yp3::PID_ROCKBOX),
-        Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, ts17::PID_ROCKBOX),
+        Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, &[yp3::PID_ROCKBOX]),
+        Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28]),
     }
 }
 
@@ -80,7 +82,7 @@ fn seen_now() -> Vec<Seen> {
                 Mode::Rom
             } else if v == vid && p == stock {
                 Mode::Stock
-            } else if v == ROCKBOX_VID && p == rb {
+            } else if v == ROCKBOX_VID && rb.contains(&p) {
                 Mode::Rockbox
             } else {
                 continue;
@@ -89,7 +91,12 @@ fn seen_now() -> Vec<Seen> {
             // kick it there): a disk the system keeps to itself (Windows'
             // and macOS's own storage driver) is no obstacle otherwise
             let opened = mode == Mode::Rom || (kind == Kind::Ts17 && mode == Mode::Stock);
-            let s = Seen { kind, mode, access: ok || !opened };
+            let board = match (mode, p) {
+                (Mode::Rockbox, ts17::PID_ROCKBOX) if kind == Kind::Ts17 => Some(board::Board::Ts17),
+                (Mode::Rockbox, ts17::PID_ROCKBOX_TS28) if kind == Kind::Ts17 => Some(board::Board::Ts28),
+                _ => None,
+            };
+            let s = Seen { kind, mode, access: ok || !opened, board };
             if !out.contains(&s) {
                 out.push(s);
             }
@@ -311,15 +318,9 @@ impl Real {
                     return Err(err!(E264, "NOR check failed: {}", fail("NOR", "no ACPT partition table at 0x1000".into())));
                 }
                 // the TS28 has the same chip and layout: only its model name differs
-                match ts17::model(&head) {
-                    Some(m) if ts17::is_ts17(&m) => {
-                        model_line(&board::Ident { kind: Kind::Ts17, boards: vec![board::Board::Ts17], why: format!("model {m}") }, ev)
-                    }
-                    m => {
-                        let v = format!("model {}, not a TS17", m.as_deref().unwrap_or("unnamed"));
-                        return Err(err!(E266, "NOR check failed: {}", fail("NOR", v)));
-                    }
-                }
+                // which model: the TS17, the TS28, or another (the flash
+                // refuses that unless the user goes ahead)
+                model_line(&board::lark(ts17::model(&head).as_deref()), ev);
                 // the firmware goes in fw0_sys: refuse a player whose table
                 // puts it anywhere else (another model, another layout)
                 match ts17::partition(&head[0x1000..], "fw0_sys") {
@@ -706,36 +707,30 @@ impl Real {
         ev.phase(Phase::Verify);
         let mut img = backup::load(image, g.size as usize)?;
         ev.ok(format!("{} loaded, checksum OK", image.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
-        let known = backup::known(kind, &img);
-        match known {
+        match backup::known(kind, &img) {
             Some((_, v)) => ev.ok(format!("known stock firmware: {v}")),
             None => ev.warn("rockslop does not recognise this firmware"),
         }
+        // the model the image comes from, if it tells
+        let from = board::of_image(kind, &img);
         let cur = self.dump(&mut d, ev)?;
         // the way back goes to this board's own firmware: another board's
         // stock may not even start on it
         let id = identify(kind, &cur);
         model_line(&id, ev);
         if id.boards.len() > 1 {
-            if let Some((b, _)) = known {
+            if let Some(b) = from {
                 ev.warn(format!("with Rockbox on it, the {} can't be told apart: this is the {} firmware", id.label(), b.name()));
             }
         }
-        if let Some((b, v)) = known.filter(|(b, _)| id.known() && !id.boards.contains(b)) {
+        if let Some(b) = from.filter(|b| id.known() && !id.boards.contains(b)) {
             // a stock backup here that is for this board, if any
             match backup::stock_of(kind, &id.boards, backup::fingerprint(kind, &cur)) {
                 Some((own, data)) => {
-                    ev.warn(format!("that image is the {} stock firmware: taking {} instead, this board's", b.name(), own.path.display()));
+                    ev.warn(format!("that image is the {}'s firmware: taking {} instead, this model's", b.name(), own.path.display()));
                     img = data;
                 }
-                None => {
-                    return Err(err!(
-                        E427,
-                        "this image is the {} stock firmware ({v}), and this player is the {}: nothing was written",
-                        b.name(),
-                        id.label()
-                    ))
-                }
+                None => return Err(err!(E427, "this image is the {}'s firmware, and this player is the {}: nothing was written", b.name(), id.label())),
             }
         }
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
@@ -779,7 +774,7 @@ fn model_line(id: &board::Ident, ev: &Sink) {
 
 fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
     let pkg = Package::open(path)?;
-    if pkg.get("target") != Some(kind.id()) {
+    if board::Board::kind_of_target(pkg.get("target").unwrap_or("")) != Some(kind) {
         return Err(err!(E150, "this package is for {}, not {}", pkg.get("target").unwrap_or("?"), kind.name()));
     }
     Ok(pkg)
@@ -838,7 +833,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     // The firmware is in flash. A copy on the card (Rockbox's own packaging
     // puts one there) makes Rockbox offer, once USB lets go, to reboot into
     // it from the card, which these players can't do ("ROLO error").
-    let boot = format!(".rockbox/rockbox.{}", kind.id());
+    let boot = format!(".rockbox/rockbox.{}", pkg.get("target").unwrap_or(kind.id()));
     if !keep.contains(boot.as_str()) && std::fs::remove_file(card.mount.join(&boot)).is_ok() {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }

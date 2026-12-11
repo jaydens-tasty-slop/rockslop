@@ -112,6 +112,11 @@ it reboots into download mode
 # "Is Rockbox already on it?"
 ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
+# the TS28 (same family, different keys): its rescue key is Vol+
+switch it off, then hold VOL+ ~4 s while connecting
+# before rockslop knows whether it is a TS17 or a TS28
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+HOLD VOL+
 # the TS17 steps when it runs Rockbox
 SWITCH OFF
 hold POWER until the screen goes dark
@@ -216,6 +221,9 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 It has Rockbox in it, so it isn't stock firmware.
 # {0} = a player name
 Flash it only if you're sure it came from a {0}.
+# under a player's name on the first screen: the other models it stands for
+# ({0} = model names, "YP3-S, YP3-A"): their owners pick this player too
+also {0}
 FLASH ANYWAY
 # a player that answers like a supported one, but whose firmware rockslop
 # has never seen: a big warning before flashing it
@@ -391,6 +399,9 @@ RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the cli
 # the TS17, after it has been flashed: how to reach download mode if it
 # ever won't start ("rockslop will find it": plugged in, the flasher sees it)
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+# the same for the TS28, whose rescue key is Vol+, the upper of the two keys
+# on its right side
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 # returning to stock: the backup is in .rockbox on the card, a folder
 # file browsers hide
 The .rockbox folder is hidden: turn on hidden files in your file browser to see it.

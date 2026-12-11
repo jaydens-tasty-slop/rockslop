@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX 已裝？
 switch it off, then hold POWER ~4 s while connecting
 = 先關機，然後在連接時按住 電源鍵 約 4 秒
+HOLD VOL+
+= 按住 VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= 先關機，然後在連接時按住 VOL+ 約 4 秒
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= 先關機，然後在連接時按住 電源鍵 (TS28: VOL+) 約 4 秒
 LINK FAILED
 = 連線失敗
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = 其中含有 Rockbox，所以不是原廠韌體。
 Flash it only if you're sure it came from a {0}.
 = 只有確定它來自 {0} 時才刷寫。
+also {0}
+= 另有 {0}
 FLASH ANYWAY
 = 仍然刷寫
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = 快閃工具，當然會閃。
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = 如果播放器無法啟動：按住方向鍵的「下」鍵（或電源鍵），插上 USB，繼續按住約 3 秒。螢幕保持黑屏；rockslop 會找到它。按住電源鍵約 7 秒可重新啟動播放器。
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= 如果播放器無法啟動：按住Vol+ 鍵（右側上方的按鍵），插上 USB，繼續按住約 3 秒。螢幕保持黑屏；rockslop 會找到它。按住電源鍵約 7 秒可重新啟動播放器。
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = 這個 TS17 安裝包是舊格式（{0}），rockslop 已不再刷寫：請取得更新的版本
 new install: the rescue stub goes in first

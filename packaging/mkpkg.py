@@ -23,6 +23,9 @@ Usage (run from anywhere; paths are ordinary paths):
     mkpkg.py ts17 --bin rockbox.bin --card CARD --version V -o out.tar.xz
     mkpkg.py ts17 --elf rockbox.elf --card CARD --version V -o out.tar.xz
 
+  TS28: the TS17's rules (same chip, layout and stub), its own target:
+    mkpkg.py ts28 --bin rockbox.bin --card CARD --version V -o out.tar.xz
+
     The image's first sector is the rescue stub, frozen for good: it must
     hash to TS17_RESCUE_SHA256, and is left out (rockslop carries its own
     copy and writes it once, where a player has none). The package holds
@@ -52,7 +55,7 @@ HERE = Path(__file__).resolve().parent
 # when a flasher that ignored a change would do the wrong thing.
 FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",)}
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
 YP3_CODECS = 0xE0000                # XIP_CODEC_AREA_START - 0xC00000
@@ -75,8 +78,8 @@ TS17_RESCUE_SHA256 = "aa13ea64f60a71227ae55318f91dac94d0f0e7220b6bf73f98b6067367
 TS17_RAM0 = (0x01000000, 0x24000)   # Rockbox's initial SP: above the base, up to the top
 TS17_APP_BASE = 0x10001000          # TS17_APP as XIP maps it
 # package flash goes here; the TS17's stub sector is rockslop's alone
-WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000)}
-BOOTFILES = {".rockbox/rockbox.yp3", ".rockbox/rockbox.ts17"}   # Rockbox's BOOTFILE
+WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000)}
+BOOTFILES = {".rockbox/rockbox.yp3", ".rockbox/rockbox.ts17", ".rockbox/rockbox.ts28"}   # Rockbox's BOOTFILE
 
 
 def die(msg):
@@ -164,7 +167,7 @@ def raw_flash(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("kind", choices=("yp3", "ts17", "raw"))
+    p.add_argument("kind", choices=("yp3", "ts17", "ts28", "raw"))
     p.add_argument("-o", "--out", required=True)
     p.add_argument("--version", required=True)
     p.add_argument("--title", default="")
@@ -175,7 +178,7 @@ def main():
     p.add_argument("--base", help="yp3: a 2 MiB flash image, checked against YP3_BOOT")
     p.add_argument("--codecs")
     p.add_argument("--placer")
-    p.add_argument("--target", choices=("yp3", "ts17"))
+    p.add_argument("--target", choices=("yp3", "ts17", "ts28"))
     p.add_argument("--boards", help="the player models it runs on, comma-separated (yp3,yp3-s,yp3-a); "
                    "without it, rockslop takes the target's first board alone")
     p.add_argument("--flash", action="append", help="OFFSET:FILE")
@@ -186,10 +189,10 @@ def main():
         if not a.elf:
             die("yp3 needs --elf")
         target, (segs, expect) = "yp3", yp3_flash(a)
-    elif a.kind == "ts17":
+    elif a.kind in ("ts17", "ts28"):
         if bool(a.elf) == bool(a.bin):
-            die("ts17 needs one of --elf or --bin")
-        target, (segs, expect) = "ts17", ts17_flash(a)
+            die(f"{a.kind} needs one of --elf or --bin")
+        target, (segs, expect) = a.kind, ts17_flash(a)
     else:
         if not a.target or not a.flash:
             die("raw needs --target and at least one --flash")

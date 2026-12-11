@@ -14,7 +14,11 @@ Rockbox on two cheap MP3 players, and puts them back to stock:
   flashes a release onto the models it lists. A YP3-family player whose
   firmware rockslop has never seen gets a big warning; you can still go
   ahead (`--any-board` in the CLI).
-- **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR.
+- **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR. The **TS28**
+  (touchscreen, same chip and layout) is the same family with its own
+  build: rockslop tells them apart by the model name in the flash
+  (`xlx_..._TS17_...` / `xlx_TS28`), and by Rockbox's USB id once it runs
+  Rockbox, and takes the matching release (`rockbox-ts28-*`).
 
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
 one. Both are single native binaries for Linux and Windows (x86-64 and
@@ -105,6 +109,7 @@ power button about 7 seconds restarts the player.
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
+| TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) while connecting. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.
@@ -120,14 +125,14 @@ rockslop --render-scale 0.5      # render at half the screen's resolution
 
 rockslop-cli status              # players on USB, and their mode
 rockslop-cli check  rockbox-yp3-4.0.tar.xz
-rockslop-cli probe  yp3|ts17
+rockslop-cli probe  yp3|ts17|ts28
 rockslop-cli flash  rockbox-yp3-4.0.tar.xz
-rockslop-cli flash  yp3|ts17 [VERSION]  # the latest release (or VERSION), downloaded first
-rockslop-cli releases [yp3|ts17]        # the releases on GitHub
-rockslop-cli fetch  yp3|ts17 [VERSION]  # download one; prints where it went
-rockslop-cli sync   PACKAGE | yp3|ts17 [VERSION]  # only the card, when the flash is done (no Down+RESET)
-rockslop-cli restore yp3|ts17 [IMAGE]   # default: a stock backup here, or on Rockbox's card
-rockslop-cli backups [yp3|ts17]
+rockslop-cli flash  yp3|ts17|ts28 [VERSION]  # the latest release (or VERSION), downloaded first
+rockslop-cli releases [yp3|ts17|ts28]        # the releases on GitHub
+rockslop-cli fetch  yp3|ts17|ts28 [VERSION]  # download one; prints where it went
+rockslop-cli sync   PACKAGE | yp3|ts17|ts28 [VERSION]  # only the card, when the flash is done (no Down+RESET)
+rockslop-cli restore yp3|ts17|ts28 [IMAGE]   # default: a stock backup here, or on Rockbox's card
+rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted
     --yes  (don't ask)  --wait SECS  (default 300)  --demo
     --no-backsies  (sign the first flash's waiver without typing it)
@@ -253,7 +258,7 @@ Microsoft's OpenGL compatibility pack from the Microsoft Store.
 A package is a plain `.tar.xz`:
 
 ```
-MANIFEST              format=2, target=yp3|ts17, version, built, title,
+MANIFEST              format=2, target=yp3|ts17|ts28, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       expect=OFFSET SIZE SHA256  (flash that must already match)
 SHA256SUMS            sha256sum format, one line per file below
@@ -267,7 +272,7 @@ package is only flashed onto the player its `target` names, and only onto
 the models its `boards` line lists (`--boards` in mkpkg.py; a package
 without the line runs on the target's first model alone, so the YP3
 packages from before the YP3-S and YP3-A stay off them). YP3 packages
-may still be format 1. A TS17 package must be format 2: one image,
+may still be format 1. A TS17 or TS28 package must be format 2: one image,
 `flash/0x00015000.bin`, which is Rockbox without the rescue stub. The stub
 comes from rockslop itself, never from a package.
 
@@ -278,6 +283,7 @@ and gives reproducible output under `SOURCE_DATE_EPOCH`:
 packaging/mkpkg.py yp3 --elf rockbox.elf \
     --codecs codecs.flash --card CARD --version 4.0-yp3 -o rockbox-yp3-4.0.tar.xz
 packaging/mkpkg.py ts17 --bin rockbox.bin --card CARD --version 4.0-ts17 -o rockbox-ts17-4.0.tar.xz
+packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 -o rockbox-ts28-4.0.tar.xz
 packaging/mkpkg.py --help
 ```
 

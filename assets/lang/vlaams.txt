@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = schakel hem uit en houd dan POWER ~4 s ingedrukt tijdens het verbinden
+HOLD VOL+
+= HOUD VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= schakel hem uit en houd dan VOL+ ~4 s ingedrukt tijdens het verbinden
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= schakel hem uit en houd dan POWER (TS28: VOL+) ~4 s ingedrukt tijdens het verbinden
 LINK FAILED
 = LINK MISLUKT
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Er zit Rockbox in, dus het is geen originele firmware.
 Flash it only if you're sure it came from a {0}.
 = Flash het enkel als je zeker weet dat het van een {0} komt.
+also {0}
+= ook {0}
 FLASH ANYWAY
 = TOCH FLASHEN
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Het is een flasher. Hij flitst.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Als de speler niet opstart: houd de Omlaag-knop van het richtingspad (of de aan/uit-knop) ingedrukt, sluit USB aan en blijf ongeveer 3 seconden vasthouden. Het scherm blijft donker; rockslop vindt hem wel. De aan/uit-knop ongeveer 7 seconden ingedrukt houden herstart de speler.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Als de speler niet opstart: houd de Vol+-knop (de bovenste knop aan de rechterkant) ingedrukt, sluit USB aan en blijf ongeveer 3 seconden vasthouden. Het scherm blijft donker; rockslop vindt hem wel. De aan/uit-knop ongeveer 7 seconden ingedrukt houden herstart de speler.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = dit TS17-pakket heeft een ouder formaat ({0}) dat rockslop niet meer flasht: haal een nieuwere release
 new install: the rescue stub goes in first

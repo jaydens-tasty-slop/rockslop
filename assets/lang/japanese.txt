@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX 導入済み？
 switch it off, then hold POWER ~4 s while connecting
 = 電源を切ってから、接続中に 電源キーを約 4 秒長押し
+HOLD VOL+
+= VOL+キーを長押し
+switch it off, then hold VOL+ ~4 s while connecting
+= 電源を切ってから、接続中に VOL+キーを約 4 秒長押し
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= 電源を切ってから、接続中に 電源キー (TS28: VOL+)を約 4 秒長押し
 LINK FAILED
 = リンク失敗
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox が入っているので、標準ファームウェアではありません。
 Flash it only if you're sure it came from a {0}.
 = {0} のものだと確信できる場合にだけ書き込んでください。
+also {0}
+= {0} も対象
 FLASH ANYWAY
 = それでも書き込む
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = フラッシャーだもの。そりゃ光る。
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = プレーヤーが起動しないときは：十字キーの下ボタン（または電源ボタン）を押したまま USB を接続し、そのまま約 3 秒押し続けてください。画面は暗いままですが、rockslop が見つけます。電源ボタンを約 7 秒長押しするとプレーヤーが再起動します。
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= プレーヤーが起動しないときは：Vol+ ボタン（右側面の上のボタン）を押したまま USB を接続し、そのまま約 3 秒押し続けてください。画面は暗いままですが、rockslop が見つけます。電源ボタンを約 7 秒長押しするとプレーヤーが再起動します。
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = この TS17 パッケージは古い形式（{0}）で、rockslop はもう書き込みません：新しいリリースを入手してください
 new install: the rescue stub goes in first

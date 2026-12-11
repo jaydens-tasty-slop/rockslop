@@ -90,6 +90,9 @@ pub struct Seen {
     pub mode: Mode,
     /// false: present but this process may not open it (udev / driver)
     pub access: bool,
+    /// the model, where the bus already tells (Rockbox's USB id: the TS17
+    /// and TS28 builds differ)
+    pub board: Option<board::Board>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

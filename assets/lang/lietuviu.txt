@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = išjunk jį, tada laikyk POWER ~4 s jungdamas
+HOLD VOL+
+= LAIKYK VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= išjunk jį, tada laikyk VOL+ ~4 s jungdamas
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= išjunk jį, tada laikyk POWER (TS28: VOL+) ~4 s jungdamas
 LINK FAILED
 = RYŠYS NEPAVYKO
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Jame yra Rockbox, todėl tai ne gamyklinis firmware.
 Flash it only if you're sure it came from a {0}.
 = Įrašyk jį tik jei tikrai žinai, kad jis iš {0}.
+also {0}
+= taip pat {0}
 FLASH ANYWAY
 = ĮRAŠYTI VIS TIEK
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Tai flasheris. Jis mirga.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Jei grotuvas neįsijungia: laikyk nuspaudęs krypčių mygtuko Žemyn klavišą (arba įjungimo mygtuką), prijunk USB ir laikyk dar maždaug 3 sekundes. Ekranas lieka tamsus; rockslop jį suras. Palaikius įjungimo mygtuką maždaug 7 sekundes, grotuvas pasileidžia iš naujo.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Jei grotuvas neįsijungia: laikyk nuspaudęs Vol+ mygtuką (viršutinį dešinėje pusėje), prijunk USB ir laikyk dar maždaug 3 sekundes. Ekranas lieka tamsus; rockslop jį suras. Palaikius įjungimo mygtuką maždaug 7 sekundes, grotuvas pasileidžia iš naujo.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = šis TS17 paketas yra senesnio formato ({0}), kurio rockslop nebeįrašo: gauk naujesnę laidą
 new install: the rescue stub goes in first

@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = itzali, gero eutsi POWER ~4 s konektatzean
+HOLD VOL+
+= EUTSI VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= itzali, gero eutsi VOL+ ~4 s konektatzean
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= itzali, gero eutsi POWER (TS28: VOL+) ~4 s konektatzean
 LINK FAILED
 = ESTEKA HUTS
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox du barruan, beraz ez da firmware jatorrizkoa.
 Flash it only if you're sure it came from a {0}.
 = Flashatu soilik {0} batetik datorrela ziur bazaude.
+also {0}
+= baita {0}
 FLASH ANYWAY
 = FLASHATU HALA ERE
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Flasher bat da. Distiraka dabil.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Erreproduzitzailea abiarazten ez bada: eutsi sakatuta norabide-teklako Behera botoia (edo pizteko botoia), konektatu USBa eta jarraitu sakatzen 3 segundo inguru. Pantaila ilun geratzen da; rockslop-ek aurkituko du. Pizteko botoia 7 segundo inguru sakatuta edukitzeak erreproduzitzailea berrabiarazten du.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Erreproduzitzailea abiarazten ez bada: eutsi sakatuta Vol+ botoia (eskuineko aldeko goiko botoia), konektatu USBa eta jarraitu sakatzen 3 segundo inguru. Pantaila ilun geratzen da; rockslop-ek aurkituko du. Pizteko botoia 7 segundo inguru sakatuta edukitzeak erreproduzitzailea berrabiarazten du.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = TS17 pakete hau formatu zaharrago batean dago ({0}), eta rockslop-ek jada ez du idazten: eskuratu bertsio berriago bat
 new install: the rescue stub goes in first

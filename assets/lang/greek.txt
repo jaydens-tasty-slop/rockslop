@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX;
 switch it off, then hold POWER ~4 s while connecting
 = σβήσε τη συσκευή, μετά κράτα POWER ~4 s κατά τη σύνδεση
+HOLD VOL+
+= ΚΡΑΤΑ VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= σβήσε τη συσκευή, μετά κράτα VOL+ ~4 s κατά τη σύνδεση
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= σβήσε τη συσκευή, μετά κράτα POWER (TS28: VOL+) ~4 s κατά τη σύνδεση
 LINK FAILED
 = ΑΠΟΤΥΧΙΑ ΣΥΝΔΕΣΗΣ
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Περιέχει Rockbox, άρα δεν είναι εργοστασιακό firmware.
 Flash it only if you're sure it came from a {0}.
 = Κάνε flash μόνο αν είσαι σίγουρος ότι προέρχεται από {0}.
+also {0}
+= επίσης {0}
 FLASH ANYWAY
 = FLASH ΟΠΩΣΔΗΠΟΤΕ
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Είναι flasher. Αναβοσβήνει.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Αν η συσκευή δεν ξεκινά: κράτα πατημένο το κουμπί Κάτω του σταυρού (ή το κουμπί λειτουργίας), σύνδεσε το USB και συνέχισε να κρατάς περίπου 3 δευτερόλεπτα. Η οθόνη μένει σκοτεινή· το rockslop θα τη βρει. Αν κρατήσεις το κουμπί λειτουργίας περίπου 7 δευτερόλεπτα, η συσκευή επανεκκινεί.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Αν η συσκευή δεν ξεκινά: κράτα πατημένο το κουμπί Vol+ (το πάνω κουμπί στη δεξιά πλευρά), σύνδεσε το USB και συνέχισε να κρατάς περίπου 3 δευτερόλεπτα. Η οθόνη μένει σκοτεινή· το rockslop θα τη βρει. Αν κρατήσεις το κουμπί λειτουργίας περίπου 7 δευτερόλεπτα, η συσκευή επανεκκινεί.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = αυτό το πακέτο TS17 είναι σε παλαιότερη μορφή ({0}) που το rockslop δεν γράφει πια: βρες νεότερη έκδοση
 new install: the rescue stub goes in first

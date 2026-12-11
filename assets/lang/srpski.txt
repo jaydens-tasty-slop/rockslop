@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = угаси га, па држи НАПАЈАЊЕ ~4 с при повезивању
+HOLD VOL+
+= ДРЖИ VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= угаси га, па држи VOL+ ~4 с при повезивању
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= угаси га, па држи НАПАЈАЊЕ (TS28: VOL+) ~4 с при повезивању
 LINK FAILED
 = ВЕЗА ПРЕКИНУТА
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Садржи Rockbox, па није фабрички фирмвер.
 Flash it only if you're sure it came from a {0}.
 = Флешуј га само ако си сигуран да потиче са {0}.
+also {0}
+= такође {0}
 FLASH ANYWAY
 = ФЛЕШУЈ ИПАК
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = То је флешер. Трепери.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Ако се плејер не покреће: држи дугме Доле на крстастом тастеру (или дугме за укључивање), прикључи USB и настави да држиш око 3 секунде. Екран остаје таман; rockslop ће га пронаћи. Држање дугмета за укључивање око 7 секунди поново покреће плејер.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Ако се плејер не покреће: држи дугме Vol+ (горње дугме на десној страни), прикључи USB и настави да држиш око 3 секунде. Екран остаје таман; rockslop ће га пронаћи. Држање дугмета за укључивање око 7 секунди поново покреће плејер.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = овај TS17 пакет је у старијем формату ({0}) који rockslop више не флешује: набави новије издање
 new install: the rescue stub goes in first

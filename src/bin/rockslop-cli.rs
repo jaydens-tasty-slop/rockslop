@@ -1,22 +1,24 @@
 //! rockslop-cli: the same flasher, minus the theatrics.
 //!
-//!   rockslop-cli status                   players on USB
-//!   rockslop-cli check PACKAGE            verify a package offline
-//!   rockslop-cli probe yp3|ts17           identify a player in download mode
-//!   rockslop-cli flash PACKAGE            back up, flash, checksum, sync card
-//!   rockslop-cli flash yp3|ts17 [VERSION] the same with a release from GitHub:
-//!                                         the latest, or VERSION
-//!   rockslop-cli releases [yp3|ts17]      the releases on GitHub
-//!   rockslop-cli fetch yp3|ts17 [VERSION] download one (the latest) and
-//!                                         print where it is
-//!   rockslop-cli sync PACKAGE             only the card, for a player whose
-//!   rockslop-cli sync yp3|ts17 [VERSION]  flash holds that firmware already
-//!                                         (a flash whose card step failed):
-//!                                         Rockbox running, no Down+RESET
-//!   rockslop-cli restore yp3|ts17 [IMAGE] return to stock (a stock backup
-//!                                         here, else on Rockbox's card)
-//!   rockslop-cli backups [yp3|ts17]       list firmware backups
-//!   rockslop-cli card                     where Rockbox's USB disk is mounted
+//!   rockslop-cli status                        players on USB
+//!   rockslop-cli check PACKAGE                 verify a package offline
+//!   rockslop-cli probe yp3|ts17|ts28           identify a player in download mode
+//!   rockslop-cli flash PACKAGE                 back up, flash, checksum, sync card
+//!   rockslop-cli flash yp3|ts17|ts28 [VERSION] the same with a release from GitHub:
+//!                                              the latest, or VERSION
+//!   rockslop-cli releases [yp3|ts17|ts28]      the releases on GitHub
+//!   rockslop-cli fetch yp3|ts17|ts28 [VERSION] download one (the latest) and
+//!                                              print where it is
+//!   rockslop-cli sync PACKAGE                  only the card, for a player whose
+//!   rockslop-cli sync yp3|ts17|ts28 [VERSION]  flash holds that firmware already
+//!                                              (a flash whose card step failed):
+//!                                              Rockbox running, no Down+RESET
+//!   rockslop-cli restore yp3|ts17|ts28 [IMAGE] return to stock (a stock backup
+//!                                              here, else on Rockbox's card)
+//!   rockslop-cli backups [yp3|ts17|ts28]       list firmware backups
+//!   rockslop-cli card                          where Rockbox's USB disk is mounted
+//!
+//! A model's name (yp3-s, yp3-a) works where a player's does.
 //!
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
@@ -60,10 +62,10 @@ struct Opts {
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage: rockslop-cli status | check PACKAGE | probe yp3|ts17 | flash PACKAGE |\n       \
-         flash yp3|ts17 [VERSION] | releases [yp3|ts17] | fetch yp3|ts17 [VERSION] |\n       \
-         sync PACKAGE | sync yp3|ts17 [VERSION] |\n       \
-         restore yp3|ts17 [IMAGE] | backups [yp3|ts17] | card\n\
+        "usage: rockslop-cli status | check PACKAGE | probe yp3|ts17|ts28 | flash PACKAGE |\n       \
+         flash yp3|ts17|ts28 [VERSION] | releases [yp3|ts17|ts28] | fetch yp3|ts17|ts28 [VERSION] |\n       \
+         sync PACKAGE | sync yp3|ts17|ts28 [VERSION] |\n       \
+         restore yp3|ts17|ts28 [IMAGE] | backups [yp3|ts17|ts28] | card\n\
          options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
@@ -72,12 +74,20 @@ fn usage() -> ExitCode {
     ExitCode::from(2)
 }
 
+/// A player named on the command line (yp3, ts17, ts28; a model such as
+/// yp3-s names its family's): the package target its releases come under.
+fn target_arg(s: Option<&String>) -> Option<&'static str> {
+    Board::from_id(&s?.to_ascii_lowercase()).map(Board::target)
+}
+
+/// The same, for what goes by family (probe, restore, backups).
 fn kind_arg(s: Option<&String>) -> Option<Kind> {
-    match s.map(|s| s.to_ascii_lowercase()).as_deref() {
-        Some("yp3") => Some(Kind::Yp3),
-        Some("ts17") => Some(Kind::Ts17),
-        _ => None,
-    }
+    target_arg(s).and_then(Board::kind_of_target)
+}
+
+/// "TS28" for "ts28".
+fn target_name(target: &str) -> &'static str {
+    Board::from_id(target).map_or("?", Board::name)
 }
 
 fn main() -> ExitCode {
@@ -133,23 +143,23 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         // a player's name, unless there's a file by that name
-        Some("flash") if args.len() <= 3 && kind_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
-            let kind = kind_arg(args.get(1)).unwrap();
-            fetch(kind, args.get(2).map(String::as_str)).and_then(|p| flash(&o, &p))
+        Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
+            let target = target_arg(args.get(1)).unwrap();
+            fetch(target, args.get(2).map(String::as_str)).and_then(|p| flash(&o, &p))
         }
         Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1])),
-        Some("sync") if args.len() <= 3 && kind_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
-            let kind = kind_arg(args.get(1)).unwrap();
-            fetch(kind, args.get(2).map(String::as_str)).and_then(|p| sync(&o, &p))
+        Some("sync") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
+            let target = target_arg(args.get(1)).unwrap();
+            fetch(target, args.get(2).map(String::as_str)).and_then(|p| sync(&o, &p))
         }
         Some("sync") if args.len() == 2 => sync(&o, Path::new(&args[1])),
         Some("releases") if args.len() == 1 => releases(None),
-        Some("releases") if args.len() == 2 => match kind_arg(args.get(1)) {
-            Some(k) => releases(Some(k)),
+        Some("releases") if args.len() == 2 => match target_arg(args.get(1)) {
+            Some(t) => releases(Some(t)),
             None => return usage(),
         },
-        Some("fetch") if args.len() <= 3 => match kind_arg(args.get(1)) {
-            Some(k) => fetch(k, args.get(2).map(String::as_str)).map(|p| println!("{}", p.display())),
+        Some("fetch") if args.len() <= 3 => match target_arg(args.get(1)) {
+            Some(t) => fetch(t, args.get(2).map(String::as_str)).map(|p| println!("{}", p.display())),
             None => return usage(),
         },
         Some("restore") => match kind_arg(args.get(1)) {
@@ -209,7 +219,7 @@ fn status(o: &Opts) -> Result<(), String> {
         println!("no player connected");
     }
     for s in &h.seen {
-        println!("{:5} {}{}", s.kind.name(), mode_name(s.mode), if s.access { "" } else { " (no permission to open it)" });
+        println!("{:5} {}{}", s.board.map_or(s.kind.name(), Board::name), mode_name(s.mode), if s.access { "" } else { " (no permission to open it)" });
     }
     Ok(())
 }
@@ -232,7 +242,7 @@ fn check(path: &Path) -> Result<Package, String> {
     println!("flash    {} bytes in {} image(s)", p.flash_bytes(), p.flash.len());
     println!("card     {} files, {} bytes", p.files.len(), p.card_bytes());
     println!("sha256   all members match SHA256SUMS");
-    if p.get("target") == Some("ts17") {
+    if matches!(p.get("target"), Some("ts17" | "ts28")) {
         for (s, data) in p.read_flash()? {
             if s.offset == ts17::APP {
                 ts17::check_app(&data)?;
@@ -402,18 +412,18 @@ fn probe(o: &Opts, kind: Kind) -> Result<(), String> {
     run(&mut h, false, None)
 }
 
-/// The releases on GitHub with a package for `kind` (every player's, with
-/// none), newest first.
-fn releases(kind: Option<Kind>) -> Result<(), String> {
+/// The releases on GitHub with a package for `target` (every player's,
+/// with none), newest first.
+fn releases(target: Option<&str>) -> Result<(), String> {
     let list = rockslop::releases::list()?;
     if let Some(e) = &list.stale {
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
-    let kinds = kind.map_or(vec![Kind::Yp3, Kind::Ts17], |k| vec![k]);
+    let targets = target.map_or(vec!["yp3", "ts17", "ts28"], |t| vec![t]);
     let mut any = false;
-    for k in kinds {
-        let latest = list.latest(k.id()).map(|(r, _)| r.id);
-        for (r, a) in list.for_target(k.id()) {
+    for t in targets {
+        let latest = list.latest(t).map(|(r, _)| r.id);
+        for (r, a) in list.for_target(t) {
             any = true;
             let mut notes = Vec::new();
             if Some(r.id) == latest {
@@ -425,7 +435,7 @@ fn releases(kind: Option<Kind>) -> Result<(), String> {
             if rockslop::releases::cached(r, a).is_some() {
                 notes.push("downloaded");
             }
-            println!("{:5} {:24} {}  {:5.1} MiB  {}", k.name(), r.tag, r.date, a.size as f64 / 1048576.0, notes.join(", "));
+            println!("{:5} {:24} {}  {:5.1} MiB  {}", target_name(t), r.tag, r.date, a.size as f64 / 1048576.0, notes.join(", "));
         }
     }
     if !any {
@@ -436,17 +446,18 @@ fn releases(kind: Option<Kind>) -> Result<(), String> {
 
 /// Release `version` (the latest without one) of `kind`'s package,
 /// downloaded unless it is here already.
-fn fetch(kind: Kind, version: Option<&str>) -> Result<PathBuf, String> {
+fn fetch(target: &str, version: Option<&str>) -> Result<PathBuf, String> {
+    let name = target_name(target);
     let list = rockslop::releases::list()?;
     if let Some(e) = &list.stale {
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
     let found = match version {
-        Some(v) => list.find(kind.id(), v).ok_or_else(|| err!(E806, "no release {v} with a {} package: see rockslop-cli releases", kind.name()))?,
-        None => list.latest(kind.id()).ok_or_else(|| err!(E807, "no {} release yet: {}", kind.name(), rockslop::releases::page()))?,
+        Some(v) => list.find(target, v).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
+        None => list.latest(target).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
     let (r, a) = found;
-    println!("{} {}, {}", kind.name(), r.tag, r.date);
+    println!("{name} {}, {}", r.tag, r.date);
     rockslop::log::line("FETCH", &format!("{} {} from {}", a.name, r.date, a.url));
     let mut bar = Bar::new();
     let stop = std::sync::atomic::AtomicBool::new(false);
@@ -458,8 +469,7 @@ fn fetch(kind: Kind, version: Option<&str>) -> Result<PathBuf, String> {
 
 fn target(pkg: &Package) -> Result<Kind, String> {
     match pkg.get("target") {
-        Some("yp3") => Ok(Kind::Yp3),
-        Some("ts17") => Ok(Kind::Ts17),
+        Some(t) if Board::kind_of_target(t).is_some() => Ok(Board::kind_of_target(t).unwrap()),
         t => Err(err!(E151, "package target {t:?} is not a supported player")),
     }
 }
@@ -484,7 +494,7 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
     })?;
     if kind == Kind::Ts17 {
         println!();
-        for l in wrap(ts17::HELP, 74) {
+        for l in wrap(ts17::help(pkg.get("target").unwrap_or("")), 74) {
             println!("{l}");
         }
     }

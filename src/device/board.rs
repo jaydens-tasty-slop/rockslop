@@ -11,8 +11,13 @@
 //!
 //! Once Rockbox is on a unit only the record is left: a YP3-S and a YP3-A
 //! then look the same, which is fine where one image serves both.
+//!
+//! The TS17 and TS28 share a chip, boot chain and layout; the model text in
+//! the boot chain's version block (NOR 0x1338) names them, stock or not.
+//! Their Rockbox builds differ, so each has its own package target.
 
 use super::backup;
+use super::ts17;
 use super::Kind;
 use crate::err;
 
@@ -23,10 +28,11 @@ pub enum Board {
     Yp3A,
     Yp3T28m,
     Ts17,
+    Ts28,
 }
 
 impl Board {
-    pub const ALL: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17];
+    pub const ALL: [Board; 6] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17, Board::Ts28];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -36,6 +42,26 @@ impl Board {
             Board::Yp3A => "yp3-a",
             Board::Yp3T28m => "yp3-t28m",
             Board::Ts17 => "ts17",
+            Board::Ts28 => "ts28",
+        }
+    }
+
+    /// The package target (and release asset, `rockbox-<target>-<tag>`) its
+    /// Rockbox comes under: the YP3 family shares one.
+    pub fn target(self) -> &'static str {
+        match self {
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => "yp3",
+            Board::Ts17 => "ts17",
+            Board::Ts28 => "ts28",
+        }
+    }
+
+    /// The per-unit sectors that fingerprint a unit (its settings or
+    /// calibration): never written.
+    pub fn unit(self) -> (u32, u32) {
+        match self {
+            Board::Ts28 => (0x324000, 0x329000),
+            b => b.kind().geometry().unit,
         }
     }
 
@@ -46,14 +72,26 @@ impl Board {
             Board::Yp3A => "YP3-A",
             Board::Yp3T28m => "YP3-T28M",
             Board::Ts17 => "TS17",
+            Board::Ts28 => "TS28",
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => Kind::Yp3,
-            Board::Ts17 => Kind::Ts17,
+            Board::Ts17 | Board::Ts28 => Kind::Ts17,
         }
+    }
+
+    /// The family a package target belongs to.
+    pub fn kind_of_target(target: &str) -> Option<Kind> {
+        Board::ALL.into_iter().find(|b| b.target() == target).map(Board::kind)
+    }
+
+    /// Offered to the user (on the select screen, by name): the YP3-T28M
+    /// waits for its own build. TODO(cleanup): drop once it has one.
+    pub fn shown(self) -> bool {
+        self != Board::Yp3T28m
     }
 
     pub fn from_id(id: &str) -> Option<Board> {
@@ -99,10 +137,21 @@ pub fn device_record(settings: &[u8]) -> Option<String> {
     text.split('-').find(|t| t.len() == 6 && t.starts_with('T') && t[1..].bytes().all(|c| c.is_ascii_digit())).map(str::to_string)
 }
 
-/// From the settings sector alone (a quick look at probe time).
+/// A TS17-family player from its model text ("xlx_58209_TS17_01").
+pub fn lark(model: Option<&str>) -> Ident {
+    let kind = Kind::Ts17;
+    match model {
+        Some(m) if ts17::is_ts17(m) => Ident { kind, boards: vec![Board::Ts17], why: format!("model {m}") },
+        Some(m) if ts17::is_ts28(m) => Ident { kind, boards: vec![Board::Ts28], why: format!("model {m}") },
+        Some(m) => Ident { kind, boards: Vec::new(), why: format!("model {m}") },
+        None => Ident { kind, boards: Vec::new(), why: "no model text".into() },
+    }
+}
+
+/// From the settings sector alone (a quick look at the YP3 at probe time).
 pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
     match kind {
-        Kind::Ts17 => Ident { kind, boards: vec![Board::Ts17], why: "download mode".into() },
+        Kind::Ts17 => lark(None),
         Kind::Yp3 => match device_record(settings).as_deref() {
             Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
             Some("T90008") => Ident { kind, boards: vec![Board::Yp3T28m], why: "device record T90008".into() },
@@ -116,11 +165,17 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
 /// it, the record; stock rockslop doesn't know, without a record it knows,
 /// is an unknown player.
 pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
-    let (a, b) = kind.geometry().unit;
-    let hint = from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]));
     if let Some((board, version)) = backup::known(kind, img) {
         return Ident { kind, boards: vec![board], why: format!("stock {version}") };
     }
+    if kind == Kind::Ts17 {
+        // the model text names it, stock or not
+        let id = lark(ts17::model(img).as_deref());
+        let what = if backup::is_stock(kind, img) { "stock" } else { "Rockbox on it" };
+        return Ident { why: format!("{what}, {}", id.why), ..id };
+    }
+    let (a, b) = kind.geometry().unit;
+    let hint = from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]));
     if !backup::is_stock(kind, img) {
         return Ident { why: format!("Rockbox on it, {}", hint.why), ..hint };
     }
@@ -129,6 +184,22 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
         // the record names one board: stock rockslop hasn't seen yet
         [one] => Ident { why, boards: vec![*one], kind },
         _ => Ident { kind, boards: Vec::new(), why },
+    }
+}
+
+/// The model a whole-flash image comes from, if it tells.
+pub fn of_image(kind: Kind, img: &[u8]) -> Option<Board> {
+    match from_image(kind, img).boards[..] {
+        [b] => Some(b),
+        _ => None,
+    }
+}
+
+/// The sectors that fingerprint the unit an image comes from.
+pub fn unit_of(kind: Kind, img: &[u8]) -> (u32, u32) {
+    match kind {
+        Kind::Ts17 => lark(ts17::model(img).as_deref()).boards.first().map_or(kind.geometry().unit, |b| b.unit()),
+        Kind::Yp3 => kind.geometry().unit,
     }
 }
 
@@ -177,6 +248,21 @@ mod tests {
         assert!(!from_settings(Kind::Yp3, &other).known());
         // none (the YP3-S and YP3-A have none)
         assert_eq!(from_settings(Kind::Yp3, &settings(b"")).boards, [Board::Yp3S, Board::Yp3A]);
+    }
+
+    #[test]
+    fn lark_models() {
+        assert_eq!(lark(Some("xlx_58209_TS17_01")).boards, [Board::Ts17]);
+        assert_eq!(lark(Some("xlx_TS28")).boards, [Board::Ts28]);
+        assert!(!lark(Some("xlx_TS28_X")).known(), "the TS28's text is whole, or a suffix");
+        assert!(!lark(Some("xlx_TS170")).known());
+        assert!(!lark(None).known());
+        assert_eq!(Board::kind_of_target("ts28"), Some(Kind::Ts17));
+        assert_eq!(Board::kind_of_target("yp3"), Some(Kind::Yp3));
+        assert_eq!(Board::kind_of_target("yp3-s"), None, "not a target");
+        let ts28 = vec!["ts28".to_string()];
+        let id = Ident { kind: Kind::Ts17, boards: vec![Board::Ts17], why: String::new() };
+        assert_eq!(fits(&ts28, &id), Err(Some(Board::Ts17)));
     }
 
     #[test]

@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = kapat, sonra bağlarken POWER'a ~4 s basılı tut
+HOLD VOL+
+= VOL+'A BAS
+switch it off, then hold VOL+ ~4 s while connecting
+= kapat, sonra bağlarken VOL+'a ~4 s basılı tut
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= kapat, sonra bağlarken POWER'a (TS28: VOL+) ~4 s basılı tut
 LINK FAILED
 = BAĞLANTI BAŞARISIZ
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = İçinde Rockbox var, yani orijinal firmware değil.
 Flash it only if you're sure it came from a {0}.
 = Yalnızca bir {0} cihazından geldiğinden eminsen flashla.
+also {0}
+= ayrıca {0}
 FLASH ANYWAY
 = YİNE DE FLASHLA
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Adı üstünde: flaş çakıyor.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Çalar açılmıyorsa: yön tuşunun Aşağı düğmesini (ya da güç düğmesini) basılı tut, USB'yi tak ve yaklaşık 3 saniye basılı tutmaya devam et. Ekran karanlık kalır; rockslop onu bulur. Güç düğmesini yaklaşık 7 saniye basılı tutmak çaları yeniden başlatır.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Çalar açılmıyorsa: Vol+ düğmesini (sağ taraftaki üst düğme) basılı tut, USB'yi tak ve yaklaşık 3 saniye basılı tutmaya devam et. Ekran karanlık kalır; rockslop onu bulur. Güç düğmesini yaklaşık 7 saniye basılı tutmak çaları yeniden başlatır.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = bu TS17 paketi rockslop'un artık yazmadığı eski bir biçimde ({0}): daha yeni bir sürüm edin
 new install: the rescue stub goes in first

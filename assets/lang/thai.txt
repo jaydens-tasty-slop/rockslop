@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = ปิดเครื่องก่อน แล้วกด POWER ค้าง ~4 วินาทีขณะเสียบสาย
+HOLD VOL+
+= กด VOL+ ค้าง
+switch it off, then hold VOL+ ~4 s while connecting
+= ปิดเครื่องก่อน แล้วกด VOL+ ค้าง ~4 วินาทีขณะเสียบสาย
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= ปิดเครื่องก่อน แล้วกด POWER (TS28: VOL+) ค้าง ~4 วินาทีขณะเสียบสาย
 LINK FAILED
 = เชื่อมต่อล้มเหลว
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = มี Rockbox อยู่ข้างใน จึงไม่ใช่เฟิร์มแวร์ต้นฉบับ
 Flash it only if you're sure it came from a {0}.
 = แฟลชก็ต่อเมื่อมั่นใจว่ามาจาก {0} จริงๆ
+also {0}
+= รวมถึง {0}
 FLASH ANYWAY
 = แฟลชต่อไป
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = ก็มันคือแฟลชเชอร์ มันก็ต้องแฟลชสิ
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = ถ้าเครื่องเปิดไม่ติด: กดปุ่มลงของปุ่มทิศทางค้างไว้ (หรือปุ่มเปิด/ปิด) เสียบ USB แล้วกดค้างต่อประมาณ 3 วินาที หน้าจอจะมืดอยู่ แต่ rockslop จะหาเครื่องเจอ กดปุ่มเปิด/ปิดค้างไว้ประมาณ 7 วินาทีจะรีสตาร์ตเครื่อง
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= ถ้าเครื่องเปิดไม่ติด: กดปุ่ม Vol+ ค้างไว้ (ปุ่มบนทางด้านขวา) เสียบ USB แล้วกดค้างต่อประมาณ 3 วินาที หน้าจอจะมืดอยู่ แต่ rockslop จะหาเครื่องเจอ กดปุ่มเปิด/ปิดค้างไว้ประมาณ 7 วินาทีจะรีสตาร์ตเครื่อง
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = แพ็กเกจ TS17 นี้เป็นรูปแบบเก่า ({0}) ที่ rockslop ไม่แฟลชแล้ว: หาเวอร์ชันที่ใหม่กว่า
 new install: the rescue stub goes in first

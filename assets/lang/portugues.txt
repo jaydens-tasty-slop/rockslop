@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = desligue-o e depois prima POWER ~4 s ao ligar
+HOLD VOL+
+= PRIMA VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= desligue-o e depois prima VOL+ ~4 s ao ligar
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= desligue-o e depois prima POWER (TS28: VOL+) ~4 s ao ligar
 LINK FAILED
 = LIGAÇÃO FALHOU
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Tem Rockbox lá dentro, por isso não é firmware original.
 Flash it only if you're sure it came from a {0}.
 = Grave-o só se tiver a certeza de que veio de um {0}.
+also {0}
+= também {0}
 FLASH ANYWAY
 = GRAVAR MESMO ASSIM
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = É um flasher. Pisca.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Se o leitor não arrancar: mantenha premido o botão Baixo do direcional (ou o botão de ligar), ligue o USB e continue a premir cerca de 3 segundos. O ecrã fica escuro; o rockslop vai encontrá-lo. Manter premido o botão de ligar cerca de 7 segundos reinicia o leitor.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Se o leitor não arrancar: mantenha premido o botão Vol+ (o de cima, no lado direito), ligue o USB e continue a premir cerca de 3 segundos. O ecrã fica escuro; o rockslop vai encontrá-lo. Manter premido o botão de ligar cerca de 7 segundos reinicia o leitor.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = este pacote do TS17 está num formato antigo ({0}) que o rockslop já não grava: obtenha uma versão mais recente
 new install: the rescue stub goes in first

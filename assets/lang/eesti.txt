@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = lülita välja, siis hoia TOIDE ~4 s ühendamisel
+HOLD VOL+
+= HOIA VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= lülita välja, siis hoia VOL+ ~4 s ühendamisel
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= lülita välja, siis hoia TOIDE (TS28: VOL+) ~4 s ühendamisel
 LINK FAILED
 = LINGI VIGA
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Selles on Rockbox, seega pole see tehase firmware.
 Flash it only if you're sure it came from a {0}.
 = Flashi seda ainult siis, kui oled kindel, et see pärineb mängijalt {0}.
+also {0}
+= ka {0}
 FLASH ANYWAY
 = FLASHI IGAL JUHUL
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = See on flasher. See vilgub.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Kui mängija ei käivitu: hoia all juhtnupu Alla-nuppu (või toitenuppu), ühenda USB ja hoia veel umbes 3 sekundit. Ekraan jääb tumedaks; rockslop leiab selle üles. Toitenupu hoidmine umbes 7 sekundit taaskäivitab mängija.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Kui mängija ei käivitu: hoia all Vol+ nuppu (parempoolne ülemine nupp), ühenda USB ja hoia veel umbes 3 sekundit. Ekraan jääb tumedaks; rockslop leiab selle üles. Toitenupu hoidmine umbes 7 sekundit taaskäivitab mängija.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = see TS17 pakett on vanemas vormingus ({0}), mida rockslop enam ei flashi: hangi uuem väljalase
 new install: the rescue stub goes in first

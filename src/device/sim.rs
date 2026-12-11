@@ -134,16 +134,29 @@ impl Sim {
         ev.send(Event::Board(id));
     }
 
+    /// The model Rockbox's USB id tells (the TS17 family's builds differ).
+    fn bus_board(&self, kind: Kind) -> Option<board::Board> {
+        match (kind, self.board.as_deref()) {
+            (Kind::Ts17, Some([board::Board::Ts28])) => Some(board::Board::Ts28),
+            (Kind::Ts17, _) => Some(board::Board::Ts17),
+            _ => None,
+        }
+    }
+
     /// What the probe (a hint, from the device record) or the backup (the
     /// stock firmware) says it is.
     fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
-        let boards = match (kind, &self.board) {
-            (Kind::Ts17, _) => vec![board::Board::Ts17],
-            (Kind::Yp3, None) => vec![board::Board::Yp3],
-            (Kind::Yp3, Some(b)) => b.clone(),
-        };
+        if kind == Kind::Ts17 {
+            // the model text names it
+            let model = match self.board.as_deref() {
+                Some([board::Board::Ts28]) => Some("xlx_TS28"),
+                Some([]) => Some("xlx_TS99"),
+                _ => Some("xlx_58209_TS17_01"),
+            };
+            return board::lark(model);
+        }
+        let boards = self.board.clone().unwrap_or(vec![board::Board::Yp3]);
         let why = match (kind, boards.as_slice()) {
-            (Kind::Ts17, _) => "model TS17",
             (_, [board::Board::Yp3]) => "device record T90026",
             (_, [board::Board::Yp3T28m]) => "device record T90008",
             (_, []) if self.odd_record && !dumped => "device record T90099",
@@ -175,7 +188,7 @@ impl Backend for Sim {
                 return Vec::new();
             }
             if el < arrive + 6.0 {
-                return vec![Seen { kind, mode: Mode::Rockbox, access: true }];
+                return vec![Seen { kind, mode: Mode::Rockbox, access: true, board: self.bus_board(kind) }];
             }
             self.rockbox = false;
             self.state = Some((kind, Mode::Rom));
@@ -189,7 +202,8 @@ impl Backend for Sim {
                     return Vec::new(); // re-enumerating
                 }
             }
-            return vec![Seen { kind: k, mode: self.state.map(|s| s.1).unwrap_or(m), access: true }];
+            let mode = self.state.map(|s| s.1).unwrap_or(m);
+            return vec![Seen { kind: k, mode, access: true, board: if mode == Mode::Rockbox { self.bus_board(k) } else { None } }];
         }
         let arrive = match kind {
             Kind::Yp3 => 5.5,
@@ -198,7 +212,7 @@ impl Backend for Sim {
         if el > arrive {
             let mode = if kind == Kind::Ts17 { Mode::Stock } else { Mode::Rom };
             self.state = Some((kind, mode));
-            return vec![Seen { kind, mode, access: true }];
+            return vec![Seen { kind, mode, access: true, board: if mode == Mode::Rockbox { self.bus_board(kind) } else { None } }];
         }
         Vec::new()
     }

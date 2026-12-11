@@ -551,7 +551,7 @@ mod tests {
         for (head, body) in rockslop::consent::CLAUSES {
             missing.extend([head, body].into_iter().filter(|s| !keys.contains(s)).map(String::from));
         }
-        for s in [rockslop::consent::STATEMENT, rockslop::device::ts17::HELP] {
+        for s in [rockslop::consent::STATEMENT, rockslop::device::ts17::HELP, rockslop::device::ts17::HELP_TS28] {
             if !keys.contains(s) {
                 missing.push(s.into());
             }

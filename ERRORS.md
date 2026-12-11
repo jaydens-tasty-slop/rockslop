@@ -38,9 +38,9 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E153 | The package would write outside the safe window: over the bootloader, the TS17 rescue stub or the player's own settings. Refused; nothing was written. | Do not use this package. |
 | E154 | TS17: the package's image is an ELF file, not the `objcopy -O binary` image. | Build it again with mkpkg.py. |
 | E155 | TS17: the rescue stub would refuse to start this image: its stack pointer or reset vector is out of range. Refused; nothing was written. | Do not use this package. |
-| E156 | The package does not list this player's model (`boards=` in its MANIFEST). A YP3 package from before the YP3-S and YP3-A, say. Refused after the backup; nothing was written. | Get a release that lists the model. |
+| E156 | The package does not list this player's model (`boards=` in its MANIFEST, or its `target`). A YP3 package from before the YP3-S and YP3-A, or a TS17 package on a TS28, say. Refused after the backup; nothing was written. | Get a release that lists the model. |
 | E157 | TS17: the package has no Rockbox image for `0x15000`. | Build it again with mkpkg.py. |
-| E158 | rockslop doesn't know this player: it answers like a YP3, but neither its stock firmware nor its device record is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. |
+| E158 | rockslop doesn't know this player: it answers like a YP3 or a TS17, but neither its stock firmware nor its device record or model text is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
 | E205 | Another tool has the player open. | Close the other tool. |
@@ -76,7 +76,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E263 | YP3: unknown flash chip. Nothing was written. | Unsupported hardware. Report it. |
 | E264 | TS17: no partition table in flash. Nothing was written. | Unexpected flash layout. Report it. |
 | E265 | TS17: the partition table does not put the firmware partition (`fw0_sys`) where the flasher writes. Nothing was written. | Unexpected flash layout. Report it. |
-| E266 | TS17: the flash's model name is not a TS17 (a TS28 has the same chip). Nothing was written. | Use a package built for that player. |
+| E266 | (Older rockslop.) TS17: the flash's model name was not a TS17's. rockslop now knows the TS28, and gives other models E158. | Update rockslop. |
 | E270 | Battery too low to flash. | Charge it, then retry. |
 | E301 | The player's bootloader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match. |
 | E310 | YP3: a write to a protected sector was refused. | Should not happen. Report it. |
@@ -103,7 +103,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E424 | The image has no partition table where this player keeps one: it is not a flash backup of this player. | Use a backup of this player. |
 | E425 | The firmware part of the image is blank. | Use another backup. |
 | E426 | The image on the player's card has Rockbox in it, so it was not taken as the stock backup. | Pick the stock backup yourself. |
-| E427 | The image is another model's stock firmware (a YP3-S image for a YP3-A, say), and this computer has no stock backup of this model. Nothing was written. | Use a backup of this model: the card of a player that ran Rockbox keeps its own in `.rockbox/`. |
+| E427 | The image is another model's firmware (a YP3-S image for a YP3-A, or a TS17's for a TS28), and this computer has no stock backup of this model. Nothing was written. | Use a backup of this model: the card of a player that ran Rockbox keeps its own in `.rockbox/`. |
 | E501 | Waiting for the card was cancelled. | Flash again. |
 | E502 | The card could not be mounted (five tries). | Mount it yourself, then flash again. Unchanged sectors are skipped. |
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |

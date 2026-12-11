@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = wyłącz go, potem trzymaj ZASIL ~4 s przy podłączaniu
+HOLD VOL+
+= TRZYMAJ VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= wyłącz go, potem trzymaj VOL+ ~4 s przy podłączaniu
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= wyłącz go, potem trzymaj ZASIL (TS28: VOL+) ~4 s przy podłączaniu
 LINK FAILED
 = BŁĄD ŁĄCZA
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Jest w nim Rockbox, więc to nie jest fabryczny firmware.
 Flash it only if you're sure it came from a {0}.
 = Wgraj go tylko wtedy, gdy masz pewność, że pochodzi z {0}.
+also {0}
+= także {0}
 FLASH ANYWAY
 = WGRAJ MIMO TO
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = To flasher. Błyska.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Jeśli odtwarzacz się nie uruchamia: przytrzymaj przycisk W dół na krzyżaku (lub przycisk zasilania), podłącz USB i trzymaj dalej około 3 sekund. Ekran pozostaje ciemny; rockslop go znajdzie. Przytrzymanie przycisku zasilania przez około 7 sekund uruchamia odtwarzacz ponownie.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Jeśli odtwarzacz się nie uruchamia: przytrzymaj przycisk Vol+ (górny przycisk po prawej stronie), podłącz USB i trzymaj dalej około 3 sekund. Ekran pozostaje ciemny; rockslop go znajdzie. Przytrzymanie przycisku zasilania przez około 7 sekund uruchamia odtwarzacz ponownie.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = ten pakiet TS17 jest w starszym formacie ({0}), którego rockslop już nie wgrywa: pobierz nowsze wydanie
 new install: the rescue stub goes in first

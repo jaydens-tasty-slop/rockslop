@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX?
 switch it off, then hold POWER ~4 s while connecting
 = kapcsold ki, majd tartsd a POWER-t ~4 s-ig csatlakoztatás közben
+HOLD VOL+
+= TARTSD A VOL+ GOMBOT
+switch it off, then hold VOL+ ~4 s while connecting
+= kapcsold ki, majd tartsd a VOL+ gombot ~4 s-ig csatlakoztatás közben
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= kapcsold ki, majd tartsd a POWER (TS28: VOL+) gombot ~4 s-ig csatlakoztatás közben
 LINK FAILED
 = KAPCS. HIBA
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox van benne, ezért nem gyári firmware.
 Flash it only if you're sure it came from a {0}.
 = Csak akkor told fel, ha biztos vagy benne, hogy {0} lejátszóból származik.
+also {0}
+= {0} is
 FLASH ANYWAY
 = FELÍRÁS MÉGIS
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = Ez egy flasher. Villog.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = Ha a lejátszó nem indul el: tartsd lenyomva az irányítógomb Le gombját (vagy a bekapcsológombot), dugd be az USB-t, és tartsd még kb. 3 másodpercig. A képernyő sötét marad; a rockslop megtalálja. A bekapcsológomb kb. 7 másodperces nyomva tartása újraindítja a lejátszót.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= Ha a lejátszó nem indul el: tartsd lenyomva a Vol+ gombot (a jobb oldali felső gombot), dugd be az USB-t, és tartsd még kb. 3 másodpercig. A képernyő sötét marad; a rockslop megtalálja. A bekapcsológomb kb. 7 másodperces nyomva tartása újraindítja a lejátszót.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = ez a TS17-csomag régebbi formátumú ({0}), amelyet a rockslop már nem ír fel: szerezz be újabb kiadást
 new install: the rescue stub goes in first

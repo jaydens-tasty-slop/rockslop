@@ -105,6 +105,12 @@ ROCKBOX?
 = ROCKBOX؟
 switch it off, then hold POWER ~4 s while connecting
 = أطفئه، ثم اضغط POWER نحو 4 ث أثناء التوصيل
+HOLD VOL+
+= اضغط VOL+
+switch it off, then hold VOL+ ~4 s while connecting
+= أطفئه، ثم اضغط VOL+ نحو 4 ث أثناء التوصيل
+switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting
+= أطفئه، ثم اضغط POWER (TS28: VOL+) نحو 4 ث أثناء التوصيل
 LINK FAILED
 = فشل الربط
 SCANNING
@@ -626,6 +632,8 @@ It has Rockbox in it, so it isn't stock firmware.
 = يحتوي على Rockbox، فهو ليس برنامجًا أصليًا.
 Flash it only if you're sure it came from a {0}.
 = اكتبه على المشغل فقط إذا كنت متأكدًا من أنه جاء من {0}.
+also {0}
+= أيضًا {0}
 FLASH ANYWAY
 = اكتبه على أي حال
 UNKNOWN PLAYER
@@ -706,6 +714,8 @@ It's a flasher. It flashes.
 = اسمه فلاشر، وهو يومض فعلاً.
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
 = إذا لم يعمل المشغل: اضغط مع الاستمرار على زر الأسفل في لوحة الاتجاهات (أو زر التشغيل)، وأوصل USB، واستمر بالضغط نحو 3 ثوانٍ. تبقى الشاشة مظلمة؛ وسيعثر عليه rockslop. الضغط على زر التشغيل نحو 7 ثوانٍ يعيد تشغيل المشغل.
+If the player won't start: hold Vol+ (the upper key on the right side), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
+= إذا لم يعمل المشغل: اضغط مع الاستمرار على زر Vol+ (المفتاح العلوي على الجانب الأيمن)، وأوصل USB، واستمر بالضغط نحو 3 ثوانٍ. تبقى الشاشة مظلمة؛ وسيعثر عليه rockslop. الضغط على زر التشغيل نحو 7 ثوانٍ يعيد تشغيل المشغل.
 this TS17 package is in an older format ({0}) that rockslop no longer flashes: get a newer release
 = حزمة TS17 هذه بتنسيق أقدم ({0}) لم يعد rockslop يكتبه: احصل على إصدار أحدث
 new install: the rescue stub goes in first

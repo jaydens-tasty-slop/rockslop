@@ -729,6 +729,7 @@ impl App {
         self.events();
         self.package_tick();
         self.releases_tick();
+        self.retarget();
         self.auto_release();
         for f in get_dropped_files() {
             if let Some(p) = f.path {
@@ -923,9 +924,15 @@ impl App {
                     self.job.need_card = b;
                 }
                 Event::Board(id) => {
-                    // the steps to show next time: this player's own
                     if let [b] = id.boards[..] {
+                        // the steps to show next time: this player's own
                         self.link_board = b;
+                        // and the way back: this model's stock (the restore
+                        // would swap another model's itself; say so first)
+                        let other = self.stock.as_ref().and_then(|s| backup::load(&s.path, id.kind.geometry().size as usize).ok()).and_then(|img| board::of_image(id.kind, &img)).is_some_and(|m| m != b);
+                        if other {
+                            self.stock = backup::stock_of(id.kind, &[b], 0).map(|(s, _)| s);
+                        }
                     }
                     self.board = Some(id);
                 }
@@ -976,7 +983,7 @@ impl App {
     fn report(&self, error: &str) -> String {
         let mut s = format!("rockslop {} ({} {})\n", rockslop::VERSION, std::env::consts::OS, std::env::consts::ARCH);
         let mode = self.seen().map(|x| format!("{:?}", x.mode)).unwrap_or_else(|| "not on USB".into());
-        s += &format!("player: {} ({mode})\n", self.kind().name());
+        s += &format!("player: {} ({mode})\n", self.player_name());
         if let Some(p) = &self.pkg {
             s += &format!("package: {} ({} {})\n", p.name, p.target, p.version);
         }
@@ -1019,7 +1026,7 @@ impl App {
         miniquad::window::clipboard_set(&report);
         self.copied = self.time;
         let title = match &err {
-            Some(e) => format!("{}: {}", self.kind().name(), e.lines().next().unwrap_or("").chars().take(90).collect::<String>()),
+            Some(e) => format!("{}: {}", self.player_name(), e.lines().next().unwrap_or("").chars().take(90).collect::<String>()),
             None => String::new(),
         };
         credits::open_url(&rockslop::issue_url(&title, &report));
@@ -1310,6 +1317,12 @@ impl App {
                 steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(feat)));
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
+            // the TS28's rescue key is Vol+ (Power is not proven on it)
+            Kind::Ts17 if os && self.model() == Some(Board::Ts28) => {
+                steps.push(st(tr("SWITCH OFF"), tr("hold POWER until the screen goes dark"), None, None));
+                steps.push(st(tr("HOLD VOL+"), tr("plug in while holding, ~4 s"), None, None));
+                steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
+            }
             Kind::Ts17 if os => {
                 steps.push(st(tr("SWITCH OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None));
                 steps.push(st(tr("HOLD POWER"), tr("plug in while holding, ~4 s"), Some(Feature::Power), Some(Feature::Usb)));
@@ -1376,7 +1389,7 @@ impl App {
             Screen::Payload if self.manual && self.pkg.is_none() => say(
                 Tip::Package,
                 15.0,
-                tf("You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.", &[&self.kind().name()]),
+                tf("You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.", &[&self.player_name()]),
             ),
             Screen::Execute if self.job.need_card => {
                 say(Tip::Card, 6.0, tr("Push a microSD card all the way into the player's slot, then press RESET.").into())
@@ -1385,7 +1398,7 @@ impl App {
                 say(Tip::Disk, 3.0, tr("Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.").into())
             }
             // the rescue stub is on it now: what to do if it won't start
-            Screen::Complete if self.kind() == Kind::Ts17 && !self.job.restoring => say(Tip::Rescue, 2.5, tr(ts17::HELP).into()),
+            Screen::Complete if self.kind() == Kind::Ts17 && !self.job.restoring => say(Tip::Rescue, 2.5, tr(ts17::help(self.target())).into()),
             Screen::Fail => say(Tip::Fail, 4.0, tr("RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.").into()),
             _ => None,
         }
@@ -1629,7 +1642,7 @@ impl App {
     fn load_release(&mut self, rel: Release, asset: Asset) {
         self.drop_pkg();
         let kind = self.kind();
-        let latest = matches!(&self.rels, Rels::Ready(l) if l.latest(kind.id()).is_some_and(|(r, _)| r.id == rel.id));
+        let latest = matches!(&self.rels, Rels::Ready(l) if l.latest(self.target()).is_some_and(|(r, _)| r.id == rel.id));
         let stop = Arc::new(AtomicBool::new(false));
         self.fetch_stop = stop.clone();
         let (tx, rx) = channel();
@@ -1690,6 +1703,41 @@ impl App {
         });
         self.pkg_rx = Some(rx);
         self.kick = 0.3;
+    }
+
+    /// The package target for the player: its model's, as the probe found
+    /// it, else as picked on the link screen (a TS28's packages are its own).
+    fn target(&self) -> &'static str {
+        self.model().map_or(self.kind().id(), Board::target)
+    }
+
+    /// The player's name: its model's once the probe or the bus has told it
+    /// ("TS28"), else its family's.
+    fn player_name(&self) -> &'static str {
+        let kind = self.kind();
+        match self.board.as_ref().filter(|i| i.kind == kind).map(|i| &i.boards[..]) {
+            Some([b]) => b.name(),
+            _ => self.seen().and_then(|s| s.board).map_or(kind.name(), Board::name),
+        }
+    }
+
+    /// The player's model, as far as it is known: from the probe, from the
+    /// bus (Rockbox's USB id tells a TS28), or picked on the link screen.
+    fn model(&self) -> Option<Board> {
+        let kind = self.kind();
+        match self.board.as_ref().filter(|i| i.kind == kind).map(|i| &i.boards[..]) {
+            Some([b]) => Some(*b),
+            _ => self.seen().and_then(|s| s.board).or((self.link_board.kind() == kind).then_some(self.link_board)),
+        }
+    }
+
+    /// The model changed (picked, or found by the probe): a release of the
+    /// other model's goes, and this one's latest comes instead.
+    fn retarget(&mut self) {
+        let t = self.target();
+        if !self.manual && self.pkg.as_ref().and_then(|p| p.from.as_ref()).is_some_and(|f| !rockslop::releases::is_for(&f.asset.name, t)) {
+            self.drop_pkg();
+        }
     }
 
     /// Whether the package is for the player's board, as far as the probe
@@ -1755,8 +1803,7 @@ impl App {
             return;
         }
         let Rels::Ready(l) = &self.rels else { return };
-        let kind = self.kind();
-        if let Some((r, a)) = l.latest(kind.id()) {
+        if let Some((r, a)) = l.latest(self.target()) {
             let (r, a) = (r.clone(), a.clone());
             self.load_release(r, a);
         }
@@ -1780,7 +1827,7 @@ impl App {
                     v.card = p.card_bytes();
                     v.files = p.files.len();
                     v.segs = p.flash.iter().map(|s| (s.offset, s.size)).collect();
-                    v.state = if p.get("target") == Some(kind.id()) {
+                    v.state = if p.get("target").and_then(Board::kind_of_target) == Some(kind) {
                         PkgState::Ok
                     } else {
                         PkgState::Bad(tf("built for {0}, not {1}", &[&v.target, &kind.name()]))
@@ -1957,7 +2004,7 @@ impl App {
     fn flash_pressed(&mut self) {
         if self.opts.demo || !(self.waived || consent::signed()) {
             // --auto signs it only for the simulated player: never for real
-            self.waiver = Some(Waiver::open(self.time, self.kind().name(), self.opts.demo, self.opts.auto && self.opts.demo));
+            self.waiver = Some(Waiver::open(self.time, self.player_name(), self.opts.demo, self.opts.auto && self.opts.demo));
             self.kick = self.kick.max(0.6);
             self.flash = 0.35;
             self.flash_col = pal::RED;
@@ -2739,7 +2786,7 @@ impl App {
                 Mode::Stock => tr("STOCK"),
                 Mode::Rockbox => "ROCKBOX",
             };
-            (format!("{} {m}", s.kind.name()), if s.access { pal::ACID } else { pal::AMBER })
+            (format!("{} {m}", s.board.map_or(s.kind.name(), Board::name)), if s.access { pal::ACID } else { pal::AMBER })
         };
         let blink = if (t * 2.0) as i32 % 2 == 0 || n == 0 { 1.0 } else { 0.35 };
         let w = text::draw(g, Face::Mono, &bus, vec2(sz.x - 36.0, 66.0), 11.0, pal::alpha(bc, a), Align::Right);
@@ -2993,6 +3040,12 @@ impl App {
                 if let Some((_, c)) = status {
                     draw_circle(r.x + 11.0, p.y, 3.0, pal::alpha(c, a * blink));
                 }
+                // the family's other models: they pick this one too
+                let others: Vec<&str> = Board::of(kind).filter(|b| b.name() != kind.name() && b.shown()).map(Board::name).collect();
+                if !others.is_empty() {
+                    let also = tf("also {0}", &[&others.join(", ")]);
+                    text::draw(&self.g, Face::Mono, &also, vec2(p.x, r.y + r.h + 16.0), 12.0, pal::alpha(pal::scale(pal::ICE, 0.75), a), Align::Center);
+                }
             }
             // what's different about it: hint boxes tracing to each feature
             for (k, hn) in hints(&self.actors[i].p).iter().enumerate() {
@@ -3187,7 +3240,12 @@ impl App {
                 menu = tf("on the player: System > Debug > {0}", &[&"Reboot to USB download mode"]);
                 (tr("OR"), menu.as_str(), None)
             }
-            Kind::Ts17 => (tr("ROCKBOX?"), tr("switch it off, then hold POWER ~4 s while connecting"), Some(Feature::Power)),
+            Kind::Ts17 => match self.model() {
+                Some(Board::Ts28) => (tr("ROCKBOX?"), tr("switch it off, then hold VOL+ ~4 s while connecting"), None),
+                Some(_) => (tr("ROCKBOX?"), tr("switch it off, then hold POWER ~4 s while connecting"), Some(Feature::Power)),
+                // not seen yet: either
+                _ => (tr("ROCKBOX?"), tr("switch it off, then hold POWER (TS28: VOL+) ~4 s while connecting"), Some(Feature::Power)),
+            },
         };
         let aa = window(st, 1.0, 0.6);
         text::draw_spaced(&self.g, Face::Semi, alt.0, vec2(panel.x + 40.0, y + 8.0), 10.0, pal::alpha(pal::AMBER, aa), Align::Left, 2.0);
@@ -3353,7 +3411,7 @@ impl App {
             .map(|l| l.val.split(" (").next().unwrap_or("").split("  ").next().unwrap_or("").to_string())
             .collect();
         // which player this is for, big: it decides the package
-        let name = self.kind().name();
+        let name = self.player_name();
         let nw = text::draw_spaced(&self.g, Face::Display, name, vec2(panel.x + 26.0, panel.y + 74.0), 26.0, pal::alpha(pal::ICE, ap), Align::Left, 6.0);
         text::draw_fit(
             &self.g,
@@ -3730,12 +3788,12 @@ impl App {
         let hint = if self.opts.demo {
             self.demo_package().display().to_string()
         } else {
-            format!("rockbox-{}-*.tar.xz", self.kind().name().to_lowercase())
+            format!("rockbox-{}-*.tar.xz", self.target())
         };
         text::draw_fit(
             &self.g,
             Face::Semi,
-            &tf("THE {0} PACKAGE", &[&self.kind().name()]),
+            &tf("THE {0} PACKAGE", &[&self.player_name()]),
             vec2(cx, cy - 30.0),
             13.0,
             pal::alpha(pal::ICE, a),
@@ -3760,11 +3818,11 @@ impl App {
     /// being asked, or why there's nothing to download (then the drop
     /// zone). Returns whether to open the file dialog, and to ask again.
     fn release_wait(&mut self, inner: Rect, st: f32) -> (bool, bool) {
-        let kind = self.kind();
+        let target = self.target();
         let a = window(st, 0.3, 0.5);
         match &self.rels {
-            Rels::Ready(l) if l.latest(kind.id()).is_none() => {
-                let note = tf("no {0} release on GitHub yet: use a package file", &[&kind.name()]);
+            Rels::Ready(l) if l.latest(target).is_none() => {
+                let note = tf("no {0} release on GitHub yet: use a package file", &[&Board::from_id(target).map_or("?", Board::name)]);
                 (self.drop_zone(inner, st, Some((Lvl::Warn, note))), false)
             }
             Rels::Failed(e) => {
@@ -3785,7 +3843,7 @@ impl App {
                     draw_circle(c.x + ang.cos() * 20.0, c.y + ang.sin() * 20.0, 1.5 + 1.5 * f, pal::alpha(pal::MAGENTA, a * f));
                 }
                 text::draw_fit(&self.g, Face::Semi, tr("ASKING GITHUB"), vec2(c.x, c.y + 52.0), 13.0, pal::alpha(pal::ICE, a), Align::Center, inner.w - 40.0);
-                let sub = tf("the latest {0} release", &[&kind.name()]);
+                let sub = tf("the latest {0} release", &[&Board::from_id(target).map_or("?", Board::name)]);
                 text::draw_fit(&self.g, Face::Mono, &sub, vec2(c.x, c.y + 70.0), 11.0, pal::alpha(pal::DIM, a), Align::Center, inner.w - 40.0);
                 (false, false)
             }
@@ -3795,13 +3853,13 @@ impl App {
     /// The releases with a package for this player, dropped down from the
     /// version plate: one clicked is fetched; a click elsewhere closes it.
     fn version_list(&mut self, chip: Rect, inner: Rect, a: f32) {
-        let kind = self.kind();
+        let target = self.target();
         let Rels::Ready(l) = &self.rels else {
             self.versions = None;
             return;
         };
-        let rows: Vec<(Release, Asset)> = l.for_target(kind.id()).map(|(r, a)| (r.clone(), a.clone())).collect();
-        let latest = l.latest(kind.id()).map(|(r, _)| r.id);
+        let rows: Vec<(Release, Asset)> = l.for_target(target).map(|(r, a)| (r.clone(), a.clone())).collect();
+        let latest = l.latest(target).map(|(r, _)| r.id);
         let cur = self.pkg.as_ref().and_then(|p| p.from.as_ref()).map(|f| f.rel.id);
         let Some(v) = &mut self.versions else { return };
         let cached = v.cached.get_or_insert_with(|| rows.iter().filter(|(r, a)| releases::cached(r, a).is_some()).map(|(r, _)| r.id).collect()).clone();
@@ -3899,7 +3957,7 @@ impl App {
             text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 96.0, y), 13.0, pal::alpha(pal::ICE, a), Align::Left, inner.w - 96.0);
             y += 30.0;
             let why = if rockbox { tr("It has Rockbox in it, so it isn't stock firmware.") } else { tr("It isn't a stock firmware rockslop knows: a newer version, or not stock at all.") };
-            let sure = tf("Flash it only if you're sure it came from a {0}.", &[&self.kind().name()]);
+            let sure = tf("Flash it only if you're sure it came from a {0}.", &[&self.player_name()]);
             for (k, l) in ui::wrap(&self.g, Face::Mono, &format!("{why} {sure}"), 12.0, inner.w).iter().take(6).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(inner.x, y + k as f32 * 17.0), 12.0, pal::alpha(pal::AMBER, a), Align::Left);
             }
@@ -4662,7 +4720,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
-            assets: ["yp3", "ts17"]
+            assets: ["yp3", "ts17", "ts28"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })
                 .collect(),
