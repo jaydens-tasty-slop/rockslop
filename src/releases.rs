@@ -235,9 +235,25 @@ pub fn list() -> Result<List, String> {
             return Ok(None);
         }
         let etag = res.headers().get("etag").and_then(|v| v.to_str().ok()).map(str::to_string);
-        let body = res.body_mut().with_config().limit(16 << 20).read_to_string().map_err(unreachable)?;
+        let mut next = res.headers().get("link").and_then(|v| v.to_str().ok()).and_then(next_page);
+        let mut body = res.body_mut().with_config().limit(16 << 20).read_to_string().map_err(unreachable)?;
         if status != 200 {
             return Err(refused(status, &body));
+        }
+        // every firmware feature gets its own release: a player whose last
+        // build is older than the newest 100 is on a later page. The ETag is
+        // page 1's; the pages after it change only when it does.
+        let mut pages = 1;
+        while let Some(url) = next.take().filter(|u| pages < PAGES && (!https || u.starts_with("https://"))) {
+            let mut res = agent(https).get(&url).header("Accept", "application/vnd.github+json").header("X-GitHub-Api-Version", "2022-11-28").call().map_err(unreachable)?;
+            let status = res.status().as_u16();
+            next = res.headers().get("link").and_then(|v| v.to_str().ok()).and_then(next_page);
+            let more = res.body_mut().with_config().limit(16 << 20).read_to_string().map_err(unreachable)?;
+            if status != 200 {
+                return Err(refused(status, &more));
+            }
+            body = join_pages(&body, &more)?;
+            pages += 1;
         }
         let list = parse(&body)?;
         // saved only once it reads: a broken answer doesn't replace a good one
@@ -259,6 +275,25 @@ pub fn list() -> Result<List, String> {
         },
         (Err(e), None) => Err(e),
     }
+}
+
+/// Pages of releases read at most (100 each).
+const PAGES: usize = 5;
+
+/// The next page's URL from a `Link` header (`<url>; rel="next", ...`).
+fn next_page(link: &str) -> Option<String> {
+    link.split(',').find(|l| l.split(';').skip(1).any(|p| p.trim() == "rel=\"next\"")).and_then(|l| {
+        Some(l.trim().strip_prefix('<')?.split('>').next()?.to_string())
+    })
+}
+
+/// Two pages of releases as one list.
+fn join_pages(a: &str, b: &str) -> Result<String, String> {
+    let (Ok(serde_json::Value::Array(mut a)), Ok(serde_json::Value::Array(b))) = (serde_json::from_str(a), serde_json::from_str(b)) else {
+        return Err(nonsense("not a list"));
+    };
+    a.extend(b);
+    Ok(serde_json::Value::Array(a).to_string())
 }
 
 /// GitHub's JSON list of releases. Drafts (never there without a token)
@@ -481,6 +516,15 @@ mod tests {
         // hidden on GitHub, in the notes or the title: not there
         assert!(l.find("yp3", "5555555555-261122", Flavour::Enhanced).is_none() && l.find("yp3", "4444444444-261122", Flavour::Enhanced).is_none());
         assert!(parse("{\"message\": \"Not Found\"}").is_err());
+    }
+
+    #[test]
+    fn later_pages() {
+        let link = r#"<https://api.github.com/repositories/1/releases?per_page=100&page=2>; rel="next", <https://api.github.com/repositories/1/releases?per_page=100&page=4>; rel="last""#;
+        assert_eq!(next_page(link).as_deref(), Some("https://api.github.com/repositories/1/releases?per_page=100&page=2"));
+        assert_eq!(next_page(r#"<https://x/?page=1>; rel="prev", <https://x/?page=1>; rel="first""#), None);
+        assert_eq!(join_pages(r#"[{"id":1}]"#, r#"[{"id":2}]"#).unwrap(), r#"[{"id":1},{"id":2}]"#);
+        assert!(join_pages("[]", "{}").is_err());
     }
 
     #[test]
