@@ -1,6 +1,7 @@
 # rockslop
 
-**[rockslop.jayd.ml](https://rockslop.jayd.ml)**
+**[rockslop.jayd.ml](https://rockslop.jayd.ml)** ·
+**[report a bug](https://github.com/jaydens-tasty-slop/rockbox/issues)**
 
 A completely normal [Rockbox](https://www.rockbox.org) flasher. It installs
 Rockbox on two cheap MP3 players, and puts them back to stock:

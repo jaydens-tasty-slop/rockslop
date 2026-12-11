@@ -971,6 +971,34 @@ impl App {
         s
     }
 
+    /// The error on screen, if any: what a bug report is about.
+    fn current_error(&self) -> Option<String> {
+        match self.screen {
+            Screen::Fail => self.job.error.clone(),
+            Screen::Link => self.link.error.clone(),
+            Screen::Payload => match &self.pkg {
+                Some(PkgView { state: PkgState::Bad(e), .. }) => Some(e.clone()),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    /// REPORT A BUG: a new issue on GitHub, filled in with the report (the
+    /// error on screen, if any); the whole report goes on the clipboard
+    /// too, for what a link can't carry.
+    fn report_bug(&mut self) {
+        let err = self.current_error();
+        let report = self.report(err.as_deref().unwrap_or("none on screen"));
+        miniquad::window::clipboard_set(&report);
+        self.copied = self.time;
+        let title = match &err {
+            Some(e) => format!("{}: {}", self.kind().name(), e.lines().next().unwrap_or("").chars().take(90).collect::<String>()),
+            None => String::new(),
+        };
+        credits::open_url(&rockslop::issue_url(&title, &report));
+    }
+
     /// COPY REPORT, which says REPORT COPIED for a moment once pressed.
     fn copy_button(&mut self, r: Rect, error: &str, a: f32) {
         let label = if self.time - self.copied < 2.0 { tr("REPORT COPIED") } else { tr("COPY REPORT") };
@@ -2593,6 +2621,15 @@ impl App {
         if ui::link(&mut self.ui, g, r, site, Face::Mono, pal::CYAN, a) {
             credits::open_url(rockslop::WEBSITE);
         }
+        // and where bugs go, as plain to see: brighter with an error on
+        // screen, which it then reports
+        let bug = tr("REPORT A BUG");
+        let bw = ui::link_width(g, Face::Semi, bug);
+        let steps_x = sz.x / 2.0 - 520.0f32.min(sz.x - 520.0).max(300.0) / 2.0;
+        let br = if r.x + r.w + 10.0 + bw < steps_x - 10.0 { Rect::new(r.x + r.w + 10.0, 100.0, bw, 26.0) } else { Rect::new(30.0, 130.0, bw, 26.0) };
+        let hot = self.current_error().is_some();
+        let bc = if hot { pal::mix(pal::AMBER, pal::WHITE, 0.25 * (0.5 + 0.5 * (t * 4.0).sin())) } else { pal::AMBER };
+        let report = ui::link(&mut self.ui, g, br, bug, Face::Semi, bc, a);
         if self.opts.demo {
             // a simulated player: say so on every screen
             let blink = if (t * 2.0) as i32 % 2 == 0 { 1.0 } else { 0.45 };
@@ -2692,6 +2729,9 @@ impl App {
         let clock_w = text::measure(&self.g, Face::Mono, "T+00:00.00", 12.0).x;
         let bus_w = text::measure(&self.g, Face::Mono, &bus, 11.0).x + 14.0;
         self.lang_button(sz.x - 36.0 - clock_w.max(bus_w) - 26.0, x0 + total_w + 20.0, a);
+        if report {
+            self.report_bug();
+        }
     }
 
     /// Left of the ticker: EQ bars that jump with the music; click or M
@@ -4442,6 +4482,10 @@ impl App {
             self.go(Screen::Select);
         }
         self.copy_button(Rect::new(x0, by + rh + 16.0, 220.0, 38.0), &e, ba);
+        let bw = ui::button_width(&self.g, tr("REPORT A BUG"), 38.0).clamp(180.0, (w - 240.0).max(180.0));
+        if ui::button(&mut self.ui, &self.g, Rect::new(x0 + 240.0, by + rh + 16.0, bw, 38.0), tr("REPORT A BUG"), Tone::Bright, ba, true) {
+            self.report_bug();
+        }
     }
 }
 

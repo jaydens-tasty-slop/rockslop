@@ -279,10 +279,14 @@ COPY REPORT
 = KOPIJUOTI ATASKAITĄ
 REPORT COPIED
 = ATASKAITA NUKOPIJUOTA
+REPORT A BUG
+= PRANEŠTI APIE KLAIDĄ
 rockslop could not open its window. It needs OpenGL 2.1 or newer, which a virtual machine, Remote Desktop or a missing graphics driver may not offer; rockslop-cli does the same job in a terminal.
 = rockslop nepavyko atverti savo lango. Jam reikia OpenGL 2.1 ar naujesnės versijos, kurios virtuali mašina, nuotolinis darbalaukis ar trūkstama grafikos tvarkyklė gali nesiūlyti; rockslop-cli tą patį atlieka terminale.
 rockslop crashed. The log: {0}
 = rockslop nulūžo. Žurnalas: {0}
+Please report it: {0}
+= Prašau, pranešk apie tai: {0}
 NOW PLAYING
 = DABAR GROJA
 THIS FLASHER

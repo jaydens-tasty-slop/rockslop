@@ -57,8 +57,9 @@ fn usage() -> ExitCode {
          sync PACKAGE | sync yp3|ts17 [VERSION] |\n       \
          restore yp3|ts17 [IMAGE] | backups [yp3|ts17] | card\n\
          options: --yes  --wait SECS  --demo  --no-backsies  --version\n\
-         {}",
-        rockslop::WEBSITE
+         {}  ·  bugs: {}",
+        rockslop::WEBSITE,
+        rockslop::ISSUES
     );
     ExitCode::from(2)
 }
@@ -162,6 +163,7 @@ fn main() -> ExitCode {
                 rockslop::log::line("FAIL", &e);
                 eprintln!("log: {}", rockslop::log::path().display());
             }
+            eprintln!("report a bug (with the log): {}/new", rockslop::ISSUES);
             ExitCode::FAILURE
         }
     }

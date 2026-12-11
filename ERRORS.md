@@ -3,7 +3,7 @@
 Every error starts with a number (`E270: battery too low ...`). The number does not change between languages or versions.
 1xx package, 2xx USB link, download mode, identity checks, battery, 3xx flash write and checksum, 4xx backup and restore, 5xx SD card, 6xx firmware download, 8xx command-line prompts, 9xx bugs. "CLI" marks errors only `rockslop-cli` gives.
 
-To report one, press **COPY REPORT** on the error screen: it puts the error and the end of the log on the clipboard. The log is `rockslop.log` in the data directory, beside `backups/` (see the README); `rockslop-cli` prints its path when a command fails.
+To report one, press **REPORT A BUG** (on every screen, and on the error screen): it opens a new issue on [GitHub](https://github.com/jaydens-tasty-slop/rockbox/issues) filled in with the error and the end of the log, and puts the whole report on the clipboard too (**COPY REPORT** does only that). The log is `rockslop.log` in the data directory, beside `backups/` (see the README); `rockslop-cli` prints its path when a command fails.
 
 | Code | Meaning | What to do |
 |------|---------|------------|

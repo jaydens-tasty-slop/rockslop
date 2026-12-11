@@ -81,6 +81,7 @@ fn report_panics() {
         } else {
             i18n::tr("rockslop could not open its window. It needs OpenGL 2.1 or newer, which a virtual machine, Remote Desktop or a missing graphics driver may not offer; rockslop-cli does the same job in a terminal.").to_string()
         };
+        let why = format!("{why}\n{}", i18n::tf("Please report it: {0}", &[&rockslop::ISSUES]));
         eprintln!("{why}");
         #[cfg(windows)]
         {
