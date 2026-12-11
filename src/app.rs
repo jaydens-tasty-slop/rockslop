@@ -4732,6 +4732,19 @@ impl App {
             if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("SYNC THE CARD"), Tone::Primary, ba, true) {
                 self.start_sync();
             }
+            // a card Rockbox can't read (exFAT): how to format one FAT32
+            if e.starts_with("E511") {
+                let label = format!("{} \u{2197}", tr("FAT32 GUIDE"));
+                let gw = ui::button_width(&self.g, &label, 48.0).max(200.0);
+                // beside SYNC THE CARD if it fits, else under it
+                let (gx, gy) = if sw + 16.0 + gw <= w { (x0 + sw + 16.0, by) } else { (x0, by + 64.0) };
+                if gy > by {
+                    by += 64.0;
+                }
+                if ui::button(&mut self.ui, &self.g, Rect::new(gx, gy, gw, 48.0), &label, Tone::Secondary, ba, true) {
+                    credits::open_url(rockslop::device::sdcard::FAT32_GUIDE);
+                }
+            }
             by += 64.0;
         }
         let rh = if card_only || unknown { 40.0 } else { 48.0 };

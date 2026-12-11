@@ -171,6 +171,8 @@ THEME
 = TEMA
 reset: restart the player before changing any setting
 = restablecido: reinicia antes de cambiar ajustes
+FAT32 GUIDE
+= GUÍA FAT32
 FLASH
 = FLASH
 CARD

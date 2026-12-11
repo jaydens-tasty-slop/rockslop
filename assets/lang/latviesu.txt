@@ -171,6 +171,8 @@ THEME
 = TĒMA
 reset: restart the player before changing any setting
 = atiestatīts: pārstartē pirms iestatījumu maiņas
+FAT32 GUIDE
+= FAT32 CEĻVEDIS
 FLASH
 = FLASH
 CARD

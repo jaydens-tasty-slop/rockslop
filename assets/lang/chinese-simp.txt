@@ -171,6 +171,8 @@ THEME
 = 主题
 reset: restart the player before changing any setting
 = 已重置：更改任何设置前请先重启播放器
+FAT32 GUIDE
+= FAT32 指南
 FLASH
 = 闪存
 CARD

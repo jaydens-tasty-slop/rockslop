@@ -171,6 +171,8 @@ THEME
 = ערכת נושא
 reset: restart the player before changing any setting
 = אותחל: הפעל מחדש את הנגן לפני שינוי הגדרה
+FAT32 GUIDE
+= מדריך FAT32
 FLASH
 = פלאש
 CARD

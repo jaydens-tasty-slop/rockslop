@@ -171,6 +171,8 @@ THEME
 = TEMĂ
 reset: restart the player before changing any setting
 = resetat: repornește înainte de a schimba setări
+FAT32 GUIDE
+= GHID FAT32
 FLASH
 = FLASH
 CARD

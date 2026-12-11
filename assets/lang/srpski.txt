@@ -171,6 +171,8 @@ THEME
 = ТЕМА
 reset: restart the player before changing any setting
 = ресетовано: поново покрени пре промене подешавања
+FAT32 GUIDE
+= FAT32 ВОДИЧ
 FLASH
 = ФЛЕШ
 CARD

@@ -171,6 +171,8 @@ THEME
 = GAIA
 reset: restart the player before changing any setting
 = berrezarrita: berrabiarazi ezarpenak aldatu aurretik
+FAT32 GUIDE
+= FAT32 GIDA
 FLASH
 = FLASH
 CARD

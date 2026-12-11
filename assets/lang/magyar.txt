@@ -171,6 +171,8 @@ THEME
 = TÉMA
 reset: restart the player before changing any setting
 = visszaállítva: beállítás módosítása előtt indítsd újra
+FAT32 GUIDE
+= FAT32 ÚTMUTATÓ
 FLASH
 = FLASH
 CARD

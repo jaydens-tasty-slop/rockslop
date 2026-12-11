@@ -171,6 +171,8 @@ THEME
 = TEMA
 reset: restart the player before changing any setting
 = sıfırlandı: ayar değiştirmeden önce yeniden başlat
+FAT32 GUIDE
+= FAT32 REHBERİ
 FLASH
 = FLASH
 CARD

@@ -171,6 +171,8 @@ THEME
 = テーマ
 reset: restart the player before changing any setting
 = リセット済み：設定を変更する前に再起動してください
+FAT32 GUIDE
+= FAT32 ガイド
 FLASH
 = フラッシュ
 CARD

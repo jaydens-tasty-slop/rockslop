@@ -171,6 +171,8 @@ THEME
 = GIAO DIỆN
 reset: restart the player before changing any setting
 = đã đặt lại: khởi động lại máy trước khi đổi cài đặt
+FAT32 GUIDE
+= HƯỚNG DẪN FAT32
 FLASH
 = FLASH
 CARD

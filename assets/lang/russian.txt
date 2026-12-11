@@ -171,6 +171,8 @@ THEME
 = ТЕМА
 reset: restart the player before changing any setting
 = сброшена: перезапусти плеер перед сменой настроек
+FAT32 GUIDE
+= FAT32 ИНСТРУКЦИЯ
 FLASH
 = ФЛЕШ
 CARD

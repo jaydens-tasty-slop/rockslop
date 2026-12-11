@@ -69,6 +69,32 @@ pass `--no-backsies`. `--yes` doesn't sign the waiver. The demo shows the
 waiver on every flash and never saves the signature. Returning to stock
 never asks.
 
+## Format a card FAT32
+
+Rockbox reads FAT32 cards (FAT16 too), not exFAT. Cards of 64 GB and up
+(SDXC) come from the factory formatted exFAT, and rockslop stops before
+writing anything to one (E511). Put in a FAT32 card, or format this one:
+
+1. **Copy the card's files to the computer first.** Formatting erases them.
+2. Format it FAT32: one partition, on an MBR (DOS) partition table,
+   partition type 0x0C (FAT32 LBA).
+   - **Linux:** find the card with `lsblk` (say `/dev/sdX`) and unmount it.
+     Then `sudo sfdisk --part-type /dev/sdX 1 c` and
+     `sudo mkfs.vfat -F 32 -n ROCKBOX /dev/sdX1`. Check the device name
+     twice: these erase whatever they're given.
+   - **macOS:** Disk Utility, View > Show All Devices. Select the card
+     itself (not the volume under it), then Erase with Format
+     "MS-DOS (FAT)" and Scheme "Master Boot Record". This works for any size.
+   - **Windows:** for cards up to 32 GB, use File Explorer's Format with FAT32.
+     For larger cards, Windows won't make FAT32. Use [Rufus](https://rufus.ie)
+     (free) instead: Device: the card; Boot selection: Non bootable;
+     Partition scheme: MBR; File system: Large FAT32; START.
+3. Copy the files back, put the card in the player, and press
+   **SYNC THE CARD** (or flash again).
+
+Rockbox mounts FAT whatever the partition type says. 0x0C is what other
+devices expect.
+
 ## What a flash does
 
 The firmware comes from the

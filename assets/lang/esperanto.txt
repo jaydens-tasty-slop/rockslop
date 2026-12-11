@@ -171,6 +171,8 @@ THEME
 = ETOSO
 reset: restart the player before changing any setting
 = restarigita: restartigu antaŭ ol ŝanĝi agordon
+FAT32 GUIDE
+= FAT32 GVIDILO
 FLASH
 = FLASH
 CARD

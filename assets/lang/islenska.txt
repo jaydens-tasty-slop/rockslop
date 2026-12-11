@@ -171,6 +171,8 @@ THEME
 = ÞEMA
 reset: restart the player before changing any setting
 = endurstillt: endurræstu áður en stillingu er breytt
+FAT32 GUIDE
+= FAT32 LEIÐBEINING
 FLASH
 = FLASH
 CARD

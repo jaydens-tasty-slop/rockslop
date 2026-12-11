@@ -171,6 +171,8 @@ THEME
 = THEME
 reset: restart the player before changing any setting
 = na-reset: i-restart muna bago magpalit ng setting
+FAT32 GUIDE
+= FAT32 GABAY
 FLASH
 = FLASH
 CARD

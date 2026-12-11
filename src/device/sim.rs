@@ -32,6 +32,9 @@ pub struct Sim {
     /// with an unknown board: a device record rockslop doesn't know (the
     /// probe says so), else none (only the backup can tell)
     pub odd_record: bool,
+    /// the first card is of this filesystem (the demo's `--card-fs exfat`);
+    /// the next one, after SYNC THE CARD, is FAT32
+    pub card_fs: Option<String>,
     /// the TS17 has the rescue stub (since its first flash here)
     rescue: bool,
     /// the card holds a package already (since the first sync here): most
@@ -53,6 +56,7 @@ impl Sim {
             rockbox: false,
             board: None,
             odd_record: false,
+            card_fs: None,
             rescue: false,
             synced: false,
         }
@@ -364,6 +368,7 @@ impl Sim {
             ev.warn("no media: insert a microSD card");
             self.nap(2600);
             ev.send(Event::NeedCard(false));
+            self.card_check(ev)?;
             (out.files, out.bytes) = self.sync(kind, pkg.as_ref(), (sectors * sector_size) as u64, ev);
             out.card = true;
             // the demo card had the other build: a switch to vanilla resets
@@ -448,6 +453,17 @@ impl Sim {
         (names.len(), total)
     }
 
+    /// A card Rockbox can't read (the demo's `--card-fs`): refused, once.
+    fn card_check(&mut self, ev: &Sink) -> Result<(), String> {
+        match self.card_fs.take() {
+            Some(fs) if super::sdcard::is_fat(&fs) == Some(false) => {
+                ev.ok("card online: /run/media/user/3A21-0F4C");
+                Err(super::sdcard::not_fat(&fs))
+            }
+            _ => Ok(()),
+        }
+    }
+
     /// Only the card (after a flash whose card step failed): Rockbox at
     /// first offers no disk, as when its USB Mode is Charge Only.
     fn sync_only(&mut self, kind: Kind, package: PathBuf, ev: &Sink) -> Result<(), String> {
@@ -459,6 +475,7 @@ impl Sim {
         ev.warn("no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)");
         self.nap(4000);
         ev.send(Event::NeedDisk(false));
+        self.card_check(ev)?;
         let size = match kind {
             Kind::Yp3 => 512 * 4096,
             Kind::Ts17 => 1024 * 4096,

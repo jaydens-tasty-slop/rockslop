@@ -171,6 +171,8 @@ THEME
 = MOTÍV
 reset: restart the player before changing any setting
 = obnovené: pred zmenou nastavení reštartuj prehrávač
+FAT32 GUIDE
+= NÁVOD FAT32
 FLASH
 = FLASH
 CARD

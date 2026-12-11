@@ -13,6 +13,36 @@ pub struct Card {
     pub volume: String,
     /// the whole disk
     pub disk: String,
+    /// its filesystem, as the system names it ("vfat", "exfat", "FAT32"...)
+    pub fs: String,
+}
+
+/// How to format a card FAT32 (README), for a card Rockbox can't read.
+pub const FAT32_GUIDE: &str = "https://github.com/jaydens-tasty-slop/rockslop#format-a-card-fat32";
+
+/// Whether Rockbox can read a filesystem of this name: FAT (12, 16, 32)
+/// only. None if the system didn't say.
+pub fn is_fat(fs: &str) -> Option<bool> {
+    let fs = fs.trim().to_ascii_lowercase();
+    if fs.is_empty() {
+        return None;
+    }
+    Some(matches!(fs.as_str(), "vfat" | "msdos" | "fat" | "fat12" | "fat16" | "fat32"))
+}
+
+/// The card is exFAT (or other), which Rockbox can't read: stop before
+/// writing anything to it.
+pub fn not_fat(fs: &str) -> String {
+    let fs = match fs.to_ascii_lowercase().as_str() {
+        "exfat" => "exFAT".to_string(),
+        // Linux's FUSE drivers (exfat-fuse, ntfs-3g)
+        "fuseblk" => "exFAT or NTFS".to_string(),
+        _ => fs.to_string(),
+    };
+    err!(
+        E511,
+        "Rockbox can't read this card: it is formatted {fs}, and Rockbox needs FAT32. Nothing was written to it. Put in a FAT32 card, or copy this one's files to the computer and format it FAT32 (FAT32 GUIDE), then press SYNC THE CARD"
+    )
 }
 
 pub enum Look {
@@ -179,15 +209,17 @@ mod imp {
         out
     }
 
-    fn mounts() -> Vec<(String, PathBuf)> {
+    /// (device, mount point, filesystem)
+    fn mounts() -> Vec<(String, PathBuf, String)> {
         let s = read("/proc/self/mountinfo");
         let unesc = |s: &str| s.replace("\\040", " ").replace("\\011", "\t").replace("\\134", "\\");
         s.lines()
             .filter_map(|l| {
                 let (a, b) = l.split_once(" - ")?;
                 let mp = a.split(' ').nth(4)?;
-                let src = b.split(' ').nth(1)?;
-                Some((src.to_string(), PathBuf::from(unesc(mp))))
+                let mut f = b.split(' ');
+                let (fs, src) = (f.next()?, f.next()?);
+                Some((src.to_string(), PathBuf::from(unesc(mp)), fs.to_string()))
             })
             .collect()
     }
@@ -208,8 +240,8 @@ mod imp {
             .unwrap_or_default();
         parts.sort();
         let vol = format!("/dev/{}", parts.first().unwrap_or(disk));
-        match mounts().into_iter().find(|(src, _)| *src == vol) {
-            Some((_, mp)) => Look::Ready(Card { mount: mp, volume: vol, disk: format!("/dev/{disk}") }),
+        match mounts().into_iter().find(|(src, _, _)| *src == vol) {
+            Some((_, mp, fs)) => Look::Ready(Card { mount: mp, volume: vol, disk: format!("/dev/{disk}"), fs }),
             None => Look::Unmounted(vol),
         }
     }
@@ -311,9 +343,13 @@ mod imp {
             let vol = parts.into_iter().next().unwrap_or_else(|| disk.clone());
             let vi = info(&vol).unwrap_or_default();
             return match (field(&vi, "Mounted:"), field(&vi, "Mount Point:")) {
-                (Some("Yes"), Some(mp)) if !mp.is_empty() => {
-                    Look::Ready(Card { mount: PathBuf::from(mp), volume: format!("/dev/{vol}"), disk: format!("/dev/{disk}") })
-                }
+                (Some("Yes"), Some(mp)) if !mp.is_empty() => Look::Ready(Card {
+                    mount: PathBuf::from(mp),
+                    volume: format!("/dev/{vol}"),
+                    disk: format!("/dev/{disk}"),
+                    // "msdos", "exfat"
+                    fs: field(&vi, "Type (Bundle):").unwrap_or_default().to_string(),
+                }),
                 _ => Look::Unmounted(vol),
             };
         }
@@ -361,7 +397,8 @@ mod imp {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE, INVALID_HANDLE_VALUE};
     use windows_sys::Win32::Storage::FileSystem::{
-        CreateFileW, GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING,
+        CreateFileW, GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW, FILE_SHARE_READ, FILE_SHARE_WRITE,
+        OPEN_EXISTING,
     };
     use windows_sys::Win32::System::Ioctl::{
         PropertyStandardQuery, StorageDeviceProperty, FSCTL_DISMOUNT_VOLUME, FSCTL_LOCK_VOLUME, IOCTL_STORAGE_EJECT_MEDIA,
@@ -438,7 +475,23 @@ mod imp {
             if std::fs::read_dir(&mount).is_err() {
                 return Look::NoMedia;
             }
-            return Look::Ready(Card { mount, volume: letter.to_string(), disk: letter.to_string() });
+            // "FAT32", "exFAT", "NTFS"
+            let mut name = [0u16; 32];
+            let ok = unsafe {
+                GetVolumeInformationW(
+                    root.as_ptr(),
+                    std::ptr::null_mut(),
+                    0,
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                    name.as_mut_ptr(),
+                    name.len() as u32,
+                )
+            };
+            let n = name.iter().position(|&c| c == 0).unwrap_or(name.len());
+            let fs = if ok != 0 { String::from_utf16_lossy(&name[..n]) } else { String::new() };
+            return Look::Ready(Card { mount, volume: letter.to_string(), disk: letter.to_string(), fs });
         }
         Look::Absent
     }
@@ -502,6 +555,20 @@ mod imp {
 #[cfg(test)]
 mod tests {
     use super::diskutil::*;
+
+    #[test]
+    fn filesystems() {
+        use super::is_fat;
+        // Linux, macOS, Windows names
+        for fat in ["vfat", "msdos", "FAT32", "FAT", "fat16"] {
+            assert_eq!(is_fat(fat), Some(true), "{fat}");
+        }
+        for not in ["exfat", "exFAT", "NTFS", "ntfs3", "fuseblk", "hfs"] {
+            assert_eq!(is_fat(not), Some(false), "{not}");
+        }
+        assert_eq!(is_fat(""), None);
+        assert!(super::not_fat("exfat").starts_with("E511") && super::not_fat("exfat").contains("formatted exFAT"));
+    }
 
     const LIST: &str = "/dev/disk4 (external, physical):
    #:                       TYPE NAME                    SIZE       IDENTIFIER

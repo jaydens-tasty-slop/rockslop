@@ -173,6 +173,9 @@ Rockbox's own touch controls and themes, as upstream ships them
 # reset, and only a restart loads them (changing a setting first undoes it)
 THEME
 reset: restart the player before changing any setting
+# button: opens a web page on formatting a microSD card FAT32 (the
+# filesystem Rockbox reads; keep "FAT32")
+FAT32 GUIDE
 FLASH
 CARD
 # {0} = a number of files, {1} = a size such as "3.4 MiB"

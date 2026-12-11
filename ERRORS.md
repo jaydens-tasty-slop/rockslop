@@ -113,6 +113,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |
 | E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Put a card in the player and press RESET. Then SYNC THE CARD (`rockslop-cli sync`). |
 | E510 | Not enough free space on the card. | Free some space. Flash again. |
+| E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. |
 | E520 | A folder could not be created on the card. | Check the card is not full or locked. Flash again. |
 | E521 | A file could not be created on the card. | Check the card is not full or locked. Flash again. |
 | E522 | Writing to the card failed. | Flash again. Try another card if it repeats. |

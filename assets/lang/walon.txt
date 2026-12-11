@@ -171,6 +171,8 @@ THEME
 = TINME
 reset: restart the player before changing any setting
 = rimetou a zero: rlancez l' aparey divant di candjî ene dene
+FAT32 GUIDE
+= GUIDE FAT32
 FLASH
 = FLASH
 CARD

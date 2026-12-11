@@ -171,6 +171,8 @@ THEME
 = ΘΕΜΑ
 reset: restart the player before changing any setting
 = επαναφορά: κάνε επανεκκίνηση πριν αλλάξεις ρύθμιση
+FAT32 GUIDE
+= ΟΔΗΓΟΣ FAT32
 FLASH
 = FLASH
 CARD

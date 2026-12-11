@@ -171,6 +171,8 @@ THEME
 = TEEMA
 reset: restart the player before changing any setting
 = lähtestatud: taaskäivita enne seadete muutmist
+FAT32 GUIDE
+= FAT32 JUHEND
 FLASH
 = FLASH
 CARD

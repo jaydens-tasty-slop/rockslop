@@ -821,6 +821,10 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
         ev.send(Event::NeedDisk(false));
     }
     ev.ok(format!("card online: {}", card.mount.display()));
+    // Rockbox reads FAT only; SDXC cards (64 GB and up) come exFAT
+    if sdcard::is_fat(&card.fs) == Some(false) {
+        return Err(sdcard::not_fat(&card.fs));
+    }
     let total = pkg.card_bytes();
     if let Some(free) = sdcard::free_space(&card) {
         let old = dir_size(&card.mount.join(".rockbox"));

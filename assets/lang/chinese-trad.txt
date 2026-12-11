@@ -171,6 +171,8 @@ THEME
 = 主題
 reset: restart the player before changing any setting
 = 已重設：變更任何設定前請先重新啟動播放器
+FAT32 GUIDE
+= FAT32 指南
 FLASH
 = 快閃
 CARD

@@ -171,6 +171,8 @@ THEME
 = MOTYW
 reset: restart the player before changing any setting
 = zresetowano: uruchom ponownie przed zmianą ustawień
+FAT32 GUIDE
+= PORADNIK FAT32
 FLASH
 = FLASH
 CARD

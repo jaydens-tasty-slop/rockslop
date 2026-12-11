@@ -143,6 +143,7 @@ async fn run(args: Vec<String>) {
         // know), lookalike (none, and stock firmware it doesn't know)
         sim.board = arg(&args, "--board").map(|b| rockslop::device::board::Board::from_id(&b).into_iter().collect());
         sim.odd_record = arg(&args, "--board").as_deref() == Some("unknown");
+        sim.card_fs = arg(&args, "--card-fs");
         Hub::start(Box::new(sim))
     } else {
         Hub::start(Box::new(Real::new()))

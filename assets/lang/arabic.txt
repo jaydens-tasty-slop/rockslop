@@ -171,6 +171,8 @@ THEME
 = السمة
 reset: restart the player before changing any setting
 = مُعاد ضبطها: أعد تشغيل المشغل قبل تغيير أي إعداد
+FAT32 GUIDE
+= دليل FAT32
 FLASH
 = فلاش
 CARD

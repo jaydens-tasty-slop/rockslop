@@ -171,6 +171,8 @@ THEME
 = THEMA
 reset: restart the player before changing any setting
 = gereset: herstart de speler voor je instellingen wijzigt
+FAT32 GUIDE
+= FAT32-GIDS
 FLASH
 = FLASH
 CARD

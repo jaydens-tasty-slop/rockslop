@@ -171,6 +171,8 @@ THEME
 = TEEMA
 reset: restart the player before changing any setting
 = nollattu: käynnistä soitin uudelleen ennen asetusten muuttamista
+FAT32 GUIDE
+= FAT32-OPAS
 FLASH
 = FLASH
 CARD

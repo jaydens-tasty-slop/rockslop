@@ -171,6 +171,8 @@ THEME
 = ธีม
 reset: restart the player before changing any setting
 = รีเซ็ตแล้ว: รีสตาร์ตเครื่องก่อนเปลี่ยนการตั้งค่า
+FAT32 GUIDE
+= คู่มือ FAT32
 FLASH
 = แฟลช
 CARD
