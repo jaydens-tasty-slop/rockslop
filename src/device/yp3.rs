@@ -25,6 +25,9 @@ pub const CPUID: u32 = 0x410F_C241;
 /// P25Q16H (docs/hardware.md); RDID bytes 85 60 15
 pub const JEDEC: [u8; 3] = [0x85, 0x60, 0x15];
 pub const CHARGE_LIMIT_MV: u32 = 4180;
+/// The SL6806's boot ROM (YP4, M7, D30) answers as 301a:2800 too, with
+/// this serial. Its WRITERAM writes flash, so nothing here may run on it.
+pub const SERIAL_SL6806: &str = "20220320000001";
 
 const CMD_WRITERAM: u8 = 9;
 const CMD_RUNRAM: u8 = 10;
@@ -113,6 +116,12 @@ impl Yp3 {
         let mut bot = Bot::new(pipe, false, true);
         bot.drain();
         let serial = bot.serial();
+        if serial.as_deref() == Some(SERIAL_SL6806) {
+            return Err(err!(
+                E267,
+                "this is an SL6806 player (YP4, M7 or D30) in download mode, not a YP3: this rockslop can't flash it yet. Nothing was written"
+            ));
+        }
         Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial })
     }
 
