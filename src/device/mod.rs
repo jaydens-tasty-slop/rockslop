@@ -8,6 +8,7 @@ pub mod rdm;
 pub mod real;
 pub mod sdcard;
 pub mod sim;
+pub mod sl6806;
 #[cfg(windows)]
 pub mod spt;
 pub mod ts17;
