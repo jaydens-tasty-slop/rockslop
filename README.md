@@ -23,8 +23,9 @@ stock:
 - **YP4**: SmartLink SL6806, 4 MiB SPI NOR. The **M7** and the **D30**
   (touchscreen) are the same family, each with its own build. Their
   download mode has the YP3's USB id; rockslop tells them apart by its
-  serial. The M7's flash layout differs (rockslop tells it from the
-  others), but a YP4 and a D30 look the same in download mode: the model
+  serial. rockslop knows each one's stock firmware (YP4 1.3.3, M7 1.3.7,
+  D30 1.3.0) and tells the M7 by its flash layout even with Rockbox on
+  it; a YP4 and a D30 that run Rockbox look the same, so then the model
   you pick decides. rockslop drives their flash with the boot ROM's own
   commands, and writes only from each unit's firmware partition (FIRM)
   up to its settings (PSMP), as its own partition table gives them. The

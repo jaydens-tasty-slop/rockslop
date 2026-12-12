@@ -152,6 +152,10 @@ const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
+    // SL6806: FIRM up to the staging sector (`known_window`)
+    (Board::Yp4, "YP4 1.3.3", "0d1f283f36f949fb5ce42e6ceda2820703b30920885ae62acb20dca9d4a5a4d1"),
+    (Board::M7, "M7 1.3.7", "2b63bee039bd62486c56f7664885b5050ccef915b5a094f2ee10993373a7fe30"),
+    (Board::D30, "D30 1.3.0", "1e91e47f2831dcc7cf7e4c6e6bc163705bd7d211d7350799cd1581b5ef045d17"),
 ];
 
 /// Where a restore writes on the unit an image is from: the family's
@@ -163,9 +167,19 @@ pub fn window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
     }
 }
 
+/// What `KNOWN` hashes: the restore window, but on the YP4 family only up
+/// to the sector its ROM's WRITERAM programs, which holds other bytes on
+/// some stock units (nothing writes below it at run time).
+fn known_window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
+    match kind {
+        Kind::Yp4 => window(kind, img).map(|(lo, _)| (lo, super::sl6806::STAGE)),
+        _ => window(kind, img),
+    }
+}
+
 /// The known stock firmware an image holds, if any: its board and version.
 pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
-    let (a, b) = window(kind, img)?;
+    let (a, b) = known_window(kind, img)?;
     let h = hex(&sha256(img.get(a as usize..b as usize)?));
     KNOWN.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1))
 }
@@ -324,5 +338,28 @@ mod tests {
         let s = super::stamp_now();
         assert_eq!(s.len(), 15);
         assert!(s.starts_with("20"));
+    }
+
+    /// The YP4 family's stock is known by FIRM up to the staging sector,
+    /// from the unit's own table (the M7's FIRM is lower).
+    #[test]
+    fn sl6806_known_window() {
+        let mut img = vec![0xffu8; 0x400000];
+        let mut put = |o: usize, b: &[u8]| img[o..o + b.len()].copy_from_slice(b);
+        put(0, b"HLKJ");
+        put(0x20, &0xb000u32.to_le_bytes());
+        for (k, w) in [2u32, 3, 0x30, 0].iter().enumerate() {
+            put(0xb000 + k * 4, &w.to_le_bytes());
+        }
+        put(0xb010, b"FIRM");
+        put(0xb014, &0xc000u32.to_le_bytes());
+        put(0xb018, &0x1000u32.to_le_bytes());
+        put(0xb020, b"PSMP");
+        put(0xb024, &0x3fc000u32.to_le_bytes());
+        put(0xb028, &0x4000u32.to_le_bytes());
+        assert_eq!(window(Kind::Yp4, &img), Some((0xc000, 0x3fc000)));
+        assert_eq!(known_window(Kind::Yp4, &img), Some((0xc000, 0x3fb000)));
+        assert_eq!(known(Kind::Yp4, &img), None);
+        assert_eq!(known_window(Kind::Yp3, &img), Some(Kind::Yp3.geometry().writable));
     }
 }
