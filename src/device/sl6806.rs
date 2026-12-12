@@ -217,15 +217,26 @@ pub fn partitions(img: &[u8]) -> Option<(u32, Vec<Part>)> {
 }
 
 /// Which boards an image's header allows, by its table's offset: the M7's
-/// sits at 0xb000, the YP4's and D30's at 0xf000 (those two are told apart
-/// by their stock windows' hashes, when known). Board ids as packages name
-/// them.
+/// sits at 0xb000, the YP4's and D30's at 0xf000. Those two have the same
+/// entries; their stock layouts (YP4 1.3.3, D30 1.3.0: one version each
+/// seen) put FONT at 0x286000 and 0x2c0000. rockslop never writes the
+/// table, so that still tells with Rockbox on the player; another FONT
+/// offset leaves both. Board ids as packages name them.
 pub fn boards(img: &[u8]) -> &'static [&'static str] {
     match partitions(img) {
         Some((0xb000, _)) => &["m7"],
-        Some((0xf000, _)) => &["yp4", "d30"],
+        Some((0xf000, parts)) => match parts.iter().find(|p| p.name == "FONT").map(|p| p.offset) {
+            Some(0x286000) => &["yp4"],
+            Some(0x2c0000) => &["d30"],
+            _ => &["yp4", "d30"],
+        },
         _ => &[],
     }
+}
+
+/// Where its table puts FONT, for the log ("FONT at 0x286000").
+pub fn font(img: &[u8]) -> Option<u32> {
+    partitions(img)?.1.iter().find(|p| p.name == "FONT").map(|p| p.offset)
 }
 
 /// Where rockslop may write on this unit, from its own table: from FIRM
@@ -277,7 +288,13 @@ mod tests {
         assert_eq!(parts.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["FIRM", "PICS", "FONT", "TONE", "PSMP"]);
         assert_eq!((parts[3].offset, parts[3].length, parts[3].crc), (0x3f9000, 0x1571, 0x1234));
         assert_eq!(window(&img), Some(WRITABLE));
-        assert_eq!(boards(&img), ["yp4", "d30"]);
+        assert_eq!(boards(&img), ["yp4"]);
+        // the D30's stock layout moves FONT; another offset leaves both
+        let mut d30 = YP4;
+        d30[2] = ("FONT", 0x2c0000, 0xca39c);
+        assert_eq!(boards(&image(0xf000, &d30)), ["d30"]);
+        d30[2].1 = 0x290000;
+        assert_eq!(boards(&image(0xf000, &d30)), ["yp4", "d30"]);
         // the staging sector is outside every partition
         assert!(parts.iter().all(|p| STAGE + SECTOR <= p.offset || STAGE >= p.offset + p.length));
         assert_eq!(boards(&image(0xb000, &YP4)), ["m7"]);

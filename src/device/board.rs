@@ -166,9 +166,10 @@ pub fn lark(model: Option<&str>) -> Ident {
 pub fn sl6806(img: &[u8]) -> Ident {
     let kind = Kind::Yp4;
     let boards: Vec<Board> = super::sl6806::boards(img).iter().filter_map(|b| Board::from_id(b)).collect();
-    let why = match super::sl6806::partitions(img) {
-        Some((at, _)) => format!("partition table at 0x{at:x}"),
-        None => "no boot header rockslop knows".into(),
+    let why = match (super::sl6806::partitions(img), super::sl6806::font(img)) {
+        (Some((0xf000, _)), Some(f)) => format!("partition table at 0xf000, FONT at 0x{f:x}"),
+        (Some((at, _)), _) => format!("partition table at 0x{at:x}"),
+        (None, _) => "no boot header rockslop knows".into(),
     };
     Ident { kind, boards, why }
 }

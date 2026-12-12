@@ -24,9 +24,10 @@ stock:
   (touchscreen) are the same family, each with its own build. Their
   download mode has the YP3's USB id; rockslop tells them apart by its
   serial. rockslop knows each one's stock firmware (YP4 1.3.3, M7 1.3.7,
-  D30 1.3.0) and tells the M7 by its flash layout even with Rockbox on
-  it; a YP4 and a D30 that run Rockbox look the same, so then the model
-  you pick decides. rockslop drives their flash with the boot ROM's own
+  D30 1.3.0), and tells them apart by their partition tables too, which
+  it never writes, so also with Rockbox on them. A table it doesn't know
+  (a YP4 or D30 from another stock version, say) leaves the model you
+  pick to decide. rockslop drives their flash with the boot ROM's own
   commands, and writes only from each unit's firmware partition (FIRM)
   up to its settings (PSMP), as its own partition table gives them. The
   ROM can't read the battery, so rockslop asks you whether it's charged

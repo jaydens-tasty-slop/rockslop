@@ -157,8 +157,13 @@ impl Sim {
     /// stock firmware) says it is.
     fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
         if kind == Kind::Yp4 {
-            let boards = self.board.clone().unwrap_or(vec![board::Board::Yp4, board::Board::D30]);
-            let why = if boards == [board::Board::M7] { "partition table at 0xb000" } else { "partition table at 0xf000" };
+            let boards = self.board.clone().unwrap_or(vec![board::Board::Yp4]);
+            let why = match boards.as_slice() {
+                [board::Board::M7] => "partition table at 0xb000",
+                [board::Board::Yp4] => "partition table at 0xf000, FONT at 0x286000",
+                [board::Board::D30] => "partition table at 0xf000, FONT at 0x2c0000",
+                _ => "partition table at 0xf000",
+            };
             return board::Ident { kind, boards, why: why.into() };
         }
         if kind == Kind::Ts17 {
