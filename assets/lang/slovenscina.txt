@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = priklopi med držanjem, ~4 s
 on the player: System > Debug > {0}
 = na predvajalniku: Sistem > Debug > {0}
+the player must be off
+= predvajalnik mora biti izklopljen
+HOLD M
+= DRŽI M
+keep holding M until it links
+= drži M, dokler se ne poveže
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Najprej izklopi predvajalnik, nato drži M, preden priključiš kabel, in drži naprej.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= IZKLOPI, DRŽI M, PRIKLOPI USB
+BATTERY
+= BATERIJA
+This player can't report its battery in download mode. Is it charged?
+= Predvajalnik v načinu prenosa ne more sporočiti stanja baterije. Je napolnjen?
+CHARGED: GO
+= POLN: NAPREJ
+NOT YET
+= ŠE NE
+Charge it for an hour on USB first, then press FLASH again
+= Najprej ga eno uro polni prek USB, nato znova pritisni FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Prekinjeno? Nič ni izgubljeno: izklopi ga, drži M, priključi USB in znova zapiši flash
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Izklopi predvajalnik in ga odklopi: način prenosa ga še naprej polni. Nato ga vklopi.
+COPY THE CARD FILES
+= KOPIRAJ DATOTEKE KARTICE
+CARD READER
+= ČITALNIK KARTIC
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Izklopi predvajalnik, vzemi iz njega kartico microSD in jo vstavi v čitalnik kartic na tem računalniku.
+waiting for the card
+= čakam na kartico
+CANCEL
+= PREKLIČI
+a card
+= kartica
+rockslop set this card up before: {0}
+= rockslop je to kartico že pripravil: {0}
+Copy the {0}'s card files onto this card?
+= Kopiram datoteke kartice predvajalnika {0} na to kartico?
+NOT THIS ONE
+= NE TA
+COPY
+= KOPIRAJ
+Put the card back in the player, then switch it on.
+= Vstavi kartico nazaj v predvajalnik in ga vklopi.
+download mode is back
+= način prenosa je spet na voljo
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= izklopi predvajalnik, nato drži M ob priklopu USB in drži, dokler se ne poveže
+switch the player off, unplug it, then switch it on
+= izklopi predvajalnik, odklopi ga in ga nato vklopi
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox tega predvajalnika še nima USB diska: datoteke kartice gredo na kartico prek čitalnika kartic
+the player is not in download mode: switch it off, then hold M while connecting USB
+= predvajalnik ni v načinu prenosa: izklopi ga, nato drži M ob priklopu USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= predvajalnik se v 5 minutah ni vrnil v način prenosa; nič ni bilo zapisano
+waiting for the player's card in a card reader
+= čakam na kartico predvajalnika v čitalniku kartic
+a card turned up: {0} at {1}
+= kartica se je pojavila: {0} na {1}
+the card in the card reader went away: put it back, then try again
+= kartica v čitalniku kartic je izginila: vstavi jo nazaj in poskusi znova
+no card turned up in a card reader
+= v čitalniku kartic se ni pojavila nobena kartica
+the player loads the reset theme when it starts
+= predvajalnik ob zagonu naloži ponastavljeno temo
 follow the steps above
 = sledi korakom zgoraj
 THE {0} PACKAGE

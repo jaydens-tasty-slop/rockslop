@@ -127,6 +127,12 @@ impl Sim {
                 ("NOR", "4 MiB, fw0_sys @ 0x14000".into(), Some(true)),
                 ("CELL", "3.88 V  CHARGER GUARDED".into(), Some(true)),
             ],
+            Kind::Yp4 => vec![
+                ("USB", "301a:2800 SMTLINK (serial 20220320000001)".into(), Some(true)),
+                ("CHIP", "SL6806".into(), Some(true)),
+                ("NOR", "4 MiB, FIRM @ 0x10000, PSMP @ 0x3FC000".into(), Some(true)),
+                ("CELL", "not readable in download mode".into(), None),
+            ],
         };
         for (k, v, ok) in lines {
             self.nap(260);
@@ -150,6 +156,11 @@ impl Sim {
     /// What the probe (a hint, from the device record) or the backup (the
     /// stock firmware) says it is.
     fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
+        if kind == Kind::Yp4 {
+            let boards = self.board.clone().unwrap_or(vec![board::Board::Yp4, board::Board::D30]);
+            let why = if boards == [board::Board::M7] { "partition table at 0xb000" } else { "partition table at 0xf000" };
+            return board::Ident { kind, boards, why: why.into() };
+        }
         if kind == Kind::Ts17 {
             // the model text names it
             let model = match self.board.as_deref() {
@@ -212,6 +223,7 @@ impl Backend for Sim {
         let arrive = match kind {
             Kind::Yp3 => 5.5,
             Kind::Ts17 => 3.5,
+            Kind::Yp4 => 4.5,
         };
         if el > arrive {
             let mode = if kind == Kind::Ts17 { Mode::Stock } else { Mode::Rom };
@@ -255,26 +267,53 @@ impl Backend for Sim {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board } => self.flash(kind, Some(package), any_board, ev),
-            Cmd::Restore { kind, .. } => self.flash(kind, None, false, ev),
+            Cmd::Flash { kind, package, any_board, model } => self.flash(kind, Some(package), any_board, model, ev),
+            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
+            Cmd::FindCard => {
+                ev.info("waiting for the player's card in a card reader");
+                self.nap(3000);
+                let mount = PathBuf::from("/run/media/user/YP4CARD");
+                ev.ok(format!("a card turned up: YP4CARD at {}", mount.display()));
+                ev.send(Event::CardOffer(super::sdcard::Offer { mount, label: "YP4CARD".into(), size: 31_914_983_424, fs: "vfat".into(), record: None }));
+                Ok(())
+            }
+            Cmd::SyncTo { kind, package, .. } => {
+                let pkg = Package::open(&package).ok();
+                ev.phase(Phase::Sync);
+                self.card_check(ev)?;
+                let (files, bytes) = self.sync(kind, pkg.as_ref(), 1024 * 4096, ev);
+                ev.phase(Phase::Done);
+                ev.send(Event::Done(Outcome { files, bytes, card: true, ..Default::default() }));
+                Ok(())
+            }
         }
     }
 }
 
 impl Sim {
-    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, ev: &Sink) -> Result<(), String> {
         let restoring = package.is_none();
         let pkg = package.as_ref().and_then(|p| Package::open(p).ok());
         let (sectors, sector_size) = match kind {
             Kind::Yp3 => (512u32, 4096u32),
-            Kind::Ts17 => (1024, 4096),
+            Kind::Ts17 | Kind::Yp4 => (1024, 4096),
         };
         let (lo, hi) = match kind {
             Kind::Yp3 => (0xE000 / 4096, 0x1FC000 / 4096),
             Kind::Ts17 => (0x14000 / 4096, 0x1BB000 / 4096),
+            Kind::Yp4 => (0x10000 / 4096, 0x3FC000 / 4096),
         };
         ev.phase(Phase::Connect);
+        if kind == Kind::Yp4 {
+            // its download mode closed while the user chose: they connect again
+            self.nap(600);
+            ev.send(Event::NeedRom(true));
+            ev.warn("switch the player off, then hold M while connecting USB, and keep holding until it links");
+            self.nap(4200);
+            ev.send(Event::NeedRom(false));
+            ev.ok("download mode is back");
+        }
         ev.info("reattaching to download mode");
         self.nap(300);
         ev.send(Event::Layout { sectors, sector_size });
@@ -299,7 +338,10 @@ impl Sim {
                 ev.progress(i as f32 / sectors as f32);
             }
             ev.ok("backup -> ~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin");
-            let id = self.ident(kind, true);
+            let mut id = self.ident(kind, true);
+            if let Some(m) = model.filter(|m| kind == Kind::Yp4 && id.boards.len() > 1 && id.boards.contains(m)) {
+                id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
+            }
             ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
             ev.send(Event::Board(id.clone()));
             if !id.known() {
@@ -350,6 +392,18 @@ impl Sim {
             }
         }
         ev.ok("flash checksum OK");
+        if kind == Kind::Yp4 {
+            ev.warn("switch the player off, unplug it, then switch it on");
+            if !restoring {
+                ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
+            }
+            self.state = None;
+            self.watch = None;
+            let backup = (!restoring).then(|| PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));
+            ev.phase(Phase::Done);
+            ev.send(Event::Done(Outcome { restored: restoring, replug: true, backup, ..Default::default() }));
+            return Ok(());
+        }
         ev.phase(Phase::Reboot);
         ev.warn(if restoring { "rebooting into stock firmware" } else { "rebooting into Rockbox" });
         self.state = None;
@@ -393,7 +447,7 @@ impl Sim {
 
     /// The card part of a flash: (files, bytes).
     fn sync(&mut self, kind: Kind, pkg: Option<&Package>, stock_size: u64, ev: &Sink) -> (usize, u64) {
-        ev.ok("card online: /run/media/user/YP3CARD");
+        ev.ok(format!("card online: /run/media/user/{}CARD", kind.name()));
         let names: Vec<(String, u64)> = match &pkg {
             Some(p) if !p.files.is_empty() => p.files.iter().map(|f| (f.path.clone(), f.size)).collect(),
             _ => demo_card(),
@@ -478,7 +532,7 @@ impl Sim {
         self.card_check(ev)?;
         let size = match kind {
             Kind::Yp3 => 512 * 4096,
-            Kind::Ts17 => 1024 * 4096,
+            Kind::Ts17 | Kind::Yp4 => 1024 * 4096,
         };
         let (files, bytes) = self.sync(kind, pkg.as_ref(), size, ev);
         ev.phase(Phase::Done);

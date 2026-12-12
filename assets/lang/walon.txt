@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = conectez tot tinant, ~4 s
 on the player: System > Debug > {0}
 = sol aparey: Sistinme > Disbugaedje > {0}
+the player must be off
+= l' aparey divrè esse distindou
+HOLD M
+= TINEZ M
+keep holding M until it links
+= tinez M disqu' i s' conecte
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Distindez d' aberwete l' aparey, puis tinez M divant d' mette li cåve, et tinez todi.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= DISTINDEZ, TINEZ M, CONECTEZ USB
+BATTERY
+= BATREYE
+This player can't report its battery in download mode. Is it charged?
+= Cist aparey ni sait nén dire si batreye e môde download. Est-i tchedjî?
+CHARGED: GO
+= TCHEDJÎ: ALEZ
+NOT YET
+= NÉN ENCOR
+Charge it for an hour on USB first, then press FLASH again
+= Tchedjîz-l d' aberwete ene eure so USB, puis rapoyîz so FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Copé? Rén n' est piedou: distindez-l, tinez M, conectez USB et rflashîz
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Distindez l' aparey et distchôkîz-l: li môde download continouwe a tchedjî. Puis alumez-l.
+COPY THE CARD FILES
+= KOPIÎ LES FITCHÎS DI L' CARTE
+CARD READER
+= LIJEU DI CARTES
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Distindez l' aparey, tirez foû si carte microSD et metez-l dins on lijeu di cartes so cist ordinateur.
+waiting for the card
+= ratindant l' carte
+CANCEL
+= ANULER
+a card
+= ene carte
+rockslop set this card up before: {0}
+= rockslop a ddja apontyî cisse carte: {0}
+Copy the {0}'s card files onto this card?
+= Kopiî les fitchîs di l' carte do {0} so cisse carte?
+NOT THIS ONE
+= NÉN CISSE-ci
+COPY
+= KOPIÎ
+Put the card back in the player, then switch it on.
+= Rimetoz l' carte dins l' aparey, puis alumez-l.
+download mode is back
+= li môde download est revenou
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= distindez l' aparey, puis tinez M tot conectant USB, et tinez disqu' i s' conecte
+switch the player off, unplug it, then switch it on
+= distindez l' aparey, distchôkîz-l, puis alumez-l
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= li Rockbox di cist aparey n' a co nou disk USB: les fitchîs di l' carte si mettèt avou on lijeu di cartes
+the player is not in download mode: switch it off, then hold M while connecting USB
+= l' aparey n' est nén e môde download: distindez-l, puis tinez M tot conectant USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= l' aparey n' est nén rivenou e môde download e 5 minutes; rén n' a stî scrit
+waiting for the player's card in a card reader
+= ratindant l' carte di l' aparey dins on lijeu di cartes
+a card turned up: {0} at {1}
+= ene carte est aparowe: {0} so {1}
+the card in the card reader went away: put it back, then try again
+= l' carte dins l' lijeu di cartes a disparou: rimetoz-l, puis rissayîz
+no card turned up in a card reader
+= nole carte n' est aparowe dins on lijeu di cartes
+the player loads the reset theme when it starts
+= l' aparey tchèrdje li tinme rimetou a zero cwand i enonde
 follow the steps above
 = shuvez les hopes chal dizeu
 THE {0} PACKAGE

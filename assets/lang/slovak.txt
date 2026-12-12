@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = pripoj počas držania, ~4 s
 on the player: System > Debug > {0}
 = v prehrávači: Systém > Ladenie > {0}
+the player must be off
+= prehrávač musí byť vypnutý
+HOLD M
+= PODRŽ M
+keep holding M until it links
+= podrž M, kým sa nepripojí
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Najprv vypni prehrávač, potom podrž M skôr, než zasunieš kábel, a drž ďalej.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= VYPNI, PODRŽ M, PRIPOJ USB
+BATTERY
+= BATÉRIA
+This player can't report its battery in download mode. Is it charged?
+= Tento prehrávač v režime sťahovania nevie hlásiť batériu. Je nabitý?
+CHARGED: GO
+= NABITÝ: ŠTART
+NOT YET
+= ZATIAĽ NIE
+Charge it for an hour on USB first, then press FLASH again
+= Najprv ho hodinu nabíjaj cez USB, potom znova stlač FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Prerušené? Nič sa nestratí: vypni, podrž M, pripoj USB a flashuj znova
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Vypni prehrávač a odpoj ho: v režime sťahovania sa ďalej nabíja. Potom ho zapni.
+COPY THE CARD FILES
+= KOPÍROVAŤ SÚBORY KARTY
+CARD READER
+= ČÍTAČKA KÁRT
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Vypni prehrávač, vyber jeho kartu microSD a vlož ju do čítačky kariet v tomto počítači.
+waiting for the card
+= čaká sa na kartu
+CANCEL
+= ZRUŠIŤ
+a card
+= karta
+rockslop set this card up before: {0}
+= rockslop túto kartu už pripravil: {0}
+Copy the {0}'s card files onto this card?
+= Skopírovať súbory karty zariadenia {0} na túto kartu?
+NOT THIS ONE
+= NIE TÚTO
+COPY
+= KOPÍROVAŤ
+Put the card back in the player, then switch it on.
+= Vlož kartu späť do prehrávača a zapni ho.
+download mode is back
+= režim sťahovania je späť
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= vypni prehrávač, potom podrž M pri pripájaní USB a drž, kým sa nepripojí
+switch the player off, unplug it, then switch it on
+= vypni prehrávač, odpoj ho, potom ho zapni
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox tohto prehrávača zatiaľ nemá USB disk: súbory karty sa dostanú na kartu cez čítačku kariet
+the player is not in download mode: switch it off, then hold M while connecting USB
+= prehrávač nie je v režime sťahovania: vypni ho, potom podrž M pri pripájaní USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= prehrávač sa do 5 minút nevrátil do režimu sťahovania; nič sa nezapísalo
+waiting for the player's card in a card reader
+= čaká sa na kartu prehrávača v čítačke kariet
+a card turned up: {0} at {1}
+= objavila sa karta: {0} na {1}
+the card in the card reader went away: put it back, then try again
+= karta v čítačke kariet zmizla: vlož ju späť a skús to znova
+no card turned up in a card reader
+= v čítačke kariet sa neobjavila žiadna karta
+the player loads the reset theme when it starts
+= prehrávač pri štarte načíta obnovený motív
 follow the steps above
 = postupuj podľa krokov vyššie
 THE {0} PACKAGE

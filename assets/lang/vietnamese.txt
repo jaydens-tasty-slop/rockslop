@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = cắm vào trong khi giữ, ~4 s
 on the player: System > Debug > {0}
 = trên máy: Hệ thống > Chế độ Gỡ lỗi > {0}
+the player must be off
+= máy phải tắt
+HOLD M
+= GIỮ M
+keep holding M until it links
+= giữ M cho đến khi kết nối
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Hãy tắt máy trước, rồi giữ M trước khi cắm cáp và tiếp tục giữ.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= TẮT MÁY, GIỮ M, CẮM USB
+BATTERY
+= PIN
+This player can't report its battery in download mode. Is it charged?
+= Máy này không báo được pin trong chế độ tải xuống. Pin đã sạc chưa?
+CHARGED: GO
+= ĐÃ SẠC: TIẾP
+NOT YET
+= CHƯA
+Charge it for an hour on USB first, then press FLASH again
+= Hãy sạc qua USB một giờ trước, rồi nhấn FLASH lần nữa
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Bị ngắt giữa chừng? Không mất gì: tắt máy, giữ M, cắm USB và flash lại
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Tắt máy và rút ra: chế độ tải xuống vẫn sạc máy. Sau đó bật máy.
+COPY THE CARD FILES
+= SAO CHÉP TỆP THẺ
+CARD READER
+= ĐẦU ĐỌC THẺ
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Tắt máy, lấy thẻ microSD ra và cắm vào đầu đọc thẻ trên máy tính này.
+waiting for the card
+= đang chờ thẻ
+CANCEL
+= HỦY
+a card
+= một thẻ
+rockslop set this card up before: {0}
+= rockslop đã thiết lập thẻ này trước đây: {0}
+Copy the {0}'s card files onto this card?
+= Sao chép tệp thẻ của {0} vào thẻ này?
+NOT THIS ONE
+= KHÔNG PHẢI
+COPY
+= SAO CHÉP
+Put the card back in the player, then switch it on.
+= Cắm thẻ lại vào máy, rồi bật máy.
+download mode is back
+= chế độ tải xuống đã trở lại
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= tắt máy, rồi giữ M khi cắm USB và giữ cho đến khi kết nối
+switch the player off, unplug it, then switch it on
+= tắt máy, rút ra, rồi bật lại
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox của máy này chưa có ổ USB: tệp thẻ được chép bằng đầu đọc thẻ
+the player is not in download mode: switch it off, then hold M while connecting USB
+= máy không ở chế độ tải xuống: tắt máy, rồi giữ M khi cắm USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= máy không quay lại chế độ tải xuống trong 5 phút; chưa ghi gì
+waiting for the player's card in a card reader
+= đang chờ thẻ của máy trong đầu đọc thẻ
+a card turned up: {0} at {1}
+= đã thấy một thẻ: {0} tại {1}
+the card in the card reader went away: put it back, then try again
+= thẻ trong đầu đọc thẻ đã biến mất: cắm lại rồi thử lại
+no card turned up in a card reader
+= không thấy thẻ nào trong đầu đọc thẻ
+the player loads the reset theme when it starts
+= máy tải giao diện đã đặt lại khi khởi động
 follow the steps above
 = làm theo các bước ở trên
 THE {0} PACKAGE

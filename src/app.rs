@@ -19,7 +19,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{real::Real, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
+use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
 use rockslop::pkg::Package;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
 use std::f32::consts::{PI, TAU};
@@ -83,7 +83,7 @@ impl Actor {
             scale: Spring::new(1.0, 60.0, 14.0),
             reveal: Spring::new(0.0, 9.0, 6.0),
             glow: Spring::new(0.9, 40.0, 12.0),
-            spin: if x < 0.0 { 0.3 } else { -0.4 },
+            spin: if x <= 0.0 { 0.3 } else { -0.4 },
             spin_rate: 0.35,
             orbit: Vec2::ZERO,
             orbit_v: Vec2::ZERO,
@@ -208,6 +208,12 @@ enum PkgMsg {
     Done(Result<Package, String>),
 }
 
+/// What the battery question holds back.
+enum Go {
+    Flash,
+    Restore(PathBuf),
+}
+
 #[derive(Default)]
 struct Job {
     restoring: bool,
@@ -225,6 +231,10 @@ struct Job {
     need_card: bool,
     /// Rockbox is up without a USB disk (USB Mode: Charge Only?)
     need_disk: bool,
+    /// the YP4 family's download mode closed: connect again, holding M
+    need_rom: bool,
+    /// a card sync to a card in a card reader (Cmd::SyncTo)
+    reader: bool,
     outcome: Option<Outcome>,
     error: Option<String>,
     started: f32,
@@ -238,9 +248,9 @@ struct Job {
 }
 
 impl Job {
-    /// waiting on the user (a card, or the disk): amber
+    /// waiting on the user (a card, the disk, or the ROM): amber
     fn waiting(&self) -> bool {
-        self.need_card || self.need_disk
+        self.need_card || self.need_disk || self.need_rom
     }
 }
 
@@ -328,7 +338,7 @@ pub struct App {
     pub g: Gfx,
     world: World,
     batch: LineBatch,
-    actors: [Actor; 2],
+    actors: [Actor; 3],
     cable: Cable,
     lcd: RenderTarget,
     /// the light behind the player's screen: what shines through it
@@ -421,6 +431,12 @@ pub struct App {
     waiver: Option<Waiver>,
     /// signed in this session (if saving it failed, it isn't asked again)
     waived: bool,
+    /// the YP4 family's battery question, while it's up: when it opened,
+    /// and what it holds back
+    charge: Option<(f32, Go)>,
+    /// the card-reader path (a player whose Rockbox has no USB disk):
+    /// waiting for its card since then, and the card that turned up, when
+    reader: Option<(f32, Option<(Offer, f32)>)>,
 }
 
 /// Muted with the sound badge (or M) last time: rockslop starts muted.
@@ -449,9 +465,9 @@ struct Step {
 }
 
 /// Firmware of its own, to be left before download mode: Rockbox, or the
-/// YP3's stock firmware.
+/// stock firmware of the YP3 and YP4 families.
 fn os_mode(k: Kind, m: Mode) -> bool {
-    m == Mode::Rockbox || (k == Kind::Yp3 && m == Mode::Stock)
+    m == Mode::Rockbox || (k != Kind::Ts17 && m == Mode::Stock)
 }
 
 /// 0..1 noise from an integer.
@@ -485,15 +501,12 @@ fn idx(k: Kind) -> usize {
     match k {
         Kind::Yp3 => 0,
         Kind::Ts17 => 1,
+        Kind::Yp4 => 2,
     }
 }
 
 fn kind_of(i: usize) -> Kind {
-    if i == 0 {
-        Kind::Yp3
-    } else {
-        Kind::Ts17
-    }
+    [Kind::Yp3, Kind::Ts17, Kind::Yp4][i]
 }
 
 fn mib(b: u64) -> String {
@@ -507,7 +520,10 @@ fn mib(b: u64) -> String {
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
         let flavours = Board::ALL.iter().map(|b| (b.target(), opts.flavour.unwrap_or_else(|| releases::chosen_flavour(b.target())))).collect();
-        let link_board = opts.board.filter(|b| b.kind() == Kind::Yp3).unwrap_or(Board::Yp3);
+        let link_board = opts.board.filter(|b| b.kind() == opts.kind && b.shown()).unwrap_or(match opts.kind {
+            Kind::Yp4 => Board::Yp4,
+            _ => Board::Yp3,
+        });
         let lcd = render_target(128, 160);
         lcd.texture.set_filter(FilterMode::Nearest);
         let lcd_light = render_target(128, 160);
@@ -519,7 +535,7 @@ impl App {
             g: Gfx::new(),
             world,
             batch: LineBatch::new(),
-            actors: [Actor::new(Kind::Yp3, -4.4), Actor::new(Kind::Ts17, 4.4)],
+            actors: [Actor::new(Kind::Yp3, -6.4), Actor::new(Kind::Ts17, 0.0), Actor::new(Kind::Yp4, 6.4)],
             cable: Cable::new(),
             lcd,
             lcd_light,
@@ -577,6 +593,8 @@ impl App {
             encore: None,
             encored: false,
             waiver: None,
+            charge: None,
+            reader: None,
             waived: false,
         };
         // the releases, by the time a player is picked
@@ -613,10 +631,10 @@ impl App {
     }
 
     /// Where the download-mode walkthrough is in its loop, in seconds.
-    /// YP3: power off (0..1.6), hold Down (1.6..), plug in (3.0..7.4).
+    /// YP3 and YP4: power off (0..1.6), hold the key (1.6..), plug in (3.0..7.4).
     /// TS17: plug in (1.4..6.2).
     fn link_loop(&self) -> f32 {
-        let period = if self.kind() == Kind::Yp3 { 8.4 } else { 7.0 };
+        let period = if self.kind() == Kind::Ts17 { 7.0 } else { 8.4 };
         (self.screen_t - 0.5).max(0.0) % period
     }
 
@@ -686,7 +704,7 @@ impl App {
                 self.flash = 0.9;
                 self.flash_col = pal::ACID;
                 self.world.speed = 22.0;
-                self.credits_due = true;
+                self.credits_due = !self.reader_due();
             }
             Screen::Credits => {
                 // he's been: he's back
@@ -950,6 +968,14 @@ impl App {
                     }
                     self.job.need_disk = b;
                 }
+                Event::NeedRom(b) => {
+                    if b && !self.job.need_rom {
+                        self.kick = 0.7;
+                        self.flash = 0.4;
+                        self.flash_col = pal::AMBER;
+                    }
+                    self.job.need_rom = b;
+                }
                 Event::Ready => {
                     if self.link.probing {
                         self.link.probing = false;
@@ -965,6 +991,20 @@ impl App {
                     self.job.ended = Some(self.time);
                     self.job.need_card = false;
                     self.job.need_disk = false;
+                    self.job.need_rom = false;
+                }
+                Event::CardOffer(o) => {
+                    if let Some(r) = &mut self.reader {
+                        r.1 = Some((o, self.time));
+                        self.audio.sfx(Sfx::Link);
+                        self.kick = 0.6;
+                    }
+                }
+                // the card-reader wait, cancelled
+                Event::Failed(e) if e.starts_with("E512") => self.reader = None,
+                Event::Failed(e) if self.reader.is_some() && self.screen != Screen::Execute => {
+                    self.reader = None;
+                    self.say(Lvl::Err, i18n::msg(&e));
                 }
                 Event::Failed(e) => {
                     let e = i18n::msg(&e);
@@ -974,6 +1014,7 @@ impl App {
                         self.job.ended = Some(self.time);
                         self.job.need_card = false;
                         self.job.need_disk = false;
+                        self.job.need_rom = false;
                     } else {
                         self.link.probing = false;
                         self.link.error = Some(e);
@@ -1076,6 +1117,25 @@ impl App {
         if let Some(w) = &mut self.waiver {
             w.keys(self.time);
         }
+        if let Some((t0, offer)) = &self.reader {
+            // the demo's auto pilot takes the card it's offered
+            let auto = self.opts.demo && self.opts.auto && offer.as_ref().is_some_and(|(_, t)| self.time - t > 2.4);
+            if is_key_pressed(KeyCode::Escape) {
+                self.reader_answer(None);
+            } else if auto && self.time - t0 > 0.0 {
+                self.reader_answer(Some(true));
+            }
+            return;
+        }
+        if let Some((t0, _)) = &self.charge {
+            // the demo's auto pilot says it is charged, after a look
+            if is_key_pressed(KeyCode::Escape) {
+                self.charge_answer(false);
+            } else if self.opts.demo && self.opts.auto && self.time - t0 > 2.4 {
+                self.charge_answer(true);
+            }
+            return;
+        }
         if is_key_pressed(KeyCode::L) && self.lang_ok() {
             self.open_picker();
             return;
@@ -1095,11 +1155,10 @@ impl App {
                     self.sel = idx(self.opts.kind);
                     self.go(Screen::Link);
                 }
-                if is_key_pressed(KeyCode::Left) || is_key_pressed(KeyCode::Key1) {
-                    self.sel = 0;
-                    self.go(Screen::Link);
-                } else if is_key_pressed(KeyCode::Right) || is_key_pressed(KeyCode::Key2) {
-                    self.sel = 1;
+                // Left and Right take the end players, 1/2/3 each one
+                let keys = [(KeyCode::Key1, 0), (KeyCode::Key2, 1), (KeyCode::Key3, 2), (KeyCode::Left, 0), (KeyCode::Right, 2)];
+                if let Some(&(_, i)) = keys.iter().find(|(k, _)| is_key_pressed(*k)) {
+                    self.sel = i;
                     self.go(Screen::Link);
                 }
                 // the ghost drag turns its player as a real one would
@@ -1152,7 +1211,8 @@ impl App {
                         self.link.kicked = true;
                         self.hub.send(Cmd::Kick(Kind::Ts17));
                     }
-                } else if !self.link.probing {
+                } else if !self.link.probing && self.kind() != Kind::Yp4 {
+                    // (the YP4 family's download mode may close by itself)
                     self.link.probed_at = None;
                 }
                 if let Some(t) = self.link.probed_at {
@@ -1190,8 +1250,9 @@ impl App {
                         self.flash_pressed();
                     }
                 }
-                // lost the link: back to the instructions
-                if self.seen().map(|s| s.mode) != Some(Mode::Rom) && self.screen_t > 0.5 {
+                // lost the link: back to the instructions (the YP4 family's
+                // download mode closes by itself: it is asked for again at the flash)
+                if self.kind() != Kind::Yp4 && self.seen().map(|s| s.mode) != Some(Mode::Rom) && self.screen_t > 0.5 {
                     self.link.seen_at = None;
                     self.go(Screen::Link);
                 }
@@ -1205,6 +1266,9 @@ impl App {
                 }
             }
             Screen::Complete => {
+                if self.opts.demo && self.opts.auto && self.reader_due() && self.screen_t > 3.0 {
+                    self.open_reader();
+                }
                 if is_key_pressed(KeyCode::Escape) {
                     self.go(Screen::Select);
                 } else if self.credits_due && self.screen_t > CREDITS_AFTER && !self.ui.captured {
@@ -1280,12 +1344,12 @@ impl App {
         if t < 0.0 {
             return None;
         }
-        // one player then the other, every 6 s: the pointer fades in,
+        // one player then the next, every 6 s: the pointer fades in,
         // drags, and fades out
         let (k, c) = ((t / 6.0) as usize, t % 6.0);
         let f = clamp01((c - 0.4) / GHOST_DRAG);
         let vis = clamp01(c * 3.0).min(clamp01((GHOST_DRAG + 1.0 - c) * 3.0));
-        (vis > 0.0).then_some((k % 2, f, vis))
+        (vis > 0.0).then_some((k % 3, f, vis))
     }
 
     /// The player runs firmware of its own that has to be left first (or
@@ -1324,6 +1388,11 @@ impl App {
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
             // the TS28's rescue key is Vol+ (Power is not proven on it)
+            Kind::Yp4 => {
+                steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), None, None));
+                steps.push(st(tr("HOLD M"), tr("keep holding"), None, None));
+                steps.push(st(tr("CONNECT USB"), tr("keep holding M until it links"), Some(Feature::Usb), None));
+            }
             Kind::Ts17 if os && self.model() == Some(Board::Ts28) => {
                 steps.push(st(tr("SWITCH OFF"), tr("hold POWER until the screen goes dark"), None, None));
                 steps.push(st(tr("HOLD VOL+"), tr("plug in while holding, ~4 s"), None, None));
@@ -1342,11 +1411,11 @@ impl App {
         }
         let n = steps.len();
         let first = os as usize;
-        // the walkthrough's loop: YP3 power off, hold Down (1.6 s), plug
-        // in (3.0 s); TS17 power, plug in (1.4 s)
+        // the walkthrough's loop: YP3 and YP4 power off, hold the key
+        // (1.6 s), plug in (3.0 s); TS17 power, plug in (1.4 s)
         let cyc = self.link_loop();
         let walk = match self.kind() {
-            Kind::Yp3 => (cyc >= 1.6) as usize + (cyc >= 3.0) as usize,
+            Kind::Yp3 | Kind::Yp4 => (cyc >= 1.6) as usize + (cyc >= 3.0) as usize,
             Kind::Ts17 => (cyc >= 1.4) as usize,
         };
         let (active, done) = match self.seen().map(|s| s.mode) {
@@ -1378,6 +1447,7 @@ impl App {
                 None => {
                     let how = match (self.kind(), self.from_os()) {
                         (Kind::Yp3, _) => tr("Power the player off first, then hold DOWN before the cable goes in, and keep holding."),
+                        (Kind::Yp4, _) => tr("Power the player off first, then hold M before the cable goes in, and keep holding."),
                         (Kind::Ts17, true) => tr("Hold POWER while you plug the cable in, and keep holding for about 4 seconds."),
                         (Kind::Ts17, false) => tr("Switch the player on first: hold POWER on its bottom edge."),
                     };
@@ -1467,7 +1537,7 @@ impl App {
         let size = self.g.size();
         // keep the models clear of the HUD on narrow windows
         let aspect = (size.x / size.y.max(1.0)).clamp(1.0, 2.2);
-        let side = 4.4 * (aspect / 1.6).min(1.15);
+        let side = 6.4 * (aspect / 1.6).min(1.15);
         let left = -12.0 * (aspect / 1.6).min(1.2) * 0.47;
         // with Clippy up, the player steps right, clear of his bubble
         let left = left + 1.8 * self.clippy.presence();
@@ -1475,42 +1545,44 @@ impl App {
         let need_card = self.job.need_card;
         let hover = self.hover;
         let hint = self.hint;
-        for i in 0..2 {
+        for i in 0..3 {
             let a = &mut self.actors[i];
             let chosen = i == sel;
             let (pos, yaw, pitch, scale, reveal, spin): (Vec3, Option<f32>, f32, f32, f32, f32) = match s {
                 Screen::Boot => {
-                    let x = if i == 0 { -side } else { side };
+                    let x = (i as f32 - 1.0) * side;
                     let r = if st > 1.2 { 1.0 } else { 0.0 };
                     (vec3(x, 0.2, if st > 1.2 { 0.0 } else { -30.0 }), None, 0.12, 1.0, r, 0.35)
                 }
                 Screen::Select => {
-                    let x = if i == 0 { -side } else { side };
+                    let x = (i as f32 - 1.0) * side;
                     let h = hover == Some(i);
                     let other = hover.is_some() && !h;
                     // a hovered hint box turns its feature to the camera
                     let aim = hint.filter(|(j, _)| *j == i).and_then(|(_, f)| a.p.anchor(f)).map(|an| aim_at(an, a.yaw.x + a.spin));
+                    // three abreast: a little smaller and lower, clear of
+                    // the buttons top left
                     (
-                        vec3(x, 0.2, if h { 1.6 } else { 0.0 }),
+                        vec3(x, -0.3, if h { 1.6 } else { 0.0 }),
                         aim.map(|(y, _)| y),
                         aim.map(|(_, p)| p).unwrap_or(0.12),
                         if h {
-                            1.08
-                        } else if other {
                             0.95
+                        } else if other {
+                            0.84
                         } else {
-                            1.0
+                            0.88
                         },
                         1.0,
                         if h { 0.9 } else { 0.35 },
                     )
                 }
                 _ if !chosen => {
-                    let x = if i == 0 { -15.0 } else { 15.0 };
+                    let x = (i as f32 - 1.0) * 15.0;
                     (vec3(x, -1.0, -14.0), None, 0.12, 0.8, 0.0, 0.35)
                 }
                 Screen::Link => {
-                    let yaw = if a.p.kind == Kind::Yp3 { -0.42 } else { 0.42 };
+                    let yaw = if a.p.kind == Kind::Ts17 { 0.42 } else { -0.42 };
                     (vec3(left, 1.2, 3.0), Some(yaw), -0.42, 1.0, 1.0, 0.0)
                 }
                 Screen::Payload => (vec3(left + 0.4, 0.5, 2.6), Some(1.15), 0.1, 1.0, 1.0, 0.0),
@@ -1586,7 +1658,7 @@ impl App {
                 if self.seen().is_some() {
                     1.0
                 } else {
-                    let plug = if self.kind() == Kind::Yp3 { 3.0..7.4 } else { 1.4..6.2 };
+                    let plug = if self.kind() == Kind::Ts17 { 1.4..6.2 } else { 3.0..7.4 };
                     if plug.contains(&self.link_loop()) {
                         1.0
                     } else {
@@ -1868,7 +1940,11 @@ impl App {
                     let card = rockslop::device::sim::demo_card();
                     v.card = card.iter().map(|f| f.1).sum();
                     v.files = card.len();
-                    v.segs = if kind == Kind::Yp3 { vec![(0xE000, 0xC2000), (0xE0000, 0x64000)] } else { vec![(0x14000, 0x13A000)] };
+                    v.segs = match kind {
+                        Kind::Yp3 => vec![(0xE000, 0xC2000), (0xE0000, 0x64000)],
+                        Kind::Ts17 => vec![(0x14000, 0x13A000)],
+                        Kind::Yp4 => vec![(0x10000, 0x180000)],
+                    };
                     v.state = PkgState::Ok;
                     done = true;
                 }
@@ -2073,12 +2149,20 @@ impl App {
     }
 
     fn start_flash(&mut self) {
+        if self.kind() == Kind::Yp4 {
+            self.ask_charge(Go::Flash);
+        } else {
+            self.send_flash();
+        }
+    }
+
+    fn send_flash(&mut self) {
         let Some(p) = &self.pkg else { return };
         let path = p.path.clone();
         self.reset_job(false);
         // FLASH ANYWAY counts for this one go
         let any_board = std::mem::take(&mut self.any_board);
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board });
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model: self.model() });
         self.go(Screen::Execute);
     }
 
@@ -2098,6 +2182,77 @@ impl App {
     }
 
     fn restore_from(&mut self, image: PathBuf) {
+        if self.kind() == Kind::Yp4 {
+            self.ask_charge(Go::Restore(image));
+        } else {
+            self.send_restore(image);
+        }
+    }
+
+    /// The YP4 family's ROM can't read the battery: ask the user.
+    fn ask_charge(&mut self, go: Go) {
+        if self.charge.is_none() {
+            self.charge = Some((self.time, go));
+            self.kick = self.kick.max(0.6);
+            self.flash = 0.35;
+            self.flash_col = pal::AMBER;
+        }
+    }
+
+    fn charge_answer(&mut self, charged: bool) {
+        let Some((_, go)) = self.charge.take() else { return };
+        if charged {
+            match go {
+                Go::Flash => self.send_flash(),
+                Go::Restore(image) => self.send_restore(image),
+            }
+        } else {
+            // nothing was sent: back to the payload, to press FLASH again
+            self.to_stock = false;
+            self.go(Screen::Payload);
+            self.say(Lvl::Warn, tr("Charge it for an hour on USB first, then press FLASH again"));
+            self.stock_note = None;
+        }
+    }
+
+    /// The flash is in, and the card isn't: the player's Rockbox has no
+    /// USB disk (the YP4 family), so its card goes in a card reader.
+    fn reader_due(&self) -> bool {
+        let o = self.job.outcome.as_ref();
+        !self.job.restoring && o.is_some_and(|o| o.replug && !o.card) && self.pkg.as_ref().is_some_and(|p| p.files > 0)
+    }
+
+    fn open_reader(&mut self) {
+        if self.reader.is_none() {
+            self.reader = Some((self.time, None));
+            self.credits_due = false;
+            self.hub.send(Cmd::FindCard);
+        }
+    }
+
+    /// The card-reader dialog: cancel (None), not this card, or copy.
+    fn reader_answer(&mut self, copy: Option<bool>) {
+        match copy {
+            // the wait ends with E512, which closes the dialog
+            None if self.reader.as_ref().is_some_and(|r| r.1.is_none()) => self.hub.cancel(),
+            None => self.reader = None,
+            Some(false) => {
+                self.reader = Some((self.time, None));
+                self.hub.send(Cmd::FindCard);
+            }
+            Some(true) => {
+                let Some((_, Some((o, _)))) = self.reader.take() else { return };
+                let Some(p) = &self.pkg else { return };
+                let package = p.path.clone();
+                self.reset_job(false);
+                self.job.reader = true;
+                self.hub.send(Cmd::SyncTo { kind: self.kind(), package, mount: o.mount });
+                self.go(Screen::Execute);
+            }
+        }
+    }
+
+    fn send_restore(&mut self, image: PathBuf) {
         self.reset_job(true);
         self.hub.send(Cmd::Restore { kind: self.kind(), image });
         self.go(Screen::Execute);
@@ -2116,7 +2271,7 @@ impl App {
         self.draw_lcd();
         self.g.begin(t, self.tint);
         self.world.draw(&self.g, t);
-        let order = if self.sel == 0 { [1, 0] } else { [0, 1] };
+        let order: Vec<usize> = (0..3).filter(|&i| i != self.sel).chain([self.sel]).collect();
         for i in order {
             self.draw_actor(i);
         }
@@ -2155,6 +2310,7 @@ impl App {
         let (top, bottom) = match a.p.kind {
             Kind::Yp3 => (pal::CYAN, pal::CYAN),
             Kind::Ts17 => (pal::TEAL, pal::NAVY),
+            Kind::Yp4 => (pal::VIOLET, pal::MAGENTA),
         };
         let red = if fail { 0.75 } else { 0.0 };
         let top = pal::mix(top, pal::RED, red);
@@ -2606,7 +2762,7 @@ impl App {
         let s = self.screen;
         // under the picker, nothing sees the pointer
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
-        if self.picker.is_some() || self.waiver.is_some() {
+        if self.picker.is_some() || self.waiver.is_some() || self.charge.is_some() || self.reader.is_some() {
             self.ui.hide_pointer();
         }
         if s != Screen::Boot {
@@ -2638,6 +2794,12 @@ impl App {
         if self.waiver.as_ref().is_some_and(|w| w.gone(self.time)) {
             self.waiver = None;
         }
+        if self.charge.is_some() {
+            self.charge_ask();
+        }
+        if self.reader.is_some() {
+            self.reader_ask();
+        }
         if let Some(p) = &mut self.picker {
             p.draw(&mut self.ui, &self.g);
         }
@@ -2646,9 +2808,84 @@ impl App {
         }
     }
 
+    /// The battery question: charged, or not yet.
+    fn charge_ask(&mut self) {
+        let Some((t0, _)) = &self.charge else { return };
+        let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
+        let a = window(st, 0.0, 0.35);
+        draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.02, 0.01, 0.0, 0.7 * a));
+        let p = Rect::new((sz.x - 560.0).max(0.0) / 2.0, sz.y / 2.0 - 110.0, sz.x.min(560.0), 220.0);
+        ui::panel(p, pal::AMBER, a);
+        ui::header(&self.g, vec2(p.x + 26.0, p.y + 30.0), p.w - 52.0, tr("BATTERY"), pal::AMBER, a, t);
+        let q = tr("This player can't report its battery in download mode. Is it charged?");
+        for (k, l) in ui::wrap(&self.g, Face::Mono, q, 14.0, p.w - 52.0).iter().take(3).enumerate() {
+            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 66.0 + k as f32 * 20.0), 14.0, pal::alpha(pal::ICE, a), Align::Left);
+        }
+        let (bw, by) = ((p.w - 52.0 - 14.0) / 2.0, p.y + p.h - 70.0);
+        let ba = window(st, 0.2, 0.4);
+        if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("NOT YET"), Tone::Secondary, ba, true) {
+            self.charge_answer(false);
+        } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("CHARGED: GO"), Tone::Primary, ba, true) {
+            self.charge_answer(true);
+        }
+    }
+
+    /// The card-reader dialog: waiting for the card, then the card that
+    /// turned up, to confirm.
+    fn reader_ask(&mut self) {
+        let Some((t0, offer)) = self.reader.clone() else { return };
+        let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
+        let a = window(st, 0.0, 0.35);
+        draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.0, 0.01, 0.02, 0.7 * a));
+        let p = Rect::new((sz.x - 600.0).max(0.0) / 2.0, sz.y / 2.0 - 130.0, sz.x.min(600.0), 260.0);
+        ui::panel(p, pal::CYAN, a);
+        ui::header(&self.g, vec2(p.x + 26.0, p.y + 30.0), p.w - 52.0, tr("CARD READER"), pal::CYAN, a, t);
+        let mut lines: Vec<(String, f32, Color)> = Vec::new();
+        let tw = p.w - 52.0;
+        match &offer {
+            None => {
+                let q = tr("Switch the player off, take its microSD card out and put it in a card reader on this computer.");
+                lines.extend(ui::wrap(&self.g, Face::Mono, q, 14.0, tw).into_iter().take(4).map(|l| (l, 14.0, pal::ICE)));
+                let dots = ".".repeat(1 + (t * 2.0) as usize % 3);
+                lines.push((format!("{}{dots}", tr("waiting for the card")), 13.0, pal::CYAN));
+            }
+            Some((o, _)) => {
+                let what = if o.label.is_empty() { tr("a card").to_string() } else { o.label.clone() };
+                lines.push((format!("{what}  \u{b7}  {:.1} GB  \u{b7}  {}", o.size as f64 / 1e9, o.fs), 15.0, pal::ACID));
+                lines.push((o.mount.display().to_string(), 12.0, pal::DIM));
+                if let Some(r) = &o.record {
+                    lines.push((tf("rockslop set this card up before: {0}", &[r]), 12.0, pal::CYAN));
+                }
+                let q = tf("Copy the {0}'s card files onto this card?", &[&self.player_name()]);
+                lines.extend(ui::wrap(&self.g, Face::Mono, &q, 14.0, tw).into_iter().take(2).map(|l| (l, 14.0, pal::ICE)));
+            }
+        }
+        let mut y = p.y + 66.0;
+        for (l, size, c) in &lines {
+            text::draw_fit(&self.g, Face::Mono, l, vec2(p.x + 26.0, y), *size, pal::alpha(*c, a), Align::Left, tw);
+            y += size + 7.0;
+        }
+        let (bw, by) = ((tw - 14.0) / 2.0, p.y + p.h - 70.0);
+        let ba = window(st, 0.2, 0.4);
+        match offer {
+            None => {
+                if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("CANCEL"), Tone::Secondary, ba, true) {
+                    self.reader_answer(None);
+                }
+            }
+            Some(_) => {
+                if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("NOT THIS ONE"), Tone::Secondary, ba, true) {
+                    self.reader_answer(Some(false));
+                } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("COPY"), Tone::Primary, ba, true) {
+                    self.reader_answer(Some(true));
+                }
+            }
+        }
+    }
+
     /// The language can change here (not mid-flash).
     fn lang_ok(&self) -> bool {
-        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none()
+        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none() && self.charge.is_none() && self.reader.is_none()
     }
 
     fn open_picker(&mut self) {
@@ -3039,9 +3276,9 @@ impl App {
         let st = self.screen_t;
         let ta = window(st, 0.1, 0.8);
         text::glitch_reveal(&self.g, tr("SELECT TARGET"), ta, 3, vec2(sz.x / 2.0, 100.0), 30.0, pal::ICE, Align::Center, 0.08 + self.kick * 0.4, t, 7.0, sz.x - 160.0);
-        let subs = ["SL6801 \u{b7} 2 MiB NOR \u{b7} SMTLINK ROM", "ACTIONS LARK \u{b7} 4 MiB NOR \u{b7} ADFU"];
+        let subs = ["SL6801 \u{b7} 2 MiB NOR \u{b7} SMTLINK ROM", "ACTIONS LARK \u{b7} 4 MiB NOR \u{b7} ADFU", "SL6806 \u{b7} 4 MiB NOR \u{b7} BOOT ROM"];
         let mut under = None;
-        for i in 0..2 {
+        for i in 0..3 {
             let a = window(st, 0.3 + i as f32 * 0.15, 0.6);
             let h = self.hover == Some(i);
             let kind = kind_of(i);
@@ -3086,8 +3323,8 @@ impl App {
             // one line under it all: what it is, what's plugged in, or the call to action
             if let Some(p) = self.rest_px(i, vec3(0.0, -hh - 2.35, 0.0)) {
                 let y = p.y.min(sz.y - 66.0);
-                // half the screen each, less a margin
-                let colw = sz.x / 2.0 - 60.0;
+                // a third of the screen each, less a margin
+                let colw = sz.x / 3.0 - 40.0;
                 if h {
                     text::draw_spaced_fit(&self.g, Face::Semi, &format!("[ {} ]", tr("ENGAGE")), vec2(p.x, y), 11.0, pal::MAGENTA, Align::Center, 3.0, colw);
                 } else if let Some((txt, c)) = status {
@@ -3176,8 +3413,9 @@ impl App {
                 }
             }
         }
-        // which YP3: each board has its own boot key
-        if kind == Kind::Yp3 {
+        // which model: the YP3's boards have their own boot keys, and the
+        // YP4's is told from the D30 by the user
+        if kind != Kind::Ts17 {
             let ta = window(st, 0.25, 0.5);
             text::draw_spaced(
                 &self.g,
@@ -3190,7 +3428,7 @@ impl App {
                 2.0,
             );
             let mut x = panel.x + text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
-            for b in [Board::Yp3, Board::Yp3S, Board::Yp3A] {
+            for b in Board::of(kind).filter(|b| b.shown()) {
                 let w = ui::button_width(&self.g, b.name(), 28.0).max(72.0);
                 let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
                 if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {
@@ -3261,6 +3499,7 @@ impl App {
         let alt = match kind {
             Kind::Yp3 if self.link_board != Board::Yp3 => (tr("OR"), tr("unplug it and try again: release only once it links"), None),
             Kind::Yp3 => (tr("OR"), tr("hold DOWN and tap RESET"), Some(Feature::Reset)),
+            Kind::Yp4 => (tr("OR"), tr("unplug it and try again: release only once it links"), None),
             Kind::Ts17 if self.from_os() => {
                 // the player's debug menu entry is English in every language
                 menu = tf("on the player: System > Debug > {0}", &[&"Reboot to USB download mode"]);
@@ -3347,7 +3586,7 @@ impl App {
                     (Mode::Rom, _) if self.link.probed_at.is_some() => (tr("LINK ESTABLISHED"), tr("identity verified").to_string()),
                     (Mode::Rom, _) => (tr("PROBING"), tr("boot ROM online").to_string()),
                     (Mode::Stock, Kind::Ts17) => (tr("STOCK FIRMWARE"), tr("forcing download mode").to_string()),
-                    (Mode::Stock, Kind::Yp3) => (tr("STOCK FIRMWARE"), tr("follow the steps above").to_string()),
+                    (Mode::Stock, Kind::Yp3 | Kind::Yp4) => (tr("STOCK FIRMWARE"), tr("follow the steps above").to_string()),
                     (Mode::Rockbox, _) => (tr("ROCKBOX RUNNING"), tr("follow the steps above").to_string()),
                 },
             }
@@ -3450,7 +3689,15 @@ impl App {
             panel.w - 70.0 - nw,
         );
 
-        let inner = Rect::new(panel.x + 26.0, panel.y + 94.0, panel.w - 52.0, panel.h - 190.0);
+        // the YP4 family's flash can be redone from download mode: say so
+        let note_h = if self.kind() == Kind::Yp4 { 34.0 } else { 0.0 };
+        let inner = Rect::new(panel.x + 26.0, panel.y + 94.0, panel.w - 52.0, panel.h - 190.0 - note_h);
+        if note_h > 0.0 {
+            let note = tr("Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again");
+            for (k, l) in ui::wrap(&self.g, Face::Mono, note, 11.0, inner.w).iter().take(2).enumerate() {
+                text::draw(&self.g, Face::Mono, l, vec2(inner.x, inner.y + inner.h + 18.0 + k as f32 * 14.0), 11.0, pal::alpha(pal::scale(pal::AMBER, 0.8), ap), Align::Left);
+            }
+        }
         // the version list is on top: nothing under it gets the pointer
         let listing = self.versions.is_some() && !self.to_stock && self.pkg.as_ref().is_some_and(|p| p.from.is_some());
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
@@ -4242,6 +4489,16 @@ impl App {
             if let Some(p) = self.anchor_px(self.sel, Feature::Reset) {
                 trace(p, vec2(r.x + r.w - 40.0, r.y + r.h), pal::AMBER, 1.0, t);
             }
+        } else if job.need_rom {
+            // the download mode closed (the YP4 family's does): connect again
+            let na = ease_out_cubic(clamp01(st.min(9.0)));
+            let r = Rect::new(cx - 250.0, 150.0, 500.0, 92.0);
+            ui::panel(r, pal::AMBER, na);
+            text::glitch_title(&self.g, tr("SWITCH IT OFF, HOLD M, CONNECT USB"), vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
+            text::draw_spaced_fit(&self.g, Face::Semi, tr("keep holding M until it links"), vec2(r.x + r.w / 2.0, r.y + 72.0), 12.0, pal::ICE, Align::Center, 3.0, r.w - 30.0);
+            if let Some(p) = self.anchor_px(self.sel, Feature::Usb) {
+                trace(p, vec2(r.x + r.w / 2.0, r.y + r.h), pal::AMBER, 1.0, t);
+            }
         } else if job.need_disk {
             // Rockbox is up and charging, but offers no disk: the setting
             // is on the player, so say where
@@ -4615,20 +4872,41 @@ impl App {
             );
         }
         let ba = window(st, 1.2, 0.5);
-        text::draw_spaced_fit(
-            &self.g,
-            Face::Semi,
-            &if restored { tr("UNPLUG TO FINISH").to_string() } else { format!("{}  //  {}", tr("EJECTED"), tr("UNPLUG AND ROCK")) },
-            vec2(x0, r.y + r.h + 40.0),
-            12.0,
-            pal::alpha(pal::MAGENTA, ba),
-            Align::Left,
-            3.0,
-            w,
-        );
+        // the YP4 family stays in download mode, charging: that instead
+        let mut extra = 0.0;
+        if self.job.reader {
+            text::draw_fit(&self.g, Face::Mono, tr("Put the card back in the player, then switch it on."), vec2(x0, r.y + r.h + 40.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left, w);
+        } else if o.replug {
+            let line = tr("Switch the player off and unplug it: download mode keeps it charging. Then switch it on.");
+            let lines = ui::wrap(&self.g, Face::Mono, line, 12.0, w);
+            for (k, l) in lines.iter().take(3).enumerate() {
+                text::draw(&self.g, Face::Mono, l, vec2(x0, r.y + r.h + 40.0 + k as f32 * 16.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left);
+            }
+            extra = (lines.len().min(3) - 1) as f32 * 16.0;
+        } else {
+            text::draw_spaced_fit(
+                &self.g,
+                Face::Semi,
+                &if restored { tr("UNPLUG TO FINISH").to_string() } else { format!("{}  //  {}", tr("EJECTED"), tr("UNPLUG AND ROCK")) },
+                vec2(x0, r.y + r.h + 40.0),
+                12.0,
+                pal::alpha(pal::MAGENTA, ba),
+                Align::Left,
+                3.0,
+                w,
+            );
+        }
+        // the card is still to do: that first, in a card reader
+        if self.reader_due() {
+            let cw = ui::button_width(&self.g, tr("COPY THE CARD FILES"), 52.0).clamp(300.0, w);
+            if ui::button(&mut self.ui, &self.g, Rect::new(x0, r.y + r.h + 62.0 + extra, cw, 52.0), tr("COPY THE CARD FILES"), Tone::Primary, ba, true) {
+                self.open_reader();
+            }
+            extra += 70.0;
+        }
         // the credits: the big one, rainbow-rimmed, with a fuse burning down
         // to when they roll by themselves
-        let cr = Rect::new(x0, r.y + r.h + 62.0, w.min(450.0), 52.0);
+        let cr = Rect::new(x0, r.y + r.h + 62.0 + extra, w.min(450.0), 52.0);
         let rim = pal::mix(pal::mix(pal::MAGENTA, pal::CYAN, 0.5 + 0.5 * (t * 2.3).sin()), pal::AMBER, 0.5 + 0.5 * (t * 1.7).cos());
         let glow = 6.0 + 5.0 * self.beat + 3.0 * (t * 4.0).sin().abs();
         ui::polyline(&ui::chamfer(Rect::new(cr.x - glow, cr.y - glow * 0.6, cr.w + glow * 2.0, cr.h + glow * 1.2), 14.0), 1.4, pal::alpha(rim, ba * 0.8), true);
@@ -4730,7 +5008,11 @@ impl App {
         if card_only {
             let sw = ui::button_width(&self.g, tr("SYNC THE CARD"), 48.0).clamp(240.0, w);
             if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("SYNC THE CARD"), Tone::Primary, ba, true) {
-                self.start_sync();
+                if self.job.reader {
+                    self.open_reader();
+                } else {
+                    self.start_sync();
+                }
             }
             // a card Rockbox can't read (exFAT): how to format one FAT32
             if e.starts_with("E511") {
@@ -4797,7 +5079,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
-            assets: ["yp3", "ts17", "ts28-enhanced", "ts28-vanilla"]
+            assets: ["yp3", "ts17", "ts28-enhanced", "ts28-vanilla", "yp4", "m7", "d30-enhanced", "d30-vanilla"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })
                 .collect(),
@@ -4937,6 +5219,11 @@ fn hints(p: &Player) -> Vec<Hint> {
             h(Feature::Headphone, tr("HEADPHONE"), vec2(x(Feature::Headphone) - 0.4, below), from_below),
             h(Feature::Usb, "USB-C", vec2(x(Feature::Usb) + 0.4, below), from_below),
         ],
+        // (the YP3's body, but no reset hole known)
+        Kind::Yp4 => vec![
+            h(Feature::Headphone, tr("HEADPHONE"), vec2(x(Feature::Headphone) - 0.4, below), from_below),
+            h(Feature::Usb, "USB-C", vec2(x(Feature::Usb) + 0.4, below), from_below),
+        ],
         Kind::Ts17 => vec![
             // the pinhole is on the back: its leader runs dashed until the player turns
             h(Feature::Reset, tr("RESET"), vec2(-hw - 0.8, -3.0), from_left),
@@ -5042,13 +5329,14 @@ fn trace(anchor: Vec2, from: Vec2, c: Color, t: f32, time: f32) {
 /// The player's whole flash as one bar: locked regions, what the package
 /// writes, what stays.
 fn layout_bar(g: &Gfx, r: Rect, kind: Kind, segs: &[(u32, u32)], a: f32, time: f32) {
-    use rockslop::device::{ts17, yp3};
+    use rockslop::device::{sl6806, ts17, yp3};
     if a <= 0.0 {
         return;
     }
     let (size, wr) = match kind {
         Kind::Yp3 => (yp3::FLASH_SIZE, yp3::WRITABLE),
         Kind::Ts17 => (ts17::FLASH_SIZE, ts17::WRITABLE),
+        Kind::Yp4 => (sl6806::FLASH_SIZE, sl6806::WRITABLE),
     };
     let bar = Rect::new(r.x, r.y + 12.0, r.w, 14.0);
     let x = |off: u32| bar.x + bar.w * off as f32 / size as f32;

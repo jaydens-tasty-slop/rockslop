@@ -2,23 +2,30 @@
 //!
 //!   rockslop-cli status                        players on USB
 //!   rockslop-cli check PACKAGE                 verify a package offline
-//!   rockslop-cli probe yp3|ts17|ts28           identify a player in download mode
+//!   rockslop-cli probe PLAYER                  identify a player in download mode
 //!   rockslop-cli flash PACKAGE                 back up, flash, checksum, sync card
-//!   rockslop-cli flash yp3|ts17|ts28 [VERSION] the same with a release from GitHub:
+//!   rockslop-cli flash PLAYER [VERSION]        the same with a release from GitHub:
 //!                                              the latest, or VERSION
-//!   rockslop-cli releases [yp3|ts17|ts28]      the releases on GitHub
-//!   rockslop-cli fetch yp3|ts17|ts28 [VERSION] download one (the latest) and
+//!   rockslop-cli releases [PLAYER]             the releases on GitHub
+//!   rockslop-cli fetch PLAYER [VERSION]        download one (the latest) and
 //!                                              print where it is
 //!   rockslop-cli sync PACKAGE                  only the card, for a player whose
-//!   rockslop-cli sync yp3|ts17|ts28 [VERSION]  flash holds that firmware already
+//!   rockslop-cli sync PLAYER [VERSION]         flash holds that firmware already
 //!                                              (a flash whose card step failed):
 //!                                              Rockbox running, no Down+RESET
-//!   rockslop-cli restore yp3|ts17|ts28 [IMAGE] return to stock (a stock backup
+//!   rockslop-cli reader PACKAGE                the same, the card in a card reader
+//!   rockslop-cli reader PLAYER [VERSION]       (a YP4, M7 or D30: their Rockbox
+//!                                              has no USB disk yet)
+//!   rockslop-cli restore PLAYER [IMAGE]        return to stock (a stock backup
 //!                                              here, else on Rockbox's card)
-//!   rockslop-cli backups [yp3|ts17|ts28]       list firmware backups
+//!   rockslop-cli backups [PLAYER]              list firmware backups
 //!   rockslop-cli card                          where Rockbox's USB disk is mounted
 //!
-//! A model's name (yp3-s, yp3-a) works where a player's does. Touch
+//! PLAYER is yp3, ts17, ts28, yp4, m7 or d30; a model's name (yp3-s,
+//! yp3-a) works too. The YP4, M7 and D30 can't report their battery in
+//! download mode, and theirs may close soon after it opens: rockslop asks
+//! first, then waits for the player (switched off, M held while USB goes
+//! in) and starts the moment it answers. Touch
 //! players have two builds in a release: --enhanced (ours: gestures,
 //! themes; the default) or --vanilla (Rockbox's own). The pick is
 //! remembered, and switching is an ordinary flash: settings stay.
@@ -68,10 +75,10 @@ struct Opts {
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage: rockslop-cli status | check PACKAGE | probe yp3|ts17|ts28 | flash PACKAGE |\n       \
-         flash yp3|ts17|ts28 [VERSION] | releases [yp3|ts17|ts28] | fetch yp3|ts17|ts28 [VERSION] |\n       \
-         sync PACKAGE | sync yp3|ts17|ts28 [VERSION] |\n       \
-         restore yp3|ts17|ts28 [IMAGE] | backups [yp3|ts17|ts28] | card\n\
+        "usage: rockslop-cli status | check PACKAGE | probe PLAYER | flash PACKAGE |\n       \
+         flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
+         sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
+         restore PLAYER [IMAGE] | backups [PLAYER] | card\n\
          options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --vanilla|--enhanced  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
@@ -142,7 +149,7 @@ fn main() -> ExitCode {
         }
     }
     // the log, for the commands that talk to a player or check a package
-    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "restore" | "check" | "fetch")) {
+    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "check" | "fetch")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
     }
     let r = match args.first().map(String::as_str) {
@@ -163,6 +170,11 @@ fn main() -> ExitCode {
             fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
         }
         Some("sync") if args.len() == 2 => sync(&o, Path::new(&args[1])),
+        Some("reader") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
+            let target = target_arg(args.get(1)).unwrap();
+            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| reader(&o, &p))
+        }
+        Some("reader") if args.len() == 2 => reader(&o, Path::new(&args[1])),
         Some("releases") if args.len() == 1 => releases(None),
         Some("releases") if args.len() == 2 => match target_arg(args.get(1)) {
             Some(t) => releases(Some(t)),
@@ -280,13 +292,19 @@ fn ask(prompt: &str) -> Result<String, String> {
     Ok(s)
 }
 
+/// Someone at a terminal to answer, for `what`.
+fn terminal(what: &str) -> Result<(), String> {
+    if !std::io::stdin().is_terminal() {
+        return Err(err!(E802, "{what}: pass --yes to confirm when not on a terminal"));
+    }
+    Ok(())
+}
+
 fn confirm(o: &Opts, what: &str) -> Result<(), String> {
     if o.yes {
         return Ok(());
     }
-    if !std::io::stdin().is_terminal() {
-        return Err(err!(E802, "{what}: pass --yes to confirm when not on a terminal"));
-    }
+    terminal(what)?;
     if matches!(ask(&format!("{what}? [y/N] "))?.trim(), "y" | "Y" | "yes") {
         Ok(())
     } else {
@@ -400,6 +418,8 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
                         mode_name(m)
                     )
                 }
+                (Kind::Yp4, None) => println!("{}", M_USB),
+                (Kind::Yp4, Some((m, _))) => println!("the player is running {}: unplug it. {M_USB}", mode_name(m)),
             }
         }
         if kind == Kind::Ts17 && s.map(|x| x.0) == Some(Mode::Stock) && !kicked && !h.busy {
@@ -411,6 +431,27 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
         }
         std::thread::sleep(Duration::from_millis(100));
     }
+}
+
+/// The YP4 family's way into download mode.
+const M_USB: &str = "switch the player off, then hold M while connecting USB, and keep holding until it is found";
+
+/// The YP4 family's download mode can't read the battery, and may close
+/// soon after it opens: the user says it's charged, then connects it, and
+/// the job starts the moment it answers. A flash cut short is recovered
+/// the same way.
+fn arm_yp4(o: &Opts, what: &str) -> Result<(), String> {
+    println!("this player can't report its battery in download mode: charge it first (an hour on USB will do)");
+    if !o.yes {
+        terminal(what)?;
+        if !matches!(ask("is it charged? [y/N] ")?.trim(), "y" | "Y" | "yes") {
+            return Err(err!(E808, "charge the player first: nothing was written"));
+        }
+    }
+    confirm(o, what)?;
+    println!("if it stops part way, nothing is lost for good: {M_USB}, and run this again");
+    println!("{M_USB}");
+    Ok(())
 }
 
 fn permission_hint() -> &'static str {
@@ -520,9 +561,17 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
         println!("put a microSD card in the player before flashing: Rockbox needs it");
     }
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind)?;
-    confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
-    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board });
+    // a YP4 and a D30 look the same in download mode: the package's
+    // target is the user's word for which this is
+    let model = Board::from_id(pkg.get("target").unwrap_or(""));
+    if kind == Kind::Yp4 {
+        let name = model.map_or(kind.name(), Board::name);
+        arm_yp4(o, &format!("Back up and flash the {name} with {}", path.display()))?;
+    } else {
+        wait_rom(o, &mut h, kind)?;
+        confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
+    }
+    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
@@ -536,6 +585,41 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
             println!("{l}");
         }
     }
+    Ok(())
+}
+
+/// Only the card, in a card reader: for a player whose Rockbox has no USB
+/// disk (the YP4 family, for now), or any player's card.
+fn reader(o: &Opts, path: &Path) -> Result<(), String> {
+    let pkg = check(path)?;
+    let kind = target(&pkg)?;
+    if pkg.files.is_empty() {
+        println!("this package has nothing for the card");
+        return Ok(());
+    }
+    println!("switch the player off, take its microSD card out, and put it in a card reader on this computer");
+    let mut h = hub(o);
+    h.send(Cmd::FindCard);
+    let offer = 'wait: loop {
+        for e in h.poll() {
+            match e {
+                Event::Log(l, s) => log(l, &s),
+                Event::CardOffer(c) => break 'wait c,
+                Event::Failed(e) => return Err(e),
+                _ => {}
+            }
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    };
+    let gb = offer.size as f64 / 1e9;
+    println!("card     {} ({gb:.1} GB, {}) at {}", offer.label, offer.fs, offer.mount.display());
+    if let Some(r) = &offer.record {
+        println!("         rockslop set it up before: {r}");
+    }
+    confirm(o, &format!("Copy the {}'s card files onto {}", kind.name(), offer.label))?;
+    h.send(Cmd::SyncTo { kind, package: path.to_path_buf(), mount: offer.mount });
+    run(&mut h, true, Some(path))?;
+    println!("put the card back in the player, then switch it on");
     Ok(())
 }
 
@@ -593,8 +677,12 @@ fn restore(o: &Opts, kind: Kind, image: Option<PathBuf>) -> Result<(), String> {
     };
     println!("image    {}", image.display());
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind)?;
-    confirm(o, &format!("Restore {} from this image", kind.name()))?;
+    if kind == Kind::Yp4 {
+        arm_yp4(o, &format!("Restore {} from this image", kind.name()))?;
+    } else {
+        wait_rom(o, &mut h, kind)?;
+        confirm(o, &format!("Restore {} from this image", kind.name()))?;
+    }
     h.send(Cmd::Restore { kind, image });
     run(&mut h, true, None)
 }
@@ -602,7 +690,7 @@ fn restore(o: &Opts, kind: Kind, image: Option<PathBuf>) -> Result<(), String> {
 fn backups(kind: Option<Kind>) {
     println!("{}", backup::dir().display());
     let mut any = false;
-    for k in [Kind::Yp3, Kind::Ts17] {
+    for k in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
         if kind.is_some_and(|x| x != k) {
             continue;
         }
@@ -692,6 +780,9 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     }
                     if out.card {
                         println!("card     {} files, {} bytes, read back OK", out.files, out.bytes);
+                    }
+                    if out.replug {
+                        println!("download mode keeps the player charging: switch it off (hold POWER), unplug it, then switch it on");
                     }
                     println!("{}", if out.restored { "done: stock firmware restored" } else { "done: unplug the player" });
                     return Ok(());

@@ -69,6 +69,7 @@ fn parse(path: &Path) -> Option<Backup> {
     let kind = match it.next()? {
         "yp3" => Kind::Yp3,
         "ts17" => Kind::Ts17,
+        "yp4" => Kind::Yp4,
         _ => return None,
     };
     let fingerprint = u32::from_str_radix(it.next()?, 16).ok()?;
@@ -124,7 +125,7 @@ pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
 /// reads it.
 pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
     let plain = match kind {
-        Kind::Yp3 => None,
+        Kind::Yp3 | Kind::Yp4 => None,
         Kind::Ts17 => {
             let (a, b) = kind.geometry().writable;
             Some(Rdm::new().decode(&img[a as usize..b as usize], XIP_RUN))
@@ -138,6 +139,7 @@ fn has_table(kind: Kind, img: &[u8]) -> bool {
     match kind {
         Kind::Yp3 => img.get(0xd010..0xd014) == Some(b"FIRM"),
         Kind::Ts17 => img.get(0x1000..0x1000 + BOOT_RUN).is_some_and(|c| Rdm::new().decode(c, BOOT_RUN).starts_with(b"ACPT")),
+        Kind::Yp4 => super::sl6806::window(img).is_some(),
     }
 }
 
@@ -152,9 +154,18 @@ const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
 ];
 
+/// Where a restore writes on the unit an image is from: the family's
+/// window, or (YP4 family) the one the image's own table gives.
+pub fn window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
+    match kind {
+        Kind::Yp4 => super::sl6806::window(img),
+        _ => Some(kind.geometry().writable),
+    }
+}
+
 /// The known stock firmware an image holds, if any: its board and version.
 pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
-    let (a, b) = kind.geometry().writable;
+    let (a, b) = window(kind, img)?;
     let h = hex(&sha256(img.get(a as usize..b as usize)?));
     KNOWN.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1))
 }

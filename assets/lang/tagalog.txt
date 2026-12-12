@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = ikabit habang hawak, ~4 s
 on the player: System > Debug > {0}
 = sa player: Sistema > Debug > {0}
+the player must be off
+= dapat patay ang player
+HOLD M
+= HAWAKAN ANG M
+keep holding M until it links
+= patuloy na hawakan ang M hanggang kumonekta
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Patayin muna ang player, tapos hawakan ang M bago isaksak ang cable, at patuloy na hawakan.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= PATAYIN, HAWAK ANG M, ISAKSAK USB
+BATTERY
+= BATTERY
+This player can't report its battery in download mode. Is it charged?
+= Hindi maiulat ng player na ito ang baterya nito sa download mode. Naka-charge na ba ito?
+CHARGED: GO
+= NAKA-CHARGE: SIGE
+NOT YET
+= HINDI PA
+Charge it for an hour on USB first, then press FLASH again
+= I-charge muna ito nang isang oras sa USB, tapos pindutin ulit ang FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Naputol? Walang nawala: patayin ito, hawakan ang M, isaksak ang USB at mag-flash ulit
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Patayin ang player at i-unplug: pinapa-charge ito ng download mode. Tapos buksan ito.
+COPY THE CARD FILES
+= KOPYAHIN ANG MGA FILE NG CARD
+CARD READER
+= CARD READER
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Patayin ang player, alisin ang microSD card nito at ilagay sa card reader sa computer na ito.
+waiting for the card
+= naghihintay sa card
+CANCEL
+= KANSELAHIN
+a card
+= isang card
+rockslop set this card up before: {0}
+= na-set up na ng rockslop ang card na ito dati: {0}
+Copy the {0}'s card files onto this card?
+= Kopyahin ang mga file ng card ng {0} sa card na ito?
+NOT THIS ONE
+= HINDI ITO
+COPY
+= KOPYAHIN
+Put the card back in the player, then switch it on.
+= Ibalik ang card sa player, tapos buksan ito.
+download mode is back
+= bumalik na ang download mode
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= patayin ang player, tapos hawakan ang M habang kinukonekta ang USB, at patuloy na hawakan hanggang kumonekta
+switch the player off, unplug it, then switch it on
+= patayin ang player, i-unplug ito, tapos buksan ito
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= wala pang USB disk ang Rockbox ng player na ito: ang mga file ng card ay inilalagay gamit ang card reader
+the player is not in download mode: switch it off, then hold M while connecting USB
+= wala sa download mode ang player: patayin ito, tapos hawakan ang M habang kinukonekta ang USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= hindi bumalik sa download mode ang player sa loob ng 5 minuto; walang naisulat
+waiting for the player's card in a card reader
+= naghihintay sa card ng player sa isang card reader
+a card turned up: {0} at {1}
+= may lumabas na card: {0} sa {1}
+the card in the card reader went away: put it back, then try again
+= nawala ang card sa card reader: ibalik ito, tapos subukan ulit
+no card turned up in a card reader
+= walang lumabas na card sa card reader
+the player loads the reset theme when it starts
+= nilo-load ng player ang na-reset na theme kapag nag-start ito
 follow the steps above
 = sundin ang mga hakbang sa itaas
 THE {0} PACKAGE

@@ -4,7 +4,8 @@
 **[report a bug](https://github.com/jaydens-tasty-slop/rockbox/issues)**
 
 A completely normal [Rockbox](https://www.rockbox.org) flasher. It installs
-Rockbox on two cheap MP3 players, and puts them back to stock:
+Rockbox on three families of cheap MP3 players, and puts them back to
+stock:
 
 - **YP3**: SmartLink SL6801, 2 MiB SPI NOR, 128x160 LCD, firmware `yp3_*`.
   It comes as several models that look the same on USB: the YP3 (click
@@ -19,8 +20,19 @@ Rockbox on two cheap MP3 players, and puts them back to stock:
   build: rockslop tells them apart by the model name in the flash
   (`xlx_..._TS17_...` / `xlx_TS28`), and by Rockbox's USB id once it runs
   Rockbox, and takes the matching release (`rockbox-ts28-*`).
+- **YP4**: SmartLink SL6806, 4 MiB SPI NOR. The **M7** and the **D30**
+  (touchscreen) are the same family, each with its own build. Their
+  download mode has the YP3's USB id; rockslop tells them apart by its
+  serial. The M7's flash layout differs (rockslop tells it from the
+  others), but a YP4 and a D30 look the same in download mode: the model
+  you pick decides. rockslop drives their flash with the boot ROM's own
+  commands, and writes only from each unit's firmware partition (FIRM)
+  up to its settings (PSMP), as its own partition table gives them. The
+  ROM can't read the battery, so rockslop asks you whether it's charged
+  first, and refuses if it isn't. Their Rockbox has no USB disk yet: the
+  card files go on with a card reader.
 
-Touch players (the TS28 first) ship two builds in each release:
+Touch players (the TS28 and the D30) ship two builds in each release:
 **enhanced** (our gestures and themes; the default) and **vanilla**
 (Rockbox's own touch controls and themes). rockslop offers the choice on
 the payload panel (`--vanilla` / `--enhanced` in the CLI) and remembers it.
@@ -150,7 +162,8 @@ power button about 7 seconds restarts the player.
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
-| TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) while connecting. |
+| TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
+| YP4, M7, D30 | switch it off, then hold **M** while connecting USB, and keep holding until it is found (about 2 s). Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding M and flash again. Download mode keeps it charging and can't restart it: when rockslop is done, switch it off and unplug it. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.
@@ -299,7 +312,7 @@ Microsoft's OpenGL compatibility pack from the Microsoft Store.
 A package is a plain `.tar.xz`:
 
 ```
-MANIFEST              format=2, target=yp3|ts17|ts28, version, built, title,
+MANIFEST              format=2, target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       flavour=enhanced|vanilla  (a touch player's build),
                       reset=wps,sbs,...  (config.cfg settings dropped on a
@@ -320,7 +333,9 @@ without the line runs on the target's first model alone, so the YP3
 packages from before the YP3-S and YP3-A stay off them). YP3 packages
 may still be format 1. A TS17 or TS28 package must be format 2: one image,
 `flash/0x00015000.bin`, which is Rockbox without the rescue stub. The stub
-comes from rockslop itself, never from a package.
+comes from rockslop itself, never from a package. A YP4, M7 or D30
+package holds one flat image at its board's FIRM (`flash/0x00010000.bin`;
+the M7's at `0x0000c000`) that ends before `0x3f9000`.
 
 `packaging/mkpkg.py` builds them. It uses only the Python standard library
 and gives reproducible output under `SOURCE_DATE_EPOCH`:
@@ -331,6 +346,7 @@ packaging/mkpkg.py yp3 --elf rockbox.elf \
 packaging/mkpkg.py ts17 --bin rockbox.bin --card CARD --version 4.0-ts17 -o rockbox-ts17-4.0.tar.xz
 packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 --flavour enhanced \
     -o rockbox-ts28-enhanced-4.0.tar.xz      # and --flavour vanilla: rockbox-ts28-vanilla-4.0.tar.xz
+packaging/mkpkg.py yp4 --bin rockbox.bin --card CARD --version 4.0-yp4 -o rockbox-yp4-4.0.tar.xz   # or m7, d30
 packaging/mkpkg.py --help
 ```
 
@@ -350,6 +366,7 @@ The flasher won't write outside each player's writable window:
 |---|---|
 | YP3 | `0xE000..0x1FC000` (not the bootloader, partition table or calibration) |
 | TS17 | `0x15000..0x1BB000`. The rescue stub at `0x14000..0x15000` is written only by rockslop, on a new install; a restore writes from `0x14000` |
+| YP4, M7, D30 | from the unit's FIRM partition (`0x10000`; the M7's `0xc000`) up to its PSMP (settings, `0x3fc000` on the YP4), as its own partition table gives them; packages end before `0x3f9000` |
 
 ## Building
 

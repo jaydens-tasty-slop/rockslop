@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = spoji dok držiš, ~4 s
 on the player: System > Debug > {0}
 = na uređaju: Sustav > Uklanjanje grešaka > {0}
+the player must be off
+= uređaj mora biti isključen
+HOLD M
+= DRŽI M
+keep holding M until it links
+= drži M dok se ne poveže
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Prvo isključi uređaj, zatim drži M prije nego što uđe kabel i nastavi držati.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ISKLJUČI, DRŽI M, SPOJI USB
+BATTERY
+= BATERIJA
+This player can't report its battery in download mode. Is it charged?
+= Ovaj uređaj ne može javiti stanje baterije u načinu preuzimanja. Je li napunjen?
+CHARGED: GO
+= NAPUNJEN: DALJE
+NOT YET
+= JOŠ NE
+Charge it for an hour on USB first, then press FLASH again
+= Prvo ga sat vremena puni preko USB-a, zatim ponovno pritisni FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Prekinuto? Ništa nije izgubljeno: isključi, drži M, spoji USB i ponovno flashaj
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Isključi uređaj i odspoji ga: način preuzimanja ga drži na punjenju. Zatim ga uključi.
+COPY THE CARD FILES
+= KOPIRAJ DATOTEKE KARTICE
+CARD READER
+= ČITAČ KARTICA
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Isključi uređaj, izvadi njegovu microSD karticu i stavi je u čitač kartica na ovom računalu.
+waiting for the card
+= čekam karticu
+CANCEL
+= ODUSTANI
+a card
+= kartica
+rockslop set this card up before: {0}
+= rockslop je ranije pripremio ovu karticu: {0}
+Copy the {0}'s card files onto this card?
+= Kopirati datoteke kartice uređaja {0} na ovu karticu?
+NOT THIS ONE
+= NE OVU
+COPY
+= KOPIRAJ
+Put the card back in the player, then switch it on.
+= Vrati karticu u uređaj, zatim ga uključi.
+download mode is back
+= način preuzimanja se vratio
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= isključi uređaj, zatim drži M dok spajaš USB i nastavi držati dok se ne poveže
+switch the player off, unplug it, then switch it on
+= isključi uređaj, odspoji ga, zatim ga uključi
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox ovog uređaja još nema USB disk: datoteke kartice idu preko čitača kartica
+the player is not in download mode: switch it off, then hold M while connecting USB
+= uređaj nije u načinu preuzimanja: isključi ga, zatim drži M dok spajaš USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= uređaj se nije vratio u način preuzimanja u 5 minuta; ništa nije zapisano
+waiting for the player's card in a card reader
+= čekam karticu uređaja u čitaču kartica
+a card turned up: {0} at {1}
+= pojavila se kartica: {0} na {1}
+the card in the card reader went away: put it back, then try again
+= kartica u čitaču kartica nestala je: vrati je i pokušaj ponovno
+no card turned up in a card reader
+= nijedna kartica nije se pojavila u čitaču kartica
+the player loads the reset theme when it starts
+= uređaj pri pokretanju učitava resetiranu temu
 follow the steps above
 = slijedi gornje korake
 THE {0} PACKAGE

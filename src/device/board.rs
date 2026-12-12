@@ -29,10 +29,13 @@ pub enum Board {
     Yp3T28m,
     Ts17,
     Ts28,
+    Yp4,
+    M7,
+    D30,
 }
 
 impl Board {
-    pub const ALL: [Board; 6] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17, Board::Ts28];
+    pub const ALL: [Board; 9] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -43,6 +46,9 @@ impl Board {
             Board::Yp3T28m => "yp3-t28m",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
+            Board::Yp4 => "yp4",
+            Board::M7 => "m7",
+            Board::D30 => "d30",
         }
     }
 
@@ -53,6 +59,9 @@ impl Board {
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
+            Board::Yp4 => "yp4",
+            Board::M7 => "m7",
+            Board::D30 => "d30",
         }
     }
 
@@ -73,6 +82,9 @@ impl Board {
             Board::Yp3T28m => "YP3-T28M",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
+            Board::Yp4 => "YP4",
+            Board::M7 => "M7",
+            Board::D30 => "D30",
         }
     }
 
@@ -80,6 +92,7 @@ impl Board {
         match self {
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
+            Board::Yp4 | Board::M7 | Board::D30 => Kind::Yp4,
         }
     }
 
@@ -148,10 +161,23 @@ pub fn lark(model: Option<&str>) -> Ident {
     }
 }
 
+/// A YP4-family player from its boot header: the table's place tells the
+/// M7 from the YP4 and D30.
+pub fn sl6806(img: &[u8]) -> Ident {
+    let kind = Kind::Yp4;
+    let boards: Vec<Board> = super::sl6806::boards(img).iter().filter_map(|b| Board::from_id(b)).collect();
+    let why = match super::sl6806::partitions(img) {
+        Some((at, _)) => format!("partition table at 0x{at:x}"),
+        None => "no boot header rockslop knows".into(),
+    };
+    Ident { kind, boards, why }
+}
+
 /// From the settings sector alone (a quick look at the YP3 at probe time).
 pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
     match kind {
         Kind::Ts17 => lark(None),
+        Kind::Yp4 => sl6806(&[]),
         Kind::Yp3 => match device_record(settings).as_deref() {
             Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
             Some("T90008") => Ident { kind, boards: vec![Board::Yp3T28m], why: "device record T90008".into() },
@@ -167,6 +193,11 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
 pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     if let Some((board, version)) = backup::known(kind, img) {
         return Ident { kind, boards: vec![board], why: format!("stock {version}") };
+    }
+    if kind == Kind::Yp4 {
+        let id = sl6806(img);
+        let what = if backup::is_stock(kind, img) { "stock" } else { "Rockbox on it" };
+        return Ident { why: format!("{what}, {}", id.why), ..id };
     }
     if kind == Kind::Ts17 {
         // the model text names it, stock or not
@@ -199,7 +230,7 @@ pub fn of_image(kind: Kind, img: &[u8]) -> Option<Board> {
 pub fn unit_of(kind: Kind, img: &[u8]) -> (u32, u32) {
     match kind {
         Kind::Ts17 => lark(ts17::model(img).as_deref()).boards.first().map_or(kind.geometry().unit, |b| b.unit()),
-        Kind::Yp3 => kind.geometry().unit,
+        Kind::Yp3 | Kind::Yp4 => kind.geometry().unit,
     }
 }
 

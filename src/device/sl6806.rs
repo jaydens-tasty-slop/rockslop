@@ -1,5 +1,5 @@
 //! SmartLink SL6806 players (YP4, M7, D30), from the yp4 port's
-//! measurements (docs/yp4/README.md). Not wired in yet.
+//! measurements (docs/yp4/README.md).
 //!
 //! The boot ROM's download mode (hold M while connecting USB) answers as
 //! 301a:2800 like the SL6801's, told apart by its serial
@@ -18,8 +18,9 @@ use std::time::Duration;
 
 pub const FLASH_SIZE: u32 = 4 << 20;
 pub const SECTOR: u32 = 4096;
-/// Rockbox's image goes from 0x10000; the loader and its table below,
-/// and PSMP (settings) above, stay.
+/// The YP4's window: Rockbox's image goes from FIRM (0x10000); the loader
+/// and its table below, and PSMP (settings) above, stay. Each unit's own
+/// table decides (`window`): the M7's FIRM is at 0xc000.
 pub const WRITABLE: (u32, u32) = (0x10000, 0x3fc000);
 /// The sector the ROM's WRITERAM programs: the gap between TONE and
 /// PSMP, outside every partition (blank in the YP4's stock).
@@ -80,7 +81,7 @@ pub struct Rom {
 impl Rom {
     /// Opens 301a:2800, and only an SL6806's: nothing is sent to another chip.
     pub fn open() -> Result<Rom, String> {
-        let pipe = match Link::open(VID, PID_ROM) {
+        let pipe = match Link::open_with(VID, PID_ROM, |s| s == Some(SERIAL_SL6806)) {
             Ok(link) => Pipe::Usb(link),
             #[cfg(windows)]
             Err(_) if super::spt::reachable(VID, PID_ROM) => Pipe::Disk(super::spt::Disk::open(VID, PID_ROM)?),
@@ -114,6 +115,18 @@ impl Rom {
         self.exec(Op::Read, n, addr, Data::In(n as usize), Duration::from_secs(2))
     }
 
+    /// The boot header and its table, where the flash has them (the rest
+    /// blank): enough for `partitions` and `boards`.
+    pub fn header(&mut self) -> Result<Vec<u8>, String> {
+        let mut img = self.read(0, SECTOR)?;
+        let at = u32::from_le_bytes([img[0x20], img[0x21], img[0x22], img[0x23]]) & !(SECTOR - 1);
+        if &img[..4] == b"HLKJ" && at >= SECTOR && at < WRITABLE.0 {
+            img.resize(at as usize, 0xff);
+            img.extend(self.read(at, SECTOR)?);
+        }
+        Ok(img)
+    }
+
     /// The whole flash, a sector at a time (~5 s).
     pub fn read_all(&mut self, mut progress: impl FnMut(f32)) -> Result<Vec<u8>, String> {
         let mut img = Vec::with_capacity(FLASH_SIZE as usize);
@@ -131,11 +144,12 @@ impl Rom {
     }
 
     /// One sector to `data`: left as it is if it holds it already, else
-    /// erased, programmed and checked by the ROM's CRC. Only inside
-    /// `WRITABLE`. Says whether it wrote.
-    pub fn write_sector(&mut self, addr: u32, data: &[u8]) -> Result<bool, String> {
-        if data.len() != SECTOR as usize || addr % SECTOR != 0 || addr < WRITABLE.0 || addr + SECTOR > WRITABLE.1 {
-            return Err(err!(E281, "refused a write of {} bytes at 0x{addr:06x}: outside 0x{:06x}..0x{:06x}", data.len(), WRITABLE.0, WRITABLE.1));
+    /// erased, programmed and checked by the ROM's CRC. Only inside the
+    /// unit's window (`window`). Says whether it wrote.
+    pub fn write_sector(&mut self, addr: u32, data: &[u8], win: (u32, u32)) -> Result<bool, String> {
+        let sane = win.0 >= 2 * SECTOR && win.1 <= FLASH_SIZE - SECTOR;
+        if !sane || data.len() != SECTOR as usize || addr % SECTOR != 0 || addr < win.0 || addr + SECTOR > win.1 {
+            return Err(err!(E281, "refused a write of {} bytes at 0x{addr:06x}: outside 0x{:06x}..0x{:06x}", data.len(), win.0, win.1));
         }
         let old = self.read(addr, SECTOR)?;
         let Plan::Rewrite { program } = plan(&old, data) else { return Ok(false) };
@@ -151,6 +165,11 @@ impl Rom {
         }
         Ok(true)
     }
+}
+
+/// The user didn't bring download mode back in time.
+pub fn no_rom() -> String {
+    err!(E284, "the player did not come back in download mode within 5 minutes; nothing was written")
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -209,12 +228,16 @@ pub fn boards(img: &[u8]) -> &'static [&'static str] {
     }
 }
 
-/// The header's layout fits where rockslop writes: FIRM first, at the
-/// window's start, and no partition rockslop keeps (PSMP) inside it.
-pub fn fits(parts: &[Part]) -> bool {
-    let firm = parts.first().is_some_and(|p| p.name == "FIRM" && p.offset == WRITABLE.0);
-    let kept = parts.iter().filter(|p| p.name == "PSMP").all(|p| p.offset >= WRITABLE.1);
-    firm && kept
+/// Where rockslop may write on this unit, from its own table: from FIRM
+/// (the first entry, above the table) up to PSMP (settings), both on
+/// sector boundaries. None for any other layout: nothing is written then.
+pub fn window(img: &[u8]) -> Option<(u32, u32)> {
+    let (at, parts) = partitions(img)?;
+    let firm = parts.first().filter(|p| p.name == "FIRM")?;
+    let psmp = parts.iter().find(|p| p.name == "PSMP")?;
+    let (lo, hi) = (firm.offset, psmp.offset);
+    let ok = lo > at && lo % SECTOR == 0 && hi % SECTOR == 0 && hi > lo && hi <= FLASH_SIZE - SECTOR;
+    ok.then_some((lo, hi))
 }
 
 #[cfg(test)]
@@ -253,11 +276,14 @@ mod tests {
         assert_eq!(at, 0xf000);
         assert_eq!(parts.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["FIRM", "PICS", "FONT", "TONE", "PSMP"]);
         assert_eq!((parts[3].offset, parts[3].length, parts[3].crc), (0x3f9000, 0x1571, 0x1234));
-        assert!(fits(&parts));
+        assert_eq!(window(&img), Some(WRITABLE));
         assert_eq!(boards(&img), ["yp4", "d30"]);
         // the staging sector is outside every partition
         assert!(parts.iter().all(|p| STAGE + SECTOR <= p.offset || STAGE >= p.offset + p.length));
         assert_eq!(boards(&image(0xb000, &YP4)), ["m7"]);
+        // the M7's FIRM sits right above its table
+        let m7 = image(0xb000, &[("FIRM", 0xc000, 0x1000), ("PSMP", 0x3fc000, 0x4000)]);
+        assert_eq!(window(&m7), Some((0xc000, 0x3fc000)));
     }
 
     #[test]
@@ -283,9 +309,12 @@ mod tests {
         assert_eq!(partitions(&image(0x10000, &YP4)), None, "a table past the loader");
         assert_eq!(partitions(&image(0xf000, &[("FIRM", 0x10000, 0x400000)])), None, "past the flash");
         assert_eq!(boards(&image(0xc000, &YP4)), [] as [&str; 0], "a table offset no known board has");
-        let moved = image(0xf000, &[("FIRM", 0x20000, 0x1000), ("PSMP", 0x3fc000, 0x4000)]);
-        assert!(!fits(&partitions(&moved).unwrap().1), "FIRM elsewhere");
-        let low = image(0xf000, &[("FIRM", 0x10000, 0x1000), ("PSMP", 0x3f0000, 0x4000)]);
-        assert!(!fits(&partitions(&low).unwrap().1), "PSMP inside the window");
+        let w = |parts: &[(&str, u32, u32)]| window(&image(0xf000, parts));
+        assert_eq!(w(&[("PICS", 0x10000, 0x1000), ("FIRM", 0x20000, 0x1000), ("PSMP", 0x3fc000, 0x4000)]), None, "FIRM not first");
+        assert_eq!(w(&[("FIRM", 0x10000, 0x1000)]), None, "no PSMP");
+        assert_eq!(w(&[("FIRM", 0xe000, 0x1000), ("PSMP", 0x3fc000, 0x4000)]), None, "FIRM below the table");
+        assert_eq!(w(&[("FIRM", 0x10800, 0x1000), ("PSMP", 0x3fc000, 0x4000)]), None, "FIRM off a sector");
+        assert_eq!(w(&[("FIRM", 0x10000, 0x1000), ("PSMP", 0xf000, 0x1000)]), None, "PSMP below FIRM");
+        assert_eq!(w(&[("FIRM", 0x10000, 0x1000), ("PSMP", 0x400000, 0)]), None, "PSMP past the flash");
     }
 }

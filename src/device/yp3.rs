@@ -28,6 +28,13 @@ pub const CHARGE_LIMIT_MV: u32 = 4180;
 /// The SL6806's boot ROM (YP4, M7, D30) answers as 301a:2800 too, with
 /// this serial. Its WRITERAM writes flash, so nothing here may run on it.
 pub const SERIAL_SL6806: &str = "20220320000001";
+/// And so does the YP4's stock firmware, as a USB disk, with this one.
+pub const SERIAL_SL6806_STOCK: &str = "20221008000002";
+
+/// An SL6806 player's serial, in download mode or stock's.
+pub fn is_sl6806(serial: Option<&str>) -> bool {
+    matches!(serial, Some(SERIAL_SL6806 | SERIAL_SL6806_STOCK))
+}
 
 const CMD_WRITERAM: u8 = 9;
 const CMD_RUNRAM: u8 = 10;
@@ -106,7 +113,7 @@ pub fn sector_failed(addr: u32, why: &str) -> String {
 
 impl Yp3 {
     pub fn open() -> Result<Yp3, String> {
-        let pipe = match Link::open(VID, PID_ROM) {
+        let pipe = match Link::open_with(VID, PID_ROM, |s| !is_sl6806(s)) {
             Ok(link) => Pipe::Usb(link),
             // Windows, no WinUSB: through Windows' own disk driver
             #[cfg(windows)]
@@ -116,11 +123,8 @@ impl Yp3 {
         let mut bot = Bot::new(pipe, false, true);
         bot.drain();
         let serial = bot.serial();
-        if serial.as_deref() == Some(SERIAL_SL6806) {
-            return Err(err!(
-                E267,
-                "this is an SL6806 player (YP4, M7 or D30) in download mode, not a YP3: this rockslop can't flash it yet. Nothing was written"
-            ));
+        if is_sl6806(serial.as_deref()) {
+            return Err(err!(E267, "this is a YP4-family player (YP4, M7 or D30), not a YP3: pick the YP4 family. Nothing was written"));
         }
         Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial })
     }

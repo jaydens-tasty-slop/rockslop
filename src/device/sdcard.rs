@@ -1,7 +1,8 @@
 //! The player's microSD card, as Rockbox's USB mass storage exposes it
-//! (inquiry vendor "Rockbox", product "Internal Storage"): find its volume,
-//! mount it if the desktop has not, read files back past the host's cache,
-//! and eject it.
+//! (inquiry vendor "Rockbox", product "Internal Storage"), or in a card
+//! reader (`readers`: a player whose Rockbox has no USB disk yet): find its
+//! volume, mount it if the desktop has not, read files back past the
+//! host's cache, and eject it.
 
 use crate::err;
 use std::path::{Path, PathBuf};
@@ -121,6 +122,55 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
 /// What is there right now (no mounting, no device traffic).
 pub fn look() -> Look {
     imp::look()
+}
+
+/// A card in a card reader: a removable volume that isn't Rockbox's USB
+/// disk, with a filesystem a card may have.
+pub struct Reader {
+    pub card: Card,
+    /// the volume's name ("YP4CARD"), or its mount point's
+    pub label: String,
+    /// the volume's size in bytes, where the system says
+    pub size: u64,
+}
+
+/// A card that turned up in a card reader, for the user to confirm.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Offer {
+    pub mount: PathBuf,
+    pub label: String,
+    pub size: u64,
+    pub fs: String,
+    /// what rockslop last put on it, from its `.rockbox/rockslop.txt`
+    /// ("yp4 4.0 enhanced"): a card rockslop has set up before
+    pub record: Option<String>,
+}
+
+/// Cards in card readers: those mounted, and volumes not mounted (yet).
+pub fn readers() -> (Vec<Reader>, Vec<String>) {
+    let rockbox = match imp::look() {
+        Look::Ready(c) => Some(c.disk),
+        _ => None,
+    };
+    let (mut ready, idle) = imp::readers();
+    ready.retain(|r| Some(&r.card.disk) != rockbox.as_ref() && card_fs(&r.card.fs));
+    (ready, idle)
+}
+
+/// A filesystem a microSD card may come with: FAT, or exFAT (refused
+/// later, with the fix); not a computer's own disks'.
+fn card_fs(fs: &str) -> bool {
+    is_fat(fs) == Some(true) || matches!(fs.to_ascii_lowercase().as_str(), "exfat" | "fuseblk")
+}
+
+/// Mount a volume a reader shows (where the desktop doesn't).
+pub fn mount(vol: &str) -> Result<(), String> {
+    imp::mount(vol)
+}
+
+/// How long the desktop gets to mount a new volume itself.
+pub fn automount() -> Duration {
+    imp::AUTOMOUNT
 }
 
 /// Bytes free on the card.
@@ -250,6 +300,46 @@ mod imp {
         udisks(&["mount", "--no-user-interaction", "-b", vol]).map(|_| ())
     }
 
+    /// Removable disks (card readers, the SD slot): each one's first
+    /// partition, or the disk itself.
+    pub fn readers() -> (Vec<Reader>, Vec<String>) {
+        let (mut ready, mut idle) = (Vec::new(), Vec::new());
+        let Ok(rd) = std::fs::read_dir("/sys/block") else { return (ready, idle) };
+        let mounts = mounts();
+        let mut names: Vec<String> = rd.flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+        names.sort();
+        for disk in names {
+            let removable = read(format!("/sys/block/{disk}/removable")) == "1" || disk.starts_with("mmcblk");
+            if !removable || read(format!("/sys/block/{disk}/size")).parse::<u64>().unwrap_or(0) == 0 {
+                continue;
+            }
+            let mut parts: Vec<String> = std::fs::read_dir(format!("/sys/block/{disk}"))
+                .map(|rd| {
+                    rd.flatten()
+                        .map(|e| e.file_name().to_string_lossy().to_string())
+                        .filter(|n| n.starts_with(disk.as_str()) && Path::new(&format!("/sys/block/{disk}/{n}/partition")).exists())
+                        .collect()
+                })
+                .unwrap_or_default();
+            parts.sort();
+            let part = parts.first().cloned();
+            let vol = format!("/dev/{}", part.as_deref().unwrap_or(&disk));
+            let sectors = read(match &part {
+                Some(p) => format!("/sys/block/{disk}/{p}/size"),
+                None => format!("/sys/block/{disk}/size"),
+            });
+            match mounts.iter().find(|(src, _, _)| *src == vol) {
+                Some((_, mp, fs)) => ready.push(Reader {
+                    label: mp.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(),
+                    size: sectors.parse::<u64>().unwrap_or(0) * 512,
+                    card: Card { mount: mp.clone(), volume: vol, disk: format!("/dev/{disk}"), fs: fs.clone() },
+                }),
+                None => idle.push(vol),
+            }
+        }
+        (ready, idle)
+    }
+
     pub fn free_space(p: &Path) -> Option<u64> {
         let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok()?;
         let mut s: libc::statvfs = unsafe { std::mem::zeroed() };
@@ -286,6 +376,12 @@ mod diskutil {
     /// `Key: value` from `diskutil info`.
     pub fn field<'a>(info: &'a str, key: &str) -> Option<&'a str> {
         info.lines().find_map(|l| l.trim().strip_prefix(key).map(|v| v.trim()))
+    }
+
+    /// The bytes in a size line: "31.9 GB (31914983424 Bytes) (exactly ...)".
+    pub fn bytes(v: &str) -> Option<u64> {
+        let (_, rest) = v.split_once('(')?;
+        rest.split_whitespace().next()?.parse().ok()
     }
 
     /// The whole disk is Rockbox's USB disk (its SCSI vendor and product).
@@ -358,6 +454,34 @@ mod imp {
 
     pub fn mount(vol: &str) -> Result<(), String> {
         run("diskutil", &["mount", vol]).map(|_| ())
+    }
+
+    /// External disks' first volumes (or the disk itself).
+    pub fn readers() -> (Vec<Reader>, Vec<String>) {
+        let (mut ready, mut idle) = (Vec::new(), Vec::new());
+        let list = run("diskutil", &["list", "external", "physical"]).unwrap_or_default();
+        for (disk, parts) in disks(&list) {
+            let Some(i) = info(&disk) else { continue };
+            if rockbox(&i) || field(&i, "Disk Size:").is_some_and(|s| s.starts_with("0 B")) {
+                continue;
+            }
+            let vol = parts.into_iter().next().unwrap_or_else(|| disk.clone());
+            let vi = info(&vol).unwrap_or_default();
+            match (field(&vi, "Mounted:"), field(&vi, "Mount Point:")) {
+                (Some("Yes"), Some(mp)) if !mp.is_empty() => ready.push(Reader {
+                    label: field(&vi, "Volume Name:").unwrap_or_default().to_string(),
+                    size: field(&vi, "Volume Total Space:").or(field(&vi, "Disk Size:")).and_then(super::diskutil::bytes).unwrap_or(0),
+                    card: Card {
+                        mount: PathBuf::from(mp),
+                        volume: format!("/dev/{vol}"),
+                        disk: format!("/dev/{disk}"),
+                        fs: field(&vi, "Type (Bundle):").unwrap_or_default().to_string(),
+                    },
+                }),
+                _ => idle.push(vol),
+            }
+        }
+        (ready, idle)
     }
 
     pub fn free_space(p: &Path) -> Option<u64> {
@@ -500,6 +624,48 @@ mod imp {
         Ok(()) // Windows mounts volumes itself
     }
 
+    /// Removable drives (card readers): Windows mounts them itself.
+    pub fn readers() -> (Vec<Reader>, Vec<String>) {
+        let mut ready = Vec::new();
+        let mask = unsafe { GetLogicalDrives() };
+        for i in 2..26u32 {
+            if mask & (1 << i) == 0 {
+                continue;
+            }
+            let letter = (b'A' + i as u8) as char;
+            let root = wide(&format!("{letter}:\\"));
+            // DRIVE_REMOVABLE
+            if unsafe { GetDriveTypeW(root.as_ptr()) } != 2 || is_rockbox(letter) {
+                continue;
+            }
+            let (mut label, mut name) = ([0u16; 64], [0u16; 32]);
+            let ok = unsafe {
+                GetVolumeInformationW(
+                    root.as_ptr(),
+                    label.as_mut_ptr(),
+                    label.len() as u32,
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                    std::ptr::null_mut(),
+                    name.as_mut_ptr(),
+                    name.len() as u32,
+                )
+            };
+            if ok == 0 {
+                continue; // no card in the reader
+            }
+            let text = |b: &[u16]| String::from_utf16_lossy(&b[..b.iter().position(|&c| c == 0).unwrap_or(b.len())]);
+            let mut total = 0u64;
+            unsafe { GetDiskFreeSpaceExW(root.as_ptr(), std::ptr::null_mut(), &mut total, std::ptr::null_mut()) };
+            ready.push(Reader {
+                label: text(&label),
+                size: total,
+                card: Card { mount: PathBuf::from(format!("{letter}:\\")), volume: letter.to_string(), disk: letter.to_string(), fs: text(&name) },
+            });
+        }
+        (ready, Vec::new())
+    }
+
     pub fn free_space(p: &Path) -> Option<u64> {
         let w = wide(&p.to_string_lossy());
         let mut free = 0u64;
@@ -566,6 +732,15 @@ mod tests {
         for not in ["exfat", "exFAT", "NTFS", "ntfs3", "fuseblk", "hfs"] {
             assert_eq!(is_fat(not), Some(false), "{not}");
         }
+        // what a card reader may show: FAT, and exFAT to refuse with the fix
+        for fs in ["vfat", "FAT32", "msdos", "exfat", "exFAT", "fuseblk"] {
+            assert!(super::card_fs(fs), "{fs}");
+        }
+        for fs in ["ext4", "NTFS", "apfs", "btrfs", ""] {
+            assert!(!super::card_fs(fs), "{fs}");
+        }
+        assert_eq!(bytes("31.9 GB (31914983424 Bytes) (exactly 62333952 512-Byte-Units)"), Some(31914983424));
+        assert_eq!(bytes("0 B"), None);
         assert_eq!(is_fat(""), None);
         assert!(super::not_fat("exfat").starts_with("E511") && super::not_fat("exfat").contains("formatted exFAT"));
     }

@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = חבר תוך כדי החזקה, כ-4 שנ'
 on the player: System > Debug > {0}
 = בנגן: מערכת > איתור שגיאות > {0}
+the player must be off
+= הנגן חייב להיות כבוי
+HOLD M
+= החזק M
+keep holding M until it links
+= המשך להחזיק M עד שהחיבור נוצר
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= כבה קודם את הנגן, ואז החזק M לפני שהכבל מחובר, והמשך להחזיק.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= כבה, החזק M, חבר USB
+BATTERY
+= סוללה
+This player can't report its battery in download mode. Is it charged?
+= הנגן הזה לא מדווח על הסוללה במצב הורדה. האם הוא טעון?
+CHARGED: GO
+= טעון: קדימה
+NOT YET
+= עוד לא
+Charge it for an hour on USB first, then press FLASH again
+= טען אותו שעה ב-USB קודם, ואז לחץ שוב על פלאש
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= נקטע? שום דבר לא אבד: כבה, החזק M, חבר USB ובצע פלאש שוב
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= כבה את הנגן ונתק אותו: מצב הורדה משאיר אותו בטעינה. אחר כך הדלק אותו.
+COPY THE CARD FILES
+= העתק את קובצי הכרטיס
+CARD READER
+= קורא כרטיסים
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= כבה את הנגן, הוצא ממנו את כרטיס ה-microSD והכנס אותו לקורא כרטיסים במחשב הזה.
+waiting for the card
+= ממתין לכרטיס
+CANCEL
+= ביטול
+a card
+= כרטיס
+rockslop set this card up before: {0}
+= rockslop הכין את הכרטיס הזה בעבר: {0}
+Copy the {0}'s card files onto this card?
+= להעתיק את קובצי הכרטיס של {0} לכרטיס הזה?
+NOT THIS ONE
+= לא זה
+COPY
+= העתק
+Put the card back in the player, then switch it on.
+= החזר את הכרטיס לנגן והדלק אותו.
+download mode is back
+= מצב הורדה חזר
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= כבה את הנגן, ואז החזק M בזמן חיבור USB, והמשך להחזיק עד שהחיבור נוצר
+switch the player off, unplug it, then switch it on
+= כבה את הנגן, נתק אותו, ואז הדלק אותו
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= ל-Rockbox של הנגן הזה עדיין אין דיסק USB: קובצי הכרטיס עוברים עם קורא כרטיסים
+the player is not in download mode: switch it off, then hold M while connecting USB
+= הנגן לא במצב הורדה: כבה אותו, ואז החזק M בזמן חיבור USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= הנגן לא חזר למצב הורדה תוך 5 דקות; לא נכתב דבר
+waiting for the player's card in a card reader
+= ממתין לכרטיס הנגן בקורא כרטיסים
+a card turned up: {0} at {1}
+= נמצא כרטיס: {0} ב-{1}
+the card in the card reader went away: put it back, then try again
+= הכרטיס בקורא הכרטיסים נעלם: החזר אותו ונסה שוב
+no card turned up in a card reader
+= לא נמצא כרטיס בקורא כרטיסים
+the player loads the reset theme when it starts
+= הנגן טוען את ערכת הנושא המאופסת בעת ההפעלה
 follow the steps above
 = בצע את השלבים שלמעלה
 THE {0} PACKAGE

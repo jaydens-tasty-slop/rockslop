@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = 押したまま接続、約 4 秒
 on the player: System > Debug > {0}
 = プレーヤーで：システム設定 > デバッグ情報 > {0}
+the player must be off
+= プレーヤーの電源を切ってください
+HOLD M
+= Mキーを長押し
+keep holding M until it links
+= 接続されるまでMキーを押し続けてください
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= 先にプレーヤーの電源を切り、ケーブルを挿す前にMキーを押し、そのまま押し続けてください。
+SWITCH IT OFF, HOLD M, CONNECT USB
+= 電源OFF、M長押し、USB接続
+BATTERY
+= バッテリー
+This player can't report its battery in download mode. Is it charged?
+= このプレーヤーはダウンロード モードでバッテリー残量を報告できません。充電済みですか？
+CHARGED: GO
+= 充電済み：進む
+NOT YET
+= まだ
+Charge it for an hour on USB first, then press FLASH again
+= 先にUSBで1時間充電してから、もう一度フラッシュを押してください
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= 中断しましたか？何も失われていません：電源を切り、Mキーを押しながらUSBを接続し、もう一度フラッシュしてください
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= プレーヤーの電源を切って取り外してください：ダウンロード モード中は充電が続きます。その後、電源を入れてください。
+COPY THE CARD FILES
+= カードのファイルをコピー
+CARD READER
+= カードリーダー
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= プレーヤーの電源を切り、microSDカードを取り出して、このコンピューターのカードリーダーに挿してください。
+waiting for the card
+= カードを待っています
+CANCEL
+= キャンセル
+a card
+= カード
+rockslop set this card up before: {0}
+= rockslop は以前このカードを設定しました：{0}
+Copy the {0}'s card files onto this card?
+= {0} のカードのファイルをこのカードにコピーしますか？
+NOT THIS ONE
+= このカードではない
+COPY
+= コピー
+Put the card back in the player, then switch it on.
+= カードをプレーヤーに戻して、電源を入れてください。
+download mode is back
+= ダウンロード モードに戻りました
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= プレーヤーの電源を切り、USBを接続する間 M キーを押し、接続されるまで押し続けてください
+switch the player off, unplug it, then switch it on
+= プレーヤーの電源を切り、取り外してから、電源を入れてください
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= このプレーヤーの Rockbox にはまだ USB ディスクがありません：カードのファイルはカードリーダーで入れます
+the player is not in download mode: switch it off, then hold M while connecting USB
+= プレーヤーはダウンロード モードではありません：電源を切り、USBを接続する間 M キーを押してください
+the player did not come back in download mode within 5 minutes; nothing was written
+= プレーヤーが5分以内にダウンロード モードに戻りませんでした；何も書き込まれていません
+waiting for the player's card in a card reader
+= カードリーダーでプレーヤーのカードを待っています
+a card turned up: {0} at {1}
+= カードが見つかりました：{0}（{1}）
+the card in the card reader went away: put it back, then try again
+= カードリーダーのカードが消えました：戻してから、もう一度お試しください
+no card turned up in a card reader
+= カードリーダーにカードが見つかりませんでした
+the player loads the reset theme when it starts
+= プレーヤーは起動時にリセットされたテーマを読み込みます
 follow the steps above
 = 上の手順に従ってください
 THE {0} PACKAGE

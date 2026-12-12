@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = 按住的同时插上，约 4 秒
 on the player: System > Debug > {0}
 = 在播放器上：系统 > 调试 > {0}
+the player must be off
+= 播放器必须处于关机状态
+HOLD M
+= 按住 M
+keep holding M until it links
+= 一直按住 M 直到连接成功
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= 先关闭播放器，然后在插入数据线之前按住 M，并保持按住。
+SWITCH IT OFF, HOLD M, CONNECT USB
+= 关机，按住 M，连接 USB
+BATTERY
+= 电池
+This player can't report its battery in download mode. Is it charged?
+= 此播放器在下载模式下无法报告电量。已充满电吗？
+CHARGED: GO
+= 已充电：开始
+NOT YET
+= 还没有
+Charge it for an hour on USB first, then press FLASH again
+= 请先通过 USB 充电一小时，然后再次按下 闪存
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= 中途断了？不会丢失任何内容：关机，按住 M，连接 USB，再次刷写
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= 请关闭播放器并拔掉线：下载模式会让它保持充电。然后再开机。
+COPY THE CARD FILES
+= 复制存储卡文件
+CARD READER
+= 读卡器
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= 关闭播放器，取出其 microSD 卡，放入此电脑的读卡器。
+waiting for the card
+= 正在等待存储卡
+CANCEL
+= 取消
+a card
+= 一张存储卡
+rockslop set this card up before: {0}
+= rockslop 之前设置过这张卡：{0}
+Copy the {0}'s card files onto this card?
+= 将 {0} 的存储卡文件复制到这张卡？
+NOT THIS ONE
+= 不是这张
+COPY
+= 复制
+Put the card back in the player, then switch it on.
+= 将存储卡放回播放器，然后开机。
+download mode is back
+= 下载模式已恢复
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= 关闭播放器，然后在连接 USB 时按住 M，并一直按住直到连接成功
+switch the player off, unplug it, then switch it on
+= 关闭播放器，拔掉线，然后开机
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= 此播放器的 Rockbox 还没有 USB 磁盘：存储卡文件需通过读卡器写入
+the player is not in download mode: switch it off, then hold M while connecting USB
+= 播放器不在下载模式：请关机，然后在连接 USB 时按住 M
+the player did not come back in download mode within 5 minutes; nothing was written
+= 播放器未在 5 分钟内回到下载模式；未写入任何内容
+waiting for the player's card in a card reader
+= 正在等待播放器的存储卡放入读卡器
+a card turned up: {0} at {1}
+= 发现存储卡：{0}，位于 {1}
+the card in the card reader went away: put it back, then try again
+= 读卡器中的存储卡已消失：请放回后重试
+no card turned up in a card reader
+= 读卡器中没有出现存储卡
+the player loads the reset theme when it starts
+= 播放器启动时会加载重置后的主题
 follow the steps above
 = 按上面的步骤操作
 THE {0} PACKAGE

@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = basılı tutarken tak, ~4 s
 on the player: System > Debug > {0}
 = çalarda: Sistem > Hata Arındırma > {0}
+the player must be off
+= çalar kapalı olmalı
+HOLD M
+= M'YE BASILI TUT
+keep holding M until it links
+= bağlanana kadar M'ye basılı tut
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Önce çaları kapat, sonra kablo takılmadan önce M'ye basılı tut ve basılı tutmaya devam et.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= KAPAT, M'YE BAS, USB TAK
+BATTERY
+= PİL
+This player can't report its battery in download mode. Is it charged?
+= Bu çalar indirme modunda pilini bildiremez. Şarjlı mı?
+CHARGED: GO
+= ŞARJLI: DEVAM
+NOT YET
+= HENÜZ DEĞİL
+Charge it for an hour on USB first, then press FLASH again
+= Önce USB'den bir saat şarj et, sonra FLASH'a tekrar bas
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Yarıda mı kesildi? Hiçbir şey kaybolmaz: kapat, M'ye basılı tut, USB'yi tak ve tekrar flash'la
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Çaları kapat ve çıkar: indirme modu şarj etmeye devam eder. Sonra aç.
+COPY THE CARD FILES
+= KART DOSYALARINI KOPYALA
+CARD READER
+= KART OKUYUCU
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Çaları kapat, microSD kartını çıkar ve bu bilgisayardaki bir kart okuyucuya tak.
+waiting for the card
+= kart bekleniyor
+CANCEL
+= İPTAL
+a card
+= bir kart
+rockslop set this card up before: {0}
+= rockslop bu kartı daha önce hazırlamıştı: {0}
+Copy the {0}'s card files onto this card?
+= {0} çalarının kart dosyaları bu karta kopyalansın mı?
+NOT THIS ONE
+= BU DEĞİL
+COPY
+= KOPYALA
+Put the card back in the player, then switch it on.
+= Kartı çalara geri tak, sonra aç.
+download mode is back
+= indirme modu geri geldi
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= çaları kapat, sonra USB'yi takarken M'ye basılı tut ve bağlanana kadar tutmaya devam et
+switch the player off, unplug it, then switch it on
+= çaları kapat, çıkar, sonra aç
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= bu çaların Rockbox'ında henüz USB disk yok: kart dosyaları kart okuyucuyla eklenir
+the player is not in download mode: switch it off, then hold M while connecting USB
+= çalar indirme modunda değil: kapat, sonra USB'yi takarken M'ye basılı tut
+the player did not come back in download mode within 5 minutes; nothing was written
+= çalar 5 dakika içinde indirme moduna dönmedi; hiçbir şey yazılmadı
+waiting for the player's card in a card reader
+= çaların kartı kart okuyucuda bekleniyor
+a card turned up: {0} at {1}
+= bir kart göründü: {0}, konum {1}
+the card in the card reader went away: put it back, then try again
+= kart okuyucudaki kart gitti: geri tak, sonra tekrar dene
+no card turned up in a card reader
+= kart okuyucuda hiç kart görünmedi
+the player loads the reset theme when it starts
+= çalar başlarken sıfırlanmış temayı yükler
 follow the steps above
 = yukarıdaki adımları izle
 THE {0} PACKAGE

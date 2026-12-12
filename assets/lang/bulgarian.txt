@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = свържи, без да пускаш, ~4 с
 on the player: System > Debug > {0}
 = на плеъра: Системни > Дебъг > {0}
+the player must be off
+= плеърът трябва да е изключен
+HOLD M
+= ДРЪЖ M
+keep holding M until it links
+= дръж M, докато се свърже
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Първо изключи плеъра, после дръж M, преди да включиш кабела, и продължавай да държиш.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ИЗКЛЮЧИ, ДРЪЖ M, СВЪРЖИ USB
+BATTERY
+= БАТЕРИЯ
+This player can't report its battery in download mode. Is it charged?
+= Този плеър не може да отчете батерията си в режим на изтегляне. Заредена ли е?
+CHARGED: GO
+= ЗАРЕДЕНА: ДА
+NOT YET
+= ОЩЕ НЕ
+Charge it for an hour on USB first, then press FLASH again
+= Първо я зареждай един час през USB, после натисни ФЛАШ отново
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Прекъснато? Нищо не е загубено: изключи го, дръж M, свържи USB и запиши отново
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Изключи плеъра и извади кабела: режимът на изтегляне го държи на зареждане. После го включи.
+COPY THE CARD FILES
+= КОПИРАЙ ФАЙЛОВЕТЕ НА КАРТАТА
+CARD READER
+= ЧЕТЕЦ ЗА КАРТИ
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Изключи плеъра, извади microSD картата му и я постави в четец за карти на този компютър.
+waiting for the card
+= чакане на картата
+CANCEL
+= ОТКАЗ
+a card
+= карта
+rockslop set this card up before: {0}
+= rockslop е подготвил тази карта преди: {0}
+Copy the {0}'s card files onto this card?
+= Да се копират ли файловете на картата на {0} върху тази карта?
+NOT THIS ONE
+= НЕ ТАЗИ
+COPY
+= КОПИРАЙ
+Put the card back in the player, then switch it on.
+= Върни картата в плеъра и го включи.
+download mode is back
+= режимът на изтегляне се върна
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= изключи плеъра, после дръж M при свързване на USB и продължавай да държиш, докато се свърже
+switch the player off, unplug it, then switch it on
+= изключи плеъра, извади кабела и го включи
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox на този плеър още няма USB диск: файловете на картата се качват с четец за карти
+the player is not in download mode: switch it off, then hold M while connecting USB
+= плеърът не е в режим на изтегляне: изключи го, после дръж M при свързване на USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= плеърът не се върна в режим на изтегляне до 5 минути; нищо не е записано
+waiting for the player's card in a card reader
+= чакане на картата на плеъра в четец за карти
+a card turned up: {0} at {1}
+= появи се карта: {0} на {1}
+the card in the card reader went away: put it back, then try again
+= картата в четеца за карти изчезна: върни я и опитай пак
+no card turned up in a card reader
+= не се появи карта в четеца за карти
+the player loads the reset theme when it starts
+= плеърът зарежда нулираната тема при стартиране
 follow the steps above
 = следвай стъпките по-горе
 THE {0} PACKAGE

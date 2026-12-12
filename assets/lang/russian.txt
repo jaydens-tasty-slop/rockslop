@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = подключи, не отпуская, ~4 с
 on the player: System > Debug > {0}
 = на плеере: Система > Отладка > {0}
+the player must be off
+= плеер должен быть выключен
+HOLD M
+= ДЕРЖИ M
+keep holding M until it links
+= держи M, пока не подключится
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Сначала выключи плеер, затем зажми M до подключения кабеля и продолжай держать.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ВЫКЛЮЧИ, ДЕРЖИ M, ПОДКЛЮЧИ USB
+BATTERY
+= БАТАРЕЯ
+This player can't report its battery in download mode. Is it charged?
+= Этот плеер не сообщает заряд батареи в режиме загрузки. Он заряжен?
+CHARGED: GO
+= ЗАРЯЖЕН: ПУСК
+NOT YET
+= ЕЩЁ НЕТ
+Charge it for an hour on USB first, then press FLASH again
+= Сначала заряжай его час по USB, затем снова нажми ФЛЕШ
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Прервалось? Ничего не потеряно: выключи, держи M, подключи USB и прошей снова
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Выключи плеер и отключи кабель: в режиме загрузки он продолжает заряжаться. Затем включи его.
+COPY THE CARD FILES
+= КОПИРОВАТЬ ФАЙЛЫ КАРТЫ
+CARD READER
+= КАРТРИДЕР
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Выключи плеер, достань его карту microSD и вставь в картридер этого компьютера.
+waiting for the card
+= ожидание карты
+CANCEL
+= ОТМЕНА
+a card
+= карта
+rockslop set this card up before: {0}
+= rockslop уже настраивал эту карту: {0}
+Copy the {0}'s card files onto this card?
+= Скопировать файлы карты {0} на эту карту?
+NOT THIS ONE
+= НЕ ЭТУ
+COPY
+= КОПИРОВАТЬ
+Put the card back in the player, then switch it on.
+= Верни карту в плеер и включи его.
+download mode is back
+= режим загрузки снова включён
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= выключи плеер, затем держи M при подключении USB и держи, пока не подключится
+switch the player off, unplug it, then switch it on
+= выключи плеер, отключи его, затем включи
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= в Rockbox этого плеера пока нет USB-диска: файлы карты записываются через картридер
+the player is not in download mode: switch it off, then hold M while connecting USB
+= плеер не в режиме загрузки: выключи его, затем держи M при подключении USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= плеер не вернулся в режим загрузки за 5 минут; ничего не записано
+waiting for the player's card in a card reader
+= ожидание карты плеера в картридере
+a card turned up: {0} at {1}
+= появилась карта: {0} в {1}
+the card in the card reader went away: put it back, then try again
+= карта в картридере пропала: верни её и попробуй снова
+no card turned up in a card reader
+= в картридере карта не появилась
+the player loads the reset theme when it starts
+= плеер загружает сброшенную тему при запуске
 follow the steps above
 = выполни шаги выше
 THE {0} PACKAGE

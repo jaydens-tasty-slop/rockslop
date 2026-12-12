@@ -10,6 +10,7 @@ use super::backup::{self, Backup};
 use super::board;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
+use super::sl6806::{self, Rom};
 use super::ts17::{self, Ts17};
 use super::usb;
 use super::yp3::{self, crc32, Yp3};
@@ -31,6 +32,8 @@ fn ident(kind: Kind) -> (u16, u16, u16, &'static [u16]) {
     match kind {
         Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, &[yp3::PID_ROCKBOX]),
         Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28]),
+        // stock's USB disk has the download mode's id: the serial tells
+        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, yp3::PID_ROM, &[]),
     }
 }
 
@@ -38,6 +41,7 @@ fn ident(kind: Kind) -> (u16, u16, u16, &'static [u16]) {
 enum Dev {
     Yp3(Yp3),
     Ts17(Ts17),
+    Yp4(Rom),
 }
 
 /// Courtesy lock shared with the rockbox-yp3 dev tools, so a flash never
@@ -75,10 +79,20 @@ impl Real {
 
 fn seen_now() -> Vec<Seen> {
     let mut out = Vec::new();
-    for (v, p, ok) in usb::list() {
-        for kind in [Kind::Yp3, Kind::Ts17] {
+    for a in usb::list() {
+        let (v, p, ok) = (a.vid, a.pid, a.ok);
+        // 301a:2800 is the YP3's download mode, and the YP4 family's
+        // download mode and stock: only the serial tells them apart
+        let shared = (v, p) == (yp3::VID, yp3::PID_ROM);
+        let sl6806 = yp3::is_sl6806(a.serial.as_deref());
+        for kind in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
+            if shared && sl6806 != (kind == Kind::Yp4) {
+                continue;
+            }
             let (vid, rom, stock, rb) = ident(kind);
-            let mode = if v == vid && p == rom {
+            let mode = if kind == Kind::Yp4 && a.serial.as_deref() == Some(yp3::SERIAL_SL6806_STOCK) {
+                Mode::Stock
+            } else if v == vid && p == rom {
                 Mode::Rom
             } else if v == vid && p == stock {
                 Mode::Stock
@@ -145,6 +159,8 @@ impl Backend for Real {
                     t.install()?;
                     t.charger_guard()
                 }),
+                // its ROM has no way to the charger (the Done screen says unplug)
+                Kind::Yp4 => continue,
             };
             if let Ok((mv, charging, stopped)) = r {
                 let what = if stopped {
@@ -170,15 +186,15 @@ impl Backend for Real {
             Cmd::Probe(kind) => {
                 let _l = dev_lock(kind)?;
                 ev.phase(Phase::Connect);
-                let mut d = self.connect(kind, ev)?;
+                let mut d = self.connect(kind, false, ev)?;
                 self.guarded.insert(kind, Instant::now());
                 self.probe(&mut d, ev)?;
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board } => {
+            Cmd::Flash { kind, package, any_board, model } => {
                 let _l = dev_lock(kind)?;
-                let r = self.flash(kind, &package, any_board, ev);
+                let r = self.flash(kind, &package, any_board, model, ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -196,6 +212,12 @@ impl Backend for Real {
                 let _l = dev_lock(kind)?;
                 self.sync(kind, &package, ev)
             }
+            Cmd::FindCard => {
+                let offer = find_reader(ev)?;
+                ev.send(Event::CardOffer(offer));
+                Ok(())
+            }
+            Cmd::SyncTo { kind, package, mount } => self.sync_to(kind, &package, &mount, ev),
         }
     }
 }
@@ -214,6 +236,8 @@ fn charger_safe(kind: Kind) {
                 let _ = t.install().and_then(|_| t.charger_guard());
             }
         }
+        // nothing to do from its ROM: the failure screen says unplug
+        Kind::Yp4 => {}
     }
 }
 
@@ -233,16 +257,62 @@ fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
             E252,
             "the YP3 enters download mode by hand: hold its boot key while connecting USB (YP3 Down, YP3-S Left, YP3-A Right)"
         )),
+        Kind::Yp4 => Err(err!(E253, "the YP4 enters download mode by hand: switch it off, then hold M while connecting USB")),
+    }
+}
+
+/// The YP4 family's download mode, answering. It may close soon after it
+/// opens with nothing asked of it, so a flash asks for it only once the
+/// user has pressed FLASH; if it doesn't answer, the user connects again
+/// holding M (`wait`), and the job goes on the moment it does.
+fn rom_session(ev: &Sink, wait: bool) -> Result<Rom, String> {
+    let answering = || Rom::open().and_then(|mut r| r.header().map(|_| r));
+    let t0 = Instant::now();
+    let limit = Duration::from_secs(300);
+    let mut asked = false;
+    loop {
+        let here = seen_now().iter().any(|s| s.kind == Kind::Yp4 && s.mode == Mode::Rom);
+        let tried = if here { Some(answering()) } else { None };
+        match tried {
+            Some(Ok(r)) => {
+                if asked {
+                    ev.send(Event::NeedRom(false));
+                    ev.ok("download mode is back");
+                }
+                return Ok(r);
+            }
+            Some(Err(e)) if !wait => return Err(e),
+            Some(Err(e)) => ev.dim(format!("download mode not answering: {e}")),
+            None if !wait => return Err(err!(E283, "the player is not in download mode: switch it off, then hold M while connecting USB")),
+            None => {}
+        }
+        if !asked {
+            ev.send(Event::NeedRom(true));
+            ev.warn("switch the player off, then hold M while connecting USB, and keep holding until it links");
+            asked = true;
+        }
+        // a session that closed may stay on the bus: wait for it to go,
+        // then for it to come back
+        while t0.elapsed() < limit && seen_now().iter().any(|s| s.kind == Kind::Yp4 && s.mode == Mode::Rom) {
+            std::thread::sleep(Duration::from_millis(150));
+        }
+        let left = limit.saturating_sub(t0.elapsed());
+        if left.is_zero() || wait_mode(Kind::Yp4, &[Mode::Rom], left, |_| {}).is_none() {
+            ev.send(Event::NeedRom(false));
+            return Err(sl6806::no_rom());
+        }
     }
 }
 
 impl Real {
-    fn connect(&mut self, kind: Kind, ev: &Sink) -> Result<Dev, String> {
+    /// `wait`: a YP4 that isn't answering is asked for again (a flash).
+    fn connect(&mut self, kind: Kind, wait: bool, ev: &Sink) -> Result<Dev, String> {
         let (vid, rom, _, _) = ident(kind);
         ev.info(format!("attaching to {vid:04x}:{rom:04x}"));
         Ok(match kind {
             Kind::Yp3 => Dev::Yp3(Yp3::open()?),
             Kind::Ts17 => Dev::Ts17(Ts17::open()?),
+            Kind::Yp4 => Dev::Yp4(rom_session(ev, wait)?),
         })
     }
 
@@ -347,6 +417,18 @@ impl Real {
                     return Err(low_battery(m));
                 }
             }
+            Dev::Yp4(r) => {
+                ev.probe("USB", format!("301a:2800 SMTLINK (serial {})", r.serial().unwrap_or_default()), Some(true));
+                ev.probe("CHIP", "SL6806", Some(true));
+                let head = r.header()?;
+                match sl6806::window(&head) {
+                    Some((lo, hi)) => ev.probe("NOR", format!("4 MiB, FIRM @ 0x{lo:X}, PSMP @ 0x{hi:X}"), Some(true)),
+                    None => return Err(err!(E268, "NOR check failed: {}", fail("NOR", "no boot header and partition table rockslop knows".into()))),
+                }
+                model_line(&board::sl6806(&head), ev);
+                // its ROM can't read the cell: the user said it's charged
+                ev.probe("CELL", "not readable in download mode", None);
+            }
         }
         Ok(())
     }
@@ -435,6 +517,31 @@ impl Real {
                 ev.ok(format!("{} sectors captured; two reads agree", g.size / g.sector));
                 Ok(img)
             }
+            Dev::Yp4(r) => {
+                let g = Kind::Yp4.geometry();
+                let win = sl6806::window(&r.header()?).unwrap_or((g.size, g.size));
+                let n = g.size / g.sector;
+                let mut img = Vec::with_capacity(g.size as usize);
+                ev.info(format!("reading {} KiB, each sector checked against the ROM's CRC", g.size / 1024));
+                for i in 0..n {
+                    let a = i * g.sector;
+                    ev.sector(i, Sect::Read);
+                    let data = r.read(a, g.sector)?;
+                    if r.crc(a, g.sector)? != sl6806::crc16(&data) {
+                        ev.sector(i, Sect::Bad);
+                        return Err(err!(E403, "flash at 0x{a:06x} reads inconsistently"));
+                    }
+                    if i % 4 == 0 {
+                        hex_feed(ev, a, &data[..256], 4);
+                    }
+                    img.extend_from_slice(&data);
+                    let w = a >= win.0 && a < win.1;
+                    ev.sector(i, if w { Sect::Same } else { Sect::Protected });
+                    ev.progress((i + 1) as f32 / n as f32);
+                }
+                ev.ok(format!("{n} sectors captured; CRC-16 verified"));
+                Ok(img)
+            }
         }
     }
 
@@ -455,13 +562,13 @@ impl Real {
     /// The target image: the current flash with the package's segments laid
     /// over it. Refuses anything outside the writable window (on the TS17,
     /// from Rockbox's place behind the rescue stub on).
-    fn compose(&self, kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> Result<Vec<u8>, String> {
+    fn compose(&self, kind: Kind, win: (u32, u32), cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> Result<Vec<u8>, String> {
         let g = kind.geometry();
-        let lo = if kind == Kind::Ts17 { ts17::APP } else { g.writable.0 };
+        let lo = if kind == Kind::Ts17 { ts17::APP } else { win.0 };
         let mut img = cur.to_vec();
         for (seg, data) in segs {
             let cells = match kind {
-                Kind::Yp3 => data.clone(),
+                Kind::Yp3 | Kind::Yp4 => data.clone(),
                 Kind::Ts17 => {
                     let mut p = data.clone();
                     p.resize(p.len().div_ceil(XIP_RUN) * XIP_RUN, 0xff);
@@ -470,8 +577,8 @@ impl Real {
             };
             let start = seg.offset;
             let end = start as usize + cells.len().div_ceil(g.sector as usize) * g.sector as usize;
-            if start < lo || end > g.writable.1 as usize || start % g.sector != 0 {
-                return Err(err!(E153, "package writes 0x{start:06x}..0x{end:06x}, outside the safe window 0x{lo:06x}..0x{:06x}", g.writable.1));
+            if start < lo || end > win.1 as usize || start % g.sector != 0 {
+                return Err(err!(E153, "package writes 0x{start:06x}..0x{end:06x}, outside the safe window 0x{lo:06x}..0x{:06x}", win.1));
             }
             img[start as usize..start as usize + cells.len()].copy_from_slice(&cells);
             img[start as usize + cells.len()..end].fill(0xff);
@@ -481,14 +588,14 @@ impl Real {
 
     /// Write every sector of `want` that differs from `cur` (writable window
     /// only), then checksum the result against the player.
-    fn program(&mut self, d: &mut Dev, kind: Kind, cur: &[u8], want: &[u8], ev: &Sink) -> Result<usize, String> {
+    fn program(&mut self, d: &mut Dev, kind: Kind, win: (u32, u32), cur: &[u8], want: &[u8], ev: &Sink) -> Result<usize, String> {
         let g = kind.geometry();
         let ss = g.sector as usize;
-        let todo: Vec<u32> = (g.writable.0 / g.sector..g.writable.1 / g.sector)
+        let todo: Vec<u32> = (win.0 / g.sector..win.1 / g.sector)
             .filter(|&i| cur[i as usize * ss..(i as usize + 1) * ss] != want[i as usize * ss..(i as usize + 1) * ss])
             .collect();
         ev.phase(Phase::Write);
-        ev.info(format!("{} of {} sectors differ", todo.len(), (g.writable.1 - g.writable.0) / g.sector));
+        ev.info(format!("{} of {} sectors differ", todo.len(), (win.1 - win.0) / g.sector));
         if let Dev::Ts17(t) = d {
             t.nor_setup(true)?;
         }
@@ -500,6 +607,7 @@ impl Real {
             let r = match d {
                 Dev::Yp3(y) => y.write_sector(addr, data).map(|_| ()),
                 Dev::Ts17(t) => t.write_sector(addr, data),
+                Dev::Yp4(r) => r.write_sector(addr, data, win).map(|_| ()),
             };
             if let Err(e) = r {
                 ev.sector(i, Sect::Bad);
@@ -512,7 +620,7 @@ impl Real {
             }
         }
         ev.phase(Phase::Check);
-        let (lo, hi) = (g.writable.0 / g.sector, g.writable.1 / g.sector);
+        let (lo, hi) = (win.0 / g.sector, win.1 / g.sector);
         let mismatch = |a: u32| err!(E321, "checksum mismatch at 0x{a:06x}");
         match d {
             Dev::Yp3(y) => {
@@ -544,8 +652,19 @@ impl Real {
                     ev.progress((off - g.writable.0) as f32 / (g.writable.1 - g.writable.0) as f32);
                 }
             }
+            Dev::Yp4(r) => {
+                ev.info("CRC-16 of every sector in the window, computed by the player's ROM");
+                for i in lo..hi {
+                    let a = i * g.sector;
+                    if r.crc(a, g.sector)? != sl6806::crc16(&want[a as usize..a as usize + ss]) {
+                        ev.sector(i, Sect::Bad);
+                        return Err(mismatch(a));
+                    }
+                    ev.progress((i - lo + 1) as f32 / (hi - lo) as f32);
+                }
+            }
         }
-        let sum = sha256(&want[g.writable.0 as usize..g.writable.1 as usize]);
+        let sum = sha256(&want[win.0 as usize..win.1 as usize]);
         ev.ok(format!("flash checksum OK  sha256 {}..{}", &hex(&sum)[..8], &hex(&sum)[56..]));
         Ok(todo.len())
     }
@@ -555,6 +674,11 @@ impl Real {
         match d {
             Dev::Yp3(mut y) => y.boot()?,
             Dev::Ts17(mut t) => t.boot()?,
+            // its ROM can't restart it: the user switches it off and on
+            Dev::Yp4(_) => {
+                ev.warn("switch the player off, unplug it, then switch it on");
+                return Ok(false);
+            }
         }
         ev.warn(if into == Mode::Rockbox { "rebooting into Rockbox" } else { "rebooting into stock firmware" });
         std::thread::sleep(Duration::from_millis(800));
@@ -590,11 +714,11 @@ impl Real {
         Ok(())
     }
 
-    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let mut pkg = package_for(kind, path)?;
         ev.phase(Phase::Connect);
-        let mut d = self.connect(kind, ev)?;
+        let mut d = self.connect(kind, true, ev)?;
         let g = kind.geometry();
         ev.send(Event::Layout { sectors: g.size / g.sector, sector_size: g.sector });
         self.probe(&mut d, ev)?;
@@ -602,8 +726,13 @@ impl Real {
 
         let cur = self.dump(&mut d, ev)?;
         let bk = self.keep_backup(kind, &cur, ev)?;
-        // which board, from the whole flash: is the package for it?
-        let id = identify(kind, &cur);
+        let win = backup::window(kind, &cur).ok_or_else(|| err!(E269, "this player's partition table isn't one rockslop knows: nothing was written"))?;
+        // which board, from the whole flash: is the package for it? (a YP4
+        // and a D30 look the same there: the model the user picked decides)
+        let mut id = identify(kind, &cur);
+        if let Some(m) = model.filter(|m| kind == Kind::Yp4 && id.boards.len() > 1 && id.boards.contains(m)) {
+            id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
+        }
         model_line(&id, ev);
         match board::fits(&pkg.boards(), &id) {
             Ok(()) => {}
@@ -647,17 +776,28 @@ impl Real {
                 None => return Err(err!(E157, "this TS17 package has no Rockbox image for 0x{:06x}", ts17::APP)),
             }
         }
-        let mut want = self.compose(kind, &cur, &segs)?;
+        let mut want = self.compose(kind, win, &cur, &segs)?;
         ev.ok(format!("{} image(s), {} KiB, sha256 verified", segs.len(), segs.iter().map(|s| s.1.len()).sum::<usize>() / 1024));
         if kind == Kind::Ts17 {
             self.rescue(&cur, &mut want, ev)?;
         }
 
-        let written = self.program(&mut d, kind, &cur, &want, ev)?;
+        let written = self.program(&mut d, kind, win, &cur, &want, ev)?;
         ev.dim(format!("{written} sectors rewritten"));
 
-        let up = self.reboot(d, kind, Mode::Rockbox, ev)?;
         let mut out = Outcome { backup: Some(bk.path.clone()), ..Default::default() };
+        if kind == Kind::Yp4 {
+            // no Rockbox USB disk on it yet: the card goes in a card reader
+            out.replug = true;
+            if !pkg.files.is_empty() {
+                ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
+            }
+            ev.phase(Phase::Done);
+            ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
+            ev.send(Event::Done(out));
+            return Ok(());
+        }
+        let up = self.reboot(d, kind, Mode::Rockbox, ev)?;
         if pkg.files.is_empty() {
             ev.phase(Phase::Done);
             ev.send(Event::Done(out));
@@ -692,20 +832,37 @@ impl Real {
         Ok(())
     }
 
+    /// Only the card, in a card reader the user confirmed (`find_reader`).
+    fn sync_to(&mut self, kind: Kind, path: &Path, mount: &Path, ev: &Sink) -> Result<(), String> {
+        let t0 = Instant::now();
+        let pkg = package_for(kind, path)?;
+        ev.phase(Phase::Sync);
+        let Some(r) = sdcard::readers().0.into_iter().find(|r| r.card.mount == mount) else {
+            return Err(err!(E513, "the card in the card reader went away: put it back, then try again"));
+        };
+        let stock = self.stock.get(&kind).cloned().or_else(|| backup::stock_for(kind, None));
+        let (files, bytes, reset) = fill_card(kind, &pkg, stock.as_ref(), r.card, true, ev)?;
+        ev.phase(Phase::Done);
+        ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
+        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, ..Default::default() }));
+        Ok(())
+    }
+
     fn restore(&mut self, kind: Kind, image: &Path, ev: &Sink) -> Result<(), String> {
         let g = kind.geometry();
+        let mut img = backup::load(image, g.size as usize)?;
+        let win = backup::window(kind, &img).ok_or_else(|| err!(E428, "this image has no partition table rockslop knows: nothing was written"))?;
         ev.phase(Phase::Connect);
-        let mut d = self.connect(kind, ev)?;
+        let mut d = self.connect(kind, true, ev)?;
         ev.send(Event::Layout { sectors: g.size / g.sector, sector_size: g.sector });
         for i in 0..g.size / g.sector {
             let a = i * g.sector;
-            if a < g.writable.0 || a >= g.writable.1 {
+            if a < win.0 || a >= win.1 {
                 ev.sector(i, Sect::Protected);
             }
         }
         self.probe(&mut d, ev)?;
         ev.phase(Phase::Verify);
-        let mut img = backup::load(image, g.size as usize)?;
         ev.ok(format!("{} loaded, checksum OK", image.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
         match backup::known(kind, &img) {
             Some((_, v)) => ev.ok(format!("known stock firmware: {v}")),
@@ -736,14 +893,19 @@ impl Real {
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
             ev.warn("backup is from another unit; its per-unit sectors are left alone");
         }
+        // the YP4 family: the window is the unit's own, and the image's
+        // must be the same one
+        if backup::window(kind, &cur) != Some(win) {
+            return Err(err!(E429, "this image's partition table is not this player's: nothing was written"));
+        }
         // only the writable window comes from the backup
         let mut want = cur.clone();
-        let (a, b) = (g.writable.0 as usize, g.writable.1 as usize);
+        let (a, b) = (win.0 as usize, win.1 as usize);
         want[a..b].copy_from_slice(&img[a..b]);
-        self.program(&mut d, kind, &cur, &want, ev)?;
+        self.program(&mut d, kind, win, &cur, &want, ev)?;
         self.reboot(d, kind, Mode::Stock, ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { restored: true, ..Default::default() }));
+        ev.send(Event::Done(Outcome { restored: true, replug: kind == Kind::Yp4, ..Default::default() }));
         Ok(())
     }
 }
@@ -791,7 +953,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     let mut asked = false;
     let mut no_disk = false;
     let mut hinted = 0.0;
-    let mut card = sdcard::wait_card(Duration::from_secs(600), |look, el| {
+    let card = sdcard::wait_card(Duration::from_secs(600), |look, el| {
         // Rockbox is up but offers no disk: the card's settings can keep
         // it to charging (USB Mode, on both players), or it missed the
         // connect. Said again every two minutes: one line is easily missed.
@@ -820,6 +982,13 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     if no_disk {
         ev.send(Event::NeedDisk(false));
     }
+    fill_card(kind, pkg, stock, card, false, ev)
+}
+
+/// The card part of a sync, once the card is mounted: through Rockbox's
+/// USB disk, or in a card reader (`reader`: the player is off, and starts
+/// with the card's new settings).
+fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard::Card, reader: bool, ev: &Sink) -> Result<(usize, u64, usize), String> {
     ev.ok(format!("card online: {}", card.mount.display()));
     // Rockbox reads FAT only; SDXC cards (64 GB and up) come exFAT
     if sdcard::is_fat(&card.fs) == Some(false) {
@@ -946,7 +1115,9 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
         Ok(()) => ev.ok("card ejected"),
         Err(e) => ev.warn(format!("could not eject the card ({e}); eject it before unplugging")),
     }
-    if reset > 0 && pkg.usb_reload() {
+    if reset > 0 && reader {
+        ev.ok("the player loads the reset theme when it starts");
+    } else if reset > 0 && pkg.usb_reload() {
         ev.ok("the player loads the reset theme when USB lets go");
     } else if reset > 0 {
         // the running build loaded the old settings before the card was
@@ -954,6 +1125,52 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
         ev.warn("restart the player before changing any setting: that loads the reset theme");
     }
     Ok((sums.len() + same, total, reset))
+}
+
+/// Wait for a card to turn up in a card reader: a volume that wasn't there
+/// when the wait began (the player's card, taken out of it). Nothing is
+/// written to it here: the user says first whether it's the one.
+fn find_reader(ev: &Sink) -> Result<sdcard::Offer, String> {
+    use std::collections::HashSet;
+    use std::sync::atomic::Ordering;
+    ev.info("waiting for the player's card in a card reader");
+    let vols = |(ready, idle): (Vec<sdcard::Reader>, Vec<String>)| -> HashSet<String> { ready.iter().map(|r| r.card.volume.clone()).chain(idle).collect() };
+    // what was there before; a volume that goes away is new when it's back
+    let mut before = vols(sdcard::readers());
+    let mut unmounted: HashMap<String, Instant> = HashMap::new();
+    let mut tried: HashSet<String> = HashSet::new();
+    let t0 = Instant::now();
+    loop {
+        if CANCEL.load(Ordering::Relaxed) {
+            return Err(err!(E512, "cancelled"));
+        }
+        let (ready, idle) = sdcard::readers();
+        if let Some(r) = ready.iter().find(|r| !before.contains(&r.card.volume)) {
+            let record = std::fs::read_to_string(r.card.mount.join(RECORD)).ok().map(|t| {
+                let get = |k: &str| t.lines().find_map(|l| l.strip_prefix(k)?.strip_prefix('=')).unwrap_or("").trim().to_string();
+                ["target", "version", "flavour"].map(get).iter().filter(|v| !v.is_empty()).cloned().collect::<Vec<_>>().join(" ")
+            });
+            ev.ok(format!("a card turned up: {} at {}", r.label, r.card.mount.display()));
+            return Ok(sdcard::Offer { mount: r.card.mount.clone(), label: r.label.clone(), size: r.size, fs: r.card.fs.clone(), record });
+        }
+        // a new volume the desktop doesn't mount: mount it, once
+        for v in idle.iter().filter(|v| !before.contains(*v)) {
+            let since = *unmounted.entry(v.clone()).or_insert_with(Instant::now);
+            if since.elapsed() > sdcard::automount() && tried.insert(v.clone()) {
+                if let Err(e) = sdcard::mount(v) {
+                    ev.dim(format!("mounting {v}: {e}"));
+                }
+            }
+        }
+        let now = vols((ready, idle));
+        before.retain(|v| now.contains(v));
+        unmounted.retain(|v, _| now.contains(v));
+        tried.retain(|v| now.contains(v));
+        if t0.elapsed() > Duration::from_secs(900) {
+            return Err(err!(E514, "no card turned up in a card reader"));
+        }
+        std::thread::sleep(Duration::from_millis(300));
+    }
 }
 
 /// The card's note of the package it was last set up from (Rockbox

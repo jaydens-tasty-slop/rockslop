@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = sluit aan terwijl je vasthoudt, ~4 s
 on the player: System > Debug > {0}
 = op de speler: Systeem > Debug > {0}
+the player must be off
+= de speler moet uit staan
+HOLD M
+= HOUD M
+keep holding M until it links
+= houd M ingedrukt tot hij verbindt
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Zet de speler eerst uit, houd dan M ingedrukt voordat de kabel erin gaat, en blijf houden.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ZET UIT, HOUD M, SLUIT USB AAN
+BATTERY
+= BATTERIJ
+This player can't report its battery in download mode. Is it charged?
+= Deze speler kan zijn batterij niet melden in downloadmodus. Is hij opgeladen?
+CHARGED: GO
+= OPGELADEN: START
+NOT YET
+= NOG NIET
+Charge it for an hour on USB first, then press FLASH again
+= Laad hem eerst een uur op via USB en druk dan opnieuw op FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Onderbroken? Er gaat niets verloren: zet hem uit, houd M ingedrukt, sluit USB aan en flash opnieuw
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Zet de speler uit en haal de kabel eruit: in downloadmodus blijft hij laden. Zet hem daarna aan.
+COPY THE CARD FILES
+= KAARTBESTANDEN KOPIËREN
+CARD READER
+= KAARTLEZER
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Zet de speler uit, haal de microSD-kaart eruit en stop hem in een kaartlezer van deze computer.
+waiting for the card
+= wachten op de kaart
+CANCEL
+= ANNULEREN
+a card
+= een kaart
+rockslop set this card up before: {0}
+= rockslop heeft deze kaart eerder ingericht: {0}
+Copy the {0}'s card files onto this card?
+= De kaartbestanden van de {0} naar deze kaart kopiëren?
+NOT THIS ONE
+= NIET DEZE
+COPY
+= KOPIËREN
+Put the card back in the player, then switch it on.
+= Stop de kaart terug in de speler en zet hem aan.
+download mode is back
+= downloadmodus is terug
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= zet de speler uit, houd M ingedrukt terwijl je USB aansluit, en blijf houden tot hij verbindt
+switch the player off, unplug it, then switch it on
+= zet de speler uit, haal de kabel eruit en zet hem weer aan
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= de Rockbox van deze speler heeft nog geen USB-schijf: de kaartbestanden gaan erop met een kaartlezer
+the player is not in download mode: switch it off, then hold M while connecting USB
+= de speler staat niet in downloadmodus: zet hem uit en houd M ingedrukt terwijl je USB aansluit
+the player did not come back in download mode within 5 minutes; nothing was written
+= de speler kwam binnen 5 minuten niet terug in downloadmodus; er is niets geschreven
+waiting for the player's card in a card reader
+= wachten op de kaart van de speler in een kaartlezer
+a card turned up: {0} at {1}
+= er is een kaart verschenen: {0} op {1}
+the card in the card reader went away: put it back, then try again
+= de kaart in de kaartlezer is verdwenen: stop hem terug en probeer opnieuw
+no card turned up in a card reader
+= er is geen kaart verschenen in een kaartlezer
+the player loads the reset theme when it starts
+= de speler laadt het gereset thema bij het opstarten
 follow the steps above
 = volg de stappen hierboven
 THE {0} PACKAGE

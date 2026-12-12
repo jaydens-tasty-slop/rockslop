@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = konektu dum vi tenas, ~4 s
 on the player: System > Debug > {0}
 = en la ludilo: Sistemo > Erarserĉilo > {0}
+the player must be off
+= la ludilo devas esti malŝaltita
+HOLD M
+= TENU M
+keep holding M until it links
+= daŭre tenu M ĝis ĝi ligiĝos
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Unue malŝaltu la ludilon, poste tenu M antaŭ ol la kablo eniros, kaj daŭre tenu.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= MALŜALTU, TENU M, KONEKTU USB
+BATTERY
+= BATERIO
+This player can't report its battery in download mode. Is it charged?
+= Ĉi tiu ludilo ne povas raporti sian baterion en elŝuta modo. Ĉu ĝi estas ŝargita?
+CHARGED: GO
+= ŜARGITA: IRU
+NOT YET
+= ANKORAŬ NE
+Charge it for an hour on USB first, then press FLASH again
+= Unue ŝargu ĝin unu horon per USB, poste premu FLASH denove
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu M, konektu USB kaj flasu denove
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Malŝaltu la ludilon kaj malkonektu ĝin: elŝuta modo tenas ĝin ŝargata. Poste ŝaltu ĝin.
+COPY THE CARD FILES
+= KOPIU LA KARTODOSIEROJN
+CARD READER
+= KARTLEGILO
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Malŝaltu la ludilon, elprenu ĝian microSD-karton kaj metu ĝin en kartlegilon de ĉi tiu komputilo.
+waiting for the card
+= atendas la karton
+CANCEL
+= NULIGI
+a card
+= karto
+rockslop set this card up before: {0}
+= rockslop jam pretigis ĉi tiun karton: {0}
+Copy the {0}'s card files onto this card?
+= Ĉu kopii la kartodosierojn de {0} sur ĉi tiun karton?
+NOT THIS ONE
+= NE ĈI TIUN
+COPY
+= KOPII
+Put the card back in the player, then switch it on.
+= Metu la karton reen en la ludilon, poste ŝaltu ĝin.
+download mode is back
+= elŝuta modo revenis
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= malŝaltu la ludilon, poste tenu M dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
+switch the player off, unplug it, then switch it on
+= malŝaltu la ludilon, malkonektu ĝin, poste ŝaltu ĝin
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= la Rockbox de ĉi tiu ludilo ankoraŭ ne havas USB-diskon: ĝiaj kartodosieroj metiĝas per kartlegilo
+the player is not in download mode: switch it off, then hold M while connecting USB
+= la ludilo ne estas en elŝuta modo: malŝaltu ĝin, poste tenu M dum konekto de USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= la ludilo ne revenis en elŝutan modon ene de 5 minutoj; nenio estis skribita
+waiting for the player's card in a card reader
+= atendas la karton de la ludilo en kartlegilo
+a card turned up: {0} at {1}
+= karto aperis: {0} ĉe {1}
+the card in the card reader went away: put it back, then try again
+= la karto en la kartlegilo foriĝis: remetu ĝin, poste reprovu
+no card turned up in a card reader
+= neniu karto aperis en kartlegilo
+the player loads the reset theme when it starts
+= la ludilo ŝargas la restarigitan etoson kiam ĝi startas
 follow the steps above
 = sekvu la paŝojn supre
 THE {0} PACKAGE

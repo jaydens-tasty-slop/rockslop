@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = tengdu meðan þú heldur, ~4 s
 on the player: System > Debug > {0}
 = á spilaranum: Kerfi > Villuleit > {0}
+the player must be off
+= spilarinn verður að vera slökktur
+HOLD M
+= HALDA M
+keep holding M until it links
+= haltu M þar til tenging næst
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Slökktu fyrst á spilaranum, haltu svo M áður en snúran fer í, og haltu áfram.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= SLÖKKTU, HALDA M, TENGDU USB
+BATTERY
+= RAFHLAÐA
+This player can't report its battery in download mode. Is it charged?
+= Þessi spilari getur ekki sagt til um rafhlöðuna í niðurhalsham. Er hann hlaðinn?
+CHARGED: GO
+= HLAÐINN: ÁFRAM
+NOT YET
+= EKKI ENN
+Charge it for an hour on USB first, then press FLASH again
+= Hladdu hann fyrst í klukkutíma með USB og ýttu svo aftur á FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Truflað? Ekkert tapast: slökktu, haltu M, tengdu USB og flassaðu aftur
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Slökktu á spilaranum og taktu hann úr sambandi: niðurhalshamur heldur honum í hleðslu. Kveiktu svo á honum.
+COPY THE CARD FILES
+= AFRITA KORTSKRÁR
+CARD READER
+= KORTALESARI
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Slökktu á spilaranum, taktu microSD-kortið úr honum og settu það í kortalesara í þessari tölvu.
+waiting for the card
+= bíð eftir kortinu
+CANCEL
+= HÆTTA VIÐ
+a card
+= kort
+rockslop set this card up before: {0}
+= rockslop setti þetta kort upp áður: {0}
+Copy the {0}'s card files onto this card?
+= Afrita kortaskrár {0} á þetta kort?
+NOT THIS ONE
+= EKKI ÞETTA
+COPY
+= AFRITA
+Put the card back in the player, then switch it on.
+= Settu kortið aftur í spilarann og kveiktu á honum.
+download mode is back
+= niðurhalshamur er kominn aftur
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= slökktu á spilaranum, haltu svo M meðan USB er tengt og haltu áfram þar til tenging næst
+switch the player off, unplug it, then switch it on
+= slökktu á spilaranum, taktu hann úr sambandi og kveiktu á honum
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox þessa spilara er ekki með USB-disk enn: kortaskrár fara á með kortalesara
+the player is not in download mode: switch it off, then hold M while connecting USB
+= spilarinn er ekki í niðurhalsham: slökktu á honum og haltu svo M meðan USB er tengt
+the player did not come back in download mode within 5 minutes; nothing was written
+= spilarinn kom ekki aftur í niðurhalsham innan 5 mínútna; engu var skrifað
+waiting for the player's card in a card reader
+= bíð eftir korti spilarans í kortalesara
+a card turned up: {0} at {1}
+= kort birtist: {0} á {1}
+the card in the card reader went away: put it back, then try again
+= kortið í kortalesaranum hvarf: settu það aftur í og reyndu aftur
+no card turned up in a card reader
+= ekkert kort birtist í kortalesara
+the player loads the reset theme when it starts
+= spilarinn hleður núllstilltu þemanu þegar hann ræsist
 follow the steps above
 = fylgdu skrefunum hér að ofan
 THE {0} PACKAGE

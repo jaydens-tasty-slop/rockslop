@@ -1,4 +1,4 @@
-//! Procedural wireframe + holographic shell of the two players, built from
+//! Procedural wireframe + holographic shell of the players, built from
 //! measurements of the reference photos. Units are centimetres, origin at
 //! the body centre, +y up, +z out of the screen, +x to the player's right.
 
@@ -136,7 +136,7 @@ fn stadium(c: Vec3, u: Vec3, v: Vec3, len: f32, thick: f32, n: usize) -> Vec<Vec
 impl Player {
     pub fn new(kind: Kind) -> Player {
         let (w, h, d) = (3.97, 8.89, 0.95);
-        let corner = if kind == Kind::Yp3 { 0.6 } else { 0.5 };
+        let corner = if kind == Kind::Ts17 { 0.5 } else { 0.6 };
         let bevel = 0.3;
         let mut polys: Vec<Poly> = Vec::new();
         let mut fill = TriBatch::default();
@@ -225,6 +225,8 @@ impl Player {
         let zf = hd + 0.004;
         let (glass_c, glass_hw, glass_hh, lcd_size) = match kind {
             Kind::Yp3 => (vec2(0.0, hh - 0.33 - 2.18), 1.68, 2.18, vec2(2.72, 3.4)),
+            // the YP4 has the YP3's body round a bigger panel (240x296)
+            Kind::Yp4 => (vec2(0.0, hh - 0.33 - 2.3), 1.75, 2.3, vec2(3.0, 3.7)),
             Kind::Ts17 => (vec2(0.0, hh - 0.18 - 2.2), 1.68, 2.2, vec2(2.72, 3.36)),
         };
         let glass_rr = rrect(glass_hw, glass_hh, 0.22, 4);
@@ -234,7 +236,7 @@ impl Player {
             part: Part::Face,
         });
         let lcd_center = match kind {
-            Kind::Yp3 => vec3(0.0, glass_c.y + 0.25, zf + 0.002),
+            Kind::Yp3 | Kind::Yp4 => vec3(0.0, glass_c.y + 0.2, zf + 0.002),
             Kind::Ts17 => vec3(0.0, glass_c.y + 0.14, zf + 0.002),
         };
         // LCD frame
@@ -248,7 +250,7 @@ impl Player {
         }
         // wheel
         let (wheel_y, wheel_r, btn_r) = match kind {
-            Kind::Yp3 => (hh - 0.759 * h, 1.32, 0.53),
+            Kind::Yp3 | Kind::Yp4 => (hh - 0.759 * h, 1.32, 0.53),
             Kind::Ts17 => (hh - 0.757 * h, 1.45, 0.5),
         };
         let wc = vec3(0.0, wheel_y, zf);
@@ -273,7 +275,7 @@ impl Player {
             }
         }
         let down = wc + vec3(0.0, -gr, 0.0);
-        if kind == Kind::Yp3 {
+        if kind != Kind::Ts17 {
             // VOL
             let k = 0.5;
             glyphs.push(glyph(&[(-2.6, k), (-2.0, -k), (-1.4, k)], down));
@@ -312,7 +314,7 @@ impl Player {
         // --- bottom edge ports
         let yb = -hh - 0.004;
         let (usb_x, jack_x) = match kind {
-            Kind::Yp3 => (0.85, -0.95),
+            Kind::Yp3 | Kind::Yp4 => (0.85, -0.95),
             Kind::Ts17 => (-1.0, 1.0),
         };
         polys.push(Poly { pts: stadium(vec3(usb_x, yb, 0.0), Vec3::X, Vec3::Z, 0.9, 0.32, 8), closed: true, part: Part::Port });
@@ -323,7 +325,7 @@ impl Player {
         anchors.push(Anchor { feature: Feature::Headphone, pos: vec3(jack_x, -hh, 0.0), normal: -Vec3::Y });
 
         match kind {
-            Kind::Yp3 => {
+            Kind::Yp3 | Kind::Yp4 => {
                 // reset pinhole on the right side, microSD slot on the left
                 let ry = hh - 0.72 * h;
                 polys.push(Poly { pts: circle(vec3(hw + 0.004, ry, 0.0), 0.07, 14, 0), closed: true, part: Part::Button(Feature::Reset) });

@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = brancher en maintenant, ~4 s
 on the player: System > Debug > {0}
 = sur le lecteur : Système > Déboguage > {0}
+the player must be off
+= le lecteur doit être éteint
+HOLD M
+= MAINTENIR M
+keep holding M until it links
+= maintenez M jusqu'à la liaison
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Éteignez d'abord le lecteur, puis maintenez M avant de brancher le câble, et continuez de maintenir.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ÉTEINDRE, MAINTENIR M, USB
+BATTERY
+= BATTERIE
+This player can't report its battery in download mode. Is it charged?
+= Ce lecteur ne peut pas indiquer sa batterie en mode téléchargement. Est-elle chargée ?
+CHARGED: GO
+= CHARGÉ : GO
+NOT YET
+= PAS ENCORE
+Charge it for an hour on USB first, then press FLASH again
+= Chargez-le d'abord une heure sur USB, puis appuyez de nouveau sur FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Interrompu ? Rien n'est perdu : éteignez, maintenez M, branchez l'USB et flashez à nouveau
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Éteignez le lecteur et débranchez-le : le mode téléchargement le laisse en charge. Puis rallumez-le.
+COPY THE CARD FILES
+= COPIER LES FICHIERS
+CARD READER
+= LECTEUR DE CARTE
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Éteignez le lecteur, retirez sa carte microSD et mettez-la dans un lecteur de cartes de cet ordinateur.
+waiting for the card
+= en attente de la carte
+CANCEL
+= ANNULER
+a card
+= une carte
+rockslop set this card up before: {0}
+= rockslop a déjà préparé cette carte : {0}
+Copy the {0}'s card files onto this card?
+= Copier les fichiers de carte du {0} sur cette carte ?
+NOT THIS ONE
+= PAS CELLE-CI
+COPY
+= COPIER
+Put the card back in the player, then switch it on.
+= Remettez la carte dans le lecteur, puis allumez-le.
+download mode is back
+= le mode téléchargement est de retour
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= éteignez le lecteur, puis maintenez M en branchant l'USB, et continuez jusqu'à la liaison
+switch the player off, unplug it, then switch it on
+= éteignez le lecteur, débranchez-le, puis rallumez-le
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= le Rockbox de ce lecteur n'a pas encore de disque USB : ses fichiers de carte passent par un lecteur de cartes
+the player is not in download mode: switch it off, then hold M while connecting USB
+= le lecteur n'est pas en mode téléchargement : éteignez-le, puis maintenez M en branchant l'USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= le lecteur n'est pas revenu en mode téléchargement en 5 minutes ; rien n'a été écrit
+waiting for the player's card in a card reader
+= en attente de la carte du lecteur dans un lecteur de cartes
+a card turned up: {0} at {1}
+= une carte est apparue : {0} sur {1}
+the card in the card reader went away: put it back, then try again
+= la carte du lecteur de cartes a disparu : remettez-la, puis réessayez
+no card turned up in a card reader
+= aucune carte n'est apparue dans un lecteur de cartes
+the player loads the reset theme when it starts
+= le lecteur charge le thème réinitialisé au démarrage
 follow the steps above
 = suivre les étapes ci-dessus
 THE {0} PACKAGE

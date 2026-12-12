@@ -36,11 +36,16 @@ macro_rules! err {
     };
 }
 
-/// The supported players.
+/// The supported players, by family (one boot ROM protocol, one flash
+/// layout), each named after its first board.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
 pub enum Kind {
+    /// SL6801: YP3, YP3-S, YP3-A, YP3-T28M
     Yp3,
+    /// Actions Lark: TS17, TS28
     Ts17,
+    /// SL6806: YP4, M7, D30
+    Yp4,
 }
 
 impl Kind {
@@ -48,18 +53,22 @@ impl Kind {
         match self {
             Kind::Yp3 => "YP3",
             Kind::Ts17 => "TS17",
+            Kind::Yp4 => "YP4",
         }
     }
     pub fn id(self) -> &'static str {
         match self {
             Kind::Yp3 => "yp3",
             Kind::Ts17 => "ts17",
+            Kind::Yp4 => "yp4",
         }
     }
     pub fn geometry(self) -> Geometry {
         match self {
             Kind::Yp3 => Geometry { size: yp3::FLASH_SIZE, sector: yp3::SECTOR, writable: yp3::WRITABLE, unit: (0x1FC000, 0x200000) },
             Kind::Ts17 => Geometry { size: ts17::FLASH_SIZE, sector: ts17::SECTOR, writable: ts17::WRITABLE, unit: (0x332000, 0x337000) },
+            // the YP4's window; each unit's own table decides (sl6806::window)
+            Kind::Yp4 => Geometry { size: sl6806::FLASH_SIZE, sector: sl6806::SECTOR, writable: sl6806::WRITABLE, unit: (0x3fc000, 0x400000) },
         }
     }
 }
@@ -172,6 +181,12 @@ pub enum Event {
     NeedCard(bool),
     /// Rockbox is up but shows no USB disk: its USB Mode may be Charge Only
     NeedDisk(bool),
+    /// a card turned up in a card reader: the user says whether it's the
+    /// player's (then `Cmd::SyncTo`)
+    CardOffer(sdcard::Offer),
+    /// the YP4 family's download mode isn't answering (it may close soon
+    /// after it opens): the user connects again, holding M
+    NeedRom(bool),
     /// which board the player is, as far as its flash tells (at probe, from
     /// the settings sector; again after the backup, from the whole flash)
     Board(board::Ident),
@@ -193,6 +208,9 @@ pub struct Outcome {
     /// and the build won't load them until it restarts: before any setting
     /// changes, which would write the old ones back
     pub restart: bool,
+    /// the player stays in download mode, charging: the user switches it
+    /// off and unplugs it (the YP4 family: its ROM can't restart it)
+    pub replug: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -208,6 +226,9 @@ pub enum Cmd {
         package: PathBuf,
         /// go ahead on a player rockslop doesn't know (the user said so)
         any_board: bool,
+        /// the model the user picked: decides between boards the flash
+        /// can't tell apart (a YP4 and a D30)
+        model: Option<board::Board>,
     },
     Restore {
         kind: Kind,
@@ -219,7 +240,20 @@ pub enum Cmd {
         kind: Kind,
         package: PathBuf,
     },
+    /// Wait for the player's card to turn up in a card reader (a player
+    /// whose Rockbox has no USB disk): ends with `Event::CardOffer`
+    FindCard,
+    /// The package's card files onto the card in a reader, at `mount`
+    SyncTo {
+        kind: Kind,
+        package: PathBuf,
+        mount: PathBuf,
+    },
 }
+
+/// Set to stop a job that waits on the user (a card reader's card):
+/// `Hub::cancel`. The job clears it when it starts.
+pub static CANCEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Something that can find and drive players: real USB, or the demo.
 pub trait Backend: Send {
@@ -318,9 +352,15 @@ impl Hub {
         Hub { rx: erx, tx: ctx, seen: Vec::new(), busy: false }
     }
 
+    /// Stop a job that waits on the user (`CANCEL`).
+    pub fn cancel(&self) {
+        CANCEL.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+
     pub fn send(&mut self, c: Cmd) {
         if !matches!(c, Cmd::Watch(_)) {
             self.busy = true;
+            CANCEL.store(false, std::sync::atomic::Ordering::Relaxed);
         }
         let _ = self.tx.send(c);
     }
@@ -331,7 +371,7 @@ impl Hub {
         while let Ok(e) = self.rx.try_recv() {
             match &e {
                 Event::Presence(s) => self.seen = s.clone(),
-                Event::Done(_) | Event::Failed(_) | Event::Ready => self.busy = false,
+                Event::Done(_) | Event::Failed(_) | Event::Ready | Event::CardOffer(_) => self.busy = false,
                 _ => {}
             }
             out.push(e);
@@ -369,6 +409,7 @@ mod tests {
             ("device/real.rs", include_str!("real.rs")),
             ("device/sdcard.rs", include_str!("sdcard.rs")),
             ("device/sim.rs", include_str!("sim.rs")),
+            ("device/sl6806.rs", include_str!("sl6806.rs")),
             ("device/spt.rs", include_str!("spt.rs")),
             ("device/ts17.rs", include_str!("ts17.rs")),
             ("device/usb.rs", include_str!("usb.rs")),
@@ -432,7 +473,7 @@ mod tests {
 
         let mut sim = sim::Sim::new(1000.0, None);
         sim.fail = true;
-        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false });
+        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None });
         assert_eq!(e, "E315: sector 0x047000: verify failed (crc 3fa2e1c9, want 8d1c2f70)");
     }
 }

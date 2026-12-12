@@ -27,29 +27,77 @@ fn ours(vid: u16) -> bool {
     matches!(vid, 0x301a | 0x10d6 | 0x1209)
 }
 
-/// Every attached (vid, pid), with whether we could open it.
-pub fn list() -> Vec<(u16, u16, bool)> {
-    let mut out: Vec<(u16, u16, bool)> = match ctx().devices() {
+/// One of our devices on the bus.
+#[derive(Clone, Debug)]
+pub struct Attached {
+    pub vid: u16,
+    pub pid: u16,
+    /// this process can open it
+    pub ok: bool,
+    /// its USB serial: the SL6801 and SL6806 share 301a:2800 and tell
+    /// their modes apart only by it
+    pub serial: Option<String>,
+}
+
+thread_local! {
+    /// Serials by (bus, address): read once per arrival.
+    static SERIALS: std::cell::RefCell<std::collections::HashMap<(u8, u8), Option<String>>> = Default::default();
+}
+
+/// A device's serial, from the kernel's copy where there is one (Linux:
+/// no request reaches the device, no permission needed), else asked once
+/// per arrival.
+fn serial_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> Option<String> {
+    let key = (d.bus_number(), d.address());
+    if let Some(s) = SERIALS.with(|m| m.borrow().get(&key).cloned()) {
+        return s;
+    }
+    let mut s = None;
+    if cfg!(target_os = "linux") {
+        if let Ok(ports) = d.port_numbers() {
+            let path = format!("/sys/bus/usb/devices/{}-{}/serial", d.bus_number(), ports.iter().map(u8::to_string).collect::<Vec<_>>().join("."));
+            s = std::fs::read_to_string(path).ok().map(|t| t.trim().to_string());
+        }
+    }
+    if s.is_none() && desc.serial_number_string_index().is_some() {
+        s = d.open().ok().and_then(|h| h.read_serial_number_string_ascii(desc).ok());
+    }
+    SERIALS.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.len() > 64 {
+            m.clear();
+        }
+        m.insert(key, s.clone());
+    });
+    s
+}
+
+/// Every attached device of ours.
+pub fn list() -> Vec<Attached> {
+    let mut out: Vec<Attached> = match ctx().devices() {
         Ok(devs) => devs
             .iter()
             .filter_map(|d| {
                 let desc = d.device_descriptor().ok()?;
-                let (v, p) = (desc.vendor_id(), desc.product_id());
-                ours(v).then(|| (v, p, d.open().is_ok() || via_disk(v, p)))
+                let (vid, pid) = (desc.vendor_id(), desc.product_id());
+                ours(vid).then(|| Attached { vid, pid, ok: d.open().is_ok() || via_disk(vid, pid), serial: serial_of(&d, &desc) })
             })
             .collect(),
         Err(_) => Vec::new(),
     };
-    for (v, p) in driverless() {
-        if !out.iter().any(|o| (o.0, o.1) == (v, p)) {
-            out.push((v, p, false));
+    for (id, (vid, pid)) in windows_ids().iter().filter_map(|id| Some((id, device_ids(id)?))).filter(|(_, (v, _))| ours(*v)) {
+        // Windows: the instance ID ends in the serial, where there is one
+        let serial = id.rsplit('\\').next().filter(|s| !s.contains('&')).map(str::to_string);
+        match out.iter_mut().find(|o| (o.vid, o.pid) == (vid, pid) && (serial.is_none() || o.serial.is_none() || o.serial == serial)) {
+            Some(o) => o.serial = o.serial.take().or(serial),
+            None => out.push(Attached { vid, pid, ok: false, serial }),
         }
     }
     out
 }
 
 pub fn present(vid: u16, pid: u16) -> bool {
-    list().iter().any(|(v, p, _)| *v == vid && *p == pid)
+    list().iter().any(|a| (a.vid, a.pid) == (vid, pid))
 }
 
 /// Windows: a download mode on Windows' own disk driver, which libusb
@@ -62,12 +110,6 @@ fn via_disk(vid: u16, pid: u16) -> bool {
 #[cfg(not(windows))]
 fn via_disk(_: u16, _: u16) -> bool {
     false
-}
-
-/// Windows: libusb leaves out a device Windows has no driver for (Rockbox
-/// charging only); the system's own list of USB devices has it.
-fn driverless() -> Vec<(u16, u16)> {
-    windows_ids().iter().filter_map(|id| device_ids(id)).filter(|(v, _)| ours(*v)).collect()
 }
 
 /// Windows: the instance IDs of the present USB devices.
@@ -124,7 +166,7 @@ pub fn wait_for(vid: u16, pid: u16, timeout: Duration, mut tick: impl FnMut(f32)
     let t0 = Instant::now();
     let mut stable = 0;
     while t0.elapsed() < timeout {
-        if list().iter().any(|(v, p, ok)| *v == vid && *p == pid && *ok) {
+        if list().iter().any(|a| (a.vid, a.pid) == (vid, pid) && a.ok) {
             stable += 1;
             if stable >= 3 {
                 return true;
@@ -165,11 +207,16 @@ impl Link {
     /// Open (vid, pid), detach any kernel driver and claim the first
     /// interface that has a bulk IN/OUT pair (or the given endpoints).
     pub fn open(vid: u16, pid: u16) -> Result<Link, String> {
+        Link::open_with(vid, pid, |_| true)
+    }
+
+    /// The same, for the first (vid, pid) whose serial `want` takes.
+    pub fn open_with(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Link, String> {
         let dev = ctx()
             .devices()
             .map_err(|e| usb_err("usb", e))?
             .iter()
-            .find(|d| d.device_descriptor().map(|x| x.vendor_id() == vid && x.product_id() == pid).unwrap_or(false))
+            .find(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref())))
             .ok_or_else(|| err!(E210, "{vid:04x}:{pid:04x} not connected"))?;
         let cfg = dev.active_config_descriptor().or_else(|_| dev.config_descriptor(0)).map_err(|e| usb_err("descriptor", e))?;
         let mut found = None;

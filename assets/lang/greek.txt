@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = σύνδεσε κρατώντας το, ~4 s
 on the player: System > Debug > {0}
 = στη συσκευή: Σύστημα > Debug > {0}
+the player must be off
+= η συσκευή πρέπει να είναι σβηστή
+HOLD M
+= ΚΡΑΤΑ M
+keep holding M until it links
+= συνέχισε να κρατάς το M μέχρι να συνδεθεί
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Σβήσε πρώτα τη συσκευή, μετά κράτα το M πριν μπει το καλώδιο και συνέχισε να το κρατάς.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= ΣΒΗΣΕ, ΚΡΑΤΑ M, ΣΥΝΔΕΣΕ USB
+BATTERY
+= ΜΠΑΤΑΡΙΑ
+This player can't report its battery in download mode. Is it charged?
+= Αυτή η συσκευή δεν αναφέρει τη μπαταρία σε λειτουργία λήψης. Είναι φορτισμένη;
+CHARGED: GO
+= ΦΟΡΤΙΣΜΕΝΗ: ΠΡΟΧΩΡΑ
+NOT YET
+= ΟΧΙ ΑΚΟΜΑ
+Charge it for an hour on USB first, then press FLASH again
+= Φόρτισέ τη πρώτα μία ώρα από USB και μετά πάτα ξανά FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Διακόπηκε; Δεν χάθηκε τίποτα: σβήσε, κράτα M, σύνδεσε USB και κάνε ξανά flash
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Σβήσε τη συσκευή και βγάλ' την από την πρίζα: η λειτουργία λήψης την κρατά σε φόρτιση. Μετά άναψέ την.
+COPY THE CARD FILES
+= ΑΝΤΙΓΡΑΦΗ ΑΡΧΕΙΩΝ
+CARD READER
+= ΑΝΑΓΝΩΣΤΗΣ ΚΑΡΤΩΝ
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Σβήσε τη συσκευή, βγάλε την κάρτα microSD και βάλ' την σε έναν αναγνώστη καρτών σε αυτόν τον υπολογιστή.
+waiting for the card
+= αναμονή για την κάρτα
+CANCEL
+= ΑΚΥΡΩΣΗ
+a card
+= μια κάρτα
+rockslop set this card up before: {0}
+= το rockslop είχε ρυθμίσει αυτή την κάρτα: {0}
+Copy the {0}'s card files onto this card?
+= Να αντιγραφούν τα αρχεία κάρτας του {0} σε αυτή την κάρτα;
+NOT THIS ONE
+= ΟΧΙ ΑΥΤΗ
+COPY
+= ΑΝΤΙΓΡΑΦΗ
+Put the card back in the player, then switch it on.
+= Βάλε την κάρτα πίσω στη συσκευή και άναψέ την.
+download mode is back
+= η λειτουργία λήψης επέστρεψε
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= σβήσε τη συσκευή, μετά κράτα το M όσο συνδέεις USB και συνέχισε μέχρι να συνδεθεί
+switch the player off, unplug it, then switch it on
+= σβήσε τη συσκευή, βγάλε το καλώδιο και άναψέ την
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= το Rockbox αυτής της συσκευής δεν έχει ακόμη δίσκο USB: τα αρχεία κάρτας μπαίνουν με αναγνώστη καρτών
+the player is not in download mode: switch it off, then hold M while connecting USB
+= η συσκευή δεν είναι σε λειτουργία λήψης: σβήσε την και κράτα το M όσο συνδέεις USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= η συσκευή δεν επέστρεψε σε λειτουργία λήψης μέσα σε 5 λεπτά· δεν γράφτηκε τίποτα
+waiting for the player's card in a card reader
+= αναμονή για την κάρτα της συσκευής σε αναγνώστη καρτών
+a card turned up: {0} at {1}
+= εμφανίστηκε μια κάρτα: {0} στο {1}
+the card in the card reader went away: put it back, then try again
+= η κάρτα στον αναγνώστη καρτών χάθηκε: βάλ' την πίσω και δοκίμασε ξανά
+no card turned up in a card reader
+= δεν εμφανίστηκε κάρτα σε αναγνώστη καρτών
+the player loads the reset theme when it starts
+= η συσκευή φορτώνει το επαναφερμένο θέμα όταν ξεκινά
 follow the steps above
 = ακολούθησε τα παραπάνω βήματα
 THE {0} PACKAGE

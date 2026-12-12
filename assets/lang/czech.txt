@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = připoj, zatímco držíš, ~4 s
 on the player: System > Debug > {0}
 = v přehrávači: Systém > Testovací informace > {0}
+the player must be off
+= přehrávač musí být vypnutý
+HOLD M
+= DRŽ M
+keep holding M until it links
+= drž M, dokud se nepropojí
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Nejdřív přehrávač vypni, pak drž M, než zapojíš kabel, a drž dál.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= VYPNI, DRŽ M, PŘIPOJ USB
+BATTERY
+= BATERIE
+This player can't report its battery in download mode. Is it charged?
+= Tento přehrávač v režimu stahování nezjistí stav baterie. Je nabitý?
+CHARGED: GO
+= NABITO: JDI
+NOT YET
+= ZATÍM NE
+Charge it for an hour on USB first, then press FLASH again
+= Nejdřív ho hodinu nabíjej přes USB, pak znovu stiskni FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Přerušeno? Nic se neztratí: vypni ho, drž M, připoj USB a flashuj znovu
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Přehrávač vypni a odpoj: režim stahování ho drží v nabíjení. Pak ho zapni.
+COPY THE CARD FILES
+= ZKOPÍROVAT SOUBORY KARTY
+CARD READER
+= ČTEČKA KARET
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Přehrávač vypni, vyndej z něj kartu microSD a vlož ji do čtečky karet v tomto počítači.
+waiting for the card
+= čekání na kartu
+CANCEL
+= ZRUŠIT
+a card
+= karta
+rockslop set this card up before: {0}
+= rockslop tuto kartu už nastavil: {0}
+Copy the {0}'s card files onto this card?
+= Zkopírovat soubory karty přehrávače {0} na tuto kartu?
+NOT THIS ONE
+= TUTO NE
+COPY
+= KOPÍROVAT
+Put the card back in the player, then switch it on.
+= Vlož kartu zpět do přehrávače a zapni ho.
+download mode is back
+= režim stahování je zpět
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= vypni přehrávač, pak drž M při připojování USB a drž, dokud se nepropojí
+switch the player off, unplug it, then switch it on
+= vypni přehrávač, odpoj ho a zapni ho
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox v tomto přehrávači zatím nemá USB disk: soubory karty se nahrávají čtečkou karet
+the player is not in download mode: switch it off, then hold M while connecting USB
+= přehrávač není v režimu stahování: vypni ho, pak drž M při připojování USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= přehrávač se do 5 minut nevrátil do režimu stahování; nic se nezapsalo
+waiting for the player's card in a card reader
+= čekání na kartu přehrávače ve čtečce karet
+a card turned up: {0} at {1}
+= objevila se karta: {0} na {1}
+the card in the card reader went away: put it back, then try again
+= karta ve čtečce karet zmizela: vlož ji zpět a zkus to znovu
+no card turned up in a card reader
+= ve čtečce karet se neobjevila žádná karta
+the player loads the reset theme when it starts
+= přehrávač při startu načte obnovený motiv
 follow the steps above
 = postupuj podle kroků výše
 THE {0} PACKAGE

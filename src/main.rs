@@ -133,7 +133,11 @@ async fn run(args: Vec<String>) {
     let fps: f32 = arg(&args, "--fps").and_then(|s| s.parse().ok()).unwrap_or(60.0);
     let render_scale: Option<f32> = arg(&args, "--render-scale").and_then(|s| s.parse().ok()).map(|f: f32| f.clamp(0.25, 1.0));
     let demo = has("--demo");
-    let kind = if arg(&args, "--kind").as_deref() == Some("ts17") { Kind::Ts17 } else { Kind::Yp3 };
+    let kind = match arg(&args, "--kind").as_deref() {
+        Some("ts17") => Kind::Ts17,
+        Some("yp4") => Kind::Yp4,
+        _ => Kind::Yp3,
+    };
     let clock: Option<sim::Clock> = shot.as_ref().map(|_| Default::default());
     let hub = if demo {
         let mut sim = Sim::new(speed, clock.clone());

@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = दबाए रखते हुए लगाएँ, ~4 सेकंड
 on the player: System > Debug > {0}
 = प्लेयर पर: सिसटम > Debug > {0}
+the player must be off
+= प्लेयर बंद होना चाहिए
+HOLD M
+= M दबाएँ
+keep holding M until it links
+= जुड़ने तक M दबाए रखें
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= पहले प्लेयर बंद करें, फिर केबल लगाने से पहले M दबाएँ, और दबाए रखें।
+SWITCH IT OFF, HOLD M, CONNECT USB
+= बंद करें, M दबाएँ, USB लगाएँ
+BATTERY
+= बैटरी
+This player can't report its battery in download mode. Is it charged?
+= यह प्लेयर डाउनलोड मोड में बैटरी की स्थिति नहीं बताता। क्या यह चार्ज है?
+CHARGED: GO
+= चार्ज है: चलें
+NOT YET
+= अभी नहीं
+Charge it for an hour on USB first, then press FLASH again
+= पहले इसे USB पर एक घंटा चार्ज करें, फिर दोबारा फ़्लैश दबाएँ
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= बीच में रुका? कुछ नहीं खोया: बंद करें, M दबाएँ, USB लगाएँ और फिर से फ़्लैश करें
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= प्लेयर बंद करके अनप्लग करें: डाउनलोड मोड में यह चार्ज होता रहता है। फिर इसे चालू करें।
+COPY THE CARD FILES
+= कार्ड की फ़ाइलें कॉपी करें
+CARD READER
+= कार्ड रीडर
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= प्लेयर बंद करें, उसका microSD कार्ड निकालें और इस कंप्यूटर के कार्ड रीडर में लगाएँ।
+waiting for the card
+= कार्ड की प्रतीक्षा है
+CANCEL
+= रद्द करें
+a card
+= एक कार्ड
+rockslop set this card up before: {0}
+= rockslop ने इस कार्ड को पहले तैयार किया था: {0}
+Copy the {0}'s card files onto this card?
+= क्या {0} की कार्ड फ़ाइलें इस कार्ड पर कॉपी करें?
+NOT THIS ONE
+= यह नहीं
+COPY
+= कॉपी करें
+Put the card back in the player, then switch it on.
+= कार्ड वापस प्लेयर में लगाएँ, फिर उसे चालू करें।
+download mode is back
+= डाउनलोड मोड वापस आ गया
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= प्लेयर बंद करें, फिर USB जोड़ते समय M दबाएँ, और जुड़ने तक दबाए रखें
+switch the player off, unplug it, then switch it on
+= प्लेयर बंद करें, अनप्लग करें, फिर चालू करें
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= इस प्लेयर के Rockbox में अभी USB डिस्क नहीं है: कार्ड की फ़ाइलें कार्ड रीडर से जाती हैं
+the player is not in download mode: switch it off, then hold M while connecting USB
+= प्लेयर डाउनलोड मोड में नहीं है: इसे बंद करें, फिर USB जोड़ते समय M दबाएँ
+the player did not come back in download mode within 5 minutes; nothing was written
+= प्लेयर 5 मिनट में डाउनलोड मोड में वापस नहीं आया; कुछ नहीं लिखा गया
+waiting for the player's card in a card reader
+= कार्ड रीडर में प्लेयर के कार्ड की प्रतीक्षा है
+a card turned up: {0} at {1}
+= एक कार्ड मिला: {0}, {1} पर
+the card in the card reader went away: put it back, then try again
+= कार्ड रीडर का कार्ड गायब हो गया: उसे वापस लगाएँ, फिर दोबारा कोशिश करें
+no card turned up in a card reader
+= कार्ड रीडर में कोई कार्ड नहीं मिला
+the player loads the reset theme when it starts
+= प्लेयर शुरू होते समय रीसेट की गई थीम लोड करता है
 follow the steps above
 = ऊपर दिए चरणों का पालन करें
 THE {0} PACKAGE

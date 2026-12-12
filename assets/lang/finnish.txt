@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = liitä pitäen painettuna, ~4 s
 on the player: System > Debug > {0}
 = soittimessa: Järjestelmä > Virheenkorjaus > {0}
+the player must be off
+= soittimen täytyy olla sammutettu
+HOLD M
+= PIDÄ M
+keep holding M until it links
+= pidä M painettuna, kunnes yhteys muodostuu
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Sammuta soitin ensin, pidä sitten M painettuna ennen kuin kaapeli kytketään, ja jatka pitämistä.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= SAMMUTA, PIDÄ M, KYTKE USB
+BATTERY
+= AKKU
+This player can't report its battery in download mode. Is it charged?
+= Tämä soitin ei kerro akun varausta lataustilassa. Onko se ladattu?
+CHARGED: GO
+= LADATTU: JATKA
+NOT YET
+= EI VIELÄ
+Charge it for an hour on USB first, then press FLASH again
+= Lataa sitä ensin tunti USB:llä ja paina sitten uudelleen FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Keskeytyi? Mitään ei menetetty: sammuta, pidä M, kytke USB ja flashaa uudelleen
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Sammuta soitin ja irrota se: lataustila pitää sen latautumassa. Kytke sitten virta päälle.
+COPY THE CARD FILES
+= KOPIOI KORTIN TIEDOSTOT
+CARD READER
+= KORTINLUKIJA
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Sammuta soitin, ota sen microSD-kortti pois ja laita se tämän tietokoneen kortinlukijaan.
+waiting for the card
+= odotetaan korttia
+CANCEL
+= PERUUTA
+a card
+= kortti
+rockslop set this card up before: {0}
+= rockslop valmisteli tämän kortin aiemmin: {0}
+Copy the {0}'s card files onto this card?
+= Kopioidaanko soittimen {0} kortin tiedostot tälle kortille?
+NOT THIS ONE
+= EI TÄTÄ
+COPY
+= KOPIOI
+Put the card back in the player, then switch it on.
+= Laita kortti takaisin soittimeen ja kytke virta päälle.
+download mode is back
+= lataustila on taas käytössä
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= sammuta soitin ja pidä M painettuna USB:n kytkennän ajan, kunnes yhteys muodostuu
+switch the player off, unplug it, then switch it on
+= sammuta soitin, irrota se ja kytke sitten virta päälle
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= tämän soittimen Rockboxissa ei ole vielä USB-levyä: kortin tiedostot viedään kortinlukijalla
+the player is not in download mode: switch it off, then hold M while connecting USB
+= soitin ei ole lataustilassa: sammuta se ja pidä M painettuna USB:n kytkennän ajan
+the player did not come back in download mode within 5 minutes; nothing was written
+= soitin ei palannut lataustilaan 5 minuutissa; mitään ei kirjoitettu
+waiting for the player's card in a card reader
+= odotetaan soittimen korttia kortinlukijassa
+a card turned up: {0} at {1}
+= kortti löytyi: {0} kohteessa {1}
+the card in the card reader went away: put it back, then try again
+= kortinlukijan kortti katosi: laita se takaisin ja yritä uudelleen
+no card turned up in a card reader
+= kortinlukijasta ei löytynyt korttia
+the player loads the reset theme when it starts
+= soitin lataa nollatun teeman käynnistyessään
 follow the steps above
 = seuraa yllä olevia vaiheita
 THE {0} PACKAGE

@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = connecta sense deixar anar, ~4 s
 on the player: System > Debug > {0}
 = al reproductor: Sistema > Depuració > {0}
+the player must be off
+= el reproductor ha d'estar apagat
+HOLD M
+= MANTÉN M
+keep holding M until it links
+= continua mantenint M fins que s'enllaci
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Apaga primer el reproductor, després mantén M abans de connectar el cable i continua mantenint-la.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= APAGA'L, MANTÉN M, CONNECTA USB
+BATTERY
+= BATERIA
+This player can't report its battery in download mode. Is it charged?
+= Aquest reproductor no pot informar de la bateria en mode descàrrega. Està carregat?
+CHARGED: GO
+= CARREGAT: ENDAVANT
+NOT YET
+= ENCARA NO
+Charge it for an hour on USB first, then press FLASH again
+= Carrega'l una hora per USB primer i després prem FLASH de nou
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= S'ha interromput? No es perd res: apaga'l, mantén M, connecta USB i torna a flaixar
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Apaga el reproductor i desconnecta'l: el mode descàrrega el manté en càrrega. Després engega'l.
+COPY THE CARD FILES
+= COPIA ELS FITXERS DE LA TARGETA
+CARD READER
+= LECTOR DE TARGETES
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Apaga el reproductor, treu-ne la targeta microSD i posa-la en un lector de targetes d'aquest ordinador.
+waiting for the card
+= esperant la targeta
+CANCEL
+= CANCEL·LA
+a card
+= una targeta
+rockslop set this card up before: {0}
+= rockslop ja va preparar aquesta targeta: {0}
+Copy the {0}'s card files onto this card?
+= Copiar els fitxers de la targeta de {0} a aquesta targeta?
+NOT THIS ONE
+= AQUESTA NO
+COPY
+= COPIA
+Put the card back in the player, then switch it on.
+= Torna a posar la targeta al reproductor i engega'l.
+download mode is back
+= el mode descàrrega ha tornat
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= apaga el reproductor, després mantén M en connectar USB i continua mantenint-la fins que s'enllaci
+switch the player off, unplug it, then switch it on
+= apaga el reproductor, desconnecta'l i engega'l
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= el Rockbox d'aquest reproductor encara no té disc USB: els fitxers de la targeta s'hi posen amb un lector de targetes
+the player is not in download mode: switch it off, then hold M while connecting USB
+= el reproductor no és en mode descàrrega: apaga'l i mantén M en connectar USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= el reproductor no ha tornat al mode descàrrega en 5 minuts; no s'ha escrit res
+waiting for the player's card in a card reader
+= esperant la targeta del reproductor en un lector de targetes
+a card turned up: {0} at {1}
+= ha aparegut una targeta: {0} a {1}
+the card in the card reader went away: put it back, then try again
+= la targeta del lector de targetes ha desaparegut: torna-la a posar i prova-ho de nou
+no card turned up in a card reader
+= no ha aparegut cap targeta al lector de targetes
+the player loads the reset theme when it starts
+= el reproductor carrega el tema restablert quan s'inicia
 follow the steps above
 = segueix els passos de dalt
 THE {0} PACKAGE

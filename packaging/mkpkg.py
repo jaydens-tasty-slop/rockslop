@@ -26,6 +26,12 @@ Usage (run from anywhere; paths are ordinary paths):
   TS28: the TS17's rules (same chip, layout and stub), its own target:
     mkpkg.py ts28 --bin rockbox.bin --card CARD --version V -o out.tar.xz
 
+  YP4, M7, D30 (SL6806): a flat image, written at the board's FIRM (the
+  first entry of its boot header's table: 0x10000 on the YP4 and D30,
+  0xc000 on the M7). It ends before 0x3f9000 (TONE, kept); rockslop also
+  checks it against each unit's own table before writing:
+    mkpkg.py yp4 --bin rockbox.bin --card CARD --version V -o out.tar.xz
+
   Touch players ship two builds per release, --flavour enhanced (ours) and
   --flavour vanilla (Rockbox's own), as rockbox-<target>-<flavour>-<tag>.tar.xz.
   The vanilla one names the enhanced themes' settings with --reset: they are
@@ -60,7 +66,8 @@ HERE = Path(__file__).resolve().parent
 # when a flasher that ignored a change would do the wrong thing.
 FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",)}
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",),
+          "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
 YP3_CODECS = 0xE0000                # XIP_CODEC_AREA_START - 0xC00000
@@ -83,8 +90,13 @@ TS17_RESCUE_SHA256 = "aa13ea64f60a71227ae55318f91dac94d0f0e7220b6bf73f98b6067367
 TS17_RAM0 = (0x01000000, 0x24000)   # Rockbox's initial SP: above the base, up to the top
 TS17_APP_BASE = 0x10001000          # TS17_APP as XIP maps it
 # package flash goes here; the TS17's stub sector is rockslop's alone
-WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000)}
-BOOTFILES = {".rockbox/rockbox.yp3", ".rockbox/rockbox.ts17", ".rockbox/rockbox.ts28"}   # Rockbox's BOOTFILE
+# SL6806 boards: where FIRM starts (the boot loader runs it; below it the
+# loader and its table, never written), and TONE, which stays
+SL6806_FIRM = {"yp4": 0x10000, "d30": 0x10000, "m7": 0xC000}
+SL6806_END = 0x3F9000
+WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000),
+            **{t: (f, SL6806_END) for t, f in SL6806_FIRM.items()}}
+BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE
 
 
 def die(msg):
@@ -172,7 +184,7 @@ def raw_flash(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("kind", choices=("yp3", "ts17", "ts28", "raw"))
+    p.add_argument("kind", choices=("yp3", "ts17", "ts28", "yp4", "m7", "d30", "raw"))
     p.add_argument("-o", "--out", required=True)
     p.add_argument("--version", required=True)
     p.add_argument("--title", default="")
@@ -183,7 +195,7 @@ def main():
     p.add_argument("--base", help="yp3: a 2 MiB flash image, checked against YP3_BOOT")
     p.add_argument("--codecs")
     p.add_argument("--placer")
-    p.add_argument("--target", choices=("yp3", "ts17", "ts28"))
+    p.add_argument("--target", choices=tuple(WRITABLE))
     p.add_argument("--flavour", choices=("enhanced", "vanilla"),
                    help="a touch player's build: ours (gestures, themes) or Rockbox's own; name the "
                         "release asset rockbox-<target>-<flavour>-<tag>.tar.xz")
@@ -207,6 +219,10 @@ def main():
         if bool(a.elf) == bool(a.bin):
             die(f"{a.kind} needs one of --elf or --bin")
         target, (segs, expect) = a.kind, ts17_flash(a)
+    elif a.kind in SL6806_FIRM:
+        if not a.bin or a.elf:
+            die(f"{a.kind} needs --bin (a flat image for FIRM)")
+        target, segs, expect = a.kind, [(SL6806_FIRM[a.kind], Path(a.bin).read_bytes())], []
     else:
         if not a.target or not a.flash:
             die("raw needs --target and at least one --flash")

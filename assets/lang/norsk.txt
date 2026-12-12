@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = koble til mens du holder, ~4 s
 on the player: System > Debug > {0}
 = på spilleren: System > Debug > {0}
+the player must be off
+= spilleren må være av
+HOLD M
+= HOLD M
+keep holding M until it links
+= hold M inne til den kobler til
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Slå av spilleren først, hold så M inne før kabelen settes i, og fortsett å holde.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= SLÅ AV, HOLD M, KOBLE TIL USB
+BATTERY
+= BATTERI
+This player can't report its battery in download mode. Is it charged?
+= Denne spilleren kan ikke melde batteriet i nedlastingsmodus. Er den ladet?
+CHARGED: GO
+= LADET: KJØR
+NOT YET
+= IKKE ENNÅ
+Charge it for an hour on USB first, then press FLASH again
+= Lad den i én time på USB først, trykk så FLASH igjen
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Avbrutt? Ingenting går tapt: slå av, hold M, koble til USB og flash igjen
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Slå av spilleren og koble den fra: nedlastingsmodus holder den i lading. Slå den så på.
+COPY THE CARD FILES
+= KOPIER KORTFILENE
+CARD READER
+= KORTLESER
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Slå av spilleren, ta ut microSD-kortet og sett det i en kortleser på denne datamaskinen.
+waiting for the card
+= venter på kortet
+CANCEL
+= AVBRYT
+a card
+= et kort
+rockslop set this card up before: {0}
+= rockslop satte opp dette kortet før: {0}
+Copy the {0}'s card files onto this card?
+= Kopiere kortfilene til {0} over på dette kortet?
+NOT THIS ONE
+= IKKE DETTE
+COPY
+= KOPIER
+Put the card back in the player, then switch it on.
+= Sett kortet tilbake i spilleren og slå den på.
+download mode is back
+= nedlastingsmodus er tilbake
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= slå av spilleren, hold så M inne mens du kobler til USB, og hold til den kobler til
+switch the player off, unplug it, then switch it on
+= slå av spilleren, koble den fra og slå den på
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox på denne spilleren har ingen USB-disk ennå: kortfilene kommer på med en kortleser
+the player is not in download mode: switch it off, then hold M while connecting USB
+= spilleren er ikke i nedlastingsmodus: slå den av, hold så M inne mens du kobler til USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= spilleren kom ikke tilbake i nedlastingsmodus innen 5 minutter; ingenting ble skrevet
+waiting for the player's card in a card reader
+= venter på spillerens kort i en kortleser
+a card turned up: {0} at {1}
+= et kort dukket opp: {0} på {1}
+the card in the card reader went away: put it back, then try again
+= kortet i kortleseren forsvant: sett det tilbake og prøv igjen
+no card turned up in a card reader
+= ingen kort dukket opp i en kortleser
+the player loads the reset theme when it starts
+= spilleren laster det nullstilte temaet ved oppstart
 follow the steps above
 = følg stegene over
 THE {0} PACKAGE

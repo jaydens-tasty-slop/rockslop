@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = conectează ținând apăsat, ~4 s
 on the player: System > Debug > {0}
 = pe player: Sistem > Depanare > {0}
+the player must be off
+= playerul trebuie să fie oprit
+HOLD M
+= ȚINE M
+keep holding M until it links
+= ține M până se conectează
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= Oprește mai întâi playerul, apoi ține M înainte de a băga cablul și continuă să ții.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= OPREȘTE, ȚINE M, CONECTEAZĂ USB
+BATTERY
+= BATERIE
+This player can't report its battery in download mode. Is it charged?
+= Acest player nu poate raporta bateria în modul download. Este încărcat?
+CHARGED: GO
+= ÎNCĂRCAT: START
+NOT YET
+= ÎNCĂ NU
+Charge it for an hour on USB first, then press FLASH again
+= Încarcă-l o oră pe USB, apoi apasă din nou FLASH
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= Întrerupt? Nu se pierde nimic: oprește, ține M, conectează USB și rescrie din nou
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= Oprește playerul și deconectează-l: în modul download continuă să se încarce. Apoi pornește-l.
+COPY THE CARD FILES
+= COPIAZĂ FIȘIERELE CARDULUI
+CARD READER
+= CITITOR DE CARD
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= Oprește playerul, scoate cardul microSD și pune-l într-un cititor de card al acestui calculator.
+waiting for the card
+= se așteaptă cardul
+CANCEL
+= ANULEAZĂ
+a card
+= un card
+rockslop set this card up before: {0}
+= rockslop a pregătit acest card înainte: {0}
+Copy the {0}'s card files onto this card?
+= Copiezi fișierele de card ale lui {0} pe acest card?
+NOT THIS ONE
+= NU ACESTA
+COPY
+= COPIAZĂ
+Put the card back in the player, then switch it on.
+= Pune cardul înapoi în player, apoi pornește-l.
+download mode is back
+= modul download e înapoi
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= oprește playerul, apoi ține M la conectarea USB și ține până se conectează
+switch the player off, unplug it, then switch it on
+= oprește playerul, deconectează-l, apoi pornește-l
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= Rockbox-ul acestui player nu are încă disc USB: fișierele cardului se pun cu un cititor de card
+the player is not in download mode: switch it off, then hold M while connecting USB
+= playerul nu e în modul download: oprește-l, apoi ține M la conectarea USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= playerul nu a revenit în modul download în 5 minute; nu s-a scris nimic
+waiting for the player's card in a card reader
+= se așteaptă cardul playerului într-un cititor de card
+a card turned up: {0} at {1}
+= a apărut un card: {0} la {1}
+the card in the card reader went away: put it back, then try again
+= cardul din cititorul de card a dispărut: pune-l la loc, apoi încearcă din nou
+no card turned up in a card reader
+= n-a apărut niciun card într-un cititor de card
+the player loads the reset theme when it starts
+= playerul încarcă tema resetată la pornire
 follow the steps above
 = urmează pașii de mai sus
 THE {0} PACKAGE

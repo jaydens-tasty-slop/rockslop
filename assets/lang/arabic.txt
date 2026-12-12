@@ -588,6 +588,74 @@ plug in while holding, ~4 s
 = وصّل مع الاستمرار بالضغط، نحو 4 ث
 on the player: System > Debug > {0}
 = على المشغل: النظام > التصحيح > {0}
+the player must be off
+= يجب إيقاف تشغيل المشغل
+HOLD M
+= اضغط M
+keep holding M until it links
+= استمر في الضغط على M حتى يتصل
+Power the player off first, then hold M before the cable goes in, and keep holding.
+= أوقف تشغيل المشغل أولًا، ثم اضغط M قبل توصيل الكابل، واستمر في الضغط.
+SWITCH IT OFF, HOLD M, CONNECT USB
+= أطفئه، اضغط M، وصّل USB
+BATTERY
+= البطارية
+This player can't report its battery in download mode. Is it charged?
+= لا يستطيع هذا المشغل الإبلاغ عن بطاريته في وضع التنزيل. هل هو مشحون؟
+CHARGED: GO
+= مشحون: ابدأ
+NOT YET
+= ليس بعد
+Charge it for an hour on USB first, then press FLASH again
+= اشحنه ساعة عبر USB أولًا، ثم اضغط فلاش مرة أخرى
+Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
+= انقطعت العملية؟ لم يضع شيء: أطفئه، اضغط M، وصّل USB وأعد الفلاش
+Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+= أطفئ المشغل وافصله: وضع التنزيل يُبقيه قيد الشحن. ثم شغّله.
+COPY THE CARD FILES
+= انسخ ملفات البطاقة
+CARD READER
+= قارئ البطاقات
+Switch the player off, take its microSD card out and put it in a card reader on this computer.
+= أطفئ المشغل، أخرج بطاقة microSD منه وضعها في قارئ بطاقات على هذا الكمبيوتر.
+waiting for the card
+= بانتظار البطاقة
+CANCEL
+= إلغاء
+a card
+= بطاقة
+rockslop set this card up before: {0}
+= أعدّ rockslop هذه البطاقة سابقًا: {0}
+Copy the {0}'s card files onto this card?
+= نسخ ملفات بطاقة {0} إلى هذه البطاقة؟
+NOT THIS ONE
+= ليست هذه
+COPY
+= نسخ
+Put the card back in the player, then switch it on.
+= أعد البطاقة إلى المشغل، ثم شغّله.
+download mode is back
+= عاد وضع التنزيل
+switch the player off, then hold M while connecting USB, and keep holding until it links
+= أطفئ المشغل، ثم اضغط M أثناء توصيل USB، واستمر حتى يتصل
+switch the player off, unplug it, then switch it on
+= أطفئ المشغل وافصله، ثم شغّله
+this player's Rockbox has no USB disk yet: its card files go on with a card reader
+= لا يحتوي Rockbox في هذا المشغل على قرص USB بعد: تُنقل ملفات بطاقته بقارئ بطاقات
+the player is not in download mode: switch it off, then hold M while connecting USB
+= المشغل ليس في وضع التنزيل: أطفئه، ثم اضغط M أثناء توصيل USB
+the player did not come back in download mode within 5 minutes; nothing was written
+= لم يعد المشغل إلى وضع التنزيل خلال 5 دقائق؛ لم يُكتب شيء
+waiting for the player's card in a card reader
+= بانتظار بطاقة المشغل في قارئ بطاقات
+a card turned up: {0} at {1}
+= ظهرت بطاقة: {0} في {1}
+the card in the card reader went away: put it back, then try again
+= اختفت البطاقة من قارئ البطاقات: أعدها ثم حاول مرة أخرى
+no card turned up in a card reader
+= لم تظهر أي بطاقة في قارئ البطاقات
+the player loads the reset theme when it starts
+= يحمّل المشغل السمة المعاد ضبطها عند بدء التشغيل
 follow the steps above
 = اتبع الخطوات أعلاه
 THE {0} PACKAGE

@@ -70,6 +70,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E250 | TS17: the stock firmware gave an unexpected identity. Left alone. | Enter download mode by hand: hold POWER about 4 s while connecting. |
 | E251 | The player did not come back in download mode. | Enter download mode by hand. |
 | E252 | The YP3 cannot be switched to download mode by software. | Unplug, power off, hold the boot key while connecting USB: Down on the YP3, Left on the YP3-S, Right on the YP3-A. |
+| E253 | The YP4, M7 and D30 cannot be switched to download mode by software. | Switch it off, then hold M while connecting USB, and keep holding until it links. |
 | E260 | YP3: the USB device is not a SmartLink boot ROM. Nothing was written. | Check it is a YP3 in download mode. |
 | E261 | TS17: wrong chip ID. Nothing was written. | Check it is a TS17. |
 | E262 | Wrong CPU ID. Nothing was written. | Check it is the player you picked. |
@@ -77,11 +78,15 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E264 | TS17: no partition table in flash. Nothing was written. | Unexpected flash layout. Report it. |
 | E265 | TS17: the partition table does not put the firmware partition (`fw0_sys`) where the flasher writes. Nothing was written. | Unexpected flash layout. Report it. |
 | E266 | (Older rockslop.) TS17: the flash's model name was not a TS17's. rockslop now knows the TS28, and gives other models E158. | Update rockslop. |
-| E267 | An SL6806 player (YP4, M7, D30) in download mode: it has the YP3's USB id, and rockslop stops before writing anything. Nothing was written. | Update rockslop once it supports these players. |
+| E267 | A YP4, M7 or D30 (SL6806) was picked as a YP3: it has the YP3's USB id. Nothing was written. | Pick the YP4 family. |
+| E268 | YP4 family: no boot header and partition table rockslop knows. Nothing was written. | Unexpected flash layout. Report it. |
+| E269 | The flash's partition table is not one rockslop knows, so it can't tell where Rockbox goes. Nothing was written. | Report it. |
 | E270 | Battery too low to flash. | Charge it, then retry. |
 | E280 | SL6806: the player in download mode is not an SL6806 (its USB serial says otherwise). Nothing was sent. | Check it is a YP4, M7 or D30 in download mode. |
-| E281 | SL6806: rockslop refused to write outside the Rockbox area (0x10000..0x3fc000). An internal check: nothing was written there. | Report it. |
+| E281 | SL6806: rockslop refused to write outside the player's Rockbox area (from its FIRM partition up to PSMP, its settings). An internal check: nothing was written there. | Report it. |
 | E282 | SL6806: a sector did not verify after writing. | Connect it again holding M and flash again: the download mode is in the chip's ROM, so the player always comes back. |
+| E283 | YP4 family: the player is not in download mode (or it closed before rockslop asked). | Switch it off, then hold M while connecting USB, and keep holding until it links. |
+| E284 | YP4 family: download mode did not come back within 5 minutes after rockslop asked for it. Nothing was written. | Switch it off, hold M while connecting USB, then RETRY. |
 | E301 | The player's bootloader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match. |
 | E310 | YP3: a write to a protected sector was refused. | Should not happen. Report it. |
 | E311 | TS17: a write to a protected sector was refused. | Should not happen. Report it. |
@@ -95,6 +100,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E331 | The new firmware did not start; the player is back in download mode. | Retry, or return to stock. |
 | E401 | YP3: a sector read differently twice during the backup. Nothing was written. | Reconnect and retry. |
 | E402 | TS17: two reads of the flash disagree during the backup. Nothing was written. | Reconnect and retry. |
+| E403 | YP4 family: a sector read during the backup did not match the ROM's own CRC of it. Nothing was written. | Reconnect (hold M) and retry. |
 | E410 | The backup folder could not be created. | Check disk space and permissions. |
 | E411 | The backup could not be written. | Check disk space and permissions. |
 | E412 | The backup read back wrong from disk. Nothing was written to the player. | Check the disk. |
@@ -108,12 +114,17 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E425 | The firmware part of the image is blank. | Use another backup. |
 | E426 | The image on the player's card has Rockbox in it, so it was not taken as the stock backup. | Pick the stock backup yourself. |
 | E427 | The image is another model's firmware (a YP3-S image for a YP3-A, or a TS17's for a TS28), and this computer has no stock backup of this model. Nothing was written. | Use a backup of this model: the card of a player that ran Rockbox keeps its own in `.rockbox/`. |
+| E428 | YP4 family: the image has no partition table rockslop knows. Nothing was written. | Use a backup of this player. |
+| E429 | YP4 family: the image's partition table differs from the player's: it is another model's backup. Nothing was written. | Use a backup of this player. |
 | E501 | Waiting for the card was cancelled. | Flash again. |
 | E502 | The card could not be mounted (five tries). | Mount it yourself, then flash again. Unchanged sectors are skipped. |
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |
 | E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Put a card in the player and press RESET. Then SYNC THE CARD (`rockslop-cli sync`). |
 | E510 | Not enough free space on the card. | Free some space. Flash again. |
 | E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. |
+| E512 | The wait for a card in a card reader was cancelled. | Nothing to do. |
+| E513 | The card in the card reader went away before the copy began. Nothing was written to it. | Put it back, then try again. |
+| E514 | No card turned up in a card reader within 15 minutes. | Put the player's card in a card reader, then try again. |
 | E520 | A folder could not be created on the card. | Check the card is not full or locked. Flash again. |
 | E521 | A file could not be created on the card. | Check the card is not full or locked. Flash again. |
 | E522 | Writing to the card failed. | Flash again. Try another card if it repeats. |
@@ -140,6 +151,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E805 | CLI: the first flash's waiver needs signing, and nobody is at a terminal to type it. | Run it on a terminal, or pass `--no-backsies` to sign. |
 | E806 | CLI: no release with that version has a package for the player. | `rockslop-cli releases` lists them. |
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
+| E808 | CLI: you said the YP4, M7 or D30 isn't charged. Nothing was written. | Charge it for an hour on USB, then run it again. |
 | E901 | The flasher crashed. A bug. | Report it with the message. |
 | E902 | TS17: an internal command list is too long. A bug. | Report it. |
 | E903 | rockslop's own copy of the TS17 rescue stub fails its checksum. rockslop won't start. | Download rockslop again. |
