@@ -10,11 +10,13 @@ stock:
 - **YP3**: SmartLink SL6801, 2 MiB SPI NOR, 128x160 LCD, firmware `yp3_*`.
   It comes as several models that look the same on USB: the YP3 (click
   wheel, reset button), the YP3-S and the YP3-A (round pad, power slide
-  switch). rockslop tells them apart by their stock firmware (and the
-  device record in their settings sector), shows the model, and only
-  flashes a release onto the models it lists. A YP3-family player whose
-  firmware rockslop has never seen gets a big warning; you can still go
-  ahead (`--any-board` in the CLI).
+  switch). rockslop tells them apart by their boot loader and partition
+  table, which nothing writes (so also with Rockbox on them), and by their
+  stock firmware, each matched exactly, shows the model, and only flashes
+  a release onto the models it lists. A player whose boot region or
+  firmware rockslop has never seen is an unknown one, whatever it looks
+  like: a big warning, triage first, and you can still go ahead
+  (`--any-board` in the CLI).
 - **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR. The **TS28**
   (touchscreen, same chip and layout) is the same family with its own
   build: rockslop tells them apart by the model name in the flash
@@ -188,6 +190,7 @@ rockslop-cli releases [yp3|ts17|ts28]        # the releases on GitHub
 rockslop-cli fetch  yp3|ts17|ts28 [VERSION]  # download one; prints where it went
 rockslop-cli sync   PACKAGE | yp3|ts17|ts28 [VERSION]  # only the card, when the flash is done (no Down+RESET)
 rockslop-cli restore yp3|ts17|ts28 [IMAGE]   # default: a stock backup here, or on Rockbox's card
+rockslop-cli flash PLAYER IMAGE --effing-send-it  # write any whole-flash image: no checks on what it is
 rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted
 rockslop-cli quiz                # which player is mine? a few questions about how it looks
@@ -269,7 +272,12 @@ Each file is named `{player}-{unit}-{UTC time}-{stock|other}.bin` and has a
 `.sha256` beside it. `{unit}` is a CRC of the unit's own calibration
 sectors, so a backup is matched to the player it came from. A backup with
 no Rockbox in it is marked `stock`. Return to stock uses the newest stock
-backup of that unit (or of another unit: the part it writes is the same).
+backup of that unit. Another unit's backup goes on only if it is exactly
+this model's known stock firmware. Whichever it is, its boot loader and
+partition table must be the player's own: the same model and the same
+stock version. So another model's backup, or a card swapped in from
+another player, is refused (E427), or rockslop takes one here that fits
+and says so.
 
 A flash also copies the stock backup and its `.sha256` onto the player's
 card, into `.rockbox/` (a hidden folder). On a computer without a stock
@@ -277,8 +285,11 @@ backup, rockslop takes it from there when the player is plugged in
 running Rockbox, during the link or a flash. Or pick the file on the
 payload panel: it must be a whole-flash image of the player with its
 partition table, and its firmware is checked against the stock versions
-rockslop knows (`KNOWN` in `src/device/backup.rs`). One it doesn't know is
-flagged, and **FLASH ANYWAY** takes it all the same.
+rockslop knows (`KNOWN` in `src/device/backup.rs`), and it must fit the
+player as above. To write an image anyway, whatever it is, use
+`rockslop-cli flash PLAYER IMAGE --effing-send-it`: rockslop backs the
+player up first and writes only its firmware window, never the boot
+loader, partition table or settings.
 
 ## Platform setup
 

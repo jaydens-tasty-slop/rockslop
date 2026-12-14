@@ -39,7 +39,9 @@
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
 //! --no-backsies (sign the first flash's waiver without typing it: --yes
-//! doesn't), --any-board (flash a player rockslop doesn't know: one that
+//! doesn't), --effing-send-it (`flash PLAYER IMAGE`: write a whole-flash
+//! image whatever it is, after a backup and only into the player's own
+//! window; on a package, --any-board), --any-board (flash a player rockslop doesn't know: one that
 //! looks like a supported model but whose stock firmware it hasn't seen).
 //!
 //! Players of one family can be different models (the YP3, YP3-S and
@@ -77,6 +79,9 @@ struct Opts {
     no_backsies: bool,
     /// flash a player rockslop doesn't know (a lookalike, say)
     any_board: bool,
+    /// --effing-send-it: flash IMAGE whatever it is (only the player's own
+    /// window, and a backup first); implies --any-board and --yes
+    send_it: bool,
     /// a touch player's build, if named (else the one picked last time)
     flavour: Option<Flavour>,
 }
@@ -87,7 +92,7 @@ fn usage() -> ExitCode {
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
          restore PLAYER [IMAGE] | backups [PLAYER] | card | quiz | triage\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --vanilla|--enhanced  --version\n\
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
         rockslop::ISSUES
@@ -119,7 +124,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, flavour: None };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -137,6 +142,10 @@ fn main() -> ExitCode {
             }
             "--any-board" => {
                 o.any_board = true;
+                args.remove(i);
+            }
+            "--effing-send-it" => {
+                (o.send_it, o.any_board, o.yes) = (true, true, true);
                 args.remove(i);
             }
             "--vanilla" | "--enhanced" => {
@@ -168,6 +177,12 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         // a player's name, unless there's a file by that name
+        // flash PLAYER IMAGE --effing-send-it: a raw image, as the way back
+        // writes one, with its checks off
+        Some("flash") if o.send_it && args.len() == 3 && kind_arg(args.get(1)).is_some() && is_image(&args[2]) => {
+            let model = Board::from_id(&args[1].to_ascii_lowercase());
+            restore(&o, kind_arg(args.get(1)).unwrap(), model, Some(PathBuf::from(&args[2])))
+        }
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
             fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p))
@@ -779,8 +794,20 @@ fn sync(o: &Opts, path: &Path) -> Result<(), String> {
     run(&mut h, true, Some(path))
 }
 
+/// A file that isn't a package: a whole-flash image.
+fn is_image(arg: &str) -> bool {
+    Path::new(arg).is_file() && !arg.ends_with(".tar.xz")
+}
+
 fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
     let image = match image {
+        Some(p) if o.send_it => {
+            println!("!!! --effing-send-it: {} goes on as it is.", p.display());
+            println!("!!! No checks on what it is: model, unit, stock or not, boot loader. The player's flash is");
+            println!("!!! backed up first, and only its firmware window is written (never the boot loader, table");
+            println!("!!! or settings). If it doesn't start, the way back is its backup, from download mode.");
+            p
+        }
         Some(p) => {
             // any image will do (an older Rockbox, say), once it passes the checks
             let c = backup::check_image(kind, &p)?;
@@ -825,7 +852,7 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
         wait_rom(o, &mut h, kind)?;
         confirm(o, &format!("Restore {} from this image", kind.name()))?;
     }
-    h.send(Cmd::Restore { kind, image });
+    h.send(Cmd::Restore { kind, image, force: o.send_it });
     run(&mut h, true, None)
 }
 

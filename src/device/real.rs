@@ -235,9 +235,9 @@ impl Backend for Real {
                 }
                 r
             }
-            Cmd::Restore { kind, image } => {
+            Cmd::Restore { kind, image, force } => {
                 let _l = dev_lock(kind)?;
-                let r = self.restore(kind, &image, ev);
+                let r = self.restore(kind, &image, force, ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -893,7 +893,7 @@ impl Real {
         Ok(())
     }
 
-    fn restore(&mut self, kind: Kind, image: &Path, ev: &Sink) -> Result<(), String> {
+    fn restore(&mut self, kind: Kind, image: &Path, force: bool, ev: &Sink) -> Result<(), String> {
         let g = kind.geometry();
         let mut img = backup::load(image, g.size as usize)?;
         let win = backup::window(kind, &img).ok_or_else(|| err!(E428, "this image has no partition table rockslop knows: nothing was written"))?;
@@ -913,35 +913,38 @@ impl Real {
             Some((_, v)) => ev.ok(format!("known stock firmware: {v}")),
             None => ev.warn("rockslop does not recognise this firmware"),
         }
-        // the model the image comes from, if it tells
-        let from = board::of_image(kind, &img);
         let cur = self.dump(&mut d, ev)?;
-        // the way back goes to this board's own firmware: another board's
-        // stock may not even start on it
         let id = identify(kind, &cur);
         model_line(&id, ev);
-        if id.boards.len() > 1 {
-            if let Some(b) = from {
-                ev.warn(format!("with Rockbox on it, the {} can't be told apart: this is the {} firmware", id.label(), b.name()));
-            }
-        }
-        if let Some(b) = from.filter(|b| id.known() && !id.boards.contains(b)) {
-            // a stock backup here that is for this board, if any
-            match backup::stock_of(kind, &id.boards, backup::fingerprint(kind, &cur)) {
-                Some((own, data)) => {
-                    ev.warn(format!("that image is the {}'s firmware: taking {} instead, this model's", b.name(), own.path.display()));
-                    img = data;
+        let win = if force {
+            // whatever the image is, only this player's own window
+            ev.warn("--effing-send-it: no model, unit or boot checks; writing it as asked");
+            // the way back from whatever this is
+            self.keep_backup(kind, &cur, ev)?;
+            backup::window(kind, &cur).ok_or_else(|| err!(E431, "this player has no partition table rockslop knows: nothing was written"))?
+        } else {
+            // the way back writes only what is this player's: a backup of
+            // this unit, or this model's known stock, and either with the
+            // player's own boot loader and table (the same model and stock
+            // version). Else another one here that is, or nothing.
+            if let Err(why) = backup::fits(kind, &img, &cur, &id.boards) {
+                match backup::fitting(kind, &cur, &id.boards) {
+                    Some((own, data)) => {
+                        ev.warn(format!("that image is not this player's ({why}): taking {} instead", own.path.display()));
+                        img = data;
+                    }
+                    None => return Err(err!(E427, "this image is not this player's: {why}. Nothing was written")),
                 }
-                None => return Err(err!(E427, "this image is the {}'s firmware, and this player is the {}: nothing was written", b.name(), id.label())),
             }
-        }
+            // the YP4 family: the window is the unit's own, and the image's
+            // must be the same one
+            if backup::window(kind, &cur) != Some(win) {
+                return Err(err!(E429, "this image's partition table is not this player's: nothing was written"));
+            }
+            win
+        };
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
             ev.warn("backup is from another unit; its per-unit sectors are left alone");
-        }
-        // the YP4 family: the window is the unit's own, and the image's
-        // must be the same one
-        if backup::window(kind, &cur) != Some(win) {
-            return Err(err!(E429, "this image's partition table is not this player's: nothing was written"));
         }
         // only the writable window comes from the backup
         let mut want = cur.clone();

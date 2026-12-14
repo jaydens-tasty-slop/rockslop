@@ -2370,7 +2370,7 @@ impl App {
 
     fn send_restore(&mut self, image: PathBuf) {
         self.reset_job(true);
-        self.hub.send(Cmd::Restore { kind: self.kind(), image });
+        self.hub.send(Cmd::Restore { kind: self.kind(), image, force: false });
         self.go(Screen::Execute);
     }
 

@@ -109,6 +109,37 @@ pub fn stock_for(kind: Kind, fingerprint: Option<u32>) -> Option<Backup> {
     mine.or_else(|| all.iter().find(|b| b.stock)).cloned()
 }
 
+/// Whether an image may go back onto the player whose flash is `cur`
+/// (`boards`: what it was identified as): it must have the player's own
+/// boot region (the same model and stock version), and be either this
+/// unit's own backup or exactly this model's known stock. The reason if
+/// not.
+pub fn fits(kind: Kind, img: &[u8], cur: &[u8], boards: &[Board]) -> Result<(), String> {
+    if !boot_same(kind, img, cur) {
+        return Err("its boot loader and partition table are another model's, or another stock version's".into());
+    }
+    if fingerprint(kind, img) == fingerprint(kind, cur) {
+        return Ok(());
+    }
+    match known(kind, img) {
+        Some((b, _)) if boards == [b] => Ok(()),
+        Some((b, v)) if boards.len() == 1 => Err(format!("it is the {}'s firmware ({v}), from another unit", b.name())),
+        Some((_, v)) => Err(format!("it is {v} from another unit, and this player's model isn't known exactly")),
+        None => Err("it is from another unit, and its firmware isn't stock rockslop knows".into()),
+    }
+}
+
+/// A backup on this computer that `fits` the player: this unit's own first.
+pub fn fitting(kind: Kind, cur: &[u8], boards: &[Board]) -> Option<(Backup, Vec<u8>)> {
+    let fp = fingerprint(kind, cur);
+    let mut all = list(kind);
+    all.sort_by_key(|b| b.fingerprint != fp);
+    all.into_iter().filter(|b| b.stock).find_map(|b| {
+        let img = load(&b.path, kind.geometry().size as usize).ok()?;
+        fits(kind, &img, cur, boards).is_ok().then_some((b, img))
+    })
+}
+
 /// An existing backup with exactly this content, if any.
 pub fn find_same(kind: Kind, fingerprint: u32, image: &[u8]) -> Option<Backup> {
     let want = sha256(image);
@@ -141,6 +172,59 @@ fn has_table(kind: Kind, img: &[u8]) -> bool {
         Kind::Ts17 => img.get(0x1000..0x1000 + BOOT_RUN).is_some_and(|c| Rdm::new().decode(c, BOOT_RUN).starts_with(b"ACPT")),
         Kind::Yp4 => super::sl6806::window(img).is_some(),
     }
+}
+
+/// What a unit's boot region says it is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Boot {
+    /// exactly one board's
+    Is(Board),
+    /// no board's rockslop knows: another model, or a stock version (an
+    /// update rewrites the table) it hasn't seen
+    Unknown,
+    /// a family rockslop has no list for yet (TS17, TS28)
+    Unchecked,
+}
+
+/// The SL6801's boot loader, the same on all four boards (yp3-a, from each
+/// board's flash).
+const SL6801_BOOT: (u32, u32, &str) = (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af");
+
+/// Each board's boot region, the bytes below the firmware that nobody
+/// writes, as SHA-256s of ranges: the SL6801's boot loader, then its
+/// table's header and FIRM entry (offset and length: stock's own size,
+/// so each board's), stopping before the FIRM checksum, which moves; the
+/// SL6806's everything below FIRM (stock writes only PSMP: yp4, Y4-F-0079,
+/// 0080). An exact match is the only way a unit counts as a board.
+const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
+    (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "3b8c6abe37c52ede4ade536275ee0cb772b68861ed78b27246c7728fefc66661")]),
+    (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "8fcf7b63b576031a34b279cb81cfefd8ddf13f0423a168ef53c6296a6c35b7ad")]),
+    (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
+    (Board::Yp3T28m, &[SL6801_BOOT, (0xD000, 0xD01C, "17e88783fc0261f5bff665adc5dd5d466b1fe14939247d851fcb08e8f5e1b110")]),
+    (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
+    (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
+    (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
+];
+
+/// Which board an image's boot region is, exactly.
+pub fn boot(kind: Kind, img: &[u8]) -> Boot {
+    if !BOOTS.iter().any(|(b, _)| b.kind() == kind) {
+        return Boot::Unchecked;
+    }
+    let hit = |ranges: &[(u32, u32, &str)]| ranges.iter().all(|&(a, b, h)| img.get(a as usize..b as usize).is_some_and(|r| hex(&sha256(r)) == h));
+    BOOTS.iter().find(|(b, r)| b.kind() == kind && hit(r)).map_or(Boot::Unknown, |(b, _)| Boot::Is(*b))
+}
+
+/// The bytes of an image's boot region that must be the player's own for
+/// it to be written back: the ranges `BOOTS` hashes (for the TS17 family,
+/// nothing yet).
+pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
+    let end = match kind {
+        Kind::Yp3 => Some(0xD01C),
+        Kind::Yp4 => window(kind, a).map(|w| w.0 as usize),
+        Kind::Ts17 => None,
+    };
+    end.is_none_or(|e| a.get(..e).is_some() && a.get(..e) == b.get(..e))
 }
 
 /// Stock firmware rockslop knows, by the SHA-256 of its firmware window
@@ -361,5 +445,30 @@ mod tests {
         assert_eq!(known_window(Kind::Yp4, &img), Some((0xc000, 0x3fb000)));
         assert_eq!(known(Kind::Yp4, &img), None);
         assert_eq!(known_window(Kind::Yp3, &img), Some(Kind::Yp3.geometry().writable));
+    }
+
+    /// A restore takes only the player's own boot region, and then only
+    /// this unit's backup or this model's known stock.
+    #[test]
+    fn restore_takes_only_what_fits() {
+        let g = Kind::Yp3.geometry();
+        let cur = vec![0x5au8; g.size as usize];
+        assert_eq!(boot(Kind::Yp3, &cur), Boot::Unknown);
+        assert_eq!(boot(Kind::Ts17, &cur), Boot::Unchecked);
+        // the table's moving checksum doesn't count; the FIRM entry does
+        let mut img = cur.clone();
+        img[0xD01D] ^= 1;
+        assert!(boot_same(Kind::Yp3, &img, &cur));
+        img[0xD018] ^= 1;
+        assert!(!boot_same(Kind::Yp3, &img, &cur));
+        assert!(fits(Kind::Yp3, &img, &cur, &[Board::Yp3]).is_err());
+        // this unit's own backup fits; another unit's unknown firmware not
+        let mut own = cur.clone();
+        own[0xE000] = 0;
+        assert_eq!(fits(Kind::Yp3, &own, &cur, &[Board::Yp3]), Ok(()));
+        let (a, _) = g.unit;
+        let mut other = own.clone();
+        other[a as usize] ^= 1;
+        assert!(fits(Kind::Yp3, &other, &cur, &[Board::Yp3]).is_err());
     }
 }

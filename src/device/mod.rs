@@ -240,6 +240,9 @@ pub enum Cmd {
     Restore {
         kind: Kind,
         image: PathBuf,
+        /// write it whatever it is (the CLI's --effing-send-it): no model,
+        /// unit or boot-region checks, only the player's own window
+        force: bool,
     },
     /// Only the card: the player runs Rockbox, its flash already holding
     /// this package's firmware (a flash whose card step failed)

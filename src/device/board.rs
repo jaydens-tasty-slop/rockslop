@@ -16,7 +16,7 @@
 //! the boot chain's version block (NOR 0x1338) names them, stock or not.
 //! Their Rockbox builds differ, so each has its own package target.
 
-use super::backup;
+use super::backup::{self, Boot};
 use super::ts17;
 use super::Kind;
 use crate::err;
@@ -218,34 +218,52 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
     }
 }
 
-/// From a whole-flash image: known stock firmware decides; with Rockbox on
-/// it, the record; stock rockslop doesn't know, without a record it knows,
-/// is an unknown player.
+/// From a whole-flash image. A unit is a board only on an exact match of
+/// its boot region (`backup::boot`), which nothing writes, so it holds with
+/// Rockbox on it too; its firmware then says stock (which version) or
+/// Rockbox. Another board's stock firmware, stock rockslop doesn't know, or
+/// a boot region it doesn't know make an unknown player: the older markers
+/// (the device record, the table's layout) only say what it looks like. The
+/// TS17 family has no boot list yet: its model text decides.
 pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
-    if let Some((board, version)) = backup::known(kind, img) {
-        return Ident { kind, boards: vec![board], why: format!("stock {version}") };
+    let stock = backup::is_stock(kind, img);
+    let what = if stock { "stock" } else { "Rockbox on it" };
+    let none = |why: String| Ident { kind, boards: Vec::new(), why };
+    match backup::boot(kind, img) {
+        Boot::Is(b) => match backup::known(kind, img) {
+            Some((s, v)) if s == b => Ident { kind, boards: vec![b], why: format!("stock {v}") },
+            Some((s, v)) => none(format!("the {}'s boot loader and partition table, the {}'s firmware ({v})", b.name(), s.name())),
+            None if !stock => Ident { kind, boards: vec![b], why: format!("Rockbox on it, the {}'s boot loader and partition table", b.name()) },
+            None => none(format!("the {}'s boot loader and partition table, stock firmware rockslop doesn't know", b.name())),
+        },
+        Boot::Unknown => none(format!(
+            "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",
+            looks_like(kind, img)
+        )),
+        Boot::Unchecked => {
+            if let Some((board, version)) = backup::known(kind, img) {
+                return Ident { kind, boards: vec![board], why: format!("stock {version}") };
+            }
+            // the model text names it, stock or not
+            let id = lark(ts17::model(img).as_deref());
+            Ident { why: format!("{what}, {}", id.why), ..id }
+        }
     }
-    if kind == Kind::Yp4 {
-        let id = sl6806(img);
-        let what = if backup::is_stock(kind, img) { "stock" } else { "Rockbox on it" };
-        return Ident { why: format!("{what}, {}", id.why), ..id };
-    }
-    if kind == Kind::Ts17 {
-        // the model text names it, stock or not
-        let id = lark(ts17::model(img).as_deref());
-        let what = if backup::is_stock(kind, img) { "stock" } else { "Rockbox on it" };
-        return Ident { why: format!("{what}, {}", id.why), ..id };
-    }
-    let (a, b) = kind.geometry().unit;
-    let hint = from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]));
-    if !backup::is_stock(kind, img) {
-        return Ident { why: format!("Rockbox on it, {}", hint.why), ..hint };
-    }
-    let why = format!("unknown stock firmware, {}", hint.why);
+}
+
+/// What the older markers say an unknown unit looks like, for its message.
+fn looks_like(kind: Kind, img: &[u8]) -> String {
+    let hint = match kind {
+        Kind::Yp4 => sl6806(img),
+        Kind::Ts17 => lark(ts17::model(img).as_deref()),
+        Kind::Yp3 => {
+            let (a, b) = kind.geometry().unit;
+            from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]))
+        }
+    };
     match hint.boards.as_slice() {
-        // the record names one board: stock rockslop hasn't seen yet
-        [one] => Ident { why, boards: vec![*one], kind },
-        _ => Ident { kind, boards: Vec::new(), why },
+        [] => format!(" ({})", hint.why),
+        bs => format!(" (it looks like the {}: {})", bs.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or "), hint.why),
     }
 }
 
