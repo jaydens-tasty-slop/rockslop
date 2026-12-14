@@ -291,6 +291,13 @@ impl App {
         }
     }
 
+    /// The named player's model, for the user to spin.
+    pub(super) fn named_actor(&mut self) -> Option<&mut Actor> {
+        let q = self.quiz.as_mut()?;
+        let At::Is(l) = q.at else { return None };
+        q.picks.iter_mut().find(|p| std::ptr::eq(p.leaf, l)).map(|p| &mut p.a)
+    }
+
     pub(super) fn draw_picks(&mut self) {
         let Some(q) = &self.quiz else { return };
         let t = self.time;

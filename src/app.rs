@@ -1497,12 +1497,18 @@ impl App {
         if let Some((start, last, target, moved)) = self.drag {
             let d = m - last;
             let moved = moved || m.distance(start) > 5.0;
-            if let Some(i) = target {
-                if moved && self.screen != Screen::Boot {
-                    let a = &mut self.actors[i];
+            let dt = self.ui.dt;
+            // the quiz's named player is its own model, not a family's
+            let a = match target {
+                _ if self.screen == Screen::Quiz => self.named_actor(),
+                Some(i) if self.screen != Screen::Boot => Some(&mut self.actors[i]),
+                _ => None,
+            };
+            if let Some(a) = a {
+                if moved {
                     a.orbit.x += d.x * 0.011;
                     a.orbit.y = (a.orbit.y + d.y * 0.008).clamp(-0.9, 0.9);
-                    a.orbit_v = d / self.ui.dt.max(1e-3) * vec2(0.011, 0.008);
+                    a.orbit_v = d / dt.max(1e-3) * vec2(0.011, 0.008);
                     a.since_drag = 0.0;
                 }
             }
