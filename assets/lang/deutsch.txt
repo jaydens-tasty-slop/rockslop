@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Zuerst den Player ausschalten, dann M halten, bevor das Kabel eingesteckt wird, und weiter halten.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = AUSSCHALTEN, M HALTEN, USB ANSTECKEN
-BATTERY
-= AKKU
-This player can't report its battery in download mode. Is it charged?
-= Dieser Player kann im Download-Modus seinen Akkustand nicht melden. Ist er geladen?
-CHARGED: GO
-= GELADEN: LOS
-NOT YET
-= NOCH NICHT
-Charge it for an hour on USB first, then press FLASH again
-= Zuerst eine Stunde per USB laden, dann erneut FLASH drücken
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Abgebrochen? Nichts geht verloren: ausschalten, M halten, USB anschließen und erneut flashen
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

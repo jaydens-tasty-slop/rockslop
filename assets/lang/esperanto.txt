@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Unue malŝaltu la ludilon, poste tenu M antaŭ ol la kablo eniros, kaj daŭre tenu.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = MALŜALTU, TENU M, KONEKTU USB
-BATTERY
-= BATERIO
-This player can't report its battery in download mode. Is it charged?
-= Ĉi tiu ludilo ne povas raporti sian baterion en elŝuta modo. Ĉu ĝi estas ŝargita?
-CHARGED: GO
-= ŜARGITA: IRU
-NOT YET
-= ANKORAŬ NE
-Charge it for an hour on USB first, then press FLASH again
-= Unue ŝargu ĝin unu horon per USB, poste premu FLASH denove
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu M, konektu USB kaj flasu denove
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

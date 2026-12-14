@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Nejdřív přehrávač vypni, pak drž M, než zapojíš kabel, a drž dál.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = VYPNI, DRŽ M, PŘIPOJ USB
-BATTERY
-= BATERIE
-This player can't report its battery in download mode. Is it charged?
-= Tento přehrávač v režimu stahování nezjistí stav baterie. Je nabitý?
-CHARGED: GO
-= NABITO: JDI
-NOT YET
-= ZATÍM NE
-Charge it for an hour on USB first, then press FLASH again
-= Nejdřív ho hodinu nabíjej přes USB, pak znovu stiskni FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Přerušeno? Nic se neztratí: vypni ho, drž M, připoj USB a flashuj znovu
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Slökktu fyrst á spilaranum, haltu svo M áður en snúran fer í, og haltu áfram.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = SLÖKKTU, HALDA M, TENGDU USB
-BATTERY
-= RAFHLAÐA
-This player can't report its battery in download mode. Is it charged?
-= Þessi spilari getur ekki sagt til um rafhlöðuna í niðurhalsham. Er hann hlaðinn?
-CHARGED: GO
-= HLAÐINN: ÁFRAM
-NOT YET
-= EKKI ENN
-Charge it for an hour on USB first, then press FLASH again
-= Hladdu hann fyrst í klukkutíma með USB og ýttu svo aftur á FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Truflað? Ekkert tapast: slökktu, haltu M, tengdu USB og flassaðu aftur
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

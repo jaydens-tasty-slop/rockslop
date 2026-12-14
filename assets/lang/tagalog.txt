@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Patayin muna ang player, tapos hawakan ang M bago isaksak ang cable, at patuloy na hawakan.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = PATAYIN, HAWAK ANG M, ISAKSAK USB
-BATTERY
-= BATTERY
-This player can't report its battery in download mode. Is it charged?
-= Hindi maiulat ng player na ito ang baterya nito sa download mode. Naka-charge na ba ito?
-CHARGED: GO
-= NAKA-CHARGE: SIGE
-NOT YET
-= HINDI PA
-Charge it for an hour on USB first, then press FLASH again
-= I-charge muna ito nang isang oras sa USB, tapos pindutin ulit ang FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Naputol? Walang nawala: patayin ito, hawakan ang M, isaksak ang USB at mag-flash ulit
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

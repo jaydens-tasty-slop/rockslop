@@ -130,13 +130,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 # (it does after a couple of seconds): the user connects it again. The title
 # is a big prompt, short; keep the key name M
 SWITCH IT OFF, HOLD M, CONNECT USB
-# the question before a flash: this player's download mode cannot read its
-# battery, so the user says
-BATTERY
-This player can't report its battery in download mode. Is it charged?
-CHARGED: GO
-NOT YET
-Charge it for an hour on USB first, then press FLASH again
 # a note on the payload panel
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 # done screen: this player cannot be restarted from download mode

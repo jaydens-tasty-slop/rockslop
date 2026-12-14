@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = 先關閉播放器，然後在插入傳輸線之前按住 M，並保持按住。
 SWITCH IT OFF, HOLD M, CONNECT USB
 = 關機，按住 M，連接 USB
-BATTERY
-= 電池
-This player can't report its battery in download mode. Is it charged?
-= 此播放器在下載模式下無法回報電量。已充飽電了嗎？
-CHARGED: GO
-= 已充電：開始
-NOT YET
-= 還沒有
-Charge it for an hour on USB first, then press FLASH again
-= 請先透過 USB 充電一小時，然後再次按下 快閃
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中途斷了？不會遺失任何內容：關機，按住 M，連接 USB，再次寫入
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

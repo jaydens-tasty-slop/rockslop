@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = أوقف تشغيل المشغل أولًا، ثم اضغط M قبل توصيل الكابل، واستمر في الضغط.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = أطفئه، اضغط M، وصّل USB
-BATTERY
-= البطارية
-This player can't report its battery in download mode. Is it charged?
-= لا يستطيع هذا المشغل الإبلاغ عن بطاريته في وضع التنزيل. هل هو مشحون؟
-CHARGED: GO
-= مشحون: ابدأ
-NOT YET
-= ليس بعد
-Charge it for an hour on USB first, then press FLASH again
-= اشحنه ساعة عبر USB أولًا، ثم اضغط فلاش مرة أخرى
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = انقطعت العملية؟ لم يضع شيء: أطفئه، اضغط M، وصّل USB وأعد الفلاش
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

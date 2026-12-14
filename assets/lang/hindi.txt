@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = पहले प्लेयर बंद करें, फिर केबल लगाने से पहले M दबाएँ, और दबाए रखें।
 SWITCH IT OFF, HOLD M, CONNECT USB
 = बंद करें, M दबाएँ, USB लगाएँ
-BATTERY
-= बैटरी
-This player can't report its battery in download mode. Is it charged?
-= यह प्लेयर डाउनलोड मोड में बैटरी की स्थिति नहीं बताता। क्या यह चार्ज है?
-CHARGED: GO
-= चार्ज है: चलें
-NOT YET
-= अभी नहीं
-Charge it for an hour on USB first, then press FLASH again
-= पहले इसे USB पर एक घंटा चार्ज करें, फिर दोबारा फ़्लैश दबाएँ
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = बीच में रुका? कुछ नहीं खोया: बंद करें, M दबाएँ, USB लगाएँ और फिर से फ़्लैश करें
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Sammuta soitin ensin, pidä sitten M painettuna ennen kuin kaapeli kytketään, ja jatka pitämistä.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = SAMMUTA, PIDÄ M, KYTKE USB
-BATTERY
-= AKKU
-This player can't report its battery in download mode. Is it charged?
-= Tämä soitin ei kerro akun varausta lataustilassa. Onko se ladattu?
-CHARGED: GO
-= LADATTU: JATKA
-NOT YET
-= EI VIELÄ
-Charge it for an hour on USB first, then press FLASH again
-= Lataa sitä ensin tunti USB:llä ja paina sitten uudelleen FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Keskeytyi? Mitään ei menetetty: sammuta, pidä M, kytke USB ja flashaa uudelleen
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

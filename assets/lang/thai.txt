@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = ปิดเครื่องก่อน แล้วกด M ค้างไว้ก่อนเสียบสาย และกดค้างต่อไป
 SWITCH IT OFF, HOLD M, CONNECT USB
 = ปิดเครื่อง กด M ค้าง เสียบ USB
-BATTERY
-= แบตเตอรี่
-This player can't report its battery in download mode. Is it charged?
-= เครื่องนี้รายงานแบตเตอรี่ในโหมดดาวน์โหลดไม่ได้ ชาร์จเต็มแล้วหรือยัง
-CHARGED: GO
-= ชาร์จแล้ว: ไปต่อ
-NOT YET
-= ยังไม่เต็ม
-Charge it for an hour on USB first, then press FLASH again
-= ชาร์จผ่าน USB สักชั่วโมงก่อน แล้วกด แฟลช อีกครั้ง
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = ถูกตัดกลางคัน? ไม่มีอะไรหาย: ปิดเครื่อง กด M ค้าง เสียบ USB แล้วแฟลชอีกครั้ง
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

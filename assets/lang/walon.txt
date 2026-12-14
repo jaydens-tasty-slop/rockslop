@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Distindez d' aberwete l' aparey, puis tinez M divant d' mette li cåve, et tinez todi.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = DISTINDEZ, TINEZ M, CONECTEZ USB
-BATTERY
-= BATREYE
-This player can't report its battery in download mode. Is it charged?
-= Cist aparey ni sait nén dire si batreye e môde download. Est-i tchedjî?
-CHARGED: GO
-= TCHEDJÎ: ALEZ
-NOT YET
-= NÉN ENCOR
-Charge it for an hour on USB first, then press FLASH again
-= Tchedjîz-l d' aberwete ene eure so USB, puis rapoyîz so FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Copé? Rén n' est piedou: distindez-l, tinez M, conectez USB et rflashîz
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

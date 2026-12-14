@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = 먼저 플레이어를 끄고, 케이블을 꽂기 전에 M 키를 누른 채로 계속 누르고 있으세요.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = 전원 끄기, M 길게, USB 연결
-BATTERY
-= 배터리
-This player can't report its battery in download mode. Is it charged?
-= 이 플레이어는 다운로드 모드에서 배터리를 알려 주지 못합니다. 충전되어 있나요?
-CHARGED: GO
-= 충전됨: 진행
-NOT YET
-= 아직 아님
-Charge it for an hour on USB first, then press FLASH again
-= 먼저 USB로 한 시간 충전한 다음 플래시를 다시 누르세요
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 중단됐나요? 잃은 것은 없습니다: 전원을 끄고, M 키를 누른 채 USB를 연결하여 다시 플래시하세요
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

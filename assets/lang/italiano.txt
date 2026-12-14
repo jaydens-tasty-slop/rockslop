@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Spegni prima il lettore, poi tieni M prima di inserire il cavo, e continua a tenere.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = SPEGNI, TIENI M, COLLEGA USB
-BATTERY
-= BATTERIA
-This player can't report its battery in download mode. Is it charged?
-= Questo lettore non può indicare la batteria in modo download. È carico?
-CHARGED: GO
-= CARICO: VAI
-NOT YET
-= NON ANCORA
-Charge it for an hour on USB first, then press FLASH again
-= Caricalo prima un'ora via USB, poi premi di nuovo FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrotto? Non si perde nulla: spegni, tieni M, collega USB e fai di nuovo il flash
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

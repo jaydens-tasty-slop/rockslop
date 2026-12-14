@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Сначала выключи плеер, затем зажми M до подключения кабеля и продолжай держать.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = ВЫКЛЮЧИ, ДЕРЖИ M, ПОДКЛЮЧИ USB
-BATTERY
-= БАТАРЕЯ
-This player can't report its battery in download mode. Is it charged?
-= Этот плеер не сообщает заряд батареи в режиме загрузки. Он заряжен?
-CHARGED: GO
-= ЗАРЯЖЕН: ПУСК
-NOT YET
-= ЕЩЁ НЕТ
-Charge it for an hour on USB first, then press FLASH again
-= Сначала заряжай его час по USB, затем снова нажми ФЛЕШ
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Прервалось? Ничего не потеряно: выключи, держи M, подключи USB и прошей снова
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

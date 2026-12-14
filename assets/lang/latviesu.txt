@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Vispirms izslēdz atskaņotāju, tad turi M, pirms kabelis tiek pievienots, un turpini turēt.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = IZSLĒDZ, TURI M, PIEVIENO USB
-BATTERY
-= AKUMULATORS
-This player can't report its battery in download mode. Is it charged?
-= Šis atskaņotājs lejupielādes režīmā nevar paziņot akumulatora stāvokli. Vai tas ir uzlādēts?
-CHARGED: GO
-= UZLĀDĒTS: TĀLĀK
-NOT YET
-= VĒL NĒ
-Charge it for an hour on USB first, then press FLASH again
-= Vispirms uzlādē to stundu caur USB, tad vēlreiz nospied FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Pārtraukts? Nekas nav zaudēts: izslēdz, turi M, pievieno USB un flashē vēlreiz
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

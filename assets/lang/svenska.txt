@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Stäng först av spelaren, håll sedan M innan kabeln sätts i, och fortsätt hålla.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = STÄNG AV, HÅLL M, ANSLUT USB
-BATTERY
-= BATTERI
-This player can't report its battery in download mode. Is it charged?
-= Spelaren kan inte rapportera batteriet i nedladdningsläge. Är den laddad?
-CHARGED: GO
-= LADDAD: KÖR
-NOT YET
-= INTE ÄN
-Charge it for an hour on USB first, then press FLASH again
-= Ladda den en timme via USB först, tryck sedan på FLASH igen
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Avbrutet? Inget går förlorat: stäng av den, håll M, anslut USB och flasha igen
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

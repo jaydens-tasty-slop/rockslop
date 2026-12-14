@@ -572,18 +572,11 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
 /// The YP4 family's way into download mode.
 const M_USB: &str = "switch the player off, then hold M while connecting USB, and keep holding until it is found";
 
-/// The YP4 family's download mode can't read the battery, and may close
-/// soon after it opens: the user says it's charged, then connects it, and
-/// the job starts the moment it answers. A flash cut short is recovered
-/// the same way.
+/// The YP4 family's download mode may close soon after it opens: the user
+/// confirms, then connects it, and the job starts the moment it answers.
+/// A flash cut short is recovered the same way.
 fn arm_yp4(o: &Opts, what: &str) -> Result<(), String> {
-    println!("this player can't report its battery in download mode: charge it first (an hour on USB will do)");
-    if !o.yes {
-        terminal(what)?;
-        if !matches!(ask("is it charged? [y/N] ")?.trim(), "y" | "Y" | "yes") {
-            return Err(err!(E808, "charge the player first: nothing was written"));
-        }
-    }
+    println!("if its battery is nearly flat, charge it on USB first");
     confirm(o, what)?;
     println!("if it stops part way, nothing is lost for good: {M_USB}, and run this again");
     println!("{M_USB}");

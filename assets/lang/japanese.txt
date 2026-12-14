@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = 先にプレーヤーの電源を切り、ケーブルを挿す前にMキーを押し、そのまま押し続けてください。
 SWITCH IT OFF, HOLD M, CONNECT USB
 = 電源OFF、M長押し、USB接続
-BATTERY
-= バッテリー
-This player can't report its battery in download mode. Is it charged?
-= このプレーヤーはダウンロード モードでバッテリー残量を報告できません。充電済みですか？
-CHARGED: GO
-= 充電済み：進む
-NOT YET
-= まだ
-Charge it for an hour on USB first, then press FLASH again
-= 先にUSBで1時間充電してから、もう一度フラッシュを押してください
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中断しましたか？何も失われていません：電源を切り、Mキーを押しながらUSBを接続し、もう一度フラッシュしてください
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

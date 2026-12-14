@@ -152,7 +152,6 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E805 | CLI: the first flash's waiver needs signing, and nobody is at a terminal to type it. | Run it on a terminal, or pass `--no-backsies` to sign. |
 | E806 | CLI: no release with that version has a package for the player. | `rockslop-cli releases` lists them. |
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
-| E808 | CLI: you said the YP4, M7 or D30 isn't charged. Nothing was written. | Charge it for an hour on USB, then run it again. |
 | E809 | CLI triage: no new USB device turned up in time. | Plug the player in, switched on; some only show up while a key is held as the cable goes in. `--wait` gives it longer. |
 | E901 | The flasher crashed. A bug. | Report it with the message. |
 | E902 | TS17: an internal command list is too long. A bug. | Report it. |

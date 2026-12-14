@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Itzali erreproduzitzailea lehenengo, gero eutsi M kablea sartu aurretik, eta jarraitu eusten.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = ITZALI, EUTSI M, KONEKTATU USB
-BATTERY
-= BATERIA
-This player can't report its battery in download mode. Is it charged?
-= Erreproduzitzaile honek ezin du bere bateria jakinarazi deskarga moduan. Kargatuta dago?
-CHARGED: GO
-= KARGATUTA: HASI
-NOT YET
-= EZ ORAINDIK
-Charge it for an hour on USB first, then press FLASH again
-= Kargatu ordubetez USBz lehenik, eta sakatu FLASH berriro
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Eten da? Ez da ezer galtzen: itzali, eutsi M, konektatu USB eta flashatu berriro
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

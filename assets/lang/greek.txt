@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Σβήσε πρώτα τη συσκευή, μετά κράτα το M πριν μπει το καλώδιο και συνέχισε να το κρατάς.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = ΣΒΗΣΕ, ΚΡΑΤΑ M, ΣΥΝΔΕΣΕ USB
-BATTERY
-= ΜΠΑΤΑΡΙΑ
-This player can't report its battery in download mode. Is it charged?
-= Αυτή η συσκευή δεν αναφέρει τη μπαταρία σε λειτουργία λήψης. Είναι φορτισμένη;
-CHARGED: GO
-= ΦΟΡΤΙΣΜΕΝΗ: ΠΡΟΧΩΡΑ
-NOT YET
-= ΟΧΙ ΑΚΟΜΑ
-Charge it for an hour on USB first, then press FLASH again
-= Φόρτισέ τη πρώτα μία ώρα από USB και μετά πάτα ξανά FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Διακόπηκε; Δεν χάθηκε τίποτα: σβήσε, κράτα M, σύνδεσε USB και κάνε ξανά flash
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

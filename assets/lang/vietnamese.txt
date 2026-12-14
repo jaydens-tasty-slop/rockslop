@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Hãy tắt máy trước, rồi giữ M trước khi cắm cáp và tiếp tục giữ.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = TẮT MÁY, GIỮ M, CẮM USB
-BATTERY
-= PIN
-This player can't report its battery in download mode. Is it charged?
-= Máy này không báo được pin trong chế độ tải xuống. Pin đã sạc chưa?
-CHARGED: GO
-= ĐÃ SẠC: TIẾP
-NOT YET
-= CHƯA
-Charge it for an hour on USB first, then press FLASH again
-= Hãy sạc qua USB một giờ trước, rồi nhấn FLASH lần nữa
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Bị ngắt giữa chừng? Không mất gì: tắt máy, giữ M, cắm USB và flash lại
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

@@ -348,10 +348,6 @@ enum PkgMsg {
 }
 
 /// What the battery question holds back.
-enum Go {
-    Flash,
-    Restore(PathBuf),
-}
 
 #[derive(Default)]
 struct Job {
@@ -572,7 +568,6 @@ pub struct App {
     waived: bool,
     /// the YP4 family's battery question, while it's up: when it opened,
     /// and what it holds back
-    charge: Option<(f32, Go)>,
     /// the card-reader path (a player whose Rockbox has no USB disk):
     /// waiting for its card since then, and the card that turned up, when
     reader: Option<(f32, Option<(Offer, f32)>)>,
@@ -733,7 +728,6 @@ impl App {
             encore: None,
             encored: false,
             waiver: None,
-            charge: None,
             reader: None,
             waived: false,
             quiz: None,
@@ -1306,15 +1300,6 @@ impl App {
                 self.reader_answer(None);
             } else if auto && self.time - t0 > 0.0 {
                 self.reader_answer(Some(true));
-            }
-            return;
-        }
-        if let Some((t0, _)) = &self.charge {
-            // the demo's auto pilot says it is charged, after a look
-            if is_key_pressed(KeyCode::Escape) {
-                self.charge_answer(false);
-            } else if self.opts.demo && self.opts.auto && self.time - t0 > 2.4 {
-                self.charge_answer(true);
             }
             return;
         }
@@ -2316,11 +2301,7 @@ impl App {
     }
 
     fn start_flash(&mut self) {
-        if self.kind() == Kind::Yp4 {
-            self.ask_charge(Go::Flash);
-        } else {
-            self.send_flash();
-        }
+        self.send_flash();
     }
 
     fn send_flash(&mut self) {
@@ -2349,37 +2330,7 @@ impl App {
     }
 
     fn restore_from(&mut self, image: PathBuf) {
-        if self.kind() == Kind::Yp4 {
-            self.ask_charge(Go::Restore(image));
-        } else {
-            self.send_restore(image);
-        }
-    }
-
-    /// The YP4 family's ROM can't read the battery: ask the user.
-    fn ask_charge(&mut self, go: Go) {
-        if self.charge.is_none() {
-            self.charge = Some((self.time, go));
-            self.kick = self.kick.max(0.6);
-            self.flash = 0.35;
-            self.flash_col = pal::AMBER;
-        }
-    }
-
-    fn charge_answer(&mut self, charged: bool) {
-        let Some((_, go)) = self.charge.take() else { return };
-        if charged {
-            match go {
-                Go::Flash => self.send_flash(),
-                Go::Restore(image) => self.send_restore(image),
-            }
-        } else {
-            // nothing was sent: back to the payload, to press FLASH again
-            self.to_stock = false;
-            self.go(Screen::Payload);
-            self.say(Lvl::Warn, tr("Charge it for an hour on USB first, then press FLASH again"));
-            self.stock_note = None;
-        }
+        self.send_restore(image);
     }
 
     /// The flash is in, and the card isn't: the player's Rockbox has no
@@ -2898,7 +2849,7 @@ impl App {
         let s = self.screen;
         // under the picker, nothing sees the pointer
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
-        if self.picker.is_some() || self.waiver.is_some() || self.charge.is_some() || self.reader.is_some() || self.sure.is_some() {
+        if self.picker.is_some() || self.waiver.is_some() || self.reader.is_some() || self.sure.is_some() {
             self.ui.hide_pointer();
         }
         if s != Screen::Boot {
@@ -2940,9 +2891,6 @@ impl App {
         if self.waiver.as_ref().is_some_and(|w| w.gone(self.time)) {
             self.waiver = None;
         }
-        if self.charge.is_some() {
-            self.charge_ask();
-        }
         if self.reader.is_some() {
             self.reader_ask();
         }
@@ -2958,28 +2906,6 @@ impl App {
     }
 
     /// The battery question: charged, or not yet.
-    fn charge_ask(&mut self) {
-        let Some((t0, _)) = &self.charge else { return };
-        let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
-        let a = window(st, 0.0, 0.35);
-        draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.02, 0.01, 0.0, 0.7 * a));
-        let p = Rect::new((sz.x - 560.0).max(0.0) / 2.0, sz.y / 2.0 - 110.0, sz.x.min(560.0), 220.0);
-        ui::panel(p, pal::AMBER, a);
-        ui::header(&self.g, vec2(p.x + 26.0, p.y + 30.0), p.w - 52.0, tr("BATTERY"), pal::AMBER, a, t);
-        let q = tr("This player can't report its battery in download mode. Is it charged?");
-        for (k, l) in ui::wrap(&self.g, Face::Mono, q, 14.0, p.w - 52.0).iter().take(3).enumerate() {
-            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 66.0 + k as f32 * 20.0), 14.0, pal::alpha(pal::ICE, a), Align::Left);
-        }
-        let (bw, by) = ((p.w - 52.0 - 14.0) / 2.0, p.y + p.h - 70.0);
-        let ba = window(st, 0.2, 0.4);
-        if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("NOT YET"), Tone::Secondary, ba, true) {
-            self.charge_answer(false);
-        } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("CHARGED: GO"), Tone::Primary, ba, true) {
-            self.charge_answer(true);
-        }
-    }
-
-    /// FLASH ANYWAY, on a player rockslop doesn't know: asked again.
     fn ask_sure(&mut self) {
         self.sure = Some(self.time);
         self.kick = self.kick.max(0.8);
@@ -3080,7 +3006,7 @@ impl App {
 
     /// The language can change here (not mid-flash).
     fn lang_ok(&self) -> bool {
-        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none() && self.charge.is_none() && self.reader.is_none() && self.sure.is_none()
+        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none() && self.reader.is_none() && self.sure.is_none()
     }
 
     fn open_picker(&mut self) {

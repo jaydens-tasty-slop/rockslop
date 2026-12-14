@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Steek de speler eerst uit, houd dan M ingedrukt voor de kabel erin gaat, en blijf houden.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = STEEK UIT, HOUD M, SLUIT USB AAN
-BATTERY
-= BATTERIJ
-This player can't report its battery in download mode. Is it charged?
-= Deze speler kan zijn batterij niet melden in downloadmodus. Is hij opgeladen?
-CHARGED: GO
-= OPGELADEN: GA
-NOT YET
-= NOG NIET
-Charge it for an hour on USB first, then press FLASH again
-= Laad hem eerst een uur op via USB en druk dan opnieuw op FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Onderbroken? Er gaat niets verloren: steek hem uit, houd M, sluit USB aan en flash opnieuw
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

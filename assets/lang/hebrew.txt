@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = כבה קודם את הנגן, ואז החזק M לפני שהכבל מחובר, והמשך להחזיק.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = כבה, החזק M, חבר USB
-BATTERY
-= סוללה
-This player can't report its battery in download mode. Is it charged?
-= הנגן הזה לא מדווח על הסוללה במצב הורדה. האם הוא טעון?
-CHARGED: GO
-= טעון: קדימה
-NOT YET
-= עוד לא
-Charge it for an hour on USB first, then press FLASH again
-= טען אותו שעה ב-USB קודם, ואז לחץ שוב על פלאש
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = נקטע? שום דבר לא אבד: כבה, החזק M, חבר USB ובצע פלאש שוב
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

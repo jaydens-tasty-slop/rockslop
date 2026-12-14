@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Прво искључи плејер, затим држи M пре него што убациш кабл, и настави да држиш.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = ИСКЉУЧИ, ДРЖИ M, ПОВЕЖИ USB
-BATTERY
-= БАТЕРИЈА
-This player can't report its battery in download mode. Is it charged?
-= Овај плејер у режиму преузимања не може да јави стање батерије. Да ли је напуњен?
-CHARGED: GO
-= НАПУЊЕН: ДАЛЕ
-NOT YET
-= ЈОШ НЕ
-Charge it for an hour on USB first, then press FLASH again
-= Прво га пуни сат времена преко USB-а, па поново притисни ФЛЕШ
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Прекинуто? Ништа није изгубљено: искључи га, држи M, повежи USB и поново упиши флеш
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

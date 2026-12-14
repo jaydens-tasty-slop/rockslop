@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Pirmiausia išjunk grotuvą, tada laikyk M, kol neprijungtas kabelis, ir toliau laikyk.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = IŠJUNK, LAIKYK M, JUNK USB
-BATTERY
-= BATERIJA
-This player can't report its battery in download mode. Is it charged?
-= Šis grotuvas atsisiuntimo režime neparodo baterijos įkrovos. Ar jis įkrautas?
-CHARGED: GO
-= ĮKRAUTAS: PRADĖTI
-NOT YET
-= DAR NE
-Charge it for an hour on USB first, then press FLASH again
-= Pirmiausia valandą krauk per USB, tada vėl spausk FLASH
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Nutrūko? Nieko nepraradai: išjunk, laikyk M, prijunk USB ir įrašyk iš naujo
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Apaga primero el reproductor, luego mantén M antes de conectar el cable y sigue manteniéndola.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = APÁGALO, MANTÉN M, CONECTA USB
-BATTERY
-= BATERÍA
-This player can't report its battery in download mode. Is it charged?
-= Este reproductor no puede informar de su batería en modo descarga. ¿Está cargado?
-CHARGED: GO
-= CARGADO: ADELANTE
-NOT YET
-= AÚN NO
-Charge it for an hour on USB first, then press FLASH again
-= Cárgalo una hora por USB primero y luego pulsa FLASH de nuevo
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = ¿Interrumpido? No se pierde nada: apágalo, mantén M, conecta USB y vuelve a flashear
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.

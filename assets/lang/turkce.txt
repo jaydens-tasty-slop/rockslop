@@ -590,16 +590,6 @@ Power the player off first, then hold M before the cable goes in, and keep holdi
 = Önce çaları kapat, sonra kablo takılmadan önce M'ye basılı tut ve basılı tutmaya devam et.
 SWITCH IT OFF, HOLD M, CONNECT USB
 = KAPAT, M'YE BAS, USB TAK
-BATTERY
-= PİL
-This player can't report its battery in download mode. Is it charged?
-= Bu çalar indirme modunda pilini bildiremez. Şarjlı mı?
-CHARGED: GO
-= ŞARJLI: DEVAM
-NOT YET
-= HENÜZ DEĞİL
-Charge it for an hour on USB first, then press FLASH again
-= Önce USB'den bir saat şarj et, sonra FLASH'a tekrar bas
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Yarıda mı kesildi? Hiçbir şey kaybolmaz: kapat, M'ye basılı tut, USB'yi tak ve tekrar flash'la
 Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
