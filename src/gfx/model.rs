@@ -7,6 +7,7 @@ use super::pal;
 use macroquad::prelude::*;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
+pub use rockslop::device::board::Board;
 pub use rockslop::device::Kind;
 
 /// Things the HUD points at, and the cable plugs into.
@@ -25,6 +26,13 @@ pub enum Feature {
     Select,
     Screen,
     Speaker,
+    /// a power slide switch (YP3-S, YP3-A)
+    Slide,
+    /// a camera on the back (D30)
+    Camera,
+    /// separate M and Back keys by the pad (YP4)
+    Menu,
+    Back,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -381,6 +389,12 @@ impl Player {
         }
 
         Player { kind, polys, fill, anchors, lcd_center, lcd_size, dims: vec3(w, h, d), split }
+    }
+
+    /// This board's own model. TODO(models): one per board, from the site's
+    /// photos; for now its family's.
+    pub fn of(board: Board) -> Player {
+        Player::new(board.kind())
     }
 
     pub fn anchor(&self, f: Feature) -> Option<Anchor> {
