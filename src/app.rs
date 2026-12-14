@@ -410,6 +410,10 @@ struct SyncView {
     dirs: Vec<(String, usize, f32)>,
 }
 
+/// The link status block's room under its lines for COPY REPORT and
+/// RETRY.
+const STATUS_BUTTONS: f32 = 52.0;
+
 const FLASH_PHASES: [Phase; 10] = [
     Phase::Connect,
     Phase::Probe,
@@ -3697,8 +3701,11 @@ impl App {
                 trace(p, vec2(panel.x + 20.0, y + 4.0), pal::AMBER, 1.0, t);
             }
         }
-        // status block
-        let sy = (y + 40.0).max(panel.y + panel.h - 200.0);
+        // status block: the radar and title, the identity lines, and on
+        // a failure COPY REPORT and RETRY under them; it grows up into the
+        // space under the steps when it needs to
+        let need = 112.0 + 16.0 * self.link.lines.len() as f32 + if self.link.error.is_some() { STATUS_BUTTONS } else { 0.0 };
+        let sy = (y + 40.0).max(panel.y + panel.h - 20.0 - need.max(180.0));
         let sb = Rect::new(panel.x + 26.0, sy, panel.w - 52.0, panel.y + panel.h - sy - 20.0);
         self.link_status(sb, ap);
         // back
@@ -3771,12 +3778,13 @@ impl App {
                 Align::Left,
             );
         }
-        // identity lines
+        // identity lines, clear of the buttons; the newest when they don't
+        // all fit (a probe stops at its first failure: that's the last)
         let mut y = r.y + 112.0;
-        for (k, l) in self.link.lines.iter().enumerate() {
-            if y > r.y + r.h {
-                break;
-            }
+        let end = r.y + r.h - if self.link.error.is_some() { STATUS_BUTTONS } else { 0.0 };
+        let fit = ((end - y) / 16.0).floor().max(-1.0) as isize + 1;
+        let skip = self.link.lines.len().saturating_sub(fit.max(0) as usize);
+        for (k, l) in self.link.lines.iter().enumerate().skip(skip) {
             let la = clamp01((t - l.t) * 4.0) * a;
             let c = match l.ok {
                 Some(true) => pal::ACID,
