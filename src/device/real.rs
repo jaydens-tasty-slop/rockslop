@@ -255,6 +255,25 @@ impl Backend for Real {
                 }
                 r
             }
+            Cmd::Boot(kind) => {
+                let _l = dev_lock(kind)?;
+                ev.phase(Phase::Connect);
+                let mut d = self.connect(kind, false, ev)?;
+                self.guarded.insert(kind, Instant::now());
+                ev.phase(Phase::Reboot);
+                match &mut d {
+                    Dev::Yp3(y) => y.boot()?,
+                    Dev::Ts17(t) => t.boot()?,
+                    Dev::Yp4(_) => {
+                        ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
+                        ev.send(Event::Done(Outcome::default()));
+                        return Ok(());
+                    }
+                }
+                ev.ok("reset sent: the player starts what its flash holds");
+                ev.send(Event::Done(Outcome::default()));
+                Ok(())
+            }
             Cmd::Restore { kind, image, force } => {
                 let _l = dev_lock(kind)?;
                 let r = self.restore(kind, &image, force, ev);

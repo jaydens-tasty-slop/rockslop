@@ -296,6 +296,9 @@ pub enum Cmd {
     Pick(board::Board),
     /// stock firmware -> download mode, where the player supports it
     Kick(Kind),
+    /// leave download mode: reset into whatever the flash holds. Reads
+    /// nothing back and writes nothing.
+    Boot(Kind),
     /// identify the player in download mode
     Probe(Kind),
     Flash {

@@ -215,6 +215,7 @@ rockslop-cli releases [yp3|ts17|ts28]        # the releases on GitHub
 rockslop-cli fetch  yp3|ts17|ts28 [VERSION]  # download one; prints where it went
 rockslop-cli sync   PACKAGE | yp3|ts17|ts28 [VERSION]  # only the card, when the flash is done (no Down+RESET)
 rockslop-cli restore yp3|ts17|ts28 [IMAGE]   # default: a stock backup here, or on Rockbox's card
+rockslop-cli boot   yp3|ts17|ts28        # leave download mode: start what the flash holds (writes nothing)
 rockslop-cli flash PLAYER IMAGE --effing-send-it  # write any whole-flash image: no checks on what it is
 rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted

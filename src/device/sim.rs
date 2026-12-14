@@ -342,6 +342,14 @@ impl Backend for Sim {
                 ev.send(Event::Ready);
                 Ok(())
             }
+            Cmd::Boot(kind) => {
+                ev.phase(Phase::Reboot);
+                self.nap(400);
+                self.state = Some((kind, if kind == Kind::Yp3 { Mode::Rockbox } else { Mode::Stock }));
+                ev.ok("reset sent: the player starts what its flash holds");
+                ev.send(Event::Done(Outcome::default()));
+                Ok(())
+            }
             Cmd::Flash { kind, package, any_board, model } => self.flash(kind, Some(package), any_board, model, ev),
             Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
@@ -778,4 +786,25 @@ pub fn demo_card() -> Vec<(String, u64)> {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `boot` only resets: it ends Done, goes through Reboot, and never
+    /// backs up, writes or touches a sector.
+    #[test]
+    fn boot_resets_and_writes_nothing() {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let mut sim = Sim::new(4.0, None);
+        sim.run(Cmd::Boot(Kind::Yp3), &Sink(tx)).unwrap();
+        let events: Vec<Event> = rx.try_iter().collect();
+        assert!(events.iter().any(|e| matches!(e, Event::Phase(Phase::Reboot))));
+        assert!(matches!(events.last(), Some(Event::Done(o)) if !o.restored && o.backup.is_none()));
+        assert!(!events.iter().any(|e| matches!(
+            e,
+            Event::Phase(Phase::Backup | Phase::Write | Phase::Check) | Event::Sector(..)
+        )));
+    }
 }
