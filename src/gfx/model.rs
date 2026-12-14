@@ -625,13 +625,15 @@ fn yp3_s() -> Build {
 
 /// YP3-A: an aluminium tube with plastic end caps (an iPod nano look); a
 /// white ring marked MENU, VOL and arrows round a plain centre key; the
-/// power slide switch and microSD on top, micro-USB, the mic and the jack
-/// between two screws on the bottom. No reset hole, no speaker seen.
+/// power slide switch (top left, front up) and microSD (on top, towards
+/// the back: the screen fills the front) on top, micro-USB, the mic and the
+/// jack between two screws on the bottom. About the YP3's size (the user's
+/// measure). No reset hole, no speaker seen.
 fn yp3_a() -> Build {
     let mut b = Build::new(&Body {
-        size: vec3(3.9, 8.7, 0.8),
+        size: vec3(3.97, 8.89, 0.95),
         corner: 0.4,
-        bevel: 0.38,
+        bevel: 0.28,
         glass: (vec2(0.0, 2.08), vec2(1.52, 1.88), 0.05),
         lcd: (vec2(0.0, 2.08), vec2(2.8, 3.5)),
         split: None,
@@ -639,9 +641,9 @@ fn yp3_a() -> Build {
     let c = vec2(0.0, b.down(0.737));
     let at = b.pad(c, 1.31, 0.58, &[0.64]);
     b.marks(c, at, [Mark::Text("MENU"), Mark::Sym(PREV), Mark::Sym(NEXT), Mark::Text("VOL"), Mark::Blank]);
-    // the switch and the card slot, which sits nearer the back
-    b.slide(b.at(Side::Top, -0.9, 0.0), 0.95, 0.75);
-    b.sd(b.at(Side::Top, 0.23, -0.12), 1.12);
+    // the switch, and the card slot behind the screen, towards the back
+    b.slide(b.at(Side::Top, -0.9, 0.04), 0.95, 0.75);
+    b.sd(b.at(Side::Top, 0.3, -0.16), 1.12);
     b.micro_usb(b.at(Side::Bottom, -0.96, 0.0));
     b.hole(b.at(Side::Bottom, 0.0, 0.0), 0.3, 0.1);
     b.jack(b.at(Side::Bottom, 0.96, 0.0));
@@ -762,8 +764,9 @@ fn yp4() -> Build {
 
 /// M7 (AGPTEK): aluminium, the front all glass with touch keys printed on
 /// it (menu, back, a pad round play); power and microSD on the left edge,
-/// the volume rocker on the right, a pinhole between USB-C and the jack,
-/// the speaker grill on the back near the top.
+/// the volume rocker on the right, a small hole between USB-C and the jack
+/// (not a reset: probably the mic), the speaker grill on the back near the
+/// top.
 fn m7() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(4.1, 8.9, 0.8),
@@ -782,28 +785,29 @@ fn m7() -> Build {
     b.sd(b.at(Side::Left, b.down(0.825), 0.0), 1.1);
     b.rocker(b.at(Side::Right, b.down(0.665), 0.0), 2.0, 0.3);
     b.usb_c(b.at(Side::Bottom, -0.94, 0.0));
-    b.pinhole(b.at(Side::Bottom, 0.0, 0.0));
+    b.hole(b.at(Side::Bottom, 0.0, 0.0), 0.13, 0.13);
     b.jack(b.at(Side::Bottom, 1.03, 0.0));
     b.grill(b.at(Side::Back, 0.0, b.down(0.097)), 13, 4, 0.155, false);
     b
 }
 
-/// D30: watch-sized, a metal frame round a 2" touchscreen; the reset
-/// pinhole, power and microSD on the left edge, the volume rocker on the
+/// D30: watch-sized (2" by 1 5/8", the user's measure), a metal frame
+/// round a 2" touchscreen; a small hole (not a reset: probably the mic),
+/// power and microSD on the left edge, the volume rocker (13/16") on the
 /// right; a camera and the speaker grill on the back.
 fn d30() -> Build {
     let mut b = Build::new(&Body {
-        size: vec3(4.0, 4.9, 1.0),
+        size: vec3(4.13, 5.08, 1.0),
         corner: 0.55,
         bevel: 0.3,
-        glass: (vec2(0.0, 0.0), vec2(1.66, 2.11), 0.35),
-        lcd: (vec2(0.0, 0.0), vec2(3.0, 3.9)),
+        glass: (vec2(0.0, 0.0), vec2(1.72, 2.2), 0.35),
+        lcd: (vec2(0.0, 0.0), vec2(3.05, 4.06)),
         split: None,
     });
-    b.pinhole(b.at(Side::Left, b.down(0.167), 0.0));
+    b.hole(b.at(Side::Left, b.down(0.167), 0.0).turned(), 0.13, 0.13);
     b.key(b.at(Side::Left, b.down(0.333), 0.0), 0.9, 0.3, Feature::Power);
     b.sd(b.at(Side::Left, b.down(0.64), 0.0), 1.1);
-    b.rocker(b.at(Side::Right, b.down(0.42), 0.0), 1.6, 0.3);
+    b.rocker(b.at(Side::Right, b.down(0.42), 0.0), 2.06, 0.3);
     b.usb_c(b.at(Side::Bottom, -0.6, 0.0));
     b.jack(b.at(Side::Bottom, 1.16, 0.0));
     b.camera(b.at(Side::Back, 0.9, b.down(0.13)));
