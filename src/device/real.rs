@@ -183,6 +183,20 @@ impl Backend for Real {
                 }
                 r
             }
+            Cmd::Boot(kind) => {
+                let _l = dev_lock(kind)?;
+                ev.phase(Phase::Connect);
+                let mut d = self.connect(kind, ev)?;
+                self.guarded.insert(kind, Instant::now());
+                ev.phase(Phase::Reboot);
+                match &mut d {
+                    Dev::Yp3(y) => y.boot()?,
+                    Dev::Ts17(t) => t.boot()?,
+                }
+                ev.ok("reset sent: the player starts what its flash holds");
+                ev.send(Event::Done(Outcome::default()));
+                Ok(())
+            }
             Cmd::Restore { kind, image } => {
                 let _l = dev_lock(kind)?;
                 let r = self.restore(kind, &image, ev);
