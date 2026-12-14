@@ -28,3 +28,26 @@
   "Triage Mode" in ../week-of-rockbox.md: chip, ROM dump, register and
   button states, LCD family, RAM-only tests, a quiz on the buttons,
   photos, a prefilled issue link; GUI and CLI).
+
+## Triage mode (user, 2026-12-13)
+Aim: from one archive the user uploads, tell a supported variant (then
+just say "this is a YP3-S: install") or build a new one remotely.
+- Passive, from download mode, nothing written: chip and boot ROM ids,
+  the flash chip's id, the whole flash and the boot ROM. A RAM-only helper
+  payload reads PMU registers (no PMU writes), GPIO inputs with pulls on
+  and off, every ADC channel, and the LCD controller's id over the known
+  pinouts.
+- Active, with the user: "press each button in turn" while the payload
+  samples (the button map and ladder thresholds); "do you see a red
+  screen? upside down?" from a known LCD init (panel, orientation,
+  RGB/BGR); backlight on/off; a tone (only if the quiz says it has a
+  speaker, else headphones) for the amp pin.
+- Quiz with pictures: touchscreen, keys and where, power slide or key,
+  speaker; photos the website needs.
+- One archive with all of it (firmware and ROM dumps included), and a
+  prefilled issue link on jaydens-tasty-slop/rockbox; the user attaches
+  the archive. GUI and CLI.
+- Order: SL6801 first (rockslop already runs a payload there), then Lark
+  (ADFU running RAM code: ask ts17), SL6806 (does its ROM run RAM code?
+  ask yp4). Each port writes its payload; rockslop runs it, streams the
+  results, drives the active tests and packs the archive.
