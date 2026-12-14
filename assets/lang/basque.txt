@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Badirudi MP3 erreproduzitzaile bat hackeatu nahian zabiltzala. Laguntzarik nahi duzu?
 GOT IT
 = ULERTUTA
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Erreproduzitzaile hauek ez dute modelo-zenbakirik. Konparatu alanbre-ereduak horren ordez: botoiak eta atakak desberdinak dira. Arrastatu erreproduzitzaile bat biratzeko.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Itzali erreproduzitzailea lehenik, gero eutsi DOWN kablea sartu aurretik, eta jarraitu estutzen.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Изгледа да покушаваш да хакујеш MP3 плејер. Да ли ти треба помоћ?
 GOT IT
 = РАЗУМЕМ
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= На овим плејерима нема броја модела. Уместо тога упореди жичане моделе: тастери и портови се разликују. Превуци плејер да га окренеш.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Прво угаси плејер, па држи ДОЛЕ пре него што утакнеш кабл и не пуштај.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

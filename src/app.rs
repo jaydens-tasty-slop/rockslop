@@ -1629,11 +1629,8 @@ impl App {
         let seen = self.seen();
         let cable = tr("Still nothing? Try another cable: some only charge.");
         match self.screen {
-            Screen::Select => say(
-                Tip::Model,
-                8.0,
-                tr("There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.").into(),
-            ),
+            // the list, its ID card and WHICH ONE IS MINE? say it all
+            Screen::Select => None,
             Screen::Link if self.link.error.is_some() => None,
             Screen::Link => match seen {
                 None => {

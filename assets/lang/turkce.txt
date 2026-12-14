@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Bir MP3 çaları hacklemeye çalışıyor gibi görünüyorsun. Yardım ister misin?
 GOT IT
 = ANLADIM
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Bu çalarlarda model numarası yok. Onun yerine tel kafes modelleri karşılaştır: tuşlar ve portlar farklı. Döndürmek için bir çaları sürükle.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Önce çaları kapat, sonra kabloyu takmadan önce DOWN'a basılı tut ve bırakma.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

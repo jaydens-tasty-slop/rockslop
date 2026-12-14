@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Parece que estás a tentar piratear un reprodutor MP3. Queres axuda?
 GOT IT
 = ENTENDIDO
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Estes reprodutores non teñen número de modelo. Compara mellor os modelos de arame: os botóns e os portos son distintos. Arrastra un reprodutor para xiralo.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Primeiro apaga o reprodutor, despois mantén DOWN antes de que entre o cable, e segue mantendo.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

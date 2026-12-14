@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = MP3 プレーヤーをハッキングしようとしているようですね。お手伝いしましょうか？
 GOT IT
 = 了解
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= これらのプレーヤーには型番がありません。代わりにワイヤーフレームを見比べてください：ボタンと端子が違います。プレーヤーをドラッグすると回転できます。
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = まずプレーヤーの電源を切ってから、ケーブルを挿す前に下キーを押し、そのまま押し続けてください。
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

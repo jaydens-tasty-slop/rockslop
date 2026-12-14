@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Úgy tűnik, egy MP3-lejátszót próbálsz meghekkelni. Kérsz segítséget?
 GOT IT
 = ÉRTEM
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Ezeken a lejátszókon nincs típusszám. Inkább hasonlítsd össze a drótvázakat: a gombok és a csatlakozók eltérnek. Egy lejátszót húzással meg is forgathatsz.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Előbb kapcsold ki a lejátszót, aztán tartsd LENT, mielőtt bedugod a kábelt, és tartsd tovább.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

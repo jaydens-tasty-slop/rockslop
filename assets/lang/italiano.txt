@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Sembra che tu stia cercando di hackerare un lettore MP3. Vuoi aiuto?
 GOT IT
 = CAPITO
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Questi lettori non hanno un numero di modello. Confronta invece i modelli wireframe: tasti e porte sono diversi. Trascina un lettore per ruotarlo.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Prima spegni il lettore, poi tieni premuto DOWN prima di inserire il cavo, e continua a tenere.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

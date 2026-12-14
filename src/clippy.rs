@@ -18,8 +18,6 @@ use std::f32::consts::{PI, TAU};
 /// What he can help with.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tip {
-    /// the select screen: there is no model number to find
-    Model,
     /// no player on the bus
     Link,
     /// the player is plugged in running its own firmware or Rockbox

@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Có vẻ như bạn đang cố hack một máy nghe nhạc MP3. Bạn có muốn trợ giúp không?
 GOT IT
 = ĐÃ HIỂU
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Mấy máy này không có số model. Thay vào đó, hãy so sánh các mô hình khung dây: nút bấm và cổng khác nhau. Kéo một máy để xoay nó.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Tắt máy trước, rồi giữ DOWN trước khi cắm cáp, và cứ giữ nguyên.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

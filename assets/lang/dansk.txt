@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Det ser ud til, at du prøver at hacke en MP3-afspiller. Vil du have hjælp?
 GOT IT
 = FORSTÅET
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Der står intet modelnummer på disse afspillere. Sammenlign trådmodellerne i stedet: knapperne og portene er forskellige. Træk i en afspiller for at dreje den.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Sluk først afspilleren, hold så DOWN nede, før kablet kommer i, og bliv ved med at holde.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

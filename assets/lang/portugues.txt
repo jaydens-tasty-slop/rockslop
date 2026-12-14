@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Parece que está a tentar hackear um leitor de MP3. Deseja ajuda?
 GOT IT
 = PERCEBI
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Estes leitores não têm número de modelo. Em vez disso, compare os modelos em wireframe: os botões e as portas são diferentes. Arraste um leitor para o rodar.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Desligue primeiro o leitor, depois prima DOWN antes de o cabo entrar e continue a premir.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

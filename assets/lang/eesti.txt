@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Tundub, et üritad MP3-mängijat häkkida. Kas soovid abi?
 GOT IT
 = SELGE
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Neil mängijatel pole mudelinumbrit. Võrdle hoopis traatmudeleid: nupud ja pordid on erinevad. Lohista mängijat, et seda pöörata.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Lülita mängija kõigepealt välja, siis hoia ALL enne kaabli ühendamist ja hoia edasi.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

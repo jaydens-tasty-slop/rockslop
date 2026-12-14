@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Það lítur út fyrir að þú sért að reyna að hakka MP3 spilara. Viltu fá hjálp?
 GOT IT
 = SKILIÐ
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Það er ekkert tegundarnúmer á þessum spilurum. Berðu frekar saman vírlíkönin: takkarnir og tengin eru ólík. Dragðu spilara til að snúa honum.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Slökktu fyrst á spilaranum, haltu svo DOWN áður en snúran fer í, og haltu áfram.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

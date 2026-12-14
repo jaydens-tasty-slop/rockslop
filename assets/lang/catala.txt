@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Sembla que intentes hackejar un reproductor MP3. Vols ajuda?
 GOT IT
 = ENTESOS
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Aquests reproductors no porten número de model. Compara els models de filferro: els botons i els ports són diferents. Arrossega un reproductor per fer-lo girar.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Primer apaga el reproductor, després mantén DOWN abans que entri el cable, i continua mantenint.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

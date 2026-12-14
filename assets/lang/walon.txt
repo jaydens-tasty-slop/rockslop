@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = I shonne ki vos sayîz di hacker on aparey MP3. Vos voloz di l' aidance ?
 GOT IT
 = D' ACOIRD
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= I-gn a nou limero d' modele so ces apareys la. Comparez pus vite les modeles e fi: les botons et les pôrts sont difèrints. Saetchîz on aparey po l' fé tourner.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Distindez l' aparey d' abord, puis tinez DOWN divant d' conecter l' cåbe, et continouwez a tinre.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

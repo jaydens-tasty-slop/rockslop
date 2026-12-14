@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Näyttää siltä, että yrität hakkeroida MP3-soitinta. Haluatko apua?
 GOT IT
 = SELVÄ
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Näissä soittimissa ei ole mallinumeroa. Vertaa sen sijaan rautalankamalleja: painikkeet ja liitännät eroavat. Pyöritä soitinta vetämällä sitä.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Sammuta soitin ensin, pidä sitten ALAS painettuna ennen kuin kaapeli menee kiinni, äläkä päästä irti.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

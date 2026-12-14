@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = Videti je, da poskušaš vdreti v predvajalnik MP3. Želiš pomoč?
 GOT IT
 = RAZUMEM
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= Ti predvajalniki nimajo številke modela. Raje primerjaj žične modele: tipke in priključki se razlikujejo. Povleci predvajalnik, da ga zavrtiš.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = Najprej izklopi predvajalnik, nato drži DOL, še preden priklopiš kabel, in drži naprej.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

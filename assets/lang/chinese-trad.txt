@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = 看起來您正在嘗試破解一台 MP3 播放器。需要幫忙嗎？
 GOT IT
 = 知道了
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= 這些播放器上沒有型號。請改為比較線框圖：按鍵和連接埠各不相同。拖曳播放器即可旋轉。
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = 請先將播放器關機，然後在插入傳輸線之前按住 下鍵，並持續按住。
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = נראה שאתה מנסה לפרוץ לנגן MP3. האם תרצה עזרה?
 GOT IT
 = הבנתי
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= אין מספר דגם על הנגנים האלה. השווה במקום זאת את מודלי הקווים: הכפתורים והחיבורים שונים. גרור נגן כדי לסובב אותו.
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = כבה קודם את הנגן, ואז החזק DOWN לפני שהכבל נכנס, והמשך להחזיק.
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.

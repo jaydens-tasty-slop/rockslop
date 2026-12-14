@@ -946,8 +946,6 @@ It looks like you're trying to hack an MP3 player. Would you like help?
 = ดูเหมือนว่าคุณกำลังพยายามแฮ็กเครื่องเล่น MP3 อยู่ ต้องการความช่วยเหลือไหม
 GOT IT
 = เข้าใจแล้ว
-There's no model number on these players. Compare the wireframes instead: the buttons and ports differ. Drag a player to spin it.
-= เครื่องพวกนี้ไม่มีหมายเลขรุ่น ให้เทียบโมเดลโครงลวดแทน: ปุ่มและพอร์ตไม่เหมือนกัน ลากเครื่องเพื่อหมุนดูได้เลย
 Power the player off first, then hold DOWN before the cable goes in, and keep holding.
 = ปิดเครื่องก่อน แล้วกด DOWN ค้างไว้ตั้งแต่ก่อนเสียบสาย และกดค้างไว้ต่อ
 Hold POWER while you plug the cable in, and keep holding for about 4 seconds.
