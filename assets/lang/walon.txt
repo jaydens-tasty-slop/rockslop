@@ -55,14 +55,6 @@ ENGAGE
 = ENGADJÎ
 CLICK TO ENGAGE
 = CLITCHÎ PO ENGADJÎ
-RESET
-= RESET
-HEADPHONE
-= ACOUTEYES
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = DISTINDE
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Il a Rockbox dvins, don ç' n' est nén do firmware d' oridjine.
 Flash it only if you're sure it came from a {0}.
 = Ni flashîz-le ki si vos estoz seur k' il vént d' on {0}.
-also {0}
-= ossi {0}
 FLASH ANYWAY
 = FLASHER TOT PARÈY
 UNKNOWN PLAYER

@@ -25,6 +25,10 @@ pub const CPUID: u32 = 0x410F_C241;
 /// P25Q16H (docs/hardware.md); RDID bytes 85 60 15
 pub const JEDEC: [u8; 3] = [0x85, 0x60, 0x15];
 pub const CHARGE_LIMIT_MV: u32 = 4180;
+/// The SL6801's boot ROM in download mode answers with this serial.
+pub const SERIAL_SL6801: &str = "20201111000001";
+/// Its boot ROM, at the bottom of the address space.
+pub const BOOT_ROM: (u32, u32) = (0, 0x5c000);
 /// The SL6806's boot ROM (YP4, M7, D30) answers as 301a:2800 too, with
 /// this serial. Its WRITERAM writes flash, so nothing here may run on it.
 pub const SERIAL_SL6806: &str = "20220320000001";

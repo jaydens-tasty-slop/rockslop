@@ -55,14 +55,6 @@ ENGAGE
 = تفعيل
 CLICK TO ENGAGE
 = انقر للتفعيل
-RESET
-= RESET
-HEADPHONE
-= سماعة
-VOL
-= الصوت
-POWER
-= الطاقة
 POWER OFF
 = أطفئ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = يحتوي على Rockbox، فهو ليس برنامجًا أصليًا.
 Flash it only if you're sure it came from a {0}.
 = اكتبه على المشغل فقط إذا كنت متأكدًا من أنه جاء من {0}.
-also {0}
-= أيضًا {0}
 FLASH ANYWAY
 = اكتبه على أي حال
 UNKNOWN PLAYER

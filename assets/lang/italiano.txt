@@ -55,14 +55,6 @@ ENGAGE
 = INNESCA
 CLICK TO ENGAGE
 = CLICCA PER INNESCARE
-RESET
-= RESET
-HEADPHONE
-= CUFFIE
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = SPEGNI
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Contiene Rockbox, quindi non è un firmware originale.
 Flash it only if you're sure it came from a {0}.
 = Flashalo solo se sei sicuro che provenga da un {0}.
-also {0}
-= anche {0}
 FLASH ANYWAY
 = FLASHA COMUNQUE
 UNKNOWN PLAYER

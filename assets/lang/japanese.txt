@@ -55,14 +55,6 @@ ENGAGE
 = 起動
 CLICK TO ENGAGE
 = クリックで起動
-RESET
-= RESET
-HEADPHONE
-= ヘッドホン
-VOL
-= 音量
-POWER
-= 電源
 POWER OFF
 = 電源オフ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox が入っているので、標準ファームウェアではありません。
 Flash it only if you're sure it came from a {0}.
 = {0} のものだと確信できる場合にだけ書き込んでください。
-also {0}
-= {0} も対象
 FLASH ANYWAY
 = それでも書き込む
 UNKNOWN PLAYER

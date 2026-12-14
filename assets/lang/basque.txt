@@ -55,14 +55,6 @@ ENGAGE
 = AKTIBATU
 CLICK TO ENGAGE
 = KLIK AKTIBATZEKO
-RESET
-= RESET
-HEADPHONE
-= AURIK.
-VOL
-= BOL
-POWER
-= POWER
 POWER OFF
 = ITZALI
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox du barruan, beraz ez da firmware jatorrizkoa.
 Flash it only if you're sure it came from a {0}.
 = Flashatu soilik {0} batetik datorrela ziur bazaude.
-also {0}
-= baita {0}
 FLASH ANYWAY
 = FLASHATU HALA ERE
 UNKNOWN PLAYER

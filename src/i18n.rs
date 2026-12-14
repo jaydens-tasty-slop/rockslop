@@ -527,7 +527,7 @@ mod tests {
     #[test]
     fn source_strings_are_keys() {
         let keys: std::collections::HashSet<&str> = keys().into_iter().collect();
-        let srcs = [include_str!("app.rs"), include_str!("clippy.rs"), include_str!("ui.rs"), include_str!("credits.rs"), include_str!("main.rs"), include_str!("picker.rs"), include_str!("nowplaying.rs"), include_str!("waiver.rs")];
+        let srcs = [include_str!("app.rs"), include_str!("app/quiz.rs"), include_str!("clippy.rs"), include_str!("ui.rs"), include_str!("credits.rs"), include_str!("main.rs"), include_str!("picker.rs"), include_str!("nowplaying.rs"), include_str!("waiver.rs")];
         let mut missing = Vec::new();
         for src in srcs {
             for pat in ["tr(", "tf("] {
@@ -551,6 +551,8 @@ mod tests {
         for (head, body) in rockslop::consent::CLAUSES {
             missing.extend([head, body].into_iter().filter(|s| !keys.contains(s)).map(String::from));
         }
+        // and so is the quiz
+        missing.extend(rockslop::quiz::strings().into_iter().filter(|s| !keys.contains(s)).map(String::from));
         for s in [rockslop::consent::STATEMENT, rockslop::device::ts17::HELP, rockslop::device::ts17::HELP_TS28] {
             if !keys.contains(s) {
                 missing.push(s.into());

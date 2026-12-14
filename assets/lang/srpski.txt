@@ -55,14 +55,6 @@ ENGAGE
 = ПОКРЕНИ
 CLICK TO ENGAGE
 = КЛИК: ПОКРЕНИ
-RESET
-= RESET
-HEADPHONE
-= СЛУШАЛИЦЕ
-VOL
-= ЈАЧИНА
-POWER
-= НАПАЈАЊЕ
 POWER OFF
 = ИСКЉУЧИ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Садржи Rockbox, па није фабрички фирмвер.
 Flash it only if you're sure it came from a {0}.
 = Флешуј га само ако си сигуран да потиче са {0}.
-also {0}
-= такође {0}
 FLASH ANYWAY
 = ФЛЕШУЈ ИПАК
 UNKNOWN PLAYER

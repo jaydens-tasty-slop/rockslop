@@ -55,14 +55,6 @@ ENGAGE
 = AKTIVOI
 CLICK TO ENGAGE
 = KLIKKAA: AKTIVOI
-RESET
-= RESET
-HEADPHONE
-= KUULOKKEET
-VOL
-= VOL
-POWER
-= VIRTA
 POWER OFF
 = VIRTA POIS
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Siinä on Rockbox, joten se ei ole tehdasfirmware.
 Flash it only if you're sure it came from a {0}.
 = Flashaa se vain, jos olet varma, että se on peräisin laitteesta {0}.
-also {0}
-= myös {0}
 FLASH ANYWAY
 = FLASHAA SILTI
 UNKNOWN PLAYER

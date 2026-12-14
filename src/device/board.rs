@@ -88,6 +88,19 @@ impl Board {
         }
     }
 
+    /// The brand it's sold under, as shown beside its name (None for a
+    /// player sold without one).
+    pub const fn brand(self) -> Option<&'static str> {
+        match self {
+            Board::Ts17 => Some("Tengsen / CONODO"),
+            Board::Ts28 => Some("CONODO"),
+            Board::M7 => Some("AGPTEK M7"),
+            Board::D30 => Some("NVPONE A30"),
+            Board::Yp3A => Some("ZYZY"),
+            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp4 => None,
+        }
+    }
+
     pub fn kind(self) -> Kind {
         match self {
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => Kind::Yp3,

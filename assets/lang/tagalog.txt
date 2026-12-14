@@ -55,14 +55,6 @@ ENGAGE
 = SIMULAN
 CLICK TO ENGAGE
 = I-CLICK PARA SIMULAN
-RESET
-= RESET
-HEADPHONE
-= HEADPHONE
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = PATAYIN
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = May Rockbox ito, kaya hindi ito stock firmware.
 Flash it only if you're sure it came from a {0}.
 = I-flash lang ito kung sigurado kang galing ito sa isang {0}.
-also {0}
-= pati na rin ang {0}
 FLASH ANYWAY
 = I-FLASH PA RIN
 UNKNOWN PLAYER

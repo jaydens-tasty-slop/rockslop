@@ -1,0 +1,394 @@
+//! Triage: what rockslop can find out about a player it doesn't support
+//! yet, packed into one archive the user attaches to an issue on the
+//! Rockbox port's GitHub. Passive and read-only: the USB ids and strings,
+//! the quiz's answers, and, in download mode for a chip rockslop reads,
+//! the whole flash (read as a backup is) and the boot ROM where a read path
+//! reaches it. Nothing is written to the player.
+//!
+//! The archive is a zip (stored, not compressed): GitHub takes .zip, .gz
+//! and .tgz attachments, not .tar.xz. A `triage.json` manifest comes first.
+
+use crate::device::board::Board;
+use crate::device::usb::{self, Plugged};
+use crate::device::{backup, ts17, yp3, Kind};
+use crate::err;
+use crate::pkg::{hex, sha256};
+use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+
+/// What triage can't read yet, for the archive's to-do list.
+pub const NO_FLASH: &str = "flash: not read (rockslop reads it in download mode, for a chip it knows)";
+pub const NO_BOOT_ROM: &str = "boot ROM: no read path in rockslop for this chip yet";
+pub const LATER: &str = "helper payloads (PMU registers, GPIO, ADC, LCD id) and the active tests (buttons, screen, backlight, tone): each port's later work";
+
+/// A chip rockslop knows, by the player it first came in.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Family {
+    Sl6801,
+    Sl6806,
+    Lark,
+}
+
+impl Family {
+    pub fn chip(self) -> &'static str {
+        match self {
+            Family::Sl6801 => "SL6801",
+            Family::Sl6806 => "SL6806",
+            Family::Lark => "Actions Lark",
+        }
+    }
+
+    /// The supported family with this chip.
+    pub fn kind(self) -> Kind {
+        match self {
+            Family::Sl6801 => Kind::Yp3,
+            Family::Sl6806 => Kind::Yp4,
+            Family::Lark => Kind::Ts17,
+        }
+    }
+
+    pub fn of(kind: Kind) -> Family {
+        match kind {
+            Kind::Yp3 => Family::Sl6801,
+            Kind::Yp4 => Family::Sl6806,
+            Kind::Ts17 => Family::Lark,
+        }
+    }
+}
+
+/// What a USB device is, by its ids.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Class {
+    /// a chip rockslop knows, in its stock firmware or in download mode
+    /// (`rom`); an Actions stock firmware is taken for a Lark (the TS17's)
+    Known { family: Family, rom: bool },
+    /// an Actions chip that isn't a Lark, or whose id couldn't be read
+    Actions,
+    /// running our Rockbox already
+    Rockbox(Board),
+    Unknown,
+}
+
+impl Class {
+    pub fn of(p: &Plugged) -> Class {
+        let known = |family, rom| Class::Known { family, rom };
+        match (p.vid, p.pid, p.serial.as_deref()) {
+            (yp3::VID, yp3::PID_STOCK, _) => known(Family::Sl6801, false),
+            (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6801)) => known(Family::Sl6801, true),
+            (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6806)) => known(Family::Sl6806, true),
+            (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6806_STOCK)) => known(Family::Sl6806, false),
+            (ts17::VID, ts17::PID_STOCK, _) => known(Family::Lark, false),
+            (ts17::VID, ts17::PID_ADFU, _) if p.chip == Some(ts17::CHIP) => known(Family::Lark, true),
+            (ts17::VID, _, _) => Class::Actions,
+            (0x1209, yp3::PID_ROCKBOX, _) => Class::Rockbox(Board::Yp3),
+            (0x1209, ts17::PID_ROCKBOX, _) => Class::Rockbox(Board::Ts17),
+            (0x1209, ts17::PID_ROCKBOX_TS28, _) => Class::Rockbox(Board::Ts28),
+            _ => Class::Unknown,
+        }
+    }
+
+    pub fn family(self) -> Option<Family> {
+        match self {
+            Class::Known { family, .. } => Some(family),
+            _ => None,
+        }
+    }
+
+    /// The family whose flash rockslop can read from here: a known chip in
+    /// download mode.
+    pub fn readable(self) -> Option<Kind> {
+        match self {
+            Class::Known { family, rom: true } => Some(family.kind()),
+            _ => None,
+        }
+    }
+
+    /// For the manifest and the CLI.
+    pub fn label(self, p: &Plugged) -> String {
+        let mode = |rom| if rom { "download mode" } else { "stock firmware" };
+        match self {
+            Class::Known { family: Family::Lark, rom: false } => "Actions stock firmware (probably a Lark, the TS17's chip)".into(),
+            Class::Known { family, rom } => format!("{} {}", family.chip(), mode(rom)),
+            Class::Actions => match p.chip {
+                Some(c) => format!("an Actions chip (0x{c:04x}), not a Lark"),
+                None => "an Actions chip".into(),
+            },
+            Class::Rockbox(b) => format!("running Rockbox ({})", b.name()),
+            Class::Unknown => "unknown".into(),
+        }
+    }
+}
+
+/// The device the unknown path is about: one that turned up since `base`
+/// (a chip rockslop knows first), else one of ours already plugged in.
+pub fn pick<'a>(base: &[Plugged], now: &'a [Plugged]) -> Option<&'a Plugged> {
+    let new: Vec<&Plugged> = now.iter().filter(|p| !base.iter().any(|b| (b.at, b.vid, b.pid) == (p.at, p.vid, p.pid))).collect();
+    let ours = |p: &&Plugged| Class::of(p) != Class::Unknown;
+    new.iter().copied().find(ours).or(new.first().copied()).or_else(|| now.iter().find(|p| usb::ours(p.vid) && ours(p)))
+}
+
+/// How a family's download mode shows on the bus (what's linked on the
+/// payload screen, say): the backend looks the device up again.
+pub fn in_download_mode(kind: Kind) -> Plugged {
+    let (vid, pid, serial, chip) = match kind {
+        Kind::Yp3 => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6801), None),
+        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6806), None),
+        Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, None, Some(ts17::CHIP)),
+    };
+    Plugged { vid, pid, serial: serial.map(str::to_string), chip, ..Default::default() }
+}
+
+/// The finished archive: where it is, and the issue to attach it to.
+#[derive(Clone, Debug)]
+pub struct Report {
+    pub path: PathBuf,
+    pub title: String,
+    pub body: String,
+}
+
+impl Report {
+    /// A new issue on GitHub, filled in.
+    pub fn url(&self) -> String {
+        crate::issue_url(&self.title, &self.body)
+    }
+}
+
+/// What triage found, building up.
+pub struct Archive {
+    usb: Plugged,
+    class: Class,
+    answers: Vec<(String, String)>,
+    stamp: String,
+    facts: Vec<(String, String)>,
+    files: Vec<(String, Vec<u8>, String)>,
+    todo: Vec<String>,
+}
+
+impl Archive {
+    /// `answers`: the quiz's questions and answers so far.
+    pub fn new(usb: &Plugged, answers: &[(String, String)]) -> Archive {
+        Archive {
+            usb: usb.clone(),
+            class: Class::of(usb),
+            answers: answers.to_vec(),
+            stamp: backup::stamp_now(),
+            facts: Vec::new(),
+            files: Vec::new(),
+            todo: Vec::new(),
+        }
+    }
+
+    pub fn class(&self) -> Class {
+        self.class
+    }
+
+    /// Something read from the player ("CPU", "CORTEX-M4 ...").
+    pub fn fact(&mut self, key: &str, val: impl Into<String>) {
+        self.facts.push((key.to_string(), val.into()));
+    }
+
+    /// A file for the archive; `what` says what it is.
+    pub fn add(&mut self, name: &str, data: Vec<u8>, what: &str) {
+        self.files.push((name.to_string(), data, what.to_string()));
+    }
+
+    /// Something triage can't read yet.
+    pub fn todo(&mut self, s: &str) {
+        self.todo.push(s.to_string());
+    }
+
+    pub fn name(&self) -> String {
+        let f = self.class.family().map_or("unknown", |f| match f {
+            Family::Sl6801 => "sl6801",
+            Family::Sl6806 => "sl6806",
+            Family::Lark => "lark",
+        });
+        format!("triage-{f}-{}.zip", self.stamp)
+    }
+
+    pub fn manifest(&self) -> Value {
+        let u = &self.usb;
+        json!({
+            "triage": 1,
+            "rockslop": crate::VERSION,
+            "os": format!("{} {}", std::env::consts::OS, std::env::consts::ARCH),
+            "time": format!("{} UTC", self.stamp),
+            "usb": {
+                "id": u.id(),
+                "serial": u.serial,
+                "manufacturer": u.maker,
+                "product": u.product,
+                "chip": u.chip.map(|c| format!("0x{c:04x}")),
+                "class": self.class.label(u),
+            },
+            "family": self.class.family().map(Family::chip),
+            "quiz": self.answers.iter().map(|(q, a)| json!({ "q": q, "a": a })).collect::<Vec<_>>(),
+            "facts": self.facts.iter().map(|(k, v)| json!({ "key": k, "value": v })).collect::<Vec<_>>(),
+            "files": self.files.iter().map(|(n, d, w)| json!({ "name": n, "size": d.len(), "sha256": hex(&sha256(d)), "what": w })).collect::<Vec<_>>(),
+            "todo": self.todo,
+        })
+    }
+
+    pub fn zip(&self) -> Vec<u8> {
+        let man = serde_json::to_vec_pretty(&self.manifest()).unwrap_or_default();
+        let mut entries: Vec<(&str, &[u8])> = vec![("triage.json", &man)];
+        entries.extend(self.files.iter().map(|(n, d, _)| (n.as_str(), d.as_slice())));
+        zip(&entries, &self.stamp)
+    }
+
+    /// Saved in `dir` (the backups' folder, or a scratch one for the demo).
+    pub fn save(&self, dir: &Path) -> Result<Report, String> {
+        let path = dir.join(self.name());
+        std::fs::create_dir_all(dir)
+            .and_then(|_| std::fs::write(&path, self.zip()))
+            .map_err(|e| err!(E430, "could not save the triage archive {}: {e}", path.display()))?;
+        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path) })
+    }
+
+    fn title(&self) -> String {
+        let what = self.class.family().map_or("an unknown player".to_string(), |f| format!("a new {} player", f.chip()));
+        format!("Triage: {what} ({})", self.usb.id())
+    }
+
+    /// The issue's text: short, as a link carries it.
+    fn body(&self, path: &Path) -> String {
+        let u = &self.usb;
+        let mut s = format!("Triage from rockslop {} ({} {}, {} UTC)\n\n", crate::VERSION, std::env::consts::OS, std::env::consts::ARCH, self.stamp);
+        s += &format!("- USB: {}\n", u.describe());
+        s += &format!("- What: {}\n", self.class.label(u));
+        for (q, a) in &self.answers {
+            s += &format!("- {q} {a}\n");
+        }
+        for (k, v) in &self.facts {
+            s += &format!("- {k}: {v}\n");
+        }
+        for (n, d, _) in &self.files {
+            s += &format!("- {n}: {} bytes, sha256 {}\n", d.len(), &hex(&sha256(d))[..16]);
+        }
+        let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let dir = path.parent().map(|d| d.display().to_string()).unwrap_or_default();
+        s += &format!("\nPlease attach {file} (rockslop saved it in {dir}).\n");
+        s += "Add photos of the front, the back and every edge, and say where you bought it and what it was sold as.\n";
+        s
+    }
+}
+
+/// MS-DOS date and time from a `stamp_now` stamp (20261213-221500).
+fn dos_time(stamp: &str) -> (u16, u16) {
+    let n = |a: usize, b: usize| stamp.get(a..b).and_then(|s| s.parse::<u16>().ok()).unwrap_or(0);
+    let (y, mo, d, h, mi, s) = (n(0, 4).max(1980), n(4, 6).max(1), n(6, 8).max(1), n(9, 11), n(11, 13), n(13, 15));
+    ((h << 11) | (mi << 5) | (s / 2), ((y - 1980) << 9) | (mo << 5) | d)
+}
+
+/// A zip of `files`, stored (no compression): any unzip opens it.
+pub fn zip(files: &[(&str, &[u8])], stamp: &str) -> Vec<u8> {
+    let (time, date) = dos_time(stamp);
+    let mut out = Vec::new();
+    let mut central = Vec::new();
+    let le16 = |v: &mut Vec<u8>, x: u16| v.extend_from_slice(&x.to_le_bytes());
+    let le32 = |v: &mut Vec<u8>, x: u32| v.extend_from_slice(&x.to_le_bytes());
+    for (name, data) in files {
+        let (crc, len, at) = (crc32fast::hash(data), data.len() as u32, out.len() as u32);
+        // local header: signature, version 2.0, UTF-8 names, stored
+        le32(&mut out, 0x0403_4b50);
+        for x in [20, 0x0800, 0, time, date] {
+            le16(&mut out, x);
+        }
+        for x in [crc, len, len] {
+            le32(&mut out, x);
+        }
+        le16(&mut out, name.len() as u16);
+        le16(&mut out, 0);
+        out.extend_from_slice(name.as_bytes());
+        out.extend_from_slice(data);
+        // its central directory entry
+        le32(&mut central, 0x0201_4b50);
+        for x in [20, 20, 0x0800, 0, time, date] {
+            le16(&mut central, x);
+        }
+        for x in [crc, len, len] {
+            le32(&mut central, x);
+        }
+        for x in [name.len() as u16, 0, 0, 0, 0] {
+            le16(&mut central, x);
+        }
+        le32(&mut central, 0);
+        le32(&mut central, at);
+        central.extend_from_slice(name.as_bytes());
+    }
+    let (cd_at, cd_len) = (out.len() as u32, central.len() as u32);
+    out.extend_from_slice(&central);
+    le32(&mut out, 0x0605_4b50);
+    for x in [0, 0, files.len() as u16, files.len() as u16] {
+        le16(&mut out, x);
+    }
+    le32(&mut out, cd_len);
+    le32(&mut out, cd_at);
+    le16(&mut out, 0);
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dev(vid: u16, pid: u16, serial: Option<&str>) -> Plugged {
+        Plugged { at: (1, pid as u8), vid, pid, serial: serial.map(str::to_string), ..Default::default() }
+    }
+
+    #[test]
+    fn classes() {
+        let k = |family, rom| Class::Known { family, rom };
+        assert_eq!(Class::of(&dev(0x301a, 0x2801, None)), k(Family::Sl6801, false));
+        assert_eq!(Class::of(&dev(0x301a, 0x2800, Some("20201111000001"))), k(Family::Sl6801, true));
+        assert_eq!(Class::of(&dev(0x301a, 0x2800, Some("20220320000001"))), k(Family::Sl6806, true));
+        assert_eq!(Class::of(&dev(0x301a, 0x2800, Some("20221008000002"))), k(Family::Sl6806, false));
+        assert_eq!(Class::of(&dev(0x301a, 0x2800, Some("12345"))), Class::Unknown, "a serial rockslop doesn't know");
+        assert_eq!(Class::of(&dev(0x10d6, 0xb00b, None)), k(Family::Lark, false));
+        let mut adfu = dev(0x10d6, 0x10d6, None);
+        assert_eq!(Class::of(&adfu), Class::Actions, "no chip id read: an Actions chip");
+        adfu.chip = Some(0x2351);
+        assert_eq!(Class::of(&adfu), k(Family::Lark, true));
+        assert_eq!(Class::of(&adfu).readable(), Some(Kind::Ts17));
+        assert_eq!(Class::of(&dev(0x1209, 0x0003, None)), Class::Rockbox(Board::Ts28));
+        assert_eq!(Class::of(&dev(0x046d, 0xc52b, None)), Class::Unknown);
+        for kind in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
+            assert_eq!(Class::of(&in_download_mode(kind)), Class::Known { family: Family::of(kind), rom: true });
+        }
+    }
+
+    #[test]
+    fn picks_what_turned_up() {
+        let mouse = dev(0x046d, 0xc52b, None);
+        let player = dev(0x301a, 0x2801, None);
+        let phone = dev(0x18d1, 0x4ee1, None);
+        assert!(pick(&[mouse.clone()], &[mouse.clone()]).is_none());
+        assert_eq!(pick(&[mouse.clone()], &[mouse.clone(), phone.clone()]), Some(&phone));
+        assert_eq!(pick(&[mouse.clone()], &[mouse.clone(), phone.clone(), player.clone()]), Some(&player), "a known chip first");
+        assert_eq!(pick(&[mouse.clone(), player.clone()], &[mouse.clone(), player.clone()]), Some(&player), "one of ours, plugged in already");
+    }
+
+    #[test]
+    fn archive_and_issue() {
+        let mut a = Archive::new(&dev(0x301a, 0x2800, Some("20201111000001")), &[("Does it have a touchscreen?".into(), "NO".into())]);
+        a.fact("CPU", "CORTEX-M4");
+        a.add("flash.bin", vec![0xff; 2 << 20], "the whole SPI NOR");
+        let z = a.zip();
+        // two entries, the manifest first, and the end record says so
+        assert_eq!(&z[..4], &[0x50, 0x4b, 3, 4]);
+        assert_eq!(&z[30..41], b"triage.json");
+        let end = &z[z.len() - 22..];
+        assert_eq!(&end[..4], &[0x50, 0x4b, 5, 6]);
+        assert_eq!(u16::from_le_bytes([end[10], end[11]]), 2);
+        let man = a.manifest();
+        assert_eq!(man["family"], "SL6801");
+        assert_eq!(man["files"][0]["size"], 2 << 20);
+        let dir = std::env::temp_dir().join(format!("rockslop-triage-test-{}", std::process::id()));
+        let r = a.save(&dir).unwrap();
+        assert!(r.path.exists() && r.title.contains("SL6801"));
+        let url = r.url();
+        assert!(url.len() < 6500 && url.contains("attach"), "{}", url.len());
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(dos_time("20261213-221530"), ((22 << 11) | (15 << 5) | 15, (46 << 9) | (12 << 5) | 13));
+    }
+}

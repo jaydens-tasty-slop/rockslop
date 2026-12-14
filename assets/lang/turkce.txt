@@ -55,14 +55,6 @@ ENGAGE
 = BAŞLAT
 CLICK TO ENGAGE
 = BAŞLATMAK İÇİN TIKLA
-RESET
-= RESET
-HEADPHONE
-= KULAKLIK
-VOL
-= SES+-
-POWER
-= GÜÇ
 POWER OFF
 = KAPAT
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = İçinde Rockbox var, yani orijinal firmware değil.
 Flash it only if you're sure it came from a {0}.
 = Yalnızca bir {0} cihazından geldiğinden eminsen flashla.
-also {0}
-= ayrıca {0}
 FLASH ANYWAY
 = YİNE DE FLASHLA
 UNKNOWN PLAYER

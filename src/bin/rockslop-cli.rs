@@ -20,6 +20,12 @@
 //!                                              here, else on Rockbox's card)
 //!   rockslop-cli backups [PLAYER]              list firmware backups
 //!   rockslop-cli card                          where Rockbox's USB disk is mounted
+//!   rockslop-cli quiz                          which player is mine? a few
+//!                                              questions about how it looks
+//!   rockslop-cli triage                        a player rockslop doesn't know:
+//!                                              wait for it on USB, read what
+//!                                              can be read (writing nothing),
+//!                                              and save it for a bug report
 //!
 //! PLAYER is yp3, ts17, ts28, yp4, m7 or d30; a model's name (yp3-s,
 //! yp3-a) works too. The YP4, M7 and D30 can't report their battery in
@@ -57,6 +63,8 @@ use rockslop::device::sdcard::{self, Look};
 use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, Kind, Lvl, Mode, Phase};
 use rockslop::err;
 use rockslop::pkg::Package;
+use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
+use rockslop::triage::{self, Class};
 use std::io::{IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -78,7 +86,7 @@ fn usage() -> ExitCode {
         "usage: rockslop-cli status | check PACKAGE | probe PLAYER | flash PACKAGE |\n       \
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
-         restore PLAYER [IMAGE] | backups [PLAYER] | card\n\
+         restore PLAYER [IMAGE] | backups [PLAYER] | card | quiz | triage\n\
          options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --vanilla|--enhanced  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
@@ -149,7 +157,7 @@ fn main() -> ExitCode {
         }
     }
     // the log, for the commands that talk to a player or check a package
-    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "check" | "fetch")) {
+    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
     }
     let r = match args.first().map(String::as_str) {
@@ -196,6 +204,8 @@ fn main() -> ExitCode {
             backups(kind_arg(args.get(1)));
             Ok(())
         }
+        Some("quiz") if args.len() == 1 => quiz(&o),
+        Some("triage") if args.len() == 1 => triage(&o, Vec::new()),
         _ => return usage(),
     };
     match r {
@@ -211,6 +221,131 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// Which player is it? The quiz's questions, answered at the terminal;
+/// then what it is, what to check it against, and its page. A player the
+/// questions don't find goes on to the triage.
+fn quiz(o: &Opts) -> Result<(), String> {
+    let mut answers = Vec::new();
+    let mut q = 0;
+    let found = loop {
+        let qq = &QUESTIONS[q];
+        println!();
+        println!("{}  ({})", qq.ask, qq.hint);
+        for (k, a) in qq.answers.iter().enumerate() {
+            let hint = if a.hint.is_empty() { String::new() } else { format!("  ({})", a.hint) };
+            println!("  {}) {}{hint}", k + 1, a.label);
+        }
+        println!("  ?) NOT SURE");
+        let s = ask("> ")?;
+        let s = s.trim();
+        let pick = s.parse::<usize>().ok().filter(|n| (1..=qq.answers.len()).contains(n)).map(|n| n - 1);
+        let pick = pick.or_else(|| qq.answers.iter().position(|a| a.label.eq_ignore_ascii_case(s)));
+        let next = match pick {
+            Some(k) => qq.answers[k].next,
+            None if s == "?" || s.eq_ignore_ascii_case("not sure") => Next::Unknown,
+            None => {
+                println!("  (1 to {}, or ?)", qq.answers.len());
+                continue;
+            }
+        };
+        answers.push(said(q, pick));
+        match next {
+            Next::Ask(n) => q = n,
+            Next::Is(l) => break Some(l),
+            Next::Unknown => break None,
+        }
+    };
+    println!();
+    let Some(l) = found else {
+        println!("The questions don't tell which player it is. rockslop can look at it on USB: it only reads.");
+        confirm(o, "Look for it on USB now")?;
+        return triage(o, answers);
+    };
+    match l.brand {
+        Some(b) => println!("It looks like the {} ({b}).", l.name),
+        None => println!("It looks like the {}.", l.name),
+    }
+    println!("Check yours:");
+    for line in l.looks {
+        println!("  [ ] {line}");
+    }
+    println!("Not sure? {} shows photos of the {} to compare with yours.", l.page(), l.name);
+    println!();
+    // a release with a build for it (the demo has them all)
+    let rels = if o.demo { None } else { Some(rockslop::releases::list()) };
+    let released = |t: &str| match &rels {
+        Some(Ok(list)) => Flavour::ALL.iter().any(|&f| list.for_target(t, f).next().is_some()),
+        _ => true,
+    };
+    match l.verdict(released) {
+        Verdict::Install(b) => {
+            println!("Rockbox runs on the {}: rockslop-cli flash {}", l.name, b.id());
+            if let Some(Err(e)) = &rels {
+                println!("(the releases couldn't be checked: {e})");
+            }
+        }
+        Verdict::Soon(_) => println!("Sorry: there's no Rockbox for the {} yet. Come back soon.", l.name),
+        Verdict::Rejected => println!("Sorry: the {}'s chip can't run Rockbox.", l.name),
+        Verdict::Unknown => {
+            println!("Nobody knows what's inside the {} yet: rockslop can find out, and it only reads.", l.name);
+            confirm(o, "Look for it on USB now")?;
+            return triage(o, answers);
+        }
+    }
+    if matches!(l.what, What::Board(_) | What::Rejected) {
+        println!("Not it? rockslop-cli triage looks at it on USB.");
+    }
+    Ok(())
+}
+
+/// Triage: wait for a player to turn up on USB (or one of the chips
+/// rockslop knows, plugged in already), say what it is, and read what can
+/// be read without writing to it, into an archive for a bug report.
+fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
+    let mut h = hub(o);
+    h.send(Cmd::Survey(true));
+    println!("Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
+    let t0 = Instant::now();
+    let (mut base, mut found, mut hinted) = (None, None, false);
+    while found.is_none() {
+        for e in h.poll() {
+            if let Event::Bus(all) = e {
+                let b = base.get_or_insert_with(|| all.clone());
+                found = triage::pick(b, &all).cloned();
+            }
+        }
+        if !hinted && t0.elapsed() > Duration::from_secs(20) {
+            println!("Nothing new yet. Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
+            hinted = true;
+        }
+        if t0.elapsed() > o.wait {
+            return Err(err!(E809, "nothing new turned up on USB in {} s", o.wait.as_secs()));
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    let p = found.unwrap();
+    let class = Class::of(&p);
+    println!("found    {}", p.describe());
+    println!("what     {}", class.label(&p));
+    match class {
+        Class::Known { family, rom } => {
+            println!("This player uses the same chip as the {}. We don't support it yet, but we can learn it.", family.kind().name());
+            if !rom {
+                println!("In download mode, triage reads its flash too: the {}'s steps may work on it.", family.kind().name());
+            }
+        }
+        Class::Actions => println!("This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it."),
+        Class::Rockbox(b) => {
+            println!("This player runs rockslop's Rockbox already: it's a {}. rockslop-cli flash {} updates it.", b.name(), b.id());
+            return Ok(());
+        }
+        Class::Unknown => println!("rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look."),
+    }
+    confirm(o, "Triage it (it only reads)")?;
+    h.send(Cmd::Triage { usb: p, answers });
+    run(&mut h, true, None)
 }
 
 fn hub(o: &Opts) -> Hub {
@@ -288,7 +423,8 @@ fn ask(prompt: &str) -> Result<String, String> {
     print!("{prompt}");
     let _ = std::io::stdout().flush();
     let mut s = String::new();
-    std::io::stdin().read_line(&mut s).map_err(|e| err!(E803, "{e}"))?;
+    let read = std::io::stdin().read_line(&mut s).map_err(|e| e.to_string());
+    read.and_then(|n| if n == 0 { Err("the input ended".to_string()) } else { Ok(()) }).map_err(|e| err!(E803, "{e}"))?;
     Ok(s)
 }
 
@@ -773,6 +909,13 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     println!();
                 }
                 Event::Ready if !job => return Ok(()),
+                Event::Triaged(r) => {
+                    bar.done();
+                    println!("archive  {}", r.path.display());
+                    println!("Attach it to a new issue, with photos of the front, the back and every edge:");
+                    println!("  {}", r.url());
+                    return Ok(());
+                }
                 Event::Done(out) => {
                     bar.done();
                     if let Some(b) = out.backup {

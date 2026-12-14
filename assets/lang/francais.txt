@@ -55,14 +55,6 @@ ENGAGE
 = ENGAGER
 CLICK TO ENGAGE
 = CLIQUER POUR ENGAGER
-RESET
-= RESET
-HEADPHONE
-= CASQUE
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = ÉTEINDRE
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Il contient Rockbox, ce n'est donc pas un firmware d'origine.
 Flash it only if you're sure it came from a {0}.
 = Ne le flashez que si vous êtes sûr qu'il vient d'un {0}.
-also {0}
-= aussi {0}
 FLASH ANYWAY
 = FLASHER QUAND MÊME
 UNKNOWN PLAYER

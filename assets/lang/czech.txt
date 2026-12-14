@@ -55,14 +55,6 @@ ENGAGE
 = SPUSTIT
 CLICK TO ENGAGE
 = KLIKNI: SPUSTIT
-RESET
-= RESET
-HEADPHONE
-= SLUCHÁTKA
-VOL
-= HLAS
-POWER
-= NAPÁJENÍ
 POWER OFF
 = VYPNOUT
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Obsahuje Rockbox, takže to není originální firmware.
 Flash it only if you're sure it came from a {0}.
 = Nahraj ho jen tehdy, když jsi si jistý, že pochází z {0}.
-also {0}
-= také {0}
 FLASH ANYWAY
 = PŘESTO NAHRÁT
 UNKNOWN PLAYER

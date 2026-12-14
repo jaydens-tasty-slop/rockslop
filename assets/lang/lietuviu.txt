@@ -55,14 +55,6 @@ ENGAGE
 = AKTYVUOTI
 CLICK TO ENGAGE
 = SPAUSK AKTYVUOTI
-RESET
-= RESET
-HEADPHONE
-= AUSINĖS
-VOL
-= GARS.
-POWER
-= MAITINIMAS
 POWER OFF
 = IŠJUNK
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Jame yra Rockbox, todėl tai ne gamyklinis firmware.
 Flash it only if you're sure it came from a {0}.
 = Įrašyk jį tik jei tikrai žinai, kad jis iš {0}.
-also {0}
-= taip pat {0}
 FLASH ANYWAY
 = ĮRAŠYTI VIS TIEK
 UNKNOWN PLAYER

@@ -190,6 +190,8 @@ rockslop-cli sync   PACKAGE | yp3|ts17|ts28 [VERSION]  # only the card, when the
 rockslop-cli restore yp3|ts17|ts28 [IMAGE]   # default: a stock backup here, or on Rockbox's card
 rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted
+rockslop-cli quiz                # which player is mine? a few questions about how it looks
+rockslop-cli triage              # a player rockslop doesn't know: read it (writing nothing) for a bug report
     --yes  (don't ask)  --wait SECS  (default 300)  --demo
     --no-backsies  (sign the first flash's waiver without typing it)
 ```

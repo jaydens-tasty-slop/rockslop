@@ -55,14 +55,6 @@ ENGAGE
 = הפעל
 CLICK TO ENGAGE
 = לחץ להפעלה
-RESET
-= RESET
-HEADPHONE
-= אוזניות
-VOL
-= עוצמה
-POWER
-= POWER
 POWER OFF
 = כבה
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = יש בה Rockbox, ולכן היא לא קושחה מקורית.
 Flash it only if you're sure it came from a {0}.
 = צרוב אותה רק אם אתה בטוח שהיא מגיעה מ-{0}.
-also {0}
-= גם {0}
 FLASH ANYWAY
 = צרוב בכל זאת
 UNKNOWN PLAYER

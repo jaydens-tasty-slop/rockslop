@@ -148,6 +148,18 @@ async fn run(args: Vec<String>) {
         sim.board = arg(&args, "--board").map(|b| rockslop::device::board::Board::from_id(&b).into_iter().collect());
         sim.odd_record = arg(&args, "--board").as_deref() == Some("unknown");
         sim.card_fs = arg(&args, "--card-fs");
+        // --found VID:PID[:SERIAL]: the device that turns up on the
+        // unknown-player path (else a different one each time)
+        if let Some(p) = arg(&args, "--found").and_then(|f| {
+            let mut it = f.split(':');
+            let (vid, pid) = (u16::from_str_radix(it.next()?, 16).ok()?, u16::from_str_radix(it.next()?, 16).ok()?);
+            let serial = it.next().map(str::to_string);
+            // an Actions download mode answers with the Lark's chip id
+            let chip = ((vid, pid) == (0x10d6, 0x10d6)).then_some(rockslop::device::ts17::CHIP);
+            Some(rockslop::device::usb::Plugged { at: (1, 9), vid, pid, serial, chip, ..Default::default() })
+        }) {
+            sim.found = vec![p];
+        }
         Hub::start(Box::new(sim))
     } else {
         Hub::start(Box::new(Real::new()))
@@ -165,6 +177,10 @@ async fn run(args: Vec<String>) {
         package: arg(&args, "--package").map(Into::into),
         mouse,
         tips_now: has("--tips-now"),
+        // --quiz no,no,yes,micro-usb[,install]: the demo answers the quiz by
+        // itself (and goes on to the player it names)
+        quiz: arg(&args, "--quiz").map(|q| q.split(',').map(str::to_string).collect()),
+        anyway: has("--anyway"),
     };
     let audio = if shot.is_some() { Audio::silent() } else { Audio::new() };
     if has("--mute") || (shot.is_none() && app::muted_last_time()) {

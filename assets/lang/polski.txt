@@ -55,14 +55,6 @@ ENGAGE
 = START
 CLICK TO ENGAGE
 = KLIKNIJ: START
-RESET
-= RESET
-HEADPHONE
-= SŁUCHAWKI
-VOL
-= GŁOŚ
-POWER
-= ZASIL
 POWER OFF
 = WYŁĄCZ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Jest w nim Rockbox, więc to nie jest fabryczny firmware.
 Flash it only if you're sure it came from a {0}.
 = Wgraj go tylko wtedy, gdy masz pewność, że pochodzi z {0}.
-also {0}
-= także {0}
 FLASH ANYWAY
 = WGRAJ MIMO TO
 UNKNOWN PLAYER

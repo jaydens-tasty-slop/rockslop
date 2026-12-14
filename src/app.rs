@@ -15,12 +15,15 @@ use crate::nowplaying::NowPlaying;
 use crate::picker::Picker;
 use crate::ui::{self, Tone, Ui};
 use crate::waiver::{self, Waiver};
+
+mod quiz;
 use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
 use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
 use rockslop::pkg::Package;
+use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
 use std::f32::consts::{PI, TAU};
 use std::path::{Path, PathBuf};
@@ -38,6 +41,10 @@ pub enum Screen {
     Complete,
     Credits,
     Fail,
+    /// "which one is mine?"
+    Quiz,
+    /// a player rockslop doesn't know: watch USB for it, and triage it
+    Unknown,
 }
 
 pub struct Opts {
@@ -54,6 +61,12 @@ pub struct Opts {
     pub mouse: Option<Vec2>,
     /// Clippy speaks up at once (screenshots)
     pub tips_now: bool,
+    /// the demo answers the quiz by itself, with these (answer labels, or
+    /// "unsure")
+    pub quiz: Option<Vec<String>>,
+    /// the demo's auto pilot goes for FLASH ANYWAY on a player rockslop
+    /// doesn't know (and stops at the second question)
+    pub anyway: bool,
 }
 
 struct Actor {
@@ -74,9 +87,9 @@ struct Actor {
 }
 
 impl Actor {
-    fn new(kind: Kind, x: f32) -> Actor {
+    fn new(p: Player, x: f32) -> Actor {
         Actor {
-            p: Player::new(kind),
+            p,
             pos: Spring3::new(vec3(x, 0.2, -30.0), 30.0, 11.0),
             yaw: Spring::new(0.0, 26.0, 10.0),
             pitch: Spring::new(0.12, 26.0, 10.0),
@@ -102,6 +115,52 @@ impl Actor {
         Player::matrix(self.pos.get() + jitter, self.rot(time), self.scale.x)
     }
 
+    /// One frame towards `p`; the user's orbit carries on, then drifts home.
+    fn step(&mut self, p: Pose, dt: f32) {
+        self.pos.set(p.pos);
+        self.pitch.target = p.pitch;
+        self.scale.target = p.scale;
+        self.reveal.target = p.reveal;
+        match p.yaw {
+            Some(y) => {
+                if self.spin != 0.0 {
+                    self.settle_yaw(y);
+                }
+                self.yaw.target = y;
+            }
+            None => {
+                // free spin: fold the posed yaw into it, so the model
+                // carries on turning from wherever it is
+                self.spin += self.yaw.x;
+                self.yaw.x = 0.0;
+                self.yaw.target = 0.0;
+            }
+        }
+        self.spin_rate = approach(self.spin_rate, p.spin, 3.0, dt);
+        if p.yaw.is_none() {
+            self.spin += self.spin_rate * dt;
+        }
+        self.glow.target = p.glow;
+        // orbit inertia, then drift home
+        self.since_drag += dt;
+        if self.since_drag > 0.05 {
+            self.orbit += self.orbit_v * dt;
+            self.orbit_v *= (-3.5 * dt).exp();
+        }
+        if self.since_drag > 1.8 {
+            self.orbit.x = approach(self.orbit.x, (self.orbit.x / TAU).round() * TAU, 1.6, dt);
+            self.orbit.y = approach(self.orbit.y, 0.0, 1.6, dt);
+        }
+        self.orbit.y = self.orbit.y.clamp(-0.9, 0.9);
+        self.shake = approach(self.shake, 0.0, 2.2, dt);
+        self.pos.step(dt);
+        self.yaw.step(dt);
+        self.pitch.step(dt);
+        self.scale.step(dt);
+        self.reveal.step(dt);
+        self.glow.step(dt);
+    }
+
     /// Fold the free spin into the yaw spring so it settles on `target`
     /// by the shortest way round.
     fn settle_yaw(&mut self, target: f32) {
@@ -117,6 +176,86 @@ impl Actor {
         self.yaw.x = target + d;
         self.yaw.target = target;
     }
+}
+
+/// Where a model is headed: `yaw` None spins it freely at `spin`.
+struct Pose {
+    pos: Vec3,
+    yaw: Option<f32>,
+    pitch: f32,
+    scale: f32,
+    reveal: f32,
+    spin: f32,
+    glow: f32,
+}
+
+/// How a model is drawn: its wires' colours, its shell's liquid fill
+/// (colour, and level in model units: -100 for none), and what's lit.
+struct Look {
+    top: Color,
+    bottom: Color,
+    accent: Color,
+    fill: (Color, f32),
+    pulse: f32,
+    highlight: Vec<(Feature, f32)>,
+}
+
+/// A family's wire colours, top and bottom.
+fn wires(kind: Kind) -> (Color, Color) {
+    match kind {
+        Kind::Yp3 => (pal::CYAN, pal::CYAN),
+        Kind::Ts17 => (pal::TEAL, pal::NAVY),
+        Kind::Yp4 => (pal::VIOLET, pal::MAGENTA),
+    }
+}
+
+/// A model: its holographic shell, then `inside` (given the model matrix,
+/// drawn in the model's space once it has materialised: the LCD), then its
+/// wires, with `more` added (cable, card, glow).
+fn draw_model(g: &Gfx, batch: &mut LineBatch, a: &Actor, time: f32, look: Look, inside: impl FnOnce(&Mat4), more: impl FnOnce(&mut LineBatch)) {
+    let mtx = a.matrix(time);
+    g.set_3d();
+    let gl = unsafe { get_internal_gl() };
+    gl.quad_gl.push_model_matrix(mtx);
+    // holographic shell
+    gl_use_material(&g.fill);
+    g.fill.set_uniform("CamPos", g.cam.position);
+    g.fill.set_uniform("Rim", pal::scale(look.top, 0.8 * a.reveal.x.min(1.0)).to_vec());
+    g.fill.set_uniform("FillColor", look.fill.0.to_vec());
+    g.fill.set_uniform("FillLevel", look.fill.1);
+    g.fill.set_uniform("Time", time);
+    g.fill.set_uniform("Alpha", 0.92f32);
+    g.fill.set_uniform("Pulse", look.pulse);
+    if a.reveal.x > 0.98 {
+        let mut fill = a.p.fill.mesh();
+        for v in &mut fill.vertices {
+            v.color = [6, 8, 22, 255];
+        }
+        draw_mesh(&fill);
+        inside(&mtx);
+    }
+    // wires
+    batch.clear();
+    let st = Style {
+        top: look.top,
+        bottom: look.bottom,
+        accent: look.accent,
+        intensity: a.glow.x,
+        reveal: a.reveal.x,
+        time,
+        highlight: look.highlight,
+        width: 1.6,
+    };
+    a.p.emit(batch, &st);
+    more(batch);
+    gl_use_material(&g.line_hidden);
+    g.set_line_uniforms(&g.line_hidden, 1.0, 0.16, 0.0, (100.0, 200.0));
+    batch.draw();
+    gl_use_material(&g.line);
+    g.set_line_uniforms(&g.line, 1.0, 1.0, 0.0004, (100.0, 200.0));
+    batch.draw();
+    gl_use_default_material();
+    gl.quad_gl.pop_model_matrix();
 }
 
 #[derive(Clone)]
@@ -351,8 +490,10 @@ pub struct App {
     screen_t: f32,
     sel: usize,
     hover: Option<usize>,
-    /// the select-screen hint box under the pointer: (player, feature)
-    hint: Option<(usize, Feature)>,
+    /// the model the select screen shows (the row under the pointer or
+    /// the keyboard's), and since when
+    focus: Board,
+    focus_at: f32,
     post: Post,
     kick: f32,
     flash: f32,
@@ -420,8 +561,6 @@ pub struct App {
     /// soon as it is (instead of showing the package again)
     to_stock: bool,
     clippy: Clippy,
-    /// someone has spun a player (until then a ghost pointer shows how)
-    spun: bool,
     /// when Clippy's encore started (the credits rolled all the way
     /// through), and whether it's the whole show; once it has played he
     /// stays on the credits
@@ -437,6 +576,12 @@ pub struct App {
     /// the card-reader path (a player whose Rockbox has no USB disk):
     /// waiting for its card since then, and the card that turned up, when
     reader: Option<(f32, Option<(Offer, f32)>)>,
+    /// "which one is mine?": its answers and lineup (kept for the triage)
+    quiz: Option<quiz::Quiz>,
+    /// the unknown-player path: what's on USB, and the triage
+    hunt: Option<quiz::Hunt>,
+    /// FLASH ANYWAY on a player rockslop doesn't know: asked again, since then
+    sure: Option<f32>,
 }
 
 /// Muted with the sound badge (or M) last time: rockslop starts muted.
@@ -450,11 +595,6 @@ pub fn muted_last_time() -> bool {
 
 /// Seconds on the complete screen before the credits roll by themselves.
 const CREDITS_AFTER: f32 = 30.0;
-/// The select screen's ghost drag: how long it takes, and how far round
-/// it turns the player (past half way, so it carries on round when it settles).
-const GHOST_DRAG: f32 = 1.3;
-const GHOST_TURN: f32 = 3.4;
-
 /// A download-mode step: what to do, the part of the player it's about
 /// (traced from the row), and a part held meanwhile (lit too).
 struct Step {
@@ -535,7 +675,7 @@ impl App {
             g: Gfx::new(),
             world,
             batch: LineBatch::new(),
-            actors: [Actor::new(Kind::Yp3, -6.4), Actor::new(Kind::Ts17, 0.0), Actor::new(Kind::Yp4, 6.4)],
+            actors: [Actor::new(Player::new(Kind::Yp3), -6.4), Actor::new(Player::new(Kind::Ts17), 0.0), Actor::new(Player::new(Kind::Yp4), 6.4)],
             cable: Cable::new(),
             lcd,
             lcd_light,
@@ -547,7 +687,8 @@ impl App {
             screen_t: 0.0,
             sel: 0,
             hover: None,
-            hint: None,
+            focus: link_board,
+            focus_at: 0.0,
             post: Post::default(),
             kick: 0.0,
             flash: 0.0,
@@ -589,13 +730,15 @@ impl App {
             any_board: false,
             to_stock: false,
             clippy: Clippy::new(),
-            spun: false,
             encore: None,
             encored: false,
             waiver: None,
             charge: None,
             reader: None,
             waived: false,
+            quiz: None,
+            hunt: None,
+            sure: None,
         };
         // the releases, by the time a player is picked
         app.ask_releases();
@@ -649,13 +792,16 @@ impl App {
         let from = self.screen;
         self.screen = s;
         self.screen_t = 0.0;
+        if from == Screen::Unknown {
+            self.hub.send(Cmd::Survey(false));
+        }
         self.encore = None;
         self.kick = self.kick.max(0.55);
         // the player went away under the waiver, say
         if let Some(w) = &mut self.waiver {
             w.cancel(self.time);
         }
-        if matches!(s, Screen::Select | Screen::Link | Screen::Payload) {
+        if matches!(s, Screen::Select | Screen::Link | Screen::Payload | Screen::Quiz | Screen::Unknown) {
             self.audio.music(false);
         }
         self.audio.sfx(if s == Screen::Fail { Sfx::Error } else { Sfx::Transition });
@@ -667,6 +813,8 @@ impl App {
                 self.stock_note = None;
                 self.unknown = None;
                 self.hub.send(Cmd::Watch(None));
+                self.focus = self.link_board;
+                self.focus_at = self.time;
                 for a in &mut self.actors {
                     a.spin_rate = 0.35;
                 }
@@ -683,6 +831,9 @@ impl App {
                     self.ask_releases();
                 }
                 self.hub.send(Cmd::Watch(Some(self.kind())));
+                if self.link_board.kind() == self.kind() {
+                    self.hub.send(Cmd::Pick(self.link_board));
+                }
                 self.last_cycle = -1;
             }
             Screen::Payload => {
@@ -725,7 +876,9 @@ impl App {
                 self.kick = 1.2;
                 self.actors[self.sel].shake = 1.0;
             }
-            Screen::Boot => {}
+            // nothing on the player is touched while it's looked at
+            Screen::Unknown => self.hub.send(Cmd::Survey(true)),
+            Screen::Boot | Screen::Quiz => {}
         }
     }
 
@@ -779,6 +932,27 @@ impl App {
         self.logic();
         let (to, rise) = self.waiver.as_ref().map(|w| w.riser(self.time)).unwrap_or((0.0, Rise::Cut));
         self.audio.riser(to, rise);
+        // the select screen shows the model in focus; past it, the player
+        // is the board picked (under WHICH ONE?, or that the quiz or the
+        // probe named); elsewhere each family shows its first
+        for i in 0..3 {
+            let k = kind_of(i);
+            let b = match self.screen {
+                Screen::Select if self.focus.kind() == k => self.focus,
+                Screen::Select => self.actors[i].p.board,
+                Screen::Boot | Screen::Unknown => Board::of(k).next().unwrap(),
+                _ if self.link_board.kind() == k => self.link_board,
+                _ => Board::of(k).next().unwrap(),
+            };
+            if self.actors[i].p.board != b {
+                self.actors[i].p = Player::of(b);
+                // on the select screen, the new model builds in
+                if self.screen == Screen::Select {
+                    self.actors[i].reveal.x = 0.0;
+                    self.kick = self.kick.max(0.25);
+                }
+            }
+        }
         self.pose(dt);
         let say = self.tip();
         if self.clippy.update(self.time, dt, say) {
@@ -797,7 +971,7 @@ impl App {
         self.sync_tick(dt);
         let wt = match self.screen {
             Screen::Boot => pal::MAGENTA,
-            Screen::Select | Screen::Link | Screen::Payload => pal::MAGENTA,
+            Screen::Select | Screen::Link | Screen::Payload | Screen::Quiz | Screen::Unknown => pal::MAGENTA,
             Screen::Execute => {
                 if self.job.waiting() {
                     pal::AMBER
@@ -856,7 +1030,7 @@ impl App {
                     if let Some(x) = self.link.lines.iter_mut().find(|x| x.key == line.key) {
                         x.val = line.val;
                         x.ok = line.ok;
-                    } else if self.screen == Screen::Link || self.link.probing {
+                    } else if matches!(self.screen, Screen::Link | Screen::Unknown) || self.link.probing {
                         self.link.lines.push(line);
                     } else if line.key != "CELL" {
                         self.say(if ok == Some(false) { Lvl::Err } else { Lvl::Info }, format!("{} {}", line.key, line.val));
@@ -1006,6 +1180,13 @@ impl App {
                     self.reader = None;
                     self.say(Lvl::Err, i18n::msg(&e));
                 }
+                Event::Bus(all) => self.bus(all),
+                Event::Triaged(r) => self.triaged(r),
+                Event::Failed(e) if self.screen == Screen::Unknown => {
+                    let e = i18n::msg(&e);
+                    self.say(Lvl::Err, e.clone());
+                    self.triage_failed(e);
+                }
                 Event::Failed(e) => {
                     let e = i18n::msg(&e);
                     self.say(Lvl::Err, e.clone());
@@ -1056,6 +1237,7 @@ impl App {
         match self.screen {
             Screen::Fail => self.job.error.clone(),
             Screen::Link => self.link.error.clone(),
+            Screen::Unknown => self.hunt.as_ref().and_then(quiz::Hunt::error),
             Screen::Payload => match &self.pkg {
                 Some(PkgView { state: PkgState::Bad(e), .. }) => Some(e.clone()),
                 _ => None,
@@ -1136,6 +1318,12 @@ impl App {
             }
             return;
         }
+        if self.sure.is_some() {
+            if is_key_pressed(KeyCode::Escape) {
+                self.sure = None;
+            }
+            return;
+        }
         if is_key_pressed(KeyCode::L) && self.lang_ok() {
             self.open_picker();
             return;
@@ -1151,25 +1339,34 @@ impl App {
                 }
             }
             Screen::Select => {
-                if self.opts.auto && self.screen_t > 1.6 {
-                    self.sel = idx(self.opts.kind);
-                    self.go(Screen::Link);
+                if self.opts.quiz.is_some() && self.screen_t > 1.6 {
+                    self.open_quiz();
+                } else if self.opts.auto && self.screen_t > 1.6 {
+                    // --kind and --board: that family, that model
+                    self.install(self.link_board);
+                    return;
                 }
-                // Left and Right take the end players, 1/2/3 each one
-                let keys = [(KeyCode::Key1, 0), (KeyCode::Key2, 1), (KeyCode::Key3, 2), (KeyCode::Left, 0), (KeyCode::Right, 2)];
-                if let Some(&(_, i)) = keys.iter().find(|(k, _)| is_key_pressed(*k)) {
-                    self.sel = i;
-                    self.go(Screen::Link);
+                // Up and Down go through the list, Left and Right a family
+                // at a time; Enter picks
+                let all = &Board::ALL;
+                let at = all.iter().position(|&b| b == self.focus).unwrap_or(0);
+                let first = |k: Kind| all.iter().position(|b| b.kind() == k).unwrap_or(0);
+                let to = if is_key_pressed(KeyCode::Down) {
+                    Some((at + 1).min(all.len() - 1))
+                } else if is_key_pressed(KeyCode::Up) {
+                    Some(at.saturating_sub(1))
+                } else if is_key_pressed(KeyCode::Right) {
+                    Some(first(kind_of((idx(self.focus.kind()) + 1).min(2))))
+                } else if is_key_pressed(KeyCode::Left) {
+                    Some(first(kind_of(idx(self.focus.kind()).saturating_sub(1))))
+                } else {
+                    None
+                };
+                if let Some(k) = to {
+                    self.focus_on(all[k]);
                 }
-                // the ghost drag turns its player as a real one would
-                if let Some((i, f, _)) = self.ghost() {
-                    if f > 0.0 && f < 1.0 {
-                        let a = &mut self.actors[i];
-                        let v = GHOST_TURN * PI / (2.0 * GHOST_DRAG) * (PI * f).sin();
-                        a.orbit.x += v * self.ui.dt;
-                        a.orbit_v = vec2(v, 0.0);
-                        a.since_drag = 0.0;
-                    }
+                if is_key_pressed(KeyCode::Enter) || is_key_pressed(KeyCode::KpEnter) || is_key_pressed(KeyCode::Space) {
+                    self.choose(self.focus);
                 }
             }
             Screen::Link => {
@@ -1242,6 +1439,10 @@ impl App {
                         self.picked(p);
                     }
                     let fits = self.pkg.as_ref().is_some_and(|p| self.board_fit(p).is_ok());
+                    let unknown = self.pkg.as_ref().is_some_and(|p| self.board_fit(p) == Err(None));
+                    if self.opts.anyway && unknown && self.screen_t > 6.0 && self.screen_t - self.ui.dt <= 6.0 {
+                        self.ask_sure();
+                    }
                     if matches!(self.pkg.as_ref().map(|p| &p.state), Some(PkgState::Ok))
                         && fits
                         && self.screen_t > 4.2
@@ -1285,6 +1486,8 @@ impl App {
                     self.go(Screen::Select);
                 }
             }
+            Screen::Quiz => self.quiz_logic(),
+            Screen::Unknown => self.hunt_logic(),
         }
         self.pointer();
     }
@@ -1293,11 +1496,10 @@ impl App {
     fn pointer(&mut self) {
         let m = self.ui.mouse;
         let was = self.hover.take();
-        if self.screen == Screen::Select && self.screen_t > 0.4 {
-            for i in 0..2 {
-                if self.bbox(i).map(|r| r.contains(m)).unwrap_or(false) {
-                    self.hover = Some(i);
-                }
+        if self.screen == Screen::Select && self.screen_t > 0.4 && !self.ui.captured {
+            let i = idx(self.focus.kind());
+            if self.bbox(i).is_some_and(|r| r.contains(m)) {
+                self.hover = Some(i);
             }
         }
         if self.hover.is_some() && self.hover != was {
@@ -1312,7 +1514,6 @@ impl App {
             let moved = moved || m.distance(start) > 5.0;
             if let Some(i) = target {
                 if moved && self.screen != Screen::Boot {
-                    self.spun = true;
                     let a = &mut self.actors[i];
                     a.orbit.x += d.x * 0.011;
                     a.orbit.y = (a.orbit.y + d.y * 0.008).clamp(-0.9, 0.9);
@@ -1323,40 +1524,29 @@ impl App {
             self.drag = Some((start, m, target, moved));
             if self.ui.released {
                 self.drag = None;
-                if !moved && self.screen == Screen::Select {
-                    if let Some(i) = self.hover {
-                        self.sel = i;
-                        self.go(Screen::Link);
-                    }
+                if !moved && self.screen == Screen::Select && self.hover.is_some() {
+                    self.choose(self.focus);
                 }
             }
         }
     }
 
-    /// The select screen's ghost drag, until someone spins a player
-    /// themselves: which player, how far through the drag (0..1), and how
-    /// much of the pointer shows.
-    fn ghost(&self) -> Option<(usize, f32, f32)> {
-        if self.spun || self.screen != Screen::Select || self.hover.is_some() || self.picker.is_some() {
-            return None;
-        }
-        let t = self.screen_t - 3.0;
-        if t < 0.0 {
-            return None;
-        }
-        // one player then the next, every 6 s: the pointer fades in,
-        // drags, and fades out
-        let (k, c) = ((t / 6.0) as usize, t % 6.0);
-        let f = clamp01((c - 0.4) / GHOST_DRAG);
-        let vis = clamp01(c * 3.0).min(clamp01((GHOST_DRAG + 1.0 - c) * 3.0));
-        (vis > 0.0).then_some((k % 3, f, vis))
-    }
 
     /// The player runs firmware of its own that has to be left first (or
     /// did, during this link): Rockbox, or the YP3's stock firmware. (The
     /// TS17's stock firmware is kicked into download mode for you.)
     fn from_os(&self) -> bool {
         self.to_stock || self.link.saw_os || self.seen().is_some_and(|s| os_mode(self.kind(), s.mode))
+    }
+
+    /// The YP4 family's download-mode keys, held while the cable goes in:
+    /// None for the YP4's M (its own lines name it).
+    fn rom_keys(&self) -> Option<&'static str> {
+        match self.link_board {
+            Board::M7 => Some("POWER + VOL-"),
+            Board::D30 => Some("VOL-"),
+            _ => None,
+        }
     }
 
     /// The download-mode steps for this player and where it is: the steps,
@@ -1387,12 +1577,25 @@ impl App {
                 steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(feat)));
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
-            // the TS28's rescue key is Vol+ (Power is not proven on it)
+            // the M7's ROM can't read its touch keys: it takes two on the
+            // edge; the D30's takes one
+            Kind::Yp4 if self.link_board == Board::M7 => {
+                steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), Some(Feature::Power), None));
+                steps.push(st(tr("HOLD POWER + VOL-"), tr("keep holding"), Some(Feature::Power), Some(Feature::Vol)));
+                steps.push(st(tr("CONNECT USB"), &tf("keep holding {0} until it links", &[&"POWER + VOL-"]), Some(Feature::Usb), Some(Feature::Vol)));
+            }
+            Kind::Yp4 if self.link_board == Board::D30 => {
+                steps.push(st(tr("SWITCH OFF"), tr("unplugged: the player must be off"), None, None));
+                steps.push(st(tr("HOLD VOL-"), tr("keep holding"), Some(Feature::Vol), None));
+                steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(Feature::Vol)));
+                steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
+            }
             Kind::Yp4 => {
                 steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), None, None));
                 steps.push(st(tr("HOLD M"), tr("keep holding"), None, None));
                 steps.push(st(tr("CONNECT USB"), tr("keep holding M until it links"), Some(Feature::Usb), None));
             }
+            // the TS28's rescue key is Vol+ (Power is not proven on it)
             Kind::Ts17 if os && self.model() == Some(Board::Ts28) => {
                 steps.push(st(tr("SWITCH OFF"), tr("hold POWER until the screen goes dark"), None, None));
                 steps.push(st(tr("HOLD VOL+"), tr("plug in while holding, ~4 s"), None, None));
@@ -1447,7 +1650,10 @@ impl App {
                 None => {
                     let how = match (self.kind(), self.from_os()) {
                         (Kind::Yp3, _) => tr("Power the player off first, then hold DOWN before the cable goes in, and keep holding."),
-                        (Kind::Yp4, _) => tr("Power the player off first, then hold M before the cable goes in, and keep holding."),
+                        (Kind::Yp4, _) => match self.rom_keys() {
+                            Some(k) => &tf("Power the player off first, then hold {0} before the cable goes in, and keep holding.", &[&k]),
+                            None => tr("Power the player off first, then hold M before the cable goes in, and keep holding."),
+                        },
                         (Kind::Ts17, true) => tr("Hold POWER while you plug the cable in, and keep holding for about 4 seconds."),
                         (Kind::Ts17, false) => tr("Switch the player on first: hold POWER on its bottom edge."),
                     };
@@ -1515,18 +1721,6 @@ impl App {
         self.g.project(m.transform_point3(local))
     }
 
-    /// Whether a feature faces the camera. Ports on the bottom edge count
-    /// as facing: they sit on the silhouette.
-    fn facing(&self, i: usize, f: Feature) -> bool {
-        let a = &self.actors[i];
-        let Some(an) = a.p.anchor(f) else { return false };
-        if an.normal.y < -0.5 {
-            return true;
-        }
-        let m = a.matrix(self.time);
-        let p = m.transform_point3(an.pos);
-        m.transform_vector3(an.normal).dot(self.g.cam.position - p) > 0.0
-    }
 
     /// Where the players should be for this screen.
     fn pose(&mut self, dt: f32) {
@@ -1544,7 +1738,15 @@ impl App {
         let phase = self.job.phase;
         let need_card = self.job.need_card;
         let hover = self.hover;
-        let hint = self.hint;
+        let focus = self.focus.kind();
+        // the select screen's stage, between the list and the ID card: its
+        // centre and size in world units, a little toward the camera
+        let (list, card) = select_layout(size);
+        let upp = 2.0 * (25.0 - 1.0) * 0.3f32.tan() / size.y.max(1.0);
+        let stage_x = ((list.x + list.w + card.x) / 2.0 - size.x / 2.0) * upp;
+        let stage = vec2(card.x - list.x - list.w - 60.0, size.y - 300.0) * upp;
+        // the unknown path: the family whose chip turned up
+        let family = self.hunt_family();
         for i in 0..3 {
             let a = &mut self.actors[i];
             let chosen = i == sel;
@@ -1554,28 +1756,23 @@ impl App {
                     let r = if st > 1.2 { 1.0 } else { 0.0 };
                     (vec3(x, 0.2, if st > 1.2 { 0.0 } else { -30.0 }), None, 0.12, 1.0, r, 0.35)
                 }
+                // the model in focus, big and turning; the other families'
+                // fade back
                 Screen::Select => {
-                    let x = (i as f32 - 1.0) * side;
+                    let on = kind_of(i) == focus;
+                    let d = a.p.dims;
+                    let fit = (stage.y / d.y).min(stage.x / d.x.hypot(d.z)).min(1.15);
                     let h = hover == Some(i);
-                    let other = hover.is_some() && !h;
-                    // a hovered hint box turns its feature to the camera
-                    let aim = hint.filter(|(j, _)| *j == i).and_then(|(_, f)| a.p.anchor(f)).map(|an| aim_at(an, a.yaw.x + a.spin));
-                    // three abreast: a little smaller and lower, clear of
-                    // the buttons top left
-                    (
-                        vec3(x, -0.3, if h { 1.6 } else { 0.0 }),
-                        aim.map(|(y, _)| y),
-                        aim.map(|(_, p)| p).unwrap_or(0.12),
-                        if h {
-                            0.95
-                        } else if other {
-                            0.84
-                        } else {
-                            0.88
-                        },
-                        1.0,
-                        if h { 0.9 } else { 0.35 },
-                    )
+                    (vec3(stage_x, -0.2, if on { 1.0 } else { -4.0 }), None, 0.12, if on { fit } else { fit * 0.7 }, on as u8 as f32, if h { 0.9 } else { 0.4 })
+                }
+                // the quiz has a lineup of its own
+                Screen::Quiz => (vec3((i as f32 - 1.0) * 15.0, -1.0, -14.0), None, 0.12, 0.8, 0.0, 0.35),
+                // the chips rockslop knows, side by side; the one that
+                // turned up steps forward
+                Screen::Unknown => {
+                    let on = family == Some(kind_of(i));
+                    let x = left + 0.2 + (i as f32 - 1.0) * 3.6;
+                    (vec3(x, 0.6, if on { 1.6 } else { 0.0 }), None, 0.12, if on { 0.62 } else { 0.52 }, 1.0, if on { 0.8 } else { 0.3 })
                 }
                 _ if !chosen => {
                     let x = (i as f32 - 1.0) * 15.0;
@@ -1585,13 +1782,18 @@ impl App {
                     let yaw = if a.p.kind == Kind::Ts17 { 0.42 } else { -0.42 };
                     (vec3(left, 1.2, 3.0), Some(yaw), -0.42, 1.0, 1.0, 0.0)
                 }
-                Screen::Payload => (vec3(left + 0.4, 0.5, 2.6), Some(1.15), 0.1, 1.0, 1.0, 0.0),
+                Screen::Payload => {
+                    let (yaw, pitch) = slot_view(&a.p, 1.15, 0.1);
+                    (vec3(left + 0.4, 0.5, 2.6), Some(yaw), pitch, 1.0, 1.0, 0.0)
+                }
                 Screen::Execute => {
                     if need_card {
-                        (vec3(left + 0.6, 1.2, 2.4), Some(1.15), 0.08, 0.92, 1.0, 0.0)
+                        let (yaw, pitch) = slot_view(&a.p, 1.15, 0.08);
+                        (vec3(left + 0.6, 1.2, 2.4), Some(yaw), pitch, 0.92, 1.0, 0.0)
                     } else if matches!(phase, Some(Phase::Sync | Phase::Eject)) {
                         // three-quarters round, so the card slot the files fly out of shows
-                        (vec3(left, 1.4, 1.6), Some(0.8 + (t * 0.6).sin() * 0.12), 0.06, 0.9, 1.0, 0.0)
+                        let (yaw, pitch) = slot_view(&a.p, 0.8, 0.06);
+                        (vec3(left, 1.4, 1.6), Some(yaw + (t * 0.6).sin() * 0.12), pitch, 0.9, 1.0, 0.0)
                     } else if matches!(phase, Some(Phase::Reboot | Phase::Done)) {
                         (vec3(left, 1.4, 1.6), Some((t * 0.6).sin() * 0.18), 0.06, 0.9, 1.0, 0.0)
                     } else {
@@ -1603,54 +1805,17 @@ impl App {
                 Screen::Credits => (vec3(0.0, -0.4, 0.6), None, 0.1, 0.85, 1.0, 0.55),
                 Screen::Fail => (vec3(left + 0.4, 0.3, 2.6), Some(-0.25), 0.18, 1.0, 1.0, 0.0),
             };
-            a.pos.set(pos);
-            a.pitch.target = pitch;
-            a.scale.target = scale;
-            a.reveal.target = reveal;
-            match yaw {
-                Some(y) => {
-                    if a.spin != 0.0 {
-                        a.settle_yaw(y);
-                    }
-                    a.yaw.target = y;
-                }
-                None => {
-                    // free spin: fold the posed yaw into it, so the model
-                    // carries on turning from wherever it is
-                    a.spin += a.yaw.x;
-                    a.yaw.x = 0.0;
-                    a.yaw.target = 0.0;
-                }
-            }
-            a.spin_rate = approach(a.spin_rate, spin, 3.0, dt);
-            if yaw.is_none() {
-                a.spin += a.spin_rate * dt;
-            }
             let glow = match s {
                 Screen::Select if hover == Some(i) => 1.25,
-                Screen::Select if hover.is_some() => 0.6,
+                Screen::Unknown if family == Some(kind_of(i)) => 1.3,
+                Screen::Unknown if family.is_some() => 0.45,
                 Screen::Fail => 0.8,
                 _ => 0.95,
             };
-            a.glow.target = glow;
-            // orbit inertia, then drift home
-            a.since_drag += dt;
-            if a.since_drag > 0.05 {
-                a.orbit += a.orbit_v * dt;
-                a.orbit_v *= (-3.5 * dt).exp();
-            }
-            if a.since_drag > 1.8 {
-                a.orbit.x = approach(a.orbit.x, (a.orbit.x / TAU).round() * TAU, 1.6, dt);
-                a.orbit.y = approach(a.orbit.y, 0.0, 1.6, dt);
-            }
-            a.orbit.y = a.orbit.y.clamp(-0.9, 0.9);
-            a.shake = approach(a.shake, 0.0, 2.2, dt);
-            a.pos.step(dt);
-            a.yaw.step(dt);
-            a.pitch.step(dt);
-            a.scale.step(dt);
-            a.reveal.step(dt);
-            a.glow.step(dt);
+            a.step(Pose { pos, yaw, pitch, scale, reveal, spin, glow }, dt);
+        }
+        if s == Screen::Quiz {
+            self.quiz_pose(left, dt);
         }
         // cable and SD card choreography
         let plugged = match s {
@@ -2275,6 +2440,9 @@ impl App {
         for i in order {
             self.draw_actor(i);
         }
+        if self.screen == Screen::Quiz {
+            self.draw_picks();
+        }
         if self.rockbox_lit() {
             self.lcd_rays();
         }
@@ -2304,18 +2472,10 @@ impl App {
         if a.reveal.x < 0.004 {
             return;
         }
-        let mtx = a.matrix(t);
         let chosen = i == self.sel && !matches!(self.screen, Screen::Select | Screen::Boot);
         let fail = self.screen == Screen::Fail && chosen;
-        let (top, bottom) = match a.p.kind {
-            Kind::Yp3 => (pal::CYAN, pal::CYAN),
-            Kind::Ts17 => (pal::TEAL, pal::NAVY),
-            Kind::Yp4 => (pal::VIOLET, pal::MAGENTA),
-        };
+        let (top, bottom) = wires(a.p.kind);
         let red = if fail { 0.75 } else { 0.0 };
-        let top = pal::mix(top, pal::RED, red);
-        let bottom = pal::mix(bottom, pal::RED, red);
-        let hl = self.highlights(i);
         let dims = a.p.dims;
         let fill_level = if chosen && self.screen == Screen::Execute {
             -dims.y / 2.0 - 0.15 + self.job.shown * (dims.y + 0.3)
@@ -2324,63 +2484,35 @@ impl App {
         } else {
             -100.0
         };
+        let look = Look {
+            top: pal::mix(top, pal::RED, red),
+            bottom: pal::mix(bottom, pal::RED, red),
+            accent: if fail { pal::AMBER } else { pal::MAGENTA },
+            fill: (if fail { pal::RED } else { pal::ACID }, fill_level),
+            pulse: if self.hover == Some(i) { 0.6 } else { 0.0 },
+            highlight: self.highlights(i),
+        };
         let g = &self.g;
-        g.set_3d();
-        let gl = unsafe { get_internal_gl() };
-        gl.quad_gl.push_model_matrix(mtx);
-        // holographic shell
-        gl_use_material(&g.fill);
-        g.fill.set_uniform("CamPos", g.cam.position);
-        g.fill.set_uniform("Rim", pal::scale(top, 0.8 * a.reveal.x.min(1.0)).to_vec());
-        g.fill.set_uniform("FillColor", if fail { pal::RED } else { pal::ACID }.to_vec());
-        g.fill.set_uniform("FillLevel", fill_level);
-        g.fill.set_uniform("Time", t);
-        g.fill.set_uniform("Alpha", 0.92f32);
-        g.fill.set_uniform("Pulse", if self.hover == Some(i) { 0.6f32 } else { 0.0 });
-        if a.reveal.x > 0.98 {
-            let mut fill = a.p.fill.mesh();
-            for v in &mut fill.vertices {
-                v.color = [6, 8, 22, 255];
-            }
-            draw_mesh(&fill);
-            // LCD
+        let mut batch = std::mem::take(&mut self.batch);
+        let lcd = |mtx: &Mat4| {
             let lcd_power = self.lcd_power();
             if lcd_power > 0.01 {
                 gl_use_material(&g.lcd);
                 g.lcd.set_uniform("LcdRes", vec2(128.0, 160.0));
                 // seen through the back of the shell, it's dim (and mirrored)
-                let behind = clamp01(-self.lcd_facing(i, &mtx).2 * 3.0);
+                let behind = clamp01(-self.lcd_facing(i, mtx).2 * 3.0);
                 g.lcd.set_uniform("Power", if i == self.sel { lcd_power * (1.0 - 0.8 * behind) } else { 0.15 });
                 if i == self.sel {
                     draw_mesh(&self.lcd_mesh(i, &self.lcd.texture));
                 }
             }
-        }
-        // wires
-        let mut batch = std::mem::take(&mut self.batch);
-        batch.clear();
-        let st = Style {
-            top,
-            bottom,
-            accent: if fail { pal::AMBER } else { pal::MAGENTA },
-            intensity: a.glow.x,
-            reveal: a.reveal.x,
-            time: t,
-            highlight: hl,
-            width: 1.6,
         };
-        a.p.emit(&mut batch, &st);
-        if chosen || self.screen == Screen::Link {
-            self.extras(i, &mut batch);
-        }
-        gl_use_material(&g.line_hidden);
-        g.set_line_uniforms(&g.line_hidden, 1.0, 0.16, 0.0, (100.0, 200.0));
-        batch.draw();
-        gl_use_material(&g.line);
-        g.set_line_uniforms(&g.line, 1.0, 1.0, 0.0004, (100.0, 200.0));
-        batch.draw();
-        gl_use_default_material();
-        gl.quad_gl.pop_model_matrix();
+        let extras = |b: &mut LineBatch| {
+            if chosen || self.screen == Screen::Link {
+                self.extras(i, b);
+            }
+        };
+        draw_model(g, &mut batch, a, t, look, lcd, extras);
         self.batch = batch;
     }
 
@@ -2437,7 +2569,12 @@ impl App {
                 // a microSD, 15 x 11 mm: u runs from the grip end (0) to the
                 // contact end (1.5), which is the narrow part and goes in first
                 let outline: [(f32, f32); 6] = [(0.0, -0.52), (1.5, -0.52), (1.5, 0.4), (1.0, 0.4), (0.88, 0.52), (0.0, 0.52)];
-                let pt = |u: f32, v: f32, z: f32| slot.pos + inward * (u - 0.14 - out) + Vec3::Y * v + Vec3::Z * z;
+                // its width runs along the slot (up a side, across the top),
+                // its thickness through the player
+                let across = Vec3::Z.cross(slot.normal);
+                let across = if across.length() < 0.5 { Vec3::Y } else { across.normalize() };
+                let thick = across.cross(inward);
+                let pt = |u: f32, v: f32, z: f32| slot.pos + inward * (u - 0.14 - out) + across * v + thick * z;
                 for z in [-0.04, 0.04] {
                     let pts: Vec<Vec3> = outline.iter().map(|&(u, v)| pt(u, v, z)).collect();
                     b.poly(&pts, c, 1.3, true);
@@ -2456,10 +2593,7 @@ impl App {
     }
 
     fn highlights(&self, i: usize) -> Vec<(Feature, f32)> {
-        if self.screen == Screen::Select {
-            return self.hint.filter(|(j, _)| *j == i).map(|(_, f)| vec![(f, 1.0)]).unwrap_or_default();
-        }
-        if i != self.sel {
+        if i != self.sel || self.screen == Screen::Select {
             return Vec::new();
         }
         match self.screen {
@@ -2762,7 +2896,7 @@ impl App {
         let s = self.screen;
         // under the picker, nothing sees the pointer
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
-        if self.picker.is_some() || self.waiver.is_some() || self.charge.is_some() || self.reader.is_some() {
+        if self.picker.is_some() || self.waiver.is_some() || self.charge.is_some() || self.reader.is_some() || self.sure.is_some() {
             self.ui.hide_pointer();
         }
         if s != Screen::Boot {
@@ -2777,13 +2911,23 @@ impl App {
             Screen::Complete => self.hud_complete(),
             Screen::Credits => self.hud_credits(),
             Screen::Fail => self.hud_fail(),
+            Screen::Quiz => self.hud_quiz(),
+            Screen::Unknown => self.hud_unknown(),
         }
+        // top left, under the logo and the website, clear of the log and
+        // the panels; Clippy bottom left, over the BACK button. The select
+        // screen's list is there: they go beside it
+        let sz = self.g.size();
+        let (corner, feet) = match s {
+            Screen::Select => {
+                let (list, _) = select_layout(sz);
+                (vec2(list.x + list.w + 24.0, 128.0), vec2(list.x + list.w + 70.0, sz.y - 118.0))
+            }
+            _ => (vec2(30.0, 138.0), vec2(92.0, sz.y - 118.0)),
+        };
         if s != Screen::Boot {
-            // top left, under the logo and the website: clear of the log and the panels
-            self.np.draw(&mut self.ui, &self.g, vec2(30.0, 138.0), self.beat);
+            self.np.draw(&mut self.ui, &self.g, corner, self.beat);
         }
-        // bottom left, over the BACK button
-        let feet = vec2(92.0, self.g.size().y - 118.0);
         self.clippy.draw(&mut self.ui, &self.g, feet, self.time);
         (self.ui.mouse, self.ui.pressed, self.ui.released) = input;
         if let Some(w) = &mut self.waiver {
@@ -2799,6 +2943,9 @@ impl App {
         }
         if self.reader.is_some() {
             self.reader_ask();
+        }
+        if self.sure.is_some() {
+            self.sure_ask();
         }
         if let Some(p) = &mut self.picker {
             p.draw(&mut self.ui, &self.g);
@@ -2827,6 +2974,52 @@ impl App {
             self.charge_answer(false);
         } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("CHARGED: GO"), Tone::Primary, ba, true) {
             self.charge_answer(true);
+        }
+    }
+
+    /// FLASH ANYWAY, on a player rockslop doesn't know: asked again.
+    fn ask_sure(&mut self) {
+        self.sure = Some(self.time);
+        self.kick = self.kick.max(0.8);
+        self.flash = 0.45;
+        self.flash_col = pal::RED;
+        self.audio.sfx(Sfx::Error);
+    }
+
+    /// The second confirmation for FLASH ANYWAY: the warning again, with
+    /// the way out first.
+    fn sure_ask(&mut self) {
+        let Some(t0) = self.sure else { return };
+        let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
+        let a = window(st, 0.0, 0.35);
+        draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.03, 0.0, 0.01, 0.75 * a));
+        let w = sz.x.min(620.0);
+        let tw = w - 52.0;
+        let q = tr("It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.");
+        let lines = ui::wrap(&self.g, Face::Mono, q, 13.0, tw);
+        let h = 196.0 + lines.len().min(6) as f32 * 18.0;
+        let p = Rect::new((sz.x - w).max(0.0) / 2.0, sz.y / 2.0 - h / 2.0, w, h);
+        ui::panel(p, pal::RED, a);
+        ui::hazard(Rect::new(p.x + 18.0, p.y + 12.0, p.w - 36.0, 6.0), t * 20.0, a * 0.9);
+        ui::header(&self.g, vec2(p.x + 26.0, p.y + 40.0), tw, tr("FLASH ANYWAY?"), pal::RED, a, t);
+        text::glitch_title(&self.g, tr("THIS IS A BAD IDEA"), vec2(p.x + 26.0, p.y + 76.0), 22.0, pal::RED, Align::Left, 0.12, t, 4.0, tw);
+        for (k, l) in lines.iter().take(6).enumerate() {
+            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 104.0 + k as f32 * 18.0), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+        }
+        let (bw, by) = ((tw - 14.0) / 2.0, p.y + p.h - 66.0);
+        let ba = window(st, 0.4, 0.4);
+        if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("CANCEL"), Tone::Secondary, ba, true) {
+            self.sure = None;
+        } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("YES, FLASH IT"), Tone::Primary, ba, true) {
+            self.sure = None;
+            self.any_board = true;
+            // the payload screen's flash signs the waiver first; the fail
+            // screen's was signed
+            if self.screen == Screen::Fail {
+                self.start_flash();
+            } else {
+                self.flash_pressed();
+            }
         }
     }
 
@@ -2885,7 +3078,7 @@ impl App {
 
     /// The language can change here (not mid-flash).
     fn lang_ok(&self) -> bool {
-        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none() && self.charge.is_none() && self.reader.is_none()
+        !matches!(self.screen, Screen::Boot | Screen::Execute) && self.waiver.is_none() && self.charge.is_none() && self.reader.is_none() && self.sure.is_none()
     }
 
     fn open_picker(&mut self) {
@@ -3002,8 +3195,8 @@ impl App {
         // steps
         let steps = [("01", tr("TARGET")), ("02", tr("LINK")), ("03", tr("PAYLOAD")), ("04", tr("EXECUTE"))];
         let cur = match self.screen {
-            Screen::Select => 0,
-            Screen::Link => 1,
+            Screen::Select | Screen::Quiz => 0,
+            Screen::Link | Screen::Unknown => 1,
             Screen::Payload => 2,
             _ => 3,
         };
@@ -3078,6 +3271,8 @@ impl App {
             Screen::Complete => tr("session complete"),
             Screen::Credits => tr("rolling credits"),
             Screen::Fail => tr("session aborted"),
+            Screen::Quiz => tr("identifying target"),
+            Screen::Unknown => tr("scanning usb"),
             Screen::Boot => "",
         };
         let pt = text::decode(prompt, self.screen_t * 2.0, t, 7);
@@ -3270,85 +3465,116 @@ impl App {
         epilepsy(g, sz, ease_out_cubic(window(st, 0.5, 0.6)) * a);
     }
 
+    /// The select screen's model in focus: it builds in, and its checklist
+    /// decodes again.
+    fn focus_on(&mut self, b: Board) {
+        if self.focus != b {
+            self.focus = b;
+            self.focus_at = self.time;
+            self.audio.sfx(Sfx::Hover);
+        }
+    }
+
+    /// A model picked on the select screen: one that's ready goes to its
+    /// install, with its own download-mode steps; one coming soon stays
+    /// (its card says so, and links its page).
+    fn choose(&mut self, b: Board) {
+        self.focus_on(b);
+        if matches!(self.verdict(rockslop::quiz::leaf_of(b)), Verdict::Install(_)) {
+            self.install(b);
+        } else {
+            self.kick = 0.5;
+            self.flash = 0.3;
+            self.flash_col = pal::AMBER;
+        }
+    }
+
     fn hud_select(&mut self) {
         let sz = self.g.size();
         let t = self.time;
         let st = self.screen_t;
         let ta = window(st, 0.1, 0.8);
         text::glitch_reveal(&self.g, tr("SELECT TARGET"), ta, 3, vec2(sz.x / 2.0, 100.0), 30.0, pal::ICE, Align::Center, 0.08 + self.kick * 0.4, t, 7.0, sz.x - 160.0);
-        let subs = ["SL6801 \u{b7} 2 MiB NOR \u{b7} SMTLINK ROM", "ACTIONS LARK \u{b7} 4 MiB NOR \u{b7} ADFU", "SL6806 \u{b7} 4 MiB NOR \u{b7} BOOT ROM"];
-        let mut under = None;
-        for i in 0..3 {
-            let a = window(st, 0.3 + i as f32 * 0.15, 0.6);
-            let h = self.hover == Some(i);
-            let kind = kind_of(i);
-            let hh = self.actors[i].p.dims.y / 2.0;
-            let status = self.hub.find(kind).map(|s| match s.mode {
-                Mode::Rom => (tr("DOWNLOAD MODE"), pal::ACID),
-                Mode::Stock => (tr("STOCK FIRMWARE"), pal::AMBER),
-                Mode::Rockbox => ("ROCKBOX", pal::CYAN),
-            });
-            let blink = if (t * 2.5) as i32 % 2 == 0 { 1.0 } else { 0.4 };
-            // name tag above the player, as on the sketch
-            let hot = self.ui.glow(&format!("tag{i}"), h);
-            if let Some(p) = self.rest_px(i, vec3(0.0, hh + 0.75, 0.0)) {
-                let tw = text::measure(&self.g, Face::Display, kind.name(), 24.0).x + 6.0 * (kind.name().len() as f32 - 1.0);
-                let r = ui::unfold(Rect::new(p.x - tw / 2.0 - 22.0, p.y - 19.0, tw + 44.0, 38.0), a);
-                let c = pal::mix(pal::scale(pal::CYAN, 0.8), pal::MAGENTA, hot);
-                ui::fill_convex(&ui::chamfer(r, 9.0), Color::new(0.01, 0.015, 0.04, 0.8 * a));
-                ui::fill_convex(&ui::chamfer(r, 9.0), pal::alpha(pal::MAGENTA, 0.14 * hot * a));
-                ui::polyline(&ui::chamfer(r, 9.0), 1.4 + hot * 0.6, pal::alpha(c, a), true);
+        let (list, card) = select_layout(sz);
+        // every model, by family: name, brand, and whether it's ready
+        let chips = ["SL6801 \u{b7} 2 MiB NOR \u{b7} SMTLINK ROM", "ACTIONS LARK \u{b7} 4 MiB NOR \u{b7} ADFU", "SL6806 \u{b7} 4 MiB NOR \u{b7} BOOT ROM"];
+        let mut y = list.y;
+        let mut n = 0;
+        let mut chosen = None;
+        for f in 0..3 {
+            let kind = kind_of(f);
+            let fa = window(st, 0.2 + f as f32 * 0.12, 0.5);
+            let fam = tf("{0} FAMILY", &[&kind.name()]);
+            let w = text::draw_spaced(&self.g, Face::Semi, &fam, vec2(list.x, y + 14.0), 11.0, pal::alpha(pal::scale(pal::CYAN, 0.85), fa), Align::Left, 2.0);
+            text::draw_fit(&self.g, Face::Mono, chips[f], vec2(list.x + list.w, y + 14.0), 10.0, pal::alpha(pal::DIM, fa), Align::Right, list.w - w - 14.0);
+            y += 24.0;
+            for b in Board::of(kind) {
+                let ra = window(st, 0.3 + n as f32 * 0.05, 0.4);
+                let r = Rect::new(list.x, y, list.w, 34.0);
+                let over = ra > 0.5 && self.ui.over(r);
+                if over && self.focus != b {
+                    self.focus_on(b);
+                }
+                let on = self.focus == b;
+                let hot = self.ui.glow(&format!("row{n}"), on);
+                let ready = matches!(self.verdict(rockslop::quiz::leaf_of(b)), Verdict::Install(_));
+                let c = if ready { pal::ACID } else { pal::AMBER };
+                let shape = ui::chamfer(ui::unfold(r, ra), 8.0);
+                ui::fill_convex(&shape, Color::new(0.01, 0.015, 0.04, 0.9 * ra));
+                ui::fill_convex(&shape, pal::alpha(pal::MAGENTA, 0.16 * hot * ra));
+                ui::polyline(&shape, 1.0 + hot * 0.6, pal::alpha(pal::mix(pal::scale(pal::CYAN, 0.45), pal::MAGENTA, hot), ra), true);
+                if hot > 0.01 {
+                    draw_rectangle(r.x, r.y + 4.0, 3.0, (r.h - 8.0) * hot, pal::alpha(pal::MAGENTA, ra));
+                }
                 let tc = pal::mix(pal::ICE, pal::WHITE, hot);
-                text::draw_reveal(&self.g, Face::Display, kind.name(), a, t, i as u32 + 11, vec2(p.x, p.y + 9.0), 24.0, pal::alpha(tc, a), Align::Center, 6.0, f32::INFINITY);
-                if let Some((_, c)) = status {
-                    draw_circle(r.x + 11.0, p.y, 3.0, pal::alpha(c, a * blink));
+                let nw = text::draw_reveal(&self.g, Face::Display, b.name(), ra * 1.4, t, n as u32 + 60, vec2(r.x + 16.0 + hot * 4.0, r.y + 24.0), 16.0, pal::alpha(tc, ra), Align::Left, 2.0, r.w * 0.5);
+                let status = if ready { tr("READY") } else { tr("COMING SOON") };
+                let sw = text::draw_spaced(&self.g, Face::Semi, status, vec2(r.x + r.w - 14.0, r.y + 22.0), 10.0, pal::alpha(c, ra), Align::Right, 2.0);
+                if let Some(brand) = b.brand() {
+                    let bx = r.x + 16.0 + hot * 4.0 + nw + 12.0;
+                    text::draw_fit(&self.g, Face::Mono, &format!("\u{b7} {brand}"), vec2(bx, r.y + 22.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.65), ra), Align::Left, (r.x + r.w - 26.0 - sw - bx).max(0.0));
                 }
-                // the family's other models: they pick this one too
-                let others: Vec<&str> = Board::of(kind).filter(|b| b.name() != kind.name() && b.shown()).map(Board::name).collect();
-                if !others.is_empty() {
-                    let also = tf("also {0}", &[&others.join(", ")]);
-                    text::draw(&self.g, Face::Mono, &also, vec2(p.x, r.y + r.h + 16.0), 12.0, pal::alpha(pal::scale(pal::ICE, 0.75), a), Align::Center);
+                if self.ui.click(over, Sfx::Click) {
+                    chosen = Some(b);
                 }
+                y += 38.0;
+                n += 1;
             }
-            // what's different about it: hint boxes tracing to each feature
-            for (k, hn) in hints(&self.actors[i].p).iter().enumerate() {
-                let (Some(at), Some(anchor)) = (self.rest_px(i, hn.at.extend(0.0)), self.anchor_px(i, hn.f)) else { continue };
-                let ht = window(st, 0.7 + i as f32 * 0.25 + k as f32 * 0.1, 0.8);
-                let hot = self.ui.hover(&format!("hint{i}{k}"), self.hint == Some((i, hn.f)));
-                let r = ui::hint(&self.g, anchor, at, hn.out, hn.label, hot, !self.facing(i, hn.f), ht, t);
-                if ht > 0.5 && r.contains(self.ui.mouse) {
-                    under = Some((i, hn.f));
-                }
-            }
-            // one line under it all: what it is, what's plugged in, or the call to action
-            if let Some(p) = self.rest_px(i, vec3(0.0, -hh - 2.35, 0.0)) {
-                let y = p.y.min(sz.y - 66.0);
-                // a third of the screen each, less a margin
-                let colw = sz.x / 3.0 - 40.0;
-                if h {
-                    text::draw_spaced_fit(&self.g, Face::Semi, &format!("[ {} ]", tr("ENGAGE")), vec2(p.x, y), 11.0, pal::MAGENTA, Align::Center, 3.0, colw);
-                } else if let Some((txt, c)) = status {
-                    let w = text::draw_fit(&self.g, Face::Mono, txt, vec2(p.x + 6.0, y), 11.0, pal::alpha(c, a), Align::Center, colw - 12.0);
-                    draw_circle(p.x - w / 2.0 - 4.0, y - 4.0, 3.0, pal::alpha(c, a * blink));
-                } else {
-                    text::draw_fit(&self.g, Face::Mono, subs[i], vec2(p.x, y), 11.0, pal::alpha(pal::scale(pal::CYAN, 0.6), a), Align::Center, colw);
-                }
-            }
-            if h {
-                if let Some(r) = self.bbox(i) {
-                    let pad = 18.0 + (t * 4.0).sin() * 3.0;
-                    ui::brackets(Rect::new(r.x - pad, r.y - pad, r.w + pad * 2.0, r.h + pad * 2.0), 22.0, 2.0, pal::MAGENTA);
-                }
+            y += 8.0;
+        }
+        // don't know which? the quiz: below the list, bright but smaller
+        let qa = window(st, 0.8, 0.6);
+        let qr = Rect::new(list.x, y + 6.0, list.w, 82.0);
+        let pulse = 0.75 + 0.25 * (t * 2.2).sin();
+        ui::panel(qr, pal::alpha(pal::MAGENTA, pulse), qa);
+        let label = tr("FIND OUT");
+        let bw = ui::button_width(&self.g, label, 40.0).clamp(120.0, qr.w * 0.4);
+        let tw = qr.w - bw - 44.0;
+        let ask = tr("DON'T KNOW WHICH ONE YOU HAVE?");
+        let lines = ui::wrap(&self.g, Face::Semi, ask, 13.0, tw);
+        let mut ly = qr.y + 30.0 - (lines.len().min(2) as f32 - 1.0) * 8.0;
+        for l in lines.iter().take(2) {
+            text::draw(&self.g, Face::Semi, l, vec2(qr.x + 18.0, ly), 13.0, pal::alpha(pal::WHITE, qa), Align::Left);
+            ly += 17.0;
+        }
+        text::draw_fit(&self.g, Face::Mono, tr("a few questions about how it looks"), vec2(qr.x + 18.0, ly + 4.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.7), qa), Align::Left, tw);
+        if ui::button(&mut self.ui, &self.g, Rect::new(qr.x + qr.w - bw - 16.0, qr.y + 21.0, bw, 40.0), label, Tone::Bright, qa, true) {
+            self.open_quiz();
+            return;
+        }
+        // the model in focus: what to check it against, and its photos
+        let l = rockslop::quiz::leaf_of(self.focus);
+        let since = (t - self.focus_at).min(st);
+        self.id_card(l, card, &tf("{0} FAMILY", &[&self.focus.kind().name()]), since);
+        if matches!(self.verdict(l), Verdict::Install(_)) {
+            let fb = Rect::new(card.x + 26.0, card.y + card.h - 82.0, card.w - 52.0, 58.0);
+            if ui::button(&mut self.ui, &self.g, fb, tr("INSTALL ROCKBOX"), Tone::Primary, window(since, 1.0, 0.5), true) {
+                chosen = Some(self.focus);
             }
         }
-        self.hint = under;
-        // until someone spins a player, a ghost pointer shows how
-        if let Some((i, f, vis)) = self.ghost() {
-            if let Some(b) = self.bbox(i) {
-                let p = b.center() + vec2(-80.0 + 160.0 * ease_in_out_cubic(f), b.h * 0.1);
-                ghost_pointer(p, f > 0.0 && f < 1.0, vis, t);
-                text::draw_spaced(&self.g, Face::Semi, tr("DRAG TO SPIN"), p + vec2(18.0, 38.0), 12.0, pal::alpha(pal::MAGENTA, vis), Align::Left, 2.5);
-            }
+        if let Some(b) = chosen {
+            self.choose(b);
+            return;
         }
         let ha = window(st, 1.0, 0.8) * 0.8;
         // on the bottom row, between the prompt and the sound badge
@@ -3433,9 +3659,21 @@ impl App {
                 let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
                 if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {
                     self.link_board = b;
+                    self.hub.send(Cmd::Pick(b));
                 }
                 x += w + 8.0;
             }
+            // which one is it? the quiz says
+            let label = tr("NOT SURE?");
+            let w = ui::button_width(&self.g, label, 28.0).min((panel.x + panel.w - x - 4.0).max(90.0));
+            if ui::button(&mut self.ui, &self.g, Rect::new(x + 6.0, panel.y - 40.0, w, 28.0), label, Tone::Bright, ta, true) {
+                self.open_quiz();
+            }
+        }
+        // what the picked model is sold as, under the header
+        if let Some(s) = sold_as(self.link_board.brand()).filter(|_| self.link_board.kind() == kind) {
+            let s = format!("{}  \u{b7}  {s}", self.link_board.name());
+            text::draw_fit(&self.g, Face::Mono, &s, vec2(panel.x + panel.w - 26.0, panel.y + 54.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.75), ap), Align::Right, panel.w - 52.0);
         }
         // steps
         let (steps, active, done_n) = self.link_plan();
@@ -3562,20 +3800,7 @@ impl App {
             None => pal::scale(pal::CYAN, 0.8),
         };
         let col = if self.link.error.is_some() { pal::RED } else { col };
-        ui::ring(c, rad, 1.2, pal::alpha(col, 0.6 * a), 48);
-        ui::ring(c, rad * 0.62, 1.0, pal::alpha(col, 0.35 * a), 40);
-        ui::ring(c, rad * 0.25, 1.0, pal::alpha(col, 0.35 * a), 24);
-        let ang = t * 3.2;
-        for k in 0..14 {
-            let aa = ang - k as f32 * 0.06;
-            ui::line(c, c + Vec2::from_angle(aa) * rad, 1.6, pal::alpha(col, (1.0 - k as f32 / 14.0) * 0.6 * a));
-        }
-        if seen.is_some() {
-            let p = c + Vec2::from_angle(1.1) * rad * 0.55;
-            let pulse = (t * 3.0) % 1.0;
-            draw_circle(p.x, p.y, 3.5, pal::alpha(col, a));
-            ui::ring(p, 4.0 + pulse * 12.0, 1.2, pal::alpha(col, (1.0 - pulse) * a), 20);
-        }
+        radar(c, rad, col, seen.is_some(), a, t);
         let (title, sub) = if let Some(e) = &self.link.error {
             (tr("LINK FAILED"), e.clone())
         } else {
@@ -3693,8 +3918,11 @@ impl App {
         let note_h = if self.kind() == Kind::Yp4 { 34.0 } else { 0.0 };
         let inner = Rect::new(panel.x + 26.0, panel.y + 94.0, panel.w - 52.0, panel.h - 190.0 - note_h);
         if note_h > 0.0 {
-            let note = tr("Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again");
-            for (k, l) in ui::wrap(&self.g, Face::Mono, note, 11.0, inner.w).iter().take(2).enumerate() {
+            let note = match self.rom_keys() {
+                Some(k) => tf("Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again", &[&k]),
+                None => tr("Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again").to_string(),
+            };
+            for (k, l) in ui::wrap(&self.g, Face::Mono, &note, 11.0, inner.w).iter().take(2).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(inner.x, inner.y + inner.h + 18.0 + k as f32 * 14.0), 11.0, pal::alpha(pal::scale(pal::AMBER, 0.8), ap), Align::Left);
             }
         }
@@ -3925,38 +4153,8 @@ impl App {
                 }
                 if unknown_board {
                     // where the layout goes: the warning, loud
-                    let why = tf(
-                        "rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.",
-                        &[&self.kind().name()],
-                    );
-                    let lines = ui::wrap(&self.g, Face::Mono, &why, 11.0, inner.w - 28.0);
                     let room = (inner.y + inner.h + 30.0 - y - 8.0).max(60.0);
-                    let wr = Rect::new(inner.x, y + 8.0, inner.w, (56.0 + lines.len() as f32 * 14.0).min(room));
-                    let pulse = 0.6 + 0.4 * (t * 5.0).sin().abs();
-                    ui::panel(wr, pal::RED, ap * pulse);
-                    text::glitch_title(
-                        &self.g,
-                        tr("UNKNOWN PLAYER"),
-                        vec2(wr.x + 14.0, wr.y + 26.0),
-                        18.0,
-                        pal::RED,
-                        Align::Left,
-                        0.15,
-                        t,
-                        4.0,
-                        wr.w - 28.0,
-                    );
-                    for (k, l) in lines.iter().take(((wr.h - 40.0) / 14.0).max(1.0) as usize).enumerate() {
-                        text::draw(
-                            &self.g,
-                            Face::Mono,
-                            l,
-                            vec2(wr.x + 14.0, wr.y + 46.0 + k as f32 * 14.0),
-                            11.0,
-                            pal::alpha(pal::ICE, ap),
-                            Align::Left,
-                        );
-                    }
+                    bad_idea(&self.g, Rect::new(inner.x, y + 8.0, inner.w, room), self.kind(), ap, t);
                 }
             }
         }
@@ -3985,9 +4183,14 @@ impl App {
                 self.restore_from(path);
             }
         } else if unknown_board {
-            if ui::button(&mut self.ui, &self.g, fb, tr("FLASH ANYWAY"), Tone::Primary, window(st, 0.2, 0.5), true) {
-                self.any_board = true;
-                self.flash_pressed();
+            // the way it should go: triage; flashing it anyway is asked again
+            let ba = window(st, 0.2, 0.5);
+            let tw = fb.w * 0.6;
+            if ui::button(&mut self.ui, &self.g, Rect::new(fb.x, fb.y, tw, fb.h), tr("TRIAGE IT"), Tone::Primary, ba, true) {
+                self.triage_linked();
+            }
+            if ui::button(&mut self.ui, &self.g, Rect::new(fb.x + tw + 14.0, fb.y + 9.0, fb.w - tw - 14.0, fb.h - 18.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
+                self.ask_sure();
             }
         } else if !flash_ok {
             ui::panel(fb, pal::DIM, 0.35 * ap);
@@ -4494,8 +4697,12 @@ impl App {
             let na = ease_out_cubic(clamp01(st.min(9.0)));
             let r = Rect::new(cx - 250.0, 150.0, 500.0, 92.0);
             ui::panel(r, pal::AMBER, na);
-            text::glitch_title(&self.g, tr("SWITCH IT OFF, HOLD M, CONNECT USB"), vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
-            text::draw_spaced_fit(&self.g, Face::Semi, tr("keep holding M until it links"), vec2(r.x + r.w / 2.0, r.y + 72.0), 12.0, pal::ICE, Align::Center, 3.0, r.w - 30.0);
+            let (title, sub) = match self.rom_keys() {
+                Some(k) => (tf("SWITCH IT OFF, HOLD {0}, CONNECT USB", &[&k]), tf("keep holding {0} until it links", &[&k])),
+                None => (tr("SWITCH IT OFF, HOLD M, CONNECT USB").to_string(), tr("keep holding M until it links").to_string()),
+            };
+            text::glitch_title(&self.g, &title, vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
+            text::draw_spaced_fit(&self.g, Face::Semi, &sub, vec2(r.x + r.w / 2.0, r.y + 72.0), 12.0, pal::ICE, Align::Center, 3.0, r.w - 30.0);
             if let Some(p) = self.anchor_px(self.sel, Feature::Usb) {
                 trace(p, vec2(r.x + r.w / 2.0, r.y + r.h), pal::AMBER, 1.0, t);
             }
@@ -4998,10 +5205,14 @@ impl App {
         let unknown = !self.job.restoring && self.pkg.is_some() && e.starts_with("E158");
         let mut by = r.y + r.h + 30.0;
         if unknown {
-            let sw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 48.0).clamp(240.0, w);
-            if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("FLASH ANYWAY"), Tone::Primary, ba, true) {
-                self.any_board = true;
-                self.start_flash();
+            // triage first; flashing it anyway is asked again
+            let sw = ui::button_width(&self.g, tr("TRIAGE IT"), 48.0).clamp(240.0, w);
+            if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("TRIAGE IT"), Tone::Primary, ba, true) {
+                self.triage_linked();
+            }
+            let aw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 40.0).clamp(160.0, (w - sw - 16.0).max(160.0));
+            if ui::button(&mut self.ui, &self.g, Rect::new(x0 + sw + 16.0, by + 4.0, aw, 40.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
+                self.ask_sure();
             }
             by += 64.0;
         }
@@ -5098,7 +5309,6 @@ fn permission_hint() -> &'static str {
     }
 }
 
-/// The fault panel's title: FAULT, and the error's number if it has one.
 /// A board, or the boards it may be ("YP3-S / YP3-A"), for the GUI.
 fn board_label(id: &Ident) -> String {
     match id.boards.as_slice() {
@@ -5106,6 +5316,22 @@ fn board_label(id: &Ident) -> String {
         b => b.iter().map(|b| b.name()).collect::<Vec<_>>().join(" / "),
     }
 }
+
+/// The select screen's two columns: the list of models (with the quiz
+/// under it) on the left, the model's ID card on the right; the model
+/// itself turns between them.
+fn select_layout(sz: Vec2) -> (Rect, Rect) {
+    let lw = (sz.x * 0.28).clamp(300.0, 380.0);
+    let cw = (sz.x * 0.34).clamp(380.0, 470.0);
+    (Rect::new(44.0, 136.0, lw, sz.y - 136.0), Rect::new(sz.x - 40.0 - cw, 112.0, cw, sz.y - 200.0))
+}
+
+/// "sold as AGPTEK M7": the brand a player is sold under, if it has one.
+fn sold_as(brand: Option<&str>) -> Option<String> {
+    brand.map(|b| tf("sold as {0}", &[&b]))
+}
+
+/// The fault panel's title: FAULT, and the error's number if it has one.
 
 fn fault_title(e: &str) -> String {
     match i18n::code(e) {
@@ -5192,61 +5418,76 @@ fn cross(p: Vec2, c: Color, a: f32) {
     ui::line(p + vec2(-4.0, 4.0), p + vec2(4.0, -4.0), 2.0, pal::alpha(c, a));
 }
 
-/// A line from a HUD element to a point on the model, with packets
-/// running along it towards the model.
-/// A select-screen callout: where its box sits (model units, in the
-/// player's unturned frame) and which way its leader leaves the box
-/// (screen space, toward the player).
-struct Hint {
-    f: Feature,
-    label: &'static str,
-    at: Vec2,
-    out: Vec2,
+/// A radar sweeping round `c`, with a blip on it once something's there.
+fn radar(c: Vec2, rad: f32, col: Color, blip: bool, a: f32, t: f32) {
+    ui::ring(c, rad, 1.2, pal::alpha(col, 0.6 * a), 48);
+    ui::ring(c, rad * 0.62, 1.0, pal::alpha(col, 0.35 * a), 40);
+    ui::ring(c, rad * 0.25, 1.0, pal::alpha(col, 0.35 * a), 24);
+    let ang = t * 3.2;
+    for k in 0..14 {
+        let aa = ang - k as f32 * 0.06;
+        ui::line(c, c + Vec2::from_angle(aa) * rad, 1.6, pal::alpha(col, (1.0 - k as f32 / 14.0) * 0.6 * a));
+    }
+    if blip {
+        let p = c + Vec2::from_angle(1.1) * rad * 0.55;
+        let pulse = (t * 3.0) % 1.0;
+        draw_circle(p.x, p.y, 3.5, pal::alpha(col, a));
+        ui::ring(p, 4.0 + pulse * 12.0, 1.2, pal::alpha(col, (1.0 - pulse) * a), 20);
+    }
 }
 
-/// What tells the two players apart, laid out as on the design sketch:
-/// side features get a box beside the player, ports a box below it.
-fn hints(p: &Player) -> Vec<Hint> {
-    let (hw, hh) = (p.dims.x / 2.0, p.dims.y / 2.0);
-    let x = |f: Feature| p.anchor(f).map(|a| a.pos.x).unwrap_or(0.0);
-    let y = |f: Feature| p.anchor(f).map(|a| a.pos.y).unwrap_or(0.0);
-    let (from_left, from_right, from_below) = (vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, -1.0));
-    let below = -hh - 0.8;
-    let h = |f, label, at, out| Hint { f, label, at, out };
-    match p.kind {
-        Kind::Yp3 => vec![
-            h(Feature::Reset, tr("RESET"), vec2(hw + 0.8, y(Feature::Reset)), from_right),
-            h(Feature::Headphone, tr("HEADPHONE"), vec2(x(Feature::Headphone) - 0.4, below), from_below),
-            h(Feature::Usb, "USB-C", vec2(x(Feature::Usb) + 0.4, below), from_below),
-        ],
-        // (the YP3's body, but no reset hole known)
-        Kind::Yp4 => vec![
-            h(Feature::Headphone, tr("HEADPHONE"), vec2(x(Feature::Headphone) - 0.4, below), from_below),
-            h(Feature::Usb, "USB-C", vec2(x(Feature::Usb) + 0.4, below), from_below),
-        ],
-        Kind::Ts17 => vec![
-            // the pinhole is on the back: its leader runs dashed until the player turns
-            h(Feature::Reset, tr("RESET"), vec2(-hw - 0.8, -3.0), from_left),
-            h(Feature::Vol, tr("VOL"), vec2(hw + 0.8, y(Feature::Vol)), from_right),
-            h(Feature::Usb, "USB-C", vec2(x(Feature::Usb) - 0.55, below), from_below),
-            h(Feature::Power, tr("POWER"), vec2(0.0, below - 0.75), from_below),
-            h(Feature::Headphone, tr("HEADPHONE"), vec2(x(Feature::Headphone) + 0.55, below), from_below),
-        ],
+
+
+/// Yaw and pitch that show the card slot: `turn` round toward its side,
+/// or for a slot on top, a little round and the top tipped toward the
+/// camera (`pitch` otherwise).
+fn slot_view(p: &Player, turn: f32, pitch: f32) -> (f32, f32) {
+    match p.anchor(Feature::Sd).map(|a| a.normal) {
+        Some(n) if n.y > 0.5 => (turn * 0.3, pitch + 0.45),
+        Some(n) if n.x > 0.5 => (-turn, pitch),
+        _ => (turn, pitch),
     }
 }
 
 /// Yaw and pitch that show an anchor to the camera: a three-quarter view
-/// of a side, the back square on, or the bottom tipped up. The yaw is the
+/// of a side, the back square on, or the bottom (top) tipped up (down). The yaw is the
 /// turn nearest `cur`, so the player takes the short way round.
 fn aim_at(an: model::Anchor, cur: f32) -> (f32, f32) {
     let n = an.normal;
     let (yaw, pitch) = if n.y < -0.5 {
         (-0.4 * an.pos.x.clamp(-1.0, 1.0), -0.5)
+    } else if n.y > 0.5 {
+        (-0.4 * an.pos.x.clamp(-1.0, 1.0), 0.55)
     } else {
         let full = (-n.x).atan2(n.z);
         (if n.x.abs() > 0.5 { full * 0.62 } else { full }, 0.12)
     };
     (yaw + ((cur - yaw) / TAU).round() * TAU, pitch)
+}
+
+/// The payload screen's warning for a player rockslop doesn't know: loud,
+/// in `r` (as much of it as it needs).
+fn bad_idea(g: &Gfx, r: Rect, kind: Kind, a: f32, t: f32) {
+    let why = tf(
+        "rockslop doesn't know this {0}-family player: it may be another model that only looks the same. This firmware may not start on it. The backup is taken first, and download mode should still bring it back.",
+        &[&kind.name()],
+    );
+    let triage = tr("TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.");
+    let tw = r.w - 28.0;
+    let (lines, more) = (ui::wrap(g, Face::Mono, &why, 11.0, tw), ui::wrap(g, Face::Mono, triage, 11.0, tw));
+    let wr = Rect::new(r.x, r.y, r.w, (86.0 + (lines.len() + more.len()) as f32 * 14.0 + 8.0).min(r.h));
+    let pulse = 0.6 + 0.4 * (t * 5.0).sin().abs();
+    ui::panel(wr, pal::RED, a * pulse);
+    ui::hazard(Rect::new(wr.x + 10.0, wr.y + 8.0, wr.w - 20.0, 5.0), t * 16.0, a * 0.8);
+    text::glitch_title(g, tr("THIS IS A BAD IDEA"), vec2(wr.x + 14.0, wr.y + 36.0), 20.0, pal::RED, Align::Left, 0.1, t, 4.0, tw);
+    text::draw_fit(g, Face::Semi, tr("it probably won't work"), vec2(wr.x + 14.0, wr.y + 56.0), 13.0, pal::alpha(pal::AMBER, a), Align::Left, tw);
+    let rows = ((wr.h - 74.0) / 14.0).max(1.0) as usize;
+    let all = lines.iter().map(|l| (l, pal::ICE)).chain(more.iter().map(|l| (l, pal::ACID)));
+    for (k, (l, c)) in all.take(rows).enumerate() {
+        // a gap before the triage line
+        let gap = if k >= lines.len() { 6.0 } else { 0.0 };
+        text::draw(g, Face::Mono, l, vec2(wr.x + 14.0, wr.y + 76.0 + gap + k as f32 * 14.0), 11.0, pal::alpha(c, a), Align::Left);
+    }
 }
 
 /// The epilepsy warning, under the players' feet on the boot screen. It
@@ -5277,25 +5518,9 @@ fn epilepsy(g: &Gfx, sz: Vec2, a: f32) {
     text::draw_spaced(g, Face::Mono, joke, vec2(r.x + r.w / 2.0, r.y + 64.0), js, pal::alpha(jc, a), Align::Center, jsp);
 }
 
-/// A mouse pointer drawn in the scene, its tip at `p`: ringed while it
-/// holds the button down.
-fn ghost_pointer(p: Vec2, down: bool, a: f32, time: f32) {
-    let s = 1.3;
-    let pts: Vec<Vec2> = [(0.0, 0.0), (0.0, 17.0), (4.0, 13.0), (7.0, 20.0), (10.0, 19.0), (7.0, 12.0), (12.0, 12.0)]
-        .iter()
-        .map(|(x, y)| p + vec2(*x, *y) * s)
-        .collect();
-    let fill = Color::new(0.02, 0.01, 0.05, 0.85 * a);
-    ui::fill_convex(&[pts[0], pts[1], pts[6]], fill);
-    ui::fill_convex(&[pts[2], pts[3], pts[4], pts[5]], fill);
-    ui::polyline(&pts, 1.6, pal::alpha(pal::WHITE, a), true);
-    if down {
-        let ph = (time * 2.2) % 1.0;
-        ui::ring(p, 5.0 + ph * 10.0, 1.4, pal::alpha(pal::MAGENTA, (1.0 - ph) * a), 24);
-        ui::ring(p, 4.0, 1.4, pal::alpha(pal::MAGENTA, a), 16);
-    }
-}
 
+/// A line from a HUD element to a point on the model, with packets
+/// running along it towards the model.
 fn trace(anchor: Vec2, from: Vec2, c: Color, t: f32, time: f32) {
     if t <= 0.0 {
         return;

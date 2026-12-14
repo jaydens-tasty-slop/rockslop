@@ -17,6 +17,7 @@ use super::yp3::{self, crc32, Yp3};
 use super::*;
 use crate::err;
 use crate::pkg::{hex, sha256, Package};
+use crate::triage;
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::io::Write;
@@ -69,11 +70,34 @@ pub struct Real {
     rdm: Rdm,
     /// the stock image the last flash of each player put on the card
     stock: HashMap<Kind, Backup>,
+    /// the unknown-player path is open (`Cmd::Survey`): the bus as last
+    /// reported, and the chip ids of Actions download modes by where they sit
+    survey: Option<Vec<usb::Plugged>>,
+    chips: HashMap<(u8, u8), Option<u16>>,
 }
 
 impl Real {
     pub fn new() -> Real {
-        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new() }
+        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new() }
+    }
+
+    /// Every device on the bus, when it changed; an Actions download mode
+    /// with its chip id (read once per arrival, by the ROM's identify
+    /// command, which writes nothing).
+    fn survey_bus(&mut self, ev: &Sink) {
+        let mut all = usb::all();
+        for p in all.iter_mut().filter(|p| (p.vid, p.pid) == (ts17::VID, ts17::PID_ADFU)) {
+            if !self.chips.contains_key(&p.at) {
+                let Ok(_l) = dev_lock(Kind::Ts17) else { continue };
+                let chip = Ts17::open().and_then(|mut t| t.identify()).ok();
+                self.chips.insert(p.at, chip);
+            }
+            p.chip = self.chips[&p.at];
+        }
+        if self.survey.as_ref() != Some(&all) {
+            ev.send(Event::Bus(all.clone()));
+            self.survey = Some(all);
+        }
     }
 }
 
@@ -142,6 +166,11 @@ fn mv_text(mv: Option<u32>) -> String {
 impl Backend for Real {
     fn scan(&mut self, ev: &Sink) -> Vec<Seen> {
         let now = seen_now();
+        // the unknown-player path: hands off (the guard writes the PMU)
+        if self.survey.is_some() {
+            self.survey_bus(ev);
+            return now;
+        }
         // Nothing stops the charger while a player sits in download mode:
         // look at it every minute.
         for s in &now {
@@ -178,7 +207,7 @@ impl Backend for Real {
 
     fn run(&mut self, cmd: Cmd, ev: &Sink) -> Result<(), String> {
         match cmd {
-            Cmd::Watch(_) => Ok(()),
+            Cmd::Watch(_) | Cmd::Pick(_) => Ok(()),
             Cmd::Kick(kind) => {
                 let _l = dev_lock(kind)?;
                 kick(kind, ev)
@@ -218,6 +247,13 @@ impl Backend for Real {
                 Ok(())
             }
             Cmd::SyncTo { kind, package, mount } => self.sync_to(kind, &package, &mount, ev),
+            Cmd::Survey(on) => {
+                // an empty list first: the next scan reports the bus
+                self.survey = on.then(Vec::new);
+                self.chips.clear();
+                Ok(())
+            }
+            Cmd::Triage { usb, answers } => self.triage(usb, &answers, ev),
         }
     }
 }
@@ -908,6 +944,107 @@ impl Real {
         ev.send(Event::Done(Outcome { restored: true, replug: kind == Kind::Yp4, ..Default::default() }));
         Ok(())
     }
+}
+
+impl Real {
+    /// Triage: whatever can be read from the player without writing to it
+    /// (the flash as a backup reads it, the board and firmware checks
+    /// skipped), packed into an archive in the backups' folder.
+    fn triage(&mut self, usb: usb::Plugged, answers: &[(String, String)], ev: &Sink) -> Result<(), String> {
+        // the device as it is now: its strings (it may have been named by
+        // its family's ids alone), and the chip id already read
+        let usb = usb::all()
+            .into_iter()
+            .find(|p| (p.vid, p.pid) == (usb.vid, usb.pid) && (usb.serial.is_none() || p.serial == usb.serial))
+            .map_or(usb.clone(), |p| usb::Plugged { chip: usb.chip, ..p });
+        let mut a = triage::Archive::new(&usb, answers);
+        ev.phase(Phase::Connect);
+        ev.info(format!("triage: {} ({})", usb.id(), a.class().label(&usb)));
+        match a.class().readable() {
+            Some(kind) => {
+                let _l = dev_lock(kind)?;
+                let mut d = self.connect(kind, false, ev)?;
+                facts(&mut d, &mut a, ev)?;
+                let g = kind.geometry();
+                ev.send(Event::Layout { sectors: g.size / g.sector, sector_size: g.sector });
+                let img = self.dump(&mut d, ev)?;
+                let id = board::from_image(kind, &img);
+                ev.probe("MODEL", format!("{} ({})", id.label(), id.why), None);
+                a.fact("MODEL", format!("{} ({})", id.label(), id.why));
+                a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
+                boot_rom(&mut d, &mut a, ev)?;
+                helpers(&mut d, &mut a, ev)?;
+            }
+            None => {
+                ev.warn("not in download mode for a chip rockslop reads: the archive holds what USB tells");
+                a.todo(triage::NO_FLASH);
+            }
+        }
+        let r = a.save(&backup::dir())?;
+        ev.ok(format!("triage archive -> {}", r.path.display()));
+        ev.phase(Phase::Done);
+        ev.send(Event::Triaged(r));
+        Ok(())
+    }
+}
+
+/// What the player says about itself, for triage: read only, no pass or
+/// fail (the helpers the reads take go to RAM, as for any backup).
+fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+    ev.phase(Phase::Probe);
+    let mut put = |k: &str, v: String| {
+        ev.probe(k, v.clone(), None);
+        a.fact(k, v);
+    };
+    match d {
+        Dev::Yp3(y) => {
+            put("USB", y.inquiry()?);
+            put("SERIAL", y.serial.clone().unwrap_or_default());
+            put("CPU", format!("CPUID 0x{:08X}", y.info()?[8]));
+            let j = y.jedec()?;
+            put("FLASH", format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]));
+        }
+        Dev::Ts17(t) => {
+            put("CHIP", format!("0x{:04X}", t.identify()?));
+            t.install()?;
+            put("CPU", format!("CPUID 0x{:08X}", t.read32(0xE000_ED00)?));
+        }
+        Dev::Yp4(r) => put("SERIAL", r.serial().unwrap_or_default()),
+    }
+    Ok(())
+}
+
+/// The chip's boot ROM, where a read path rockslop has reaches it: the
+/// SL6801's, through its ROM's own memory read.
+fn boot_rom(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+    match d {
+        Dev::Yp3(y) => {
+            let (lo, hi) = yp3::BOOT_ROM;
+            ev.info(format!("reading the boot ROM, {} KiB", (hi - lo) / 1024));
+            let mut rom = Vec::with_capacity((hi - lo) as usize);
+            for at in (lo..hi).step_by(0x1000) {
+                rom.extend(y.read_mem(at, 0x1000)?);
+                ev.progress((at + 0x1000 - lo) as f32 / (hi - lo) as f32);
+            }
+            a.add("bootrom.bin", rom, "the SL6801's boot ROM");
+        }
+        // TODO(triage): the Lark's and the SL6806's boot ROMs: no read path
+        // in rockslop reaches them yet
+        Dev::Ts17(_) | Dev::Yp4(_) => a.todo(triage::NO_BOOT_ROM),
+    }
+    Ok(())
+}
+
+/// The hook for each port's later triage work (TODO.md, "Triage mode"): a
+/// RAM-only helper payload reading PMU registers (never writing them), GPIO
+/// inputs with pulls on and off, every ADC channel and the LCD controller's
+/// id; then the active tests with the user (each button in turn, a red
+/// screen, the backlight, a tone). Each adds its results to the archive.
+fn helpers(d: &mut Dev, a: &mut triage::Archive, _ev: &Sink) -> Result<(), String> {
+    match d {
+        Dev::Yp3(_) | Dev::Ts17(_) | Dev::Yp4(_) => a.todo(triage::LATER),
+    }
+    Ok(())
 }
 
 /// Which board, from the whole flash. With Rockbox on it a YP3-S and a

@@ -55,14 +55,6 @@ ENGAGE
 = ЗАПУСК
 CLICK TO ENGAGE
 = КЛІК: ЗАПУСК
-RESET
-= RESET
-HEADPHONE
-= НАВУШНИКИ
-VOL
-= ГУЧН
-POWER
-= ЖИВЛЕННЯ
 POWER OFF
 = ВИМКНИ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = У ній є Rockbox, тож це не штатна прошивка.
 Flash it only if you're sure it came from a {0}.
 = Прошивай, лише якщо певен, що вона від {0}.
-also {0}
-= також {0}
 FLASH ANYWAY
 = ВСЕ ОДНО
 UNKNOWN PLAYER

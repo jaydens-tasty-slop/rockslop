@@ -44,7 +44,9 @@ pub mod consent;
 pub mod device;
 pub mod log;
 pub mod pkg;
+pub mod quiz;
 pub mod releases;
+pub mod triage;
 
 #[cfg(test)]
 mod tests {

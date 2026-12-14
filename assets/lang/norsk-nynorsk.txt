@@ -55,14 +55,6 @@ ENGAGE
 = START
 CLICK TO ENGAGE
 = KLIKK FOR Å STARTE
-RESET
-= RESET
-HEADPHONE
-= HOVUDTELEFON
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = SLÅ AV
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Han har Rockbox i seg, så han er ikkje original firmware.
 Flash it only if you're sure it came from a {0}.
 = Flash han berre viss du er sikker på at han kom frå ein {0}.
-also {0}
-= òg {0}
 FLASH ANYWAY
 = FLASH LIKEVEL
 UNKNOWN PLAYER

@@ -55,14 +55,6 @@ ENGAGE
 = ACTIVEAZĂ
 CLICK TO ENGAGE
 = CLICK PT. ACTIVARE
-RESET
-= RESET
-HEADPHONE
-= CĂȘTI
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = OPREȘTE
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Conține Rockbox, deci nu este firmware original.
 Flash it only if you're sure it came from a {0}.
 = Flashează-l doar dacă ești sigur că provine de la un {0}.
-also {0}
-= și {0}
 FLASH ANYWAY
 = FLASHEAZĂ TOTUȘI
 UNKNOWN PLAYER

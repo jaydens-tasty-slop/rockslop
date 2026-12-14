@@ -55,14 +55,6 @@ ENGAGE
 = ALUSTA
 CLICK TO ENGAGE
 = KLÕPSA: ALUSTA
-RESET
-= RESET
-HEADPHONE
-= KÕRVAKLAPID
-VOL
-= VOL
-POWER
-= TOIDE
 POWER OFF
 = TOIDE VÄLJA
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Selles on Rockbox, seega pole see tehase firmware.
 Flash it only if you're sure it came from a {0}.
 = Flashi seda ainult siis, kui oled kindel, et see pärineb mängijalt {0}.
-also {0}
-= ka {0}
 FLASH ANYWAY
 = FLASHI IGAL JUHUL
 UNKNOWN PLAYER

@@ -55,14 +55,6 @@ ENGAGE
 = СТАРТ
 CLICK TO ENGAGE
 = КЛИК: СТАРТ
-RESET
-= RESET
-HEADPHONE
-= СЛУШАЛКИ
-VOL
-= ЗВУК
-POWER
-= ЗАХРАНВАНЕ
 POWER OFF
 = ИЗКЛЮЧИ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Съдържа Rockbox, така че не е заводски фърмуер.
 Flash it only if you're sure it came from a {0}.
 = Флашвай го само ако си сигурен, че е от {0}.
-also {0}
-= също {0}
 FLASH ANYWAY
 = ФЛАШНИ ВСЕКИ СЛУЧАЙ
 UNKNOWN PLAYER

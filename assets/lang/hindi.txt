@@ -55,14 +55,6 @@ ENGAGE
 = शुरू
 CLICK TO ENGAGE
 = शुरू करने क्लिक करें
-RESET
-= RESET
-HEADPHONE
-= हेडफ़ोन
-VOL
-= वॉल्यूम
-POWER
-= POWER
 POWER OFF
 = बंद करें
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = इसमें Rockbox है, इसलिए यह स्टॉक फ़र्मवेयर नहीं है।
 Flash it only if you're sure it came from a {0}.
 = इसे तभी फ़्लैश करें जब आपको पक्का यक़ीन हो कि यह {0} से आया है।
-also {0}
-= साथ ही {0}
 FLASH ANYWAY
 = फिर भी फ़्लैश करें
 UNKNOWN PLAYER

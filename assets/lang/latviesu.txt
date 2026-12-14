@@ -55,14 +55,6 @@ ENGAGE
 = AKTIVIZĒT
 CLICK TO ENGAGE
 = KLIKŠĶINI
-RESET
-= RESET
-HEADPHONE
-= AUSTIŅAS
-VOL
-= SKAĻ.
-POWER
-= BAROŠANA
 POWER OFF
 = IZSLĒDZ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Tajā ir Rockbox, tāpēc tas nav rūpnīcas firmware.
 Flash it only if you're sure it came from a {0}.
 = Ieflešo to tikai tad, ja esi drošs, ka tas nāk no {0}.
-also {0}
-= arī {0}
 FLASH ANYWAY
 = IEFLEŠOT TOMĒR
 UNKNOWN PLAYER

@@ -64,12 +64,6 @@ ENGAGE
 CLICK TO ENGAGE
 # drag a player model with the mouse to turn it round
 DRAG TO SPIN
-# labels pointing at parts of the player model
-RESET
-HEADPHONE
-# the volume key
-VOL
-POWER
 
 ## Download-mode instructions (YP3)
 # first step when the player is plugged in running its own firmware
@@ -291,9 +285,6 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 It has Rockbox in it, so it isn't stock firmware.
 # {0} = a player name
 Flash it only if you're sure it came from a {0}.
-# under a player's name on the first screen: the other models it stands for
-# ({0} = model names, "YP3-S, YP3-A"): their owners pick this player too
-also {0}
 FLASH ANYWAY
 # a player that answers like a supported one, but whose firmware rockslop
 # has never seen: a big warning before flashing it
@@ -628,3 +619,182 @@ can't save the download: {0}
 the download stopped: {0}
 the download is the wrong size: {0} bytes, not {1}
 the download doesn't match GitHub's checksum: sha256 {0}
+
+## Which one is mine? A quiz that tells the players apart by how they
+## look; then the way on for a player rockslop doesn't know: it watches USB
+## for it, and triage reads it (only reads) for a bug report.
+# the select screen's button, and the link screen's beside its model picker
+WHICH ONE IS MINE?
+NOT SURE?
+# bottom-left prompt, after "> " (terminal style)
+identifying target
+# the question panel. {0} = a number
+QUESTION {0}
+{0} PLAYERS LEFT
+NOT SURE
+YES
+NO
+# the questions, each with a hint under it, and the answers' hints
+Does it have a touchscreen?
+the screen reacts to a finger
+Is there a camera on the back?
+a small round lens
+Which USB port does it have?
+look at the end of the cable that goes in the player
+USB-C
+small and oval: fits either way up
+MICRO-USB
+flat, with sloped sides: one way up
+MINI-USB
+thicker and older: one way up
+# answered with a number: 3 or 6
+How many keys are on its edges?
+count every key you can press on the sides, top and bottom
+all on the right edge
+5 on the sides, plus power
+Are the front keys flat touch keys that don't click?
+printed on the glass: nothing moves when you press them
+Is there an ON/OFF switch, rather than a power key?
+a switch stays where you push it
+Is there a power slide switch?
+on the top or bottom edge, beside the ports
+Are there volume keys on the side?
+keys you press on an edge
+Are there separate M and Back keys next to the round pad?
+two keys of their own, above the pad
+# the player the quiz named. {0} = its name (YP3-A, TS28, ...)
+IDENTIFIED
+Rockbox runs on the {0}: rockslop can install it.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+Sorry: the {0}'s chip can't run Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+checking the releases
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+# stamped across the model of a player that isn't one rockslop supports
+WRONG CHIP
+CHIP UNKNOWN
+# what to check the player against: a short list, one feature a line
+CHECK YOURS
+# {0} = SEE PICTURES (the button under this line), {1} = the player's name
+Not sure? {0} shows photos of the {1} to compare with yours.
+SEE PICTURES
+INSTALL ROCKBOX
+FIND OUT
+THAT'S NOT IT
+# players rockslop doesn't support: keep the names, translate "look-alike"
+YP3-A look-alike
+S5
+US212D
+# the players' features, for CHECK YOURS
+plastic case with a grippy coating
+USB-C port
+a round click wheel and a centre key, and no other keys
+reset pinhole on the right edge
+speaker on the back
+plastic case: pink, red, blue, green, black or white
+power slide switch on the bottom
+round pad marked M and VOL, with track and play symbols
+microSD slot on the right edge
+no reset pinhole
+aluminum case with plastic ends
+micro-USB port
+power slide switch on top
+pad ring marked MENU and VOL, with track symbols
+microSD slot on top
+no speaker grill on the back
+aluminum case, just like the YP3-A
+mini-USB port, not micro-USB
+star-shaped speaker grill on the back
+power slide switch, and a pad ring marked MENU and VOL
+plastic case, often in two colours
+a ring of keys: M, Back and the track keys, with play in the centre
+volume up and down on the right edge
+on/off key on the bottom edge
+reset pinhole on the back
+hard white plastic case
+M and Back keys beside the round pad
+the centre of the pad is the power key
+microSD slot on the left edge
+aluminum case
+flat touch keys on the glass: menu, back, a round pad and play
+power, Vol+ and Vol- on the edge
+reset pinhole
+flat touch keys on the glass
+2 keys on the side and an ON/OFF switch
+2.8" touchscreen
+metal frame
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+touchscreen
+plastic case
+5 keys on the edges, plus power
+a speaker
+2" touchscreen
+a camera on the back
+metal frame; it comes with a case
+power on the left edge, Vol+ and Vol- on the right
+3 keys on the edge
+plastic case with a clip
+# the unknown player: rockslop watches USB for it
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+waiting for a new USB device
+NOTHING NEW
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+# under the three players: the chips rockslop knows (SL6801, ACTIONS
+# LARK, SL6806), and the one that turned up
+THE CHIPS ROCKSLOP KNOWS
+SAME CHIP
+# what turned up. {0} = a player's name (YP3, TS17, YP4)
+KNOWN CHIP
+ACTIONS CHIP
+UNKNOWN DEVICE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+This player runs rockslop's Rockbox already: it's a {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+# triage: a look at the player that writes nothing, saved as a file for a
+# bug report
+TRIAGE IT
+REPORT IT
+CONTINUE
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+TRIAGE SAVED
+TRIAGE FAILED
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+# the brands a player is sold under (proper nouns, as on the box): "sold as AGPTEK M7"
+sold as {0}
+# the first screen: every model in a list, by family ({0} = the family's
+# first model, "YP3 FAMILY"), each ready to install or not yet
+{0} FAMILY
+READY
+COMING SOON
+# under the list: the quiz, for someone who can't tell
+DON'T KNOW WHICH ONE YOU HAVE?
+a few questions about how it looks
+# the M7's and D30's download mode: keys on the edge, held while the cable
+# goes in. {0} = the keys, as printed on the player ("POWER + VOL-", "VOL-")
+HOLD POWER + VOL-
+HOLD VOL-
+unplugged: the player must be off
+keep holding {0} until it links
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+OPEN THE ISSUE
+COPY PATH
+PATH COPIED
+# a player of a known family whose firmware rockslop doesn't know: flashing
+# it anyway is a bad idea, asked twice
+THIS IS A BAD IDEA
+it probably won't work
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+FLASH ANYWAY?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+YES, FLASH IT
+# device log lines. {0} = USB ids, a path or a size; {1} = what the device is
+triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+reading the boot ROM, {0} KiB
+triage archive -> {0}
+could not save the triage archive {0}: {1}

@@ -55,14 +55,6 @@ ENGAGE
 = INDÍT
 CLICK TO ENGAGE
 = KATT. INDÍTÁSHOZ
-RESET
-= RESET
-HEADPHONE
-= FEJHALLGATÓ
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = KIKAPCS.
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox van benne, ezért nem gyári firmware.
 Flash it only if you're sure it came from a {0}.
 = Csak akkor told fel, ha biztos vagy benne, hogy {0} lejátszóból származik.
-also {0}
-= {0} is
 FLASH ANYWAY
 = FELÍRÁS MÉGIS
 UNKNOWN PLAYER

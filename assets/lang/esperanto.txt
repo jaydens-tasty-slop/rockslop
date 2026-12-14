@@ -55,14 +55,6 @@ ENGAGE
 = AKTIVIGI
 CLICK TO ENGAGE
 = KLAKU POR AKTIVIGI
-RESET
-= RESET
-HEADPHONE
-= KAPTELEFONOJ
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = MALŜALTI
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Ĝi enhavas Rockbox, do ĝi ne estas fabrika programaro.
 Flash it only if you're sure it came from a {0}.
 = Flash-skribu ĝin nur se vi certas, ke ĝi venis de {0}.
-also {0}
-= ankaŭ {0}
 FLASH ANYWAY
 = TAMEN FLASH-SKRIBI
 UNKNOWN PLAYER

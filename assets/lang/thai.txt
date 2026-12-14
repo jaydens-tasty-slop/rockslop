@@ -55,14 +55,6 @@ ENGAGE
 = เริ่ม
 CLICK TO ENGAGE
 = คลิกเพื่อเริ่ม
-RESET
-= RESET
-HEADPHONE
-= หูฟัง
-VOL
-= เสียง
-POWER
-= POWER
 POWER OFF
 = ปิดเครื่อง
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = มี Rockbox อยู่ข้างใน จึงไม่ใช่เฟิร์มแวร์ต้นฉบับ
 Flash it only if you're sure it came from a {0}.
 = แฟลชก็ต่อเมื่อมั่นใจว่ามาจาก {0} จริงๆ
-also {0}
-= รวมถึง {0}
 FLASH ANYWAY
 = แฟลชต่อไป
 UNKNOWN PLAYER

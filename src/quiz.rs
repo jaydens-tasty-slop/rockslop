@@ -1,0 +1,442 @@
+//! "Which one is mine?": a short decision tree over what the players look
+//! like, from the website's hardware rows (rockslop.jayd.ml/players/). The
+//! YP3, YP3-S and YP3-A look the same on USB, so their owners can only tell
+//! them apart by eye. Pure data: the GUI shows it with the 3D models, the
+//! CLI asks it in text. Every question also offers NOT SURE, which leads to
+//! the unknown-player path (as does an answer the tree has no player for).
+//!
+//! Every user-visible line here is a key in assets/lang/strings.txt.
+
+use crate::device::board::Board;
+
+/// The part of the player a question is about: the GUI turns the models
+/// to show it and lights it up.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Part {
+    Screen,
+    Camera,
+    Usb,
+    /// the keys on the front
+    Keys,
+    /// keys on the edges (volume, power)
+    Edge,
+    /// a power slide switch
+    Slide,
+    /// separate M and Back keys
+    Menu,
+}
+
+/// Where an answer leads.
+#[derive(Clone, Copy, Debug)]
+pub enum Next {
+    Ask(usize),
+    Is(&'static Leaf),
+    /// a player that isn't in the tree
+    Unknown,
+}
+
+pub struct Answer {
+    /// short, uppercase: the button
+    pub label: &'static str,
+    /// a few words under it ("" for none)
+    pub hint: &'static str,
+    pub next: Next,
+}
+
+pub struct Question {
+    pub ask: &'static str,
+    /// how to tell, in a few words
+    pub hint: &'static str,
+    pub part: Part,
+    pub answers: &'static [Answer],
+}
+
+/// What rockslop can do for a player.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum What {
+    Board(Board),
+    /// its chip can't run Rockbox
+    Rejected,
+    /// nobody knows what's inside yet
+    Unknown,
+}
+
+/// Where the quiz ends: a player, with its site page.
+#[derive(Debug)]
+pub struct Leaf {
+    /// the website's id for it (`Board::id` for a board)
+    pub id: &'static str,
+    pub name: &'static str,
+    pub what: What,
+    /// the 3D model shown for it: its own, or for a player rockslop has no
+    /// model of, the board it looks most like
+    pub model: Board,
+    /// what to check it against, in plain words (from its page)
+    pub looks: &'static [&'static str],
+    /// the brand it's sold under (a board's is `Board::brand`)
+    pub brand: Option<&'static str>,
+}
+
+/// What the quiz's result means today.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Verdict {
+    /// rockslop can install it now
+    Install(Board),
+    /// known, but there's no release for it yet
+    Soon(Board),
+    Rejected,
+    Unknown,
+}
+
+impl Leaf {
+    /// Its page on the website, with its photos.
+    pub fn page(&self) -> String {
+        match self.what {
+            What::Board(_) => format!("{}/players/{}/", crate::WEBSITE, self.id),
+            _ => format!("{}/players/failed/{}/", crate::WEBSITE, self.id),
+        }
+    }
+
+    /// `released`: whether a release has a build for a package target.
+    pub fn verdict(&self, released: impl Fn(&str) -> bool) -> Verdict {
+        match self.what {
+            What::Board(b) if b.shown() && released(b.target()) => Verdict::Install(b),
+            What::Board(b) => Verdict::Soon(b),
+            What::Rejected => Verdict::Rejected,
+            What::Unknown => Verdict::Unknown,
+        }
+    }
+}
+
+const fn board(b: Board, id: &'static str, name: &'static str, looks: &'static [&'static str]) -> Leaf {
+    Leaf { id, name, what: What::Board(b), model: b, looks, brand: b.brand() }
+}
+
+pub static YP3: Leaf = board(
+    Board::Yp3,
+    "yp3",
+    "YP3",
+    &[
+        "plastic case with a grippy coating",
+        "USB-C port",
+        "a round click wheel and a centre key, and no other keys",
+        "reset pinhole on the right edge",
+        "speaker on the back",
+    ],
+);
+pub static YP3_S: Leaf = board(
+    Board::Yp3S,
+    "yp3-s",
+    "YP3-S",
+    &[
+        "plastic case: pink, red, blue, green, black or white",
+        "USB-C port",
+        "power slide switch on the bottom",
+        "round pad marked M and VOL, with track and play symbols",
+        "microSD slot on the right edge",
+        "no reset pinhole",
+    ],
+);
+pub static YP3_A: Leaf = board(
+    Board::Yp3A,
+    "yp3-a",
+    "YP3-A",
+    &[
+        "aluminum case with plastic ends",
+        "micro-USB port",
+        "power slide switch on top",
+        "pad ring marked MENU and VOL, with track symbols",
+        "microSD slot on top",
+        "no speaker grill on the back",
+    ],
+);
+pub static YP3_T28M: Leaf = board(
+    Board::Yp3T28m,
+    "yp3-t28m",
+    "YP3-T28M",
+    &[
+        "2.8\" touchscreen",
+        "metal frame",
+        "USB-C port",
+        "power, Vol+ and Vol- on the right edge, with a reset pinhole",
+        "microSD slot on the left edge",
+    ],
+);
+pub static TS17: Leaf = board(
+    Board::Ts17,
+    "ts17",
+    "TS17",
+    &[
+        "plastic case, often in two colours",
+        "USB-C port",
+        "a ring of keys: M, Back and the track keys, with play in the centre",
+        "volume up and down on the right edge",
+        "on/off key on the bottom edge",
+        "reset pinhole on the back",
+    ],
+);
+pub static TS28: Leaf = board(
+    Board::Ts28,
+    "ts28",
+    "TS28",
+    &["touchscreen", "plastic case", "USB-C port", "5 keys on the edges, plus power", "a speaker"],
+);
+pub static YP4: Leaf = board(
+    Board::Yp4,
+    "yp4",
+    "YP4",
+    &[
+        "hard white plastic case",
+        "USB-C port",
+        "M and Back keys beside the round pad",
+        "the centre of the pad is the power key",
+        "microSD slot on the left edge",
+        "reset pinhole on the right edge",
+    ],
+);
+pub static M7: Leaf = board(
+    Board::M7,
+    "m7",
+    "M7",
+    &[
+        "aluminum case",
+        "USB-C port",
+        "flat touch keys on the glass: menu, back, a round pad and play",
+        "power, Vol+ and Vol- on the edge",
+        "reset pinhole",
+    ],
+);
+pub static D30: Leaf = board(
+    Board::D30,
+    "d30",
+    "D30",
+    &[
+        "2\" touchscreen",
+        "a camera on the back",
+        "metal frame; it comes with a case",
+        "USB-C port",
+        "power on the left edge, Vol+ and Vol- on the right",
+        "microSD slot on the left edge",
+    ],
+);
+pub static S5: Leaf = Leaf {
+    id: "s5",
+    name: "S5",
+    what: What::Rejected,
+    model: Board::Yp3T28m,
+    looks: &["touchscreen", "micro-USB port", "3 keys on the edge", "plastic case with a clip"],
+    brand: Some("QNGEE S5"),
+};
+pub static US212D: Leaf = Leaf {
+    id: "us212d",
+    name: "US212D",
+    what: What::Rejected,
+    model: Board::M7,
+    looks: &["aluminum case", "USB-C port", "flat touch keys on the glass", "2 keys on the side and an ON/OFF switch", "speaker on the back"],
+    brand: Some("Skibiles"),
+};
+pub static YP3_A_LOOKALIKE: Leaf = Leaf {
+    id: "yp3-a-lookalike",
+    name: "YP3-A look-alike",
+    what: What::Unknown,
+    model: Board::Yp3A,
+    looks: &[
+        "aluminum case, just like the YP3-A",
+        "mini-USB port, not micro-USB",
+        "star-shaped speaker grill on the back",
+        "power slide switch, and a pad ring marked MENU and VOL",
+        "microSD slot on top",
+    ],
+    brand: Some("NVPONE"),
+};
+
+/// Every place the quiz can end, in lineup order.
+pub static LEAVES: [&Leaf; 12] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
+
+const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
+    [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
+}
+
+const fn usb(c: Next, micro: Next, mini: Next) -> [Answer; 3] {
+    [
+        Answer { label: "USB-C", hint: "small and oval: fits either way up", next: c },
+        Answer { label: "MICRO-USB", hint: "flat, with sloped sides: one way up", next: micro },
+        Answer { label: "MINI-USB", hint: "thicker and older: one way up", next: mini },
+    ]
+}
+
+const USB_ASK: &str = "Which USB port does it have?";
+const USB_HINT: &str = "look at the end of the cable that goes in the player";
+
+/// The tree: the first question is the start.
+pub static QUESTIONS: [Question; 10] = [
+    // 0
+    Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
+    // 1
+    Question { ask: "Is there a camera on the back?", hint: "a small round lens", part: Part::Camera, answers: &yes_no(Next::Is(&D30), Next::Ask(2)) },
+    // 2
+    Question { ask: USB_ASK, hint: USB_HINT, part: Part::Usb, answers: &usb(Next::Ask(3), Next::Is(&S5), Next::Unknown) },
+    // 3
+    Question {
+        ask: "How many keys are on its edges?",
+        hint: "count every key you can press on the sides, top and bottom",
+        part: Part::Edge,
+        answers: &[
+            Answer { label: "3", hint: "all on the right edge", next: Next::Is(&YP3_T28M) },
+            Answer { label: "6", hint: "5 on the sides, plus power", next: Next::Is(&TS28) },
+        ],
+    },
+    // 4
+    Question {
+        ask: "Are the front keys flat touch keys that don't click?",
+        hint: "printed on the glass: nothing moves when you press them",
+        part: Part::Keys,
+        answers: &yes_no(Next::Ask(5), Next::Ask(6)),
+    },
+    // 5
+    Question {
+        ask: "Is there an ON/OFF switch, rather than a power key?",
+        hint: "a switch stays where you push it",
+        part: Part::Slide,
+        answers: &yes_no(Next::Is(&US212D), Next::Is(&M7)),
+    },
+    // 6
+    Question {
+        ask: "Is there a power slide switch?",
+        hint: "on the top or bottom edge, beside the ports",
+        part: Part::Slide,
+        answers: &yes_no(Next::Ask(7), Next::Ask(8)),
+    },
+    // 7
+    Question { ask: USB_ASK, hint: USB_HINT, part: Part::Usb, answers: &usb(Next::Is(&YP3_S), Next::Is(&YP3_A), Next::Is(&YP3_A_LOOKALIKE)) },
+    // 8
+    Question { ask: "Are there volume keys on the side?", hint: "keys you press on an edge", part: Part::Edge, answers: &yes_no(Next::Is(&TS17), Next::Ask(9)) },
+    // 9
+    Question {
+        ask: "Are there separate M and Back keys next to the round pad?",
+        hint: "two keys of their own, above the pad",
+        part: Part::Menu,
+        answers: &yes_no(Next::Is(&YP4), Next::Is(&YP3)),
+    },
+];
+
+/// A board's leaf: its name, brand and what to check it against.
+pub fn leaf_of(b: Board) -> &'static Leaf {
+    LEAVES.iter().copied().find(|l| l.what == What::Board(b)).expect("every board is a leaf")
+}
+
+/// Question `q` and its answer `a` (None: NOT SURE), in English, as a
+/// triage's archive and issue keep them.
+pub fn said(q: usize, a: Option<usize>) -> (String, String) {
+    let q = &QUESTIONS[q];
+    let a = match a.map(|a| &q.answers[a]) {
+        Some(a) if a.hint.is_empty() => a.label.to_string(),
+        Some(a) => format!("{} ({})", a.label, a.hint),
+        None => "NOT SURE".into(),
+    };
+    (q.ask.to_string(), a)
+}
+
+/// The players still possible at question `q`, in lineup order.
+pub fn reach(q: usize) -> Vec<&'static Leaf> {
+    fn walk(q: usize, out: &mut Vec<&'static str>) {
+        for a in QUESTIONS[q].answers {
+            match a.next {
+                Next::Ask(n) => walk(n, out),
+                Next::Is(l) => out.push(l.id),
+                Next::Unknown => {}
+            }
+        }
+    }
+    let mut ids = Vec::new();
+    walk(q, &mut ids);
+    LEAVES.iter().copied().filter(|l| ids.contains(&l.id)).collect()
+}
+
+/// Every string a user sees, to be translated: the questions, the
+/// answers (but a number: "3" is "3" everywhere), the lines to check, and
+/// the names of the players that aren't boards ("YP3-A look-alike").
+pub fn strings() -> Vec<&'static str> {
+    let mut v = Vec::new();
+    for q in &QUESTIONS {
+        v.extend([q.ask, q.hint]);
+        for a in q.answers {
+            v.extend([a.label, a.hint].into_iter().filter(|s| s.chars().any(char::is_alphabetic)));
+        }
+    }
+    for l in LEAVES {
+        if !matches!(l.what, What::Board(_)) {
+            v.push(l.name);
+        }
+        v.extend(l.looks.iter().copied());
+    }
+    v.sort_unstable();
+    v.dedup();
+    v
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    /// Walks every path: each ends at a leaf (or the unknown path) within
+    /// the tree's depth, so there are no loops.
+    fn ends(q: usize, depth: usize, leaves: &mut HashSet<&'static str>, asked: &mut HashSet<usize>) {
+        assert!(depth <= QUESTIONS.len(), "question {q} is in a loop");
+        assert!(q < QUESTIONS.len(), "no question {q}");
+        asked.insert(q);
+        let qq = &QUESTIONS[q];
+        assert!(qq.answers.len() >= 2, "{:?} needs a choice", qq.ask);
+        for a in qq.answers {
+            match a.next {
+                Next::Ask(n) => ends(n, depth + 1, leaves, asked),
+                Next::Is(l) => {
+                    leaves.insert(l.id);
+                }
+                Next::Unknown => {}
+            }
+        }
+    }
+
+    #[test]
+    fn every_path_ends_and_every_leaf_is_reached() {
+        let (mut leaves, mut asked) = (HashSet::new(), HashSet::new());
+        ends(0, 0, &mut leaves, &mut asked);
+        assert_eq!(asked.len(), QUESTIONS.len(), "a question nothing leads to");
+        let all: HashSet<&str> = LEAVES.iter().map(|l| l.id).collect();
+        assert_eq!(all.len(), LEAVES.len(), "two leaves share an id");
+        assert_eq!(leaves, all, "every leaf is reached, and only those");
+        assert_eq!(reach(0).len(), LEAVES.len());
+        assert_eq!(reach(7).iter().map(|l| l.id).collect::<Vec<_>>(), ["yp3-s", "yp3-a", "yp3-a-lookalike"]);
+    }
+
+    #[test]
+    fn every_board_is_one_leaf() {
+        for b in Board::ALL {
+            let mine: Vec<&Leaf> = LEAVES.iter().copied().filter(|l| l.what == What::Board(b)).collect();
+            assert_eq!(mine.len(), 1, "{b:?}");
+            assert_eq!(leaf_of(b).what, What::Board(b));
+            assert_eq!((mine[0].id, mine[0].name, mine[0].model), (b.id(), b.name(), b));
+        }
+        for l in LEAVES {
+            assert!((4..=6).contains(&l.looks.len()), "{}: {} lines to check", l.id, l.looks.len());
+        }
+    }
+
+    #[test]
+    fn verdicts_and_pages() {
+        let only_yp3 = |t: &str| t == "yp3";
+        assert_eq!(YP3_S.verdict(only_yp3), Verdict::Install(Board::Yp3S), "the YP3-S takes the YP3's build");
+        assert_eq!(YP3_A.verdict(only_yp3), Verdict::Install(Board::Yp3A));
+        assert_eq!(YP3_T28M.verdict(|_| true), Verdict::Soon(Board::Yp3T28m), "not offered yet, whatever the releases");
+        assert_eq!(D30.verdict(only_yp3), Verdict::Soon(Board::D30));
+        assert_eq!(S5.verdict(|_| true), Verdict::Rejected);
+        assert_eq!(YP3_A_LOOKALIKE.verdict(|_| true), Verdict::Unknown);
+        assert_eq!(YP3_A.page(), "https://rockslop.jayd.ml/players/yp3-a/");
+        assert_eq!(US212D.page(), "https://rockslop.jayd.ml/players/failed/us212d/");
+        assert_eq!(YP3_A_LOOKALIKE.page(), "https://rockslop.jayd.ml/players/failed/yp3-a-lookalike/");
+        assert_eq!(said(3, Some(0)), ("How many keys are on its edges?".into(), "3 (all on the right edge)".into()));
+        assert_eq!(said(0, None).1, "NOT SURE");
+    }
+}

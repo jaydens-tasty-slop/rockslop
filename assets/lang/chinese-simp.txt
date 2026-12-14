@@ -55,14 +55,6 @@ ENGAGE
 = 启动
 CLICK TO ENGAGE
 = 点击启动
-RESET
-= RESET
-HEADPHONE
-= 耳机
-VOL
-= 音量
-POWER
-= 电源
 POWER OFF
 = 关机
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = 其中含有 Rockbox，所以不是原厂固件。
 Flash it only if you're sure it came from a {0}.
 = 只有确定它来自 {0} 时才刷写。
-also {0}
-= 另有 {0}
 FLASH ANYWAY
 = 仍然刷写
 UNKNOWN PLAYER

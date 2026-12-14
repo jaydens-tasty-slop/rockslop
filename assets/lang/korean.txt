@@ -55,14 +55,6 @@ ENGAGE
 = 시작
 CLICK TO ENGAGE
 = 클릭하여 시작
-RESET
-= RESET
-HEADPHONE
-= 헤드폰
-VOL
-= 볼륨
-POWER
-= 전원
 POWER OFF
 = 전원 끄기
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox가 들어 있으므로 정품 펌웨어가 아닙니다.
 Flash it only if you're sure it came from a {0}.
 = {0}에서 나온 것이 확실할 때만 플래시하세요.
-also {0}
-= {0}도 해당
 FLASH ANYWAY
 = 그래도 플래시
 UNKNOWN PLAYER

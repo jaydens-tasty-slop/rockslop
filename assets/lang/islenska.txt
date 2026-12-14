@@ -55,14 +55,6 @@ ENGAGE
 = VIRKJA
 CLICK TO ENGAGE
 = SMELLA TIL AÐ VIRKJA
-RESET
-= RESET
-HEADPHONE
-= HEYRNARTÓL
-VOL
-= HLJ
-POWER
-= POWER
 POWER OFF
 = SLÖKKVA
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Rockbox er í því, svo þetta er ekki upprunalegt firmware.
 Flash it only if you're sure it came from a {0}.
 = Flashaðu það aðeins ef þú ert viss um að það komi úr {0}.
-also {0}
-= einnig {0}
 FLASH ANYWAY
 = FLASHA SAMT
 UNKNOWN PLAYER

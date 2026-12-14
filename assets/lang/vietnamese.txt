@@ -55,14 +55,6 @@ ENGAGE
 = KÍCH HOẠT
 CLICK TO ENGAGE
 = NHẤN ĐỂ KÍCH HOẠT
-RESET
-= RESET
-HEADPHONE
-= TAI NGHE
-VOL
-= ÂM LƯỢNG
-POWER
-= NGUỒN
 POWER OFF
 = TẮT NGUỒN
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Bên trong có Rockbox, nên đây không phải firmware gốc.
 Flash it only if you're sure it came from a {0}.
 = Chỉ flash nếu bạn chắc nó đến từ một {0}.
-also {0}
-= cũng {0}
 FLASH ANYWAY
 = VẪN FLASH
 UNKNOWN PLAYER

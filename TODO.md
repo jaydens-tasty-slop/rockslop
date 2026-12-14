@@ -51,3 +51,11 @@ just say "this is a YP3-S: install") or build a new one remotely.
   (ADFU running RAM code: ask ts17), SL6806 (does its ROM run RAM code?
   ask yp4). Each port writes its payload; rockslop runs it, streams the
   results, drives the active tests and packs the archive.
+- Done (v0, passive): USB ids, strings and serial, the quiz's answers,
+  the whole flash in download mode, the SL6801's boot ROM; a stored .zip
+  with `triage.json` in the backups folder, and a prefilled issue link.
+  GUI (unknown-player path, TRIAGE IT on the bad-idea warning) and
+  `rockslop-cli triage`.
+- Next: the boot ROM on the Lark and SL6806 (no read path reaches it
+  yet), and the helper payloads and active tests above: their hook is
+  `helpers()` in device/real.rs.

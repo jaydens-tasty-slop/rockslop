@@ -23,7 +23,8 @@ pub fn ctx() -> Context {
     CTX.with(|c| c.clone())
 }
 
-fn ours(vid: u16) -> bool {
+/// A vendor id of the chips rockslop knows, or of its Rockbox builds.
+pub fn ours(vid: u16) -> bool {
     matches!(vid, 0x301a | 0x10d6 | 0x1209)
 }
 
@@ -94,6 +95,98 @@ pub fn list() -> Vec<Attached> {
         }
     }
     out
+}
+
+/// Any device on the bus, ours or not (the unknown-player path): its ids,
+/// and the strings it names itself by.
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub struct Plugged {
+    /// where it sits (bus, address): a device plugged in again is new
+    pub at: (u8, u8),
+    pub vid: u16,
+    pub pid: u16,
+    pub serial: Option<String>,
+    pub maker: Option<String>,
+    pub product: Option<String>,
+    /// an Actions download mode's chip id, where it was read
+    pub chip: Option<u16>,
+}
+
+impl Plugged {
+    pub fn id(&self) -> String {
+        format!("{:04x}:{:04x}", self.vid, self.pid)
+    }
+
+    /// Its maker's and product's names, as far as it gives them.
+    pub fn names(&self, sep: &str) -> String {
+        [&self.maker, &self.product].into_iter().flatten().map(String::as_str).collect::<Vec<_>>().join(sep)
+    }
+
+    /// Its ids, names and serial, on one line.
+    pub fn describe(&self) -> String {
+        let mut s = self.id();
+        for (a, b) in [("", self.names(" / ")), ("serial ", self.serial.clone().unwrap_or_default())] {
+            if !b.is_empty() {
+                s += &format!("  {a}{b}");
+            }
+        }
+        s
+    }
+}
+
+thread_local! {
+    /// Maker and product by (bus, address): read once per arrival.
+    static NAMES: std::cell::RefCell<std::collections::HashMap<(u8, u8), (Option<String>, Option<String>)>> = Default::default();
+}
+
+/// A device's maker and product strings: from the kernel's copy where
+/// there is one (Linux), else asked once per arrival.
+fn names_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> (Option<String>, Option<String>) {
+    let key = (d.bus_number(), d.address());
+    if let Some(n) = NAMES.with(|m| m.borrow().get(&key).cloned()) {
+        return n;
+    }
+    let mut n = (None, None);
+    let sysfs = d.port_numbers().ok().filter(|_| cfg!(target_os = "linux")).map(|ports| {
+        format!("/sys/bus/usb/devices/{}-{}", d.bus_number(), ports.iter().map(u8::to_string).collect::<Vec<_>>().join("."))
+    });
+    if let Some(dir) = sysfs {
+        let read = |f: &str| std::fs::read_to_string(format!("{dir}/{f}")).ok().map(|t| t.trim().to_string());
+        n = (read("manufacturer"), read("product"));
+    } else if let Ok(h) = d.open() {
+        n = (h.read_manufacturer_string_ascii(desc).ok(), h.read_product_string_ascii(desc).ok());
+    }
+    NAMES.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.len() > 128 {
+            m.clear();
+        }
+        m.insert(key, n.clone());
+    });
+    n
+}
+
+/// Every device on the bus but hubs.
+pub fn all() -> Vec<Plugged> {
+    let Ok(devs) = ctx().devices() else { return Vec::new() };
+    devs.iter()
+        .filter_map(|d| {
+            let desc = d.device_descriptor().ok()?;
+            if desc.class_code() == 0x09 {
+                return None;
+            }
+            let (maker, product) = names_of(&d, &desc);
+            Some(Plugged {
+                at: (d.bus_number(), d.address()),
+                vid: desc.vendor_id(),
+                pid: desc.product_id(),
+                serial: serial_of(&d, &desc),
+                maker,
+                product,
+                chip: None,
+            })
+        })
+        .collect()
 }
 
 pub fn present(vid: u16, pid: u16) -> bool {

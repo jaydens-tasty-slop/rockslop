@@ -26,9 +26,12 @@ pub struct Sim {
     /// the player first turns up running Rockbox, is unplugged, and comes
     /// back in download mode
     pub rockbox: bool,
-    /// which YP3-family model it plays (`--board`): None, the YP3; an
-    /// empty list, a player rockslop doesn't know
+    /// which model it plays (`--board`): None, the one the user picked
+    /// (else the family's first); an empty list, a player rockslop
+    /// doesn't know
     pub board: Option<Vec<board::Board>>,
+    /// the model the user picked (`Cmd::Pick`)
+    picked: Option<board::Board>,
     /// with an unknown board: a device record rockslop doesn't know (the
     /// probe says so), else none (only the backup can tell)
     pub odd_record: bool,
@@ -40,6 +43,13 @@ pub struct Sim {
     /// the card holds a package already (since the first sync here): most
     /// files are left as they are next time
     synced: bool,
+    /// the devices that turn up on the unknown-player path, one each time
+    /// it opens (`--found` names one)
+    pub found: Vec<usb::Plugged>,
+    /// the unknown-player path is open: since when, and the bus as last
+    /// reported; and how often it has opened
+    survey: Option<(f64, Vec<usb::Plugged>)>,
+    surveys: usize,
 }
 
 impl Sim {
@@ -55,10 +65,14 @@ impl Sim {
             fail: false,
             rockbox: false,
             board: None,
+            picked: None,
             odd_record: false,
             card_fs: None,
             rescue: false,
             synced: false,
+            found: strangers(),
+            survey: None,
+            surveys: 0,
         }
     }
 
@@ -144,9 +158,14 @@ impl Sim {
         ev.send(Event::Board(id));
     }
 
+    /// The models it plays: `--board`'s, else the one the user picked.
+    fn boards(&self, kind: Kind) -> Option<Vec<board::Board>> {
+        self.board.clone().or_else(|| self.picked.filter(|b| b.kind() == kind).map(|b| vec![b]))
+    }
+
     /// The model Rockbox's USB id tells (the TS17 family's builds differ).
     fn bus_board(&self, kind: Kind) -> Option<board::Board> {
-        match (kind, self.board.as_deref()) {
+        match (kind, self.boards(kind).as_deref()) {
             (Kind::Ts17, Some([board::Board::Ts28])) => Some(board::Board::Ts28),
             (Kind::Ts17, _) => Some(board::Board::Ts17),
             _ => None,
@@ -157,7 +176,7 @@ impl Sim {
     /// stock firmware) says it is.
     fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
         if kind == Kind::Yp4 {
-            let boards = self.board.clone().unwrap_or(vec![board::Board::Yp4]);
+            let boards = self.boards(kind).unwrap_or(vec![board::Board::Yp4]);
             let why = match boards.as_slice() {
                 [board::Board::M7] => "partition table at 0xb000",
                 [board::Board::Yp4] => "partition table at 0xf000, FONT at 0x286000",
@@ -168,14 +187,14 @@ impl Sim {
         }
         if kind == Kind::Ts17 {
             // the model text names it
-            let model = match self.board.as_deref() {
+            let model = match self.boards(kind).as_deref() {
                 Some([board::Board::Ts28]) => Some("xlx_TS28"),
                 Some([]) => Some("xlx_TS99"),
                 _ => Some("xlx_58209_TS17_01"),
             };
             return board::lark(model);
         }
-        let boards = self.board.clone().unwrap_or(vec![board::Board::Yp3]);
+        let boards = self.boards(kind).unwrap_or(vec![board::Board::Yp3]);
         let why = match (kind, boards.as_slice()) {
             (_, [board::Board::Yp3]) => "device record T90026",
             (_, [board::Board::Yp3T28m]) => "device record T90008",
@@ -196,8 +215,37 @@ impl Sim {
     }
 }
 
+/// What turns up on the demo's unknown-player path, a different one each
+/// time: a chip rockslop knows in download mode (an SL6801, then an
+/// SL6806), an Actions chip that isn't the TS17's, and a device nobody knows.
+fn strangers() -> Vec<usb::Plugged> {
+    let name = |s: &str| Some(s.to_string());
+    let rom = |kind| usb::Plugged { at: (1, 9), ..crate::triage::in_download_mode(kind) };
+    vec![
+        rom(Kind::Yp3),
+        rom(Kind::Yp4),
+        usb::Plugged { at: (1, 9), vid: 0x10d6, pid: 0x10d6, chip: Some(0x2361), ..Default::default() },
+        usb::Plugged { at: (1, 9), vid: 0x1f3a, pid: 0xefe8, maker: name("Generic"), product: name("MP3 Player"), serial: name("0123456789AB"), ..Default::default() },
+    ]
+}
+
 impl Backend for Sim {
-    fn scan(&mut self, _ev: &Sink) -> Vec<Seen> {
+    fn scan(&mut self, ev: &Sink) -> Vec<Seen> {
+        if let Some((since, last)) = &self.survey {
+            // a receiver and a radio, then (after a while) the found device
+            let names = |s: &str| Some(s.to_string());
+            let mut bus = vec![
+                usb::Plugged { at: (1, 2), vid: 0x046d, pid: 0xc52b, maker: names("Logitech"), product: names("USB Receiver"), ..Default::default() },
+                usb::Plugged { at: (1, 4), vid: 0x8087, pid: 0x0026, ..Default::default() },
+            ];
+            if self.now() - since > 3.0 && !self.found.is_empty() {
+                bus.push(self.found[(self.surveys - 1) % self.found.len()].clone());
+            }
+            if &bus != last {
+                ev.send(Event::Bus(bus.clone()));
+                self.survey = Some((*since, bus));
+            }
+        }
         let Some((kind, since)) = self.watch else {
             return Vec::new();
         };
@@ -254,6 +302,10 @@ impl Backend for Sim {
                 }
                 Ok(())
             }
+            Cmd::Pick(b) => {
+                self.picked = Some(b);
+                Ok(())
+            }
             Cmd::Kick(kind) => {
                 ev.info("stock firmware detected: ACTIONSUSBD");
                 self.nap(300);
@@ -283,6 +335,12 @@ impl Backend for Sim {
                 ev.send(Event::CardOffer(super::sdcard::Offer { mount, label: "YP4CARD".into(), size: 31_914_983_424, fs: "vfat".into(), record: None }));
                 Ok(())
             }
+            Cmd::Survey(on) => {
+                self.survey = on.then(|| (self.now(), Vec::new()));
+                self.surveys += on as usize;
+                Ok(())
+            }
+            Cmd::Triage { usb, answers } => self.triage(usb, &answers, ev),
             Cmd::SyncTo { kind, package, .. } => {
                 let pkg = Package::open(&package).ok();
                 ev.phase(Phase::Sync);
@@ -447,6 +505,76 @@ impl Sim {
         }
         ev.phase(Phase::Done);
         ev.send(Event::Done(out));
+        Ok(())
+    }
+
+    /// A triage of the demo's device: made-up facts and a made-up dump,
+    /// saved in a scratch folder, not with the backups.
+    fn triage(&mut self, usb: usb::Plugged, answers: &[(String, String)], ev: &Sink) -> Result<(), String> {
+        let mut a = crate::triage::Archive::new(&usb, answers);
+        ev.phase(Phase::Connect);
+        ev.info(format!("triage: {} ({})", usb.id(), a.class().label(&usb)));
+        self.nap(400);
+        match a.class().readable() {
+            Some(kind) => {
+                ev.phase(Phase::Probe);
+                let facts: &[(&str, &str)] = match kind {
+                    Kind::Yp3 => &[("USB", "SMTLINK DEVICE 2.00"), ("SERIAL", "20201111000001"), ("CPU", "CPUID 0x410FC241"), ("FLASH", "JEDEC 85 60 15")],
+                    Kind::Ts17 => &[("CHIP", "0x2351"), ("CPU", "CPUID 0x410FC241")],
+                    Kind::Yp4 => &[("SERIAL", "20220320000001")],
+                };
+                for (k, v) in facts {
+                    self.nap(260);
+                    ev.probe(k, *v, None);
+                    a.fact(k, *v);
+                }
+                let g = kind.geometry();
+                let n = g.size / g.sector;
+                ev.send(Event::Layout { sectors: n, sector_size: g.sector });
+                ev.phase(Phase::Backup);
+                ev.info(format!("dumping {} KiB", g.size / 1024));
+                let mut img = Vec::with_capacity(g.size as usize);
+                for i in 0..n {
+                    ev.sector(i, Sect::Read);
+                    let data = self.firmware(i * g.sector, g.sector as usize);
+                    if i % 2 == 0 {
+                        hex_feed(ev, i * g.sector, &data[..256], 4);
+                    }
+                    img.extend(data);
+                    if i % 8 == 7 {
+                        self.nap(40);
+                    }
+                    let (lo, hi) = g.writable;
+                    ev.sector(i, if (lo..hi).contains(&(i * g.sector)) { Sect::Same } else { Sect::Protected });
+                    ev.progress((i + 1) as f32 / n as f32);
+                }
+                let model = format!("unknown {}-family player (unknown stock firmware, no device record)", kind.name());
+                ev.probe("MODEL", model.clone(), None);
+                a.fact("MODEL", model);
+                a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
+                if kind == Kind::Yp3 {
+                    let (lo, hi) = yp3::BOOT_ROM;
+                    ev.info(format!("reading the boot ROM, {} KiB", (hi - lo) / 1024));
+                    for k in 0..=20 {
+                        ev.progress(k as f32 / 20.0);
+                        self.nap(60);
+                    }
+                    a.add("bootrom.bin", self.firmware(lo, (hi - lo) as usize), "the SL6801's boot ROM");
+                } else {
+                    a.todo(crate::triage::NO_BOOT_ROM);
+                }
+                a.todo(crate::triage::LATER);
+            }
+            None => {
+                ev.warn("not in download mode for a chip rockslop reads: the archive holds what USB tells");
+                a.todo(crate::triage::NO_FLASH);
+            }
+        }
+        let mut r = a.save(&std::env::temp_dir().join("rockslop-demo"))?;
+        r.title = format!("[demo] {}", r.title);
+        ev.ok(format!("triage archive -> {}", r.path.display()));
+        ev.phase(Phase::Done);
+        ev.send(Event::Triaged(r));
         Ok(())
     }
 

@@ -55,14 +55,6 @@ ENGAGE
 = ΕΝΕΡΓΟΠ.
 CLICK TO ENGAGE
 = ΚΛΙΚ ΕΝΕΡΓΟΠ.
-RESET
-= RESET
-HEADPHONE
-= ΑΚΟΥΣΤΙΚΑ
-VOL
-= ΕΝΤ.
-POWER
-= ΛΕΙΤΟΥΡΓΙΑ
 POWER OFF
 = ΣΒΗΣΕ
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Περιέχει Rockbox, άρα δεν είναι εργοστασιακό firmware.
 Flash it only if you're sure it came from a {0}.
 = Κάνε flash μόνο αν είσαι σίγουρος ότι προέρχεται από {0}.
-also {0}
-= επίσης {0}
 FLASH ANYWAY
 = FLASH ΟΠΩΣΔΗΠΟΤΕ
 UNKNOWN PLAYER

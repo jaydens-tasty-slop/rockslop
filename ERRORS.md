@@ -116,6 +116,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E427 | The image is another model's firmware (a YP3-S image for a YP3-A, or a TS17's for a TS28), and this computer has no stock backup of this model. Nothing was written. | Use a backup of this model: the card of a player that ran Rockbox keeps its own in `.rockbox/`. |
 | E428 | YP4 family: the image has no partition table rockslop knows. Nothing was written. | Use a backup of this player. |
 | E429 | YP4 family: the image's partition table differs from the player's: it is another model's backup. Nothing was written. | Use a backup of this player. |
+| E430 | The triage archive could not be saved: the disk is full, or the backups folder isn't writable. Nothing was written to the player. | Free some space, or check the folder's permissions (README, *Backups*). |
 | E501 | Waiting for the card was cancelled. | Flash again. |
 | E502 | The card could not be mounted (five tries). | Mount it yourself, then flash again. Unchanged sectors are skipped. |
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |
@@ -152,6 +153,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E806 | CLI: no release with that version has a package for the player. | `rockslop-cli releases` lists them. |
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
 | E808 | CLI: you said the YP4, M7 or D30 isn't charged. Nothing was written. | Charge it for an hour on USB, then run it again. |
+| E809 | CLI triage: no new USB device turned up in time. | Plug the player in, switched on; some only show up while a key is held as the cable goes in. `--wait` gives it longer. |
 | E901 | The flasher crashed. A bug. | Report it with the message. |
 | E902 | TS17: an internal command list is too long. A bug. | Report it. |
 | E903 | rockslop's own copy of the TS17 rescue stub fails its checksum. rockslop won't start. | Download rockslop again. |

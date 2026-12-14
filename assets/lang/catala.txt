@@ -55,14 +55,6 @@ ENGAGE
 = ACTIVA
 CLICK TO ENGAGE
 = CLIC PER ACTIVAR
-RESET
-= RESET
-HEADPHONE
-= AURICULARS
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = APAGA
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Porta Rockbox a dins, així que no és firmware original.
 Flash it only if you're sure it came from a {0}.
 = Grava'l només si estàs segur que ve d'un {0}.
-also {0}
-= també {0}
 FLASH ANYWAY
 = GRAVA'L IGUALMENT
 UNKNOWN PLAYER

@@ -82,6 +82,8 @@ pub fn event(e: &Event) {
         Event::NeedDisk(b) => line("CARD", if *b { "no USB disk from Rockbox" } else { "USB disk present" }),
         Event::CardOffer(o) => line("CARD", &format!("offered {} ({} bytes, {}) at {}", o.label, o.size, o.fs, o.mount.display())),
         Event::NeedRom(b) => line("USB", if *b { "waiting for download mode (M + USB)" } else { "download mode answering" }),
+        Event::Bus(all) => line("BUS", &all.iter().map(|p| p.id()).collect::<Vec<_>>().join(" ")),
+        Event::Triaged(r) => line("TRIAGE", &format!("saved {}", r.path.display())),
         Event::Ready => line("READY", ""),
         Event::Done(o) => line("DONE", &format!("{o:?}")),
         Event::Failed(e) => line("FAIL", e),

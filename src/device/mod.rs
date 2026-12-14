@@ -190,6 +190,10 @@ pub enum Event {
     /// which board the player is, as far as its flash tells (at probe, from
     /// the settings sector; again after the backup, from the whole flash)
     Board(board::Ident),
+    /// every device on the bus, while the unknown-player path is open
+    Bus(Vec<usb::Plugged>),
+    /// a triage archive is saved
+    Triaged(crate::triage::Report),
     /// a kick (stock -> download mode) or probe finished
     Ready,
     Done(Outcome),
@@ -217,6 +221,9 @@ pub struct Outcome {
 pub enum Cmd {
     /// which player the UI is waiting for (sim uses it to stage arrivals)
     Watch(Option<Kind>),
+    /// the model the user says the player is: the demo plays it (unless
+    /// `--board` says otherwise); a real player tells for itself
+    Pick(board::Board),
     /// stock firmware -> download mode, where the player supports it
     Kick(Kind),
     /// identify the player in download mode
@@ -240,6 +247,18 @@ pub enum Cmd {
         kind: Kind,
         package: PathBuf,
     },
+    /// The unknown-player path is open (or closed): report every device on
+    /// the bus (`Event::Bus`), and leave players be meanwhile (no charger
+    /// guard, which writes the PMU): nothing is written to a player
+    /// rockslop doesn't know
+    Survey(bool),
+    /// Triage: what can be read from `usb` without writing anything to it,
+    /// into an archive for an issue (`Event::Triaged`). `answers`: the
+    /// quiz's questions and answers so far
+    Triage {
+        usb: usb::Plugged,
+        answers: Vec<(String, String)>,
+    },
     /// Wait for the player's card to turn up in a card reader (a player
     /// whose Rockbox has no USB disk): ends with `Event::CardOffer`
     FindCard,
@@ -249,6 +268,13 @@ pub enum Cmd {
         package: PathBuf,
         mount: PathBuf,
     },
+}
+
+impl Cmd {
+    /// A job the worker runs (the others only say what to watch).
+    fn is_job(&self) -> bool {
+        !matches!(self, Cmd::Watch(_) | Cmd::Pick(_) | Cmd::Survey(_))
+    }
 }
 
 /// Set to stop a job that waits on the user (a card reader's card):
@@ -317,7 +343,7 @@ impl Hub {
             loop {
                 match crx.recv_timeout(Duration::from_millis(250)) {
                     Ok(cmd) => {
-                        let job = !matches!(cmd, Cmd::Watch(_));
+                        let job = cmd.is_job();
                         if job {
                             crate::log::line("CMD", &format!("{cmd:?}"));
                         }
@@ -358,7 +384,7 @@ impl Hub {
     }
 
     pub fn send(&mut self, c: Cmd) {
-        if !matches!(c, Cmd::Watch(_)) {
+        if c.is_job() {
             self.busy = true;
             CANCEL.store(false, std::sync::atomic::Ordering::Relaxed);
         }
@@ -371,7 +397,7 @@ impl Hub {
         while let Ok(e) = self.rx.try_recv() {
             match &e {
                 Event::Presence(s) => self.seen = s.clone(),
-                Event::Done(_) | Event::Failed(_) | Event::Ready | Event::CardOffer(_) => self.busy = false,
+                Event::Done(_) | Event::Failed(_) | Event::Ready | Event::CardOffer(_) | Event::Triaged(_) => self.busy = false,
                 _ => {}
             }
             out.push(e);
@@ -415,6 +441,7 @@ mod tests {
             ("device/usb.rs", include_str!("usb.rs")),
             ("device/yp3.rs", include_str!("yp3.rs")),
             ("pkg.rs", include_str!("../pkg.rs")),
+            ("triage.rs", include_str!("../triage.rs")),
             ("releases.rs", include_str!("../releases.rs")),
             ("bin/rockslop-cli.rs", include_str!("../bin/rockslop-cli.rs")),
         ];

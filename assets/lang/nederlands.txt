@@ -55,14 +55,6 @@ ENGAGE
 = STARTEN
 CLICK TO ENGAGE
 = KLIK OM TE STARTEN
-RESET
-= RESET
-HEADPHONE
-= KOPTELEFOON
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = UITSCHAKELEN
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Er zit Rockbox in, dus het is geen originele firmware.
 Flash it only if you're sure it came from a {0}.
 = Flash het alleen als je zeker weet dat het van een {0} komt.
-also {0}
-= ook {0}
 FLASH ANYWAY
 = TOCH FLASHEN
 UNKNOWN PLAYER

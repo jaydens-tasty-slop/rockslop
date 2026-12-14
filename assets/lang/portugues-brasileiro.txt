@@ -55,14 +55,6 @@ ENGAGE
 = ATIVAR
 CLICK TO ENGAGE
 = CLIQUE PARA ATIVAR
-RESET
-= RESET
-HEADPHONE
-= FONE
-VOL
-= VOL
-POWER
-= POWER
 POWER OFF
 = DESLIGAR
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Ele tem Rockbox dentro, então não é firmware original.
 Flash it only if you're sure it came from a {0}.
 = Grave só se tiver certeza de que veio de um {0}.
-also {0}
-= também {0}
 FLASH ANYWAY
 = GRAVAR MESMO ASSIM
 UNKNOWN PLAYER

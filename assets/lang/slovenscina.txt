@@ -55,14 +55,6 @@ ENGAGE
 = VKLOPI
 CLICK TO ENGAGE
 = KLIKNI ZA VKLOP
-RESET
-= RESET
-HEADPHONE
-= SLUŠALKE
-VOL
-= GLAS
-POWER
-= POWER
 POWER OFF
 = IZKLOPI
 unplugged: hold the centre key
@@ -716,8 +708,6 @@ It has Rockbox in it, so it isn't stock firmware.
 = Vsebuje Rockbox, zato ni tovarniški firmware.
 Flash it only if you're sure it came from a {0}.
 = Flashaj ga le, če si prepričan, da je iz {0}.
-also {0}
-= tudi {0}
 FLASH ANYWAY
 = VSEENO FLASHAJ
 UNKNOWN PLAYER
