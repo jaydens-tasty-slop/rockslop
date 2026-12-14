@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = カードをプレーヤーに戻して、電源を入れてください。
 download mode is back
 = ダウンロード モードに戻りました
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= プレーヤーの電源を切り、USBを接続する間 M キーを押し、接続されるまで押し続けてください
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= プレーヤーの電源を切り、USBを接続する間 {0} キーを押し、接続されるまで押し続けてください
 switch the player off, unplug it, then switch it on
 = プレーヤーの電源を切り、取り外してから、電源を入れてください
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = このプレーヤーの Rockbox にはまだ USB ディスクがありません：カードのファイルはカードリーダーで入れます
-the player is not in download mode: switch it off, then hold M while connecting USB
-= プレーヤーはダウンロード モードではありません：電源を切り、USBを接続する間 M キーを押してください
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= プレーヤーはダウンロード モードではありません：電源を切り、USBを接続する間 {0} キーを押してください
 the player did not come back in download mode within 5 minutes; nothing was written
 = プレーヤーが5分以内にダウンロード モードに戻りませんでした；何も書き込まれていません
 waiting for the player's card in a card reader

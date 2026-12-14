@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Върни картата в плеъра и го включи.
 download mode is back
 = режимът на изтегляне се върна
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= изключи плеъра, после дръж M при свързване на USB и продължавай да държиш, докато се свърже
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= изключи плеъра, после дръж {0} при свързване на USB и продължавай да държиш, докато се свърже
 switch the player off, unplug it, then switch it on
 = изключи плеъра, извади кабела и го включи
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox на този плеър още няма USB диск: файловете на картата се качват с четец за карти
-the player is not in download mode: switch it off, then hold M while connecting USB
-= плеърът не е в режим на изтегляне: изключи го, после дръж M при свързване на USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= плеърът не е в режим на изтегляне: изключи го, после дръж {0} при свързване на USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = плеърът не се върна в режим на изтегляне до 5 минути; нищо не е записано
 waiting for the player's card in a card reader

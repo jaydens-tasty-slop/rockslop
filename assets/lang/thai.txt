@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = ใส่การ์ดกลับเข้าเครื่อง แล้วเปิดเครื่อง
 download mode is back
 = โหมดดาวน์โหลดกลับมาแล้ว
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= ปิดเครื่อง แล้วกด M ค้างขณะเสียบ USB และกดค้างจนกว่าจะเชื่อมต่อ
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= ปิดเครื่อง แล้วกด {0} ค้างขณะเสียบ USB และกดค้างจนกว่าจะเชื่อมต่อ
 switch the player off, unplug it, then switch it on
 = ปิดเครื่อง ถอดสาย แล้วเปิดเครื่อง
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox ของเครื่องนี้ยังไม่มีดิสก์ USB: ไฟล์การ์ดต้องใส่ผ่านเครื่องอ่านการ์ด
-the player is not in download mode: switch it off, then hold M while connecting USB
-= เครื่องไม่ได้อยู่ในโหมดดาวน์โหลด: ปิดเครื่อง แล้วกด M ค้างขณะเสียบ USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= เครื่องไม่ได้อยู่ในโหมดดาวน์โหลด: ปิดเครื่อง แล้วกด {0} ค้างขณะเสียบ USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = เครื่องไม่กลับเข้าโหมดดาวน์โหลดภายใน 5 นาที ไม่ได้เขียนอะไร
 waiting for the player's card in a card reader

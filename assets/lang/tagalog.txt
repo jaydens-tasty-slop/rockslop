@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Ibalik ang card sa player, tapos buksan ito.
 download mode is back
 = bumalik na ang download mode
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= patayin ang player, tapos hawakan ang M habang kinukonekta ang USB, at patuloy na hawakan hanggang kumonekta
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= patayin ang player, tapos hawakan ang {0} habang kinukonekta ang USB, at patuloy na hawakan hanggang kumonekta
 switch the player off, unplug it, then switch it on
 = patayin ang player, i-unplug ito, tapos buksan ito
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = wala pang USB disk ang Rockbox ng player na ito: ang mga file ng card ay inilalagay gamit ang card reader
-the player is not in download mode: switch it off, then hold M while connecting USB
-= wala sa download mode ang player: patayin ito, tapos hawakan ang M habang kinukonekta ang USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= wala sa download mode ang player: patayin ito, tapos hawakan ang {0} habang kinukonekta ang USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = hindi bumalik sa download mode ang player sa loob ng 5 minuto; walang naisulat
 waiting for the player's card in a card reader

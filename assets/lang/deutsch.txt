@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Die Karte wieder in den Player stecken, dann einschalten.
 download mode is back
 = Download-Modus ist wieder da
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= Player ausschalten, dann beim Anstecken von USB M halten und weiter halten, bis die Verbindung steht
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= Player ausschalten, dann beim Anstecken von USB {0} halten und weiter halten, bis die Verbindung steht
 switch the player off, unplug it, then switch it on
 = Player ausschalten, abziehen, dann einschalten
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = das Rockbox dieses Players hat noch keine USB-Platte: die Kartendateien kommen per Kartenleser drauf
-the player is not in download mode: switch it off, then hold M while connecting USB
-= der Player ist nicht im Download-Modus: ausschalten, dann beim Anstecken von USB M halten
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= der Player ist nicht im Download-Modus: ausschalten, dann beim Anstecken von USB {0} halten
 the player did not come back in download mode within 5 minutes; nothing was written
 = der Player kam nicht innerhalb von 5 Minuten in den Download-Modus zurück; nichts wurde geschrieben
 waiting for the player's card in a card reader

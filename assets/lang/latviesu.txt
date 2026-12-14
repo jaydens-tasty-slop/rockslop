@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Ieliec karti atpakaļ atskaņotājā un ieslēdz to.
 download mode is back
 = lejupielādes režīms ir atpakaļ
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= izslēdz atskaņotāju, tad turi M, pievienojot USB, un turpini turēt, līdz izveidojas savienojums
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= izslēdz atskaņotāju, tad turi {0}, pievienojot USB, un turpini turēt, līdz izveidojas savienojums
 switch the player off, unplug it, then switch it on
 = izslēdz atskaņotāju, atvieno to, tad ieslēdz
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = šī atskaņotāja Rockbox vēl nav USB diska: kartes faili tiek ielikti ar karšu lasītāju
-the player is not in download mode: switch it off, then hold M while connecting USB
-= atskaņotājs nav lejupielādes režīmā: izslēdz to, tad turi M, pievienojot USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= atskaņotājs nav lejupielādes režīmā: izslēdz to, tad turi {0}, pievienojot USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = atskaņotājs 5 minūšu laikā neatgriezās lejupielādes režīmā; nekas netika ierakstīts
 waiting for the player's card in a card reader

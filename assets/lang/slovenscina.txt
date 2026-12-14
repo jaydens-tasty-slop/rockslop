@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Vstavi kartico nazaj v predvajalnik in ga vklopi.
 download mode is back
 = način prenosa je spet na voljo
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= izklopi predvajalnik, nato drži M ob priklopu USB in drži, dokler se ne poveže
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= izklopi predvajalnik, nato drži {0} ob priklopu USB in drži, dokler se ne poveže
 switch the player off, unplug it, then switch it on
 = izklopi predvajalnik, odklopi ga in ga nato vklopi
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox tega predvajalnika še nima USB diska: datoteke kartice gredo na kartico prek čitalnika kartic
-the player is not in download mode: switch it off, then hold M while connecting USB
-= predvajalnik ni v načinu prenosa: izklopi ga, nato drži M ob priklopu USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= predvajalnik ni v načinu prenosa: izklopi ga, nato drži {0} ob priklopu USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = predvajalnik se v 5 minutah ni vrnil v način prenosa; nič ni bilo zapisano
 waiting for the player's card in a card reader

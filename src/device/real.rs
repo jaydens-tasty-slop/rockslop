@@ -74,11 +74,13 @@ pub struct Real {
     /// reported, and the chip ids of Actions download modes by where they sit
     survey: Option<Vec<usb::Plugged>>,
     chips: HashMap<(u8, u8), Option<u16>>,
+    /// the model the user picked (`Cmd::Pick`): its download-mode key
+    picked: Option<board::Board>,
 }
 
 impl Real {
     pub fn new() -> Real {
-        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new() }
+        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new(), picked: None }
     }
 
     /// Every device on the bus, when it changed; an Actions download mode
@@ -207,7 +209,11 @@ impl Backend for Real {
 
     fn run(&mut self, cmd: Cmd, ev: &Sink) -> Result<(), String> {
         match cmd {
-            Cmd::Watch(_) | Cmd::Pick(_) => Ok(()),
+            Cmd::Watch(_) => Ok(()),
+            Cmd::Pick(b) => {
+                self.picked = Some(b);
+                Ok(())
+            }
             Cmd::Kick(kind) => {
                 let _l = dev_lock(kind)?;
                 kick(kind, ev)
@@ -293,15 +299,18 @@ fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
             E252,
             "the YP3 enters download mode by hand: hold its boot key while connecting USB (YP3 Down, YP3-S Left, YP3-A Right)"
         )),
-        Kind::Yp4 => Err(err!(E253, "the YP4 enters download mode by hand: switch it off, then hold M while connecting USB")),
+        Kind::Yp4 => Err(err!(
+            E253,
+            "the YP4, M7 and D30 enter download mode by hand: switch it off, then hold its key while connecting USB (YP4 M, M7 Power + Vol-, D30 Vol-)"
+        )),
     }
 }
 
 /// The YP4 family's download mode, answering. It may close soon after it
 /// opens with nothing asked of it, so a flash asks for it only once the
 /// user has pressed FLASH; if it doesn't answer, the user connects again
-/// holding M (`wait`), and the job goes on the moment it does.
-fn rom_session(ev: &Sink, wait: bool) -> Result<Rom, String> {
+/// holding its `key` (`wait`), and the job goes on the moment it does.
+fn rom_session(ev: &Sink, wait: bool, key: &str) -> Result<Rom, String> {
     let answering = || Rom::open().and_then(|mut r| r.header().map(|_| r));
     let t0 = Instant::now();
     let limit = Duration::from_secs(300);
@@ -319,12 +328,12 @@ fn rom_session(ev: &Sink, wait: bool) -> Result<Rom, String> {
             }
             Some(Err(e)) if !wait => return Err(e),
             Some(Err(e)) => ev.dim(format!("download mode not answering: {e}")),
-            None if !wait => return Err(err!(E283, "the player is not in download mode: switch it off, then hold M while connecting USB")),
+            None if !wait => return Err(err!(E283, "the player is not in download mode: switch it off, then hold {key} while connecting USB")),
             None => {}
         }
         if !asked {
             ev.send(Event::NeedRom(true));
-            ev.warn("switch the player off, then hold M while connecting USB, and keep holding until it links");
+            ev.warn(format!("switch the player off, then hold {key} while connecting USB, and keep holding until it links"));
             asked = true;
         }
         // a session that closed may stay on the bus: wait for it to go,
@@ -348,7 +357,7 @@ impl Real {
         Ok(match kind {
             Kind::Yp3 => Dev::Yp3(Yp3::open()?),
             Kind::Ts17 => Dev::Ts17(Ts17::open()?),
-            Kind::Yp4 => Dev::Yp4(rom_session(ev, wait)?),
+            Kind::Yp4 => Dev::Yp4(rom_session(ev, wait, board::Board::rom_key_of(self.picked))?),
         })
     }
 

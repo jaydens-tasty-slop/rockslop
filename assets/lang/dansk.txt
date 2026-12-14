@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Sæt kortet tilbage i afspilleren, og tænd den.
 download mode is back
 = downloadtilstand er tilbage
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= sluk afspilleren, hold derefter M under tilslutning af USB, og bliv ved med at holde, til den forbinder
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= sluk afspilleren, hold derefter {0} under tilslutning af USB, og bliv ved med at holde, til den forbinder
 switch the player off, unplug it, then switch it on
 = sluk afspilleren, tag stikket ud, og tænd den
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = denne afspillers Rockbox har ingen USB-disk endnu: kortets filer lægges på med en kortlæser
-the player is not in download mode: switch it off, then hold M while connecting USB
-= afspilleren er ikke i downloadtilstand: sluk den, hold derefter M under tilslutning af USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= afspilleren er ikke i downloadtilstand: sluk den, hold derefter {0} under tilslutning af USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = afspilleren kom ikke tilbage i downloadtilstand inden for 5 minutter; intet blev skrevet
 waiting for the player's card in a card reader

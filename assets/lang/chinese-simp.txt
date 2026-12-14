@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = 将存储卡放回播放器，然后开机。
 download mode is back
 = 下载模式已恢复
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= 关闭播放器，然后在连接 USB 时按住 M，并一直按住直到连接成功
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= 关闭播放器，然后在连接 USB 时按住 {0}，并一直按住直到连接成功
 switch the player off, unplug it, then switch it on
 = 关闭播放器，拔掉线，然后开机
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = 此播放器的 Rockbox 还没有 USB 磁盘：存储卡文件需通过读卡器写入
-the player is not in download mode: switch it off, then hold M while connecting USB
-= 播放器不在下载模式：请关机，然后在连接 USB 时按住 M
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= 播放器不在下载模式：请关机，然后在连接 USB 时按住 {0}
 the player did not come back in download mode within 5 minutes; nothing was written
 = 播放器未在 5 分钟内回到下载模式；未写入任何内容
 waiting for the player's card in a card reader

@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Laita kortti takaisin soittimeen ja kytke virta päälle.
 download mode is back
 = lataustila on taas käytössä
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= sammuta soitin ja pidä M painettuna USB:n kytkennän ajan, kunnes yhteys muodostuu
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= sammuta soitin ja pidä {0} painettuna USB:n kytkennän ajan, kunnes yhteys muodostuu
 switch the player off, unplug it, then switch it on
 = sammuta soitin, irrota se ja kytke sitten virta päälle
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = tämän soittimen Rockboxissa ei ole vielä USB-levyä: kortin tiedostot viedään kortinlukijalla
-the player is not in download mode: switch it off, then hold M while connecting USB
-= soitin ei ole lataustilassa: sammuta se ja pidä M painettuna USB:n kytkennän ajan
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= soitin ei ole lataustilassa: sammuta se ja pidä {0} painettuna USB:n kytkennän ajan
 the player did not come back in download mode within 5 minutes; nothing was written
 = soitin ei palannut lataustilaan 5 minuutissa; mitään ei kirjoitettu
 waiting for the player's card in a card reader

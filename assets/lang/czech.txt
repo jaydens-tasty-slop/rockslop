@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Vlož kartu zpět do přehrávače a zapni ho.
 download mode is back
 = režim stahování je zpět
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= vypni přehrávač, pak drž M při připojování USB a drž, dokud se nepropojí
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= vypni přehrávač, pak drž {0} při připojování USB a drž, dokud se nepropojí
 switch the player off, unplug it, then switch it on
 = vypni přehrávač, odpoj ho a zapni ho
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox v tomto přehrávači zatím nemá USB disk: soubory karty se nahrávají čtečkou karet
-the player is not in download mode: switch it off, then hold M while connecting USB
-= přehrávač není v režimu stahování: vypni ho, pak drž M při připojování USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= přehrávač není v režimu stahování: vypni ho, pak drž {0} při připojování USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = přehrávač se do 5 minut nevrátil do režimu stahování; nic se nezapsalo
 waiting for the player's card in a card reader

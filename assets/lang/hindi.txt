@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = कार्ड वापस प्लेयर में लगाएँ, फिर उसे चालू करें।
 download mode is back
 = डाउनलोड मोड वापस आ गया
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= प्लेयर बंद करें, फिर USB जोड़ते समय M दबाएँ, और जुड़ने तक दबाए रखें
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= प्लेयर बंद करें, फिर USB जोड़ते समय {0} दबाएँ, और जुड़ने तक दबाए रखें
 switch the player off, unplug it, then switch it on
 = प्लेयर बंद करें, अनप्लग करें, फिर चालू करें
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = इस प्लेयर के Rockbox में अभी USB डिस्क नहीं है: कार्ड की फ़ाइलें कार्ड रीडर से जाती हैं
-the player is not in download mode: switch it off, then hold M while connecting USB
-= प्लेयर डाउनलोड मोड में नहीं है: इसे बंद करें, फिर USB जोड़ते समय M दबाएँ
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= प्लेयर डाउनलोड मोड में नहीं है: इसे बंद करें, फिर USB जोड़ते समय {0} दबाएँ
 the player did not come back in download mode within 5 minutes; nothing was written
 = प्लेयर 5 मिनट में डाउनलोड मोड में वापस नहीं आया; कुछ नहीं लिखा गया
 waiting for the player's card in a card reader

@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Cắm thẻ lại vào máy, rồi bật máy.
 download mode is back
 = chế độ tải xuống đã trở lại
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= tắt máy, rồi giữ M khi cắm USB và giữ cho đến khi kết nối
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= tắt máy, rồi giữ {0} khi cắm USB và giữ cho đến khi kết nối
 switch the player off, unplug it, then switch it on
 = tắt máy, rút ra, rồi bật lại
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox của máy này chưa có ổ USB: tệp thẻ được chép bằng đầu đọc thẻ
-the player is not in download mode: switch it off, then hold M while connecting USB
-= máy không ở chế độ tải xuống: tắt máy, rồi giữ M khi cắm USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= máy không ở chế độ tải xuống: tắt máy, rồi giữ {0} khi cắm USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = máy không quay lại chế độ tải xuống trong 5 phút; chưa ghi gì
 waiting for the player's card in a card reader

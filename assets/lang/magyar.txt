@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Told vissza a kártyát a lejátszóba, majd kapcsold be.
 download mode is back
 = a letöltő mód újra elérhető
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= kapcsold ki a lejátszót, majd tartsd az M-et USB csatlakoztatása közben, és tartsd, amíg csatlakozik
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= kapcsold ki a lejátszót, majd tartsd az {0}-et USB csatlakoztatása közben, és tartsd, amíg csatlakozik
 switch the player off, unplug it, then switch it on
 = kapcsold ki a lejátszót, húzd ki, majd kapcsold be
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = ennek a lejátszónak a Rockboxa még nem tud USB-lemezt: a kártyafájlok kártyaolvasóval kerülnek fel
-the player is not in download mode: switch it off, then hold M while connecting USB
-= a lejátszó nincs letöltő módban: kapcsold ki, majd tartsd az M-et USB csatlakoztatása közben
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= a lejátszó nincs letöltő módban: kapcsold ki, majd tartsd az {0}-et USB csatlakoztatása közben
 the player did not come back in download mode within 5 minutes; nothing was written
 = a lejátszó 5 percen belül nem tért vissza letöltő módba; nem íródott semmi
 waiting for the player's card in a card reader

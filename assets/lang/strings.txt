@@ -155,10 +155,11 @@ COPY
 Put the card back in the player, then switch it on.
 # device log lines and errors (YP4, M7, D30, and the card reader)
 download mode is back
-switch the player off, then hold M while connecting USB, and keep holding until it links
+# {0} = the key held: M, POWER + VOL- or VOL- (stays as is)
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
 switch the player off, unplug it, then switch it on
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
-the player is not in download mode: switch it off, then hold M while connecting USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
 the player did not come back in download mode within 5 minutes; nothing was written
 waiting for the player's card in a card reader
 # {0} = the card's name, {1} = where the computer shows it

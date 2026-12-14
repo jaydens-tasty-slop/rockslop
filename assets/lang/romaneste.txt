@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Pune cardul înapoi în player, apoi pornește-l.
 download mode is back
 = modul download e înapoi
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= oprește playerul, apoi ține M la conectarea USB și ține până se conectează
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= oprește playerul, apoi ține {0} la conectarea USB și ține până se conectează
 switch the player off, unplug it, then switch it on
 = oprește playerul, deconectează-l, apoi pornește-l
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox-ul acestui player nu are încă disc USB: fișierele cardului se pun cu un cititor de card
-the player is not in download mode: switch it off, then hold M while connecting USB
-= playerul nu e în modul download: oprește-l, apoi ține M la conectarea USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= playerul nu e în modul download: oprește-l, apoi ține {0} la conectarea USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = playerul nu a revenit în modul download în 5 minute; nu s-a scris nimic
 waiting for the player's card in a card reader

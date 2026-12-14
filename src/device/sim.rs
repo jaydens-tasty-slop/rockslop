@@ -372,7 +372,8 @@ impl Sim {
             // its download mode closed while the user chose: they connect again
             self.nap(600);
             ev.send(Event::NeedRom(true));
-            ev.warn("switch the player off, then hold M while connecting USB, and keep holding until it links");
+            let key = board::Board::rom_key_of(self.picked);
+            ev.warn(format!("switch the player off, then hold {key} while connecting USB, and keep holding until it links"));
             self.nap(4200);
             ev.send(Event::NeedRom(false));
             ev.ok("download mode is back");

@@ -193,7 +193,7 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         Some("restore") => match kind_arg(args.get(1)) {
-            Some(k) => restore(&o, k, args.get(2).map(PathBuf::from)),
+            Some(k) => restore(&o, k, args.get(1).and_then(|a| Board::from_id(&a.to_ascii_lowercase())), args.get(2).map(PathBuf::from)),
             None => return usage(),
         },
         Some("card") => {
@@ -554,8 +554,8 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
                         mode_name(m)
                     )
                 }
-                (Kind::Yp4, None) => println!("{}", M_USB),
-                (Kind::Yp4, Some((m, _))) => println!("the player is running {}: unplug it. {M_USB}", mode_name(m)),
+                (Kind::Yp4, None) => println!("{}", m_usb(None)),
+                (Kind::Yp4, Some((m, _))) => println!("the player is running {}: unplug it. {}", mode_name(m), m_usb(None)),
             }
         }
         if kind == Kind::Ts17 && s.map(|x| x.0) == Some(Mode::Stock) && !kicked && !h.busy {
@@ -570,16 +570,28 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
 }
 
 /// The YP4 family's way into download mode.
-const M_USB: &str = "switch the player off, then hold M while connecting USB, and keep holding until it is found";
+/// How a YP4-family player gets to download mode: its own key, or all
+/// three when the model isn't known.
+fn m_usb(model: Option<Board>) -> String {
+    let key = match model.and_then(Board::rom_key) {
+        Some(k) => k.to_string(),
+        None => "its key (YP4: M, M7: POWER + VOL-, D30: VOL-)".to_string(),
+    };
+    format!("switch the player off, then hold {key} while connecting USB, and keep holding until it is found")
+}
 
 /// The YP4 family's download mode may close soon after it opens: the user
 /// confirms, then connects it, and the job starts the moment it answers.
 /// A flash cut short is recovered the same way.
-fn arm_yp4(o: &Opts, what: &str) -> Result<(), String> {
+fn arm_yp4(o: &Opts, h: &mut Hub, model: Option<Board>, what: &str) -> Result<(), String> {
+    // the backend's prompts name this model's key
+    if let Some(b) = model {
+        h.send(Cmd::Pick(b));
+    }
     println!("if its battery is nearly flat, charge it on USB first");
     confirm(o, what)?;
-    println!("if it stops part way, nothing is lost for good: {M_USB}, and run this again");
-    println!("{M_USB}");
+    println!("if it stops part way, nothing is lost for good: {}, and run this again", m_usb(model));
+    println!("{}", m_usb(model));
     Ok(())
 }
 
@@ -695,7 +707,7 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
     let model = Board::from_id(pkg.get("target").unwrap_or(""));
     if kind == Kind::Yp4 {
         let name = model.map_or(kind.name(), Board::name);
-        arm_yp4(o, &format!("Back up and flash the {name} with {}", path.display()))?;
+        arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", path.display()))?;
     } else {
         wait_rom(o, &mut h, kind)?;
         confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
@@ -767,7 +779,7 @@ fn sync(o: &Opts, path: &Path) -> Result<(), String> {
     run(&mut h, true, Some(path))
 }
 
-fn restore(o: &Opts, kind: Kind, image: Option<PathBuf>) -> Result<(), String> {
+fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
     let image = match image {
         Some(p) => {
             // any image will do (an older Rockbox, say), once it passes the checks
@@ -807,7 +819,8 @@ fn restore(o: &Opts, kind: Kind, image: Option<PathBuf>) -> Result<(), String> {
     println!("image    {}", image.display());
     let mut h = hub(o);
     if kind == Kind::Yp4 {
-        arm_yp4(o, &format!("Restore {} from this image", kind.name()))?;
+        let name = model.map_or(kind.name(), Board::name);
+        arm_yp4(o, &mut h, model, &format!("Restore the {name} from this image"))?;
     } else {
         wait_rom(o, &mut h, kind)?;
         confirm(o, &format!("Restore {} from this image", kind.name()))?;

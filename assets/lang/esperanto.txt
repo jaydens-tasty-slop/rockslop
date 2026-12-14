@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Metu la karton reen en la ludilon, poste ŝaltu ĝin.
 download mode is back
 = elŝuta modo revenis
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= malŝaltu la ludilon, poste tenu M dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= malŝaltu la ludilon, poste tenu {0} dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
 switch the player off, unplug it, then switch it on
 = malŝaltu la ludilon, malkonektu ĝin, poste ŝaltu ĝin
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = la Rockbox de ĉi tiu ludilo ankoraŭ ne havas USB-diskon: ĝiaj kartodosieroj metiĝas per kartlegilo
-the player is not in download mode: switch it off, then hold M while connecting USB
-= la ludilo ne estas en elŝuta modo: malŝaltu ĝin, poste tenu M dum konekto de USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= la ludilo ne estas en elŝuta modo: malŝaltu ĝin, poste tenu {0} dum konekto de USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = la ludilo ne revenis en elŝutan modon ene de 5 minutoj; nenio estis skribita
 waiting for the player's card in a card reader

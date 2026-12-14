@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Sartu txartela berriro erreproduzitzailean eta piztu.
 download mode is back
 = deskarga modua itzuli da
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= itzali erreproduzitzailea, gero eutsi M USB konektatzean, eta jarraitu eusten lotu arte
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= itzali erreproduzitzailea, gero eutsi {0} USB konektatzean, eta jarraitu eusten lotu arte
 switch the player off, unplug it, then switch it on
 = itzali erreproduzitzailea, deskonektatu eta piztu
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = erreproduzitzaile honen Rockbox-ek ez du USB diskorik oraindik: txartelaren fitxategiak txartel-irakurgailuarekin jartzen dira
-the player is not in download mode: switch it off, then hold M while connecting USB
-= erreproduzitzailea ez dago deskarga moduan: itzali, gero eutsi M USB konektatzean
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= erreproduzitzailea ez dago deskarga moduan: itzali, gero eutsi {0} USB konektatzean
 the player did not come back in download mode within 5 minutes; nothing was written
 = erreproduzitzailea ez da deskarga moduan itzuli 5 minutuan; ez da ezer idatzi
 waiting for the player's card in a card reader

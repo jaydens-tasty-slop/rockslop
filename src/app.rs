@@ -1526,12 +1526,10 @@ impl App {
 
     /// The YP4 family's download-mode keys, held while the cable goes in:
     /// None for the YP4's M (its own lines name it).
+    /// The M7's and D30's download-mode keys (the YP4's M has strings of
+    /// its own).
     fn rom_keys(&self) -> Option<&'static str> {
-        match self.link_board {
-            Board::M7 => Some("POWER + VOL-"),
-            Board::D30 => Some("VOL-"),
-            _ => None,
-        }
+        self.link_board.rom_key().filter(|_| self.link_board != Board::Yp4)
     }
 
     /// The download-mode steps for this player and where it is: the steps,

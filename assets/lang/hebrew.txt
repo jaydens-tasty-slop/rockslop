@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = החזר את הכרטיס לנגן והדלק אותו.
 download mode is back
 = מצב הורדה חזר
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= כבה את הנגן, ואז החזק M בזמן חיבור USB, והמשך להחזיק עד שהחיבור נוצר
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= כבה את הנגן, ואז החזק {0} בזמן חיבור USB, והמשך להחזיק עד שהחיבור נוצר
 switch the player off, unplug it, then switch it on
 = כבה את הנגן, נתק אותו, ואז הדלק אותו
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = ל-Rockbox של הנגן הזה עדיין אין דיסק USB: קובצי הכרטיס עוברים עם קורא כרטיסים
-the player is not in download mode: switch it off, then hold M while connecting USB
-= הנגן לא במצב הורדה: כבה אותו, ואז החזק M בזמן חיבור USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= הנגן לא במצב הורדה: כבה אותו, ואז החזק {0} בזמן חיבור USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = הנגן לא חזר למצב הורדה תוך 5 דקות; לא נכתב דבר
 waiting for the player's card in a card reader

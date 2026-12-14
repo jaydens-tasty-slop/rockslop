@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = أعد البطاقة إلى المشغل، ثم شغّله.
 download mode is back
 = عاد وضع التنزيل
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= أطفئ المشغل، ثم اضغط M أثناء توصيل USB، واستمر حتى يتصل
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= أطفئ المشغل، ثم اضغط {0} أثناء توصيل USB، واستمر حتى يتصل
 switch the player off, unplug it, then switch it on
 = أطفئ المشغل وافصله، ثم شغّله
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = لا يحتوي Rockbox في هذا المشغل على قرص USB بعد: تُنقل ملفات بطاقته بقارئ بطاقات
-the player is not in download mode: switch it off, then hold M while connecting USB
-= المشغل ليس في وضع التنزيل: أطفئه، ثم اضغط M أثناء توصيل USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= المشغل ليس في وضع التنزيل: أطفئه، ثم اضغط {0} أثناء توصيل USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = لم يعد المشغل إلى وضع التنزيل خلال 5 دقائق؛ لم يُكتب شيء
 waiting for the player's card in a card reader

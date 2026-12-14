@@ -35,6 +35,23 @@ pub enum Board {
 }
 
 impl Board {
+    /// The YP4 family's download-mode key, held while USB goes in (the
+    /// site's player pages); None outside the family.
+    pub fn rom_key(self) -> Option<&'static str> {
+        match self {
+            Board::Yp4 => Some("M"),
+            Board::M7 => Some("POWER + VOL-"),
+            Board::D30 => Some("VOL-"),
+            _ => None,
+        }
+    }
+
+    /// The same for a model that may not be known (a restore from the CLI
+    /// with only the family named): the YP4's, the first of them.
+    pub fn rom_key_of(model: Option<Board>) -> &'static str {
+        model.and_then(Board::rom_key).unwrap_or("M")
+    }
+
     pub const ALL: [Board; 9] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.

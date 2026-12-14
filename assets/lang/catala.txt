@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Torna a posar la targeta al reproductor i engega'l.
 download mode is back
 = el mode descàrrega ha tornat
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= apaga el reproductor, després mantén M en connectar USB i continua mantenint-la fins que s'enllaci
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= apaga el reproductor, després mantén {0} en connectar USB i continua mantenint-la fins que s'enllaci
 switch the player off, unplug it, then switch it on
 = apaga el reproductor, desconnecta'l i engega'l
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = el Rockbox d'aquest reproductor encara no té disc USB: els fitxers de la targeta s'hi posen amb un lector de targetes
-the player is not in download mode: switch it off, then hold M while connecting USB
-= el reproductor no és en mode descàrrega: apaga'l i mantén M en connectar USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= el reproductor no és en mode descàrrega: apaga'l i mantén {0} en connectar USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = el reproductor no ha tornat al mode descàrrega en 5 minuts; no s'ha escrit res
 waiting for the player's card in a card reader

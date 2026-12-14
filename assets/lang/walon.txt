@@ -618,14 +618,14 @@ Put the card back in the player, then switch it on.
 = Rimetoz l' carte dins l' aparey, puis alumez-l.
 download mode is back
 = li môde download est revenou
-switch the player off, then hold M while connecting USB, and keep holding until it links
-= distindez l' aparey, puis tinez M tot conectant USB, et tinez disqu' i s' conecte
+switch the player off, then hold {0} while connecting USB, and keep holding until it links
+= distindez l' aparey, puis tinez {0} tot conectant USB, et tinez disqu' i s' conecte
 switch the player off, unplug it, then switch it on
 = distindez l' aparey, distchôkîz-l, puis alumez-l
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = li Rockbox di cist aparey n' a co nou disk USB: les fitchîs di l' carte si mettèt avou on lijeu di cartes
-the player is not in download mode: switch it off, then hold M while connecting USB
-= l' aparey n' est nén e môde download: distindez-l, puis tinez M tot conectant USB
+the player is not in download mode: switch it off, then hold {0} while connecting USB
+= l' aparey n' est nén e môde download: distindez-l, puis tinez {0} tot conectant USB
 the player did not come back in download mode within 5 minutes; nothing was written
 = l' aparey n' est nén rivenou e môde download e 5 minutes; rén n' a stî scrit
 waiting for the player's card in a card reader
