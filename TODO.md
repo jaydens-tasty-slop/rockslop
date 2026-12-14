@@ -17,3 +17,14 @@
 - The quiz is rockslop, so it's EXTRA: high-effort visuals (the 3D models
   turning to show the part each question asks about, lit up), not a plain
   form.
+
+## Known chip, unknown firmware: steer to triage (user, 2026-12-13)
+- If the chip family is one rockslop knows (SL6801 YP3, SL6806 YP4,
+  Actions Lark) but not the unit's firmware, still offer "this is a bad
+  idea, flash anyway?": big warnings that it probably won't work. Today
+  that's the unknown-model stop plus a plain click-through.
+- The main path there is triage instead: gather everything that platform
+  can tell us and pack it into an archive for an issue (the plan's
+  "Triage Mode" in ../week-of-rockbox.md: chip, ROM dump, register and
+  button states, LCD family, RAM-only tests, a quiz on the buttons,
+  photos, a prefilled issue link; GUI and CLI).
