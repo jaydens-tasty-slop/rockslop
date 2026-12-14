@@ -241,12 +241,7 @@ impl Yp3 {
     /// Battery mV (stock method) and charge enable; charging is switched
     /// off at CHARGE_LIMIT_MV, since nothing in ROM USB stops it.
     pub fn battery_guard(&mut self) -> Result<(u32, bool, bool), String> {
-        let r47 = self.pmu_read(0x47)?;
-        self.pmu_write(0x47, r47 | 0x10)?;
-        std::thread::sleep(Duration::from_millis(50));
-        let raw = self.pmu_read(0x2e)?;
-        self.pmu_write(0x47, r47 & !0x10)?;
-        let mv = (2800.0 + 14.173 * (raw & 127) as f32) as u32;
+        let mv = self.millivolts()?;
         let charge = self.pmu_read(0x17)?;
         let mut stopped = false;
         if charge & 4 != 0 && mv >= CHARGE_LIMIT_MV {
@@ -254,6 +249,31 @@ impl Yp3 {
             stopped = true;
         }
         Ok((mv, charge & 4 != 0 && !stopped, stopped))
+    }
+
+    /// The cell's mV (stock's method; arb's yp3 power.py). A PMU that lost
+    /// power (a flat cell; the YP3-S's chord with its slide switch off)
+    /// comes back with the ADC off (PMU[0x47] bit 0), and every sample
+    /// reads 0, which is 2.80 V: it's switched on in a write of its own (a
+    /// sample asked in the same write converts nothing) and left on, as
+    /// stock does. A 0 after that gets one more try, then counts.
+    fn millivolts(&mut self) -> Result<u32, String> {
+        let mut r47 = self.pmu_read(0x47)?;
+        if r47 & 1 == 0 {
+            r47 |= 1;
+            self.pmu_write(0x47, r47)?;
+        }
+        let mut raw = 0;
+        for _ in 0..2 {
+            self.pmu_write(0x47, r47 | 0x10)?;
+            std::thread::sleep(Duration::from_millis(50));
+            raw = self.pmu_read(0x2e)? & 127;
+            self.pmu_write(0x47, r47 & !0x10)?;
+            if raw != 0 {
+                break;
+            }
+        }
+        Ok((2800.0 + 14.173 * raw as f32) as u32)
     }
 
     /// Stop charging regardless (before leaving the player in ROM USB).
