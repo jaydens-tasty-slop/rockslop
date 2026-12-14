@@ -59,3 +59,14 @@ just say "this is a YP3-S: install") or build a new one remotely.
 - Next: the boot ROM on the Lark and SL6806 (no read path reaches it
   yet), and the helper payloads and active tests above: their hook is
   `helpers()` in device/real.rs.
+
+## Next (2026-12-14)
+- YP4 family: rockslop's own RAM payload (yp4's svc from auto-rockbox
+  targets/yp4/payload, frozen from a pinned arb commit and pinned by
+  sha256): restart the player at the end (OP_BOOT, as `arb yp4 boot`),
+  show the battery (PMU 0x47/0x30/0x2e, yp4's power.py), and stop the
+  charger at 4180 mV (PMU[0x17] bit 2). INIT before anything staged.
+  Bench run with yp4 after Tue 12/15 19:01; no OP_BOOT into Rockbox with
+  the YP4's panel on until yp4 says the PMU set-up is in.
+- TS17, TS28: boot-region digests (Ts17 after Tue 12/15; ask ts28), so
+  they too are known only by an exact match (`backup::BOOTS`).
