@@ -1,12 +1,13 @@
-//! Procedural wireframe + holographic shell of the players, one per board,
-//! built from measurements of the reference photos (the website's). Units
-//! are centimetres, origin at the body centre, +y up, +z out of the screen,
-//! +x to the player's right.
+//! Procedural wireframe + holographic shell of the players, one per board
+//! and a few look-alikes rockslop doesn't install on, built from
+//! measurements of the reference photos (the website's). Units are
+//! centimetres, origin at the body centre, +y up, +z out of the screen, +x
+//! to the player's right.
 
 use super::lines::{LineBatch, TriBatch};
 use super::pal;
 use macroquad::prelude::*;
-use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use std::f32::consts::{FRAC_PI_2, FRAC_PI_4, PI, TAU};
 
 pub use rockslop::device::board::Board;
 pub use rockslop::device::Kind;
@@ -27,11 +28,11 @@ pub enum Feature {
     Select,
     Screen,
     Speaker,
-    /// a power slide switch (YP3-S, YP3-A)
+    /// a power slide switch (YP3-S, YP3-A, US212D)
     Slide,
     /// a camera on the back (D30)
     Camera,
-    /// separate M and Back keys (YP4, M7, TS28)
+    /// separate M and Back keys (YP4, M7, TS28, US212D)
     Menu,
     Back,
 }
@@ -61,8 +62,10 @@ pub struct Anchor {
 }
 
 pub struct Player {
+    /// its family; for a look-alike, the family whose colours it wears
     pub kind: Kind,
-    pub board: Board,
+    /// none for a player rockslop doesn't install on ([`Player::other`])
+    pub board: Option<Board>,
     polys: Vec<Poly>,
     pub fill: TriBatch,
     pub anchors: Vec<Anchor>,
@@ -104,45 +107,53 @@ fn rrect(hw: f32, hh: f32, r: f32, seg: usize) -> Vec<(Vec2, Vec2)> {
     out
 }
 
-/// A circle round `c` in the plane of `u` and `v`.
-fn disc(c: Vec3, u: Vec3, v: Vec3, r: f32, n: usize) -> Vec<Vec3> {
-    (0..n)
+/// How far inside the rounded rectangle of half size `h`, its corners `r`
+/// round, `p` is (negative: outside).
+fn rrect_depth(p: Vec2, h: Vec2, r: f32) -> f32 {
+    let q = p.abs() - h + Vec2::splat(r);
+    r - q.max(Vec2::ZERO).length() - q.x.max(q.y).min(0.0)
+}
+
+// Outlines on a face, in its own axes (along it, across it).
+
+/// A circle of radius `r`.
+fn ring(r: f32, n: usize) -> Vec<Vec2> {
+    let mut c = arc(r, 0.0, TAU, n);
+    c.pop();
+    c
+}
+
+/// An arc of radius `r` from angle `a0` to `a1`, both ends included.
+fn arc(r: f32, a0: f32, a1: f32, n: usize) -> Vec<Vec2> {
+    (0..=n)
         .map(|i| {
-            let a = TAU * i as f32 / n as f32;
-            c + u * (a.cos() * r) + v * (a.sin() * r)
+            let a = a0 + (a1 - a0) * i as f32 / n as f32;
+            vec2(a.cos(), a.sin()) * r
         })
         .collect()
 }
 
-/// An arc in the front plane.
-fn arc(c: Vec3, r: f32, a0: f32, a1: f32, n: usize) -> Vec<Vec3> {
-    (0..=n)
-        .map(|i| {
-            let a = a0 + (a1 - a0) * i as f32 / n as f32;
-            c + vec3(a.cos() * r, a.sin() * r, 0.0)
-        })
-        .collect()
+/// A stadium (pill) `len` long and `thick` across.
+fn pill(len: f32, thick: f32, n: usize) -> Vec<Vec2> {
+    let r = thick / 2.0;
+    let half = (len / 2.0 - r).max(0.0);
+    let end = |c: f32, a0: f32| arc(r, a0, a0 + PI, n).into_iter().map(move |p| p + vec2(c, 0.0));
+    end(half, -FRAC_PI_2).chain(end(-half, FRAC_PI_2)).collect()
+}
+
+/// A box of half size `h`, its corners `r` round.
+fn rbox(h: Vec2, r: f32) -> Vec<Vec2> {
+    rrect(h.x, h.y, r, 3).into_iter().map(|(p, _)| p).collect()
+}
+
+/// An outline from its points' (along, across) pairs.
+fn pts(p: &[(f32, f32)]) -> Vec<Vec2> {
+    p.iter().map(|&(a, b)| vec2(a, b)).collect()
 }
 
 /// A stadium (pill) outline in a plane: `u`,`v` are the plane axes.
 fn stadium(c: Vec3, u: Vec3, v: Vec3, len: f32, thick: f32, n: usize) -> Vec<Vec3> {
-    let r = thick / 2.0;
-    let half = (len / 2.0 - r).max(0.0);
-    let mut out = Vec::new();
-    for i in 0..=n {
-        let a = -FRAC_PI_2 + PI * i as f32 / n as f32;
-        out.push(c + u * (half + a.cos() * r) + v * (a.sin() * r));
-    }
-    for i in 0..=n {
-        let a = FRAC_PI_2 + PI * i as f32 / n as f32;
-        out.push(c + u * (-half + a.cos() * r) + v * (a.sin() * r));
-    }
-    out
-}
-
-/// A rounded box of half size `hu` x `hv` in the plane of `u` and `v`.
-fn rbox(c: Vec3, u: Vec3, v: Vec3, hu: f32, hv: f32, r: f32) -> Vec<Vec3> {
-    rrect(hu, hv, r, 3).iter().map(|(p, _)| c + u * p.x + v * p.y).collect()
+    pill(len, thick, n).into_iter().map(|p| c + u * p.x + v * p.y).collect()
 }
 
 // ---------------------------------------------------------------- marks
@@ -155,6 +166,9 @@ const PREV: Strokes = &[&[(1.1, 0.8), (0.1, 0.0), (1.1, -0.8)], &[(0.1, 0.8), (-
 const NEXT: Strokes = &[&[(-1.1, 0.8), (-0.1, 0.0), (-1.1, -0.8)], &[(-0.1, 0.8), (0.9, 0.0), (-0.1, -0.8)], &[(1.1, 0.8), (1.1, -0.8)]];
 const PLAY_PAUSE: Strokes = &[&[(-0.9, 0.7), (0.1, 0.0), (-0.9, -0.7), (-0.9, 0.7)], &[(0.5, 0.7), (0.5, -0.7)], &[(0.9, 0.7), (0.9, -0.7)]];
 const PLAY: Strokes = &[&[(-0.55, 0.8), (0.75, 0.0), (-0.55, -0.8), (-0.55, 0.8)]];
+/// the open triangles of up and down keys
+const UP: Strokes = &[&[(-0.75, -0.5), (0.75, -0.5), (0.0, 0.7), (-0.75, -0.5)]];
+const DOWN: Strokes = &[&[(-0.75, 0.5), (0.75, 0.5), (0.0, -0.7), (-0.75, 0.5)]];
 /// the U-turn arrow of a Back key
 const BACK: Strokes = &[
     &[(-0.5, 0.9), (-0.9, 0.5), (-0.5, 0.1)],
@@ -163,16 +177,30 @@ const BACK: Strokes = &[
 /// the three bars of a menu key
 const MENU: Strokes = &[&[(-0.8, 0.6), (0.8, 0.6)], &[(-0.8, 0.0), (0.8, 0.0)], &[(-0.8, -0.6), (0.8, -0.6)]];
 
-/// The capitals key labels use, in a box 1 high: width and strokes.
+/// The capitals key labels and brands use, in a box 1 high: width and
+/// strokes.
 fn letter(c: char) -> (f32, Strokes) {
+    const O: &[(f32, f32)] = &[(0.25, 0.0), (0.55, 0.0), (0.8, 0.25), (0.8, 0.75), (0.55, 1.0), (0.25, 1.0), (0.0, 0.75), (0.0, 0.25), (0.25, 0.0)];
+    const C: &[(f32, f32)] = &[(0.7, 0.82), (0.5, 1.0), (0.25, 1.0), (0.0, 0.75), (0.0, 0.25), (0.25, 0.0), (0.5, 0.0), (0.7, 0.18)];
     match c {
-        'M' => (0.8, &[&[(0.0, 0.0), (0.0, 1.0), (0.4, 0.4), (0.8, 1.0), (0.8, 0.0)]]),
+        'A' => (0.7, &[&[(0.0, 0.0), (0.35, 1.0), (0.7, 0.0)], &[(0.13, 0.38), (0.57, 0.38)]]),
+        'B' => (0.6, &[&[(0.0, 0.53), (0.42, 0.53), (0.57, 0.65), (0.57, 0.88), (0.42, 1.0), (0.0, 1.0), (0.0, 0.0), (0.45, 0.0), (0.6, 0.12), (0.6, 0.41), (0.42, 0.53)]]),
+        'C' => (0.7, &[C]),
+        'D' => (0.7, &[&[(0.0, 0.0), (0.0, 1.0), (0.4, 1.0), (0.7, 0.72), (0.7, 0.28), (0.4, 0.0), (0.0, 0.0)]]),
         'E' => (0.6, &[&[(0.6, 1.0), (0.0, 1.0), (0.0, 0.0), (0.6, 0.0)], &[(0.0, 0.5), (0.5, 0.5)]]),
+        'G' => (0.75, &[C, &[(0.7, 0.18), (0.72, 0.45), (0.42, 0.45)]]),
+        'I' => (0.0, &[&[(0.0, 0.0), (0.0, 1.0)]]),
+        'K' => (0.6, &[&[(0.0, 0.0), (0.0, 1.0)], &[(0.6, 1.0), (0.0, 0.4)], &[(0.2, 0.6), (0.62, 0.0)]]),
+        'L' => (0.6, &[&[(0.0, 1.0), (0.0, 0.0), (0.6, 0.0)]]),
+        'M' => (0.8, &[&[(0.0, 0.0), (0.0, 1.0), (0.4, 0.4), (0.8, 1.0), (0.8, 0.0)]]),
         'N' => (0.7, &[&[(0.0, 0.0), (0.0, 1.0), (0.7, 0.0), (0.7, 1.0)]]),
+        'O' => (0.8, &[O]),
+        'P' => (0.6, &[&[(0.0, 0.0), (0.0, 1.0), (0.42, 1.0), (0.6, 0.86), (0.6, 0.62), (0.42, 0.48), (0.0, 0.48)]]),
+        'Q' => (0.8, &[O, &[(0.5, 0.25), (0.85, -0.1)]]),
+        'S' => (0.6, &[&[(0.6, 0.85), (0.45, 1.0), (0.15, 1.0), (0.0, 0.85), (0.0, 0.65), (0.6, 0.35), (0.6, 0.15), (0.45, 0.0), (0.15, 0.0), (0.0, 0.15)]]),
+        'T' => (0.7, &[&[(0.0, 1.0), (0.7, 1.0)], &[(0.35, 1.0), (0.35, 0.0)]]),
         'U' => (0.7, &[&[(0.0, 1.0), (0.0, 0.25), (0.12, 0.05), (0.35, 0.0), (0.58, 0.05), (0.7, 0.25), (0.7, 1.0)]]),
         'V' => (0.75, &[&[(0.0, 1.0), (0.375, 0.0), (0.75, 1.0)]]),
-        'O' => (0.8, &[&[(0.25, 0.0), (0.55, 0.0), (0.8, 0.25), (0.8, 0.75), (0.55, 1.0), (0.25, 1.0), (0.0, 0.75), (0.0, 0.25), (0.25, 0.0)]]),
-        'L' => (0.6, &[&[(0.0, 1.0), (0.0, 0.0), (0.6, 0.0)]]),
         _ => (0.6, &[]),
     }
 }
@@ -181,6 +209,8 @@ fn letter(c: char) -> (f32, Strokes) {
 #[derive(Clone, Copy)]
 enum Mark {
     Text(&'static str),
+    /// text a size up (the YP3-A look-alike's MENU)
+    Big(&'static str),
     Sym(Strokes),
     /// a small triangle pointing away from the pad's centre
     Arrow,
@@ -189,9 +219,10 @@ enum Mark {
 
 // ---------------------------------------------------------------- building
 
-/// A face of the body other than the front.
+/// A face of the body.
 #[derive(Clone, Copy)]
 enum Side {
+    Front,
     Left,
     Right,
     Top,
@@ -199,8 +230,8 @@ enum Side {
     Back,
 }
 
-/// A point on the body's surface, its outward normal, and the face's axes:
-/// `u` along the face, `v` across it.
+/// A point on the body's surface, its outward normal, and the face's axes
+/// there: `u` along the face, `v` across it.
 #[derive(Clone, Copy)]
 struct Spot {
     p: Vec3,
@@ -220,19 +251,36 @@ impl Spot {
         Spot { p: self.p + self.u * a + self.v * b, ..self }
     }
 
-    /// with `u` and `v` swapped: a slot across the face instead of along it
-    fn turned(self) -> Spot {
-        Spot { u: self.v, v: self.u, ..self }
+    /// turned by `a` about the normal: `FRAC_PI_2` makes a slot across the
+    /// face of one along it
+    fn rotated(self, a: f32) -> Spot {
+        let (s, c) = a.sin_cos();
+        Spot { u: self.u * c + self.v * s, v: self.v * c - self.u * s, ..self }
     }
 }
 
-/// A board's body and screen, measured from its photos.
+/// The shape of a body.
+#[derive(Clone, Copy)]
+enum Shape {
+    /// Flat front and back, the outline's corners `corner` round, and the
+    /// edge round each face a quarter circle: `front` and `back` its radii.
+    Slab { corner: f32, front: f32, back: f32 },
+    /// A tube along y with flat end caps, of section |x/hw|^n + |z/hd|^n =
+    /// 1: a lens with soft ends for an `n` a little over 2 (an iPod nano's).
+    Tube { n: f32 },
+}
+
+impl Shape {
+    /// A slab whose edge is as round at the back as at the front.
+    fn slab(corner: f32, bevel: f32) -> Shape {
+        Shape::Slab { corner, front: bevel, back: bevel }
+    }
+}
+
+/// A body and its screen, measured from its photos.
 struct Body {
     size: Vec3,
-    /// corner radius of the outline
-    corner: f32,
-    /// radius of the rounded edge round both faces
-    bevel: f32,
+    shape: Shape,
     /// the glass on the front: centre, half size, corner radius
     glass: (Vec2, Vec2, f32),
     /// the panel's lit area: centre and size
@@ -244,6 +292,7 @@ struct Body {
 /// A model under construction.
 struct Build {
     half: Vec3,
+    shape: Shape,
     polys: Vec<Poly>,
     fill: TriBatch,
     anchors: Vec<Anchor>,
@@ -256,57 +305,78 @@ impl Build {
     /// The shell, the glass and the panel's frame.
     fn new(body: &Body) -> Build {
         let half = body.size / 2.0;
-        let (hw, hh, hd) = (half.x, half.y, half.z);
-        let (corner, bevel) = (body.corner, body.bevel);
-        let mut polys: Vec<Poly> = Vec::new();
-        let mut fill = TriBatch::default();
-        let split = body.split.map(|f| hh - f * body.size.y);
+        let shape = match body.shape {
+            Shape::Slab { corner, front, back } => Shape::Slab { corner, front: front.min(half.z), back: back.min(half.z) },
+            s => s,
+        };
+        let split = body.split.map(|f| half.y - f * body.size.y);
+        let mut b =
+            Build { half, shape, polys: Vec::new(), fill: TriBatch::default(), anchors: Vec::new(), lcd_center: Vec3::ZERO, lcd_size: body.lcd.1, split };
+        match shape {
+            Shape::Slab { corner, front, back } => b.slab(corner, front, back),
+            Shape::Tube { n } => b.tube(n),
+        }
 
-        // --- shell: loops through the bevel cross-section
-        let arc_steps = 6;
-        let mut cross: Vec<(f32, f32, Vec2)> = Vec::new(); // (outward offset, z, (n_o, n_z))
-        for i in 0..=arc_steps {
-            let t = FRAC_PI_2 * i as f32 / arc_steps as f32;
-            cross.push((-bevel + bevel * t.sin(), hd - bevel + bevel * t.cos(), vec2(t.sin(), t.cos())));
-        }
-        for i in (0..=arc_steps).rev() {
-            let t = FRAC_PI_2 * i as f32 / arc_steps as f32;
-            cross.push((-bevel + bevel * t.sin(), -(hd - bevel) - bevel * t.cos(), vec2(t.sin(), -t.cos())));
-        }
+        // --- the glass, and the panel's frame, laid on the front
+        let (gc, gh, gr) = body.glass;
+        let glass: Vec<Vec2> = rrect(gh.x, gh.y, gr, 4).into_iter().map(|(p, _)| p).collect();
+        b.trace(b.at(Side::Front, gc.x, gc.y), &glass, 0.004, true, Part::Face);
+        let (lc, size) = body.lcd;
+        let s = b.at(Side::Front, lc.x, lc.y);
+        // the panel itself is flat: at the front's crown on a curved one
+        b.lcd_center = s.out(0.006).p;
+        let frame: Vec<Vec2> = rrect(size.x / 2.0 + 0.05, size.y / 2.0 + 0.05, 0.03, 1).into_iter().map(|(p, _)| p).collect();
+        b.trace(s, &frame, 0.006, true, Part::Face);
+        let a = b.at(Side::Front, lc.x + size.x * 0.5, lc.y + size.y * 0.3);
+        b.anchor(Feature::Screen, a.p, a.n);
+        b
+    }
+
+    /// A slab's shell: loops round it through its edge's cross-section, and
+    /// wires across the edge at the corners.
+    fn slab(&mut self, corner: f32, front: f32, back: f32) {
+        let Vec3 { x: hw, y: hh, z: hd } = self.half;
+        // the edge's cross-section, front to back: (outward offset, z,
+        // normal, step into its quarter, its radius)
+        let steps = 6;
+        let quarter = |i: usize, side: f32, r: f32| {
+            let t = FRAC_PI_2 * i as f32 / steps as f32;
+            (-r * (1.0 - t.sin()), side * (hd - r + r * t.cos()), vec2(t.sin(), side * t.cos()), i, r)
+        };
+        let mut cross: Vec<(f32, f32, Vec2, usize, f32)> = (0..=steps).map(|i| quarter(i, 1.0, front)).collect();
+        // (with no flat band between them the quarters meet)
+        let last = if front + back >= 2.0 * hd - 1e-4 { steps - 1 } else { steps };
+        cross.extend((0..=last).rev().map(|i| quarter(i, -1.0, back)));
         let seg = 7;
         let loop_at = |o: f32| -> Vec<(Vec2, Vec2)> { rrect(hw + o, hh + o, corner + o, seg) };
-        let loops: Vec<Vec<(Vec2, Vec2)>> = cross.iter().map(|&(o, _, _)| loop_at(o)).collect();
+        let loops: Vec<Vec<(Vec2, Vec2)>> = cross.iter().map(|&(o, ..)| loop_at(o)).collect();
         let mut rings: Vec<Vec<u16>> = Vec::new();
-        for (k, (ring, &(_, z, n2))) in loops.iter().zip(&cross).enumerate() {
+        for (ring, &(_, z, n2, i, r)) in loops.iter().zip(&cross) {
             let mut ids = Vec::new();
             for &(p, n) in ring {
                 let nn = vec3(n.x * n2.x, n.y * n2.x, n2.y).normalize();
-                ids.push(fill.vert(vec3(p.x, p.y, z), nn, WHITE));
+                ids.push(self.fill.vert(vec3(p.x, p.y, z), nn, WHITE));
             }
             rings.push(ids);
-            let wire = matches!(k, 0 | 3 | 6) || k == cross.len() - 1 || k == cross.len() - 4 || k == cross.len() - 7;
-            if wire {
-                let edge = k == 0 || k == cross.len() - 1 || k == arc_steps || k == arc_steps + 1;
-                polys.push(Poly {
-                    pts: ring.iter().map(|(p, _)| vec3(p.x, p.y, z)).collect(),
-                    closed: true,
-                    part: if edge { Part::Edge } else { Part::Minor },
-                });
+            // (a tight round gets its face's edge only)
+            if i % 3 == 0 && (r >= 0.1 || i == 0) {
+                let edge = i == 0 || i == steps;
+                self.line(ring.iter().map(|(p, _)| vec3(p.x, p.y, z)).collect(), true, if edge { Part::Edge } else { Part::Minor });
             }
         }
         for k in 0..rings.len() - 1 {
             let (a, b) = (&rings[k], &rings[k + 1]);
             for i in 0..a.len() {
                 let j = (i + 1) % a.len();
-                fill.quad(a[i], a[j], b[j], b[i]);
+                self.fill.quad(a[i], a[j], b[j], b[i]);
             }
         }
         // front and back caps
-        for (z, nz) in [(hd, 1.0f32), (-hd, -1.0)] {
-            let c = fill.vert(vec3(0.0, 0.0, z), vec3(0.0, 0.0, nz), WHITE);
-            let ids: Vec<u16> = loop_at(-bevel).iter().map(|(p, _)| fill.vert(vec3(p.x, p.y, z), vec3(0.0, 0.0, nz), WHITE)).collect();
+        for (z, nz, r) in [(hd, 1.0f32, front), (-hd, -1.0, back)] {
+            let c = self.fill.vert(vec3(0.0, 0.0, z), vec3(0.0, 0.0, nz), WHITE);
+            let ids: Vec<u16> = loop_at(-r).iter().map(|(p, _)| self.fill.vert(vec3(p.x, p.y, z), vec3(0.0, 0.0, nz), WHITE)).collect();
             for i in 0..ids.len() {
-                fill.tri(c, ids[i], ids[(i + 1) % ids.len()]);
+                self.fill.tri(c, ids[i], ids[(i + 1) % ids.len()]);
             }
         }
         // longitudinal wires at corner arc samples and edge midpoints
@@ -315,32 +385,63 @@ impl Build {
             if !(in_corner == 0 || in_corner == seg || in_corner == seg / 2 + 1) {
                 continue;
             }
-            let pts = loops.iter().zip(&cross).map(|(l, &(_, z, _))| vec3(l[i].0.x, l[i].0.y, z)).collect();
-            polys.push(Poly { pts, closed: false, part: Part::Minor });
+            let pts = loops.iter().zip(&cross).map(|(l, &(_, z, ..))| vec3(l[i].0.x, l[i].0.y, z)).collect();
+            self.line(pts, false, Part::Minor);
         }
         // two-tone split ring (TS17)
-        if let Some(sy) = split {
+        if let Some(sy) = self.split {
             let mut pts = Vec::new();
-            for &(o, z, _) in cross.iter() {
+            for &(o, z, ..) in cross.iter() {
                 pts.push(vec3(hw + o, sy, z));
             }
-            for &(o, z, _) in cross.iter().rev() {
+            for &(o, z, ..) in cross.iter().rev() {
                 pts.push(vec3(-hw - o, sy, z));
             }
-            polys.push(Poly { pts, closed: true, part: Part::Edge });
+            self.line(pts, true, Part::Edge);
         }
+    }
 
-        // --- the glass, and the panel's frame
-        let zf = hd + 0.004;
-        let (lc, lcd_size) = body.lcd;
-        let lcd_center = vec3(lc.x, lc.y, zf + 0.002);
-        let mut b = Build { half, polys, fill, anchors: Vec::new(), lcd_center, lcd_size, split };
-        let (gc, gh, gr) = body.glass;
-        b.line(rrect(gh.x, gh.y, gr, 4).iter().map(|(p, _)| vec3(p.x + gc.x, p.y + gc.y, zf)).collect(), true, Part::Face);
-        let frame = rrect(lcd_size.x / 2.0 + 0.05, lcd_size.y / 2.0 + 0.05, 0.03, 1);
-        b.line(frame.iter().map(|(p, _)| vec3(p.x, p.y, 0.0) + lcd_center).collect(), true, Part::Face);
-        b.anchor(Feature::Screen, lcd_center + vec3(lcd_size.x * 0.5, lcd_size.y * 0.3, 0.0), Vec3::Z);
-        b
+    /// A tube's shell: its section at both ends, the plastic caps inside
+    /// the metal there, and wires along it: the silhouette at the sides,
+    /// lighter ones round them.
+    fn tube(&mut self, n: f32) {
+        let Vec3 { x: hw, y: hh, z: hd } = self.half;
+        let m = 48;
+        let section = |w: f32, d: f32| -> Vec<Vec2> {
+            (0..m)
+                .map(|i| {
+                    let (s, c) = (TAU * i as f32 / m as f32).sin_cos();
+                    vec2(w * c.signum() * c.abs().powf(2.0 / n), d * s.signum() * s.abs().powf(2.0 / n))
+                })
+                .collect()
+        };
+        let normal = |p: Vec2| {
+            let slope = |a: f32, h: f32| a.signum() * (a.abs() / h).powf(n - 1.0) / h;
+            vec3(slope(p.x, hw), 0.0, slope(p.y, hd)).normalize()
+        };
+        let (outer, cap) = (section(hw, hd), section(hw - 0.06, hd - 0.06));
+        let mut rings = Vec::new();
+        for y in [hh, -hh] {
+            rings.push(outer.iter().map(|p| self.fill.vert(vec3(p.x, y, p.y), normal(*p), WHITE)).collect::<Vec<u16>>());
+            let ny = vec3(0.0, y.signum(), 0.0);
+            let c = self.fill.vert(vec3(0.0, y, 0.0), ny, WHITE);
+            let ids: Vec<u16> = outer.iter().map(|p| self.fill.vert(vec3(p.x, y, p.y), ny, WHITE)).collect();
+            for i in 0..m {
+                self.fill.tri(c, ids[i], ids[(i + 1) % m]);
+            }
+            self.line(outer.iter().map(|p| vec3(p.x, y, p.y)).collect(), true, Part::Edge);
+            self.line(cap.iter().map(|p| vec3(p.x, y + ny.y * 0.002, p.y)).collect(), true, Part::Minor);
+        }
+        for i in 0..m {
+            let j = (i + 1) % m;
+            self.fill.quad(rings[0][i], rings[0][j], rings[1][j], rings[1][i]);
+        }
+        for i in [0, 2, 4, m - 2, m - 4, m / 2, m / 2 - 2, m / 2 - 4, m / 2 + 2, m / 2 + 4] {
+            let p = outer[i];
+            let k = 16;
+            let pts = (0..=k).map(|j| vec3(p.x, hh - 2.0 * hh * j as f32 / k as f32, p.y)).collect();
+            self.line(pts, false, if i % (m / 2) == 0 { Part::Edge } else { Part::Minor });
+        }
     }
 
     fn line(&mut self, pts: Vec<Vec3>, closed: bool, part: Part) {
@@ -356,131 +457,265 @@ impl Build {
         self.half.y * (1.0 - 2.0 * f)
     }
 
-    /// A point on the front face, just proud of it so its wires show.
-    fn front(&self, x: f32, y: f32) -> Vec3 {
-        vec3(x, y, self.half.z + 0.004)
+    /// Where the surface is along `axis` (0: x, 1: y, 2: z), on the side
+    /// `sign`, at `q`'s other two coordinates.
+    fn reach(&self, q: Vec3, axis: usize, sign: f32) -> f32 {
+        let h = self.half;
+        let r = match self.shape {
+            Shape::Slab { corner, front, back } if axis == 2 => {
+                // in from the outline, up the edge's round onto the face
+                let r = if sign > 0.0 { front } else { back };
+                let s = (1.0 - rrect_depth(vec2(q.x, q.y), vec2(h.x, h.y), corner).max(0.0) / r).max(0.0);
+                h.z - r + r * (1.0 - s * s).sqrt()
+            }
+            Shape::Slab { corner, front, back } => {
+                // the outline, drawn in by the edge's round at this depth
+                let r = if q.z >= 0.0 { front } else { back };
+                let c = ((q.z.abs() - (h.z - r)) / r).clamp(0.0, 1.0);
+                let i = r * (1.0 - (1.0 - c * c).sqrt());
+                let r = (corner - i).max(0.0);
+                let (along, across, a) = if axis == 0 { (h.x, h.y, q.y) } else { (h.y, h.x, q.x) };
+                let k = (a.abs() - (across - i - r)).max(0.0);
+                along - i - r + (r * r - k * k).max(0.0).sqrt()
+            }
+            Shape::Tube { n } => {
+                let round = |a: f32, ha: f32, hb: f32| hb * (1.0 - (a.abs() / ha).min(1.0).powf(n)).powf(1.0 / n);
+                match axis {
+                    0 => round(q.z, h.z, h.x),
+                    1 => h.y,
+                    _ => round(q.x, h.x, h.z),
+                }
+            }
+        };
+        sign * r
     }
 
-    /// A spot on a side: `a` along it (y on the left and right edges, x on
-    /// the top, bottom and back), `b` across it (z on the edges, y on the
-    /// back).
-    fn at(&self, side: Side, a: f32, b: f32) -> Spot {
-        let h = self.half;
-        match side {
-            Side::Left => Spot { p: vec3(-h.x, a, b), n: -Vec3::X, u: Vec3::Y, v: Vec3::Z },
-            Side::Right => Spot { p: vec3(h.x, a, b), n: Vec3::X, u: Vec3::Y, v: Vec3::Z },
-            Side::Top => Spot { p: vec3(a, h.y, b), n: Vec3::Y, u: Vec3::X, v: Vec3::Z },
-            Side::Bottom => Spot { p: vec3(a, -h.y, b), n: -Vec3::Y, u: Vec3::X, v: Vec3::Z },
-            Side::Back => Spot { p: vec3(a, b, -h.z), n: -Vec3::Z, u: Vec3::X, v: Vec3::Y },
+    /// Where a line through `q` along `n`'s main axis meets the surface on
+    /// `n`'s side, and the outward normal there.
+    fn surface(&self, q: Vec3, n: Vec3) -> (Vec3, Vec3) {
+        let a = n.abs();
+        let axis = if a.x >= a.y && a.x >= a.z { 0 } else if a.y >= a.z { 1 } else { 2 };
+        let sign = n[axis].signum();
+        let mut p = q;
+        p[axis] = self.reach(q, axis, sign);
+        // the normal, from the surface's slopes
+        let mut normal = Vec3::ZERO;
+        normal[axis] = 1.0;
+        for k in [(axis + 1) % 3, (axis + 2) % 3] {
+            let mut e = Vec3::ZERO;
+            e[k] = 1e-3;
+            normal[k] = -(self.reach(q + e, axis, sign) - self.reach(q - e, axis, sign)) / 2e-3;
         }
+        (p, (normal * sign).normalize())
+    }
+
+    /// A spot on a face: `a` along it (x on the front, top, bottom and back,
+    /// y on the left and right edges), `b` across it (y on the front and
+    /// back, z on the edges).
+    fn at(&self, side: Side, a: f32, b: f32) -> Spot {
+        let (q, n, u, v) = match side {
+            Side::Front => (vec3(a, b, 0.0), Vec3::Z, Vec3::X, Vec3::Y),
+            Side::Left => (vec3(0.0, a, b), -Vec3::X, Vec3::Y, Vec3::Z),
+            Side::Right => (vec3(0.0, a, b), Vec3::X, Vec3::Y, Vec3::Z),
+            Side::Top => (vec3(a, 0.0, b), Vec3::Y, Vec3::X, Vec3::Z),
+            Side::Bottom => (vec3(a, 0.0, b), -Vec3::Y, Vec3::X, Vec3::Z),
+            // u to the right as seen from behind, so what is printed there reads
+            Side::Back => (vec3(a, b, 0.0), -Vec3::Z, -Vec3::X, Vec3::Y),
+        };
+        let (p, n) = self.surface(q, n);
+        // the face's axes, along the surface
+        let u = (u - n * u.dot(n)).normalize();
+        let v = (v - n * v.dot(n) - u * v.dot(u)).normalize();
+        Spot { p, n, u, v }
+    }
+
+    /// A point `q` (along u, along v) of the face at `s`, on the surface,
+    /// lifted `lift` off it.
+    fn lay(&self, s: Spot, q: Vec2, lift: f32) -> Vec3 {
+        let (p, n) = self.surface(s.p + s.u * q.x + s.v * q.y, s.n);
+        p + n * lift
+    }
+
+    /// An outline on the face at `s`, laid on the surface, flat or curved,
+    /// and lifted `lift` off it.
+    fn trace(&mut self, s: Spot, pts: &[Vec2], lift: f32, closed: bool, part: Part) {
+        let n = pts.len();
+        let mut fine = Vec::new();
+        for i in 0..if closed { n } else { n - 1 } {
+            let (a, b) = (pts[i], pts[(i + 1) % n]);
+            let k = (a.distance(b) / 0.15).ceil().max(1.0) as usize;
+            fine.extend((0..k).map(|j| a.lerp(b, j as f32 / k as f32)));
+        }
+        if !closed {
+            fine.push(pts[n - 1]);
+        }
+        let line = fine.into_iter().map(|q| self.lay(s, q, lift)).collect();
+        self.line(line, closed, part);
     }
 
     // --- ports, keys and grills on the sides and back
 
     /// USB-C: a rounded slot round its tongue.
     fn usb_c(&mut self, s: Spot) {
-        let p = s.out(0.004).p;
-        self.line(stadium(p, s.u, s.v, 0.9, 0.32, 8), true, Part::Port);
-        self.line(stadium(p, s.u, s.v, 0.66, 0.12, 6), true, Part::Minor);
+        self.trace(s, &pill(0.9, 0.32, 8), 0.004, true, Part::Port);
+        self.trace(s, &pill(0.66, 0.12, 6), 0.004, true, Part::Minor);
         self.anchor(Feature::Usb, s.p, s.n);
     }
 
     /// micro-USB: a trapezoid, its wide side to the front, and the tongue.
     fn micro_usb(&mut self, s: Spot) {
-        let p = s.out(0.004);
-        let trap = [(-0.38, 0.13), (0.38, 0.13), (0.27, -0.13), (-0.27, -0.13)];
-        self.line(trap.iter().map(|&(a, b)| p.shift(a, b).p).collect(), true, Part::Port);
-        self.line(vec![p.shift(-0.24, 0.03).p, p.shift(0.24, 0.03).p], false, Part::Minor);
+        self.usb_b(s, &[(-0.38, 0.13), (0.38, 0.13), (0.27, -0.13), (-0.27, -0.13)], 0.24);
+    }
+
+    /// mini-USB: wider and taller than micro-USB, its lower corners cut.
+    fn mini_usb(&mut self, s: Spot) {
+        self.usb_b(s, &[(-0.42, 0.18), (0.42, 0.18), (0.42, 0.02), (0.26, -0.18), (-0.26, -0.18), (-0.42, 0.02)], 0.28);
+    }
+
+    /// The older USB ports: an outline, the wide side to the front, and a
+    /// tongue `tongue` either side of the middle.
+    fn usb_b(&mut self, s: Spot, outline: &[(f32, f32)], tongue: f32) {
+        self.trace(s, &pts(outline), 0.004, true, Part::Port);
+        self.trace(s, &[vec2(-tongue, 0.03), vec2(tongue, 0.03)], 0.004, false, Part::Minor);
         self.anchor(Feature::Usb, s.p, s.n);
     }
 
     /// 3.5 mm headphone jack.
     fn jack(&mut self, s: Spot) {
-        let p = s.out(0.004).p;
-        self.line(disc(p, s.u, s.v, 0.2, 20), true, Part::Port);
-        self.line(disc(p, s.u, s.v, 0.12, 16), true, Part::Minor);
+        self.trace(s, &ring(0.2, 20), 0.004, true, Part::Port);
+        self.trace(s, &ring(0.12, 16), 0.004, true, Part::Minor);
         self.anchor(Feature::Headphone, s.p, s.n);
     }
 
     /// microSD slot, `len` long.
     fn sd(&mut self, s: Spot, len: f32) {
-        self.line(stadium(s.out(0.004).p, s.u, s.v, len, 0.16, 5), true, Part::Port);
+        self.trace(s, &pill(len, 0.16, 5), 0.004, true, Part::Port);
         self.anchor(Feature::Sd, s.p, s.n);
     }
 
     /// Reset pinhole.
     fn pinhole(&mut self, s: Spot) {
-        let p = s.out(0.004).p;
-        self.line(disc(p, s.u, s.v, 0.07, 14), true, Part::Button(Feature::Reset));
-        self.line(disc(p, s.u, s.v, 0.16, 18), true, Part::Minor);
+        self.trace(s, &ring(0.07, 14), 0.004, true, Part::Button(Feature::Reset));
+        self.trace(s, &ring(0.16, 18), 0.004, true, Part::Minor);
         self.anchor(Feature::Reset, s.p, s.n);
     }
 
     /// A small hole or slot with no part to play (a mic, a vent), or a screw.
     fn hole(&mut self, s: Spot, len: f32, thick: f32) {
-        self.line(stadium(s.out(0.004).p, s.u, s.v, len, thick, 4), true, Part::Minor);
+        self.trace(s, &pill(len, thick, 4), 0.004, true, Part::Minor);
     }
 
     /// A side key `len` along its edge, proud of it.
     fn key(&mut self, s: Spot, len: f32, thick: f32, f: Feature) {
-        let top = s.out(0.05);
-        self.line(stadium(top.p, s.u, s.v, len, thick, 6), true, Part::Button(f));
-        self.line(stadium(s.out(0.004).p, s.u, s.v, len + 0.1, thick + 0.08, 6), true, Part::Minor);
-        self.anchor(f, top.p, s.n);
+        self.trace(s, &pill(len, thick, 6), 0.05, true, Part::Button(f));
+        self.trace(s, &pill(len + 0.1, thick + 0.08, 6), 0.004, true, Part::Minor);
+        self.anchor(f, s.out(0.05).p, s.n);
     }
 
     /// Round side keys that do one thing (Vol+ and Vol-): pointed at
-    /// between them.
-    fn buttons(&mut self, at: &[Spot], r: f32, f: Feature) {
-        for s in at {
-            self.line(disc(s.out(0.05).p, s.u, s.v, r, 20), true, Part::Button(f));
-            self.line(disc(s.out(0.004).p, s.u, s.v, r + 0.05, 20), true, Part::Minor);
+    /// between them. Keys for nothing the HUD points at only show.
+    fn buttons(&mut self, at: &[Spot], r: f32, f: Option<Feature>) {
+        for &s in at {
+            self.trace(s, &ring(r, 20), 0.05, true, f.map_or(Part::Face, Part::Button));
+            self.trace(s, &ring(r + 0.05, 20), 0.004, true, Part::Minor);
         }
-        let mid = at.iter().map(|s| s.out(0.05).p).sum::<Vec3>() / at.len() as f32;
-        self.anchor(f, mid, at[0].n);
+        if let Some(f) = f {
+            let mid = at.iter().map(|s| s.out(0.05).p).sum::<Vec3>() / at.len() as f32;
+            self.anchor(f, mid, at[0].n);
+        }
     }
 
     /// A volume rocker `len` long: two keys end to end.
     fn rocker(&mut self, s: Spot, len: f32, thick: f32) {
-        let top = s.out(0.05);
         for k in [-1.0, 1.0] {
-            self.line(stadium(top.shift(k * len / 4.0, 0.0).p, s.u, s.v, len / 2.0 - 0.04, thick, 6), true, Part::Button(Feature::Vol));
+            self.trace(s.shift(k * len / 4.0, 0.0), &pill(len / 2.0 - 0.04, thick, 6), 0.05, true, Part::Button(Feature::Vol));
         }
-        self.line(stadium(s.out(0.004).p, s.u, s.v, len + 0.1, thick + 0.08, 6), true, Part::Minor);
-        self.anchor(Feature::Vol, top.p, s.n);
+        self.trace(s, &pill(len + 0.1, thick + 0.08, 6), 0.004, true, Part::Minor);
+        self.anchor(Feature::Vol, s.out(0.05).p, s.n);
     }
 
     /// A power slide switch: its track, and the knob at one end of it.
-    fn slide(&mut self, s: Spot, track: f32, knob: f32) {
-        self.line(rbox(s.out(0.004).p, s.u, s.v, track / 2.0, 0.11, 0.08), true, Part::Minor);
-        let k = s.out(0.04).shift(-(track - knob) / 2.0, 0.0);
-        self.line(rbox(k.p, s.u, s.v, knob / 2.0, 0.08, 0.06), true, Part::Button(Feature::Slide));
-        self.anchor(Feature::Slide, k.p, s.n);
+    /// Returns where the knob is, on the surface under it.
+    fn slide(&mut self, s: Spot, track: f32, knob: f32) -> Spot {
+        self.trace(s, &rbox(vec2(track / 2.0, 0.11), 0.08), 0.004, true, Part::Minor);
+        let k = s.shift(-(track - knob) / 2.0, 0.0);
+        self.trace(k, &rbox(vec2(knob / 2.0, 0.08), 0.06), 0.04, true, Part::Button(Feature::Slide));
+        self.anchor(Feature::Slide, k.out(0.04).p, k.n);
+        k
+    }
+
+    /// A speaker grill: round holes at `at` round `s`.
+    fn grill_at(&mut self, s: Spot, at: &[Vec2]) {
+        for q in at {
+            self.trace(s.shift(q.x, q.y), &ring(0.03, 6), 0.004, true, Part::Minor);
+        }
+        self.anchor(Feature::Speaker, s.p, s.n);
     }
 
     /// A speaker grill of `cols` x `rows` holes `pitch` apart; `trim` leaves
     /// out the corner holes.
     fn grill(&mut self, s: Spot, cols: usize, rows: usize, pitch: f32, trim: bool) {
-        let p = s.out(0.004);
+        let mut at = Vec::new();
         for j in 0..rows {
             for i in 0..cols {
-                if trim && (i == 0 || i == cols - 1) && (j == 0 || j == rows - 1) {
-                    continue;
+                if !(trim && (i == 0 || i == cols - 1) && (j == 0 || j == rows - 1)) {
+                    at.push(vec2(i as f32 - (cols - 1) as f32 / 2.0, j as f32 - (rows - 1) as f32 / 2.0) * pitch);
                 }
-                let (a, b) = ((i as f32 - (cols - 1) as f32 / 2.0) * pitch, (j as f32 - (rows - 1) as f32 / 2.0) * pitch);
-                self.line(disc(p.shift(a, b).p, s.u, s.v, 0.03, 6), true, Part::Minor);
             }
         }
-        self.anchor(Feature::Speaker, s.p, s.n);
+        self.grill_at(s, &at);
     }
 
     /// A camera lens.
     fn camera(&mut self, s: Spot) {
-        let p = s.out(0.004).p;
-        self.line(disc(p, s.u, s.v, 0.34, 32), true, Part::Button(Feature::Camera));
-        self.line(disc(p, s.u, s.v, 0.2, 24), true, Part::Face);
-        self.line(disc(p, s.u, s.v, 0.07, 12), true, Part::Minor);
+        self.trace(s, &ring(0.34, 32), 0.004, true, Part::Button(Feature::Camera));
+        self.trace(s, &ring(0.2, 24), 0.004, true, Part::Face);
+        self.trace(s, &ring(0.07, 12), 0.004, true, Part::Minor);
         self.anchor(Feature::Camera, s.p, s.n);
+    }
+
+    /// A label stuck on: its edge, and the brand printed on it.
+    fn sticker(&mut self, s: Spot, half: Vec2, brand: &str) {
+        self.trace(s, &rbox(half, 0.08), 0.004, true, Part::Minor);
+        self.text(s.shift(0.0, half.y * 0.15), 0.18, brand, Part::Glyph);
+    }
+
+    /// A belt clip down the back: a plate sprung from a bend near the top,
+    /// `wide` across there and `tip` at its end.
+    fn clip(&mut self, wide: f32, tip: f32) {
+        let Vec3 { y: hh, z: hd, .. } = self.half;
+        // its middle line (y, z): the bend, the arm pressing in, the lip
+        let r = 0.2;
+        let mut mid: Vec<Vec2> = arc(r, 0.0, PI, 8).into_iter().map(|p| vec2(hh - 0.32 + p.y, -hd - r + p.x)).collect();
+        let (top, low, end) = (mid[mid.len() - 1], vec2(-hh + 0.55, -hd - 0.1), vec2(-hh + 0.2, -hd - 0.26));
+        mid.extend((1..=8).map(|j| top.lerp(low, j as f32 / 8.0)));
+        mid.push(end);
+        let n = mid.len() - 1;
+        let width = |y: f32| tip + (wide - tip) * (y - end.x) / (top.x - end.x);
+        // the plate's outer and inner faces, each edged both sides
+        let face = |off: f32, side: f32| -> Vec<Vec3> {
+            (0..=n)
+                .map(|k| {
+                    let m = mid[k] + (mid[(k + 1).min(n)] - mid[k.saturating_sub(1)]).perp().normalize() * off;
+                    vec3(side * width(m.x) / 2.0, m.x, m.y)
+                })
+                .collect()
+        };
+        for (off, part) in [(0.05, Part::Face), (-0.05, Part::Minor)] {
+            let (l, rr) = (face(off, -1.0), face(off, 1.0));
+            for k in [10, 14, n] {
+                self.line(vec![l[k], rr[k]], false, part);
+            }
+            self.line(l, false, part);
+            self.line(rr, false, part);
+        }
+        // the lip's end, across the plate
+        for side in [-1.0, 1.0] {
+            self.line(vec![face(0.05, side)[n], face(-0.05, side)[n]], false, Part::Face);
+        }
+        // where it is fixed to the back
+        let s = self.at(Side::Back, 0.0, hh - 0.42);
+        self.trace(s, &rbox(vec2(wide / 2.0 + 0.1, 0.28), 0.1), 0.004, true, Part::Minor);
     }
 
     // --- the front
@@ -490,17 +725,18 @@ impl Build {
     /// The ring's keys light as quarter arcs. Returns the radius their
     /// marks sit at.
     fn pad(&mut self, c: Vec2, r: f32, btn: f32, rims: &[f32]) -> f32 {
-        let wc = self.front(c.x, c.y);
-        self.line(disc(wc, Vec3::X, Vec3::Y, r, 72), true, Part::Wheel);
+        let s = self.at(Side::Front, c.x, c.y);
+        self.trace(s, &ring(r, 72), 0.004, true, Part::Wheel);
         for &rr in rims {
-            self.line(disc(wc, Vec3::X, Vec3::Y, rr, 72), true, Part::Minor);
+            self.trace(s, &ring(rr, 72), 0.004, true, Part::Minor);
         }
-        self.line(disc(wc, Vec3::X, Vec3::Y, btn, 40), true, Part::Button(Feature::Select));
-        self.anchor(Feature::Select, wc, Vec3::Z);
+        self.trace(s, &ring(btn, 40), 0.004, true, Part::Button(Feature::Select));
+        self.anchor(Feature::Select, s.p, s.n);
         let at = (r + btn) / 2.0 + 0.03;
         for (f, a) in [(Feature::Right, 0.0), (Feature::Up, FRAC_PI_2), (Feature::Left, PI), (Feature::Down, -FRAC_PI_2)] {
-            self.line(arc(wc, r - 0.14, a - 0.55, a + 0.55, 14), false, Part::Button(f));
-            self.anchor(f, wc + vec3(a.cos(), a.sin(), 0.0) * at, Vec3::Z);
+            self.trace(s, &arc(r - 0.14, a - 0.55, a + 0.55, 14), 0.004, false, Part::Button(f));
+            let k = self.at(Side::Front, c.x + a.cos() * at, c.y + a.sin() * at);
+            self.anchor(f, k.p, k.n);
         }
         at
     }
@@ -511,68 +747,85 @@ impl Build {
         let dirs = [vec2(0.0, 1.0), vec2(-1.0, 0.0), vec2(1.0, 0.0), vec2(0.0, -1.0), Vec2::ZERO];
         for (d, m) in dirs.into_iter().zip(marks) {
             let p = c + d * at;
-            self.mark(self.front(p.x, p.y), d, m);
+            self.mark(self.at(Side::Front, p.x, p.y), d, m);
         }
     }
 
-    fn mark(&mut self, p: Vec3, dir: Vec2, m: Mark) {
+    fn mark(&mut self, s: Spot, dir: Vec2, m: Mark) {
         match m {
-            Mark::Text(s) => self.text(p, 0.16, s, Part::Glyph),
-            Mark::Sym(st) => self.strokes(p, 0.13, st, Part::Glyph),
+            Mark::Text(t) => self.text(s, 0.16, t, Part::Glyph),
+            Mark::Big(t) => self.text(s, 0.21, t, Part::Glyph),
+            Mark::Sym(st) => self.strokes(s, 0.13, st, Part::Glyph),
             Mark::Arrow => {
-                let (d, n) = (dir.extend(0.0) * 0.14, vec3(-dir.y, dir.x, 0.0) * 0.14);
-                self.line(vec![p + d * 0.55, p - d * 0.45 + n * 0.6, p - d * 0.45 - n * 0.6, p + d * 0.55], false, Part::Glyph);
+                let (d, n) = (dir * 0.14, dir.perp() * 0.14);
+                self.trace(s, &[d * 0.55, -d * 0.45 + n * 0.6, -d * 0.45 - n * 0.6, d * 0.55], 0.004, false, Part::Glyph);
             }
             Mark::Blank => {}
         }
     }
 
-    /// Strokes centred on `c` in the front plane, `s` cm a unit.
-    fn strokes(&mut self, c: Vec3, s: f32, st: Strokes, part: Part) {
+    /// Strokes round `s`, `k` cm a unit.
+    fn strokes(&mut self, s: Spot, k: f32, st: Strokes, part: Part) {
         for l in st {
-            self.line(l.iter().map(|&(x, y)| c + vec3(x * s, y * s, 0.0)).collect(), false, part);
+            let line: Vec<Vec2> = l.iter().map(|&(x, y)| vec2(x, y) * k).collect();
+            self.trace(s, &line, 0.004, false, part);
         }
     }
 
-    /// A label in capitals `h` high, centred on `c`.
-    fn text(&mut self, c: Vec3, h: f32, s: &str, part: Part) {
+    /// A label or brand in capitals `h` high, centred on `s`.
+    fn text(&mut self, s: Spot, h: f32, text: &str, part: Part) {
         let gap = 0.3;
-        let w = s.chars().map(|ch| letter(ch).0 + gap).sum::<f32>() - gap;
+        let w = text.chars().map(|ch| letter(ch).0 + gap).sum::<f32>() - gap;
         let mut x = -w / 2.0;
-        for ch in s.chars() {
+        for ch in text.chars() {
             let (lw, st) = letter(ch);
-            self.strokes(c + vec3(x * h, -h / 2.0, 0.0), h, st, part);
+            self.strokes(s.shift(x * h, -h / 2.0), h, st, part);
             x += lw + gap;
         }
     }
 
     /// A round key on the front, with its mark.
     fn front_key(&mut self, c: Vec2, r: f32, f: Feature, m: Mark) {
-        let p = self.front(c.x, c.y);
-        self.line(disc(p, Vec3::X, Vec3::Y, r, 32), true, Part::Button(f));
-        self.mark(p, Vec2::ZERO, m);
-        self.anchor(f, p, Vec3::Z);
+        let s = self.at(Side::Front, c.x, c.y);
+        self.trace(s, &ring(r, 32), 0.004, true, Part::Button(f));
+        self.mark(s, Vec2::ZERO, m);
+        self.anchor(f, s.p, s.n);
     }
 
     /// A touch key: only its icon, which lights.
     fn touch_key(&mut self, c: Vec2, st: Strokes, f: Feature) {
-        let p = self.front(c.x, c.y);
-        self.strokes(p, 0.13, st, Part::Button(f));
-        self.anchor(f, p, Vec3::Z);
+        let s = self.at(Side::Front, c.x, c.y);
+        self.strokes(s, 0.13, st, Part::Button(f));
+        self.anchor(f, s.p, s.n);
     }
 
     /// The pad's centre key powers the player too: its inner edge lights
     /// for Power.
     fn centre_power(&mut self, c: Vec2, r: f32) {
-        let p = self.front(c.x, c.y);
-        self.line(disc(p, Vec3::X, Vec3::Y, r, 40), true, Part::Button(Feature::Power));
-        self.anchor(Feature::Power, p, Vec3::Z);
+        let s = self.at(Side::Front, c.x, c.y);
+        self.trace(s, &ring(r, 40), 0.004, true, Part::Button(Feature::Power));
+        self.anchor(Feature::Power, s.p, s.n);
+    }
+
+    fn player(self, kind: Kind, board: Option<Board>) -> Player {
+        Player {
+            kind,
+            board,
+            polys: self.polys,
+            fill: self.fill,
+            anchors: self.anchors,
+            lcd_center: self.lcd_center,
+            lcd_size: self.lcd_size,
+            dims: self.half * 2.0,
+            split: self.split,
+        }
     }
 }
 
 // ---------------------------------------------------------------- boards
 // From the photos on the website (assets/images/<id>/), scaled by the
-// USB-C port or the panel's size; sides as seen from the front.
+// USB-C port or the panel's size; sides as seen from the front. Brands
+// are printed where the photos show them, else small on the back.
 
 /// YP3: black and grippy; a D-pad wheel with its symbols moulded in, whose
 /// centre key is power too; reset pinhole on the right, microSD on the
@@ -580,8 +833,7 @@ impl Build {
 fn yp3() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(3.97, 8.89, 0.95),
-        corner: 0.6,
-        bevel: 0.3,
+        shape: Shape::slab(0.6, 0.3),
         glass: (vec2(0.0, 1.935), vec2(1.68, 2.18), 0.22),
         lcd: (vec2(0.0, 2.185), vec2(2.72, 3.4)),
         split: None,
@@ -602,12 +854,14 @@ fn yp3() -> Build {
 /// YP3-S: plastic in six colours, glass almost edge to edge; a round pad
 /// with M, VOL and arrows printed on; the power slide switch between the
 /// jack and USB-C on the bottom, microSD on the right edge, the speaker
-/// grill mid-back. No reset hole.
+/// grill mid-back. No reset hole. A plain rounded rectangle from the
+/// front; its edge nearly square at the front, round the glass, and
+/// thickly rounded at the back (the user's word; the end photos make the
+/// round about a third of the thickness).
 fn yp3_s() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(3.97, 8.9, 0.85),
-        corner: 0.3,
-        bevel: 0.15,
+        shape: Shape::Slab { corner: 0.3, front: 0.05, back: 0.3 },
         glass: (vec2(0.0, 1.98), vec2(1.8, 2.32), 0.12),
         lcd: (vec2(0.0, 2.06), vec2(2.8, 3.5)),
         split: None,
@@ -623,33 +877,38 @@ fn yp3_s() -> Build {
     b
 }
 
-/// YP3-A: an aluminium tube with plastic end caps (an iPod nano look); a
-/// white ring marked MENU, VOL and arrows round a plain centre key; the
-/// power slide switch (top left, front up) and microSD (on top, towards
-/// the back: the screen fills the front) on top, micro-USB, the mic and the
-/// jack between two screws on the bottom. About the YP3's size (the user's
-/// measure). No reset hole, no speaker seen.
-fn yp3_a() -> Build {
-    let mut b = Build::new(&Body {
-        size: vec3(3.97, 8.89, 0.95),
-        corner: 0.4,
-        bevel: 0.28,
-        glass: (vec2(0.0, 2.08), vec2(1.52, 1.88), 0.05),
-        lcd: (vec2(0.0, 2.08), vec2(2.8, 3.5)),
-        split: None,
-    });
-    let c = vec2(0.0, b.down(0.737));
-    let at = b.pad(c, 1.31, 0.58, &[0.64]);
-    b.marks(c, at, [Mark::Text("MENU"), Mark::Sym(PREV), Mark::Sym(NEXT), Mark::Text("VOL"), Mark::Blank]);
-    // the switch, and the card slot behind the screen, towards the back
-    b.slide(b.at(Side::Top, -0.9, 0.04), 0.95, 0.75);
-    b.sd(b.at(Side::Top, 0.3, -0.16), 1.12);
-    b.micro_usb(b.at(Side::Bottom, -0.96, 0.0));
+/// The YP3-A's body, which its look-alike shares: an aluminium tube of
+/// lens section with flat plastic end caps (an iPod nano's), the exponent
+/// fitted to the end photos; the YP3's size (the user's measure), as thick
+/// as the end photos make it.
+fn nano(glass: (Vec2, Vec2, f32), lcd: (Vec2, Vec2)) -> Body {
+    Body { size: vec3(3.97, 8.89, 0.85), shape: Shape::Tube { n: 2.7 }, glass, lcd, split: None }
+}
+
+/// The bottom cap they share, but for the USB port on the left: the mic
+/// and the jack, between two screws.
+fn nano_bottom(b: &mut Build) {
     b.hole(b.at(Side::Bottom, 0.0, 0.0), 0.3, 0.1);
-    b.jack(b.at(Side::Bottom, 0.96, 0.0));
-    for x in [-1.62, 1.62] {
+    b.jack(b.at(Side::Bottom, 0.99, 0.0));
+    for x in [-1.53, 1.53] {
         b.hole(b.at(Side::Bottom, x, 0.0), 0.14, 0.14);
     }
+}
+
+/// YP3-A: a white ring marked MENU, VOL and arrows round a plain centre
+/// key; on top the power slide switch (left, front up) and microSD
+/// (towards the back: the screen fills the front); micro-USB on the
+/// bottom. No reset hole, no speaker, no brand on the player (ZYZY is on
+/// its box).
+fn yp3_a() -> Build {
+    let mut b = Build::new(&nano((vec2(0.0, 2.1), vec2(1.61, 2.0), 0.08), (vec2(0.0, 2.1), vec2(2.8, 3.5))));
+    let c = vec2(0.0, b.down(0.737));
+    let at = b.pad(c, 1.46, 0.62, &[0.67]);
+    b.marks(c, at, [Mark::Text("MENU"), Mark::Sym(PREV), Mark::Sym(NEXT), Mark::Text("VOL"), Mark::Blank]);
+    b.slide(b.at(Side::Top, -0.94, -0.06), 0.8, 0.56);
+    b.sd(b.at(Side::Top, 0.21, -0.28), 1.16);
+    b.micro_usb(b.at(Side::Bottom, -0.98, 0.0));
+    nano_bottom(&mut b);
     b
 }
 
@@ -659,20 +918,19 @@ fn yp3_a() -> Build {
 fn yp3_t28m() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(5.6, 7.8, 1.0),
-        corner: 0.5,
-        bevel: 0.25,
+        shape: Shape::slab(0.5, 0.25),
         glass: (vec2(0.0, 0.0), vec2(2.51, 3.61), 0.3),
         lcd: (vec2(0.0, 0.5), vec2(4.32, 5.6)),
         split: None,
     });
-    b.buttons(&[b.at(Side::Right, b.down(0.35), 0.0)], 0.25, Feature::Power);
-    b.buttons(&[b.at(Side::Right, b.down(0.502), 0.0), b.at(Side::Right, b.down(0.646), 0.0)], 0.25, Feature::Vol);
+    b.buttons(&[b.at(Side::Right, b.down(0.35), 0.0)], 0.25, Some(Feature::Power));
+    b.buttons(&[b.at(Side::Right, b.down(0.502), 0.0), b.at(Side::Right, b.down(0.646), 0.0)], 0.25, Some(Feature::Vol));
     b.pinhole(b.at(Side::Right, b.down(0.77), 0.0));
     b.sd(b.at(Side::Left, b.down(0.74), 0.0), 1.15);
     b.grill(b.at(Side::Top, 0.0, 0.0), 7, 1, 0.17, false);
     b.usb_c(b.at(Side::Bottom, -1.57, 0.0));
     for x in [-0.34, 0.34] {
-        b.hole(b.at(Side::Bottom, x, 0.0).turned(), 0.26, 0.1);
+        b.hole(b.at(Side::Bottom, x, 0.0).rotated(FRAC_PI_2), 0.26, 0.1);
     }
     b.jack(b.at(Side::Bottom, 1.4, 0.0));
     b
@@ -681,20 +939,19 @@ fn yp3_t28m() -> Build {
 /// TS17: two-tone, the top part round the glass in a colour; a ring of M,
 /// prev, next and Back round play; power between USB-C and the jack on
 /// the bottom, the volume rocker on the right, microSD on the left, the
-/// reset pinhole on the back.
+/// reset pinhole on the back, Tengsen in the small print over it.
 fn ts17() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(3.97, 8.89, 0.95),
-        corner: 0.5,
-        bevel: 0.3,
+        shape: Shape::slab(0.5, 0.3),
         glass: (vec2(0.0, 2.065), vec2(1.68, 2.2), 0.22),
         lcd: (vec2(0.0, 2.205), vec2(2.72, 3.36)),
         split: Some(0.535),
     });
     // "HiFi Player" under the panel
-    let y = b.lcd_center.y - b.lcd_size.y / 2.0 - 0.38;
+    let s = b.at(Side::Front, 0.0, b.lcd_center.y - b.lcd_size.y / 2.0 - 0.38);
     for (x0, x1) in [(-0.75, 0.45), (0.62, 0.9)] {
-        b.line(vec![b.front(x0, y), b.front(x1, y)], false, Part::Glyph);
+        b.trace(s, &[vec2(x0, 0.0), vec2(x1, 0.0)], 0.004, false, Part::Glyph);
     }
     let c = vec2(0.0, b.down(0.757));
     let at = b.pad(c, 1.45, 0.5, &[1.39]);
@@ -704,6 +961,7 @@ fn ts17() -> Build {
     b.jack(b.at(Side::Bottom, 1.0, 0.0));
     b.rocker(b.at(Side::Right, b.down(0.735), 0.0), 1.75, 0.3);
     b.sd(b.at(Side::Left, b.down(0.73), 0.0), 0.9);
+    b.text(b.at(Side::Back, 0.0, b.down(0.765)), 0.13, "TENGSEN", Part::Glyph);
     b.pinhole(b.at(Side::Back, 0.0, b.down(0.93)));
     b
 }
@@ -711,27 +969,28 @@ fn ts17() -> Build {
 /// TS28: the TS17's guts behind a touchscreen, in white; Back, play and M
 /// down the left edge over microSD, prev/Vol+ and next/Vol- on the right,
 /// power between USB-C and the jack on the bottom, two mic slots on top;
-/// the reset pinhole and the speaker grill on the back.
+/// the reset pinhole and the speaker grill on the back. Sold as CONODO,
+/// which the player doesn't show: small on the back, by the small print.
 fn ts28() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(4.4, 6.15, 0.95),
-        corner: 0.45,
-        bevel: 0.28,
+        shape: Shape::slab(0.45, 0.28),
         glass: (vec2(0.0, 0.0), vec2(1.88, 2.75), 0.15),
         lcd: (vec2(0.0, 0.2), vec2(3.6, 4.8)),
         split: None,
     });
-    b.buttons(&[b.at(Side::Left, b.down(0.19), 0.0)], 0.2, Feature::Back);
+    b.buttons(&[b.at(Side::Left, b.down(0.19), 0.0)], 0.2, Some(Feature::Back));
     b.key(b.at(Side::Left, b.down(0.31), 0.0), 0.55, 0.36, Feature::Select);
-    b.buttons(&[b.at(Side::Left, b.down(0.44), 0.0)], 0.2, Feature::Menu);
+    b.buttons(&[b.at(Side::Left, b.down(0.44), 0.0)], 0.2, Some(Feature::Menu));
     b.sd(b.at(Side::Left, b.down(0.81), -0.18), 1.1);
-    b.buttons(&[b.at(Side::Right, b.down(0.21), 0.0), b.at(Side::Right, b.down(0.355), 0.0)], 0.2, Feature::Vol);
+    b.buttons(&[b.at(Side::Right, b.down(0.21), 0.0), b.at(Side::Right, b.down(0.355), 0.0)], 0.2, Some(Feature::Vol));
     b.usb_c(b.at(Side::Bottom, -0.57, 0.0));
     b.key(b.at(Side::Bottom, 0.48, 0.0), 0.45, 0.2, Feature::Power);
     b.jack(b.at(Side::Bottom, 1.28, 0.0));
     for x in [-0.13, 0.13] {
-        b.hole(b.at(Side::Top, x, 0.0).turned(), 0.2, 0.08);
+        b.hole(b.at(Side::Top, x, 0.0).rotated(FRAC_PI_2), 0.2, 0.08);
     }
+    b.text(b.at(Side::Back, 0.0, b.down(0.585)), 0.15, "CONODO", Part::Glyph);
     b.pinhole(b.at(Side::Back, 1.73, -0.68));
     b.grill(b.at(Side::Back, 1.19, -1.47), 5, 4, 0.17, false);
     b
@@ -743,8 +1002,7 @@ fn ts28() -> Build {
 fn yp4() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(3.7, 8.55, 0.75),
-        corner: 0.85,
-        bevel: 0.3,
+        shape: Shape::slab(0.85, 0.3),
         glass: (vec2(0.0, 2.1), vec2(1.5, 1.86), 0.42),
         lcd: (vec2(0.0, 2.1), vec2(2.66, 3.36)),
         split: None,
@@ -766,12 +1024,11 @@ fn yp4() -> Build {
 /// it (menu, back, a pad round play); power and microSD on the left edge,
 /// the volume rocker on the right, a small hole between USB-C and the jack
 /// (not a reset: probably the mic), the speaker grill on the back near the
-/// top.
+/// top, AGPTEK under it.
 fn m7() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(4.1, 8.9, 0.8),
-        corner: 0.3,
-        bevel: 0.25,
+        shape: Shape::slab(0.3, 0.25),
         glass: (vec2(0.0, 0.0), vec2(1.78, 4.17), 0.1),
         lcd: (vec2(0.0, 2.15), vec2(3.02, 3.75)),
         split: None,
@@ -788,37 +1045,158 @@ fn m7() -> Build {
     b.hole(b.at(Side::Bottom, 0.0, 0.0), 0.13, 0.13);
     b.jack(b.at(Side::Bottom, 1.03, 0.0));
     b.grill(b.at(Side::Back, 0.0, b.down(0.097)), 13, 4, 0.155, false);
+    b.text(b.at(Side::Back, 0.0, b.down(0.25)), 0.38, "AGPTEK", Part::Glyph);
     b
 }
 
 /// D30: watch-sized (2" by 1 5/8", the user's measure), a metal frame
 /// round a 2" touchscreen; a small hole (not a reset: probably the mic),
 /// power and microSD on the left edge, the volume rocker (13/16") on the
-/// right; a camera and the speaker grill on the back.
+/// right; a camera, the NVPONE label and the speaker grill on the back.
 fn d30() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(4.13, 5.08, 1.0),
-        corner: 0.55,
-        bevel: 0.3,
+        shape: Shape::slab(0.55, 0.3),
         glass: (vec2(0.0, 0.0), vec2(1.72, 2.2), 0.35),
         lcd: (vec2(0.0, 0.0), vec2(3.05, 4.06)),
         split: None,
     });
-    b.hole(b.at(Side::Left, b.down(0.167), 0.0).turned(), 0.13, 0.13);
+    b.hole(b.at(Side::Left, b.down(0.167), 0.0).rotated(FRAC_PI_2), 0.13, 0.13);
     b.key(b.at(Side::Left, b.down(0.333), 0.0), 0.9, 0.3, Feature::Power);
     b.sd(b.at(Side::Left, b.down(0.64), 0.0), 1.1);
     b.rocker(b.at(Side::Right, b.down(0.42), 0.0), 2.06, 0.3);
     b.usb_c(b.at(Side::Bottom, -0.6, 0.0));
     b.jack(b.at(Side::Bottom, 1.16, 0.0));
     b.camera(b.at(Side::Back, 0.9, b.down(0.13)));
+    b.sticker(b.at(Side::Back, 0.0, b.down(0.39)), vec2(1.03, 0.8), "NVPONE");
     // the speaker: two blocks of slots in a rounded frame, low on the back
     let s = b.at(Side::Back, 0.0, b.down(0.86));
-    b.line(rbox(s.out(0.004).p, s.u, s.v, 0.55, 0.3, 0.2), true, Part::Minor);
+    b.trace(s, &rbox(vec2(0.55, 0.3), 0.2), 0.004, true, Part::Minor);
     for (x, y) in [(-0.25, -0.13), (-0.25, 0.0), (-0.25, 0.13), (0.25, -0.13), (0.25, 0.0), (0.25, 0.13)] {
         b.hole(s.shift(x, y), 0.38, 0.06);
     }
     b.anchor(Feature::Speaker, s.p, s.n);
     b
+}
+
+// ---------------------------------------------------------------- others
+// Players rockslop doesn't install on (the website's failed ports), for
+// telling a unit from them.
+
+/// YP3-A look-alike (the NVPONE M01 of its back sticker): the YP3-A's body,
+/// with a narrower, taller screen, a smaller wheel with bigger MENU
+/// lettering, a longer ridged switch, mini-USB, and a star of slots round
+/// dots for a speaker grill low on the back.
+fn yp3_a_lookalike() -> Build {
+    let mut b = Build::new(&nano((vec2(0.0, 1.99), vec2(1.52, 2.1), 0.08), (vec2(0.0, 1.99), vec2(2.8, 3.6))));
+    let c = vec2(0.0, b.down(0.757));
+    let at = b.pad(c, 1.37, 0.6, &[0.65]);
+    b.marks(c, at, [Mark::Big("MENU"), Mark::Sym(PREV), Mark::Sym(NEXT), Mark::Text("VOL"), Mark::Blank]);
+    let knob = b.slide(b.at(Side::Top, -0.8, -0.06), 1.0, 0.86);
+    for a in [-0.24, -0.08, 0.08, 0.24] {
+        b.trace(knob, &[vec2(a, -0.06), vec2(a, 0.06)], 0.045, false, Part::Minor);
+    }
+    b.sd(b.at(Side::Top, 0.22, -0.28), 1.16);
+    b.mini_usb(b.at(Side::Bottom, -0.95, 0.0));
+    nano_bottom(&mut b);
+    let s = b.at(Side::Back, 0.0, b.down(0.92));
+    b.grill_at(s, &[Vec2::ZERO, vec2(0.28, 0.0), vec2(-0.28, 0.0), vec2(0.0, 0.28), vec2(0.0, -0.28)]);
+    for k in 0..4 {
+        let a = FRAC_PI_4 + FRAC_PI_2 * k as f32;
+        b.hole(s.shift(a.cos() * 0.37, a.sin() * 0.37).rotated(a), 0.21, 0.06);
+    }
+    b.sticker(b.at(Side::Back, -0.19, b.down(0.625)), vec2(0.96, 1.03), "NVPONE");
+    b
+}
+
+/// S5 (QNGEE): watch-sized with a clip on the back (the user's word); a
+/// rounded pebble round a 128x160 touchscreen, three keys down the right
+/// edge. From one marketing photo, scaled by the panel (taken as 1.8"):
+/// the thickness (the side view's 2 cm thinned), the keys' jobs, the
+/// clip's width and the ports' places are guesses.
+fn s5() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(3.8, 5.73, 1.6),
+        shape: Shape::slab(0.75, 0.4),
+        glass: (vec2(0.0, 0.0), vec2(1.76, 2.72), 0.62),
+        lcd: (vec2(0.0, 0.31), vec2(2.8, 3.5)),
+        split: None,
+    });
+    b.buttons(&[b.at(Side::Right, b.down(0.34), 0.0)], 0.22, Some(Feature::Power));
+    b.buttons(&[b.at(Side::Right, b.down(0.485), 0.0), b.at(Side::Right, b.down(0.635), 0.0)], 0.22, Some(Feature::Vol));
+    b.jack(b.at(Side::Bottom, -0.8, 0.0));
+    b.micro_usb(b.at(Side::Bottom, 0.6, 0.0));
+    b.sd(b.at(Side::Left, b.down(0.6), 0.0), 1.1);
+    b.text(b.at(Side::Back, 0.0, b.down(0.5)), 0.2, "QNGEE", Part::Glyph);
+    b.clip(1.5, 1.0);
+    b
+}
+
+/// US212D (sold as Skibiles): aluminium, black glass over the whole front
+/// with touch keys printed on it (back, menu, and a cross round play);
+/// ScreenSave over REC on the left edge (named on the back), USB-C and
+/// the ON/OFF switch on the bottom, the speaker grill mid-back. From one
+/// marketing photo, scaled by the panel (taken as 1.8"): the thickness,
+/// whether the switch slides, and the jack's place are guesses.
+fn us212d() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(3.8, 8.6, 0.8),
+        shape: Shape::slab(0.35, 0.12),
+        glass: (vec2(0.0, 0.0), vec2(1.8, 4.2), 0.26),
+        lcd: (vec2(0.0, 2.11), vec2(2.8, 3.45)),
+        split: None,
+    });
+    for (x, y, st, f) in [
+        (-1.21, -0.88, BACK, Feature::Back),
+        (1.21, -0.88, MENU, Feature::Menu),
+        (0.0, -1.2, UP, Feature::Up),
+        (-1.21, -2.5, PREV, Feature::Left),
+        (0.0, -2.5, PLAY_PAUSE, Feature::Select),
+        (1.21, -2.5, NEXT, Feature::Right),
+        (0.0, -3.75, DOWN, Feature::Down),
+    ] {
+        b.touch_key(vec2(x, y), st, f);
+    }
+    b.buttons(&[b.at(Side::Left, -1.35, 0.0), b.at(Side::Left, -2.55, 0.0)], 0.15, None);
+    b.usb_c(b.at(Side::Bottom, -0.9, 0.0));
+    b.slide(b.at(Side::Bottom, 0.0, 0.0), 0.55, 0.3);
+    b.jack(b.at(Side::Bottom, 0.9, 0.0));
+    // three staggered rows of holes
+    let mut at = Vec::new();
+    for j in -1..=1 {
+        let cols = if j == 0 { 7 } else { 6 };
+        at.extend((0..cols).map(|i| vec2((i as f32 - (cols - 1) as f32 / 2.0) * 0.26, j as f32 * 0.13)));
+    }
+    b.grill_at(b.at(Side::Back, 0.0, b.down(0.456)), &at);
+    b.text(b.at(Side::Back, 0.0, b.down(0.3)), 0.16, "SKIBILES", Part::Glyph);
+    b
+}
+
+/// The model of a board.
+fn build(board: Board) -> Build {
+    match board {
+        Board::Yp3 => yp3(),
+        Board::Yp3S => yp3_s(),
+        Board::Yp3A => yp3_a(),
+        Board::Yp3T28m => yp3_t28m(),
+        Board::Ts17 => ts17(),
+        Board::Ts28 => ts28(),
+        Board::Yp4 => yp4(),
+        Board::M7 => m7(),
+        Board::D30 => d30(),
+    }
+}
+
+/// The model of a player that isn't a board, by its website id, and the
+/// family whose colours it wears: what it looks like, or its chip's maker
+/// (the Actions players wear the Lark's).
+fn build_other(id: &str) -> Option<(Kind, Build)> {
+    Some(match id {
+        "yp3-a-lookalike" => (Kind::Yp3, yp3_a_lookalike()),
+        "s5" => (Kind::Ts17, s5()),
+        "us212d" => (Kind::Ts17, us212d()),
+        _ => return None,
+    })
 }
 
 impl Player {
@@ -829,28 +1207,13 @@ impl Player {
 
     /// This board's own model.
     pub fn of(board: Board) -> Player {
-        let b = match board {
-            Board::Yp3 => yp3(),
-            Board::Yp3S => yp3_s(),
-            Board::Yp3A => yp3_a(),
-            Board::Yp3T28m => yp3_t28m(),
-            Board::Ts17 => ts17(),
-            Board::Ts28 => ts28(),
-            Board::Yp4 => yp4(),
-            Board::M7 => m7(),
-            Board::D30 => d30(),
-        };
-        Player {
-            kind: board.kind(),
-            board,
-            polys: b.polys,
-            fill: b.fill,
-            anchors: b.anchors,
-            lcd_center: b.lcd_center,
-            lcd_size: b.lcd_size,
-            dims: b.half * 2.0,
-            split: b.split,
-        }
+        build(board).player(board.kind(), Some(board))
+    }
+
+    /// A player rockslop doesn't install on, by its website id: "s5",
+    /// "us212d" or "yp3-a-lookalike".
+    pub fn other(id: &str) -> Option<Player> {
+        build_other(id).map(|(kind, b)| b.player(kind, None))
     }
 
     pub fn anchor(&self, f: Feature) -> Option<Anchor> {
@@ -1048,27 +1411,50 @@ impl Cable {
 mod tests {
     use super::*;
 
+    /// What a model points at: `needs` at least, every part that lights,
+    /// one anchor a feature, each on the surface (or on a key proud of it)
+    /// and facing out of it.
+    fn check(id: &str, b: &Build, p: &Player, needs: &[Feature]) {
+        for f in needs {
+            assert!(p.anchor(*f).is_some(), "{id}: no {f:?}");
+        }
+        for q in &p.polys {
+            if let Part::Button(f) = q.part {
+                assert!(p.anchor(f).is_some(), "{id}: {f:?} lights but has no anchor");
+            }
+        }
+        for (i, a) in p.anchors.iter().enumerate() {
+            let f = a.feature;
+            assert!(!p.anchors[..i].iter().any(|o| o.feature == f), "{id}: two {f:?}");
+            assert!((a.normal.length() - 1.0).abs() < 1e-4, "{id}: {f:?}'s normal");
+            let (s, n) = b.surface(a.pos, a.normal);
+            assert!(a.pos.distance(s) < 0.06, "{id}: {f:?} off the body");
+            assert!(n.dot(a.normal) > 0.99, "{id}: {f:?} doesn't face out of the body");
+            // and within its other outlines (a slot on an end cap)
+            for k in 0..3 {
+                assert!(a.pos[k].abs() <= b.reach(a.pos, k, 1.0) + 0.06, "{id}: {f:?} beside the body");
+            }
+        }
+    }
+
     #[test]
     fn boards_point_at_what_they_have() {
         for b in Board::ALL {
             let p = Player::of(b);
-            assert_eq!(p.kind, b.kind());
-            for f in [Feature::Usb, Feature::Headphone, Feature::Sd, Feature::Screen] {
-                assert!(p.anchor(f).is_some(), "{}: no {f:?}", b.id());
-            }
-            // a part that lights is a part the HUD can point at
-            for q in &p.polys {
-                if let Part::Button(f) = q.part {
-                    assert!(p.anchor(f).is_some(), "{}: {f:?} lights but has no anchor", b.id());
-                }
-            }
-            for (i, a) in p.anchors.iter().enumerate() {
-                assert!(!p.anchors[..i].iter().any(|o| o.feature == a.feature), "{}: two {:?}", b.id(), a.feature);
-                // on the body, or on a key proud of it
-                assert!(a.pos.abs().cmple(p.dims / 2.0 + 0.06).all(), "{}: {:?} off the body", b.id(), a.feature);
-                assert!((a.normal.length() - 1.0).abs() < 1e-4);
-            }
+            assert_eq!((p.kind, p.board), (b.kind(), Some(b)));
+            check(b.id(), &build(b), &p, &[Feature::Usb, Feature::Headphone, Feature::Sd, Feature::Screen]);
         }
-        assert_eq!(Player::new(Kind::Yp4).board, Board::Yp4);
+        assert_eq!(Player::new(Kind::Yp4).board, Some(Board::Yp4));
+        use Feature::*;
+        for (id, needs) in [
+            ("s5", &[Usb, Headphone, Sd, Screen, Vol, Power][..]),
+            ("us212d", &[Usb, Headphone, Screen, Speaker, Slide, Menu, Back, Select]),
+            ("yp3-a-lookalike", &[Usb, Headphone, Sd, Screen, Speaker, Slide, Select]),
+        ] {
+            let p = Player::other(id).expect(id);
+            assert_eq!(p.board, None);
+            check(id, &build_other(id).unwrap().1, &p, needs);
+        }
+        assert!(Player::other("yp3").is_none());
     }
 }

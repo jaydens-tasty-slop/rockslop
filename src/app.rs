@@ -933,12 +933,12 @@ impl App {
             let k = kind_of(i);
             let b = match self.screen {
                 Screen::Select if self.focus.kind() == k => self.focus,
-                Screen::Select => self.actors[i].p.board,
+                Screen::Select => self.actors[i].p.board.unwrap_or_else(|| Board::of(k).next().unwrap()),
                 Screen::Boot | Screen::Unknown => Board::of(k).next().unwrap(),
                 _ if self.link_board.kind() == k => self.link_board,
                 _ => Board::of(k).next().unwrap(),
             };
-            if self.actors[i].p.board != b {
+            if self.actors[i].p.board != Some(b) {
                 self.actors[i].p = Player::of(b);
                 // on the select screen, the new model builds in
                 if self.screen == Screen::Select {

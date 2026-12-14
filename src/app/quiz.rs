@@ -90,12 +90,10 @@ fn features(part: Part) -> &'static [Feature] {
     }
 }
 
-/// A lineup player's model: a board's own; for a player that isn't one,
-/// the board it looks most like.
-// TODO(cleanup): Player::other(l.id) for the S5, US212D and look-alike,
-// once model.rs has their own models
+/// A lineup player's model: its own (a board's, or the S5's, US212D's and
+/// look-alike's), else the board it looks most like.
 fn leaf_model(l: &Leaf) -> Player {
-    Player::of(l.model)
+    Player::other(l.id).unwrap_or_else(|| Player::of(l.model))
 }
 
 /// A player's name on screen: a board's own, else a translated one ("YP3-A
