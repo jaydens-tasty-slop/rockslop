@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = atsisiuntimo dydis netinkamas: {0} baitų, ne {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = atsisiuntimas nesutampa su GitHub kontroline suma: sha256 {0}
+WHICH ONE IS MINE?
+= KURIS MANO?
+NOT SURE?
+= NEAIŠKU?
+identifying target
+= nustatomas tikslas
+QUESTION {0}
+= KLAUSIMAS {0}
+{0} PLAYERS LEFT
+= LIKO GROTUVŲ: {0}
+NOT SURE
+= NEAIŠKU
+YES
+= TAIP
+NO
+= NE
+Does it have a touchscreen?
+= Ar jis turi jutiklinį ekraną?
+the screen reacts to a finger
+= ekranas reaguoja į pirštą
+Is there a camera on the back?
+= Ar gale yra kamera?
+a small round lens
+= mažas apvalus lęšiukas
+Which USB port does it have?
+= Kokį USB lizdą jis turi?
+look at the end of the cable that goes in the player
+= pažiūrėk į laido galą, kuris jungiamas į grotuvą
+USB-C
+= USB-C
+small and oval: fits either way up
+= mažas ir ovalus: tinka bet kuria puse
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plokščias, nuožulniais šonais: tik viena puse
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= storesnis ir senesnis: tik viena puse
+How many keys are on its edges?
+= Kiek klavišų yra jo kraštuose?
+count every key you can press on the sides, top and bottom
+= suskaičiuok visus paspaudžiamus klavišus šonuose, viršuje ir apačioje
+all on the right edge
+= visi dešiniajame krašte
+5 on the sides, plus power
+= 5 šonuose, plius maitinimo
+Are the front keys flat touch keys that don't click?
+= Ar priekiniai klavišai plokšti jutikliniai, be spragtelėjimo?
+printed on the glass: nothing moves when you press them
+= atspausdinti ant stiklo: spaudžiant nieko nejuda
+Is there an ON/OFF switch, rather than a power key?
+= Ar yra ON/OFF jungiklis, o ne maitinimo klavišas?
+a switch stays where you push it
+= jungiklis lieka ten, kur jį pastūmei
+Is there a power slide switch?
+= Ar yra maitinimo slankusis jungiklis?
+on the top or bottom edge, beside the ports
+= viršutiniame ar apatiniame krašte, šalia lizdų
+Are there volume keys on the side?
+= Ar šone yra garsumo klavišai?
+keys you press on an edge
+= klavišai, spaudžiami krašte
+Are there separate M and Back keys next to the round pad?
+= Ar šalia apvalaus kilimėlio yra atskiri M ir Back klavišai?
+two keys of their own, above the pad
+= du atskiri klavišai virš kilimėlio
+IDENTIFIED
+= NUSTATYTA
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox veikia su {0}: rockslop gali jį įdiegti.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Deja, {0} dar neturi Rockbox. Užsuk vėliau.
+Sorry: the {0}'s chip can't run Rockbox.
+= Deja, {0} lustas negali paleisti Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Kas yra {0} viduje, dar niekas nežino: rockslop gali išsiaiškinti.
+checking the releases
+= tikrinami leidimai
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop nepavyko patikrinti leidimų (nėra ryšio?): gali būti, kad kol kas nėra jo versijos.
+WRONG CHIP
+= NETINKAMAS LUSTAS
+CHIP UNKNOWN
+= LUSTAS NEŽINOMAS
+CHECK YOURS
+= PATIKRINK SAVO
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Neaišku? {0} parodo {1} nuotraukas, kad palygintum su savo.
+SEE PICTURES
+= ŽIŪRĖTI NUOTRAUKAS
+INSTALL ROCKBOX
+= ĮDIEGTI ROCKBOX
+FIND OUT
+= IŠSIAIŠKINTI
+THAT'S NOT IT
+= TAI NE JIS
+YP3-A look-alike
+= panašus į YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastikinis korpusas su neslystančia danga
+USB-C port
+= USB-C lizdas
+a round click wheel and a centre key, and no other keys
+= apvalus spaudžiamas ratukas ir centrinis klavišas, kitų klavišų nėra
+reset pinhole on the right edge
+= atstatymo skylutė dešiniajame krašte
+speaker on the back
+= garsiakalbis gale
+plastic case: pink, red, blue, green, black or white
+= plastikinis korpusas: rožinis, raudonas, mėlynas, žalias, juodas ar baltas
+power slide switch on the bottom
+= maitinimo slankusis jungiklis apačioje
+round pad marked M and VOL, with track and play symbols
+= apvalus kilimėlis su M ir VOL, takelių ir grojimo simboliais
+microSD slot on the right edge
+= microSD lizdas dešiniajame krašte
+no reset pinhole
+= nėra atstatymo skylutės
+aluminum case with plastic ends
+= aliuminio korpusas su plastikiniais galais
+micro-USB port
+= micro-USB lizdas
+power slide switch on top
+= maitinimo slankusis jungiklis viršuje
+pad ring marked MENU and VOL, with track symbols
+= kilimėlio žiedas su MENU ir VOL, takelių simboliais
+microSD slot on top
+= microSD lizdas viršuje
+no speaker grill on the back
+= nėra garsiakalbio grotelių gale
+aluminum case, just like the YP3-A
+= aliuminio korpusas, kaip ir YP3-A
+mini-USB port, not micro-USB
+= mini-USB lizdas, ne micro-USB
+star-shaped speaker grill on the back
+= žvaigždės formos garsiakalbio grotelės gale
+power slide switch, and a pad ring marked MENU and VOL
+= maitinimo slankusis jungiklis ir kilimėlio žiedas su MENU ir VOL
+plastic case, often in two colours
+= plastikinis korpusas, dažnai dviejų spalvų
+a ring of keys: M, Back and the track keys, with play in the centre
+= klavišų žiedas: M, Back ir takelių klavišai, grojimas centre
+volume up and down on the right edge
+= garsumas + ir - dešiniajame krašte
+on/off key on the bottom edge
+= įjungimo/išjungimo klavišas apatiniame krašte
+reset pinhole on the back
+= atstatymo skylutė gale
+hard white plastic case
+= kietas baltas plastikinis korpusas
+M and Back keys beside the round pad
+= M ir Back klavišai šalia apvalaus kilimėlio
+the centre of the pad is the power key
+= kilimėlio centras yra maitinimo klavišas
+microSD slot on the left edge
+= microSD lizdas kairiajame krašte
+aluminum case
+= aliuminio korpusas
+flat touch keys on the glass: menu, back, a round pad and play
+= plokšti jutikliniai klavišai ant stiklo: meniu, atgal, apvalus kilimėlis ir grojimas
+power, Vol+ and Vol- on the edge
+= maitinimo, Vol+ ir Vol- krašte
+reset pinhole
+= atstatymo skylutė
+flat touch keys on the glass
+= plokšti jutikliniai klavišai ant stiklo
+2 keys on the side and an ON/OFF switch
+= 2 klavišai šone ir ON/OFF jungiklis
+2.8" touchscreen
+= 2,8" jutiklinis ekranas
+metal frame
+= metalinis rėmas
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= maitinimo, Vol+ ir Vol- dešiniajame krašte, su atstatymo skylute
+touchscreen
+= jutiklinis ekranas
+plastic case
+= plastikinis korpusas
+5 keys on the edges, plus power
+= 5 klavišai kraštuose, plius maitinimo
+a speaker
+= garsiakalbis
+2" touchscreen
+= 2" jutiklinis ekranas
+a camera on the back
+= kamera gale
+metal frame; it comes with a case
+= metalinis rėmas; pateikiamas su dėklu
+power on the left edge, Vol+ and Vol- on the right
+= maitinimo kairiajame krašte, Vol+ ir Vol- dešiniajame
+3 keys on the edge
+= 3 klavišai krašte
+plastic case with a clip
+= plastikinis korpusas su spaustuku
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Prijunk grotuvą įjungtą, kaip įprastai. rockslop stebi USB, ar nepasirodė naujas įrenginys, ir tik žiūri: į jį nieko neįrašoma.
+waiting for a new USB device
+= laukiama naujo USB įrenginio
+NOTHING NEW
+= NIEKO NAUJO
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Ar jis įjungtas? Kai kurie grotuvai atsiranda, tik jei kabelį jungiant laikomas klavišas: pabandyk dar kartą laikydamas M arba centrinį klavišą.
+THE CHIPS ROCKSLOP KNOWS
+= LUSTAI, KURIUOS ŽINO ROCKSLOP
+SAME CHIP
+= TAS PATS LUSTAS
+KNOWN CHIP
+= ŽINOMAS LUSTAS
+ACTIONS CHIP
+= ACTIONS LUSTAS
+UNKNOWN DEVICE
+= NEŽINOMAS ĮRENGINYS
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Šis grotuvas turi tokį patį lustą kaip {0}. Dar jo nepalaikome, bet galime išmokti.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Atsisiuntimo režimu diagnozė skaito ir jo flash: {0} veiksmai gali tikti.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Šis grotuvas turi Actions lustą, bet ne TS17. Dar jo nepalaikome, bet galime išmokti.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Šis grotuvas jau veikia su rockslop Rockbox: tai {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop neatpažįsta šio USB įrenginio. Praneškite apie jį su grotuvo nuotraukomis, ir pažiūrėsime.
+TRIAGE IT
+= DIAGNOZUOK
+REPORT IT
+= PRANEŠK
+CONTINUE
+= TĘSTI
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Diagnozė perskaito, ką gali, nieko neįrašo ir išsaugo failą, kurį pridėsi prie pranešimo apie klaidą.
+TRIAGE SAVED
+= DIAGNOZĖ IŠSAUGOTA
+TRIAGE FAILED
+= DIAGNOZĖ NEPAVYKO
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis. rockslop atidarė pranešimą naršyklėje.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis: ATIDARYTI PRANEŠIMĄ pradeda naują.
+sold as {0}
+= parduodamas kaip {0}
+{0} FAMILY
+= {0} ŠEIMA
+READY
+= PARENGTA
+COMING SOON
+= JAU GREIT
+DON'T KNOW WHICH ONE YOU HAVE?
+= NEŽINAI, KURĮ TURI?
+a few questions about how it looks
+= keli klausimai apie jo išvaizdą
+HOLD POWER + VOL-
+= LAIKYK POWER + VOL-
+HOLD VOL-
+= LAIKYK VOL-
+unplugged: the player must be off
+= atjungta: grotuvas turi būti išjungtas
+keep holding {0} until it links
+= laikyk {0}, kol prisijungs
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Pirma išjunk grotuvą, tada laikyk {0}, kol neįjungtas kabelis, ir toliau laikyk.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Nutrūko? Nieko nepraradai: išjunk, laikyk {0}, prijunk USB ir įrašyk iš naujo
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= IŠJUNK, LAIKYK {0}, PRIJUNK USB
+OPEN THE ISSUE
+= ATIDARYTI PRANEŠIMĄ
+COPY PATH
+= KOPIJUOTI KELIĄ
+PATH COPIED
+= KELIAS NUKOPIJUOTAS
+THIS IS A BAD IDEA
+= TAI BLOGA IDĖJA
+it probably won't work
+= greičiausiai neveiks
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= DIAGNOZUOK perskaito grotuvą nieko neįrašydama, pranešimui apie klaidą: taip kuriamas jo paties Rockbox.
+FLASH ANYWAY?
+= VIS TIEK ĮRAŠYTI?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Greičiausiai neveiks: Rockbox gali net nepasileisti grotuve, kurio rockslop nepažįsta. Atsarginė kopija padaroma pirmiausia, o atsisiuntimo režimas turėtų jį atgaivinti. Verčiau DIAGNOZUOK, ir bus galima sukurti jo paties Rockbox.
+YES, FLASH IT
+= TAIP, ĮRAŠYTI
+triage: {0} ({1})
+= diagnozė: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ne atsisiuntimo režimu lustui, kurį skaito rockslop: archyve tik tai, ką pasako USB
+reading the boot ROM, {0} KiB
+= skaitoma paleidimo ROM, {0} KiB
+triage archive -> {0}
+= diagnozės archyvas -> {0}
+could not save the triage archive {0}: {1}
+= nepavyko išsaugoti diagnozės archyvo {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VILK IR SUK

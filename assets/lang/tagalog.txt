@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = mali ang laki ng download: {0} bytes, hindi {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = hindi tugma ang download sa checksum ng GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= ALIN ANG AKIN?
+NOT SURE?
+= HINDI SIGURADO?
+identifying target
+= kinikilala ang target
+QUESTION {0}
+= TANONG {0}
+{0} PLAYERS LEFT
+= {0} PLAYER ANG NATIRA
+NOT SURE
+= HINDI ALAM
+YES
+= OO
+NO
+= HINDI
+Does it have a touchscreen?
+= May touchscreen ba ito?
+the screen reacts to a finger
+= tumutugon ang screen sa daliri
+Is there a camera on the back?
+= May camera ba sa likod?
+a small round lens
+= maliit na bilog na lente
+Which USB port does it have?
+= Anong USB port ang meron?
+look at the end of the cable that goes in the player
+= tingnan ang dulo ng cable na pumapasok sa player
+USB-C
+= USB-C
+small and oval: fits either way up
+= maliit at oval: kasya kahit alin ang pataas
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= patag, may hilig ang gilid: isang direksyon lang
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= mas makapal at luma: isang direksyon lang
+How many keys are on its edges?
+= Ilang key ang nasa gilid nito?
+count every key you can press on the sides, top and bottom
+= bilangin ang bawat key na mapipindot sa gilid, itaas at ibaba
+all on the right edge
+= lahat nasa kanang gilid
+5 on the sides, plus power
+= 5 sa gilid, dagdag ang power
+Are the front keys flat touch keys that don't click?
+= Patag na touch key ba ang mga key sa harap na hindi nagki-click?
+printed on the glass: nothing moves when you press them
+= nakaprint sa salamin: walang gumagalaw kapag pinindot
+Is there an ON/OFF switch, rather than a power key?
+= May ON/OFF switch ba imbes na power key?
+a switch stays where you push it
+= nananatili ang switch kung saan mo itinulak
+Is there a power slide switch?
+= May power slide switch ba?
+on the top or bottom edge, beside the ports
+= sa itaas o ibabang gilid, katabi ng mga port
+Are there volume keys on the side?
+= May volume key ba sa gilid?
+keys you press on an edge
+= mga key na pinipindot sa gilid
+Are there separate M and Back keys next to the round pad?
+= May hiwalay bang M at Back key sa tabi ng bilog na pad?
+two keys of their own, above the pad
+= dalawang sariling key, sa itaas ng pad
+IDENTIFIED
+= NAKILALA
+Rockbox runs on the {0}: rockslop can install it.
+= Tumatakbo ang Rockbox sa {0}: kayang i-install ito ng rockslop.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Pasensya: wala pang Rockbox para sa {0}. Balik ka agad.
+Sorry: the {0}'s chip can't run Rockbox.
+= Pasensya: hindi kayang patakbuhin ng chip ng {0} ang Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Wala pang nakakaalam kung ano ang laman ng {0}: kayang alamin ito ng rockslop.
+checking the releases
+= sinusuri ang mga release
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= hindi masuri ng rockslop ang mga release (offline?): baka wala pang build para dito.
+WRONG CHIP
+= MALING CHIP
+CHIP UNKNOWN
+= HINDI KILALANG CHIP
+CHECK YOURS
+= SURIIN ANG SA'YO
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Hindi sigurado? Ipinapakita ng {0} ang mga larawan ng {1} para ikumpara sa iyo.
+SEE PICTURES
+= TINGNAN ANG LARAWAN
+INSTALL ROCKBOX
+= I-INSTALL ANG ROCKBOX
+FIND OUT
+= ALAMIN
+THAT'S NOT IT
+= HINDI ITO
+YP3-A look-alike
+= kamukha ng YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastic na case na may grippy na patong
+USB-C port
+= USB-C port
+a round click wheel and a centre key, and no other keys
+= bilog na click wheel at gitnang key, walang ibang key
+reset pinhole on the right edge
+= reset pinhole sa kanang gilid
+speaker on the back
+= speaker sa likod
+plastic case: pink, red, blue, green, black or white
+= plastic na case: pink, pula, asul, berde, itim o puti
+power slide switch on the bottom
+= power slide switch sa ibaba
+round pad marked M and VOL, with track and play symbols
+= bilog na pad na may markang M at VOL, may simbolo ng track at play
+microSD slot on the right edge
+= microSD slot sa kanang gilid
+no reset pinhole
+= walang reset pinhole
+aluminum case with plastic ends
+= aluminum na case na may plastic na dulo
+micro-USB port
+= micro-USB port
+power slide switch on top
+= power slide switch sa itaas
+pad ring marked MENU and VOL, with track symbols
+= pad ring na may markang MENU at VOL, may simbolo ng track
+microSD slot on top
+= microSD slot sa itaas
+no speaker grill on the back
+= walang speaker grill sa likod
+aluminum case, just like the YP3-A
+= aluminum na case, tulad ng YP3-A
+mini-USB port, not micro-USB
+= mini-USB port, hindi micro-USB
+star-shaped speaker grill on the back
+= hugis-bituing speaker grill sa likod
+power slide switch, and a pad ring marked MENU and VOL
+= power slide switch, at pad ring na may markang MENU at VOL
+plastic case, often in two colours
+= plastic na case, madalas dalawang kulay
+a ring of keys: M, Back and the track keys, with play in the centre
+= singsing ng mga key: M, Back at track key, may play sa gitna
+volume up and down on the right edge
+= volume up at down sa kanang gilid
+on/off key on the bottom edge
+= on/off key sa ibabang gilid
+reset pinhole on the back
+= reset pinhole sa likod
+hard white plastic case
+= matigas na puting plastic na case
+M and Back keys beside the round pad
+= M at Back key sa tabi ng bilog na pad
+the centre of the pad is the power key
+= ang gitna ng pad ang power key
+microSD slot on the left edge
+= microSD slot sa kaliwang gilid
+aluminum case
+= aluminum na case
+flat touch keys on the glass: menu, back, a round pad and play
+= patag na touch key sa salamin: menu, back, bilog na pad at play
+power, Vol+ and Vol- on the edge
+= power, Vol+ at Vol- sa gilid
+reset pinhole
+= reset pinhole
+flat touch keys on the glass
+= patag na touch key sa salamin
+2 keys on the side and an ON/OFF switch
+= 2 key sa gilid at ON/OFF switch
+2.8" touchscreen
+= 2.8" touchscreen
+metal frame
+= metal na frame
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= power, Vol+ at Vol- sa kanang gilid, may reset pinhole
+touchscreen
+= touchscreen
+plastic case
+= plastic na case
+5 keys on the edges, plus power
+= 5 key sa mga gilid, dagdag ang power
+a speaker
+= isang speaker
+2" touchscreen
+= 2" touchscreen
+a camera on the back
+= camera sa likod
+metal frame; it comes with a case
+= metal na frame; may kasamang case
+power on the left edge, Vol+ and Vol- on the right
+= power sa kaliwang gilid, Vol+ at Vol- sa kanan
+3 keys on the edge
+= 3 key sa gilid
+plastic case with a clip
+= plastic na case na may clip
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Isaksak ang player na naka-on, gaya ng dati. Binabantayan ng rockslop ang USB para sa device na wala kanina, at tumitingin lang: walang isinusulat dito.
+waiting for a new USB device
+= naghihintay ng bagong USB device
+NOTHING NEW
+= WALANG BAGO
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Naka-on ba? May mga player na lumalabas lang kapag may hawak na key habang isinasaksak ang cable: subukan ulit habang hawak ang M o gitnang key.
+THE CHIPS ROCKSLOP KNOWS
+= MGA CHIP NA ALAM NG ROCKSLOP
+SAME CHIP
+= PAREHONG CHIP
+KNOWN CHIP
+= KILALANG CHIP
+ACTIONS CHIP
+= ACTIONS CHIP
+UNKNOWN DEVICE
+= HINDI KILALANG DEVICE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Kapareho ng chip ng {0} ang player na ito. Hindi pa namin sinusuportahan, pero matututunan namin.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Sa download mode, binabasa rin ng triage ang flash nito: baka gumana rito ang mga hakbang ng {0}.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= May Actions chip ang player na ito, pero hindi katulad ng sa TS17. Hindi pa namin sinusuportahan, pero matututunan namin.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Tumatakbo na sa player na ito ang Rockbox ng rockslop: isa itong {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= Hindi kilala ng rockslop ang USB device na ito. I-report ito, kasama ang mga larawan ng player, at titingnan namin.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= I-REPORT
+CONTINUE
+= TULOY
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Binabasa ng triage ang kaya nito, walang isinusulat, at nagsesave ng file na ia-attach sa bug report.
+TRIAGE SAVED
+= NA-SAVE ANG TRIAGE
+TRIAGE FAILED
+= BIGO ANG TRIAGE
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid. Binuksan ng rockslop ang issue sa browser mo.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid: sinisimulan ito ng BUKSAN ANG ISSUE.
+sold as {0}
+= ibinebenta bilang {0}
+{0} FAMILY
+= PAMILYA NG {0}
+READY
+= HANDA
+COMING SOON
+= MALAPIT NA
+DON'T KNOW WHICH ONE YOU HAVE?
+= HINDI ALAM KUNG ALIN ANG MERON KA?
+a few questions about how it looks
+= ilang tanong tungkol sa itsura nito
+HOLD POWER + VOL-
+= HAWAKAN ANG POWER + VOL-
+HOLD VOL-
+= HAWAKAN ANG VOL-
+unplugged: the player must be off
+= nakabunot: dapat naka-off ang player
+keep holding {0} until it links
+= hawakan ang {0} hanggang mag-link
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= I-off muna ang player, saka hawakan ang {0} bago isaksak ang cable, at ituloy ang paghawak.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Naputol? Walang nawala: i-off ito, hawakan ang {0}, ikonekta ang USB at mag-flash ulit
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= I-OFF, HAWAKAN ANG {0}, IKONEKTA ANG USB
+OPEN THE ISSUE
+= BUKSAN ANG ISSUE
+COPY PATH
+= KOPYAHIN ANG PATH
+PATH COPIED
+= NAKOPYA ANG PATH
+THIS IS A BAD IDEA
+= MASAMANG IDEYA ITO
+it probably won't work
+= malamang hindi ito gagana
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= Binabasa ng TRIAGE ang player nang walang isinusulat, para sa bug report: ganoon ginagawa ang sarili nitong Rockbox.
+FLASH ANYWAY?
+= I-FLASH PA RIN?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Malamang hindi ito gagana: baka hindi man lang magsimula ang Rockbox sa player na hindi kilala ng rockslop. Unang kukunin ang backup, at dapat maibalik pa rin ito ng download mode. Mag-TRIAGE na lang, at magagawa ang sarili nitong Rockbox.
+YES, FLASH IT
+= OO, I-FLASH
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= wala sa download mode para sa chip na binabasa ng rockslop: laman ng archive ang sinasabi ng USB
+reading the boot ROM, {0} KiB
+= binabasa ang boot ROM, {0} KiB
+triage archive -> {0}
+= triage archive -> {0}
+could not save the triage archive {0}: {1}
+= hindi ma-save ang triage archive {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = I-DRAG PARA IKUTIN

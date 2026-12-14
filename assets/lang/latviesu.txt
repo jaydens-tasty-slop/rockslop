@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = lejupielādei nepareizs izmērs: {0} baitu, nevis {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = lejupielāde nesakrīt ar GitHub kontrolsummu: sha256 {0}
+WHICH ONE IS MINE?
+= KURŠ IR MANS?
+NOT SURE?
+= NEZINI?
+identifying target
+= nosaka ierīci
+QUESTION {0}
+= JAUTĀJUMS {0}
+{0} PLAYERS LEFT
+= ATLIKUŠI {0} ATSKAŅOTĀJI
+NOT SURE
+= NEZINU
+YES
+= JĀ
+NO
+= NĒ
+Does it have a touchscreen?
+= Vai tam ir skārienekrāns?
+the screen reacts to a finger
+= ekrāns reaģē uz pirkstu
+Is there a camera on the back?
+= Vai aizmugurē ir kamera?
+a small round lens
+= maza apaļa lēca
+Which USB port does it have?
+= Kāds USB ports tam ir?
+look at the end of the cable that goes in the player
+= paskaties kabeļa galā, ko iesprauž atskaņotājā
+USB-C
+= USB-C
+small and oval: fits either way up
+= mazs un ovāls: der abos virzienos
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plakans, ar slīpām malām: tikai vienā virzienā
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= biezāks un vecāks: tikai vienā virzienā
+How many keys are on its edges?
+= Cik taustiņu ir malās?
+count every key you can press on the sides, top and bottom
+= saskaiti visus nospiežamos sānos, augšā un apakšā
+all on the right edge
+= visi labajā malā
+5 on the sides, plus power
+= 5 sānos, plus barošana
+Are the front keys flat touch keys that don't click?
+= Vai priekšējie taustiņi ir plakani skārientaustiņi bez klikšķa?
+printed on the glass: nothing moves when you press them
+= uzdrukāti uz stikla: nospiežot nekas nekustas
+Is there an ON/OFF switch, rather than a power key?
+= Vai ir ON/OFF slēdzis, nevis barošanas taustiņš?
+a switch stays where you push it
+= slēdzis paliek tur, kur to pabīda
+Is there a power slide switch?
+= Vai ir barošanas bīdslēdzis?
+on the top or bottom edge, beside the ports
+= augšējā vai apakšējā malā, blakus portiem
+Are there volume keys on the side?
+= Vai sānos ir skaļuma taustiņi?
+keys you press on an edge
+= taustiņi, ko spiež malā
+Are there separate M and Back keys next to the round pad?
+= Vai blakus apaļajam padam ir atsevišķi M un Back taustiņi?
+two keys of their own, above the pad
+= divi savi taustiņi virs pada
+IDENTIFIED
+= NOTEIKTS
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox darbojas uz {0}: rockslop var to instalēt.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Atvaino: {0} vēl nav Rockbox. Atgriezies drīz.
+Sorry: the {0}'s chip can't run Rockbox.
+= Atvaino: {0} mikroshēma nevar darbināt Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Neviens vēl nezina, kas ir {0} iekšpusē: rockslop var to noskaidrot.
+checking the releases
+= pārbauda laidienus
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop nevarēja pārbaudīt laidienus (bezsaistē?): iespējams, būvējuma vēl nav.
+WRONG CHIP
+= NEPAREIZA MIKROSHĒMA
+CHIP UNKNOWN
+= MIKROSHĒMA NEZINĀMA
+CHECK YOURS
+= PĀRBAUDI SAVU
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Nezini? {0} rāda {1} fotogrāfijas salīdzināšanai ar tavu.
+SEE PICTURES
+= SKATĪT FOTO
+INSTALL ROCKBOX
+= INSTALĒT ROCKBOX
+FIND OUT
+= NOSKAIDROT
+THAT'S NOT IT
+= NAV TAS
+YP3-A look-alike
+= līdzīgs YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastmasas korpuss ar pretslīdes pārklājumu
+USB-C port
+= USB-C ports
+a round click wheel and a centre key, and no other keys
+= apaļš click wheel un centra taustiņš, citu taustiņu nav
+reset pinhole on the right edge
+= atiestatīšanas caurumiņš labajā malā
+speaker on the back
+= skaļrunis aizmugurē
+plastic case: pink, red, blue, green, black or white
+= plastmasas korpuss: rozā, sarkans, zils, zaļš, melns vai balts
+power slide switch on the bottom
+= barošanas bīdslēdzis apakšā
+round pad marked M and VOL, with track and play symbols
+= apaļš pads ar M un VOL, ar celiņa un atskaņošanas simboliem
+microSD slot on the right edge
+= microSD slots labajā malā
+no reset pinhole
+= nav atiestatīšanas caurumiņa
+aluminum case with plastic ends
+= alumīnija korpuss ar plastmasas galiem
+micro-USB port
+= micro-USB ports
+power slide switch on top
+= barošanas bīdslēdzis augšā
+pad ring marked MENU and VOL, with track symbols
+= pada gredzens ar MENU un VOL, ar celiņa simboliem
+microSD slot on top
+= microSD slots augšā
+no speaker grill on the back
+= nav skaļruņa režģa aizmugurē
+aluminum case, just like the YP3-A
+= alumīnija korpuss, tāpat kā YP3-A
+mini-USB port, not micro-USB
+= mini-USB ports, nevis micro-USB
+star-shaped speaker grill on the back
+= zvaigžņveida skaļruņa režģis aizmugurē
+power slide switch, and a pad ring marked MENU and VOL
+= barošanas bīdslēdzis un pada gredzens ar MENU un VOL
+plastic case, often in two colours
+= plastmasas korpuss, bieži divkrāsains
+a ring of keys: M, Back and the track keys, with play in the centre
+= taustiņu gredzens: M, Back un celiņu taustiņi, centrā atskaņošana
+volume up and down on the right edge
+= skaļāk un klusāk labajā malā
+on/off key on the bottom edge
+= ieslēgšanas taustiņš apakšējā malā
+reset pinhole on the back
+= atiestatīšanas caurumiņš aizmugurē
+hard white plastic case
+= ciets baltas plastmasas korpuss
+M and Back keys beside the round pad
+= M un Back taustiņi blakus apaļajam padam
+the centre of the pad is the power key
+= pada centrs ir barošanas taustiņš
+microSD slot on the left edge
+= microSD slots kreisajā malā
+aluminum case
+= alumīnija korpuss
+flat touch keys on the glass: menu, back, a round pad and play
+= plakani skārientaustiņi uz stikla: izvēlne, atpakaļ, apaļš pads un atskaņot
+power, Vol+ and Vol- on the edge
+= barošana, Vol+ un Vol- malā
+reset pinhole
+= atiestatīšanas caurumiņš
+flat touch keys on the glass
+= plakani skārientaustiņi uz stikla
+2 keys on the side and an ON/OFF switch
+= 2 taustiņi sānos un ON/OFF slēdzis
+2.8" touchscreen
+= 2,8" skārienekrāns
+metal frame
+= metāla rāmis
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= barošana, Vol+ un Vol- labajā malā, ar atiestatīšanas caurumiņu
+touchscreen
+= skārienekrāns
+plastic case
+= plastmasas korpuss
+5 keys on the edges, plus power
+= 5 taustiņi malās, plus barošana
+a speaker
+= skaļrunis
+2" touchscreen
+= 2" skārienekrāns
+a camera on the back
+= kamera aizmugurē
+metal frame; it comes with a case
+= metāla rāmis; komplektā ir maciņš
+power on the left edge, Vol+ and Vol- on the right
+= barošana kreisajā malā, Vol+ un Vol- labajā
+3 keys on the edge
+= 3 taustiņi malā
+plastic case with a clip
+= plastmasas korpuss ar skavu
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Pieslēdz atskaņotāju ieslēgtu, kā parasti. rockslop vēro USB, vai neparādās jauna ierīce, un tikai skatās: tajā nekas netiek rakstīts.
+waiting for a new USB device
+= gaida jaunu USB ierīci
+NOTHING NEW
+= NEKA JAUNA
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Vai tas ir ieslēgts? Daži atskaņotāji parādās tikai tad, ja kabeļa pieslēgšanas laikā tur taustiņu: mēģini vēlreiz, turot M vai centra taustiņu.
+THE CHIPS ROCKSLOP KNOWS
+= MIKROSHĒMAS, KO ROCKSLOP ZINA
+SAME CHIP
+= TĀDA PATI MIKROSHĒMA
+KNOWN CHIP
+= ZINĀMA MIKROSHĒMA
+ACTIONS CHIP
+= ACTIONS MIKROSHĒMA
+UNKNOWN DEVICE
+= NEZINĀMA IERĪCE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Šis atskaņotājs izmanto to pašu mikroshēmu, ko {0}. Mēs to vēl neatbalstām, bet varam apgūt.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Lejupielādes režīmā triage lasa arī tā flash: {0} soļi varētu derēt.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Šim atskaņotājam ir Actions mikroshēma, bet ne TS17. Mēs to vēl neatbalstām, bet varam apgūt.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Šis atskaņotājs jau darbina rockslop Rockbox: tas ir {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop neatpazīst šo USB ierīci. Ziņo par to ar atskaņotāja fotogrāfijām, un mēs paskatīsimies.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= ZIŅOT
+CONTINUE
+= TURPINĀT
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage nolasa, ko var, neko neraksta un saglabā failu pievienošanai kļūdas ziņojumam.
+TRIAGE SAVED
+= TRIAGE SAGLABĀTS
+TRIAGE FAILED
+= TRIAGE NEIZDEVĀS
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Pievieno šo failu jaunajam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas. rockslop atvēra pieteikumu pārlūkā.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Pievieno šo failu jaunam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas: ATVĒRT PIETEIKUMU to sāk.
+sold as {0}
+= pārdod kā {0}
+{0} FAMILY
+= {0} ĢIMENE
+READY
+= GATAVS
+COMING SOON
+= DRĪZUMĀ
+DON'T KNOW WHICH ONE YOU HAVE?
+= NEZINI, KĀDS TEV IR?
+a few questions about how it looks
+= daži jautājumi par izskatu
+HOLD POWER + VOL-
+= TURI POWER + VOL-
+HOLD VOL-
+= TURI VOL-
+unplugged: the player must be off
+= atvienots: atskaņotājam jābūt izslēgtam
+keep holding {0} until it links
+= turi {0}, līdz izveidojas saite
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Vispirms izslēdz atskaņotāju, tad turi {0}, pirms pieslēdz kabeli, un turpini turēt.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Pārtraukts? Nekas nav zaudēts: izslēdz, turi {0}, pieslēdz USB un flashē vēlreiz
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= IZSLĒDZ, TURI {0}, PIESLĒDZ USB
+OPEN THE ISSUE
+= ATVĒRT PIETEIKUMU
+COPY PATH
+= KOPĒT CEĻU
+PATH COPIED
+= CEĻŠ NOKOPĒTS
+THIS IS A BAD IDEA
+= TĀ IR SLIKTA IDEJA
+it probably won't work
+= visticamāk nedarbosies
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE nolasa atskaņotāju, neko neierakstot, kļūdas ziņojumam: tā top tā paša Rockbox.
+FLASH ANYWAY?
+= TOMĒR FLASHĒT?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Visticamāk nedarbosies: Rockbox var pat nestartēt atskaņotājā, ko rockslop nepazīst. Rezerves kopija tiek veikta vispirms, un lejupielādes režīmam to vajadzētu atjaunot. Labāk veic TRIAGE, un varēs izveidot tā paša Rockbox.
+YES, FLASH IT
+= JĀ, FLASHĒT
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= nav lejupielādes režīmā mikroshēmai, ko rockslop lasa: arhīvā ir tas, ko pasaka USB
+reading the boot ROM, {0} KiB
+= lasa sāknēšanas ROM, {0} KiB
+triage archive -> {0}
+= triage arhīvs -> {0}
+could not save the triage archive {0}: {1}
+= neizdevās saglabāt triage arhīvu {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VELC, LAI GROZĪTU

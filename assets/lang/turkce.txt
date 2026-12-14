@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = indirilen dosyanın boyutu yanlış: {0} bayt, {1} değil
 the download doesn't match GitHub's checksum: sha256 {0}
 = indirilen dosya GitHub'ın sağlamasıyla uyuşmuyor: sha256 {0}
+WHICH ONE IS MINE?
+= HANGİSİ BENİM?
+NOT SURE?
+= EMİN DEĞİL MİSİN?
+identifying target
+= hedef belirleniyor
+QUESTION {0}
+= SORU {0}
+{0} PLAYERS LEFT
+= {0} ÇALAR KALDI
+NOT SURE
+= BİLMİYORUM
+YES
+= EVET
+NO
+= HAYIR
+Does it have a touchscreen?
+= Dokunmatik ekranı var mı?
+the screen reacts to a finger
+= ekran parmağa tepki verir
+Is there a camera on the back?
+= Arkada kamera var mı?
+a small round lens
+= küçük yuvarlak bir mercek
+Which USB port does it have?
+= Hangi USB girişi var?
+look at the end of the cable that goes in the player
+= kablonun çalara giren ucuna bak
+USB-C
+= USB-C
+small and oval: fits either way up
+= küçük ve oval: iki yöne de takılır
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= düz, kenarları eğimli: tek yöne takılır
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= daha kalın ve eski: tek yöne takılır
+How many keys are on its edges?
+= Kenarlarında kaç tuş var?
+count every key you can press on the sides, top and bottom
+= yanlarda, üstte ve altta basabildiğin her tuşu say
+all on the right edge
+= hepsi sağ kenarda
+5 on the sides, plus power
+= yanlarda 5, bir de güç
+Are the front keys flat touch keys that don't click?
+= Ön tuşlar tıklamayan düz dokunmatik tuşlar mı?
+printed on the glass: nothing moves when you press them
+= camın üstüne basılı: basınca hiçbir şey oynamaz
+Is there an ON/OFF switch, rather than a power key?
+= Güç tuşu yerine ON/OFF anahtarı var mı?
+a switch stays where you push it
+= anahtar ittiğin yerde kalır
+Is there a power slide switch?
+= Güç kaydırma anahtarı var mı?
+on the top or bottom edge, beside the ports
+= üst veya alt kenarda, girişlerin yanında
+Are there volume keys on the side?
+= Yanda ses tuşları var mı?
+keys you press on an edge
+= kenara basılan tuşlar
+Are there separate M and Back keys next to the round pad?
+= Yuvarlak pedin yanında ayrı M ve Geri tuşları var mı?
+two keys of their own, above the pad
+= pedin üstünde kendi iki tuşu
+IDENTIFIED
+= TANINDI
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox {0} üzerinde çalışır: rockslop kurabilir.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Üzgünüm: {0} için henüz Rockbox yok. Yakında tekrar gel.
+Sorry: the {0}'s chip can't run Rockbox.
+= Üzgünüm: {0} çipi Rockbox çalıştıramaz.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= {0} içinde ne olduğunu henüz kimse bilmiyor: rockslop öğrenebilir.
+checking the releases
+= sürümler kontrol ediliyor
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop sürümleri kontrol edemedi (çevrimdışı?): henüz bir yapı olmayabilir.
+WRONG CHIP
+= YANLIŞ ÇİP
+CHIP UNKNOWN
+= ÇİP BİLİNMİYOR
+CHECK YOURS
+= SENİNKİNİ KONTROL ET
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Emin değil misin? {0}, seninkiyle karşılaştırman için {1} fotoğraflarını gösterir.
+SEE PICTURES
+= FOTOĞRAFLAR
+INSTALL ROCKBOX
+= ROCKBOX KUR
+FIND OUT
+= ÖĞREN
+THAT'S NOT IT
+= BU DEĞİL
+YP3-A look-alike
+= YP3-A benzeri
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= tutuşu kolay kaplamalı plastik kasa
+USB-C port
+= USB-C girişi
+a round click wheel and a centre key, and no other keys
+= yuvarlak tıklama çarkı ve orta tuş, başka tuş yok
+reset pinhole on the right edge
+= sağ kenarda sıfırlama deliği
+speaker on the back
+= arkada hoparlör
+plastic case: pink, red, blue, green, black or white
+= plastik kasa: pembe, kırmızı, mavi, yeşil, siyah veya beyaz
+power slide switch on the bottom
+= altta güç kaydırma anahtarı
+round pad marked M and VOL, with track and play symbols
+= M ve VOL yazılı yuvarlak ped, parça ve oynat simgeli
+microSD slot on the right edge
+= sağ kenarda microSD yuvası
+no reset pinhole
+= sıfırlama deliği yok
+aluminum case with plastic ends
+= plastik uçlu alüminyum kasa
+micro-USB port
+= micro-USB girişi
+power slide switch on top
+= üstte güç kaydırma anahtarı
+pad ring marked MENU and VOL, with track symbols
+= MENU ve VOL yazılı ped halkası, parça simgeli
+microSD slot on top
+= üstte microSD yuvası
+no speaker grill on the back
+= arkada hoparlör ızgarası yok
+aluminum case, just like the YP3-A
+= alüminyum kasa, tıpkı YP3-A gibi
+mini-USB port, not micro-USB
+= mini-USB girişi, micro-USB değil
+star-shaped speaker grill on the back
+= arkada yıldız şeklinde hoparlör ızgarası
+power slide switch, and a pad ring marked MENU and VOL
+= güç kaydırma anahtarı ve MENU ve VOL yazılı ped halkası
+plastic case, often in two colours
+= plastik kasa, çoğunlukla iki renkli
+a ring of keys: M, Back and the track keys, with play in the centre
+= tuş halkası: M, Geri ve parça tuşları, ortada oynat
+volume up and down on the right edge
+= sağ kenarda ses artır ve azalt
+on/off key on the bottom edge
+= alt kenarda aç/kapat tuşu
+reset pinhole on the back
+= arkada sıfırlama deliği
+hard white plastic case
+= sert beyaz plastik kasa
+M and Back keys beside the round pad
+= yuvarlak pedin yanında M ve Geri tuşları
+the centre of the pad is the power key
+= pedin ortası güç tuşudur
+microSD slot on the left edge
+= sol kenarda microSD yuvası
+aluminum case
+= alüminyum kasa
+flat touch keys on the glass: menu, back, a round pad and play
+= camda düz dokunmatik tuşlar: menü, geri, yuvarlak ped ve oynat
+power, Vol+ and Vol- on the edge
+= kenarda güç, Vol+ ve Vol-
+reset pinhole
+= sıfırlama deliği
+flat touch keys on the glass
+= camda düz dokunmatik tuşlar
+2 keys on the side and an ON/OFF switch
+= yanda 2 tuş ve ON/OFF anahtarı
+2.8" touchscreen
+= 2,8" dokunmatik ekran
+metal frame
+= metal çerçeve
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= sağ kenarda güç, Vol+ ve Vol-, sıfırlama deliğiyle
+touchscreen
+= dokunmatik ekran
+plastic case
+= plastik kasa
+5 keys on the edges, plus power
+= kenarlarda 5 tuş, bir de güç
+a speaker
+= bir hoparlör
+2" touchscreen
+= 2" dokunmatik ekran
+a camera on the back
+= arkada kamera
+metal frame; it comes with a case
+= metal çerçeve; kılıfla gelir
+power on the left edge, Vol+ and Vol- on the right
+= sol kenarda güç, sağda Vol+ ve Vol-
+3 keys on the edge
+= kenarda 3 tuş
+plastic case with a clip
+= klipsli plastik kasa
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Çaları her zamanki gibi açıkken tak. rockslop USB'de daha önce olmayan bir cihaz arar ve sadece bakar: ona hiçbir şey yazılmaz.
+waiting for a new USB device
+= yeni bir USB cihazı bekleniyor
+NOTHING NEW
+= YENİ BİR ŞEY YOK
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Açık mı? Bazı çalarlar kablo takılırken bir tuşa basılı tutulunca görünür: M'yi veya orta tuşu basılı tutarak tekrar dene.
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP'UN TANIDIĞI ÇİPLER
+SAME CHIP
+= AYNI ÇİP
+KNOWN CHIP
+= BİLİNEN ÇİP
+ACTIONS CHIP
+= ACTIONS ÇİPİ
+UNKNOWN DEVICE
+= BİLİNMEYEN CİHAZ
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Bu çalar {0} ile aynı çipi kullanıyor. Henüz desteklemiyoruz ama öğrenebiliriz.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= İndirme modunda triyaj onun flash'ını da okur: {0} adımları işe yarayabilir.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Bu çalarda Actions çipi var ama TS17'ninki değil. Henüz desteklemiyoruz ama öğrenebiliriz.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Bu çalar zaten rockslop'un Rockbox'ını çalıştırıyor: bu bir {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop bu USB cihazını tanımıyor. Çaların fotoğraflarıyla bildir, bir bakalım.
+TRIAGE IT
+= TRİYAJ
+REPORT IT
+= BİLDİR
+CONTINUE
+= DEVAM
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triyaj okuyabildiğini okur, hiçbir şey yazmaz ve hata raporuna eklenecek bir dosya kaydeder.
+TRIAGE SAVED
+= TRİYAJ KAYDEDİLDİ
+TRIAGE FAILED
+= TRİYAJ BAŞARISIZ
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Bu dosyayı yeni kayda ekle; ön, arka ve her kenarın fotoğraflarıyla. rockslop kaydı tarayıcında açtı.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Bu dosyayı yeni bir kayda ekle; ön, arka ve her kenarın fotoğraflarıyla: KAYDI AÇ bir tane başlatır.
+sold as {0}
+= {0} adıyla satılır
+{0} FAMILY
+= {0} AİLESİ
+READY
+= HAZIR
+COMING SOON
+= YAKINDA
+DON'T KNOW WHICH ONE YOU HAVE?
+= HANGİSİ OLDUĞUNU BİLMİYOR MUSUN?
+a few questions about how it looks
+= görünüşü hakkında birkaç soru
+HOLD POWER + VOL-
+= POWER + VOL- BASILI TUT
+HOLD VOL-
+= VOL- BASILI TUT
+unplugged: the player must be off
+= çıkarıldı: çalar kapalı olmalı
+keep holding {0} until it links
+= bağlanana kadar {0} basılı tut
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Önce çaları kapat, sonra kablo girmeden önce {0} basılı tut ve basılı tutmaya devam et.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Yarıda mı kaldı? Bir şey kaybolmadı: kapat, {0} basılı tut, USB bağla ve tekrar flashla
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= KAPAT, {0} BASILI TUT, USB BAĞLA
+OPEN THE ISSUE
+= KAYDI AÇ
+COPY PATH
+= YOLU KOPYALA
+PATH COPIED
+= YOL KOPYALANDI
+THIS IS A BAD IDEA
+= BU KÖTÜ BİR FİKİR
+it probably won't work
+= muhtemelen çalışmaz
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRİYAJ çaları hiçbir şey yazmadan okur, hata raporu için: kendi Rockbox'ı böyle yapılır.
+FLASH ANYWAY?
+= YİNE DE FLASHLA?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Muhtemelen çalışmaz: Rockbox, rockslop'un tanımadığı çalarda hiç başlamayabilir. Yedek önce alınır ve indirme modu yine de geri getirmeli. Bunun yerine TRİYAJ yap, kendi Rockbox'ı yapılabilir.
+YES, FLASH IT
+= EVET, FLASHLA
+triage: {0} ({1})
+= triyaj: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= rockslop'un okuduğu çip için indirme modunda değil: arşiv USB'nin söylediğini tutar
+reading the boot ROM, {0} KiB
+= boot ROM okunuyor, {0} KiB
+triage archive -> {0}
+= triyaj arşivi -> {0}
+could not save the triage archive {0}: {1}
+= triyaj arşivi {0} kaydedilemedi: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = SÜRÜKLE VE DÖNDÜR

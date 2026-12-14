@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = prenos je napačne velikosti: {0} bajtov, ne {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = prenos se ne ujema s kontrolno vsoto, ki jo navaja GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= KATERI JE MOJ?
+NOT SURE?
+= NISI PREPRIČAN?
+identifying target
+= prepoznavam cilj
+QUESTION {0}
+= VPRAŠANJE {0}
+{0} PLAYERS LEFT
+= OSTAJA {0} PREDVAJALNIKOV
+NOT SURE
+= NE VEM
+YES
+= DA
+NO
+= NE
+Does it have a touchscreen?
+= Ali ima zaslon na dotik?
+the screen reacts to a finger
+= zaslon se odziva na prst
+Is there a camera on the back?
+= Ali je zadaj kamera?
+a small round lens
+= majhna okrogla leča
+Which USB port does it have?
+= Kakšna USB vrata ima?
+look at the end of the cable that goes in the player
+= poglej konec kabla, ki gre v predvajalnik
+USB-C
+= USB-C
+small and oval: fits either way up
+= majhna in ovalna: gre v obe smeri
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= ravna, s poševnimi stranicami: samo v eno smer
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= debelejša in starejša: samo v eno smer
+How many keys are on its edges?
+= Koliko tipk je na robovih?
+count every key you can press on the sides, top and bottom
+= preštej vse tipke ob straneh, zgoraj in spodaj
+all on the right edge
+= vse na desnem robu
+5 on the sides, plus power
+= 5 ob straneh in vklop
+Are the front keys flat touch keys that don't click?
+= So sprednje tipke ploščate na dotik, brez klika?
+printed on the glass: nothing moves when you press them
+= natisnjene na steklu: ob pritisku se nič ne premakne
+Is there an ON/OFF switch, rather than a power key?
+= Ali je stikalo ON/OFF namesto tipke za vklop?
+a switch stays where you push it
+= stikalo ostane tam, kamor ga potisneš
+Is there a power slide switch?
+= Ali je drsno stikalo za vklop?
+on the top or bottom edge, beside the ports
+= na zgornjem ali spodnjem robu, ob priključkih
+Are there volume keys on the side?
+= Ali so ob strani tipke za glasnost?
+keys you press on an edge
+= tipke, ki jih pritisneš na robu
+Are there separate M and Back keys next to the round pad?
+= Ali sta ob okrogli ploščici ločeni tipki M in Nazaj?
+two keys of their own, above the pad
+= dve lastni tipki, nad ploščico
+IDENTIFIED
+= PREPOZNANO
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox deluje na {0}: rockslop ga lahko namesti.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Žal: za {0} še ni Rockboxa. Kmalu se vrni.
+Sorry: the {0}'s chip can't run Rockbox.
+= Žal: čip {0} ne more poganjati Rockboxa.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Nihče še ne ve, kaj je v {0}: rockslop lahko izve.
+checking the releases
+= preverjam izdaje
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop ni mogel preveriti izdaj (brez povezave?): zanj morda še ni gradnje.
+WRONG CHIP
+= NAROBE ČIP
+CHIP UNKNOWN
+= ČIP NEZNAN
+CHECK YOURS
+= PREVERI SVOJ
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Nisi prepričan? {0} pokaže fotografije {1} za primerjavo z vašim.
+SEE PICTURES
+= POGLEJ SLIKE
+INSTALL ROCKBOX
+= NAMESTI ROCKBOX
+FIND OUT
+= IZVEDI
+THAT'S NOT IT
+= TO NI TO
+YP3-A look-alike
+= podoben YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastično ohišje z oprijemljivim premazom
+USB-C port
+= vrata USB-C
+a round click wheel and a centre key, and no other keys
+= okroglo kolesce in osrednja tipka, drugih tipk ni
+reset pinhole on the right edge
+= odprtina za ponastavitev na desnem robu
+speaker on the back
+= zvočnik zadaj
+plastic case: pink, red, blue, green, black or white
+= plastično ohišje: roza, rdeče, modro, zeleno, črno ali belo
+power slide switch on the bottom
+= drsno stikalo za vklop spodaj
+round pad marked M and VOL, with track and play symbols
+= okrogla ploščica z M in VOL, s simboli skladb in predvajanja
+microSD slot on the right edge
+= reža microSD na desnem robu
+no reset pinhole
+= brez odprtine za ponastavitev
+aluminum case with plastic ends
+= aluminijasto ohišje s plastičnima koncema
+micro-USB port
+= vrata micro-USB
+power slide switch on top
+= drsno stikalo za vklop zgoraj
+pad ring marked MENU and VOL, with track symbols
+= obroč z MENU in VOL, s simboli skladb
+microSD slot on top
+= reža microSD zgoraj
+no speaker grill on the back
+= brez rešetke zvočnika zadaj
+aluminum case, just like the YP3-A
+= aluminijasto ohišje, kakor YP3-A
+mini-USB port, not micro-USB
+= vrata mini-USB, ne micro-USB
+star-shaped speaker grill on the back
+= zvezdasta rešetka zvočnika zadaj
+power slide switch, and a pad ring marked MENU and VOL
+= drsno stikalo za vklop in obroč z MENU in VOL
+plastic case, often in two colours
+= plastično ohišje, pogosto dvobarvno
+a ring of keys: M, Back and the track keys, with play in the centre
+= obroč tipk: M, Nazaj in tipke skladb, predvajanje v sredini
+volume up and down on the right edge
+= glasnost gor in dol na desnem robu
+on/off key on the bottom edge
+= tipka vklop/izklop na spodnjem robu
+reset pinhole on the back
+= odprtina za ponastavitev zadaj
+hard white plastic case
+= trdo belo plastično ohišje
+M and Back keys beside the round pad
+= tipki M in Nazaj ob okrogli ploščici
+the centre of the pad is the power key
+= sredina ploščice je tipka za vklop
+microSD slot on the left edge
+= reža microSD na levem robu
+aluminum case
+= aluminijasto ohišje
+flat touch keys on the glass: menu, back, a round pad and play
+= ploščate tipke na dotik na steklu: meni, nazaj, okrogla ploščica in predvajanje
+power, Vol+ and Vol- on the edge
+= vklop, Vol+ in Vol- na robu
+reset pinhole
+= odprtina za ponastavitev
+flat touch keys on the glass
+= ploščate tipke na dotik na steklu
+2 keys on the side and an ON/OFF switch
+= 2 tipki ob strani in stikalo ON/OFF
+2.8" touchscreen
+= 2,8" zaslon na dotik
+metal frame
+= kovinski okvir
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= vklop, Vol+ in Vol- na desnem robu, z odprtino za ponastavitev
+touchscreen
+= zaslon na dotik
+plastic case
+= plastično ohišje
+5 keys on the edges, plus power
+= 5 tipk na robovih in vklop
+a speaker
+= zvočnik
+2" touchscreen
+= 2" zaslon na dotik
+a camera on the back
+= kamera zadaj
+metal frame; it comes with a case
+= kovinski okvir; ima torbico
+power on the left edge, Vol+ and Vol- on the right
+= vklop na levem robu, Vol+ in Vol- na desnem
+3 keys on the edge
+= 3 tipke na robu
+plastic case with a clip
+= plastično ohišje s ščipalko
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Priključi predvajalnik, vklopljen, kot običajno. rockslop spremlja USB za napravo, ki je prej ni bilo, in samo gleda: nič se ne zapiše vanjo.
+waiting for a new USB device
+= čakam na novo napravo USB
+NOTHING NEW
+= NIČ NOVEGA
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Je vklopljen? Nekateri predvajalniki se pojavijo le, če držiš tipko ob priklopu kabla: poskusi znova z M ali osrednjo tipko.
+THE CHIPS ROCKSLOP KNOWS
+= ČIPI, KI JIH ROCKSLOP POZNA
+SAME CHIP
+= ISTI ČIP
+KNOWN CHIP
+= ZNAN ČIP
+ACTIONS CHIP
+= ČIP ACTIONS
+UNKNOWN DEVICE
+= NEZNANA NAPRAVA
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Ta predvajalnik ima isti čip kot {0}. Še ga ne podpiramo, a se ga lahko naučimo.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= V načinu prenosa triaža prebere tudi njegov flash: koraki za {0} morda delujejo.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Ta predvajalnik ima čip Actions, a ne kot TS17. Še ga ne podpiramo, a se ga lahko naučimo.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Ta predvajalnik že poganja rockslopov Rockbox: je {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ne prepozna te naprave USB. Prijavi jo s fotografijami predvajalnika in si jo bomo ogledali.
+TRIAGE IT
+= TRIAŽA
+REPORT IT
+= PRIJAVI
+CONTINUE
+= NADALJUJ
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triaža prebere, kar zmore, nič ne zapiše in shrani datoteko za prilogo k prijavi napake.
+TRIAGE SAVED
+= TRIAŽA SHRANJENA
+TRIAGE FAILED
+= TRIAŽA NI USPELA
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Priloži to datoteko novi prijavi s fotografijami spredaj, zadaj in vseh robov. rockslop je prijavo odprl v brskalniku.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Priloži to datoteko novi prijavi s fotografijami spredaj, zadaj in vseh robov: ODPRI PRIJAVO jo začne.
+sold as {0}
+= prodaja se kot {0}
+{0} FAMILY
+= DRUŽINA {0}
+READY
+= PRIPRAVLJEN
+COMING SOON
+= KMALU
+DON'T KNOW WHICH ONE YOU HAVE?
+= NE VEŠ, KATEREGA IMAŠ?
+a few questions about how it looks
+= nekaj vprašanj o videzu
+HOLD POWER + VOL-
+= DRŽI POWER + VOL-
+HOLD VOL-
+= DRŽI VOL-
+unplugged: the player must be off
+= odklopljen: predvajalnik mora biti izklopljen
+keep holding {0} until it links
+= drži {0}, dokler se ne poveže
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Najprej izklopi predvajalnik, nato drži {0}, preden vstavi kabel, in drži naprej.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Prekinjeno? Nič ni izgubljeno: izklopi ga, drži {0}, priključi USB in znova flashaj
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= IZKLOPI, DRŽI {0}, PRIKLOPI USB
+OPEN THE ISSUE
+= ODPRI PRIJAVO
+COPY PATH
+= KOPIRAJ POT
+PATH COPIED
+= POT KOPIRANA
+THIS IS A BAD IDEA
+= TO JE SLABA IDEJA
+it probably won't work
+= verjetno ne bo delovalo
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAŽA prebere predvajalnik brez pisanja, za prijavo napake: tako nastane njegov Rockbox.
+FLASH ANYWAY?
+= VSE ENO FLASHAM?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Verjetno ne bo delovalo: Rockbox se na predvajalniku, ki ga rockslop ne pozna, morda sploh ne zažene. Kopija se naredi prva, način prenosa pa ga naj bi vrnil. Raje TRIAŽA in nastane lahko njegov Rockbox.
+YES, FLASH IT
+= DA, FLASHAJ
+triage: {0} ({1})
+= triaža: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ni v načinu prenosa za čip, ki ga rockslop bere: arhiv vsebuje, kar pove USB
+reading the boot ROM, {0} KiB
+= berem boot ROM, {0} KiB
+triage archive -> {0}
+= arhiv triaže -> {0}
+could not save the triage archive {0}: {1}
+= arhiva triaže ni bilo mogoče shraniti {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = POVLECI IN ZAVRTI

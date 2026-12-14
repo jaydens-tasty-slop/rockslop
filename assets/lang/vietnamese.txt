@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = bản tải sai kích thước: {0} byte, không phải {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = bản tải không khớp với checksum của GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= MÁY NÀO LÀ CỦA TÔI?
+NOT SURE?
+= CHƯA CHẮC?
+identifying target
+= đang nhận dạng máy
+QUESTION {0}
+= CÂU HỎI {0}
+{0} PLAYERS LEFT
+= CÒN {0} MÁY
+NOT SURE
+= KHÔNG BIẾT
+YES
+= CÓ
+NO
+= KHÔNG
+Does it have a touchscreen?
+= Có màn hình cảm ứng không?
+the screen reacts to a finger
+= màn hình phản ứng với ngón tay
+Is there a camera on the back?
+= Có camera ở mặt sau không?
+a small round lens
+= một ống kính tròn nhỏ
+Which USB port does it have?
+= Cổng USB nào?
+look at the end of the cable that goes in the player
+= nhìn đầu dây cắm vào máy
+USB-C
+= USB-C
+small and oval: fits either way up
+= nhỏ và bầu dục: cắm mặt nào cũng được
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= dẹt, hai bên vát: chỉ một mặt
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= dày và cũ hơn: chỉ một mặt
+How many keys are on its edges?
+= Có bao nhiêu phím ở các cạnh?
+count every key you can press on the sides, top and bottom
+= đếm mọi phím bấm được ở hai bên, trên và dưới
+all on the right edge
+= tất cả ở cạnh phải
+5 on the sides, plus power
+= 5 ở hai bên, cộng nguồn
+Are the front keys flat touch keys that don't click?
+= Phím mặt trước là phím cảm ứng phẳng không bấm lún?
+printed on the glass: nothing moves when you press them
+= in trên kính: bấm không có gì chuyển động
+Is there an ON/OFF switch, rather than a power key?
+= Có công tắc ON/OFF thay vì phím nguồn?
+a switch stays where you push it
+= công tắc nằm yên chỗ bạn gạt
+Is there a power slide switch?
+= Có công tắc gạt nguồn không?
+on the top or bottom edge, beside the ports
+= ở cạnh trên hoặc dưới, cạnh các cổng
+Are there volume keys on the side?
+= Có phím âm lượng ở bên hông không?
+keys you press on an edge
+= phím bấm ở một cạnh
+Are there separate M and Back keys next to the round pad?
+= Có phím M và Quay lại riêng cạnh vòng tròn không?
+two keys of their own, above the pad
+= hai phím riêng, phía trên vòng
+IDENTIFIED
+= ĐÃ NHẬN DẠNG
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox chạy trên {0}: rockslop cài được.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Tiếc quá: chưa có Rockbox cho {0}. Quay lại sớm nhé.
+Sorry: the {0}'s chip can't run Rockbox.
+= Tiếc quá: chip của {0} không chạy được Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Chưa ai biết bên trong {0} có gì: rockslop có thể tìm ra.
+checking the releases
+= đang kiểm tra các bản phát hành
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop không kiểm tra được bản phát hành (offline?): có thể chưa có bản dựng.
+WRONG CHIP
+= SAI CHIP
+CHIP UNKNOWN
+= CHƯA BIẾT CHIP
+CHECK YOURS
+= KIỂM TRA MÁY BẠN
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Chưa chắc? {0} cho xem ảnh {1} để so với máy bạn.
+SEE PICTURES
+= XEM ẢNH
+INSTALL ROCKBOX
+= CÀI ROCKBOX
+FIND OUT
+= TÌM HIỂU
+THAT'S NOT IT
+= KHÔNG PHẢI
+YP3-A look-alike
+= giống YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= vỏ nhựa phủ lớp chống trượt
+USB-C port
+= cổng USB-C
+a round click wheel and a centre key, and no other keys
+= bánh xe click tròn và phím giữa, không có phím khác
+reset pinhole on the right edge
+= lỗ reset ở cạnh phải
+speaker on the back
+= loa ở mặt sau
+plastic case: pink, red, blue, green, black or white
+= vỏ nhựa: hồng, đỏ, xanh dương, xanh lá, đen hoặc trắng
+power slide switch on the bottom
+= công tắc gạt nguồn ở dưới
+round pad marked M and VOL, with track and play symbols
+= vòng tròn ghi M và VOL, có ký hiệu bài và phát
+microSD slot on the right edge
+= khe microSD ở cạnh phải
+no reset pinhole
+= không có lỗ reset
+aluminum case with plastic ends
+= vỏ nhôm, hai đầu nhựa
+micro-USB port
+= cổng micro-USB
+power slide switch on top
+= công tắc gạt nguồn ở trên
+pad ring marked MENU and VOL, with track symbols
+= vòng ghi MENU và VOL, có ký hiệu bài
+microSD slot on top
+= khe microSD ở trên
+no speaker grill on the back
+= không có lưới loa ở mặt sau
+aluminum case, just like the YP3-A
+= vỏ nhôm, giống hệt YP3-A
+mini-USB port, not micro-USB
+= cổng mini-USB, không phải micro-USB
+star-shaped speaker grill on the back
+= lưới loa hình ngôi sao ở mặt sau
+power slide switch, and a pad ring marked MENU and VOL
+= công tắc gạt nguồn, và vòng ghi MENU và VOL
+plastic case, often in two colours
+= vỏ nhựa, thường hai màu
+a ring of keys: M, Back and the track keys, with play in the centre
+= vòng phím: M, Quay lại và phím bài, phát ở giữa
+volume up and down on the right edge
+= tăng giảm âm lượng ở cạnh phải
+on/off key on the bottom edge
+= phím bật/tắt ở cạnh dưới
+reset pinhole on the back
+= lỗ reset ở mặt sau
+hard white plastic case
+= vỏ nhựa trắng cứng
+M and Back keys beside the round pad
+= phím M và Quay lại cạnh vòng tròn
+the centre of the pad is the power key
+= giữa vòng là phím nguồn
+microSD slot on the left edge
+= khe microSD ở cạnh trái
+aluminum case
+= vỏ nhôm
+flat touch keys on the glass: menu, back, a round pad and play
+= phím cảm ứng phẳng trên kính: menu, quay lại, vòng tròn và phát
+power, Vol+ and Vol- on the edge
+= nguồn, Vol+ và Vol- ở cạnh
+reset pinhole
+= lỗ reset
+flat touch keys on the glass
+= phím cảm ứng phẳng trên kính
+2 keys on the side and an ON/OFF switch
+= 2 phím bên hông và công tắc ON/OFF
+2.8" touchscreen
+= màn hình cảm ứng 2.8"
+metal frame
+= khung kim loại
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= nguồn, Vol+ và Vol- ở cạnh phải, có lỗ reset
+touchscreen
+= màn hình cảm ứng
+plastic case
+= vỏ nhựa
+5 keys on the edges, plus power
+= 5 phím ở các cạnh, cộng nguồn
+a speaker
+= một cái loa
+2" touchscreen
+= màn hình cảm ứng 2"
+a camera on the back
+= camera ở mặt sau
+metal frame; it comes with a case
+= khung kim loại; kèm theo ốp
+power on the left edge, Vol+ and Vol- on the right
+= nguồn ở cạnh trái, Vol+ và Vol- ở cạnh phải
+3 keys on the edge
+= 3 phím ở cạnh
+plastic case with a clip
+= vỏ nhựa có kẹp
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Cắm máy đang bật như bình thường. rockslop theo dõi USB tìm thiết bị chưa từng có, và chỉ nhìn: không ghi gì vào máy.
+waiting for a new USB device
+= đang chờ thiết bị USB mới
+NOTHING NEW
+= KHÔNG CÓ GÌ MỚI
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Máy đã bật chưa? Một số máy chỉ hiện khi giữ phím lúc cắm dây: thử lại, giữ M hoặc phím giữa.
+THE CHIPS ROCKSLOP KNOWS
+= CÁC CHIP ROCKSLOP BIẾT
+SAME CHIP
+= CÙNG CHIP
+KNOWN CHIP
+= CHIP ĐÃ BIẾT
+ACTIONS CHIP
+= CHIP ACTIONS
+UNKNOWN DEVICE
+= THIẾT BỊ LẠ
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Máy này dùng cùng chip với {0}. Chưa hỗ trợ, nhưng chúng tôi có thể tìm hiểu.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Ở chế độ tải, phân tích cũng đọc flash của nó: các bước của {0} có thể dùng được.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Máy này có chip Actions, nhưng không phải của TS17. Chưa hỗ trợ, nhưng chúng tôi có thể tìm hiểu.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Máy này đã chạy Rockbox của rockslop: là một {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop không nhận ra thiết bị USB này. Hãy báo cáo, kèm ảnh máy, chúng tôi sẽ xem.
+TRIAGE IT
+= PHÂN TÍCH
+REPORT IT
+= BÁO CÁO
+CONTINUE
+= TIẾP TỤC
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Phân tích đọc những gì có thể, không ghi gì, và lưu một tệp để đính kèm báo cáo lỗi.
+TRIAGE SAVED
+= ĐÃ LƯU PHÂN TÍCH
+TRIAGE FAILED
+= PHÂN TÍCH LỖI
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh. rockslop đã mở issue trong trình duyệt.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh: MỞ ISSUE sẽ tạo một cái.
+sold as {0}
+= bán với tên {0}
+{0} FAMILY
+= DÒNG {0}
+READY
+= SẴN SÀNG
+COMING SOON
+= SẮP CÓ
+DON'T KNOW WHICH ONE YOU HAVE?
+= KHÔNG BIẾT MÁY MÌNH LÀ GÌ?
+a few questions about how it looks
+= vài câu hỏi về hình dáng
+HOLD POWER + VOL-
+= GIỮ POWER + VOL-
+HOLD VOL-
+= GIỮ VOL-
+unplugged: the player must be off
+= đã rút: máy phải tắt
+keep holding {0} until it links
+= giữ {0} đến khi nối được
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Tắt máy trước, rồi giữ {0} trước khi cắm dây, và giữ tiếp.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Bị ngắt? Không mất gì: tắt máy, giữ {0}, nối USB và flash lại
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= TẮT MÁY, GIỮ {0}, NỐI USB
+OPEN THE ISSUE
+= MỞ ISSUE
+COPY PATH
+= SAO CHÉP ĐƯỜNG DẪN
+PATH COPIED
+= ĐÃ SAO CHÉP
+THIS IS A BAD IDEA
+= ĐÂY LÀ Ý TỆ
+it probably won't work
+= có lẽ không chạy
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= PHÂN TÍCH đọc máy mà không ghi gì, cho báo cáo lỗi: Rockbox riêng của nó được làm như vậy.
+FLASH ANYWAY?
+= VẪN FLASH?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Có lẽ không chạy: Rockbox có thể không khởi động trên máy rockslop không biết. Bản sao lưu được làm trước, và chế độ tải vẫn nên cứu được. Hãy PHÂN TÍCH thay vào đó, rồi Rockbox riêng của nó sẽ làm được.
+YES, FLASH IT
+= VẬY FLASH
+triage: {0} ({1})
+= phân tích: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= không ở chế độ tải với chip rockslop đọc: kho lưu chứa những gì USB cho biết
+reading the boot ROM, {0} KiB
+= đang đọc boot ROM, {0} KiB
+triage archive -> {0}
+= kho phân tích -> {0}
+could not save the triage archive {0}: {1}
+= không lưu được kho phân tích {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = KÉO ĐỂ XOAY

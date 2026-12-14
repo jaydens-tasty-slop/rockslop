@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = ไฟล์ที่ดาวน์โหลดขนาดผิด: {0} ไบต์ ไม่ใช่ {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = ไฟล์ที่ดาวน์โหลดไม่ตรงกับเช็กซัมของ GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= เครื่องไหนของฉัน?
+NOT SURE?
+= ไม่แน่ใจ?
+identifying target
+= กำลังระบุเป้าหมาย
+QUESTION {0}
+= คำถามที่ {0}
+{0} PLAYERS LEFT
+= เหลือ {0} เครื่อง
+NOT SURE
+= ไม่แน่ใจ
+YES
+= ใช่
+NO
+= ไม่ใช่
+Does it have a touchscreen?
+= มีหน้าจอสัมผัสไหม?
+the screen reacts to a finger
+= หน้าจอตอบสนองต่อนิ้ว
+Is there a camera on the back?
+= มีกล้องด้านหลังไหม?
+a small round lens
+= เลนส์กลมเล็ก ๆ
+Which USB port does it have?
+= มีพอร์ต USB แบบไหน?
+look at the end of the cable that goes in the player
+= ดูที่ปลายสายที่เสียบเข้าเครื่อง
+USB-C
+= USB-C
+small and oval: fits either way up
+= เล็กและรี: เสียบกลับด้านได้
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= แบนและขอบเฉียง: เสียบได้ด้านเดียว
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= หนากว่าและเก่ากว่า: เสียบได้ด้านเดียว
+How many keys are on its edges?
+= มีปุ่มที่ขอบกี่ปุ่ม?
+count every key you can press on the sides, top and bottom
+= นับทุกปุ่มที่กดได้ด้านข้าง ด้านบนและด้านล่าง
+all on the right edge
+= ทั้งหมดอยู่ขอบขวา
+5 on the sides, plus power
+= 5 ปุ่มด้านข้าง และปุ่มเปิดเครื่อง
+Are the front keys flat touch keys that don't click?
+= ปุ่มด้านหน้าเป็นปุ่มสัมผัสแบนที่ไม่คลิกไหม?
+printed on the glass: nothing moves when you press them
+= พิมพ์บนกระจก: ไม่มีอะไรขยับเมื่อกด
+Is there an ON/OFF switch, rather than a power key?
+= มีสวิตช์ ON/OFF แทนปุ่มเปิดเครื่องไหม?
+a switch stays where you push it
+= สวิตช์ค้างอยู่ตรงที่ดันไป
+Is there a power slide switch?
+= มีสวิตช์เลื่อนเปิดเครื่องไหม?
+on the top or bottom edge, beside the ports
+= ที่ขอบบนหรือล่าง ข้างพอร์ต
+Are there volume keys on the side?
+= มีปุ่มเสียงด้านข้างไหม?
+keys you press on an edge
+= ปุ่มที่กดตรงขอบ
+Are there separate M and Back keys next to the round pad?
+= มีปุ่ม M และย้อนกลับแยกข้างแผ่นกลมไหม?
+two keys of their own, above the pad
+= สองปุ่มของตัวเอง เหนือแผ่น
+IDENTIFIED
+= ระบุได้แล้ว
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox ใช้บน {0} ได้: rockslop ติดตั้งให้ได้
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= ขออภัย: ยังไม่มี Rockbox สำหรับ {0} กลับมาใหม่เร็ว ๆ นี้
+Sorry: the {0}'s chip can't run Rockbox.
+= ขออภัย: ชิปของ {0} รัน Rockbox ไม่ได้
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= ยังไม่มีใครรู้ว่าข้างใน {0} มีอะไร: rockslop ตรวจดูได้
+checking the releases
+= กำลังตรวจเวอร์ชันที่ออก
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop ตรวจเวอร์ชันที่ออกไม่ได้ (ออฟไลน์?): อาจยังไม่มีบิลด์สำหรับเครื่องนี้
+WRONG CHIP
+= ชิปไม่ใช่
+CHIP UNKNOWN
+= ไม่รู้จักชิป
+CHECK YOURS
+= เช็กของคุณ
+Not sure? {0} shows photos of the {1} to compare with yours.
+= ไม่แน่ใจ? {0} แสดงรูป {1} ให้เทียบกับของคุณ
+SEE PICTURES
+= ดูรูป
+INSTALL ROCKBOX
+= ติดตั้ง ROCKBOX
+FIND OUT
+= ตรวจดู
+THAT'S NOT IT
+= ไม่ใช่เครื่องนี้
+YP3-A look-alike
+= คล้าย YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= ตัวเครื่องพลาสติกเคลือบกันลื่น
+USB-C port
+= พอร์ต USB-C
+a round click wheel and a centre key, and no other keys
+= คลิกวีลกลมและปุ่มกลาง ไม่มีปุ่มอื่น
+reset pinhole on the right edge
+= รูรีเซ็ตที่ขอบขวา
+speaker on the back
+= ลำโพงด้านหลัง
+plastic case: pink, red, blue, green, black or white
+= ตัวเครื่องพลาสติก: ชมพู แดง น้ำเงิน เขียว ดำ หรือขาว
+power slide switch on the bottom
+= สวิตช์เลื่อนเปิดเครื่องด้านล่าง
+round pad marked M and VOL, with track and play symbols
+= แผ่นกลมมี M และ VOL พร้อมสัญลักษณ์เพลงและเล่น
+microSD slot on the right edge
+= ช่อง microSD ที่ขอบขวา
+no reset pinhole
+= ไม่มีรูรีเซ็ต
+aluminum case with plastic ends
+= ตัวเครื่องอะลูมิเนียมหัวท้ายพลาสติก
+micro-USB port
+= พอร์ต micro-USB
+power slide switch on top
+= สวิตช์เลื่อนเปิดเครื่องด้านบน
+pad ring marked MENU and VOL, with track symbols
+= วงแหวนมี MENU และ VOL พร้อมสัญลักษณ์เพลง
+microSD slot on top
+= ช่อง microSD ด้านบน
+no speaker grill on the back
+= ไม่มีตะแกรงลำโพงด้านหลัง
+aluminum case, just like the YP3-A
+= ตัวเครื่องอะลูมิเนียม เหมือน YP3-A
+mini-USB port, not micro-USB
+= พอร์ต mini-USB ไม่ใช่ micro-USB
+star-shaped speaker grill on the back
+= ตะแกรงลำโพงรูปดาวด้านหลัง
+power slide switch, and a pad ring marked MENU and VOL
+= สวิตช์เลื่อนเปิดเครื่อง และวงแหวนมี MENU และ VOL
+plastic case, often in two colours
+= ตัวเครื่องพลาสติก มักสองสี
+a ring of keys: M, Back and the track keys, with play in the centre
+= วงแหวนปุ่ม: M ย้อนกลับ และปุ่มเพลง โดยมีเล่นอยู่ตรงกลาง
+volume up and down on the right edge
+= เพิ่ม/ลดเสียงที่ขอบขวา
+on/off key on the bottom edge
+= ปุ่มเปิด/ปิดที่ขอบล่าง
+reset pinhole on the back
+= รูรีเซ็ตด้านหลัง
+hard white plastic case
+= ตัวเครื่องพลาสติกขาวแข็ง
+M and Back keys beside the round pad
+= ปุ่ม M และย้อนกลับข้างแผ่นกลม
+the centre of the pad is the power key
+= กลางแผ่นคือปุ่มเปิดเครื่อง
+microSD slot on the left edge
+= ช่อง microSD ที่ขอบซ้าย
+aluminum case
+= ตัวเครื่องอะลูมิเนียม
+flat touch keys on the glass: menu, back, a round pad and play
+= ปุ่มสัมผัสแบนบนกระจก: เมนู ย้อนกลับ แผ่นกลม และเล่น
+power, Vol+ and Vol- on the edge
+= เปิดเครื่อง Vol+ และ Vol- ที่ขอบ
+reset pinhole
+= รูรีเซ็ต
+flat touch keys on the glass
+= ปุ่มสัมผัสแบนบนกระจก
+2 keys on the side and an ON/OFF switch
+= 2 ปุ่มด้านข้างและสวิตช์ ON/OFF
+2.8" touchscreen
+= หน้าจอสัมผัส 2.8"
+metal frame
+= กรอบโลหะ
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= เปิดเครื่อง Vol+ และ Vol- ที่ขอบขวา พร้อมรูรีเซ็ต
+touchscreen
+= หน้าจอสัมผัส
+plastic case
+= ตัวเครื่องพลาสติก
+5 keys on the edges, plus power
+= 5 ปุ่มที่ขอบ และปุ่มเปิดเครื่อง
+a speaker
+= ลำโพง
+2" touchscreen
+= หน้าจอสัมผัส 2"
+a camera on the back
+= กล้องด้านหลัง
+metal frame; it comes with a case
+= กรอบโลหะ มีเคสมาให้
+power on the left edge, Vol+ and Vol- on the right
+= เปิดเครื่องที่ขอบซ้าย Vol+ และ Vol- ที่ขวา
+3 keys on the edge
+= 3 ปุ่มที่ขอบ
+plastic case with a clip
+= ตัวเครื่องพลาสติกมีคลิป
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= เสียบเครื่องที่เปิดอยู่ตามปกติ rockslop เฝ้าดู USB หาอุปกรณ์ใหม่ที่ไม่เคยมี และแค่ดู: ไม่เขียนอะไรลงไป
+waiting for a new USB device
+= กำลังรออุปกรณ์ USB ใหม่
+NOTHING NEW
+= ไม่มีอะไรใหม่
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= เปิดเครื่องอยู่ไหม? บางเครื่องจะโผล่เมื่อกดปุ่มค้างตอนเสียบสาย: ลองใหม่โดยกด M หรือปุ่มกลางค้างไว้
+THE CHIPS ROCKSLOP KNOWS
+= ชิปที่ ROCKSLOP รู้จัก
+SAME CHIP
+= ชิปเดียวกัน
+KNOWN CHIP
+= ชิปที่รู้จัก
+ACTIONS CHIP
+= ชิป ACTIONS
+UNKNOWN DEVICE
+= อุปกรณ์ไม่รู้จัก
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= เครื่องนี้ใช้ชิปเดียวกับ {0} ยังไม่รองรับ แต่เรียนรู้ได้
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= ในโหมดดาวน์โหลด การคัดกรองอ่านแฟลชของเครื่องนี้ด้วย: ขั้นตอนของ {0} อาจใช้ได้
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= เครื่องนี้มีชิป Actions แต่ไม่ใช่แบบของ TS17 ยังไม่รองรับ แต่เรียนรู้ได้
+This player runs rockslop's Rockbox already: it's a {0}.
+= เครื่องนี้รัน Rockbox ของ rockslop อยู่แล้ว: คือ {0}
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ไม่รู้จักอุปกรณ์ USB นี้ รายงานมาพร้อมรูปเครื่อง แล้วเราจะดู
+TRIAGE IT
+= คัดกรอง
+REPORT IT
+= รายงาน
+CONTINUE
+= ต่อไป
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= การคัดกรองอ่านเท่าที่ทำได้ ไม่เขียนอะไร และบันทึกไฟล์ไว้แนบรายงานบั๊ก
+TRIAGE SAVED
+= บันทึกการคัดกรองแล้ว
+TRIAGE FAILED
+= การคัดกรองล้มเหลว
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ rockslop เปิด issue ในเบราว์เซอร์ให้แล้ว
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ: เปิด ISSUE จะเริ่มอันใหม่
+sold as {0}
+= ขายในชื่อ {0}
+{0} FAMILY
+= ตระกูล {0}
+READY
+= พร้อม
+COMING SOON
+= เร็ว ๆ นี้
+DON'T KNOW WHICH ONE YOU HAVE?
+= ไม่รู้ว่าเครื่องคุณคือรุ่นไหน?
+a few questions about how it looks
+= คำถามสั้น ๆ เกี่ยวกับรูปร่าง
+HOLD POWER + VOL-
+= กด POWER + VOL- ค้าง
+HOLD VOL-
+= กด VOL- ค้าง
+unplugged: the player must be off
+= ถอดสายแล้ว: เครื่องต้องปิดอยู่
+keep holding {0} until it links
+= กด {0} ค้างจนกว่าจะเชื่อมต่อ
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= ปิดเครื่องก่อน แล้วกด {0} ค้างก่อนเสียบสาย และกดค้างต่อไป
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= ถูกตัดกลางคัน? ไม่มีอะไรหาย: ปิดเครื่อง กด {0} ค้าง เสียบ USB แล้วแฟลชใหม่
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= ปิดเครื่อง กด {0} ค้าง เสียบ USB
+OPEN THE ISSUE
+= เปิด ISSUE
+COPY PATH
+= คัดลอกพาธ
+PATH COPIED
+= คัดลอกพาธแล้ว
+THIS IS A BAD IDEA
+= นี่ไม่ใช่ความคิดที่ดี
+it probably won't work
+= คงใช้ไม่ได้
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= คัดกรองอ่านเครื่องโดยไม่เขียนอะไร เพื่อรายงานบั๊ก: Rockbox ของเครื่องนี้สร้างได้ด้วยวิธีนี้
+FLASH ANYWAY?
+= แฟลชต่อไหม?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= คงใช้ไม่ได้: Rockbox อาจไม่เริ่มทำงานบนเครื่องที่ rockslop ไม่รู้จัก สำรองข้อมูลก่อนเสมอ และโหมดดาวน์โหลดควรกู้คืนได้ ลองคัดกรองแทน แล้วจะสร้าง Rockbox ของเครื่องนี้ได้
+YES, FLASH IT
+= ใช่ แฟลชเลย
+triage: {0} ({1})
+= คัดกรอง: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ไม่ได้อยู่ในโหมดดาวน์โหลดสำหรับชิปที่ rockslop อ่าน: ไฟล์เก็บเท่าที่ USB บอก
+reading the boot ROM, {0} KiB
+= กำลังอ่าน boot ROM {0} KiB
+triage archive -> {0}
+= ไฟล์คัดกรอง -> {0}
+could not save the triage archive {0}: {1}
+= บันทึกไฟล์คัดกรอง {0} ไม่ได้: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ลากเพื่อหมุน

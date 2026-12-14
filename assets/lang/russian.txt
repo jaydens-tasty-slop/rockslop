@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = размер загрузки неверен: {0} байт, а не {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = загрузка не совпадает с контрольной суммой GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= КАКОЙ МОЙ?
+NOT SURE?
+= НЕ УВЕРЕН?
+identifying target
+= определяю цель
+QUESTION {0}
+= ВОПРОС {0}
+{0} PLAYERS LEFT
+= ОСТАЛОСЬ ПЛЕЕРОВ: {0}
+NOT SURE
+= НЕ ЗНАЮ
+YES
+= ДА
+NO
+= НЕТ
+Does it have a touchscreen?
+= Есть ли сенсорный экран?
+the screen reacts to a finger
+= экран реагирует на палец
+Is there a camera on the back?
+= Есть ли камера на задней стороне?
+a small round lens
+= маленький круглый объектив
+Which USB port does it have?
+= Какой у него порт USB?
+look at the end of the cable that goes in the player
+= посмотри на конец кабеля, который входит в плеер
+USB-C
+= USB-C
+small and oval: fits either way up
+= маленький и овальный: входит любой стороной
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= плоский, со скошенными краями: только одной стороной
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= толще и старше: только одной стороной
+How many keys are on its edges?
+= Сколько кнопок на его гранях?
+count every key you can press on the sides, top and bottom
+= сосчитай все кнопки, которые можно нажать по бокам, сверху и снизу
+all on the right edge
+= все на правой грани
+5 on the sides, plus power
+= 5 по бокам, плюс питание
+Are the front keys flat touch keys that don't click?
+= Передние кнопки плоские сенсорные и не щёлкают?
+printed on the glass: nothing moves when you press them
+= нанесены на стекло: при нажатии ничего не движется
+Is there an ON/OFF switch, rather than a power key?
+= Есть ли переключатель ON/OFF вместо кнопки питания?
+a switch stays where you push it
+= переключатель остаётся там, куда его сдвинули
+Is there a power slide switch?
+= Есть ли ползунок питания?
+on the top or bottom edge, beside the ports
+= на верхней или нижней грани, рядом с разъёмами
+Are there volume keys on the side?
+= Есть ли кнопки громкости сбоку?
+keys you press on an edge
+= кнопки, которые нажимаются на грани
+Are there separate M and Back keys next to the round pad?
+= Есть ли отдельные кнопки M и Back рядом с круглой панелью?
+two keys of their own, above the pad
+= две отдельные кнопки над панелью
+IDENTIFIED
+= ОПОЗНАН
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox работает на {0}: rockslop может его установить.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Увы: для {0} пока нет Rockbox. Загляни позже.
+Sorry: the {0}'s chip can't run Rockbox.
+= Увы: чип {0} не может запустить Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Что внутри {0}, пока никто не знает: rockslop может выяснить.
+checking the releases
+= проверяю релизы
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop не смог проверить релизы (нет сети?): возможно, сборки для него пока нет.
+WRONG CHIP
+= НЕ ТОТ ЧИП
+CHIP UNKNOWN
+= ЧИП НЕИЗВЕСТЕН
+CHECK YOURS
+= СВЕРЬ СВОЙ
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Не уверен? {0} покажет фото {1} для сравнения с твоим.
+SEE PICTURES
+= СМОТРЕТЬ ФОТО
+INSTALL ROCKBOX
+= УСТАНОВИТЬ ROCKBOX
+FIND OUT
+= ВЫЯСНИТЬ
+THAT'S NOT IT
+= ЭТО НЕ ОН
+YP3-A look-alike
+= двойник YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= пластиковый корпус с шероховатым покрытием
+USB-C port
+= порт USB-C
+a round click wheel and a centre key, and no other keys
+= круглый click wheel и центральная кнопка, других кнопок нет
+reset pinhole on the right edge
+= отверстие reset на правой грани
+speaker on the back
+= динамик на задней стороне
+plastic case: pink, red, blue, green, black or white
+= пластиковый корпус: розовый, красный, синий, зелёный, чёрный или белый
+power slide switch on the bottom
+= ползунок питания снизу
+round pad marked M and VOL, with track and play symbols
+= круглая панель с надписями M и VOL, с символами трека и воспроизведения
+microSD slot on the right edge
+= слот microSD на правой грани
+no reset pinhole
+= нет отверстия reset
+aluminum case with plastic ends
+= алюминиевый корпус с пластиковыми торцами
+micro-USB port
+= порт micro-USB
+power slide switch on top
+= ползунок питания сверху
+pad ring marked MENU and VOL, with track symbols
+= кольцо панели с надписями MENU и VOL, с символами трека
+microSD slot on top
+= слот microSD сверху
+no speaker grill on the back
+= нет решётки динамика сзади
+aluminum case, just like the YP3-A
+= алюминиевый корпус, как у YP3-A
+mini-USB port, not micro-USB
+= порт mini-USB, не micro-USB
+star-shaped speaker grill on the back
+= звёздчатая решётка динамика сзади
+power slide switch, and a pad ring marked MENU and VOL
+= ползунок питания и кольцо панели с надписями MENU и VOL
+plastic case, often in two colours
+= пластиковый корпус, часто двухцветный
+a ring of keys: M, Back and the track keys, with play in the centre
+= кольцо кнопок: M, Back и кнопки треков, воспроизведение в центре
+volume up and down on the right edge
+= громкость вверх и вниз на правой грани
+on/off key on the bottom edge
+= кнопка вкл/выкл на нижней грани
+reset pinhole on the back
+= отверстие reset сзади
+hard white plastic case
+= твёрдый белый пластиковый корпус
+M and Back keys beside the round pad
+= кнопки M и Back рядом с круглой панелью
+the centre of the pad is the power key
+= центр панели - кнопка питания
+microSD slot on the left edge
+= слот microSD на левой грани
+aluminum case
+= алюминиевый корпус
+flat touch keys on the glass: menu, back, a round pad and play
+= плоские сенсорные кнопки на стекле: меню, назад, круглая панель и воспроизведение
+power, Vol+ and Vol- on the edge
+= питание, Vol+ и Vol- на грани
+reset pinhole
+= отверстие reset
+flat touch keys on the glass
+= плоские сенсорные кнопки на стекле
+2 keys on the side and an ON/OFF switch
+= 2 кнопки сбоку и переключатель ON/OFF
+2.8" touchscreen
+= сенсорный экран 2,8"
+metal frame
+= металлическая рамка
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= питание, Vol+ и Vol- на правой грани, с отверстием reset
+touchscreen
+= сенсорный экран
+plastic case
+= пластиковый корпус
+5 keys on the edges, plus power
+= 5 кнопок на гранях, плюс питание
+a speaker
+= динамик
+2" touchscreen
+= сенсорный экран 2"
+a camera on the back
+= камера на задней стороне
+metal frame; it comes with a case
+= металлическая рамка; идёт с чехлом
+power on the left edge, Vol+ and Vol- on the right
+= питание на левой грани, Vol+ и Vol- на правой
+3 keys on the edge
+= 3 кнопки на грани
+plastic case with a clip
+= пластиковый корпус с клипсой
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Подключи плеер включённым, как обычно. rockslop следит за USB в поисках устройства, которого раньше не было, и только смотрит: ничего на него не записывается.
+waiting for a new USB device
+= ожидание нового USB-устройства
+NOTHING NEW
+= НИЧЕГО НОВОГО
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Он включён? Некоторые плееры появляются, только пока зажата кнопка при подключении кабеля: попробуй снова, удерживая M или центральную кнопку.
+THE CHIPS ROCKSLOP KNOWS
+= ЧИПЫ, ИЗВЕСТНЫЕ ROCKSLOP
+SAME CHIP
+= ТОТ ЖЕ ЧИП
+KNOWN CHIP
+= ИЗВЕСТНЫЙ ЧИП
+ACTIONS CHIP
+= ЧИП ACTIONS
+UNKNOWN DEVICE
+= НЕИЗВЕСТНОЕ УСТРОЙСТВО
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Этот плеер использует тот же чип, что и {0}. Мы пока его не поддерживаем, но можем научиться.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= В режиме загрузки диагностика читает и его флеш: шаги для {0} могут подойти.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= В этом плеере чип Actions, но не как у TS17. Мы пока его не поддерживаем, но можем научиться.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Этот плеер уже работает с Rockbox от rockslop: это {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop не узнаёт это USB-устройство. Сообщи о нём, с фото плеера, и мы посмотрим.
+TRIAGE IT
+= ДИАГНОСТИКА
+REPORT IT
+= СООБЩИТЬ
+CONTINUE
+= ДАЛЕЕ
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Диагностика читает что может, ничего не пишет и сохраняет файл для отчёта об ошибке.
+TRIAGE SAVED
+= ДИАГНОСТИКА СОХРАНЕНА
+TRIAGE FAILED
+= ДИАГНОСТИКА НЕ УДАЛАСЬ
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Приложи этот файл к новому обращению, с фото лицевой стороны, задней и каждой грани. rockslop открыл обращение в браузере.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Приложи этот файл к новому обращению, с фото лицевой стороны, задней и каждой грани: ОТКРЫТЬ ОБРАЩЕНИЕ создаёт его.
+sold as {0}
+= продаётся как {0}
+{0} FAMILY
+= СЕМЕЙСТВО {0}
+READY
+= ГОТОВ
+COMING SOON
+= СКОРО
+DON'T KNOW WHICH ONE YOU HAVE?
+= НЕ ЗНАЕШЬ, КАКОЙ У ТЕБЯ?
+a few questions about how it looks
+= несколько вопросов о внешнем виде
+HOLD POWER + VOL-
+= ДЕРЖИ POWER + VOL-
+HOLD VOL-
+= ДЕРЖИ VOL-
+unplugged: the player must be off
+= отключён: плеер должен быть выключен
+keep holding {0} until it links
+= держи {0}, пока не свяжется
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Сначала выключи плеер, затем держи {0}, прежде чем вставишь кабель, и не отпускай.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Прервалось? Ничего не потеряно: выключи, держи {0}, подключи USB и прошивай снова
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= ВЫКЛЮЧИ, ДЕРЖИ {0}, ПОДКЛЮЧИ USB
+OPEN THE ISSUE
+= ОТКРЫТЬ ОБРАЩЕНИЕ
+COPY PATH
+= КОПИРОВАТЬ ПУТЬ
+PATH COPIED
+= ПУТЬ СКОПИРОВАН
+THIS IS A BAD IDEA
+= ЭТО ПЛОХАЯ ИДЕЯ
+it probably won't work
+= скорее всего не заработает
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= ДИАГНОСТИКА читает плеер, ничего не записывая, для отчёта об ошибке: так делается его собственный Rockbox.
+FLASH ANYWAY?
+= ВСЁ РАВНО ПРОШИТЬ?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Скорее всего не заработает: Rockbox может даже не запуститься на плеере, которого rockslop не знает. Резервная копия делается первой, а режим загрузки должен вернуть его. Лучше сделай ДИАГНОСТИКУ, и можно будет собрать его собственный Rockbox.
+YES, FLASH IT
+= ДА, ПРОШИТЬ
+triage: {0} ({1})
+= диагностика: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= не в режиме загрузки для чипа, который читает rockslop: архив содержит то, что сообщает USB
+reading the boot ROM, {0} KiB
+= чтение boot ROM, {0} KiB
+triage archive -> {0}
+= архив диагностики -> {0}
+could not save the triage archive {0}: {1}
+= не удалось сохранить архив диагностики {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ТЯНИ И КРУТИ

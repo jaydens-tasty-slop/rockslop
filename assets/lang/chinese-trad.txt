@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = 下載大小不對：{0} 位元組，而非 {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = 下載與 GitHub 的檢查碼不符：sha256 {0}
+WHICH ONE IS MINE?
+= 哪個是我的？
+NOT SURE?
+= 不確定？
+identifying target
+= 正在識別目標
+QUESTION {0}
+= 問題 {0}
+{0} PLAYERS LEFT
+= 還剩 {0} 個播放器
+NOT SURE
+= 不確定
+YES
+= 是
+NO
+= 否
+Does it have a touchscreen?
+= 有觸控螢幕嗎？
+the screen reacts to a finger
+= 螢幕會對手指有反應
+Is there a camera on the back?
+= 背面有相機嗎？
+a small round lens
+= 一個小圓鏡頭
+Which USB port does it have?
+= 它是哪種 USB 連接埠？
+look at the end of the cable that goes in the player
+= 看插入播放器的那一端線頭
+USB-C
+= USB-C
+small and oval: fits either way up
+= 小而橢圓：正反都能插
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= 扁平，兩側傾斜：只能一個方向
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= 更厚更舊：只能一個方向
+How many keys are on its edges?
+= 邊緣上有幾個按鍵？
+count every key you can press on the sides, top and bottom
+= 數一數側面、頂部和底部所有能按的鍵
+all on the right edge
+= 都在右邊緣
+5 on the sides, plus power
+= 側面 5 個，另加電源
+Are the front keys flat touch keys that don't click?
+= 正面按鍵是不會發出喀嗒聲的平面觸控鍵嗎？
+printed on the glass: nothing moves when you press them
+= 印在玻璃上：按下時沒有任何東西移動
+Is there an ON/OFF switch, rather than a power key?
+= 有 ON/OFF 開關而不是電源鍵嗎？
+a switch stays where you push it
+= 開關會停在你撥到的位置
+Is there a power slide switch?
+= 有電源滑動開關嗎？
+on the top or bottom edge, beside the ports
+= 在頂部或底部邊緣，靠近連接埠
+Are there volume keys on the side?
+= 側面有音量鍵嗎？
+keys you press on an edge
+= 在邊緣按的鍵
+Are there separate M and Back keys next to the round pad?
+= 圓形按鍵盤旁有獨立的 M 鍵和返回鍵嗎？
+two keys of their own, above the pad
+= 兩個獨立的鍵，在按鍵盤上方
+IDENTIFIED
+= 已識別
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox 可在 {0} 上執行：rockslop 可以安裝。
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= 抱歉：{0} 暫時沒有 Rockbox。請過些時候再來。
+Sorry: the {0}'s chip can't run Rockbox.
+= 抱歉：{0} 的晶片無法執行 Rockbox。
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= 還沒人知道 {0} 裡面是什麼：rockslop 可以查明。
+checking the releases
+= 正在檢查發行版
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop 無法檢查發行版（離線？）：可能還沒有它的建置。
+WRONG CHIP
+= 晶片不符
+CHIP UNKNOWN
+= 晶片未知
+CHECK YOURS
+= 核對你的機器
+Not sure? {0} shows photos of the {1} to compare with yours.
+= 不確定？{0} 會顯示 {1} 的照片，供你對照。
+SEE PICTURES
+= 檢視圖片
+INSTALL ROCKBOX
+= 安裝 ROCKBOX
+FIND OUT
+= 查明
+THAT'S NOT IT
+= 不是它
+YP3-A look-alike
+= 類似 YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= 塑膠外殼，帶防滑塗層
+USB-C port
+= USB-C 連接埠
+a round click wheel and a centre key, and no other keys
+= 圓形點擊轉盤和中心鍵，沒有其他按鍵
+reset pinhole on the right edge
+= 右邊緣有重設小孔
+speaker on the back
+= 背面有喇叭
+plastic case: pink, red, blue, green, black or white
+= 塑膠外殼：粉、紅、藍、綠、黑或白色
+power slide switch on the bottom
+= 底部有電源滑動開關
+round pad marked M and VOL, with track and play symbols
+= 圓形按鍵盤標有 M 和 VOL，帶曲目和播放符號
+microSD slot on the right edge
+= 右邊緣有 microSD 卡槽
+no reset pinhole
+= 沒有重設小孔
+aluminum case with plastic ends
+= 鋁製外殼，兩端為塑膠
+micro-USB port
+= micro-USB 連接埠
+power slide switch on top
+= 頂部有電源滑動開關
+pad ring marked MENU and VOL, with track symbols
+= 按鍵盤環標有 MENU 和 VOL，帶曲目符號
+microSD slot on top
+= 頂部有 microSD 卡槽
+no speaker grill on the back
+= 背面沒有喇叭格柵
+aluminum case, just like the YP3-A
+= 鋁製外殼，和 YP3-A 一樣
+mini-USB port, not micro-USB
+= mini-USB 連接埠，不是 micro-USB
+star-shaped speaker grill on the back
+= 背面有星形喇叭格柵
+power slide switch, and a pad ring marked MENU and VOL
+= 電源滑動開關，以及標有 MENU 和 VOL 的按鍵盤環
+plastic case, often in two colours
+= 塑膠外殼，常為雙色
+a ring of keys: M, Back and the track keys, with play in the centre
+= 一圈按鍵：M、返回和曲目鍵，中間是播放
+volume up and down on the right edge
+= 右邊緣有音量加減鍵
+on/off key on the bottom edge
+= 底部邊緣有開/關鍵
+reset pinhole on the back
+= 背面有重設小孔
+hard white plastic case
+= 硬質白色塑膠外殼
+M and Back keys beside the round pad
+= 圓形按鍵盤旁有 M 鍵和返回鍵
+the centre of the pad is the power key
+= 按鍵盤中心是電源鍵
+microSD slot on the left edge
+= 左邊緣有 microSD 卡槽
+aluminum case
+= 鋁製外殼
+flat touch keys on the glass: menu, back, a round pad and play
+= 玻璃上有平面觸控鍵：選單、返回、圓形按鍵盤和播放
+power, Vol+ and Vol- on the edge
+= 邊緣有電源、Vol+ 和 Vol-
+reset pinhole
+= 重設小孔
+flat touch keys on the glass
+= 玻璃上有平面觸控鍵
+2 keys on the side and an ON/OFF switch
+= 側面 2 個鍵和一個 ON/OFF 開關
+2.8" touchscreen
+= 2.8 吋觸控螢幕
+metal frame
+= 金屬邊框
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= 右邊緣有電源、Vol+ 和 Vol-，另有重設小孔
+touchscreen
+= 觸控螢幕
+plastic case
+= 塑膠外殼
+5 keys on the edges, plus power
+= 邊緣 5 個鍵，另加電源
+a speaker
+= 喇叭
+2" touchscreen
+= 2 吋觸控螢幕
+a camera on the back
+= 背面有相機
+metal frame; it comes with a case
+= 金屬邊框；附保護套
+power on the left edge, Vol+ and Vol- on the right
+= 左邊緣是電源，右邊緣是 Vol+ 和 Vol-
+3 keys on the edge
+= 邊緣 3 個鍵
+plastic case with a clip
+= 塑膠外殼，帶夾子
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= 像平常一樣，開機後插入播放器。rockslop 會監看 USB 上是否出現之前沒有的裝置，而且只看不寫：不會向它寫入任何內容。
+waiting for a new USB device
+= 正在等待新的 USB 裝置
+NOTHING NEW
+= 沒有新裝置
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 開機了嗎？有些播放器只有在插線時按住某個鍵才會出現：再試一次，按住 M 或中心鍵。
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP 認識的晶片
+SAME CHIP
+= 同一晶片
+KNOWN CHIP
+= 已知晶片
+ACTIONS CHIP
+= ACTIONS 晶片
+UNKNOWN DEVICE
+= 未知裝置
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= 這個播放器與 {0} 使用同一種晶片。我們還不支援它，但可以去學習。
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= 在下載模式下，診斷也會讀取它的快閃：{0} 的步驟可能對它有效。
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= 這個播放器有 Actions 晶片，但不是 TS17 那種。我們還不支援它，但可以去學習。
+This player runs rockslop's Rockbox already: it's a {0}.
+= 這個播放器已在執行 rockslop 的 Rockbox：它是 {0}。
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop 不認識這個 USB 裝置。請連同播放器的照片一起回報，我們來看看。
+TRIAGE IT
+= 診斷它
+REPORT IT
+= 回報它
+CONTINUE
+= 繼續
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= 診斷會讀取能讀的內容，不寫入任何東西，並儲存一個檔案，可附在錯誤回報裡。
+TRIAGE SAVED
+= 診斷已儲存
+TRIAGE FAILED
+= 診斷失敗
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= 把這個檔案附到新 issue，並附上正面、背面和每個邊緣的照片。rockslop 已在你的瀏覽器中開啟該 issue。
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= 把這個檔案附到新 issue，並附上正面、背面和每個邊緣的照片：點「開啟 ISSUE」即可新建。
+sold as {0}
+= 銷售名稱：{0}
+{0} FAMILY
+= {0} 系列
+READY
+= 就緒
+COMING SOON
+= 即將推出
+DON'T KNOW WHICH ONE YOU HAVE?
+= 不知道你的是哪個？
+a few questions about how it looks
+= 幾個關於外觀的問題
+HOLD POWER + VOL-
+= 按住 POWER + VOL-
+HOLD VOL-
+= 按住 VOL-
+unplugged: the player must be off
+= 未接 USB：播放器必須關機
+keep holding {0} until it links
+= 一直按住 {0}，直到連上
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= 先關掉播放器，插線前按住 {0}，並一直按住。
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= 被中斷了？什麼都沒丟：關機，按住 {0}，連接 USB，再刷寫一次
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= 關機，按住 {0}，連接 USB
+OPEN THE ISSUE
+= 開啟 ISSUE
+COPY PATH
+= 複製路徑
+PATH COPIED
+= 路徑已複製
+THIS IS A BAD IDEA
+= 這是個壞主意
+it probably won't work
+= 大概不會成功
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= 診斷它會讀取播放器而不寫入任何內容，用於錯誤回報：它自己的 Rockbox 就是這樣做出來的。
+FLASH ANYWAY?
+= 仍要刷寫？
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= 大概不會成功：在 rockslop 不認識的播放器上，Rockbox 可能根本無法啟動。會先做備份，下載模式應該還能救回來。不如改為診斷它，就能做出它自己的 Rockbox。
+YES, FLASH IT
+= 是，刷寫
+triage: {0} ({1})
+= 診斷：{0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= 沒有為 rockslop 讀取的晶片進入下載模式：封存檔裡只有 USB 回報的內容
+reading the boot ROM, {0} KiB
+= 正在讀取開機 ROM，{0} KiB
+triage archive -> {0}
+= 診斷封存檔 -> {0}
+could not save the triage archive {0}: {1}
+= 無法儲存診斷封存檔 {0}：{1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = 拖曳旋轉

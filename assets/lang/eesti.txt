@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = allalaadimine on vale suurusega: {0} baiti, mitte {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = allalaadimine ei vasta GitHubi kontrollsummale: sha256 {0}
+WHICH ONE IS MINE?
+= MILLINE ON MINU OMA?
+NOT SURE?
+= EI OLE KINDEL?
+identifying target
+= tuvastan sihtseadet
+QUESTION {0}
+= KÜSIMUS {0}
+{0} PLAYERS LEFT
+= JÄÄNUD {0} MÄNGIJAT
+NOT SURE
+= EI TEA
+YES
+= JAH
+NO
+= EI
+Does it have a touchscreen?
+= Kas tal on puuteekraan?
+the screen reacts to a finger
+= ekraan reageerib sõrmele
+Is there a camera on the back?
+= Kas tagaküljel on kaamera?
+a small round lens
+= väike ümmargune lääts
+Which USB port does it have?
+= Mis USB-port tal on?
+look at the end of the cable that goes in the player
+= vaata kaabli otsa, mis läheb mängijasse
+USB-C
+= USB-C
+small and oval: fits either way up
+= väike ja ovaalne: sobib kumbapidi
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= lame, kaldus külgedega: ainult ühtpidi
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= paksem ja vanem: ainult ühtpidi
+How many keys are on its edges?
+= Mitu nuppu on selle servadel?
+count every key you can press on the sides, top and bottom
+= loe kokku kõik nupud, mida saab vajutada külgedel, üleval ja all
+all on the right edge
+= kõik paremas servas
+5 on the sides, plus power
+= 5 külgedel, lisaks toide
+Are the front keys flat touch keys that don't click?
+= Kas esinupud on lamedad puutenupud, mis ei klõpsa?
+printed on the glass: nothing moves when you press them
+= klaasile trükitud: vajutades ei liigu midagi
+Is there an ON/OFF switch, rather than a power key?
+= Kas on ON/OFF-lüliti toitenupu asemel?
+a switch stays where you push it
+= lüliti jääb sinna, kuhu selle lükkad
+Is there a power slide switch?
+= Kas on toite liuglüliti?
+on the top or bottom edge, beside the ports
+= üla- või alaservas, portide kõrval
+Are there volume keys on the side?
+= Kas küljel on helitugevusnupud?
+keys you press on an edge
+= nupud, mida vajutatakse servas
+Are there separate M and Back keys next to the round pad?
+= Kas ümmarguse padi kõrval on eraldi M- ja Tagasi-nupud?
+two keys of their own, above the pad
+= kaks omaette nuppu, padi kohal
+IDENTIFIED
+= TUVASTATUD
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox töötab mudelil {0}: rockslop saab selle paigaldada.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Vabandust: mudelile {0} pole veel Rockboxi. Tule varsti tagasi.
+Sorry: the {0}'s chip can't run Rockbox.
+= Vabandust: mudeli {0} kiip ei saa Rockboxi käitada.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Keegi ei tea veel, mis on mudeli {0} sees: rockslop saab selle välja selgitada.
+checking the releases
+= kontrollin väljalaskeid
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop ei saanud väljalaskeid kontrollida (võrguühenduseta?): ehitust ei pruugi veel olla.
+WRONG CHIP
+= VALE KIIP
+CHIP UNKNOWN
+= KIIP TUNDMATU
+CHECK YOURS
+= KONTROLLI OMA
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Pole kindel? {0} näitab mudeli {1} fotosid, et oma omaga võrrelda.
+SEE PICTURES
+= VAATA FOTOSID
+INSTALL ROCKBOX
+= PAIGALDA ROCKBOX
+FIND OUT
+= SELGITA VÄLJA
+THAT'S NOT IT
+= SEE EI OLE SEE
+YP3-A look-alike
+= YP3-A moodi
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastkorpus pideva katega
+USB-C port
+= USB-C port
+a round click wheel and a centre key, and no other keys
+= ümmargune klõpsuratas ja keskmine nupp, muid nuppe pole
+reset pinhole on the right edge
+= lähtestusauk paremas servas
+speaker on the back
+= kõlar tagaküljel
+plastic case: pink, red, blue, green, black or white
+= plastkorpus: roosa, punane, sinine, roheline, must või valge
+power slide switch on the bottom
+= toite liuglüliti all
+round pad marked M and VOL, with track and play symbols
+= ümmargune padi märgistega M ja VOL, loo- ja esitussümbolitega
+microSD slot on the right edge
+= microSD pesa paremas servas
+no reset pinhole
+= lähtestusauku pole
+aluminum case with plastic ends
+= alumiiniumkorpus plastotstega
+micro-USB port
+= micro-USB port
+power slide switch on top
+= toite liuglüliti peal
+pad ring marked MENU and VOL, with track symbols
+= padi rõngas märgistega MENU ja VOL, loosümbolitega
+microSD slot on top
+= microSD pesa peal
+no speaker grill on the back
+= tagaküljel pole kõlarivõret
+aluminum case, just like the YP3-A
+= alumiiniumkorpus, täpselt nagu YP3-A
+mini-USB port, not micro-USB
+= mini-USB port, mitte micro-USB
+star-shaped speaker grill on the back
+= tähekujuline kõlarivõre tagaküljel
+power slide switch, and a pad ring marked MENU and VOL
+= toite liuglüliti ja padi rõngas märgistega MENU ja VOL
+plastic case, often in two colours
+= plastkorpus, sageli kahevärviline
+a ring of keys: M, Back and the track keys, with play in the centre
+= nuppude rõngas: M, Tagasi ja looklahvid, keskel esitus
+volume up and down on the right edge
+= helitugevus üles ja alla paremas servas
+on/off key on the bottom edge
+= sisse/välja nupp alaservas
+reset pinhole on the back
+= lähtestusauk tagaküljel
+hard white plastic case
+= kõva valge plastkorpus
+M and Back keys beside the round pad
+= M- ja Tagasi-nupp ümmarguse padi kõrval
+the centre of the pad is the power key
+= padi keskosa on toitenupp
+microSD slot on the left edge
+= microSD pesa vasakus servas
+aluminum case
+= alumiiniumkorpus
+flat touch keys on the glass: menu, back, a round pad and play
+= lamedad puutenupud klaasil: menüü, tagasi, ümmargune padi ja esitus
+power, Vol+ and Vol- on the edge
+= toide, Vol+ ja Vol- servas
+reset pinhole
+= lähtestusauk
+flat touch keys on the glass
+= lamedad puutenupud klaasil
+2 keys on the side and an ON/OFF switch
+= 2 nuppu küljel ja ON/OFF-lüliti
+2.8" touchscreen
+= 2,8" puuteekraan
+metal frame
+= metallraam
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= toide, Vol+ ja Vol- paremas servas, lähtestusauguga
+touchscreen
+= puuteekraan
+plastic case
+= plastkorpus
+5 keys on the edges, plus power
+= 5 nuppu servadel, lisaks toide
+a speaker
+= kõlar
+2" touchscreen
+= 2" puuteekraan
+a camera on the back
+= kaamera tagaküljel
+metal frame; it comes with a case
+= metallraam; kaasas ümbris
+power on the left edge, Vol+ and Vol- on the right
+= toide vasakus servas, Vol+ ja Vol- paremas
+3 keys on the edge
+= 3 nuppu servas
+plastic case with a clip
+= plastkorpus klambriga
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Ühenda mängija sisselülitatuna, nagu tavaliselt. rockslop jälgib USB-d uue seadme suhtes, mida varem polnud, ja ainult vaatab: sinna ei kirjutata midagi.
+waiting for a new USB device
+= ootan uut USB-seadet
+NOTHING NEW
+= MIDAGI UUT EI OLE
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Kas see on sisse lülitatud? Mõned mängijad ilmuvad ainult siis, kui kaabli ühendamisel hoitakse nuppu all: proovi uuesti, hoides M-i või keskmist nuppu.
+THE CHIPS ROCKSLOP KNOWS
+= KIIBID, MIDA ROCKSLOP TUNNEB
+SAME CHIP
+= SAMA KIIP
+KNOWN CHIP
+= TUNTUD KIIP
+ACTIONS CHIP
+= ACTIONS-KIIP
+UNKNOWN DEVICE
+= TUNDMATU SEADE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= See mängija kasutab sama kiipi mis {0}. Me ei toeta seda veel, aga saame selle selgeks õppida.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Laadimisrežiimis loeb diagnostika ka selle flashi: {0} sammud võivad sellel töötada.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Sellel mängijal on Actions-kiip, aga mitte TS17 oma. Me ei toeta seda veel, aga saame selle selgeks õppida.
+This player runs rockslop's Rockbox already: it's a {0}.
+= See mängija juba kasutab rockslopi Rockboxi: see on {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ei tunne seda USB-seadet ära. Anna sellest teada koos mängija fotodega ja vaatame selle üle.
+TRIAGE IT
+= DIAGNOOSI
+REPORT IT
+= TEATA
+CONTINUE
+= JÄTKA
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Diagnostika loeb, mis saab, ei kirjuta midagi ja salvestab faili, mille saab vea aruandele lisada.
+TRIAGE SAVED
+= DIAGNOSTIKA SALVESTATUD
+TRIAGE FAILED
+= DIAGNOSTIKA EBAÕNNESTUS
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast. rockslop avas issue sinu brauseris.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast: AVA ISSUE loob selle.
+sold as {0}
+= müüakse kui {0}
+{0} FAMILY
+= {0} PERE
+READY
+= VALMIS
+COMING SOON
+= TULEKUL
+DON'T KNOW WHICH ONE YOU HAVE?
+= EI TEA, MILLINE SUL ON?
+a few questions about how it looks
+= paar küsimust selle väljanägemise kohta
+HOLD POWER + VOL-
+= HOIA POWER + VOL-
+HOLD VOL-
+= HOIA VOL-
+unplugged: the player must be off
+= lahti ühendatud: mängija peab olema väljas
+keep holding {0} until it links
+= hoia {0} all, kuni see ühendub
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Lülita mängija esmalt välja, siis hoia {0} all enne kaabli ühendamist ja hoia edasi.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Katkes? Midagi ei lähe kaduma: lülita välja, hoia {0}, ühenda USB ja flashi uuesti
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= LÜLITA VÄLJA, HOIA {0}, ÜHENDA USB
+OPEN THE ISSUE
+= AVA ISSUE
+COPY PATH
+= KOPEERI TEE
+PATH COPIED
+= TEE KOPEERITUD
+THIS IS A BAD IDEA
+= SEE ON HALB IDEE
+it probably won't work
+= tõenäoliselt ei tööta
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= DIAGNOOSI loeb mängijat midagi kirjutamata, vea aruande jaoks: nii saab selle oma Rockbox.
+FLASH ANYWAY?
+= FLASHI IGAL JUHUL?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Tõenäoliselt ei tööta: Rockbox ei pruugi rockslopile tundmatul mängijal isegi käivituda. Varukoopia tehakse enne ja laadimisrežiim peaks selle tagasi tooma. DIAGNOOSI hoopis, siis saab selle oma Rockbox valmis.
+YES, FLASH IT
+= JAH, FLASHI
+triage: {0} ({1})
+= diagnostika: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= pole laadimisrežiimis kiibi jaoks, mida rockslop loeb: arhiiv sisaldab seda, mida USB teatab
+reading the boot ROM, {0} KiB
+= loen alglaadimise ROM-i, {0} KiB
+triage archive -> {0}
+= diagnostika arhiiv -> {0}
+could not save the triage archive {0}: {1}
+= diagnostika arhiivi {0} salvestamine ebaõnnestus: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = LOHISTA PÖÖRAMISEKS

@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = li tcherdjaedje n' a nén l' bone grandeu: {0} octets, nén {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = li tcherdjaedje ni corespond nén å checksum di GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= LI QUEL EST LI MIN?
+NOT SURE?
+= POINT SÛR?
+identifying target
+= dorveyance do cåve
+QUESTION {0}
+= DEMANDE {0}
+{0} PLAYERS LEFT
+= {0} APAREYS RESTÉS
+NOT SURE
+= DJE NE SÂ NÉ
+YES
+= HÉ
+NO
+= NÉ
+Does it have a touchscreen?
+= Ça-st-i ene touche-waitchete?
+the screen reacts to a finger
+= l' waitchete rispond å doigt
+Is there a camera on the back?
+= Nia-t-i ene camerå padrî?
+a small round lens
+= ene ptite rondje lintile
+Which USB port does it have?
+= Ké pôrt USB a-t-i?
+look at the end of the cable that goes in the player
+= waitîz li bout do cåbe ki va dins l' aparey
+USB-C
+= USB-C
+small and oval: fits either way up
+= ptit et ovå: ça va des deus costés
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plat, avou costés pindants: ene sakî costé
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= pus spès et pus vî: ene sakî costé
+How many keys are on its edges?
+= Combén di bouts a-t-i so ses bwérds?
+count every key you can press on the sides, top and bottom
+= cwitez tos les bouts ki vos poloz clitchî so les costés, divins et dizo
+all on the right edge
+= tos so l' bwérd droet
+5 on the sides, plus power
+= 5 so les costés, avou l' alumaedje
+Are the front keys flat touch keys that don't click?
+= Les bouts do dvant sont-i des bouts plats a toutchî sins clitchî?
+printed on the glass: nothing moves when you press them
+= sicrîts so l' veur: rén ni bodje cwand vos clitchîz
+Is there an ON/OFF switch, rather than a power key?
+= Nia-t-i ene clé ON/OFF å lîyeu d' on bout d' alumaedje?
+a switch stays where you push it
+= ene clé reste la ki vos l' astoz poussî
+Is there a power slide switch?
+= Nia-t-i ene clé a rôler po l' alumaedje?
+on the top or bottom edge, beside the ports
+= so l' bwérd d' dzeu ou d' dizo, a costé des pôrts
+Are there volume keys on the side?
+= Nia-t-i des bouts di sonoré so l' costé?
+keys you press on an edge
+= bouts ki vos clitchîz so on bwérd
+Are there separate M and Back keys next to the round pad?
+= Nia-t-i des bouts M et Rivenu a pårt di costé do rond?
+two keys of their own, above the pad
+= deus bouts å leu, dzeu do rond
+IDENTIFIED
+= CONOU
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox roule so l' {0}: rockslop l' sait astaler.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Dji so disolé: nia co nén di Rockbox po l' {0}. Rivenoz bén vite.
+Sorry: the {0}'s chip can't run Rockbox.
+= Dji so disolé: li puce do {0} n' sait roûler Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Nolu ni sait co çou k' i gn a dins l' {0}: rockslop l' sait trover.
+checking the releases
+= rwaitî les sôrtîyes
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop n' a nén polou rwaitî les sôrtîyes (foû-ligne?): i n' a co nén foirt d' ovrèdje po l' aparey.
+WRONG CHIP
+= FÅSSE PUCE
+CHIP UNKNOWN
+= PUCE NE SÂVE NÉ
+CHECK YOURS
+= RCWÉRÎ LI VOSSE
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Point sûr? {0} mostere des fotos do {1} po comparer avou li vosse.
+SEE PICTURES
+= VEYI LES FOTOS
+INSTALL ROCKBOX
+= ASTALER ROCKBOX
+FIND OUT
+= TROVER
+THAT'S NOT IT
+= C' N' EST NÉ LI
+YP3-A look-alike
+= come on YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= boesse di plastike avou ene waerantie ki tént
+USB-C port
+= pôrt USB-C
+a round click wheel and a centre key, and no other keys
+= ene roye ki clitche et on bout do mitan, nén d' ôtes
+reset pinhole on the right edge
+= pitite trô di rimete a zero so l' bwérd droet
+speaker on the back
+= aoute-parleu padrî
+plastic case: pink, red, blue, green, black or white
+= boesse di plastike: roze, rodje, bleu, vert, neur ou blanc
+power slide switch on the bottom
+= clé a rôler po l' alumaedje dizo
+round pad marked M and VOL, with track and play symbols
+= rond avou M et VOL, avou des mårkes di pisse et djouwer
+microSD slot on the right edge
+= trô microSD so l' bwérd droet
+no reset pinhole
+= nou trô di rimete a zero
+aluminum case with plastic ends
+= boesse d' alumine avou des bouts di plastike
+micro-USB port
+= pôrt micro-USB
+power slide switch on top
+= clé a rôler po l' alumaedje dzeu
+pad ring marked MENU and VOL, with track symbols
+= aniè avou MENU et VOL, avou des mårkes di pisse
+microSD slot on top
+= trô microSD dzeu
+no speaker grill on the back
+= nou grilî d' aoute-parleu padrî
+aluminum case, just like the YP3-A
+= boesse d' alumine, come li YP3-A
+mini-USB port, not micro-USB
+= pôrt mini-USB, nén micro-USB
+star-shaped speaker grill on the back
+= grilî d' aoute-parleu e stoele padrî
+power slide switch, and a pad ring marked MENU and VOL
+= clé a rôler po l' alumaedje, et aniè avou MENU et VOL
+plastic case, often in two colours
+= boesse di plastike, sovint di deus coleurs
+a ring of keys: M, Back and the track keys, with play in the centre
+= on aniè di bouts: M, Rivenu et les bouts di pisse, avou djouwer å mitan
+volume up and down on the right edge
+= sonoré so et pus bas so l' bwérd droet
+on/off key on the bottom edge
+= bout alumer/distinde so l' bwérd d' dizo
+reset pinhole on the back
+= trô di rimete a zero padrî
+hard white plastic case
+= dure boesse di plastike blanke
+M and Back keys beside the round pad
+= bouts M et Rivenu a costé do rond
+the centre of the pad is the power key
+= l' mitan do rond est li bout d' alumaedje
+microSD slot on the left edge
+= trô microSD so l' bwérd gåche
+aluminum case
+= boesse d' alumine
+flat touch keys on the glass: menu, back, a round pad and play
+= bouts plats a toutchî so l' veur: menu, rivenu, on rond et djouwer
+power, Vol+ and Vol- on the edge
+= alumaedje, Vol+ et Vol- so l' bwérd
+reset pinhole
+= trô di rimete a zero
+flat touch keys on the glass
+= bouts plats a toutchî so l' veur
+2 keys on the side and an ON/OFF switch
+= 2 bouts so l' costé et ene clé ON/OFF
+2.8" touchscreen
+= waitchete 2,8"
+metal frame
+= cådre di metå
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= alumaedje, Vol+ et Vol- so l' bwérd droet, avou on trô di rimete a zero
+touchscreen
+= waitchete
+plastic case
+= boesse di plastike
+5 keys on the edges, plus power
+= 5 bouts so les bwérds, avou l' alumaedje
+a speaker
+= on aoute-parleu
+2" touchscreen
+= waitchete 2"
+a camera on the back
+= ene camerå padrî
+metal frame; it comes with a case
+= cådre di metå; i vént avou ene boesse
+power on the left edge, Vol+ and Vol- on the right
+= alumaedje so l' bwérd gåche, Vol+ et Vol- so l' droet
+3 keys on the edge
+= 3 bouts so l' bwérd
+plastic case with a clip
+= boesse di plastike avou ene pince
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Brantchoz l' aparey alumé, come d' aveuzance. rockslop veye l' USB po on aparey ki n' esteut nén la divant, et rwaite seulmint: rén n' î est scrît.
+waiting for a new USB device
+= astindant on novea aparey USB
+NOTHING NEW
+= RÉN D' NOVEA
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Est-i alumé? Des apareys ni s' mostrèt ki cwand on tént on bout tot brantchant l' cåbe: ritentez en tinant M ou l' bout do mitan.
+THE CHIPS ROCKSLOP KNOWS
+= LES PUCES QUE ROCKSLOP CONOT
+SAME CHIP
+= MÊME PUCE
+KNOWN CHIP
+= PUCE CONOUWE
+ACTIONS CHIP
+= PUCE ACTIONS
+UNKNOWN DEVICE
+= APAREY NE SÂVE NÉ
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Cist aparey a l' minme puce ki l' {0}. On n' l' sopoite nén co, mins on pout l' aprinde.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= E mode tcherdjaedje, li triaje lit ossi s' flash: les etapes do {0} polèt ovrer.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Cist aparey a ene puce Actions, mins nén come li TS17. On n' l' sopoite nén co, mins on pout l' aprinde.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Cist aparey roule dedja li Rockbox di rockslop: c' est on {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ni coneut nén cist aparey USB. Rapoirtez-l', avou des fotos di l' aparey, et nos l' rwaîtrons.
+TRIAGE IT
+= TRIAJE
+REPORT IT
+= RAPOIRTER
+CONTINUE
+= CONTINUER
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Li triaje lit çou k' i pout, n' scrît rén, et schape on fitchî a djonde a on rapoirt di bug.
+TRIAGE SAVED
+= TRIAJE SCHAPÉ
+TRIAGE FAILED
+= TRIAJE FALÎ
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Djondoz ci fitchî å novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds. rockslop a drovou l' rapoirt dins vosse betchteu.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Djondoz ci fitchî a on novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds: DROVI L' RAPOIRT end enonde on.
+sold as {0}
+= vindou come {0}
+{0} FAMILY
+= FAMEYE {0}
+READY
+= DISTCHÂ
+COMING SOON
+= BEN TOT D' SUITE
+DON'T KNOW WHICH ONE YOU HAVE?
+= VOS NE SÂVEZ NÉ LI QUEL VOS AVOZ?
+a few questions about how it looks
+= cwékes dmandes so s' aparence
+HOLD POWER + VOL-
+= TÉNOZ POWER + VOL-
+HOLD VOL-
+= TÉNOZ VOL-
+unplugged: the player must be off
+= distrimé: l' aparey doet esse distindou
+keep holding {0} until it links
+= ténoz {0} disk' i s' lie
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Distindoz d' abord l' aparey, adon ténoz {0} divant d' mete l' cåbe, et continuoz a tinre.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Copé? Rén n' est piêrdou: distindoz-l', ténoz {0}, brantchoz l' USB et flashoz co on côp
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= DISTINDOZ, TÉNOZ {0}, BRANTCHOZ L' USB
+OPEN THE ISSUE
+= DROVI L' RAPOIRT
+COPY PATH
+= COPYÎ LI CHEMIN
+PATH COPIED
+= CHEMIN COPYÎ
+THIS IS A BAD IDEA
+= C' EST ENE MÅVAISE IDÉYE
+it probably won't work
+= çoula n' ovrerè probåblumint nén
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= Li TRIAJE lit l' aparey sins rén scrire, po on rapoirt di bug: c' est insi k' on fêt si Rockbox.
+FLASH ANYWAY?
+= FLASHER KAND MÊME?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Çoula n' ovrerè probåblumint nén: Rockbox pout minme nén startchî so on aparey ki rockslop ni coneut nén. Li schape est fwait d' abord, et li mode tcherdjaedje deût co l' rametter. Fez pus vite TRIAJE, et si Rockbox pout esse fwait.
+YES, FLASH IT
+= HÉ, FLASHER
+triage: {0} ({1})
+= triaje: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= nén e mode tcherdjaedje po ene puce ki rockslop lit: l' årtchive tént çou ki l' USB dit
+reading the boot ROM, {0} KiB
+= lecteure do boot ROM, {0} KiB
+triage archive -> {0}
+= årtchive di triaje -> {0}
+could not save the triage archive {0}: {1}
+= n' a nén polou schaper l' årtchive di triaje {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = SAETCHÎZ PO TOURNER

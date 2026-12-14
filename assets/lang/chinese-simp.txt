@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = 下载大小不对：{0} 字节，而非 {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = 下载与 GitHub 的校验和不符：sha256 {0}
+WHICH ONE IS MINE?
+= 哪个是我的？
+NOT SURE?
+= 不确定？
+identifying target
+= 正在识别目标
+QUESTION {0}
+= 问题 {0}
+{0} PLAYERS LEFT
+= 还剩 {0} 个播放器
+NOT SURE
+= 不确定
+YES
+= 是
+NO
+= 否
+Does it have a touchscreen?
+= 有触摸屏吗？
+the screen reacts to a finger
+= 屏幕会对手指有反应
+Is there a camera on the back?
+= 背面有摄像头吗？
+a small round lens
+= 一个小圆镜头
+Which USB port does it have?
+= 它是哪种 USB 接口？
+look at the end of the cable that goes in the player
+= 看插入播放器的那一端线头
+USB-C
+= USB-C
+small and oval: fits either way up
+= 小而椭圆：正反都能插
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= 扁平，两侧倾斜：只能一个方向
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= 更厚更老：只能一个方向
+How many keys are on its edges?
+= 边缘上有几个按键？
+count every key you can press on the sides, top and bottom
+= 数一数侧面、顶部和底部所有能按的键
+all on the right edge
+= 都在右边缘
+5 on the sides, plus power
+= 侧面 5 个，另加电源
+Are the front keys flat touch keys that don't click?
+= 正面按键是不会发出咔哒声的平面触摸键吗？
+printed on the glass: nothing moves when you press them
+= 印在玻璃上：按下时没有任何东西移动
+Is there an ON/OFF switch, rather than a power key?
+= 有 ON/OFF 开关而不是电源键吗？
+a switch stays where you push it
+= 开关会停在你拨到的位置
+Is there a power slide switch?
+= 有电源滑动开关吗？
+on the top or bottom edge, beside the ports
+= 在顶部或底部边缘，靠近接口
+Are there volume keys on the side?
+= 侧面有音量键吗？
+keys you press on an edge
+= 在边缘按的键
+Are there separate M and Back keys next to the round pad?
+= 圆形按键盘旁有单独的 M 键和返回键吗？
+two keys of their own, above the pad
+= 两个独立的键，在按键盘上方
+IDENTIFIED
+= 已识别
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox 可在 {0} 上运行：rockslop 可以安装。
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= 抱歉：{0} 暂时没有 Rockbox。请过些时候再来。
+Sorry: the {0}'s chip can't run Rockbox.
+= 抱歉：{0} 的芯片无法运行 Rockbox。
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= 还没人知道 {0} 里面是什么：rockslop 可以查明。
+checking the releases
+= 正在检查发行版
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop 无法检查发行版（离线？）：可能还没有它的构建。
+WRONG CHIP
+= 芯片不符
+CHIP UNKNOWN
+= 芯片未知
+CHECK YOURS
+= 核对你的机器
+Not sure? {0} shows photos of the {1} to compare with yours.
+= 不确定？{0} 会显示 {1} 的照片，供你对照。
+SEE PICTURES
+= 查看图片
+INSTALL ROCKBOX
+= 安装 ROCKBOX
+FIND OUT
+= 查明
+THAT'S NOT IT
+= 不是它
+YP3-A look-alike
+= 类似 YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= 塑料外壳，带防滑涂层
+USB-C port
+= USB-C 接口
+a round click wheel and a centre key, and no other keys
+= 圆形点击转盘和中心键，没有其他按键
+reset pinhole on the right edge
+= 右边缘有复位小孔
+speaker on the back
+= 背面有扬声器
+plastic case: pink, red, blue, green, black or white
+= 塑料外壳：粉、红、蓝、绿、黑或白色
+power slide switch on the bottom
+= 底部有电源滑动开关
+round pad marked M and VOL, with track and play symbols
+= 圆形按键盘标有 M 和 VOL，带曲目和播放符号
+microSD slot on the right edge
+= 右边缘有 microSD 卡槽
+no reset pinhole
+= 没有复位小孔
+aluminum case with plastic ends
+= 铝制外壳，两端为塑料
+micro-USB port
+= micro-USB 接口
+power slide switch on top
+= 顶部有电源滑动开关
+pad ring marked MENU and VOL, with track symbols
+= 按键盘环标有 MENU 和 VOL，带曲目符号
+microSD slot on top
+= 顶部有 microSD 卡槽
+no speaker grill on the back
+= 背面没有扬声器格栅
+aluminum case, just like the YP3-A
+= 铝制外壳，和 YP3-A 一样
+mini-USB port, not micro-USB
+= mini-USB 接口，不是 micro-USB
+star-shaped speaker grill on the back
+= 背面有星形扬声器格栅
+power slide switch, and a pad ring marked MENU and VOL
+= 电源滑动开关，以及标有 MENU 和 VOL 的按键盘环
+plastic case, often in two colours
+= 塑料外壳，常为双色
+a ring of keys: M, Back and the track keys, with play in the centre
+= 一圈按键：M、返回和曲目键，中间是播放
+volume up and down on the right edge
+= 右边缘有音量加减键
+on/off key on the bottom edge
+= 底部边缘有开/关键
+reset pinhole on the back
+= 背面有复位小孔
+hard white plastic case
+= 硬质白色塑料外壳
+M and Back keys beside the round pad
+= 圆形按键盘旁有 M 键和返回键
+the centre of the pad is the power key
+= 按键盘中心是电源键
+microSD slot on the left edge
+= 左边缘有 microSD 卡槽
+aluminum case
+= 铝制外壳
+flat touch keys on the glass: menu, back, a round pad and play
+= 玻璃上有平面触摸键：菜单、返回、圆形按键盘和播放
+power, Vol+ and Vol- on the edge
+= 边缘有电源、Vol+ 和 Vol-
+reset pinhole
+= 复位小孔
+flat touch keys on the glass
+= 玻璃上有平面触摸键
+2 keys on the side and an ON/OFF switch
+= 侧面 2 个键和一个 ON/OFF 开关
+2.8" touchscreen
+= 2.8 英寸触摸屏
+metal frame
+= 金属边框
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= 右边缘有电源、Vol+ 和 Vol-，另有复位小孔
+touchscreen
+= 触摸屏
+plastic case
+= 塑料外壳
+5 keys on the edges, plus power
+= 边缘 5 个键，另加电源
+a speaker
+= 扬声器
+2" touchscreen
+= 2 英寸触摸屏
+a camera on the back
+= 背面有摄像头
+metal frame; it comes with a case
+= 金属边框；附带保护套
+power on the left edge, Vol+ and Vol- on the right
+= 左边缘是电源，右边缘是 Vol+ 和 Vol-
+3 keys on the edge
+= 边缘 3 个键
+plastic case with a clip
+= 塑料外壳，带夹子
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= 像平时一样，开机后插入播放器。rockslop 会监视 USB 上是否出现之前没有的设备，而且只看不写：不会向它写入任何内容。
+waiting for a new USB device
+= 正在等待新的 USB 设备
+NOTHING NEW
+= 没有新设备
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 开机了吗？有些播放器只有在插线时按住某个键才会出现：再试一次，按住 M 或中心键。
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP 认识的芯片
+SAME CHIP
+= 同一芯片
+KNOWN CHIP
+= 已知芯片
+ACTIONS CHIP
+= ACTIONS 芯片
+UNKNOWN DEVICE
+= 未知设备
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= 这个播放器与 {0} 使用同一种芯片。我们还不支持它，但可以去学习。
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= 在下载模式下，诊断也会读取它的闪存：{0} 的步骤可能对它有效。
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= 这个播放器有 Actions 芯片，但不是 TS17 那种。我们还不支持它，但可以去学习。
+This player runs rockslop's Rockbox already: it's a {0}.
+= 这个播放器已在运行 rockslop 的 Rockbox：它是 {0}。
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop 不认识这个 USB 设备。请连同播放器的照片一起报告，我们来看看。
+TRIAGE IT
+= 诊断它
+REPORT IT
+= 报告它
+CONTINUE
+= 继续
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= 诊断会读取能读的内容，不写入任何东西，并保存一个文件，可附在错误报告里。
+TRIAGE SAVED
+= 诊断已保存
+TRIAGE FAILED
+= 诊断失败
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= 把这个文件附到新 issue，并附上正面、背面和每个边缘的照片。rockslop 已在你的浏览器中打开该 issue。
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= 把这个文件附到新 issue，并附上正面、背面和每个边缘的照片：点“打开 ISSUE”即可新建。
+sold as {0}
+= 销售名称：{0}
+{0} FAMILY
+= {0} 系列
+READY
+= 就绪
+COMING SOON
+= 即将推出
+DON'T KNOW WHICH ONE YOU HAVE?
+= 不知道你的是哪个？
+a few questions about how it looks
+= 几个关于外观的问题
+HOLD POWER + VOL-
+= 按住 POWER + VOL-
+HOLD VOL-
+= 按住 VOL-
+unplugged: the player must be off
+= 未接 USB：播放器必须关机
+keep holding {0} until it links
+= 一直按住 {0}，直到连上
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= 先关掉播放器，插线前按住 {0}，并一直按住。
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= 被中断了？什么都没丢：关机，按住 {0}，连接 USB，再刷写一次
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= 关机，按住 {0}，连接 USB
+OPEN THE ISSUE
+= 打开 ISSUE
+COPY PATH
+= 复制路径
+PATH COPIED
+= 路径已复制
+THIS IS A BAD IDEA
+= 这是个坏主意
+it probably won't work
+= 大概不会成功
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= 诊断它会读取播放器而不写入任何内容，用于错误报告：它自己的 Rockbox 就是这样做出来的。
+FLASH ANYWAY?
+= 仍要刷写？
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= 大概不会成功：在 rockslop 不认识的播放器上，Rockbox 可能根本无法启动。会先做备份，下载模式应该还能救回来。不如改为诊断它，就能做出它自己的 Rockbox。
+YES, FLASH IT
+= 是，刷写
+triage: {0} ({1})
+= 诊断：{0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= 没有为 rockslop 读取的芯片进入下载模式：归档里只有 USB 报告的内容
+reading the boot ROM, {0} KiB
+= 正在读取引导 ROM，{0} KiB
+triage archive -> {0}
+= 诊断归档 -> {0}
+could not save the triage archive {0}: {1}
+= 无法保存诊断归档 {0}：{1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = 拖动旋转

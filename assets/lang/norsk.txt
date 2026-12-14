@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = nedlastingen har feil størrelse: {0} byte, ikke {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = nedlastingen stemmer ikke med sjekksummen fra GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= HVILKEN ER MIN?
+NOT SURE?
+= USIKKER?
+identifying target
+= identifiserer mål
+QUESTION {0}
+= SPØRSMÅL {0}
+{0} PLAYERS LEFT
+= {0} SPILLERE IGJEN
+NOT SURE
+= VET IKKE
+YES
+= JA
+NO
+= NEI
+Does it have a touchscreen?
+= Har den berøringsskjerm?
+the screen reacts to a finger
+= skjermen reagerer på en finger
+Is there a camera on the back?
+= Er det et kamera på baksiden?
+a small round lens
+= en liten rund linse
+Which USB port does it have?
+= Hvilken USB-port har den?
+look at the end of the cable that goes in the player
+= se på enden av kabelen som går inn i spilleren
+USB-C
+= USB-C
+small and oval: fits either way up
+= liten og oval: passer begge veier
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= flat, med skrå sider: én vei opp
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= tykkere og eldre: én vei opp
+How many keys are on its edges?
+= Hvor mange taster er det på kantene?
+count every key you can press on the sides, top and bottom
+= tell alle tastene du kan trykke på sidene, oppe og nede
+all on the right edge
+= alle på høyre kant
+5 on the sides, plus power
+= 5 på sidene, pluss strøm
+Are the front keys flat touch keys that don't click?
+= Er tastene foran flate berøringstaster som ikke klikker?
+printed on the glass: nothing moves when you press them
+= trykt på glasset: ingenting beveger seg når du trykker
+Is there an ON/OFF switch, rather than a power key?
+= Er det en ON/OFF-bryter i stedet for en strømtast?
+a switch stays where you push it
+= en bryter blir stående der du skyver den
+Is there a power slide switch?
+= Er det en strømbryter som skyves?
+on the top or bottom edge, beside the ports
+= på over- eller undersiden, ved portene
+Are there volume keys on the side?
+= Er det volumtaster på siden?
+keys you press on an edge
+= taster du trykker på en kant
+Are there separate M and Back keys next to the round pad?
+= Er det egne M- og Back-taster ved den runde knappen?
+two keys of their own, above the pad
+= to egne taster, over knappen
+IDENTIFIED
+= IDENTIFISERT
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox kjører på {0}: rockslop kan installere det.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Beklager: det finnes ikke Rockbox for {0} ennå. Kom snart tilbake.
+Sorry: the {0}'s chip can't run Rockbox.
+= Beklager: brikken i {0} kan ikke kjøre Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Ingen vet hva som er inni {0} ennå: rockslop kan finne det ut.
+checking the releases
+= sjekker utgivelsene
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop kunne ikke sjekke utgivelsene (frakoblet?): det finnes kanskje ikke noen bygg ennå.
+WRONG CHIP
+= FEIL BRIKKE
+CHIP UNKNOWN
+= UKJENT BRIKKE
+CHECK YOURS
+= SJEKK DIN
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Usikker? {0} viser bilder av {1} du kan sammenligne med din.
+SEE PICTURES
+= SE BILDER
+INSTALL ROCKBOX
+= INSTALLER ROCKBOX
+FIND OUT
+= FINN UT
+THAT'S NOT IT
+= DET ER IKKE DEN
+YP3-A look-alike
+= YP3-A-look-alike
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastkabinett med slitesterkt belegg
+USB-C port
+= USB-C-port
+a round click wheel and a centre key, and no other keys
+= et rundt klikkhjul og en midttast, og ingen andre taster
+reset pinhole on the right edge
+= resethull på høyre kant
+speaker on the back
+= høyttaler på baksiden
+plastic case: pink, red, blue, green, black or white
+= plastkabinett: rosa, rød, blå, grønn, svart eller hvit
+power slide switch on the bottom
+= strømbryter som skyves, på undersiden
+round pad marked M and VOL, with track and play symbols
+= rund knapp merket M og VOL, med spor- og avspillingssymboler
+microSD slot on the right edge
+= microSD-spor på høyre kant
+no reset pinhole
+= ikke noe resethull
+aluminum case with plastic ends
+= aluminiumskabinett med plastender
+micro-USB port
+= micro-USB-port
+power slide switch on top
+= strømbryter som skyves, på oversiden
+pad ring marked MENU and VOL, with track symbols
+= knappering merket MENU og VOL, med sporsymboler
+microSD slot on top
+= microSD-spor på oversiden
+no speaker grill on the back
+= ikke noe høyttalergitter på baksiden
+aluminum case, just like the YP3-A
+= aluminiumskabinett, akkurat som YP3-A
+mini-USB port, not micro-USB
+= mini-USB-port, ikke micro-USB
+star-shaped speaker grill on the back
+= stjerneformet høyttalergitter på baksiden
+power slide switch, and a pad ring marked MENU and VOL
+= strømbryter som skyves, og en knappering merket MENU og VOL
+plastic case, often in two colours
+= plastkabinett, ofte i to farger
+a ring of keys: M, Back and the track keys, with play in the centre
+= en ring av taster: M, Back og sportastene, med avspilling i midten
+volume up and down on the right edge
+= volum opp og ned på høyre kant
+on/off key on the bottom edge
+= av/på-tast på undersiden
+reset pinhole on the back
+= resethull på baksiden
+hard white plastic case
+= hardt hvitt plastkabinett
+M and Back keys beside the round pad
+= M- og Back-taster ved den runde knappen
+the centre of the pad is the power key
+= midten av knappen er strømtasten
+microSD slot on the left edge
+= microSD-spor på venstre kant
+aluminum case
+= aluminiumskabinett
+flat touch keys on the glass: menu, back, a round pad and play
+= flate berøringstaster på glasset: meny, tilbake, en rund knapp og avspilling
+power, Vol+ and Vol- on the edge
+= strøm, Vol+ og Vol- på kanten
+reset pinhole
+= resethull
+flat touch keys on the glass
+= flate berøringstaster på glasset
+2 keys on the side and an ON/OFF switch
+= 2 taster på siden og en ON/OFF-bryter
+2.8" touchscreen
+= 2,8" berøringsskjerm
+metal frame
+= metallramme
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= strøm, Vol+ og Vol- på høyre kant, med et resethull
+touchscreen
+= berøringsskjerm
+plastic case
+= plastkabinett
+5 keys on the edges, plus power
+= 5 taster på kantene, pluss strøm
+a speaker
+= en høyttaler
+2" touchscreen
+= 2" berøringsskjerm
+a camera on the back
+= et kamera på baksiden
+metal frame; it comes with a case
+= metallramme; leveres med etui
+power on the left edge, Vol+ and Vol- on the right
+= strøm på venstre kant, Vol+ og Vol- på høyre
+3 keys on the edge
+= 3 taster på kanten
+plastic case with a clip
+= plastkabinett med klips
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Koble til spilleren påslått, som du vanligvis gjør. rockslop følger med på USB etter en enhet som ikke var der før, og ser bare: ingenting skrives til den.
+waiting for a new USB device
+= venter på en ny USB-enhet
+NOTHING NEW
+= INGENTING NYTT
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Er den påslått? Noen spillere dukker bare opp mens en tast holdes inne når kabelen settes i: prøv igjen mens du holder M eller midttasten.
+THE CHIPS ROCKSLOP KNOWS
+= BRIKKENE ROCKSLOP KJENNER
+SAME CHIP
+= SAMME BRIKKE
+KNOWN CHIP
+= KJENT BRIKKE
+ACTIONS CHIP
+= ACTIONS-BRIKKE
+UNKNOWN DEVICE
+= UKJENT ENHET
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Denne spilleren bruker samme brikke som {0}. Vi støtter den ikke ennå, men vi kan lære den.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= I nedlastingsmodus leser triage også flashen: trinnene for {0} kan fungere.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Denne spilleren har en Actions-brikke, men ikke den i TS17. Vi støtter den ikke ennå, men vi kan lære den.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Denne spilleren kjører allerede rockslops Rockbox: det er en {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop kjenner ikke igjen denne USB-enheten. Rapporter den, med bilder av spilleren, så tar vi en titt.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= RAPPORTER
+CONTINUE
+= FORTSETT
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage leser det den kan, skriver ingenting og lagrer en fil du kan legge ved en feilrapport.
+TRIAGE SAVED
+= TRIAGE LAGRET
+TRIAGE FAILED
+= TRIAGE FEILET
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Legg ved denne filen i den nye saken, med bilder av forsiden, baksiden og hver kant. rockslop åpnet saken i nettleseren din.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Legg ved denne filen i en ny sak, med bilder av forsiden, baksiden og hver kant: ÅPNE SAKEN starter en.
+sold as {0}
+= solgt som {0}
+{0} FAMILY
+= {0}-FAMILIEN
+READY
+= KLAR
+COMING SOON
+= SNART
+DON'T KNOW WHICH ONE YOU HAVE?
+= VET DU IKKE HVILKEN DU HAR?
+a few questions about how it looks
+= noen spørsmål om hvordan den ser ut
+HOLD POWER + VOL-
+= HOLD POWER + VOL-
+HOLD VOL-
+= HOLD VOL-
+unplugged: the player must be off
+= frakoblet: spilleren må være av
+keep holding {0} until it links
+= fortsett å holde {0} til den kobler seg til
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Slå spilleren av først, hold så {0} før kabelen settes i, og fortsett å holde.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Avbrutt? Ingenting går tapt: slå den av, hold {0}, koble til USB og flash på nytt
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= SLÅ AV, HOLD {0}, KOBLE TIL USB
+OPEN THE ISSUE
+= ÅPNE SAKEN
+COPY PATH
+= KOPIER STI
+PATH COPIED
+= STI KOPIERT
+THIS IS A BAD IDEA
+= DETTE ER EN DÅRLIG IDÉ
+it probably won't work
+= det virker nok ikke
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE leser spilleren uten å skrive noe, til en feilrapport: slik lages dens egen Rockbox.
+FLASH ANYWAY?
+= FLASHE LIKEVEL?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Det virker nok ikke: Rockbox starter kanskje ikke engang på en spiller rockslop ikke kjenner. Sikkerhetskopien tas først, og nedlastingsmodus skal kunne bringe den tilbake. Gjør heller TRIAGE, så kan dens egen Rockbox lages.
+YES, FLASH IT
+= JA, FLASH DEN
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ikke i nedlastingsmodus for en brikke rockslop leser: arkivet inneholder det USB forteller
+reading the boot ROM, {0} KiB
+= leser boot-ROM, {0} KiB
+triage archive -> {0}
+= triagearkiv -> {0}
+could not save the triage archive {0}: {1}
+= kunne ikke lagre triagearkivet {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = DRA FOR Å ROTERE

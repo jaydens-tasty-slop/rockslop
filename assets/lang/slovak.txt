@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = stiahnutý súbor má zlú veľkosť: {0} bajtov, nie {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = stiahnutý súbor nesedí s kontrolným súčtom, ktorý uvádza GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= KTORÝ JE MÔJ?
+NOT SURE?
+= NEISTÝ?
+identifying target
+= určujem cieľ
+QUESTION {0}
+= OTÁZKA {0}
+{0} PLAYERS LEFT
+= ZOSTÁVA {0} PREHRÁVAČOV
+NOT SURE
+= NEVIEM
+YES
+= ÁNO
+NO
+= NIE
+Does it have a touchscreen?
+= Má dotykovú obrazovku?
+the screen reacts to a finger
+= obrazovka reaguje na prst
+Is there a camera on the back?
+= Je vzadu kamera?
+a small round lens
+= malá okrúhla šošovka
+Which USB port does it have?
+= Aký USB port má?
+look at the end of the cable that goes in the player
+= pozri sa na koniec kábla, ktorý ide do prehrávača
+USB-C
+= USB-C
+small and oval: fits either way up
+= malý a oválny: pasuje oboma smermi
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plochý so skosenými stranami: len jedným smerom
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= hrubší a starší: len jedným smerom
+How many keys are on its edges?
+= Koľko tlačidiel má na okrajoch?
+count every key you can press on the sides, top and bottom
+= spočítaj všetky tlačidlá po stranách, hore aj dole
+all on the right edge
+= všetky na pravom okraji
+5 on the sides, plus power
+= 5 po stranách plus napájanie
+Are the front keys flat touch keys that don't click?
+= Sú predné tlačidlá ploché dotykové, bez cvaknutia?
+printed on the glass: nothing moves when you press them
+= natlačené na skle: pri stlačení sa nič nehýbe
+Is there an ON/OFF switch, rather than a power key?
+= Je tam prepínač ON/OFF namiesto tlačidla napájania?
+a switch stays where you push it
+= prepínač ostane tam, kam ho posunieš
+Is there a power slide switch?
+= Je tam posuvný vypínač?
+on the top or bottom edge, beside the ports
+= na hornom alebo dolnom okraji, vedľa portov
+Are there volume keys on the side?
+= Sú na boku tlačidlá hlasitosti?
+keys you press on an edge
+= tlačidlá, ktoré stláčaš na okraji
+Are there separate M and Back keys next to the round pad?
+= Sú vedľa okrúhleho ovládača samostatné tlačidlá M a Späť?
+two keys of their own, above the pad
+= dve vlastné tlačidlá nad ovládačom
+IDENTIFIED
+= ROZPOZNANÉ
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox beží na {0}: rockslop ho vie nainštalovať.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Ľutujem: pre {0} zatiaľ nie je Rockbox. Príď čoskoro.
+Sorry: the {0}'s chip can't run Rockbox.
+= Ľutujem: čip {0} nevie spustiť Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Nikto zatiaľ nevie, čo je vnútri {0}: rockslop to zistí.
+checking the releases
+= kontrolujem vydania
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop nemohol skontrolovať vydania (offline?): zatiaľ tam nemusí byť zostavenie.
+WRONG CHIP
+= ZLÝ ČIP
+CHIP UNKNOWN
+= ČIP NEZNÁMY
+CHECK YOURS
+= SKONTROLUJ SVOJ
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Nie si si istý? {0} ukáže fotky {1} na porovnanie s tvojím.
+SEE PICTURES
+= VIDIEŤ FOTKY
+INSTALL ROCKBOX
+= INŠTALOVAŤ ROCKBOX
+FIND OUT
+= ZISTIŤ
+THAT'S NOT IT
+= TO NIE JE ON
+YP3-A look-alike
+= podobný YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastové puzdro s protišmykovým povrchom
+USB-C port
+= port USB-C
+a round click wheel and a centre key, and no other keys
+= okrúhle klikacie koliesko a stredné tlačidlo, žiadne iné
+reset pinhole on the right edge
+= otvor na reset na pravom okraji
+speaker on the back
+= reproduktor vzadu
+plastic case: pink, red, blue, green, black or white
+= plastové puzdro: ružové, červené, modré, zelené, čierne alebo biele
+power slide switch on the bottom
+= posuvný vypínač dole
+round pad marked M and VOL, with track and play symbols
+= okrúhly ovládač s M a VOL, so symbolmi skladieb a prehrávania
+microSD slot on the right edge
+= slot microSD na pravom okraji
+no reset pinhole
+= bez otvoru na reset
+aluminum case with plastic ends
+= hliníkové puzdro s plastovými koncami
+micro-USB port
+= port micro-USB
+power slide switch on top
+= posuvný vypínač hore
+pad ring marked MENU and VOL, with track symbols
+= prstenec s MENU a VOL, so symbolmi skladieb
+microSD slot on top
+= slot microSD hore
+no speaker grill on the back
+= bez mriežky reproduktora vzadu
+aluminum case, just like the YP3-A
+= hliníkové puzdro, presne ako YP3-A
+mini-USB port, not micro-USB
+= port mini-USB, nie micro-USB
+star-shaped speaker grill on the back
+= hviezdicová mriežka reproduktora vzadu
+power slide switch, and a pad ring marked MENU and VOL
+= posuvný vypínač a prstenec s MENU a VOL
+plastic case, often in two colours
+= plastové puzdro, často dvojfarebné
+a ring of keys: M, Back and the track keys, with play in the centre
+= prstenec tlačidiel: M, Späť a skladby, v strede prehrávanie
+volume up and down on the right edge
+= hlasitosť hore a dole na pravom okraji
+on/off key on the bottom edge
+= tlačidlo zap/vyp na dolnom okraji
+reset pinhole on the back
+= otvor na reset vzadu
+hard white plastic case
+= tvrdé biele plastové puzdro
+M and Back keys beside the round pad
+= tlačidlá M a Späť vedľa okrúhleho ovládača
+the centre of the pad is the power key
+= stred ovládača je tlačidlo napájania
+microSD slot on the left edge
+= slot microSD na ľavom okraji
+aluminum case
+= hliníkové puzdro
+flat touch keys on the glass: menu, back, a round pad and play
+= ploché dotykové tlačidlá na skle: menu, späť, okrúhly ovládač a prehrávanie
+power, Vol+ and Vol- on the edge
+= napájanie, Vol+ a Vol- na okraji
+reset pinhole
+= otvor na reset
+flat touch keys on the glass
+= ploché dotykové tlačidlá na skle
+2 keys on the side and an ON/OFF switch
+= 2 tlačidlá na boku a prepínač ON/OFF
+2.8" touchscreen
+= 2,8" dotyková obrazovka
+metal frame
+= kovový rám
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= napájanie, Vol+ a Vol- na pravom okraji, s otvorom na reset
+touchscreen
+= dotyková obrazovka
+plastic case
+= plastové puzdro
+5 keys on the edges, plus power
+= 5 tlačidiel na okrajoch plus napájanie
+a speaker
+= reproduktor
+2" touchscreen
+= 2" dotyková obrazovka
+a camera on the back
+= kamera vzadu
+metal frame; it comes with a case
+= kovový rám; v balení je puzdro
+power on the left edge, Vol+ and Vol- on the right
+= napájanie na ľavom okraji, Vol+ a Vol- na pravom
+3 keys on the edge
+= 3 tlačidlá na okraji
+plastic case with a clip
+= plastové puzdro s klipsou
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Zapojte prehrávač zapnutý, ako obvykle. rockslop sleduje USB, či sa neobjaví nové zariadenie, a len sa pozerá: nič sa doň nezapisuje.
+waiting for a new USB device
+= čakám na nové zariadenie USB
+NOTHING NEW
+= NIČ NOVÉ
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Je zapnutý? Niektoré prehrávače sa ukážu, len ak držíš tlačidlo pri zapájaní kábla: skús znova s M alebo stredným tlačidlom.
+THE CHIPS ROCKSLOP KNOWS
+= ČIPY, KTORÉ ROCKSLOP ZNÁ
+SAME CHIP
+= ROVNAKÝ ČIP
+KNOWN CHIP
+= ZNÁMY ČIP
+ACTIONS CHIP
+= ČIP ACTIONS
+UNKNOWN DEVICE
+= NEZNÁME ZARIADENIE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Tento prehrávač má rovnaký čip ako {0}. Zatiaľ ho nepodporujeme, ale môžeme sa ho naučiť.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= V režime sťahovania triáž číta aj jeho flash: postup pre {0} môže fungovať.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Tento prehrávač má čip Actions, ale nie ako TS17. Zatiaľ ho nepodporujeme, ale môžeme sa ho naučiť.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Tento prehrávač už beží s Rockbox od rockslop: je to {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop nepozná toto zariadenie USB. Nahlás ho s fotkami prehrávača a pozrieme sa na to.
+TRIAGE IT
+= TRIÁŽ
+REPORT IT
+= NAHLÁSIŤ
+CONTINUE
+= POKRAČOVAŤ
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triáž prečíta, čo vie, nič nezapíše a uloží súbor na priloženie k hláseniu chyby.
+TRIAGE SAVED
+= TRIÁŽ ULOŽENÁ
+TRIAGE FAILED
+= TRIÁŽ ZLYHALA
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Prilož tento súbor k novému hláseniu s fotkami spredu, zozadu a všetkých okrajov. rockslop otvoril hlásenie v prehliadači.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Prilož tento súbor k novému hláseniu s fotkami spredu, zozadu a všetkých okrajov: OTVORIŤ HLÁSENIE ho začne.
+sold as {0}
+= predávaný ako {0}
+{0} FAMILY
+= RODINA {0}
+READY
+= PRIPRAVENÝ
+COMING SOON
+= ČOSKORO
+DON'T KNOW WHICH ONE YOU HAVE?
+= NEVIEŠ, KTORÝ MÁŠ?
+a few questions about how it looks
+= pár otázok o jeho vzhľade
+HOLD POWER + VOL-
+= DRŽ POWER + VOL-
+HOLD VOL-
+= DRŽ VOL-
+unplugged: the player must be off
+= odpojený: prehrávač musí byť vypnutý
+keep holding {0} until it links
+= drž {0}, kým sa nepripojí
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Najprv prehrávač vypni, potom drž {0} pred zapojením kábla a drž ďalej.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Prerušené? Nič sa nestratilo: vypni ho, drž {0}, pripoj USB a flashuj znova
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= VYPNI, DRŽ {0}, PRIPOJ USB
+OPEN THE ISSUE
+= OTVORIŤ HLÁSENIE
+COPY PATH
+= KOPÍROVAŤ CESTU
+PATH COPIED
+= CESTA SKOPÍROVANÁ
+THIS IS A BAD IDEA
+= TOTO JE ZLÝ NÁPAD
+it probably won't work
+= asi nebude fungovať
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIÁŽ prečíta prehrávač bez zápisu, pre hlásenie chyby: tak vzniká jeho vlastný Rockbox.
+FLASH ANYWAY?
+= FLASHOVAŤ NAPRIEK TOMU?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Asi to nebude fungovať: Rockbox sa na prehrávači, ktorý rockslop nepozná, nemusí ani spustiť. Záloha sa urobí najprv a režim sťahovania ho má vrátiť. Radšej TRIÁŽ a môže vzniknúť jeho vlastný Rockbox.
+YES, FLASH IT
+= ÁNO, FLASHOVAŤ
+triage: {0} ({1})
+= triáž: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= nie v režime sťahovania pre čip, ktorý rockslop číta: archív obsahuje, čo USB povie
+reading the boot ROM, {0} KiB
+= čítam boot ROM, {0} KiB
+triage archive -> {0}
+= archív triáže -> {0}
+could not save the triage archive {0}: {1}
+= nepodarilo sa uložiť archív triáže {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ŤAHAJ A OTÁČAJ

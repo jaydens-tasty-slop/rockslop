@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = niðurhalið er af rangri stærð: {0} bæti, ekki {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = niðurhalið passar ekki við tékksummu GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= HVER ER MINN?
+NOT SURE?
+= VEIST EKKI?
+identifying target
+= þekki tækið
+QUESTION {0}
+= SPURNING {0}
+{0} PLAYERS LEFT
+= {0} SPILARAR EFTIR
+NOT SURE
+= VEIT EKKI
+YES
+= JÁ
+NO
+= NEI
+Does it have a touchscreen?
+= Er hann með snertiskjá?
+the screen reacts to a finger
+= skjárinn bregst við fingri
+Is there a camera on the back?
+= Er myndavél á bakinu?
+a small round lens
+= lítil kringlótt linsa
+Which USB port does it have?
+= Hvaða USB tengi er á honum?
+look at the end of the cable that goes in the player
+= skoðaðu endann á snúrunni sem fer í spilarann
+USB-C
+= USB-C
+small and oval: fits either way up
+= lítið og sporöskjulaga: passar báðum megin
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= flatt með hallandi hliðum: bara einn veg
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= þykkara og eldra: bara einn veg
+How many keys are on its edges?
+= Hvað eru margir takkar á köntunum?
+count every key you can press on the sides, top and bottom
+= teldu alla takka á hliðum, efst og neðst
+all on the right edge
+= allir á hægri kanti
+5 on the sides, plus power
+= 5 á hliðum, auk rofa
+Are the front keys flat touch keys that don't click?
+= Eru fremri takkarnir flatir snertitakkar sem smella ekki?
+printed on the glass: nothing moves when you press them
+= prentaðir á glerið: ekkert hreyfist þegar ýtt er
+Is there an ON/OFF switch, rather than a power key?
+= Er ON/OFF rofi frekar en aflrofi?
+a switch stays where you push it
+= rofi helst þar sem honum er ýtt
+Is there a power slide switch?
+= Er rennirofi fyrir afl?
+on the top or bottom edge, beside the ports
+= á efri eða neðri kanti, við tengin
+Are there volume keys on the side?
+= Eru hljóðstyrkstakkar á hliðinni?
+keys you press on an edge
+= takkar sem ýtt er á á kanti
+Are there separate M and Back keys next to the round pad?
+= Eru sérstakir M og Back takkar við kringlótta flötinn?
+two keys of their own, above the pad
+= tveir eigin takkar, fyrir ofan flötinn
+IDENTIFIED
+= AUÐKENNT
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox keyrir á {0}: rockslop getur sett það upp.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Því miður: ekkert Rockbox er til fyrir {0} enn. Komdu fljótt aftur.
+Sorry: the {0}'s chip can't run Rockbox.
+= Því miður: kubburinn í {0} getur ekki keyrt Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Enginn veit enn hvað er inni í {0}: rockslop getur komist að því.
+checking the releases
+= athuga útgáfur
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop gat ekki athugað útgáfur (ótengdur?): kannski er engin útgáfa til enn.
+WRONG CHIP
+= RANGUR KUBBUR
+CHIP UNKNOWN
+= ÓÞEKKTUR KUBBUR
+CHECK YOURS
+= ATHUGAÐU ÞINN
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Ekki viss? {0} sýnir myndir af {1} til að bera saman við þinn.
+SEE PICTURES
+= SJÁ MYNDIR
+INSTALL ROCKBOX
+= SETJA UPP ROCKBOX
+FIND OUT
+= FINNA ÚT
+THAT'S NOT IT
+= ÞETTA ER EKKI HANN
+YP3-A look-alike
+= líkur YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plasthulstur með gripáferð
+USB-C port
+= USB-C tengi
+a round click wheel and a centre key, and no other keys
+= kringlótt skruntól og miðjutakki, engir aðrir takkar
+reset pinhole on the right edge
+= endurræsingargat á hægri kanti
+speaker on the back
+= hátalari á bakinu
+plastic case: pink, red, blue, green, black or white
+= plasthulstur: bleikt, rautt, blátt, grænt, svart eða hvítt
+power slide switch on the bottom
+= rennirofi fyrir afl neðst
+round pad marked M and VOL, with track and play symbols
+= kringlóttur flötur merktur M og VOL, með lag- og spilunartáknum
+microSD slot on the right edge
+= microSD rauf á hægri kanti
+no reset pinhole
+= ekkert endurræsingargat
+aluminum case with plastic ends
+= álhulstur með plastendum
+micro-USB port
+= micro-USB tengi
+power slide switch on top
+= rennirofi fyrir afl efst
+pad ring marked MENU and VOL, with track symbols
+= hringur merktur MENU og VOL, með lagatáknum
+microSD slot on top
+= microSD rauf efst
+no speaker grill on the back
+= ekkert hátalaragrill á bakinu
+aluminum case, just like the YP3-A
+= álhulstur, eins og YP3-A
+mini-USB port, not micro-USB
+= mini-USB tengi, ekki micro-USB
+star-shaped speaker grill on the back
+= stjörnulaga hátalaragrill á bakinu
+power slide switch, and a pad ring marked MENU and VOL
+= rennirofi fyrir afl og hringur merktur MENU og VOL
+plastic case, often in two colours
+= plasthulstur, oft tvílitt
+a ring of keys: M, Back and the track keys, with play in the centre
+= hringur af tökkum: M, Back og lagatakkar, spilun í miðju
+volume up and down on the right edge
+= hljóðstyrkur upp og niður á hægri kanti
+on/off key on the bottom edge
+= on/off takki á neðri kanti
+reset pinhole on the back
+= endurræsingargat á bakinu
+hard white plastic case
+= hart hvítt plasthulstur
+M and Back keys beside the round pad
+= M og Back takkar við kringlótta flötinn
+the centre of the pad is the power key
+= miðja flatarins er aflhnappurinn
+microSD slot on the left edge
+= microSD rauf á vinstri kanti
+aluminum case
+= álhulstur
+flat touch keys on the glass: menu, back, a round pad and play
+= flatir snertitakkar á glerinu: valmynd, til baka, kringlóttur flötur og spila
+power, Vol+ and Vol- on the edge
+= afl, Vol+ og Vol- á kantinum
+reset pinhole
+= endurræsingargat
+flat touch keys on the glass
+= flatir snertitakkar á glerinu
+2 keys on the side and an ON/OFF switch
+= 2 takkar á hliðinni og ON/OFF rofi
+2.8" touchscreen
+= 2,8" snertiskjár
+metal frame
+= málmrammi
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= afl, Vol+ og Vol- á hægri kanti, með endurræsingargati
+touchscreen
+= snertiskjár
+plastic case
+= plasthulstur
+5 keys on the edges, plus power
+= 5 takkar á köntunum, auk afls
+a speaker
+= hátalari
+2" touchscreen
+= 2" snertiskjár
+a camera on the back
+= myndavél á bakinu
+metal frame; it comes with a case
+= málmrammi; fylgir hulstur
+power on the left edge, Vol+ and Vol- on the right
+= afl á vinstri kanti, Vol+ og Vol- á hægri
+3 keys on the edge
+= 3 takkar á kantinum
+plastic case with a clip
+= plasthulstur með klemmu
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Tengdu spilarann, kveiktan, eins og venjulega. rockslop fylgist með USB eftir tæki sem var ekki áður og horfir bara: engu er skrifað á það.
+waiting for a new USB device
+= bíð eftir nýju USB tæki
+NOTHING NEW
+= EKKERT NÝTT
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Er kveikt á honum? Sumir spilarar sjást bara ef takka er haldið þegar snúran fer í: reyndu aftur og haltu M eða miðjutakkanum.
+THE CHIPS ROCKSLOP KNOWS
+= KUBBAR SEM ROCKSLOP ÞEKKIR
+SAME CHIP
+= SAMI KUBBUR
+KNOWN CHIP
+= ÞEKKTUR KUBBUR
+ACTIONS CHIP
+= ACTIONS KUBBUR
+UNKNOWN DEVICE
+= ÓÞEKKT TÆKI
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Þessi spilari notar sama kubb og {0}. Við styðjum hann ekki enn, en getum lært hann.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Í niðurhalshami les triage líka flash hans: skref {0} gætu virkað á honum.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Þessi spilari er með Actions kubb, en ekki þann í TS17. Við styðjum hann ekki enn, en getum lært hann.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Þessi spilari keyrir þegar Rockbox frá rockslop: þetta er {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop þekkir ekki þetta USB tæki. Tilkynntu það, með myndum af spilaranum, og við skoðum það.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= TILKYNNA
+CONTINUE
+= ÁFRAM
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage les það sem hægt er, skrifar ekkert og vistar skrá til að hengja við villutilkynningu.
+TRIAGE SAVED
+= TRIAGE VISTAÐ
+TRIAGE FAILED
+= TRIAGE MISTÓKST
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti. rockslop opnaði tilkynninguna í vafranum.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti: OPNA TILKYNNINGU býr til eina.
+sold as {0}
+= seldur sem {0}
+{0} FAMILY
+= {0} FJÖLSKYLDAN
+READY
+= TILBÚINN
+COMING SOON
+= BRÁTT
+DON'T KNOW WHICH ONE YOU HAVE?
+= VEIST EKKI HVAÐA ÞÚ ERT MEÐ?
+a few questions about how it looks
+= nokkrar spurningar um útlitið
+HOLD POWER + VOL-
+= HALDA POWER + VOL-
+HOLD VOL-
+= HALDA VOL-
+unplugged: the player must be off
+= úr sambandi: spilarinn verður að vera slökktur
+keep holding {0} until it links
+= haltu {0} þar til hann tengist
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Slökktu fyrst á spilaranum, haltu svo {0} áður en snúran fer í, og haltu áfram.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Truflað? Ekkert tapast: slökktu, haltu {0}, tengdu USB og flashaðu aftur
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= SLÖKKTU, HALDTU {0}, TENGDU USB
+OPEN THE ISSUE
+= OPNA TILKYNNINGU
+COPY PATH
+= AFRITA SLÓÐ
+PATH COPIED
+= SLÓÐ AFRITUÐ
+THIS IS A BAD IDEA
+= ÞETTA ER SLÆM HUGMYND
+it probably won't work
+= virkar líklega ekki
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE les spilarann án þess að skrifa neitt, fyrir villutilkynningu: þannig verður hans eigið Rockbox til.
+FLASH ANYWAY?
+= FLASHA SAMT?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Þetta virkar líklega ekki: Rockbox gæti jafnvel ekki ræst á spilara sem rockslop þekkir ekki. Öryggisafrit er tekið fyrst, og niðurhalsham ætti samt að endurheimta hann. Gerðu frekar TRIAGE, þá má búa til hans eigið Rockbox.
+YES, FLASH IT
+= JÁ, FLASHA
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ekki í niðurhalshami fyrir kubb sem rockslop les: safnið geymir það sem USB segir
+reading the boot ROM, {0} KiB
+= les ræsi-ROM, {0} KiB
+triage archive -> {0}
+= triage safn -> {0}
+could not save the triage archive {0}: {1}
+= gat ekki vistað triage safnið {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = DRAGÐU TIL AÐ SNÚA

@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = le téléchargement n'a pas la bonne taille : {0} octets, pas {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = le téléchargement ne correspond pas au checksum de GitHub : sha256 {0}
+WHICH ONE IS MINE?
+= LEQUEL EST LE MIEN ?
+NOT SURE?
+= PAS SÛR ?
+identifying target
+= identification de la cible
+QUESTION {0}
+= QUESTION {0}
+{0} PLAYERS LEFT
+= {0} LECTEURS RESTANTS
+NOT SURE
+= PAS SÛR
+YES
+= OUI
+NO
+= NON
+Does it have a touchscreen?
+= A-t-il un écran tactile ?
+the screen reacts to a finger
+= l'écran réagit au doigt
+Is there a camera on the back?
+= Y a-t-il une caméra au dos ?
+a small round lens
+= un petit objectif rond
+Which USB port does it have?
+= Quel port USB a-t-il ?
+look at the end of the cable that goes in the player
+= regardez le bout du câble qui entre dans le lecteur
+USB-C
+= USB-C
+small and oval: fits either way up
+= petit et ovale : va dans les deux sens
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plat, côtés inclinés : un seul sens
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= plus épais et ancien : un seul sens
+How many keys are on its edges?
+= Combien de touches sur ses tranches ?
+count every key you can press on the sides, top and bottom
+= comptez chaque touche sur les côtés, le haut et le bas
+all on the right edge
+= toutes sur la tranche droite
+5 on the sides, plus power
+= 5 sur les côtés, plus marche
+Are the front keys flat touch keys that don't click?
+= Les touches de face sont-elles tactiles, plates, sans clic ?
+printed on the glass: nothing moves when you press them
+= imprimées sur la vitre : rien ne bouge quand on appuie
+Is there an ON/OFF switch, rather than a power key?
+= Y a-t-il un interrupteur ON/OFF plutôt qu'une touche marche ?
+a switch stays where you push it
+= un interrupteur reste où on le pousse
+Is there a power slide switch?
+= Y a-t-il un interrupteur coulissant d'alimentation ?
+on the top or bottom edge, beside the ports
+= sur la tranche du haut ou du bas, près des ports
+Are there volume keys on the side?
+= Y a-t-il des touches de volume sur le côté ?
+keys you press on an edge
+= des touches sur une tranche
+Are there separate M and Back keys next to the round pad?
+= Y a-t-il des touches M et Retour distinctes près du pavé rond ?
+two keys of their own, above the pad
+= deux touches à part, au-dessus du pavé
+IDENTIFIED
+= IDENTIFIÉ
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox fonctionne sur le {0} : rockslop peut l'installer.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Désolé : pas encore de Rockbox pour le {0}. Revenez bientôt.
+Sorry: the {0}'s chip can't run Rockbox.
+= Désolé : la puce du {0} ne peut pas faire tourner Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Personne ne sait encore ce qu'il y a dans le {0} : rockslop peut le découvrir.
+checking the releases
+= vérification des versions
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop n'a pas pu vérifier les versions (hors ligne ?) : il n'y a peut-être pas encore de build.
+WRONG CHIP
+= MAUVAISE PUCE
+CHIP UNKNOWN
+= PUCE INCONNUE
+CHECK YOURS
+= VÉRIFIEZ LE VÔTRE
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Pas sûr ? {0} montre des photos du {1} à comparer avec le vôtre.
+SEE PICTURES
+= VOIR LES PHOTOS
+INSTALL ROCKBOX
+= INSTALLER ROCKBOX
+FIND OUT
+= DÉCOUVRIR
+THAT'S NOT IT
+= CE N'EST PAS ÇA
+YP3-A look-alike
+= sosie du YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= boîtier plastique avec revêtement antidérapant
+USB-C port
+= port USB-C
+a round click wheel and a centre key, and no other keys
+= une molette ronde et une touche centrale, aucune autre touche
+reset pinhole on the right edge
+= trou de reset sur la tranche droite
+speaker on the back
+= haut-parleur au dos
+plastic case: pink, red, blue, green, black or white
+= boîtier plastique : rose, rouge, bleu, vert, noir ou blanc
+power slide switch on the bottom
+= interrupteur coulissant en bas
+round pad marked M and VOL, with track and play symbols
+= pavé rond marqué M et VOL, avec symboles piste et lecture
+microSD slot on the right edge
+= fente microSD sur la tranche droite
+no reset pinhole
+= pas de trou de reset
+aluminum case with plastic ends
+= boîtier aluminium avec embouts plastique
+micro-USB port
+= port micro-USB
+power slide switch on top
+= interrupteur coulissant en haut
+pad ring marked MENU and VOL, with track symbols
+= anneau marqué MENU et VOL, avec symboles piste
+microSD slot on top
+= fente microSD en haut
+no speaker grill on the back
+= pas de grille de haut-parleur au dos
+aluminum case, just like the YP3-A
+= boîtier aluminium, comme le YP3-A
+mini-USB port, not micro-USB
+= port mini-USB, pas micro-USB
+star-shaped speaker grill on the back
+= grille de haut-parleur en étoile au dos
+power slide switch, and a pad ring marked MENU and VOL
+= interrupteur coulissant, et anneau marqué MENU et VOL
+plastic case, often in two colours
+= boîtier plastique, souvent bicolore
+a ring of keys: M, Back and the track keys, with play in the centre
+= un anneau de touches : M, Retour et pistes, lecture au centre
+volume up and down on the right edge
+= volume + et - sur la tranche droite
+on/off key on the bottom edge
+= touche marche/arrêt sur la tranche du bas
+reset pinhole on the back
+= trou de reset au dos
+hard white plastic case
+= boîtier plastique blanc dur
+M and Back keys beside the round pad
+= touches M et Retour près du pavé rond
+the centre of the pad is the power key
+= le centre du pavé est la touche marche
+microSD slot on the left edge
+= fente microSD sur la tranche gauche
+aluminum case
+= boîtier aluminium
+flat touch keys on the glass: menu, back, a round pad and play
+= touches tactiles plates sur la vitre : menu, retour, pavé rond et lecture
+power, Vol+ and Vol- on the edge
+= marche, Vol+ et Vol- sur la tranche
+reset pinhole
+= trou de reset
+flat touch keys on the glass
+= touches tactiles plates sur la vitre
+2 keys on the side and an ON/OFF switch
+= 2 touches sur le côté et un interrupteur ON/OFF
+2.8" touchscreen
+= écran tactile 2,8"
+metal frame
+= cadre métallique
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= marche, Vol+ et Vol- sur la tranche droite, avec un trou de reset
+touchscreen
+= écran tactile
+plastic case
+= boîtier plastique
+5 keys on the edges, plus power
+= 5 touches sur les tranches, plus marche
+a speaker
+= un haut-parleur
+2" touchscreen
+= écran tactile 2"
+a camera on the back
+= une caméra au dos
+metal frame; it comes with a case
+= cadre métallique ; livré avec un étui
+power on the left edge, Vol+ and Vol- on the right
+= marche sur la tranche gauche, Vol+ et Vol- sur la droite
+3 keys on the edge
+= 3 touches sur la tranche
+plastic case with a clip
+= boîtier plastique avec clip
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Branchez le lecteur, allumé, comme d'habitude. rockslop surveille l'USB à la recherche d'un appareil nouveau, et ne fait que regarder : rien n'y est écrit.
+waiting for a new USB device
+= attente d'un nouvel appareil USB
+NOTHING NEW
+= RIEN DE NEUF
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Est-il allumé ? Certains lecteurs n'apparaissent que si une touche est maintenue pendant le branchement : réessayez en tenant M, ou la touche centrale.
+THE CHIPS ROCKSLOP KNOWS
+= LES PUCES QUE ROCKSLOP CONNAÎT
+SAME CHIP
+= MÊME PUCE
+KNOWN CHIP
+= PUCE CONNUE
+ACTIONS CHIP
+= PUCE ACTIONS
+UNKNOWN DEVICE
+= APPAREIL INCONNU
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Ce lecteur utilise la même puce que le {0}. Nous ne le gérons pas encore, mais nous pouvons l'apprendre.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= En mode téléchargement, le triage lit aussi son flash : les étapes du {0} peuvent fonctionner.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Ce lecteur a une puce Actions, mais pas celle du TS17. Nous ne le gérons pas encore, mais nous pouvons l'apprendre.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Ce lecteur fait déjà tourner le Rockbox de rockslop : c'est un {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ne reconnaît pas cet appareil USB. Signalez-le, avec des photos du lecteur, et nous regarderons.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= SIGNALER
+CONTINUE
+= CONTINUER
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Le triage lit ce qu'il peut, n'écrit rien, et enregistre un fichier à joindre à un rapport de bug.
+TRIAGE SAVED
+= TRIAGE ENREGISTRÉ
+TRIAGE FAILED
+= TRIAGE ÉCHOUÉ
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Joignez ce fichier au nouveau ticket, avec des photos de la face, du dos et de chaque tranche. rockslop a ouvert le ticket dans votre navigateur.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Joignez ce fichier à un nouveau ticket, avec des photos de la face, du dos et de chaque tranche : OUVRIR LE TICKET en crée un.
+sold as {0}
+= vendu sous le nom {0}
+{0} FAMILY
+= FAMILLE {0}
+READY
+= PRÊT
+COMING SOON
+= BIENTÔT
+DON'T KNOW WHICH ONE YOU HAVE?
+= VOUS NE SAVEZ PAS LEQUEL VOUS AVEZ ?
+a few questions about how it looks
+= quelques questions sur son aspect
+HOLD POWER + VOL-
+= MAINTENIR POWER + VOL-
+HOLD VOL-
+= MAINTENIR VOL-
+unplugged: the player must be off
+= débranché : le lecteur doit être éteint
+keep holding {0} until it links
+= maintenez {0} jusqu'à la liaison
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Éteignez d'abord le lecteur, puis maintenez {0} avant de brancher le câble, et continuez.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Interrompu ? Rien n'est perdu : éteignez, maintenez {0}, branchez l'USB et flashez à nouveau
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= ÉTEIGNEZ, MAINTENEZ {0}, BRANCHEZ L'USB
+OPEN THE ISSUE
+= OUVRIR LE TICKET
+COPY PATH
+= COPIER LE CHEMIN
+PATH COPIED
+= CHEMIN COPIÉ
+THIS IS A BAD IDEA
+= C'EST UNE MAUVAISE IDÉE
+it probably won't work
+= ça ne marchera sans doute pas
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE lit le lecteur sans rien écrire, pour un rapport de bug : c'est ainsi que son propre Rockbox est créé.
+FLASH ANYWAY?
+= FLASHER QUAND MÊME ?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Ça ne marchera sans doute pas : Rockbox peut ne même pas démarrer sur un lecteur que rockslop ne connaît pas. La sauvegarde est faite d'abord, et le mode téléchargement devrait le récupérer. Faites plutôt un TRIAGE, et son propre Rockbox pourra être créé.
+YES, FLASH IT
+= OUI, FLASHER
+triage: {0} ({1})
+= triage : {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= pas en mode téléchargement pour une puce que rockslop lit : l'archive contient ce que l'USB indique
+reading the boot ROM, {0} KiB
+= lecture de la ROM de boot, {0} KiB
+triage archive -> {0}
+= archive de triage -> {0}
+could not save the triage archive {0}: {1}
+= impossible d'enregistrer l'archive de triage {0} : {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = GLISSER POUR TOURNER

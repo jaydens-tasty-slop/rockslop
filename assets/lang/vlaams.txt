@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = de download heeft de verkeerde grootte: {0} bytes, niet {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = de download klopt niet met de checksum van GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= WELKE IS DE MIJNE?
+NOT SURE?
+= NIET ZEKER?
+identifying target
+= doel herkennen
+QUESTION {0}
+= VRAAG {0}
+{0} PLAYERS LEFT
+= NOG {0} SPELERS
+NOT SURE
+= WEET NIET
+YES
+= JA
+NO
+= NEE
+Does it have a touchscreen?
+= Heeft hij een touchscreen?
+the screen reacts to a finger
+= het scherm reageert op een vinger
+Is there a camera on the back?
+= Zit er een camera aan de achterkant?
+a small round lens
+= een kleine ronde lens
+Which USB port does it have?
+= Welke USB-poort heeft hij?
+look at the end of the cable that goes in the player
+= kijk naar het uiteinde van de kabel dat in de speler gaat
+USB-C
+= USB-C
+small and oval: fits either way up
+= klein en ovaal: past langs beide kanten
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plat, met schuine kanten: één kant boven
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= dikker en ouder: één kant boven
+How many keys are on its edges?
+= Hoeveel toetsen zitten er op de randen?
+count every key you can press on the sides, top and bottom
+= tel alle toetsen op de zijkanten, boven en onder
+all on the right edge
+= allemaal op de rechterrand
+5 on the sides, plus power
+= 5 op de zijkanten, plus aan/uit
+Are the front keys flat touch keys that don't click?
+= Zijn de voortoetsen platte aanraaktoetsen die niet klikken?
+printed on the glass: nothing moves when you press them
+= op het glas gedrukt: er beweegt niets als je drukt
+Is there an ON/OFF switch, rather than a power key?
+= Is er een ON/OFF-schakelaar in plaats van een aan/uit-toets?
+a switch stays where you push it
+= een schakelaar blijft staan waar je hem duwt
+Is there a power slide switch?
+= Is er een aan/uit-schuifschakelaar?
+on the top or bottom edge, beside the ports
+= op de boven- of onderrand, naast de poorten
+Are there volume keys on the side?
+= Zijn er volumetoetsen op de zijkant?
+keys you press on an edge
+= toetsen die je op een rand indrukt
+Are there separate M and Back keys next to the round pad?
+= Zijn er aparte M- en Terug-toetsen naast het ronde pad?
+two keys of their own, above the pad
+= twee eigen toetsen, boven het pad
+IDENTIFIED
+= HERKEND
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox draait op de {0}: rockslop kan het installeren.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Sorry: er is nog geen Rockbox voor de {0}. Kom binnenkort terug.
+Sorry: the {0}'s chip can't run Rockbox.
+= Sorry: de chip van de {0} kan geen Rockbox draaien.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Niemand weet nog wat er in de {0} zit: rockslop kan het uitzoeken.
+checking the releases
+= de releases controleren
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop kon de releases niet controleren (offline?): er is misschien nog geen build.
+WRONG CHIP
+= FOUTE CHIP
+CHIP UNKNOWN
+= CHIP ONBEKEND
+CHECK YOURS
+= CONTROLEER DE JOUWE
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Niet zeker? {0} toont foto's van de {1} om te vergelijken met de jouwe.
+SEE PICTURES
+= FOTO'S BEKIJKEN
+INSTALL ROCKBOX
+= ROCKBOX INSTALLEREN
+FIND OUT
+= UITZOEKEN
+THAT'S NOT IT
+= DIE IS HET NIET
+YP3-A look-alike
+= YP3-A-lookalike
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastic behuizing met een stroeve coating
+USB-C port
+= USB-C-poort
+a round click wheel and a centre key, and no other keys
+= een rond klikwiel en een middentoets, en geen andere toetsen
+reset pinhole on the right edge
+= resetgaatje op de rechterrand
+speaker on the back
+= speaker aan de achterkant
+plastic case: pink, red, blue, green, black or white
+= plastic behuizing: roze, rood, blauw, groen, zwart of wit
+power slide switch on the bottom
+= aan/uit-schuifschakelaar onderaan
+round pad marked M and VOL, with track and play symbols
+= rond pad met M en VOL, met nummer- en afspeelsymbolen
+microSD slot on the right edge
+= microSD-sleuf op de rechterrand
+no reset pinhole
+= geen resetgaatje
+aluminum case with plastic ends
+= aluminium behuizing met plastic uiteinden
+micro-USB port
+= micro-USB-poort
+power slide switch on top
+= aan/uit-schuifschakelaar bovenaan
+pad ring marked MENU and VOL, with track symbols
+= padring met MENU en VOL, met nummersymbolen
+microSD slot on top
+= microSD-sleuf bovenaan
+no speaker grill on the back
+= geen speakerrooster aan de achterkant
+aluminum case, just like the YP3-A
+= aluminium behuizing, net als de YP3-A
+mini-USB port, not micro-USB
+= mini-USB-poort, geen micro-USB
+star-shaped speaker grill on the back
+= stervormig speakerrooster aan de achterkant
+power slide switch, and a pad ring marked MENU and VOL
+= aan/uit-schuifschakelaar en een padring met MENU en VOL
+plastic case, often in two colours
+= plastic behuizing, vaak in twee kleuren
+a ring of keys: M, Back and the track keys, with play in the centre
+= een ring van toetsen: M, Terug en de nummertoetsen, met afspelen in het midden
+volume up and down on the right edge
+= volume omhoog en omlaag op de rechterrand
+on/off key on the bottom edge
+= aan/uit-toets op de onderrand
+reset pinhole on the back
+= resetgaatje aan de achterkant
+hard white plastic case
+= harde witte plastic behuizing
+M and Back keys beside the round pad
+= M- en Terug-toetsen naast het ronde pad
+the centre of the pad is the power key
+= het midden van het pad is de aan/uit-toets
+microSD slot on the left edge
+= microSD-sleuf op de linkerrand
+aluminum case
+= aluminium behuizing
+flat touch keys on the glass: menu, back, a round pad and play
+= platte aanraaktoetsen op het glas: menu, terug, een rond pad en afspelen
+power, Vol+ and Vol- on the edge
+= aan/uit, Vol+ en Vol- op de rand
+reset pinhole
+= resetgaatje
+flat touch keys on the glass
+= platte aanraaktoetsen op het glas
+2 keys on the side and an ON/OFF switch
+= 2 toetsen op de zijkant en een ON/OFF-schakelaar
+2.8" touchscreen
+= 2,8" touchscreen
+metal frame
+= metalen frame
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= aan/uit, Vol+ en Vol- op de rechterrand, met een resetgaatje
+touchscreen
+= touchscreen
+plastic case
+= plastic behuizing
+5 keys on the edges, plus power
+= 5 toetsen op de randen, plus aan/uit
+a speaker
+= een speaker
+2" touchscreen
+= 2" touchscreen
+a camera on the back
+= een camera aan de achterkant
+metal frame; it comes with a case
+= metalen frame; er zit een hoes bij
+power on the left edge, Vol+ and Vol- on the right
+= aan/uit op de linkerrand, Vol+ en Vol- rechts
+3 keys on the edge
+= 3 toetsen op de rand
+plastic case with a clip
+= plastic behuizing met een clip
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Steek de speler aan, ingeschakeld, zoals je gewoon bent. rockslop houdt USB in het oog voor een toestel dat er daarvoor niet was, en kijkt enkel: er wordt niets naar geschreven.
+waiting for a new USB device
+= wachten op een nieuw USB-toestel
+NOTHING NEW
+= NIETS NIEUWS
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Staat hij aan? Sommige spelers verschijnen enkel als je een toets ingedrukt houdt bij het insteken van de kabel: probeer opnieuw met M of de middentoets ingedrukt.
+THE CHIPS ROCKSLOP KNOWS
+= DE CHIPS DIE ROCKSLOP KENT
+SAME CHIP
+= DEZELFDE CHIP
+KNOWN CHIP
+= GEKENDE CHIP
+ACTIONS CHIP
+= ACTIONS-CHIP
+UNKNOWN DEVICE
+= ONBEKEND TOESTEL
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Deze speler gebruikt dezelfde chip als de {0}. We ondersteunen hem nog niet, maar we kunnen hem leren kennen.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= In downloadmodus leest triage ook zijn flash: de stappen van de {0} werken misschien.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Deze speler heeft een Actions-chip, maar niet die van de TS17. We ondersteunen hem nog niet, maar we kunnen hem leren kennen.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Deze speler draait al de Rockbox van rockslop: het is een {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop herkent dit USB-toestel niet. Meld het, met foto's van de speler, en we kijken ernaar.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= MELDEN
+CONTINUE
+= DOORGAAN
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage leest wat het kan, schrijft niets en bewaart een bestand om bij een bugmelding te voegen.
+TRIAGE SAVED
+= TRIAGE BEWAARD
+TRIAGE FAILED
+= TRIAGE MISLUKT
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Voeg dit bestand toe aan het nieuwe issue, met foto's van de voorkant, de achterkant en elke rand. rockslop opende het issue in je browser.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Voeg dit bestand toe aan een nieuw issue, met foto's van de voorkant, de achterkant en elke rand: ISSUE OPENEN start er een.
+sold as {0}
+= verkocht als {0}
+{0} FAMILY
+= {0}-FAMILIE
+READY
+= KLAAR
+COMING SOON
+= BINNENKORT
+DON'T KNOW WHICH ONE YOU HAVE?
+= WEET JE NIET WELKE JE HEBT?
+a few questions about how it looks
+= een paar vragen over hoe hij eruitziet
+HOLD POWER + VOL-
+= HOUD POWER + VOL- IN
+HOLD VOL-
+= HOUD VOL- IN
+unplugged: the player must be off
+= losgekoppeld: de speler moet uit staan
+keep holding {0} until it links
+= houd {0} ingedrukt tot hij koppelt
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Zet de speler eerst uit, houd dan {0} ingedrukt voor de kabel erin gaat, en blijf ingedrukt houden.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Onderbroken? Er gaat niets verloren: zet hem uit, houd {0} in, sluit USB aan en flash opnieuw
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= ZET UIT, HOUD {0} IN, SLUIT USB AAN
+OPEN THE ISSUE
+= ISSUE OPENEN
+COPY PATH
+= PAD KOPIËREN
+PATH COPIED
+= PAD GEKOPIEERD
+THIS IS A BAD IDEA
+= DIT IS EEN SLECHT IDEE
+it probably won't work
+= het werkt waarschijnlijk niet
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE leest de speler zonder iets te schrijven, voor een bugmelding: zo wordt zijn eigen Rockbox gemaakt.
+FLASH ANYWAY?
+= TOCH FLASHEN?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Het werkt waarschijnlijk niet: Rockbox start misschien niet eens op een speler die rockslop niet kent. De backup wordt eerst gemaakt, en downloadmodus zou hem nog moeten terugbrengen. Doe liever TRIAGE, dan kan zijn eigen Rockbox gemaakt worden.
+YES, FLASH IT
+= JA, FLASH HEM
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= niet in downloadmodus voor een chip die rockslop leest: het archief bevat wat USB meldt
+reading the boot ROM, {0} KiB
+= boot-ROM lezen, {0} KiB
+triage archive -> {0}
+= triagearchief -> {0}
+could not save the triage archive {0}: {1}
+= kon het triagearchief {0} niet bewaren: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = SLEEP OM TE DRAAIEN

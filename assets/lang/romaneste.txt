@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = descărcarea are dimensiunea greșită: {0} octeți, nu {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = descărcarea nu corespunde sumei de control de pe GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= CARE E AL MEU?
+NOT SURE?
+= NU ȘTII?
+identifying target
+= se identifică ținta
+QUESTION {0}
+= ÎNTREBAREA {0}
+{0} PLAYERS LEFT
+= {0} PLAYERE RĂMASE
+NOT SURE
+= NU ȘTIU
+YES
+= DA
+NO
+= NU
+Does it have a touchscreen?
+= Are ecran tactil?
+the screen reacts to a finger
+= ecranul reacționează la deget
+Is there a camera on the back?
+= Are cameră pe spate?
+a small round lens
+= o lentilă mică și rotundă
+Which USB port does it have?
+= Ce port USB are?
+look at the end of the cable that goes in the player
+= uită-te la capătul cablului care intră în player
+USB-C
+= USB-C
+small and oval: fits either way up
+= mic și oval: intră în orice sens
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plat, cu laturi înclinate: într-un singur sens
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= mai gros și mai vechi: într-un singur sens
+How many keys are on its edges?
+= Câte taste are pe margini?
+count every key you can press on the sides, top and bottom
+= numără toate tastele pe care le poți apăsa pe laterale, sus și jos
+all on the right edge
+= toate pe marginea dreaptă
+5 on the sides, plus power
+= 5 pe laterale, plus pornire
+Are the front keys flat touch keys that don't click?
+= Tastele din față sunt taste tactile plate, care nu clichetează?
+printed on the glass: nothing moves when you press them
+= imprimate pe sticlă: nu se mișcă nimic când apeși
+Is there an ON/OFF switch, rather than a power key?
+= Are un comutator ON/OFF, nu o tastă de pornire?
+a switch stays where you push it
+= comutatorul rămâne unde l-ai împins
+Is there a power slide switch?
+= Are un comutator glisant de pornire?
+on the top or bottom edge, beside the ports
+= pe marginea de sus sau de jos, lângă porturi
+Are there volume keys on the side?
+= Are taste de volum pe lateral?
+keys you press on an edge
+= taste pe care le apeși pe o margine
+Are there separate M and Back keys next to the round pad?
+= Are taste separate M și Back lângă padul rotund?
+two keys of their own, above the pad
+= două taste proprii, deasupra padului
+IDENTIFIED
+= IDENTIFICAT
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox rulează pe {0}: rockslop îl poate instala.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Ne pare rău: încă nu există Rockbox pentru {0}. Revino curând.
+Sorry: the {0}'s chip can't run Rockbox.
+= Ne pare rău: cipul lui {0} nu poate rula Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Încă nu știe nimeni ce se află în {0}: rockslop poate afla.
+checking the releases
+= se verifică versiunile
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop n-a putut verifica versiunile (offline?): poate încă nu există o versiune pentru el.
+WRONG CHIP
+= CIP GREȘIT
+CHIP UNKNOWN
+= CIP NECUNOSCUT
+CHECK YOURS
+= VERIFICĂ-L PE AL TĂU
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Nu ești sigur? {0} arată poze cu {1} ca să compari cu al tău.
+SEE PICTURES
+= VEZI POZE
+INSTALL ROCKBOX
+= INSTALEAZĂ ROCKBOX
+FIND OUT
+= AFLĂ
+THAT'S NOT IT
+= NU ESTE ASTA
+YP3-A look-alike
+= sosie YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= carcasă de plastic cu înveliș antiderapant
+USB-C port
+= port USB-C
+a round click wheel and a centre key, and no other keys
+= un click wheel rotund și o tastă centrală, fără alte taste
+reset pinhole on the right edge
+= orificiu de reset pe marginea dreaptă
+speaker on the back
+= difuzor pe spate
+plastic case: pink, red, blue, green, black or white
+= carcasă de plastic: roz, roșu, albastru, verde, negru sau alb
+power slide switch on the bottom
+= comutator glisant de pornire jos
+round pad marked M and VOL, with track and play symbols
+= pad rotund marcat M și VOL, cu simboluri de piesă și redare
+microSD slot on the right edge
+= slot microSD pe marginea dreaptă
+no reset pinhole
+= fără orificiu de reset
+aluminum case with plastic ends
+= carcasă de aluminiu cu capete de plastic
+micro-USB port
+= port micro-USB
+power slide switch on top
+= comutator glisant de pornire sus
+pad ring marked MENU and VOL, with track symbols
+= inel al padului marcat MENU și VOL, cu simboluri de piesă
+microSD slot on top
+= slot microSD sus
+no speaker grill on the back
+= fără grilă de difuzor pe spate
+aluminum case, just like the YP3-A
+= carcasă de aluminiu, ca la YP3-A
+mini-USB port, not micro-USB
+= port mini-USB, nu micro-USB
+star-shaped speaker grill on the back
+= grilă de difuzor în formă de stea pe spate
+power slide switch, and a pad ring marked MENU and VOL
+= comutator glisant de pornire și inel al padului marcat MENU și VOL
+plastic case, often in two colours
+= carcasă de plastic, adesea în două culori
+a ring of keys: M, Back and the track keys, with play in the centre
+= un inel de taste: M, Back și tastele de piesă, cu redare în centru
+volume up and down on the right edge
+= volum plus și minus pe marginea dreaptă
+on/off key on the bottom edge
+= tastă pornit/oprit pe marginea de jos
+reset pinhole on the back
+= orificiu de reset pe spate
+hard white plastic case
+= carcasă de plastic alb, dur
+M and Back keys beside the round pad
+= taste M și Back lângă padul rotund
+the centre of the pad is the power key
+= centrul padului este tasta de pornire
+microSD slot on the left edge
+= slot microSD pe marginea stângă
+aluminum case
+= carcasă de aluminiu
+flat touch keys on the glass: menu, back, a round pad and play
+= taste tactile plate pe sticlă: meniu, înapoi, un pad rotund și redare
+power, Vol+ and Vol- on the edge
+= pornire, Vol+ și Vol- pe margine
+reset pinhole
+= orificiu de reset
+flat touch keys on the glass
+= taste tactile plate pe sticlă
+2 keys on the side and an ON/OFF switch
+= 2 taste pe lateral și un comutator ON/OFF
+2.8" touchscreen
+= ecran tactil de 2,8"
+metal frame
+= ramă metalică
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= pornire, Vol+ și Vol- pe marginea dreaptă, cu orificiu de reset
+touchscreen
+= ecran tactil
+plastic case
+= carcasă de plastic
+5 keys on the edges, plus power
+= 5 taste pe margini, plus pornire
+a speaker
+= un difuzor
+2" touchscreen
+= ecran tactil de 2"
+a camera on the back
+= cameră pe spate
+metal frame; it comes with a case
+= ramă metalică; vine cu husă
+power on the left edge, Vol+ and Vol- on the right
+= pornire pe marginea stângă, Vol+ și Vol- pe dreapta
+3 keys on the edge
+= 3 taste pe margine
+plastic case with a clip
+= carcasă de plastic cu clemă
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Conectează playerul pornit, ca de obicei. rockslop urmărește USB-ul după un dispozitiv care n-a mai fost acolo și doar se uită: nu scrie nimic pe el.
+waiting for a new USB device
+= se așteaptă un dispozitiv USB nou
+NOTHING NEW
+= NIMIC NOU
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Este pornit? Unele playere apar doar cât ții o tastă apăsată când intră cablul: încearcă din nou ținând M sau tasta centrală.
+THE CHIPS ROCKSLOP KNOWS
+= CIPURILE CUNOSCUTE DE ROCKSLOP
+SAME CHIP
+= ACELAȘI CIP
+KNOWN CHIP
+= CIP CUNOSCUT
+ACTIONS CHIP
+= CIP ACTIONS
+UNKNOWN DEVICE
+= DISPOZITIV NECUNOSCUT
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Acest player folosește același cip ca {0}. Încă nu îl suportăm, dar îl putem învăța.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= În modul download, diagnosticul citește și flash-ul lui: pașii pentru {0} pot funcționa.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Acest player are un cip Actions, dar nu cel al lui TS17. Încă nu îl suportăm, dar îl putem învăța.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Acest player rulează deja Rockbox-ul rockslop: este un {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop nu recunoaște acest dispozitiv USB. Raportează-l, cu poze ale playerului, și ne uităm la el.
+TRIAGE IT
+= DIAGNOSTICHEAZĂ
+REPORT IT
+= RAPORTEAZĂ
+CONTINUE
+= CONTINUĂ
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Diagnosticul citește ce poate, nu scrie nimic și salvează un fișier de atașat la un raport de bug.
+TRIAGE SAVED
+= DIAGNOSTIC SALVAT
+TRIAGE FAILED
+= DIAGNOSTIC EȘUAT
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Atașează acest fișier la noul raport, cu poze din față, din spate și de pe toate marginile. rockslop a deschis raportul în browser.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Atașează acest fișier la un raport nou, cu poze din față, din spate și de pe toate marginile: DESCHIDE RAPORTUL pornește unul.
+sold as {0}
+= vândut ca {0}
+{0} FAMILY
+= FAMILIA {0}
+READY
+= GATA
+COMING SOON
+= CURÂND
+DON'T KNOW WHICH ONE YOU HAVE?
+= NU ȘTII CARE ÎL AI?
+a few questions about how it looks
+= câteva întrebări despre cum arată
+HOLD POWER + VOL-
+= ȚINE POWER + VOL-
+HOLD VOL-
+= ȚINE VOL-
+unplugged: the player must be off
+= deconectat: playerul trebuie să fie oprit
+keep holding {0} until it links
+= ține apăsat {0} până se leagă
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Oprește întâi playerul, apoi ține apăsat {0} înainte să intre cablul și continuă să ții.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Întrerupt? Nu se pierde nimic: oprește-l, ține {0}, conectează USB și flashează din nou
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= OPREȘTE, ȚINE {0}, CONECTEAZĂ USB
+OPEN THE ISSUE
+= DESCHIDE RAPORTUL
+COPY PATH
+= COPIAZĂ CALEA
+PATH COPIED
+= CALE COPIATĂ
+THIS IS A BAD IDEA
+= E O IDEE PROASTĂ
+it probably won't work
+= probabil nu va merge
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= DIAGNOSTICHEAZĂ citește playerul fără să scrie nimic, pentru un raport de bug: așa se face Rockbox-ul lui.
+FLASH ANYWAY?
+= FLASHEZI TOT?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Probabil nu va merge: Rockbox poate nici să nu pornească pe un player pe care rockslop nu-l cunoaște. Backup-ul se face întâi, iar modul download ar trebui să-l readucă. DIAGNOSTICHEAZĂ în schimb, și i se poate face Rockbox-ul lui.
+YES, FLASH IT
+= DA, FLASHEAZĂ
+triage: {0} ({1})
+= diagnostic: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= nu e în mod download pentru un cip pe care rockslop îl citește: arhiva conține ce spune USB
+reading the boot ROM, {0} KiB
+= se citește boot ROM, {0} KiB
+triage archive -> {0}
+= arhivă de diagnostic -> {0}
+could not save the triage archive {0}: {1}
+= nu s-a putut salva arhiva de diagnostic {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = TRAGE ȘI ROTEȘTE

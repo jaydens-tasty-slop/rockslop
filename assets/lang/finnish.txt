@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = lataus on väärän kokoinen: {0} tavua, ei {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = lataus ei vastaa GitHubin tarkistussummaa: sha256 {0}
+WHICH ONE IS MINE?
+= MIKÄ OMANI ON?
+NOT SURE?
+= EN TIEDÄ?
+identifying target
+= tunnistetaan kohdetta
+QUESTION {0}
+= KYSYMYS {0}
+{0} PLAYERS LEFT
+= {0} SOITINTA JÄLJELLÄ
+NOT SURE
+= EN TIEDÄ
+YES
+= KYLLÄ
+NO
+= EI
+Does it have a touchscreen?
+= Onko siinä kosketusnäyttö?
+the screen reacts to a finger
+= näyttö reagoi sormeen
+Is there a camera on the back?
+= Onko takana kamera?
+a small round lens
+= pieni pyöreä linssi
+Which USB port does it have?
+= Mikä USB-portti siinä on?
+look at the end of the cable that goes in the player
+= katso kaapelin soittimeen menevää päätä
+USB-C
+= USB-C
+small and oval: fits either way up
+= pieni ja soikea: sopii kumminpäin tahansa
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= litteä, vinot sivut: vain yhteen suuntaan
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= paksumpi ja vanhempi: vain yhteen suuntaan
+How many keys are on its edges?
+= Montako näppäintä reunoilla on?
+count every key you can press on the sides, top and bottom
+= laske kaikki sivuilla, ylä- ja alareunassa
+all on the right edge
+= kaikki oikeassa reunassa
+5 on the sides, plus power
+= 5 sivuilla, lisäksi virta
+Are the front keys flat touch keys that don't click?
+= Ovatko etunäppäimet litteitä kosketusnäppäimiä, jotka eivät naksahda?
+printed on the glass: nothing moves when you press them
+= painettu lasiin: mikään ei liiku painettaessa
+Is there an ON/OFF switch, rather than a power key?
+= Onko virtanäppäimen sijaan ON/OFF-kytkin?
+a switch stays where you push it
+= kytkin jää siihen asentoon, mihin sen työnnät
+Is there a power slide switch?
+= Onko siinä virran liukukytkin?
+on the top or bottom edge, beside the ports
+= ylä- tai alareunassa, porttien vieressä
+Are there volume keys on the side?
+= Onko sivulla äänenvoimakkuusnäppäimet?
+keys you press on an edge
+= reunalla olevat painettavat näppäimet
+Are there separate M and Back keys next to the round pad?
+= Onko pyöreän alustan vieressä erilliset M- ja Back-näppäimet?
+two keys of their own, above the pad
+= kaksi omaa näppäintä alustan yläpuolella
+IDENTIFIED
+= TUNNISTETTU
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox toimii mallilla {0}: rockslop voi asentaa sen.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Valitettavasti mallille {0} ei ole vielä Rockboxia. Tule pian uudelleen.
+Sorry: the {0}'s chip can't run Rockbox.
+= Valitettavasti mallin {0} piiri ei pysty ajamaan Rockboxia.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Kukaan ei vielä tiedä, mitä mallin {0} sisällä on: rockslop voi selvittää sen.
+checking the releases
+= tarkistetaan julkaisuja
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop ei voinut tarkistaa julkaisuja (offline?): versiota ei ehkä vielä ole.
+WRONG CHIP
+= VÄÄRÄ PIIRI
+CHIP UNKNOWN
+= PIIRI TUNTEMATON
+CHECK YOURS
+= TARKISTA OMASI
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Epävarma? {0} näyttää mallin {1} kuvia, joihin voit verrata omaasi.
+SEE PICTURES
+= KATSO KUVAT
+INSTALL ROCKBOX
+= ASENNA ROCKBOX
+FIND OUT
+= SELVITÄ
+THAT'S NOT IT
+= EI SE OLE
+YP3-A look-alike
+= YP3-A-kaltainen
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= muovikuori kumipinnoitteella
+USB-C port
+= USB-C-portti
+a round click wheel and a centre key, and no other keys
+= pyöreä kiekko ja keskinäppäin, ei muita näppäimiä
+reset pinhole on the right edge
+= reset-reikä oikeassa reunassa
+speaker on the back
+= kaiutin takana
+plastic case: pink, red, blue, green, black or white
+= muovikuori: pinkki, punainen, sininen, vihreä, musta tai valkoinen
+power slide switch on the bottom
+= virran liukukytkin alareunassa
+round pad marked M and VOL, with track and play symbols
+= pyöreä alusta, merkinnät M ja VOL sekä raita- ja play-symbolit
+microSD slot on the right edge
+= microSD-paikka oikeassa reunassa
+no reset pinhole
+= ei reset-reikää
+aluminum case with plastic ends
+= alumiinikuori muovipäädyillä
+micro-USB port
+= micro-USB-portti
+power slide switch on top
+= virran liukukytkin yläreunassa
+pad ring marked MENU and VOL, with track symbols
+= alustan rengas, merkinnät MENU ja VOL sekä raitasymbolit
+microSD slot on top
+= microSD-paikka yläreunassa
+no speaker grill on the back
+= ei kaiutinritilää takana
+aluminum case, just like the YP3-A
+= alumiinikuori, aivan kuten YP3-A:ssa
+mini-USB port, not micro-USB
+= mini-USB-portti, ei micro-USB
+star-shaped speaker grill on the back
+= tähden muotoinen kaiutinritilä takana
+power slide switch, and a pad ring marked MENU and VOL
+= virran liukukytkin ja alustan rengas, merkinnät MENU ja VOL
+plastic case, often in two colours
+= muovikuori, usein kaksivärinen
+a ring of keys: M, Back and the track keys, with play in the centre
+= näppäinrengas: M, Back ja raitanäppäimet, play keskellä
+volume up and down on the right edge
+= äänenvoimakkuus ylös ja alas oikeassa reunassa
+on/off key on the bottom edge
+= on/off-näppäin alareunassa
+reset pinhole on the back
+= reset-reikä takana
+hard white plastic case
+= kova valkoinen muovikuori
+M and Back keys beside the round pad
+= M- ja Back-näppäimet pyöreän alustan vieressä
+the centre of the pad is the power key
+= alustan keskikohta on virtanäppäin
+microSD slot on the left edge
+= microSD-paikka vasemmassa reunassa
+aluminum case
+= alumiinikuori
+flat touch keys on the glass: menu, back, a round pad and play
+= litteät kosketusnäppäimet lasissa: valikko, takaisin, pyöreä alusta ja play
+power, Vol+ and Vol- on the edge
+= virta, Vol+ ja Vol- reunassa
+reset pinhole
+= reset-reikä
+flat touch keys on the glass
+= litteät kosketusnäppäimet lasissa
+2 keys on the side and an ON/OFF switch
+= 2 näppäintä sivulla ja ON/OFF-kytkin
+2.8" touchscreen
+= 2,8" kosketusnäyttö
+metal frame
+= metallirunko
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= virta, Vol+ ja Vol- oikeassa reunassa, lisäksi reset-reikä
+touchscreen
+= kosketusnäyttö
+plastic case
+= muovikuori
+5 keys on the edges, plus power
+= 5 näppäintä reunoilla, lisäksi virta
+a speaker
+= kaiutin
+2" touchscreen
+= 2" kosketusnäyttö
+a camera on the back
+= kamera takana
+metal frame; it comes with a case
+= metallirunko; mukana kotelo
+power on the left edge, Vol+ and Vol- on the right
+= virta vasemmassa reunassa, Vol+ ja Vol- oikeassa
+3 keys on the edge
+= 3 näppäintä reunassa
+plastic case with a clip
+= muovikuori ja klipsi
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Kytke soitin, päälle käynnistettynä, kuten tavallisesti. rockslop tarkkailee USB:tä uuden laitteen varalta ja vain katsoo: mitään ei kirjoiteta.
+waiting for a new USB device
+= odotetaan uutta USB-laitetta
+NOTHING NEW
+= EI UUTTA
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Onko se päällä? Jotkin soittimet näkyvät vain, kun näppäintä pidetään pohjassa kaapelia kytkettäessä: yritä uudelleen pitäen M- tai keskinäppäintä.
+THE CHIPS ROCKSLOP KNOWS
+= PIIRIT, JOTKA ROCKSLOP TUNTEE
+SAME CHIP
+= SAMA PIIRI
+KNOWN CHIP
+= TUNNETTU PIIRI
+ACTIONS CHIP
+= ACTIONS-PIIRI
+UNKNOWN DEVICE
+= TUNTEMATON LAITE
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Tämä soitin käyttää samaa piiriä kuin {0}. Emme tue sitä vielä, mutta voimme opetella.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Lataustilassa triage lukee myös sen flashin: mallin {0} vaiheet saattavat toimia.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Tässä soittimessa on Actions-piiri, mutta ei TS17:n. Emme tue sitä vielä, mutta voimme opetella.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Tämä soitin ajaa jo rockslopin Rockboxia: se on {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ei tunnista tätä USB-laitetta. Ilmoita siitä soittimen kuvien kanssa, niin katsomme.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= ILMOITA
+CONTINUE
+= JATKA
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage lukee mitä voi, ei kirjoita mitään ja tallentaa tiedoston virheraportin liitteeksi.
+TRIAGE SAVED
+= TRIAGE TALLENNETTU
+TRIAGE FAILED
+= TRIAGE EPÄONNISTUI
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta. rockslop avasi issuen selaimessasi.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta: AVAA ISSUE aloittaa sen.
+sold as {0}
+= myydään nimellä {0}
+{0} FAMILY
+= {0}-PERHE
+READY
+= VALMIS
+COMING SOON
+= PIAN
+DON'T KNOW WHICH ONE YOU HAVE?
+= EI TIEDÄ, MIKÄ SINULLA ON?
+a few questions about how it looks
+= muutama kysymys ulkonäöstä
+HOLD POWER + VOL-
+= PIDÄ POWER + VOL-
+HOLD VOL-
+= PIDÄ VOL-
+unplugged: the player must be off
+= irti: soittimen on oltava sammutettu
+keep holding {0} until it links
+= pidä {0} painettuna, kunnes yhteys muodostuu
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Sammuta soitin ensin, pidä sitten {0} painettuna ennen kaapelin kytkemistä ja jatka pitämistä.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Keskeytyikö? Mitään ei menetetä: sammuta, pidä {0}, kytke USB ja flashaa uudelleen
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= SAMMUTA, PIDÄ {0}, KYTKE USB
+OPEN THE ISSUE
+= AVAA ISSUE
+COPY PATH
+= KOPIOI POLKU
+PATH COPIED
+= POLKU KOPIOITU
+THIS IS A BAD IDEA
+= TÄMÄ ON HUONO IDEA
+it probably won't work
+= se ei luultavasti toimi
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE lukee soittimen kirjoittamatta mitään, virheraporttia varten: näin sen oma Rockbox tehdään.
+FLASH ANYWAY?
+= FLASHAUS SILTI?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Se ei luultavasti toimi: Rockbox ei ehkä edes käynnisty soittimella, jota rockslop ei tunne. Varmuuskopio otetaan ensin, ja lataustilan pitäisi silti palauttaa se. Tee mieluummin TRIAGE, niin sen oma Rockbox voidaan tehdä.
+YES, FLASH IT
+= KYLLÄ, FLASHAA
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ei lataustilassa piirille, jota rockslop lukee: arkisto sisältää USB:n kertoman
+reading the boot ROM, {0} KiB
+= luetaan boot ROM, {0} KiB
+triage archive -> {0}
+= triage-arkisto -> {0}
+could not save the triage archive {0}: {1}
+= triage-arkiston {0} tallennus epäonnistui: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VEDÄ JA PYÖRITÄ

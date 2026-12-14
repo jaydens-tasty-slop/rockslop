@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = a letöltés mérete hibás: {0} bájt, nem {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = a letöltés nem egyezik a GitHub ellenőrzőösszegével: sha256 {0}
+WHICH ONE IS MINE?
+= MELYIK AZ ENYÉM?
+NOT SURE?
+= NEM BIZTOS?
+identifying target
+= cél azonosítása
+QUESTION {0}
+= {0}. KÉRDÉS
+{0} PLAYERS LEFT
+= {0} LEJÁTSZÓ MARADT
+NOT SURE
+= NEM TUDOM
+YES
+= IGEN
+NO
+= NEM
+Does it have a touchscreen?
+= Van érintőképernyője?
+the screen reacts to a finger
+= a képernyő reagál az ujjra
+Is there a camera on the back?
+= Van kamera a hátoldalán?
+a small round lens
+= egy kis kerek lencse
+Which USB port does it have?
+= Milyen USB-csatlakozója van?
+look at the end of the cable that goes in the player
+= nézd meg a kábel azon végét, amelyik a lejátszóba megy
+USB-C
+= USB-C
+small and oval: fits either way up
+= kicsi és ovális: bárhogy bedugható
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= lapos, lejtős oldalakkal: egyféleképp dugható be
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= vastagabb és régebbi: egyféleképp dugható be
+How many keys are on its edges?
+= Hány gomb van az oldalain?
+count every key you can press on the sides, top and bottom
+= számold meg az összes megnyomható gombot oldalt, felül és alul
+all on the right edge
+= mind a jobb szélen
+5 on the sides, plus power
+= 5 oldalt, plusz bekapcsolás
+Are the front keys flat touch keys that don't click?
+= Az előlapi gombok lapos érintőgombok, amik nem kattannak?
+printed on the glass: nothing moves when you press them
+= az üvegre nyomtatva: nem mozdul semmi, ha megnyomod
+Is there an ON/OFF switch, rather than a power key?
+= Van ON/OFF kapcsoló bekapcsológomb helyett?
+a switch stays where you push it
+= a kapcsoló ott marad, ahová tolod
+Is there a power slide switch?
+= Van tolókapcsolós bekapcsoló?
+on the top or bottom edge, beside the ports
+= a felső vagy alsó élen, a csatlakozók mellett
+Are there volume keys on the side?
+= Vannak hangerőgombok oldalt?
+keys you press on an edge
+= az élen nyomható gombok
+Are there separate M and Back keys next to the round pad?
+= Van külön M és Back gomb a kerek pad mellett?
+two keys of their own, above the pad
+= két önálló gomb, a pad felett
+IDENTIFIED
+= AZONOSÍTVA
+Rockbox runs on the {0}: rockslop can install it.
+= A Rockbox fut a(z) {0} készüléken: a rockslop telepítheti.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Sajnos a(z) {0} készülékhez még nincs Rockbox. Nézz vissza hamarosan.
+Sorry: the {0}'s chip can't run Rockbox.
+= Sajnos a(z) {0} lapkája nem képes Rockboxot futtatni.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Még senki sem tudja, mi van a(z) {0} belsejében: a rockslop kiderítheti.
+checking the releases
+= kiadások ellenőrzése
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= a rockslop nem tudta ellenőrizni a kiadásokat (offline?): lehet, hogy még nincs hozzá build.
+WRONG CHIP
+= ROSSZ LAPKA
+CHIP UNKNOWN
+= ISMERETLEN LAPKA
+CHECK YOURS
+= NÉZD MEG A TIEDET
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Nem biztos? {0}: a(z) {1} fotóit mutatja, hogy összevethesd a tiéddel.
+SEE PICTURES
+= KÉPEK MEGTEKINTÉSE
+INSTALL ROCKBOX
+= ROCKBOX TELEPÍTÉSE
+FIND OUT
+= KIDERÍTÉS
+THAT'S NOT IT
+= NEM EZ AZ
+YP3-A look-alike
+= YP3-A-hasonmás
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= műanyag ház tapadós bevonattal
+USB-C port
+= USB-C csatlakozó
+a round click wheel and a centre key, and no other keys
+= kerek érintőkerék és középső gomb, más gomb nincs
+reset pinhole on the right edge
+= reset lyuk a jobb szélen
+speaker on the back
+= hangszóró a hátoldalon
+plastic case: pink, red, blue, green, black or white
+= műanyag ház: rózsaszín, piros, kék, zöld, fekete vagy fehér
+power slide switch on the bottom
+= tolókapcsolós bekapcsoló alul
+round pad marked M and VOL, with track and play symbols
+= kerek pad M és VOL jelöléssel, szám- és lejátszásszimbólumokkal
+microSD slot on the right edge
+= microSD-nyílás a jobb szélen
+no reset pinhole
+= nincs reset lyuk
+aluminum case with plastic ends
+= alumínium ház műanyag végekkel
+micro-USB port
+= micro-USB csatlakozó
+power slide switch on top
+= tolókapcsolós bekapcsoló felül
+pad ring marked MENU and VOL, with track symbols
+= padgyűrű MENU és VOL jelöléssel, számszimbólumokkal
+microSD slot on top
+= microSD-nyílás felül
+no speaker grill on the back
+= nincs hangszórórács a hátoldalon
+aluminum case, just like the YP3-A
+= alumínium ház, mint a YP3-A
+mini-USB port, not micro-USB
+= mini-USB csatlakozó, nem micro-USB
+star-shaped speaker grill on the back
+= csillag alakú hangszórórács a hátoldalon
+power slide switch, and a pad ring marked MENU and VOL
+= tolókapcsolós bekapcsoló és MENU, VOL jelölésű padgyűrű
+plastic case, often in two colours
+= műanyag ház, gyakran két színben
+a ring of keys: M, Back and the track keys, with play in the centre
+= gombgyűrű: M, Back és a számgombok, középen lejátszás
+volume up and down on the right edge
+= hangerő fel és le a jobb szélen
+on/off key on the bottom edge
+= be/ki gomb az alsó élen
+reset pinhole on the back
+= reset lyuk a hátoldalon
+hard white plastic case
+= kemény fehér műanyag ház
+M and Back keys beside the round pad
+= M és Back gomb a kerek pad mellett
+the centre of the pad is the power key
+= a pad közepe a bekapcsológomb
+microSD slot on the left edge
+= microSD-nyílás a bal szélen
+aluminum case
+= alumínium ház
+flat touch keys on the glass: menu, back, a round pad and play
+= lapos érintőgombok az üvegen: menü, vissza, kerek pad és lejátszás
+power, Vol+ and Vol- on the edge
+= bekapcsolás, Vol+ és Vol- az élen
+reset pinhole
+= reset lyuk
+flat touch keys on the glass
+= lapos érintőgombok az üvegen
+2 keys on the side and an ON/OFF switch
+= 2 gomb oldalt és egy ON/OFF kapcsoló
+2.8" touchscreen
+= 2,8"-es érintőképernyő
+metal frame
+= fémkeret
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= bekapcsolás, Vol+ és Vol- a jobb szélen, reset lyukkal
+touchscreen
+= érintőképernyő
+plastic case
+= műanyag ház
+5 keys on the edges, plus power
+= 5 gomb az éleken, plusz bekapcsolás
+a speaker
+= hangszóró
+2" touchscreen
+= 2"-es érintőképernyő
+a camera on the back
+= kamera a hátoldalon
+metal frame; it comes with a case
+= fémkeret; tokkal együtt kapod
+power on the left edge, Vol+ and Vol- on the right
+= bekapcsolás a bal szélen, Vol+ és Vol- a jobbon
+3 keys on the edge
+= 3 gomb az élen
+plastic case with a clip
+= műanyag ház csipesszel
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Dugd be a lejátszót bekapcsolva, ahogy szoktad. A rockslop figyeli az USB-t egy új eszközre, és csak néz: semmit nem ír rá.
+waiting for a new USB device
+= várakozás új USB-eszközre
+NOTHING NEW
+= NINCS ÚJ
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Be van kapcsolva? Egyes lejátszók csak akkor jelennek meg, ha a kábel behelyezésekor egy gombot nyomva tartasz: próbáld újra M vagy a középső gomb nyomva tartásával.
+THE CHIPS ROCKSLOP KNOWS
+= A ROCKSLOP ÁLTAL ISMERT LAPKÁK
+SAME CHIP
+= UGYANAZ A LAPKA
+KNOWN CHIP
+= ISMERT LAPKA
+ACTIONS CHIP
+= ACTIONS LAPKA
+UNKNOWN DEVICE
+= ISMERETLEN ESZKÖZ
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Ez a lejátszó ugyanazt a lapkát használja, mint a(z) {0}. Még nem támogatjuk, de megtanulhatjuk.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Letöltő módban a triázs a flash-t is olvassa: a(z) {0} lépései működhetnek rajta.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Ez a lejátszó Actions lapkás, de nem a TS17-é. Még nem támogatjuk, de megtanulhatjuk.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Ez a lejátszó már a rockslop Rockboxát futtatja: ez egy {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= A rockslop nem ismeri fel ezt az USB-eszközt. Jelentsd be a lejátszó fotóival, és megnézzük.
+TRIAGE IT
+= TRIÁZS
+REPORT IT
+= BEJELENTÉS
+CONTINUE
+= TOVÁBB
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= A triázs elolvassa, amit tud, semmit nem ír, és elment egy fájlt, amit a hibajelentéshez csatolhatsz.
+TRIAGE SAVED
+= TRIÁZS MENTVE
+TRIAGE FAILED
+= TRIÁZS SIKERTELEN
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Csatold ezt a fájlt az új hibajelentéshez, az előlap, a hátlap és minden él fotójával. A rockslop megnyitotta a böngésződben.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Csatold ezt a fájlt egy új hibajelentéshez, az előlap, a hátlap és minden él fotójával: a HIBAJELENTÉS NYITÁSA elindít egyet.
+sold as {0}
+= {0} néven árulják
+{0} FAMILY
+= {0} CSALÁD
+READY
+= KÉSZ
+COMING SOON
+= HAMAROSAN
+DON'T KNOW WHICH ONE YOU HAVE?
+= NEM TUDOD, MELYIK VAN NÁLAD?
+a few questions about how it looks
+= néhány kérdés a kinézetéről
+HOLD POWER + VOL-
+= TARTSD: POWER + VOL-
+HOLD VOL-
+= TARTSD: VOL-
+unplugged: the player must be off
+= kihúzva: a lejátszónak kikapcsolva kell lennie
+keep holding {0} until it links
+= tartsd a(z) {0} gombot, amíg csatlakozik
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Előbb kapcsold ki a lejátszót, aztán tartsd a(z) {0} gombot a kábel behelyezése előtt, és tartsd tovább.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Megszakadt? Semmi nem veszett el: kapcsold ki, tartsd a(z) {0} gombot, csatlakoztass USB-t, és flashelj újra
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= KIKAPCSOL, TARTSD: {0}, USB BE
+OPEN THE ISSUE
+= HIBAJELENTÉS NYITÁSA
+COPY PATH
+= ÚTVONAL MÁSOLÁSA
+PATH COPIED
+= ÚTVONAL MÁSOLVA
+THIS IS A BAD IDEA
+= EZ ROSSZ ÖTLET
+it probably won't work
+= valószínűleg nem fog működni
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= A TRIÁZS úgy olvassa a lejátszót, hogy semmit nem ír rá, hibajelentéshez: így készül a saját Rockboxa.
+FLASH ANYWAY?
+= MÉGIS FLASHELED?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Valószínűleg nem fog működni: a Rockbox el sem indulhat egy olyan lejátszón, amit a rockslop nem ismer. A mentés előbb elkészül, és a letöltő módnak vissza kell hoznia. Inkább TRIÁZS, és elkészülhet a saját Rockboxa.
+YES, FLASH IT
+= IGEN, FLASHELED
+triage: {0} ({1})
+= triázs: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= nem letöltő módban, a rockslop által olvasott lapkához: az archívum azt tartalmazza, amit az USB mond
+reading the boot ROM, {0} KiB
+= a boot ROM olvasása, {0} KiB
+triage archive -> {0}
+= triázs archívum -> {0}
+could not save the triage archive {0}: {1}
+= nem sikerült menteni a triázs archívumot {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = HÚZD ÉS FORGASD

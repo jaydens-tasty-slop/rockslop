@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = גודל ההורדה שגוי: {0} בתים, לא {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = ההורדה לא תואמת לסכום הביקורת של GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= איזה מהם שלי?
+NOT SURE?
+= לא בטוח?
+identifying target
+= מזהה את המכשיר
+QUESTION {0}
+= שאלה {0}
+{0} PLAYERS LEFT
+= נותרו {0} נגנים
+NOT SURE
+= לא בטוח
+YES
+= כן
+NO
+= לא
+Does it have a touchscreen?
+= האם יש לו מסך מגע?
+the screen reacts to a finger
+= המסך מגיב לאצבע
+Is there a camera on the back?
+= האם יש מצלמה מאחור?
+a small round lens
+= עדשה עגולה קטנה
+Which USB port does it have?
+= איזה חיבור USB יש לו?
+look at the end of the cable that goes in the player
+= הסתכלו על קצה הכבל שנכנס לנגן
+USB-C
+= USB-C
+small and oval: fits either way up
+= קטן ואליפטי: נכנס לשני הכיוונים
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= שטוח עם דפנות משופעות: כיוון אחד
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= עבה וישן יותר: כיוון אחד
+How many keys are on its edges?
+= כמה כפתורים יש בצדדים?
+count every key you can press on the sides, top and bottom
+= ספרו כל כפתור בצדדים, למעלה ולמטה
+all on the right edge
+= כולם בצד ימין
+5 on the sides, plus power
+= 5 בצדדים, ועוד הפעלה
+Are the front keys flat touch keys that don't click?
+= האם הכפתורים בחזית שטוחים, מגע, בלי קליק?
+printed on the glass: nothing moves when you press them
+= מודפסים על הזכוכית: שום דבר לא זז בלחיצה
+Is there an ON/OFF switch, rather than a power key?
+= האם יש מתג ON/OFF ולא כפתור הפעלה?
+a switch stays where you push it
+= מתג נשאר במקום שדחפתם אותו
+Is there a power slide switch?
+= האם יש מתג הפעלה נשלף?
+on the top or bottom edge, beside the ports
+= בצד העליון או התחתון, ליד החיבורים
+Are there volume keys on the side?
+= האם יש כפתורי עוצמה בצד?
+keys you press on an edge
+= כפתורים שלוחצים בצד
+Are there separate M and Back keys next to the round pad?
+= האם יש כפתורי M וחזרה נפרדים ליד הלוח העגול?
+two keys of their own, above the pad
+= שני כפתורים משלהם, מעל הלוח
+IDENTIFIED
+= זוהה
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox רץ על ה-{0}: rockslop יכול להתקין אותו.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= מצטערים: עדיין אין Rockbox ל-{0}. חזרו בקרוב.
+Sorry: the {0}'s chip can't run Rockbox.
+= מצטערים: השבב של ה-{0} לא יכול להריץ Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= עדיין אף אחד לא יודע מה בתוך ה-{0}: rockslop יכול לברר.
+checking the releases
+= בודק גרסאות
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop לא הצליח לבדוק גרסאות (לא מקוון?): אולי עדיין אין גרסה עבורו.
+WRONG CHIP
+= שבב שגוי
+CHIP UNKNOWN
+= שבב לא ידוע
+CHECK YOURS
+= בדקו את שלכם
+Not sure? {0} shows photos of the {1} to compare with yours.
+= לא בטוחים? {0} מציג תמונות של ה-{1} להשוואה לשלכם.
+SEE PICTURES
+= ראו תמונות
+INSTALL ROCKBOX
+= התקנת ROCKBOX
+FIND OUT
+= גלו
+THAT'S NOT IT
+= זה לא זה
+YP3-A look-alike
+= דומה ל-YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= גוף פלסטיק עם ציפוי אוחז
+USB-C port
+= חיבור USB-C
+a round click wheel and a centre key, and no other keys
+= גלגל עגול ולחצן מרכזי, וללא כפתורים אחרים
+reset pinhole on the right edge
+= חור איפוס בצד ימין
+speaker on the back
+= רמקול מאחור
+plastic case: pink, red, blue, green, black or white
+= גוף פלסטיק: ורוד, אדום, כחול, ירוק, שחור או לבן
+power slide switch on the bottom
+= מתג הפעלה נשלף בתחתית
+round pad marked M and VOL, with track and play symbols
+= לוח עגול עם M ו-VOL, וסמלי רצועה והפעלה
+microSD slot on the right edge
+= חריץ microSD בצד ימין
+no reset pinhole
+= בלי חור איפוס
+aluminum case with plastic ends
+= גוף אלומיניום עם קצוות פלסטיק
+micro-USB port
+= חיבור micro-USB
+power slide switch on top
+= מתג הפעלה נשלף למעלה
+pad ring marked MENU and VOL, with track symbols
+= טבעת עם MENU ו-VOL, וסמלי רצועה
+microSD slot on top
+= חריץ microSD למעלה
+no speaker grill on the back
+= בלי סבכת רמקול מאחור
+aluminum case, just like the YP3-A
+= גוף אלומיניום, בדיוק כמו ה-YP3-A
+mini-USB port, not micro-USB
+= חיבור mini-USB, לא micro-USB
+star-shaped speaker grill on the back
+= סבכת רמקול בצורת כוכב מאחור
+power slide switch, and a pad ring marked MENU and VOL
+= מתג הפעלה נשלף, וטבעת עם MENU ו-VOL
+plastic case, often in two colours
+= גוף פלסטיק, לרוב בשני צבעים
+a ring of keys: M, Back and the track keys, with play in the centre
+= טבעת כפתורים: M, חזרה ורצועות, עם הפעלה במרכז
+volume up and down on the right edge
+= הגברה והנמכה בצד ימין
+on/off key on the bottom edge
+= כפתור הפעלה/כיבוי בצד התחתון
+reset pinhole on the back
+= חור איפוס מאחור
+hard white plastic case
+= גוף פלסטיק לבן קשיח
+M and Back keys beside the round pad
+= כפתורי M וחזרה ליד הלוח העגול
+the centre of the pad is the power key
+= מרכז הלוח הוא כפתור ההפעלה
+microSD slot on the left edge
+= חריץ microSD בצד שמאל
+aluminum case
+= גוף אלומיניום
+flat touch keys on the glass: menu, back, a round pad and play
+= כפתורי מגע שטוחים על הזכוכית: תפריט, חזרה, לוח עגול והפעלה
+power, Vol+ and Vol- on the edge
+= הפעלה, Vol+ ו-Vol- בצד
+reset pinhole
+= חור איפוס
+flat touch keys on the glass
+= כפתורי מגע שטוחים על הזכוכית
+2 keys on the side and an ON/OFF switch
+= 2 כפתורים בצד ומתג ON/OFF
+2.8" touchscreen
+= מסך מגע 2.8"
+metal frame
+= מסגרת מתכת
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= הפעלה, Vol+ ו-Vol- בצד ימין, עם חור איפוס
+touchscreen
+= מסך מגע
+plastic case
+= גוף פלסטיק
+5 keys on the edges, plus power
+= 5 כפתורים בצדדים, ועוד הפעלה
+a speaker
+= רמקול
+2" touchscreen
+= מסך מגע 2"
+a camera on the back
+= מצלמה מאחור
+metal frame; it comes with a case
+= מסגרת מתכת; מגיע עם נרתיק
+power on the left edge, Vol+ and Vol- on the right
+= הפעלה בצד שמאל, Vol+ ו-Vol- בימין
+3 keys on the edge
+= 3 כפתורים בצד
+plastic case with a clip
+= גוף פלסטיק עם קליפס
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= חברו את הנגן, דלוק, כרגיל. rockslop עוקב אחר USB אחר מכשיר חדש, ורק מסתכל: שום דבר לא נכתב אליו.
+waiting for a new USB device
+= ממתין למכשיר USB חדש
+NOTHING NEW
+= אין חדש
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= האם הוא דלוק? חלק מהנגנים מופיעים רק כשמחזיקים כפתור בעת חיבור הכבל: נסו שוב עם M או הכפתור המרכזי.
+THE CHIPS ROCKSLOP KNOWS
+= השבבים ש-ROCKSLOP מכיר
+SAME CHIP
+= אותו שבב
+KNOWN CHIP
+= שבב מוכר
+ACTIONS CHIP
+= שבב ACTIONS
+UNKNOWN DEVICE
+= מכשיר לא ידוע
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= נגן זה משתמש באותו שבב כמו ה-{0}. עדיין לא תומכים בו, אבל אפשר ללמוד אותו.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= במצב הורדה, ה-triage קורא גם את הפלאש שלו: השלבים של ה-{0} אולי יעבדו.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= בנגן זה יש שבב Actions, אך לא של ה-TS17. עדיין לא תומכים בו, אבל אפשר ללמוד אותו.
+This player runs rockslop's Rockbox already: it's a {0}.
+= נגן זה כבר מריץ את Rockbox של rockslop: זה {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop לא מזהה מכשיר USB זה. דווחו עליו, עם תמונות של הנגן, ונבדוק.
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= דווחו
+CONTINUE
+= המשך
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= ה-triage קורא מה שאפשר, לא כותב דבר, ושומר קובץ לצירוף לדיווח באג.
+TRIAGE SAVED
+= TRIAGE נשמר
+TRIAGE FAILED
+= TRIAGE נכשל
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= צרפו קובץ זה לבעיה החדשה, עם תמונות של החזית, הגב וכל צד. rockslop פתח את הבעיה בדפדפן.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= צרפו קובץ זה לבעיה חדשה, עם תמונות של החזית, הגב וכל צד: פתיחת הבעיה פותחת אחת.
+sold as {0}
+= נמכר כ-{0}
+{0} FAMILY
+= משפחת {0}
+READY
+= מוכן
+COMING SOON
+= בקרוב
+DON'T KNOW WHICH ONE YOU HAVE?
+= לא יודעים איזה יש לכם?
+a few questions about how it looks
+= כמה שאלות על המראה שלו
+HOLD POWER + VOL-
+= החזיקו POWER + VOL-
+HOLD VOL-
+= החזיקו VOL-
+unplugged: the player must be off
+= מנותק: הנגן חייב להיות כבוי
+keep holding {0} until it links
+= המשיכו להחזיק {0} עד החיבור
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= כבו את הנגן, אז החזיקו {0} לפני חיבור הכבל, והמשיכו להחזיק.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= נקטע? שום דבר לא אבד: כבו, החזיקו {0}, חברו USB ובצעו פלאש שוב
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= כבו, החזיקו {0}, חברו USB
+OPEN THE ISSUE
+= פתיחת הבעיה
+COPY PATH
+= העתקת נתיב
+PATH COPIED
+= הנתיב הועתק
+THIS IS A BAD IDEA
+= זה רעיון גרוע
+it probably won't work
+= כנראה לא יעבוד
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE קורא את הנגן בלי לכתוב דבר, לדיווח באג: כך נוצר ה-Rockbox שלו.
+FLASH ANYWAY?
+= לבצע פלאש בכל זאת?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= כנראה לא יעבוד: ייתכן ש-Rockbox לא יעלה בכלל בנגן ש-rockslop לא מכיר. הגיבוי נלקח קודם, ומצב הורדה אמור להחזיר אותו. עדיף TRIAGE, וכך אפשר ליצור לו Rockbox משלו.
+YES, FLASH IT
+= כן, בצעו פלאש
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= לא במצב הורדה עבור שבב ש-rockslop קורא: הארכיון מכיל את מה ש-USB מדווח
+reading the boot ROM, {0} KiB
+= קורא את ה-boot ROM, {0} KiB
+triage archive -> {0}
+= ארכיון triage -> {0}
+could not save the triage archive {0}: {1}
+= לא ניתן לשמור את ארכיון ה-triage {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = גרור לסיבוב

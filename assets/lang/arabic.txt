@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = حجم التنزيل خاطئ: {0} بايت لا {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = التنزيل لا يطابق مجموع التحقق لدى GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= أيّها جهازي؟
+NOT SURE?
+= لست متأكدًا؟
+identifying target
+= تحديد الهدف
+QUESTION {0}
+= السؤال {0}
+{0} PLAYERS LEFT
+= تبقّى {0} مشغلات
+NOT SURE
+= لا أدري
+YES
+= نعم
+NO
+= لا
+Does it have a touchscreen?
+= هل له شاشة لمس؟
+the screen reacts to a finger
+= الشاشة تستجيب للإصبع
+Is there a camera on the back?
+= هل توجد كاميرا في الخلف؟
+a small round lens
+= عدسة صغيرة مستديرة
+Which USB port does it have?
+= أي منفذ USB فيه؟
+look at the end of the cable that goes in the player
+= انظر إلى طرف الكابل الذي يدخل في المشغل
+USB-C
+= USB-C
+small and oval: fits either way up
+= صغير وبيضوي: يدخل من الوجهين
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= مسطح بجوانب مائلة: وجه واحد فقط
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= أسمك وأقدم: وجه واحد فقط
+How many keys are on its edges?
+= كم مفتاحًا على حوافه؟
+count every key you can press on the sides, top and bottom
+= عدّ كل مفتاح يمكنك ضغطه على الجانبين والأعلى والأسفل
+all on the right edge
+= كلها على الحافة اليمنى
+5 on the sides, plus power
+= 5 على الجوانب، إضافة إلى التشغيل
+Are the front keys flat touch keys that don't click?
+= هل المفاتيح الأمامية لمسية مسطحة لا تُصدر نقرة؟
+printed on the glass: nothing moves when you press them
+= مطبوعة على الزجاج: لا شيء يتحرك عند الضغط
+Is there an ON/OFF switch, rather than a power key?
+= هل يوجد مفتاح ON/OFF بدل زر التشغيل؟
+a switch stays where you push it
+= المفتاح يبقى حيث تدفعه
+Is there a power slide switch?
+= هل يوجد مفتاح تشغيل منزلق؟
+on the top or bottom edge, beside the ports
+= على الحافة العليا أو السفلى، بجانب المنافذ
+Are there volume keys on the side?
+= هل توجد مفاتيح صوت على الجانب؟
+keys you press on an edge
+= مفاتيح تضغطها على الحافة
+Are there separate M and Back keys next to the round pad?
+= هل يوجد مفتاحا M ورجوع منفصلان بجانب اللوحة المستديرة؟
+two keys of their own, above the pad
+= مفتاحان مستقلان فوق اللوحة
+IDENTIFIED
+= تم التعرف
+Rockbox runs on the {0}: rockslop can install it.
+= يعمل Rockbox على {0}: يستطيع rockslop تثبيته.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= عذرًا: لا يوجد Rockbox لـ{0} بعد. عد قريبًا.
+Sorry: the {0}'s chip can't run Rockbox.
+= عذرًا: شريحة {0} لا تستطيع تشغيل Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= لا أحد يعرف بعد ما بداخل {0}: يستطيع rockslop معرفة ذلك.
+checking the releases
+= فحص الإصدارات
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= تعذّر على rockslop فحص الإصدارات (دون اتصال؟): قد لا يوجد بناء له بعد.
+WRONG CHIP
+= شريحة خاطئة
+CHIP UNKNOWN
+= شريحة مجهولة
+CHECK YOURS
+= افحص جهازك
+Not sure? {0} shows photos of the {1} to compare with yours.
+= لست متأكدًا؟ يعرض {0} صور {1} لتقارنها بجهازك.
+SEE PICTURES
+= عرض الصور
+INSTALL ROCKBOX
+= تثبيت ROCKBOX
+FIND OUT
+= اكتشف
+THAT'S NOT IT
+= ليس هذا
+YP3-A look-alike
+= شبيه YP3-A
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= هيكل بلاستيكي بطلاء مانع للانزلاق
+USB-C port
+= منفذ USB-C
+a round click wheel and a centre key, and no other keys
+= عجلة نقر مستديرة ومفتاح أوسط، دون مفاتيح أخرى
+reset pinhole on the right edge
+= ثقب إعادة الضبط على الحافة اليمنى
+speaker on the back
+= مكبر صوت في الخلف
+plastic case: pink, red, blue, green, black or white
+= هيكل بلاستيكي: وردي أو أحمر أو أزرق أو أخضر أو أسود أو أبيض
+power slide switch on the bottom
+= مفتاح تشغيل منزلق في الأسفل
+round pad marked M and VOL, with track and play symbols
+= لوحة مستديرة عليها M وVOL، مع رموز المقطع والتشغيل
+microSD slot on the right edge
+= فتحة microSD على الحافة اليمنى
+no reset pinhole
+= بلا ثقب إعادة ضبط
+aluminum case with plastic ends
+= هيكل ألمنيوم بأطراف بلاستيكية
+micro-USB port
+= منفذ micro-USB
+power slide switch on top
+= مفتاح تشغيل منزلق في الأعلى
+pad ring marked MENU and VOL, with track symbols
+= حلقة اللوحة عليها MENU وVOL، مع رموز المقطع
+microSD slot on top
+= فتحة microSD في الأعلى
+no speaker grill on the back
+= بلا شبكة مكبر صوت في الخلف
+aluminum case, just like the YP3-A
+= هيكل ألمنيوم، مثل YP3-A تمامًا
+mini-USB port, not micro-USB
+= منفذ mini-USB، وليس micro-USB
+star-shaped speaker grill on the back
+= شبكة مكبر صوت على شكل نجمة في الخلف
+power slide switch, and a pad ring marked MENU and VOL
+= مفتاح تشغيل منزلق، وحلقة لوحة عليها MENU وVOL
+plastic case, often in two colours
+= هيكل بلاستيكي، غالبًا بلونين
+a ring of keys: M, Back and the track keys, with play in the centre
+= حلقة مفاتيح: M ورجوع ومفاتيح المقاطع، والتشغيل في الوسط
+volume up and down on the right edge
+= رفع وخفض الصوت على الحافة اليمنى
+on/off key on the bottom edge
+= مفتاح تشغيل/إيقاف على الحافة السفلية
+reset pinhole on the back
+= ثقب إعادة الضبط في الخلف
+hard white plastic case
+= هيكل بلاستيكي أبيض صلب
+M and Back keys beside the round pad
+= مفتاحا M ورجوع بجانب اللوحة المستديرة
+the centre of the pad is the power key
+= وسط اللوحة هو مفتاح التشغيل
+microSD slot on the left edge
+= فتحة microSD على الحافة اليسرى
+aluminum case
+= هيكل ألمنيوم
+flat touch keys on the glass: menu, back, a round pad and play
+= مفاتيح لمسية مسطحة على الزجاج: القائمة ورجوع ولوحة مستديرة والتشغيل
+power, Vol+ and Vol- on the edge
+= التشغيل وVol+ وVol- على الحافة
+reset pinhole
+= ثقب إعادة الضبط
+flat touch keys on the glass
+= مفاتيح لمسية مسطحة على الزجاج
+2 keys on the side and an ON/OFF switch
+= مفتاحان على الجانب ومفتاح ON/OFF
+2.8" touchscreen
+= شاشة لمس 2.8"
+metal frame
+= إطار معدني
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= التشغيل وVol+ وVol- على الحافة اليمنى، مع ثقب إعادة ضبط
+touchscreen
+= شاشة لمس
+plastic case
+= هيكل بلاستيكي
+5 keys on the edges, plus power
+= 5 مفاتيح على الحواف، إضافة إلى التشغيل
+a speaker
+= مكبر صوت
+2" touchscreen
+= شاشة لمس 2"
+a camera on the back
+= كاميرا في الخلف
+metal frame; it comes with a case
+= إطار معدني؛ يأتي مع غلاف
+power on the left edge, Vol+ and Vol- on the right
+= التشغيل على الحافة اليسرى، وVol+ وVol- على اليمنى
+3 keys on the edge
+= 3 مفاتيح على الحافة
+plastic case with a clip
+= هيكل بلاستيكي بمشبك
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= وصّل المشغل وهو قيد التشغيل كالمعتاد. يراقب rockslop منفذ USB بحثًا عن جهاز لم يكن موجودًا من قبل، ويكتفي بالنظر: لا يُكتب شيء عليه.
+waiting for a new USB device
+= بانتظار جهاز USB جديد
+NOTHING NEW
+= لا جديد
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= هل هو قيد التشغيل؟ بعض المشغلات لا تظهر إلا مع الضغط على مفتاح أثناء إدخال الكابل: جرّب مجددًا مع الضغط على M أو المفتاح الأوسط.
+THE CHIPS ROCKSLOP KNOWS
+= الشرائح التي يعرفها ROCKSLOP
+SAME CHIP
+= الشريحة نفسها
+KNOWN CHIP
+= شريحة معروفة
+ACTIONS CHIP
+= شريحة ACTIONS
+UNKNOWN DEVICE
+= جهاز مجهول
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= يستخدم هذا المشغل الشريحة نفسها في {0}. لا ندعمه بعد، لكن يمكننا تعلّمه.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= في وضع التنزيل يقرأ الفحص الفلاش أيضًا: قد تنجح خطوات {0} عليه.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= في هذا المشغل شريحة Actions، لكنها ليست شريحة TS17. لا ندعمه بعد، لكن يمكننا تعلّمه.
+This player runs rockslop's Rockbox already: it's a {0}.
+= يعمل هذا المشغل بـRockbox الخاص بـrockslop أصلًا: إنه {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= لا يتعرف rockslop على جهاز USB هذا. أبلغ عنه مع صور للمشغل وسننظر فيه.
+TRIAGE IT
+= افحصه
+REPORT IT
+= أبلغ عنه
+CONTINUE
+= متابعة
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= يقرأ الفحص ما يستطيع، ولا يكتب شيئًا، ويحفظ ملفًا لإرفاقه ببلاغ خلل.
+TRIAGE SAVED
+= تم حفظ الفحص
+TRIAGE FAILED
+= فشل الفحص
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= أرفق هذا الملف بالبلاغ الجديد، مع صور للواجهة والخلف وكل حافة. فتح rockslop البلاغ في متصفحك.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= أرفق هذا الملف ببلاغ جديد، مع صور للواجهة والخلف وكل حافة: يبدأ زر افتح البلاغ بلاغًا.
+sold as {0}
+= يُباع باسم {0}
+{0} FAMILY
+= عائلة {0}
+READY
+= جاهز
+COMING SOON
+= قريبًا
+DON'T KNOW WHICH ONE YOU HAVE?
+= لا تعرف أيّها لديك؟
+a few questions about how it looks
+= بضعة أسئلة عن شكله
+HOLD POWER + VOL-
+= اضغط POWER + VOL-
+HOLD VOL-
+= اضغط VOL-
+unplugged: the player must be off
+= بلا كابل: يجب أن يكون المشغل مطفأ
+keep holding {0} until it links
+= استمر بالضغط على {0} حتى يرتبط
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= أطفئ المشغل أولًا، ثم اضغط {0} قبل إدخال الكابل، واستمر بالضغط.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= انقطع؟ لا شيء يضيع: أطفئه، اضغط {0}، وصّل USB وأعد الفلاش
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= أطفئه، اضغط {0}، وصّل USB
+OPEN THE ISSUE
+= افتح البلاغ
+COPY PATH
+= انسخ المسار
+PATH COPIED
+= تم نسخ المسار
+THIS IS A BAD IDEA
+= هذه فكرة سيئة
+it probably won't work
+= على الأرجح لن يعمل
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= افحصه يقرأ المشغل دون كتابة أي شيء، لبلاغ خلل: هكذا يُصنع Rockbox الخاص به.
+FLASH ANYWAY?
+= فلاش على أي حال؟
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= على الأرجح لن يعمل: قد لا يبدأ Rockbox أصلًا على مشغل لا يعرفه rockslop. تؤخذ النسخة الاحتياطية أولًا، ووضع التنزيل يجب أن يعيده. افحصه بدلًا من ذلك، ويمكن صنع Rockbox الخاص به.
+YES, FLASH IT
+= نعم، فلاش
+triage: {0} ({1})
+= الفحص: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ليس في وضع التنزيل لشريحة يقرؤها rockslop: يحتوي الأرشيف ما يخبره به USB
+reading the boot ROM, {0} KiB
+= قراءة ROM الإقلاع، {0} KiB
+triage archive -> {0}
+= أرشيف الفحص -> {0}
+could not save the triage archive {0}: {1}
+= تعذّر حفظ أرشيف الفحص {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = اسحب للتدوير

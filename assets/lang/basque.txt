@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = deskargaren tamaina okerra da: {0} byte, ez {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = deskarga ez dator bat GitHub-en kontrol-batukariarekin: sha256 {0}
+WHICH ONE IS MINE?
+= ZEIN DA NIREA?
+NOT SURE?
+= EZ DAKIZU?
+identifying target
+= helburua identifikatzen
+QUESTION {0}
+= {0}. GALDERA
+{0} PLAYERS LEFT
+= {0} ERREPRODUKTAGAILU GERATZEN DIRA
+NOT SURE
+= EZ DAKIT
+YES
+= BAI
+NO
+= EZ
+Does it have a touchscreen?
+= Ukimen-pantaila du?
+the screen reacts to a finger
+= pantailak behatzari erantzuten dio
+Is there a camera on the back?
+= Kamera bat dago atzealdean?
+a small round lens
+= lente txiki zirkular bat
+Which USB port does it have?
+= Zer USB ataka du?
+look at the end of the cable that goes in the player
+= begiratu erreproduzitzailean sartzen den kablearen muturrari
+USB-C
+= USB-C
+small and oval: fits either way up
+= txikia eta obalatua: bi aldeetatik sartzen da
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= laua, alde makurrekin: alde batetik bakarrik
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= lodiagoa eta zaharragoa: alde batetik bakarrik
+How many keys are on its edges?
+= Zenbat tekla daude ertzetan?
+count every key you can press on the sides, top and bottom
+= zenbatu alboetan, goian eta behean sakatu ditzakezun tekla guztiak
+all on the right edge
+= guztiak eskuineko ertzean
+5 on the sides, plus power
+= 5 alboetan, gehi pizteko tekla
+Are the front keys flat touch keys that don't click?
+= Aurrealdeko teklak ukimen-tekla lauak dira, klik egiten ez dutenak?
+printed on the glass: nothing moves when you press them
+= beirari inprimatuak: ez da ezer mugitzen sakatzean
+Is there an ON/OFF switch, rather than a power key?
+= ON/OFF etengailu bat dago pizteko teklaren ordez?
+a switch stays where you push it
+= etengailu bat bultzatu duzun lekuan geratzen da
+Is there a power slide switch?
+= Pizteko irristatze-etengailu bat dago?
+on the top or bottom edge, beside the ports
+= goiko edo beheko ertzean, atakaren ondoan
+Are there volume keys on the side?
+= Bolumen-teklak daude alboan?
+keys you press on an edge
+= ertz batean sakatzen diren teklak
+Are there separate M and Back keys next to the round pad?
+= M eta Atzera tekla bereiziak daude pad borobilaren ondoan?
+two keys of their own, above the pad
+= bi tekla propio, padaren gainean
+IDENTIFIED
+= IDENTIFIKATUTA
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox {0} gailuan dabil: rockslop-ek instala dezake.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Barkatu: oraindik ez dago Rockbox {0} gailurako. Itzuli laster.
+Sorry: the {0}'s chip can't run Rockbox.
+= Barkatu: {0} gailuaren txipak ezin du Rockbox exekutatu.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Inork ez daki oraindik zer dagoen {0} gailuaren barruan: rockslop-ek jakin dezake.
+checking the releases
+= bertsioak egiaztatzen
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop-ek ezin izan ditu bertsioak egiaztatu (lineaz kanpo?): agian ez dago oraindik build-ik.
+WRONG CHIP
+= TXIP OKERRA
+CHIP UNKNOWN
+= TXIP EZEZAGUNA
+CHECK YOURS
+= EGIAZTATU ZUREA
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Ez zaude ziur? {0}(e)k {1} gailuaren argazkiak erakusten ditu zurearekin alderatzeko.
+SEE PICTURES
+= IKUSI ARGAZKIAK
+INSTALL ROCKBOX
+= INSTALATU ROCKBOX
+FIND OUT
+= JAKIN
+THAT'S NOT IT
+= EZ DA HAU
+YP3-A look-alike
+= YP3-A-ren antzekoa
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plastikozko kaxa, estaldura marruskakorrekin
+USB-C port
+= USB-C ataka
+a round click wheel and a centre key, and no other keys
+= gurpil borobil bat eta erdiko tekla bat, beste tekla gabe
+reset pinhole on the right edge
+= berrezartzeko zulo bat eskuineko ertzean
+speaker on the back
+= bozgorailua atzealdean
+plastic case: pink, red, blue, green, black or white
+= plastikozko kaxa: arrosa, gorria, urdina, berdea, beltza edo zuria
+power slide switch on the bottom
+= pizteko irristatze-etengailua behean
+round pad marked M and VOL, with track and play symbols
+= pad borobila M eta VOL markatuta, pista eta erreprodukzio ikurrekin
+microSD slot on the right edge
+= microSD zirrikitua eskuineko ertzean
+no reset pinhole
+= berrezartzeko zulorik ez
+aluminum case with plastic ends
+= aluminiozko kaxa, plastikozko muturrekin
+micro-USB port
+= micro-USB ataka
+power slide switch on top
+= pizteko irristatze-etengailua goian
+pad ring marked MENU and VOL, with track symbols
+= padaren eraztuna MENU eta VOL markatuta, pista ikurrekin
+microSD slot on top
+= microSD zirrikitua goian
+no speaker grill on the back
+= bozgorailu-saretarik ez atzealdean
+aluminum case, just like the YP3-A
+= aluminiozko kaxa, YP3-A bezalaxe
+mini-USB port, not micro-USB
+= mini-USB ataka, ez micro-USB
+star-shaped speaker grill on the back
+= izar formako bozgorailu-sareta atzealdean
+power slide switch, and a pad ring marked MENU and VOL
+= pizteko irristatze-etengailua, eta MENU eta VOL markatutako pad-eraztuna
+plastic case, often in two colours
+= plastikozko kaxa, askotan bi kolorekoa
+a ring of keys: M, Back and the track keys, with play in the centre
+= tekla-eraztun bat: M, Atzera eta pista teklak, erdian erreprodukzioa
+volume up and down on the right edge
+= bolumena igo eta jaitsi eskuineko ertzean
+on/off key on the bottom edge
+= piztu/itzali tekla beheko ertzean
+reset pinhole on the back
+= berrezartzeko zuloa atzealdean
+hard white plastic case
+= plastiko zuri gogorrezko kaxa
+M and Back keys beside the round pad
+= M eta Atzera teklak pad borobilaren ondoan
+the centre of the pad is the power key
+= padaren erdia pizteko tekla da
+microSD slot on the left edge
+= microSD zirrikitua ezkerreko ertzean
+aluminum case
+= aluminiozko kaxa
+flat touch keys on the glass: menu, back, a round pad and play
+= ukimen-tekla lauak beiran: menua, atzera, pad borobil bat eta erreprodukzioa
+power, Vol+ and Vol- on the edge
+= pizteko tekla, Vol+ eta Vol- ertzean
+reset pinhole
+= berrezartzeko zuloa
+flat touch keys on the glass
+= ukimen-tekla lauak beiran
+2 keys on the side and an ON/OFF switch
+= 2 tekla alboan eta ON/OFF etengailu bat
+2.8" touchscreen
+= 2,8" ukimen-pantaila
+metal frame
+= metalezko markoa
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= pizteko tekla, Vol+ eta Vol- eskuineko ertzean, berrezartzeko zulo batekin
+touchscreen
+= ukimen-pantaila
+plastic case
+= plastikozko kaxa
+5 keys on the edges, plus power
+= 5 tekla ertzetan, gehi pizteko tekla
+a speaker
+= bozgorailu bat
+2" touchscreen
+= 2" ukimen-pantaila
+a camera on the back
+= kamera bat atzealdean
+metal frame; it comes with a case
+= metalezko markoa; zorroarekin dator
+power on the left edge, Vol+ and Vol- on the right
+= pizteko tekla ezkerreko ertzean, Vol+ eta Vol- eskuinekoan
+3 keys on the edge
+= 3 tekla ertzean
+plastic case with a clip
+= plastikozko kaxa, klipekin
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Konektatu erreproduzitzailea piztuta, ohi bezala. rockslop-ek USB behatzen du lehen ez zegoen gailu bat agertzen den ikusteko, eta begiratu bakarrik egiten du: ez zaio ezer idazten.
+waiting for a new USB device
+= USB gailu berri baten zain
+NOTHING NEW
+= EZER EZ BERRIRIK
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Piztuta dago? Erreproduzitzaile batzuk kablea sartzean tekla bat sakatuta dagoenean bakarrik agertzen dira: saiatu berriro M edo erdiko tekla sakatuta.
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP-EK EZAGUTZEN DITUEN TXIPAK
+SAME CHIP
+= TXIP BERA
+KNOWN CHIP
+= TXIP EZAGUNA
+ACTIONS CHIP
+= ACTIONS TXIPA
+UNKNOWN DEVICE
+= GAILU EZEZAGUNA
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Erreproduzitzaile honek {0} gailuaren txip bera darabil. Oraindik ez dugu onartzen, baina ikas dezakegu.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= Deskarga moduan, azterketak bere flasha ere irakurtzen du: {0} gailuaren urratsek balio dezakete.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Erreproduzitzaile honek Actions txip bat du, baina ez TS17rena. Oraindik ez dugu onartzen, baina ikas dezakegu.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Erreproduzitzaile honek rockslop-en Rockbox darabil jada: {0} bat da.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop-ek ez du USB gailu hau ezagutzen. Jakinarazi, erreproduzitzailearen argazkiekin, eta begiratuko dugu.
+TRIAGE IT
+= AZTERTU
+REPORT IT
+= JAKINARAZI
+CONTINUE
+= JARRAITU
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Azterketak irakur dezakeena irakurtzen du, ezer idatzi gabe, eta akats-txosten batean erantsi beharreko fitxategi bat gordetzen du.
+TRIAGE SAVED
+= AZTERKETA GORDETA
+TRIAGE FAILED
+= AZTERKETAK HUTS EGIN DU
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Erantsi fitxategi hau issue berriari, aurrealdearen, atzealdearen eta ertz guztien argazkiekin. rockslop-ek issue-a zure nabigatzailean ireki du.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Erantsi fitxategi hau issue berri bati, aurrealdearen, atzealdearen eta ertz guztien argazkiekin: IREKI ISSUE-A botoiak bat hasten du.
+sold as {0}
+= {0} izenarekin saltzen da
+{0} FAMILY
+= {0} FAMILIA
+READY
+= PRESTA
+COMING SOON
+= LASTER
+DON'T KNOW WHICH ONE YOU HAVE?
+= EZ DAKIZU ZEIN DUZUN?
+a few questions about how it looks
+= itxuraz egindako galdera batzuk
+HOLD POWER + VOL-
+= EUTSI POWER + VOL-
+HOLD VOL-
+= EUTSI VOL-
+unplugged: the player must be off
+= deskonektatuta: erreproduzitzailea itzalita egon behar da
+keep holding {0} until it links
+= eutsi {0} lotu arte
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Itzali erreproduzitzailea lehenengo, gero eutsi {0} kablea sartu aurretik, eta jarraitu eusten.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Eten da? Ez da ezer galtzen: itzali, eutsi {0}, konektatu USB eta flasheatu berriro
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= ITZALI, EUTSI {0}, KONEKTATU USB
+OPEN THE ISSUE
+= IREKI ISSUE-A
+COPY PATH
+= KOPIATU BIDEA
+PATH COPIED
+= BIDEA KOPIATUTA
+THIS IS A BAD IDEA
+= IDEIA TXARRA DA HAU
+it probably won't work
+= ziurrenik ez du funtzionatuko
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= AZTERTU-k erreproduzitzailea irakurtzen du ezer idatzi gabe, akats-txosten baterako: horrela egiten da bere Rockbox propioa.
+FLASH ANYWAY?
+= FLASHEATU HALA ERE?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Ziurrenik ez du funtzionatuko: Rockbox agian ez da hasiko ere rockslop-ek ezagutzen ez duen erreproduzitzaile batean. Babeskopia lehenengo egiten da, eta deskarga moduak berreskuratu beharko luke. AZTERTU ordez, eta bere Rockbox propioa egin daiteke.
+YES, FLASH IT
+= BAI, FLASHEATU
+triage: {0} ({1})
+= azterketa: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ez dago deskarga moduan rockslop-ek irakurtzen duen txip baterako: artxiboak USB-k esaten duena dauka
+reading the boot ROM, {0} KiB
+= boot ROM-a irakurtzen, {0} KiB
+triage archive -> {0}
+= azterketa-artxiboa -> {0}
+could not save the triage archive {0}: {1}
+= ezin izan da {0} azterketa-artxiboa gorde: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ARRASTATU BIRATZEKO

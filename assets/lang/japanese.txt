@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = ダウンロードのサイズが違います：{0} バイト（正しくは {1}）
 the download doesn't match GitHub's checksum: sha256 {0}
 = ダウンロードが GitHub のチェックサムと一致しません：sha256 {0}
+WHICH ONE IS MINE?
+= どれが私の？
+NOT SURE?
+= わからない？
+identifying target
+= 機種を判定中
+QUESTION {0}
+= 質問 {0}
+{0} PLAYERS LEFT
+= 残り {0} 機種
+NOT SURE
+= わからない
+YES
+= はい
+NO
+= いいえ
+Does it have a touchscreen?
+= タッチスクリーンはありますか？
+the screen reacts to a finger
+= 画面が指に反応する
+Is there a camera on the back?
+= 背面にカメラはありますか？
+a small round lens
+= 小さな丸いレンズ
+Which USB port does it have?
+= USBポートはどれですか？
+look at the end of the cable that goes in the player
+= プレーヤーに挿す側のケーブルの端を見てください
+USB-C
+= USB-C
+small and oval: fits either way up
+= 小さく楕円形：上下どちらでも挿せる
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= 平たく側面が斜め：向きは一つだけ
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= 厚くて古い形：向きは一つだけ
+How many keys are on its edges?
+= 側面にキーはいくつありますか？
+count every key you can press on the sides, top and bottom
+= 側面・上・下の押せるキーをすべて数えてください
+all on the right edge
+= すべて右側面
+5 on the sides, plus power
+= 側面に5つ、電源も別
+Are the front keys flat touch keys that don't click?
+= 前面のキーはクリックしない平らなタッチキーですか？
+printed on the glass: nothing moves when you press them
+= ガラスに印刷：押しても何も動かない
+Is there an ON/OFF switch, rather than a power key?
+= 電源キーではなくON/OFFスイッチですか？
+a switch stays where you push it
+= スイッチは押した位置のまま
+Is there a power slide switch?
+= 電源スライドスイッチはありますか？
+on the top or bottom edge, beside the ports
+= 上か下の端、ポートの横
+Are there volume keys on the side?
+= 側面に音量キーはありますか？
+keys you press on an edge
+= 側面にある押すキー
+Are there separate M and Back keys next to the round pad?
+= 丸いパッドの横にMキーとBackキーは別にありますか？
+two keys of their own, above the pad
+= パッドの上に独立した2つのキー
+IDENTIFIED
+= 判定しました
+Rockbox runs on the {0}: rockslop can install it.
+= {0} では Rockbox が動きます：rockslop でインストールできます。
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= 申し訳ありません：{0} 用の Rockbox はまだありません。またお越しください。
+Sorry: the {0}'s chip can't run Rockbox.
+= 申し訳ありません：{0} のチップでは Rockbox は動きません。
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= {0} の中身はまだ誰も知りません：rockslop で調べられます。
+checking the releases
+= リリースを確認中
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop はリリースを確認できませんでした（オフライン？）：まだビルドがないかもしれません。
+WRONG CHIP
+= チップ不一致
+CHIP UNKNOWN
+= チップ不明
+CHECK YOURS
+= 自分の機種を確認
+Not sure? {0} shows photos of the {1} to compare with yours.
+= わからない？ {0} で {1} の写真を見て、手元の機種と比べられます。
+SEE PICTURES
+= 写真を見る
+INSTALL ROCKBOX
+= ROCKBOX をインストール
+FIND OUT
+= 調べる
+THAT'S NOT IT
+= 違います
+YP3-A look-alike
+= YP3-A 似
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= グリップ加工のプラスチック筐体
+USB-C port
+= USB-C ポート
+a round click wheel and a centre key, and no other keys
+= 丸いクリックホイールと中央キーのみ、他のキーなし
+reset pinhole on the right edge
+= 右側面にリセット穴
+speaker on the back
+= 背面にスピーカー
+plastic case: pink, red, blue, green, black or white
+= プラスチック筐体：ピンク、赤、青、緑、黒、白
+power slide switch on the bottom
+= 下に電源スライドスイッチ
+round pad marked M and VOL, with track and play symbols
+= MとVOLの丸いパッド、トラックと再生の記号付き
+microSD slot on the right edge
+= 右側面に microSD スロット
+no reset pinhole
+= リセット穴なし
+aluminum case with plastic ends
+= 両端がプラスチックのアルミ筐体
+micro-USB port
+= micro-USB ポート
+power slide switch on top
+= 上に電源スライドスイッチ
+pad ring marked MENU and VOL, with track symbols
+= MENUとVOLのパッドリング、トラック記号付き
+microSD slot on top
+= 上に microSD スロット
+no speaker grill on the back
+= 背面にスピーカーグリルなし
+aluminum case, just like the YP3-A
+= YP3-A と同じアルミ筐体
+mini-USB port, not micro-USB
+= mini-USB ポート、micro-USB ではない
+star-shaped speaker grill on the back
+= 背面に星形のスピーカーグリル
+power slide switch, and a pad ring marked MENU and VOL
+= 電源スライドスイッチと、MENUとVOLのパッドリング
+plastic case, often in two colours
+= プラスチック筐体、多くは2色
+a ring of keys: M, Back and the track keys, with play in the centre
+= キーのリング：M、Back、トラックキー、中央に再生
+volume up and down on the right edge
+= 右側面に音量アップ・ダウン
+on/off key on the bottom edge
+= 下の側面にオン/オフキー
+reset pinhole on the back
+= 背面にリセット穴
+hard white plastic case
+= 硬い白のプラスチック筐体
+M and Back keys beside the round pad
+= 丸いパッドの横にMキーとBackキー
+the centre of the pad is the power key
+= パッド中央が電源キー
+microSD slot on the left edge
+= 左側面に microSD スロット
+aluminum case
+= アルミ筐体
+flat touch keys on the glass: menu, back, a round pad and play
+= ガラス上の平らなタッチキー：メニュー、戻る、丸いパッド、再生
+power, Vol+ and Vol- on the edge
+= 側面に電源、Vol+、Vol-
+reset pinhole
+= リセット穴
+flat touch keys on the glass
+= ガラス上の平らなタッチキー
+2 keys on the side and an ON/OFF switch
+= 側面に2キーとON/OFFスイッチ
+2.8" touchscreen
+= 2.8インチタッチスクリーン
+metal frame
+= 金属フレーム
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= 右側面に電源、Vol+、Vol-、リセット穴付き
+touchscreen
+= タッチスクリーン
+plastic case
+= プラスチック筐体
+5 keys on the edges, plus power
+= 側面に5キー、電源も別
+a speaker
+= スピーカー
+2" touchscreen
+= 2インチタッチスクリーン
+a camera on the back
+= 背面にカメラ
+metal frame; it comes with a case
+= 金属フレーム：ケース付属
+power on the left edge, Vol+ and Vol- on the right
+= 左側面に電源、右側面に Vol+ と Vol-
+3 keys on the edge
+= 側面に3キー
+plastic case with a clip
+= クリップ付きプラスチック筐体
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= いつものようにプレーヤーの電源を入れて接続してください。rockslop は USB を見て、以前なかったデバイスを探すだけです。何も書き込みません。
+waiting for a new USB device
+= 新しい USB デバイスを待機中
+NOTHING NEW
+= 新規なし
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 電源は入っていますか？ 一部のプレーヤーはケーブルを挿すときキーを押し続けないと現れません：M か中央キーを押しながらもう一度。
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP が知っているチップ
+SAME CHIP
+= 同じチップ
+KNOWN CHIP
+= 既知のチップ
+ACTIONS CHIP
+= ACTIONS チップ
+UNKNOWN DEVICE
+= 不明なデバイス
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= このプレーヤーは {0} と同じチップです。まだ未対応ですが、調べられます。
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= ダウンロード モードでは、トリアージはフラッシュも読みます：{0} の手順が使えるかもしれません。
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= このプレーヤーは Actions チップですが、TS17 のものではありません。まだ未対応ですが、調べられます。
+This player runs rockslop's Rockbox already: it's a {0}.
+= このプレーヤーはすでに rockslop の Rockbox で動いています：{0} です。
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop はこの USB デバイスを認識できません。プレーヤーの写真を添えて報告してください。確認します。
+TRIAGE IT
+= トリアージ
+REPORT IT
+= 報告
+CONTINUE
+= 続ける
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= トリアージは読める範囲で読み、何も書き込まず、バグ報告に添付するファイルを保存します。
+TRIAGE SAVED
+= トリアージ保存
+TRIAGE FAILED
+= トリアージ失敗
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください。rockslop がブラウザーで issue を開きました。
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください：ISSUE を開くで作成できます。
+sold as {0}
+= {0} として販売
+{0} FAMILY
+= {0} ファミリー
+READY
+= 対応済み
+COMING SOON
+= 近日対応
+DON'T KNOW WHICH ONE YOU HAVE?
+= どれかわからない？
+a few questions about how it looks
+= 見た目についていくつか質問
+HOLD POWER + VOL-
+= POWER + VOL- を押し続ける
+HOLD VOL-
+= VOL- を押し続ける
+unplugged: the player must be off
+= 未接続：プレーヤーは電源オフにしてください
+keep holding {0} until it links
+= リンクするまで {0} を押し続ける
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= 先にプレーヤーの電源を切り、ケーブルを挿す前に {0} を押し、そのまま押し続けてください。
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= 中断した？ 何も失われません：電源を切り、{0} を押し、USB を接続してもう一度フラッシュ
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= 電源オフ、{0} 長押し、USB 接続
+OPEN THE ISSUE
+= ISSUE を開く
+COPY PATH
+= パスをコピー
+PATH COPIED
+= コピーしました
+THIS IS A BAD IDEA
+= やめた方がいい
+it probably won't work
+= 動かない可能性が高い
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= トリアージは何も書き込まずにプレーヤーを読み、バグ報告に使います：専用の Rockbox はそうして作られます。
+FLASH ANYWAY?
+= それでもフラッシュ？
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= 動かない可能性が高いです：rockslop が知らないプレーヤーでは Rockbox が起動すらしないかもしれません。バックアップは先に取られ、ダウンロード モードで戻せるはずです。代わりにトリアージすれば、専用の Rockbox を作れます。
+YES, FLASH IT
+= はい、フラッシュ
+triage: {0} ({1})
+= トリアージ：{0}（{1}）
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= rockslop が読むチップではダウンロード モードではない：アーカイブには USB が返す内容を保存
+reading the boot ROM, {0} KiB
+= ブート ROM を読み込み中、{0} KiB
+triage archive -> {0}
+= トリアージ アーカイブ -> {0}
+could not save the triage archive {0}: {1}
+= トリアージ アーカイブ {0} を保存できません：{1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ドラッグで回転

@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = 다운로드 크기가 맞지 않음: {0}바이트, 기대값 {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = 다운로드가 GitHub의 체크섬과 일치하지 않음: sha256 {0}
+WHICH ONE IS MINE?
+= 어느 것이 내 것?
+NOT SURE?
+= 잘 모르겠나요?
+identifying target
+= 기기 식별 중
+QUESTION {0}
+= 질문 {0}
+{0} PLAYERS LEFT
+= 플레이어 {0}개 남음
+NOT SURE
+= 모르겠음
+YES
+= 예
+NO
+= 아니요
+Does it have a touchscreen?
+= 터치스크린이 있나요?
+the screen reacts to a finger
+= 화면이 손가락에 반응함
+Is there a camera on the back?
+= 뒷면에 카메라가 있나요?
+a small round lens
+= 작고 둥근 렌즈
+Which USB port does it have?
+= USB 포트는 무엇인가요?
+look at the end of the cable that goes in the player
+= 플레이어에 꽂는 쪽 케이블 끝을 보세요
+USB-C
+= USB-C
+small and oval: fits either way up
+= 작고 타원형: 위아래 상관없이 꽂힘
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= 납작하고 옆면이 비스듬함: 한 방향만
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= 더 두껍고 오래된 형태: 한 방향만
+How many keys are on its edges?
+= 가장자리에 키가 몇 개 있나요?
+count every key you can press on the sides, top and bottom
+= 옆면, 위, 아래의 누를 수 있는 키를 모두 세세요
+all on the right edge
+= 모두 오른쪽 가장자리
+5 on the sides, plus power
+= 옆면에 5개, 전원 별도
+Are the front keys flat touch keys that don't click?
+= 앞면 키는 클릭되지 않는 평평한 터치 키인가요?
+printed on the glass: nothing moves when you press them
+= 유리에 인쇄됨: 눌러도 움직이지 않음
+Is there an ON/OFF switch, rather than a power key?
+= 전원 키 대신 ON/OFF 스위치가 있나요?
+a switch stays where you push it
+= 스위치는 민 자리에 그대로 있음
+Is there a power slide switch?
+= 전원 슬라이드 스위치가 있나요?
+on the top or bottom edge, beside the ports
+= 위 또는 아래 가장자리, 포트 옆
+Are there volume keys on the side?
+= 옆면에 볼륨 키가 있나요?
+keys you press on an edge
+= 가장자리에서 누르는 키
+Are there separate M and Back keys next to the round pad?
+= 둥근 패드 옆에 M과 Back 키가 따로 있나요?
+two keys of their own, above the pad
+= 패드 위에 독립된 키 2개
+IDENTIFIED
+= 식별됨
+Rockbox runs on the {0}: rockslop can install it.
+= {0}에서 Rockbox가 동작합니다: rockslop으로 설치할 수 있습니다.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= 죄송합니다: {0}용 Rockbox는 아직 없습니다. 곧 다시 오세요.
+Sorry: the {0}'s chip can't run Rockbox.
+= 죄송합니다: {0}의 칩은 Rockbox를 실행할 수 없습니다.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= {0} 안에 무엇이 있는지 아직 아무도 모릅니다: rockslop이 알아낼 수 있습니다.
+checking the releases
+= 릴리스 확인 중
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop이 릴리스를 확인하지 못했습니다(오프라인?): 아직 빌드가 없을 수 있습니다.
+WRONG CHIP
+= 칩 불일치
+CHIP UNKNOWN
+= 칩 알 수 없음
+CHECK YOURS
+= 내 기기 확인
+Not sure? {0} shows photos of the {1} to compare with yours.
+= 잘 모르겠나요? {0}에서 {1} 사진을 보고 비교해 보세요.
+SEE PICTURES
+= 사진 보기
+INSTALL ROCKBOX
+= ROCKBOX 설치
+FIND OUT
+= 알아보기
+THAT'S NOT IT
+= 이게 아님
+YP3-A look-alike
+= YP3-A 유사품
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= 미끄럼 방지 코팅의 플라스틱 케이스
+USB-C port
+= USB-C 포트
+a round click wheel and a centre key, and no other keys
+= 둥근 클릭 휠과 가운데 키, 다른 키 없음
+reset pinhole on the right edge
+= 오른쪽 가장자리에 리셋 구멍
+speaker on the back
+= 뒷면에 스피커
+plastic case: pink, red, blue, green, black or white
+= 플라스틱 케이스: 분홍, 빨강, 파랑, 초록, 검정 또는 흰색
+power slide switch on the bottom
+= 아래쪽에 전원 슬라이드 스위치
+round pad marked M and VOL, with track and play symbols
+= M과 VOL이 표시된 둥근 패드, 트랙과 재생 기호
+microSD slot on the right edge
+= 오른쪽 가장자리에 microSD 슬롯
+no reset pinhole
+= 리셋 구멍 없음
+aluminum case with plastic ends
+= 양 끝이 플라스틱인 알루미늄 케이스
+micro-USB port
+= micro-USB 포트
+power slide switch on top
+= 위쪽에 전원 슬라이드 스위치
+pad ring marked MENU and VOL, with track symbols
+= MENU와 VOL이 표시된 패드 링, 트랙 기호
+microSD slot on top
+= 위쪽에 microSD 슬롯
+no speaker grill on the back
+= 뒷면에 스피커 그릴 없음
+aluminum case, just like the YP3-A
+= YP3-A와 같은 알루미늄 케이스
+mini-USB port, not micro-USB
+= mini-USB 포트, micro-USB 아님
+star-shaped speaker grill on the back
+= 뒷면에 별 모양 스피커 그릴
+power slide switch, and a pad ring marked MENU and VOL
+= 전원 슬라이드 스위치, MENU와 VOL이 표시된 패드 링
+plastic case, often in two colours
+= 플라스틱 케이스, 대개 투톤
+a ring of keys: M, Back and the track keys, with play in the centre
+= 키 링: M, Back, 트랙 키, 가운데 재생
+volume up and down on the right edge
+= 오른쪽 가장자리에 볼륨 업/다운
+on/off key on the bottom edge
+= 아래 가장자리에 온/오프 키
+reset pinhole on the back
+= 뒷면에 리셋 구멍
+hard white plastic case
+= 단단한 흰색 플라스틱 케이스
+M and Back keys beside the round pad
+= 둥근 패드 옆에 M과 Back 키
+the centre of the pad is the power key
+= 패드 가운데가 전원 키
+microSD slot on the left edge
+= 왼쪽 가장자리에 microSD 슬롯
+aluminum case
+= 알루미늄 케이스
+flat touch keys on the glass: menu, back, a round pad and play
+= 유리 위 평평한 터치 키: 메뉴, 뒤로, 둥근 패드, 재생
+power, Vol+ and Vol- on the edge
+= 가장자리에 전원, Vol+, Vol-
+reset pinhole
+= 리셋 구멍
+flat touch keys on the glass
+= 유리 위 평평한 터치 키
+2 keys on the side and an ON/OFF switch
+= 옆면에 키 2개와 ON/OFF 스위치
+2.8" touchscreen
+= 2.8" 터치스크린
+metal frame
+= 금속 프레임
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= 오른쪽 가장자리에 전원, Vol+, Vol-, 리셋 구멍
+touchscreen
+= 터치스크린
+plastic case
+= 플라스틱 케이스
+5 keys on the edges, plus power
+= 가장자리에 5개, 전원 별도
+a speaker
+= 스피커
+2" touchscreen
+= 2" 터치스크린
+a camera on the back
+= 뒷면에 카메라
+metal frame; it comes with a case
+= 금속 프레임, 케이스 포함
+power on the left edge, Vol+ and Vol- on the right
+= 왼쪽에 전원, 오른쪽에 Vol+와 Vol-
+3 keys on the edge
+= 가장자리에 키 3개
+plastic case with a clip
+= 클립이 있는 플라스틱 케이스
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= 플레이어를 켠 채로 평소처럼 연결하세요. rockslop은 USB에서 새 기기를 찾기만 하고 아무것도 쓰지 않습니다.
+waiting for a new USB device
+= 새 USB 기기 대기 중
+NOTHING NEW
+= 새 기기 없음
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 켜져 있나요? 일부 플레이어는 케이블을 꽂을 때 키를 누르고 있어야 나타납니다: M 또는 가운데 키를 누른 채 다시 시도하세요.
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP이 아는 칩
+SAME CHIP
+= 같은 칩
+KNOWN CHIP
+= 알려진 칩
+ACTIONS CHIP
+= ACTIONS 칩
+UNKNOWN DEVICE
+= 알 수 없는 기기
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= 이 플레이어는 {0}와 같은 칩을 씁니다. 아직 지원하지 않지만 알아볼 수 있습니다.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= 다운로드 모드에서는 트리아지가 플래시도 읽습니다: {0}의 단계가 통할 수 있습니다.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= 이 플레이어는 Actions 칩이지만 TS17의 칩은 아닙니다. 아직 지원하지 않지만 알아볼 수 있습니다.
+This player runs rockslop's Rockbox already: it's a {0}.
+= 이 플레이어는 이미 rockslop의 Rockbox로 동작합니다: {0}입니다.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop이 이 USB 기기를 인식하지 못합니다. 플레이어 사진과 함께 신고해 주시면 살펴보겠습니다.
+TRIAGE IT
+= 트리아지
+REPORT IT
+= 신고
+CONTINUE
+= 계속
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= 트리아지는 읽을 수 있는 것을 읽고, 아무것도 쓰지 않으며, 버그 신고에 첨부할 파일을 저장합니다.
+TRIAGE SAVED
+= 트리아지 저장됨
+TRIAGE FAILED
+= 트리아지 실패
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요. rockslop이 브라우저에서 이슈를 열었습니다.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요: 이슈 열기로 시작합니다.
+sold as {0}
+= {0}로 판매
+{0} FAMILY
+= {0} 제품군
+READY
+= 준비됨
+COMING SOON
+= 곧 지원
+DON'T KNOW WHICH ONE YOU HAVE?
+= 무엇인지 모르시나요?
+a few questions about how it looks
+= 외관에 관한 몇 가지 질문
+HOLD POWER + VOL-
+= POWER + VOL- 누르기
+HOLD VOL-
+= VOL- 누르기
+unplugged: the player must be off
+= 연결 해제: 플레이어는 꺼져 있어야 함
+keep holding {0} until it links
+= 연결될 때까지 {0} 누르고 있기
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= 먼저 플레이어를 끄고, 케이블을 꽂기 전에 {0}를 누른 채 계속 누르세요.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= 중단됐나요? 잃은 것은 없습니다: 끄고, {0}를 누르고, USB를 연결해 다시 플래시하세요
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= 끄기, {0} 누르기, USB 연결
+OPEN THE ISSUE
+= 이슈 열기
+COPY PATH
+= 경로 복사
+PATH COPIED
+= 경로 복사됨
+THIS IS A BAD IDEA
+= 좋지 않은 생각입니다
+it probably won't work
+= 작동하지 않을 가능성이 큼
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= 트리아지는 아무것도 쓰지 않고 플레이어를 읽어 버그 신고에 씁니다: 전용 Rockbox는 그렇게 만들어집니다.
+FLASH ANYWAY?
+= 그래도 플래시?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= 작동하지 않을 가능성이 큽니다: rockslop이 모르는 플레이어에서는 Rockbox가 시작조차 안 될 수 있습니다. 백업은 먼저 만들어지고 다운로드 모드로 복구할 수 있을 것입니다. 대신 트리아지하면 전용 Rockbox를 만들 수 있습니다.
+YES, FLASH IT
+= 예, 플래시
+triage: {0} ({1})
+= 트리아지: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= rockslop이 읽는 칩인데 다운로드 모드가 아님: 아카이브에는 USB가 알려주는 내용만 있음
+reading the boot ROM, {0} KiB
+= 부트 ROM 읽는 중, {0} KiB
+triage archive -> {0}
+= 트리아지 아카이브 -> {0}
+could not save the triage archive {0}: {1}
+= 트리아지 아카이브 {0}을(를) 저장할 수 없음: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = 드래그하여 회전

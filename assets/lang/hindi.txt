@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = डाउनलोड का आकार गलत है: {0} बाइट, {1} नहीं
 the download doesn't match GitHub's checksum: sha256 {0}
 = डाउनलोड GitHub के चेकसम से मेल नहीं खाता: sha256 {0}
+WHICH ONE IS MINE?
+= मेरा कौन सा है?
+NOT SURE?
+= पक्का नहीं?
+identifying target
+= डिवाइस पहचान रहे हैं
+QUESTION {0}
+= प्रश्न {0}
+{0} PLAYERS LEFT
+= {0} प्लेयर बचे
+NOT SURE
+= पक्का नहीं
+YES
+= हाँ
+NO
+= नहीं
+Does it have a touchscreen?
+= क्या इसमें टचस्क्रीन है?
+the screen reacts to a finger
+= स्क्रीन उँगली से चलती है
+Is there a camera on the back?
+= क्या पीछे कैमरा है?
+a small round lens
+= एक छोटा गोल लेंस
+Which USB port does it have?
+= इसमें कौन सा USB पोर्ट है?
+look at the end of the cable that goes in the player
+= केबल का वह सिरा देखें जो प्लेयर में लगता है
+USB-C
+= USB-C
+small and oval: fits either way up
+= छोटा और अंडाकार: किसी भी तरफ़ लगता है
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= चपटा, ढलवाँ किनारे: एक ही तरफ़ लगता है
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= मोटा और पुराना: एक ही तरफ़ लगता है
+How many keys are on its edges?
+= किनारों पर कितने बटन हैं?
+count every key you can press on the sides, top and bottom
+= बगल, ऊपर और नीचे के हर बटन को गिनें
+all on the right edge
+= सब दाएँ किनारे पर
+5 on the sides, plus power
+= बगल में 5, साथ में पावर
+Are the front keys flat touch keys that don't click?
+= क्या आगे के बटन चपटे टच बटन हैं जो क्लिक नहीं करते?
+printed on the glass: nothing moves when you press them
+= काँच पर छपे हैं: दबाने पर कुछ हिलता नहीं
+Is there an ON/OFF switch, rather than a power key?
+= क्या पावर बटन की जगह ON/OFF स्विच है?
+a switch stays where you push it
+= स्विच वहीं रहता है जहाँ धकेलें
+Is there a power slide switch?
+= क्या पावर स्लाइड स्विच है?
+on the top or bottom edge, beside the ports
+= ऊपर या नीचे के किनारे पर, पोर्ट के पास
+Are there volume keys on the side?
+= क्या बगल में वॉल्यूम बटन हैं?
+keys you press on an edge
+= किनारे पर दबाने वाले बटन
+Are there separate M and Back keys next to the round pad?
+= क्या गोल पैड के पास अलग M और Back बटन हैं?
+two keys of their own, above the pad
+= पैड के ऊपर दो अपने बटन
+IDENTIFIED
+= पहचाना गया
+Rockbox runs on the {0}: rockslop can install it.
+= {0} पर Rockbox चलता है: rockslop इसे इंस्टॉल कर सकता है।
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= क्षमा करें: {0} के लिए अभी Rockbox नहीं है। जल्द लौटें।
+Sorry: the {0}'s chip can't run Rockbox.
+= क्षमा करें: {0} की चिप Rockbox नहीं चला सकती।
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= {0} के अंदर क्या है, यह अभी कोई नहीं जानता: rockslop पता लगा सकता है।
+checking the releases
+= रिलीज़ जाँच रहे हैं
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop रिलीज़ नहीं जाँच सका (ऑफ़लाइन?): शायद इसके लिए अभी बिल्ड नहीं है।
+WRONG CHIP
+= गलत चिप
+CHIP UNKNOWN
+= चिप अज्ञात
+CHECK YOURS
+= अपना जाँचें
+Not sure? {0} shows photos of the {1} to compare with yours.
+= पक्का नहीं? {0} आपके {1} से मिलाने के लिए उसकी फ़ोटो दिखाता है।
+SEE PICTURES
+= फ़ोटो देखें
+INSTALL ROCKBOX
+= ROCKBOX इंस्टॉल करें
+FIND OUT
+= पता लगाएँ
+THAT'S NOT IT
+= यह नहीं है
+YP3-A look-alike
+= YP3-A जैसा
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= ग्रिप वाली कोटिंग के साथ प्लास्टिक केस
+USB-C port
+= USB-C पोर्ट
+a round click wheel and a centre key, and no other keys
+= एक गोल क्लिक व्हील और बीच की कुंजी, और कोई बटन नहीं
+reset pinhole on the right edge
+= दाएँ किनारे पर रीसेट छेद
+speaker on the back
+= पीछे स्पीकर
+plastic case: pink, red, blue, green, black or white
+= प्लास्टिक केस: गुलाबी, लाल, नीला, हरा, काला या सफ़ेद
+power slide switch on the bottom
+= नीचे पावर स्लाइड स्विच
+round pad marked M and VOL, with track and play symbols
+= M और VOL लिखा गोल पैड, ट्रैक और प्ले चिह्नों के साथ
+microSD slot on the right edge
+= दाएँ किनारे पर microSD स्लॉट
+no reset pinhole
+= रीसेट छेद नहीं
+aluminum case with plastic ends
+= प्लास्टिक सिरों वाला एल्युमिनियम केस
+micro-USB port
+= micro-USB पोर्ट
+power slide switch on top
+= ऊपर पावर स्लाइड स्विच
+pad ring marked MENU and VOL, with track symbols
+= MENU और VOL लिखा पैड रिंग, ट्रैक चिह्नों के साथ
+microSD slot on top
+= ऊपर microSD स्लॉट
+no speaker grill on the back
+= पीछे स्पीकर ग्रिल नहीं
+aluminum case, just like the YP3-A
+= एल्युमिनियम केस, बिल्कुल YP3-A जैसा
+mini-USB port, not micro-USB
+= mini-USB पोर्ट, micro-USB नहीं
+star-shaped speaker grill on the back
+= पीछे तारे के आकार की स्पीकर ग्रिल
+power slide switch, and a pad ring marked MENU and VOL
+= पावर स्लाइड स्विच, और MENU व VOL लिखा पैड रिंग
+plastic case, often in two colours
+= प्लास्टिक केस, अक्सर दो रंगों में
+a ring of keys: M, Back and the track keys, with play in the centre
+= बटनों का रिंग: M, Back और ट्रैक बटन, बीच में प्ले
+volume up and down on the right edge
+= दाएँ किनारे पर वॉल्यूम ऊपर-नीचे
+on/off key on the bottom edge
+= नीचे के किनारे पर ऑन/ऑफ़ बटन
+reset pinhole on the back
+= पीछे रीसेट छेद
+hard white plastic case
+= कठोर सफ़ेद प्लास्टिक केस
+M and Back keys beside the round pad
+= गोल पैड के पास M और Back बटन
+the centre of the pad is the power key
+= पैड का केंद्र पावर बटन है
+microSD slot on the left edge
+= बाएँ किनारे पर microSD स्लॉट
+aluminum case
+= एल्युमिनियम केस
+flat touch keys on the glass: menu, back, a round pad and play
+= काँच पर चपटे टच बटन: मेनू, बैक, गोल पैड और प्ले
+power, Vol+ and Vol- on the edge
+= किनारे पर पावर, Vol+ और Vol-
+reset pinhole
+= रीसेट छेद
+flat touch keys on the glass
+= काँच पर चपटे टच बटन
+2 keys on the side and an ON/OFF switch
+= बगल में 2 बटन और ON/OFF स्विच
+2.8" touchscreen
+= 2.8" टचस्क्रीन
+metal frame
+= धातु का फ़्रेम
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= दाएँ किनारे पर पावर, Vol+ और Vol-, और रीसेट छेद
+touchscreen
+= टचस्क्रीन
+plastic case
+= प्लास्टिक केस
+5 keys on the edges, plus power
+= किनारों पर 5 बटन, साथ में पावर
+a speaker
+= एक स्पीकर
+2" touchscreen
+= 2" टचस्क्रीन
+a camera on the back
+= पीछे कैमरा
+metal frame; it comes with a case
+= धातु का फ़्रेम; केस के साथ आता है
+power on the left edge, Vol+ and Vol- on the right
+= बाएँ किनारे पर पावर, दाएँ पर Vol+ और Vol-
+3 keys on the edge
+= किनारे पर 3 बटन
+plastic case with a clip
+= क्लिप वाला प्लास्टिक केस
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= प्लेयर को चालू करके हमेशा की तरह लगाएँ। rockslop USB पर नए डिवाइस पर नज़र रखता है और केवल देखता है: उसमें कुछ नहीं लिखा जाता।
+waiting for a new USB device
+= नए USB डिवाइस की प्रतीक्षा
+NOTHING NEW
+= कुछ नया नहीं
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= क्या यह चालू है? कुछ प्लेयर केबल लगाते समय कुंजी दबाए रखने पर ही दिखते हैं: M या बीच की कुंजी दबाकर फिर कोशिश करें।
+THE CHIPS ROCKSLOP KNOWS
+= ROCKSLOP की जानी चिपें
+SAME CHIP
+= वही चिप
+KNOWN CHIP
+= जानी चिप
+ACTIONS CHIP
+= ACTIONS चिप
+UNKNOWN DEVICE
+= अज्ञात डिवाइस
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= यह प्लेयर {0} जैसी ही चिप इस्तेमाल करता है। हम इसे अभी सपोर्ट नहीं करते, पर सीख सकते हैं।
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= डाउनलोड मोड में triage इसका फ़्लैश भी पढ़ता है: {0} के चरण इस पर चल सकते हैं।
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= इस प्लेयर में Actions चिप है, पर TS17 वाली नहीं। हम इसे अभी सपोर्ट नहीं करते, पर सीख सकते हैं।
+This player runs rockslop's Rockbox already: it's a {0}.
+= यह प्लेयर पहले से rockslop का Rockbox चलाता है: यह {0} है।
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop इस USB डिवाइस को नहीं पहचानता। प्लेयर की फ़ोटो के साथ इसकी रिपोर्ट करें, हम देखेंगे।
+TRIAGE IT
+= TRIAGE
+REPORT IT
+= रिपोर्ट करें
+CONTINUE
+= जारी रखें
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Triage जो पढ़ सकता है पढ़ता है, कुछ नहीं लिखता, और बग रिपोर्ट के लिए एक फ़ाइल सहेजता है।
+TRIAGE SAVED
+= TRIAGE सहेजा
+TRIAGE FAILED
+= TRIAGE विफल
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ। rockslop ने इश्यू आपके ब्राउज़र में खोल दिया।
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ: इश्यू खोलें से एक शुरू होता है।
+sold as {0}
+= {0} नाम से बिकता है
+{0} FAMILY
+= {0} परिवार
+READY
+= तैयार
+COMING SOON
+= जल्द आ रहा
+DON'T KNOW WHICH ONE YOU HAVE?
+= पता नहीं कौन सा है?
+a few questions about how it looks
+= रूप-रंग के बारे में कुछ सवाल
+HOLD POWER + VOL-
+= POWER + VOL- दबाए रखें
+HOLD VOL-
+= VOL- दबाए रखें
+unplugged: the player must be off
+= अनप्लग: प्लेयर बंद होना चाहिए
+keep holding {0} until it links
+= लिंक होने तक {0} दबाए रखें
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= पहले प्लेयर बंद करें, फिर केबल लगाने से पहले {0} दबाएँ, और दबाए रखें।
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= बीच में रुक गया? कुछ नहीं खोया: बंद करें, {0} दबाएँ, USB लगाएँ और फिर फ़्लैश करें
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= बंद करें, {0} दबाएँ, USB लगाएँ
+OPEN THE ISSUE
+= इश्यू खोलें
+COPY PATH
+= पाथ कॉपी करें
+PATH COPIED
+= पाथ कॉपी हुआ
+THIS IS A BAD IDEA
+= यह बुरा विचार है
+it probably won't work
+= शायद यह नहीं चलेगा
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= TRIAGE प्लेयर को बिना कुछ लिखे पढ़ता है, बग रिपोर्ट के लिए: ऐसे ही इसका अपना Rockbox बनता है।
+FLASH ANYWAY?
+= फिर भी फ़्लैश करें?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= शायद यह नहीं चलेगा: जिस प्लेयर को rockslop नहीं जानता, उस पर हो सकता है Rockbox शुरू ही न हो। बैकअप पहले लिया जाता है, और डाउनलोड मोड इसे वापस ला देगा। बेहतर है TRIAGE करें, तब इसका अपना Rockbox बन सकता है।
+YES, FLASH IT
+= हाँ, फ़्लैश करें
+triage: {0} ({1})
+= triage: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= rockslop की पढ़ी जाने वाली चिप के लिए डाउनलोड मोड में नहीं: आर्काइव में वही है जो USB बताता है
+reading the boot ROM, {0} KiB
+= बूट ROM पढ़ रहे हैं, {0} KiB
+triage archive -> {0}
+= triage आर्काइव -> {0}
+could not save the triage archive {0}: {1}
+= triage आर्काइव {0} सहेजा न जा सका: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = घुमाने के लिए खींचें

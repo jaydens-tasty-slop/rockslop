@@ -557,6 +557,304 @@ the download is the wrong size: {0} bytes, not {1}
 = la elŝuto havas malĝustan grandon: {0} bajtoj, ne {1}
 the download doesn't match GitHub's checksum: sha256 {0}
 = la elŝuto ne kongruas kun la kontrolsumo de GitHub: sha256 {0}
+WHICH ONE IS MINE?
+= KIU ESTAS MIA?
+NOT SURE?
+= NE CERTAS?
+identifying target
+= identigo de celo
+QUESTION {0}
+= DEMANDO {0}
+{0} PLAYERS LEFT
+= RESTAS {0} LUDILOJ
+NOT SURE
+= NE SCIAS
+YES
+= JES
+NO
+= NE
+Does it have a touchscreen?
+= Ĉu ĝi havas tuŝekranon?
+the screen reacts to a finger
+= la ekrano reagas al fingro
+Is there a camera on the back?
+= Ĉu estas kamerao malantaŭe?
+a small round lens
+= malgranda ronda lenso
+Which USB port does it have?
+= Kian USB-pordon ĝi havas?
+look at the end of the cable that goes in the player
+= rigardu la finon de la kablo, kiu iras en la ludilon
+USB-C
+= USB-C
+small and oval: fits either way up
+= malgranda kaj ovala: konvenas ambaŭflanke
+MICRO-USB
+= MICRO-USB
+flat, with sloped sides: one way up
+= plata, kun deklivaj flankoj: nur unu direkte
+MINI-USB
+= MINI-USB
+thicker and older: one way up
+= pli dika kaj pli malnova: nur unu direkte
+How many keys are on its edges?
+= Kiom da klavoj estas sur ĝiaj randoj?
+count every key you can press on the sides, top and bottom
+= kalkulu ĉiun klavon, kiun vi povas premi sur la flankoj, supre kaj malsupre
+all on the right edge
+= ĉiuj sur la dekstra rando
+5 on the sides, plus power
+= 5 sur la flankoj, plus ŝalto
+Are the front keys flat touch keys that don't click?
+= Ĉu la antaŭaj klavoj estas ebenaj tuŝklavoj, kiuj ne klakas?
+printed on the glass: nothing moves when you press them
+= presitaj sur la vitro: nenio moviĝas kiam vi premas
+Is there an ON/OFF switch, rather than a power key?
+= Ĉu estas ON/OFF-ŝaltilo anstataŭ ŝaltoklavo?
+a switch stays where you push it
+= ŝaltilo restas kie vi ŝovis ĝin
+Is there a power slide switch?
+= Ĉu estas gliŝaltilo?
+on the top or bottom edge, beside the ports
+= sur la supra aŭ malsupra rando, apud la pordoj
+Are there volume keys on the side?
+= Ĉu estas laŭtecaj klavoj sur la flanko?
+keys you press on an edge
+= klavoj, kiujn vi premas sur rando
+Are there separate M and Back keys next to the round pad?
+= Ĉu estas apartaj M- kaj Reen-klavoj apud la ronda plato?
+two keys of their own, above the pad
+= du propraj klavoj, super la plato
+IDENTIFIED
+= IDENTIGITA
+Rockbox runs on the {0}: rockslop can install it.
+= Rockbox funkcias sur la {0}: rockslop povas instali ĝin.
+Sorry: there's no Rockbox for the {0} yet. Come back soon.
+= Pardonon: ankoraŭ ne ekzistas Rockbox por la {0}. Revenu baldaŭ.
+Sorry: the {0}'s chip can't run Rockbox.
+= Pardonon: la peceto de la {0} ne povas ruli Rockbox.
+Nobody knows what's inside the {0} yet: rockslop can find out.
+= Neniu ankoraŭ scias, kio estas en la {0}: rockslop povas ekscii.
+checking the releases
+= kontrolo de la eldonoj
+rockslop couldn't check the releases (offline?): there may be no build for it yet.
+= rockslop ne povis kontroli la eldonojn (malkonektite?): eble ankoraŭ ne estas kompilaĵo.
+WRONG CHIP
+= MALĜUSTA PECETO
+CHIP UNKNOWN
+= PECETO NEKONATA
+CHECK YOURS
+= KONTROLU VIAN
+Not sure? {0} shows photos of the {1} to compare with yours.
+= Ne certas? {0} montras fotojn de la {1} por kompari kun la via.
+SEE PICTURES
+= VIDI FOTOJN
+INSTALL ROCKBOX
+= INSTALI ROCKBOX
+FIND OUT
+= EKSCII
+THAT'S NOT IT
+= TIO NE ESTAS ĜI
+YP3-A look-alike
+= YP3-A-simila
+S5
+= S5
+US212D
+= US212D
+plastic case with a grippy coating
+= plasta kesto kun algluiĝema tegaĵo
+USB-C port
+= USB-C-pordo
+a round click wheel and a centre key, and no other keys
+= ronda klakrado kaj meza klavo, sen aliaj klavoj
+reset pinhole on the right edge
+= restarigtruo sur la dekstra rando
+speaker on the back
+= laŭtparolilo malantaŭe
+plastic case: pink, red, blue, green, black or white
+= plasta kesto: rozkolora, ruĝa, blua, verda, nigra aŭ blanka
+power slide switch on the bottom
+= gliŝaltilo malsupre
+round pad marked M and VOL, with track and play symbols
+= ronda plato markita M kaj VOL, kun simboloj de peco kaj ludo
+microSD slot on the right edge
+= microSD-fendo sur la dekstra rando
+no reset pinhole
+= neniu restarigtruo
+aluminum case with plastic ends
+= aluminia kesto kun plastaj finoj
+micro-USB port
+= micro-USB-pordo
+power slide switch on top
+= gliŝaltilo supre
+pad ring marked MENU and VOL, with track symbols
+= plata ringo markita MENU kaj VOL, kun simboloj de peco
+microSD slot on top
+= microSD-fendo supre
+no speaker grill on the back
+= neniu laŭtparolila krado malantaŭe
+aluminum case, just like the YP3-A
+= aluminia kesto, same kiel la YP3-A
+mini-USB port, not micro-USB
+= mini-USB-pordo, ne micro-USB
+star-shaped speaker grill on the back
+= stelforma laŭtparolila krado malantaŭe
+power slide switch, and a pad ring marked MENU and VOL
+= gliŝaltilo, kaj plata ringo markita MENU kaj VOL
+plastic case, often in two colours
+= plasta kesto, ofte dukolora
+a ring of keys: M, Back and the track keys, with play in the centre
+= ringo de klavoj: M, Reen kaj la pecaj klavoj, kun ludo en la centro
+volume up and down on the right edge
+= laŭtigi kaj mallaŭtigi sur la dekstra rando
+on/off key on the bottom edge
+= ŝalt/malŝalt-klavo sur la malsupra rando
+reset pinhole on the back
+= restarigtruo malantaŭe
+hard white plastic case
+= malmola blanka plasta kesto
+M and Back keys beside the round pad
+= M- kaj Reen-klavoj apud la ronda plato
+the centre of the pad is the power key
+= la centro de la plato estas la ŝaltoklavo
+microSD slot on the left edge
+= microSD-fendo sur la maldekstra rando
+aluminum case
+= aluminia kesto
+flat touch keys on the glass: menu, back, a round pad and play
+= ebenaj tuŝklavoj sur la vitro: menuo, reen, ronda plato kaj ludo
+power, Vol+ and Vol- on the edge
+= ŝalto, Vol+ kaj Vol- sur la rando
+reset pinhole
+= restarigtruo
+flat touch keys on the glass
+= ebenaj tuŝklavoj sur la vitro
+2 keys on the side and an ON/OFF switch
+= 2 klavoj sur la flanko kaj ON/OFF-ŝaltilo
+2.8" touchscreen
+= 2,8" tuŝekrano
+metal frame
+= metala kadro
+power, Vol+ and Vol- on the right edge, with a reset pinhole
+= ŝalto, Vol+ kaj Vol- sur la dekstra rando, kun restarigtruo
+touchscreen
+= tuŝekrano
+plastic case
+= plasta kesto
+5 keys on the edges, plus power
+= 5 klavoj sur la randoj, plus ŝalto
+a speaker
+= laŭtparolilo
+2" touchscreen
+= 2" tuŝekrano
+a camera on the back
+= kamerao malantaŭe
+metal frame; it comes with a case
+= metala kadro; ĝi venas kun ujo
+power on the left edge, Vol+ and Vol- on the right
+= ŝalto sur la maldekstra rando, Vol+ kaj Vol- sur la dekstra
+3 keys on the edge
+= 3 klavoj sur la rando
+plastic case with a clip
+= plasta kesto kun krampo
+Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Konektu la ludilon ŝaltitan, kiel vi kutime faras. rockslop gvatas USB por aparato, kiu antaŭe ne estis, kaj nur rigardas: nenio estas skribata al ĝi.
+waiting for a new USB device
+= atendo de nova USB-aparato
+NOTHING NEW
+= NENIO NOVA
+Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Ĉu ĝi estas ŝaltita? Iuj ludiloj aperas nur dum klavo estas tenata dum la kablo konektiĝas: provu denove tenante M aŭ la mezan klavon.
+THE CHIPS ROCKSLOP KNOWS
+= LA PECETOJ, KIUJN ROCKSLOP KONAS
+SAME CHIP
+= SAMA PECETO
+KNOWN CHIP
+= KONATA PECETO
+ACTIONS CHIP
+= ACTIONS-PECETO
+UNKNOWN DEVICE
+= NEKONATA APARATO
+This player uses the same chip as the {0}. We don't support it yet, but we can learn it.
+= Ĉi tiu ludilo uzas la saman peceton kiel la {0}. Ni ankoraŭ ne subtenas ĝin, sed ni povas lerni ĝin.
+In download mode, triage reads its flash too: the {0}'s steps may work on it.
+= En elŝuta modo, diagnozo legas ankaŭ ĝian flash: la paŝoj de la {0} eble funkcios.
+This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it.
+= Ĉi tiu ludilo havas Actions-peceton, sed ne tiun de la TS17. Ni ankoraŭ ne subtenas ĝin, sed ni povas lerni ĝin.
+This player runs rockslop's Rockbox already: it's a {0}.
+= Ĉi tiu ludilo jam rulas la Rockbox de rockslop: ĝi estas {0}.
+rockslop doesn't recognise this USB device. Report it, with photos of the player, and we'll have a look.
+= rockslop ne rekonas ĉi tiun USB-aparaton. Raportu ĝin, kun fotoj de la ludilo, kaj ni rigardos.
+TRIAGE IT
+= DIAGNOZI
+REPORT IT
+= RAPORTI
+CONTINUE
+= DAŬRIGI
+Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+= Diagnozo legas kion ĝi povas, skribas nenion kaj konservas dosieron por aldoni al cimraporto.
+TRIAGE SAVED
+= DIAGNOZO KONSERVITA
+TRIAGE FAILED
+= DIAGNOZO MALSUKCESIS
+Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
+= Aldonu ĉi tiun dosieron al la nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando. rockslop malfermis la issue en via retumilo.
+Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+= Aldonu ĉi tiun dosieron al nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando: MALFERMI LA ISSUE komencas unu.
+sold as {0}
+= vendata kiel {0}
+{0} FAMILY
+= {0}-FAMILIO
+READY
+= PRETA
+COMING SOON
+= BALDAŬ
+DON'T KNOW WHICH ONE YOU HAVE?
+= ĈU VI NE SCIAS, KIUN VI HAVAS?
+a few questions about how it looks
+= kelkaj demandoj pri ĝia aspekto
+HOLD POWER + VOL-
+= TENU POWER + VOL-
+HOLD VOL-
+= TENU VOL-
+unplugged: the player must be off
+= malkonektite: la ludilo devas esti malŝaltita
+keep holding {0} until it links
+= daŭre tenu {0} ĝis ĝi ligiĝas
+Power the player off first, then hold {0} before the cable goes in, and keep holding.
+= Malŝaltu la ludilon unue, poste tenu {0} antaŭ ol la kablo konektiĝas, kaj daŭre tenu.
+Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
+= Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu {0}, konektu USB kaj flash denove
+SWITCH IT OFF, HOLD {0}, CONNECT USB
+= MALŜALTU, TENU {0}, KONEKTU USB
+OPEN THE ISSUE
+= MALFERMI LA ISSUE
+COPY PATH
+= KOPII VOJON
+PATH COPIED
+= VOJO KOPIITA
+THIS IS A BAD IDEA
+= TIO ESTAS MALBONA IDEO
+it probably won't work
+= verŝajne ne funkcios
+TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= DIAGNOZI legas la ludilon sen skribi ion, por cimraporto: tiel ĝia propra Rockbox naskiĝas.
+FLASH ANYWAY?
+= FLASH TAMEN?
+It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
+= Verŝajne ne funkcios: Rockbox eble eĉ ne ekfunkcios sur ludilo, kiun rockslop ne konas. La savkopio estas farita unue, kaj elŝuta modo ankoraŭ devus revenigi ĝin. DIAGNOZU anstataŭe, kaj ĝia propra Rockbox povas esti farita.
+YES, FLASH IT
+= JES, FLASH
+triage: {0} ({1})
+= diagnozo: {0} ({1})
+not in download mode for a chip rockslop reads: the archive holds what USB tells
+= ne en elŝuta modo por peceto, kiun rockslop legas: la arkivo havas tion, kion USB diras
+reading the boot ROM, {0} KiB
+= legado de la boot-ROM, {0} KiB
+triage archive -> {0}
+= diagnoza arkivo -> {0}
+could not save the triage archive {0}: {1}
+= ne eblis konservi la diagnozan arkivon {0}: {1}
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = TRENU POR TURNI
