@@ -72,12 +72,14 @@ YP3_IMAGE = 2 * 1024 * 1024
 YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
 YP3_CODECS = 0xE0000                # XIP_CODEC_AREA_START - 0xC00000
 # What a YP3 package expects of the player's flash: the stock bootloader,
-# and the partition table's header and FIRM entry (name, offset, length).
-# Not the FIRM CRC after them, which isn't stable: 0xdd05 in this player's
+# and the partition table's header and FIRM entry's name and offset, the
+# same on the YP3, YP3-S and YP3-A. Not the FIRM length after them, which
+# is each model's stock size (YP3 0x192b18, YP3-S 0x174190, YP3-A
+# 0x1b9550), nor the FIRM CRC, which isn't stable: 0xdd05 in one YP3's
 # 2025 dump, 0xda8e in its 2026 read-back, the rest of the sector the same.
 YP3_BOOT = [
     (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af"),
-    (0xD000, 0x1C, "3b8c6abe37c52ede4ade536275ee0cb772b68861ed78b27246c7728fefc66661"),
+    (0xD000, 0x18, "c106fce0e65242ca4575591da7165a53b0c451258008ec453c972af80c6dd486"),
 ]
 YP3_FIRM_HEADER = 0x30              # the FIRM header's first word: its size
 TS17_SYS = 0x14000                  # fw0_sys: the rescue stub, then Rockbox
