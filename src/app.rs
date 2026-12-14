@@ -1731,7 +1731,6 @@ impl App {
         let size = self.g.size();
         // keep the models clear of the HUD on narrow windows
         let aspect = (size.x / size.y.max(1.0)).clamp(1.0, 2.2);
-        let side = 6.4 * (aspect / 1.6).min(1.15);
         let left = -12.0 * (aspect / 1.6).min(1.2) * 0.47;
         // with Clippy up, the player steps right, clear of his bubble
         let left = left + 1.8 * self.clippy.presence();
@@ -1751,10 +1750,13 @@ impl App {
             let a = &mut self.actors[i];
             let chosen = i == sel;
             let (pos, yaw, pitch, scale, reveal, spin): (Vec3, Option<f32>, f32, f32, f32, f32) = match s {
+                // the select screen's model in focus builds in where that
+                // screen shows it; the other families stay away
                 Screen::Boot => {
-                    let x = (i as f32 - 1.0) * side;
-                    let r = if st > 1.2 { 1.0 } else { 0.0 };
-                    (vec3(x, 0.2, if st > 1.2 { 0.0 } else { -30.0 }), None, 0.12, 1.0, r, 0.35)
+                    let on = kind_of(i) == focus && st > 1.2;
+                    let d = a.p.dims;
+                    let fit = (stage.y / d.y).min(stage.x / d.x.hypot(d.z)).min(1.15);
+                    (vec3(stage_x, -0.2, if on { 1.0 } else { -30.0 }), None, 0.12, fit, on as u8 as f32, 0.35)
                 }
                 // the model in focus, big and turning; the other families'
                 // fade back
