@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = 底部邊緣有開/關鍵
 reset pinhole on the back
 = 背面有重設小孔
+hard plastic case: white, black or another colour
+= 硬塑膠外殼：白色、黑色或其他顏色
 M and Back keys beside the round pad
 = 圓形按鍵盤旁有 M 鍵和返回鍵
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 邊緣 3 個鍵
 plastic case with a clip
 = 塑膠外殼，帶夾子
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= 知道怎麼進入下載模式嗎？那就直接這樣連接：診斷在那裡讀取得最多，還能省去進入的步驟。
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= 像平常一樣，開機後連接播放器。如果它詢問連線方式，請選擇 Charge & Transfer（不要只選充電）：否則 rockslop 看不到它。rockslop 會監看 USB 上有沒有新出現的裝置，只讀取：不會向它寫入任何內容。
 waiting for a new USB device
 = 正在等待新的 USB 裝置
 NOTHING NEW
 = 沒有新裝置
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 已開機嗎？如果它問過，是否選了 Charge & Transfer？有些播放器只有在插線時按住某個鍵才會出現：按住 M 鍵或中間鍵再試一次。
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP 認識的晶片
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = 診斷已儲存
 TRIAGE FAILED
 = 診斷失敗
+KEY TEST
+= 按鍵測試
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= 請把手移開。按「開始」，然後按 rockslop 點名的每個鍵，各按一次，然後放開。
+START
+= 開始
 HANDS OFF THE KEYS
 = 請勿觸碰按鍵
 rockslop reads the keys at rest first · {0} s
 = rockslop 先讀取按鍵的靜止狀態 · {0} 秒
+PRESS {0}
+= 請按 {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= 在播放器上按一次，然後放開：rockslop 看到後就繼續 · {0} 秒
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= 在播放器上：輕按一次，不要長按。rockslop 看到後就繼續 · {0} 秒
+UP
+= 上
+DOWN
+= 下
+LEFT
+= 左
+RIGHT
+= 右
+CENTRE
+= 中鍵
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= 電源
+NOT ON THIS PLAYER
+= 此播放器上沒有
+I PRESSED IT, NOTHING HAPPENED
+= 我按了，沒有反應
+ANOTHER KEY NOT LISTED
+= 另一個未列出的按鍵
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= 按一個 rockslop 沒有點名的鍵，按一次後放開，並記下是哪個鍵：問題回報需要依序列出 · {0} 秒
+NO MORE KEYS
+= 沒有更多按鍵了
++{0} OTHER
+= +{0} 個其他
 DOWNLOAD MODE: NOT YET
 = 下載模式：尚未
 DOWNLOAD MODE: YES

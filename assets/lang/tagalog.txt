@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = on/off key sa ibabang gilid
 reset pinhole on the back
 = reset pinhole sa likod
+hard plastic case: white, black or another colour
+= matigas na plastic na case: puti, itim o ibang kulay
 M and Back keys beside the round pad
 = M at Back key sa tabi ng bilog na pad
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 key sa gilid
 plastic case with a clip
 = plastic na case na may clip
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Alam mo ba kung paano ito ilagay sa download mode? Isaksak ito sa ganoong paraan: pinakamarami ang nababasa ng triage doon, at nilalaktawan nito ang mga hakbang papunta roon.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Isaksak ang player nang naka-on, gaya ng karaniwan mong ginagawa. Kung magtanong ito kung paano kokonekta, piliin ang Charge & Transfer (hindi charge lang): kung hindi, hindi ito makikita ng rockslop. Binabantayan ng rockslop ang USB para sa device na wala roon dati, at nakatingin lang: walang isinusulat dito.
 waiting for a new USB device
 = naghihintay ng bagong USB device
 NOTHING NEW
 = WALANG BAGO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Naka-on ba ito, at naka-set sa Charge & Transfer kung nagtanong? May mga player na lumilitaw lang habang may key na hawak sa pagsaksak ng cable: subukan ulit habang hawak ang M, o ang gitnang key.
 THE CHIPS ROCKSLOP KNOWS
 = MGA CHIP NA ALAM NG ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = NA-SAVE ANG TRIAGE
 TRIAGE FAILED
 = BIGO ANG TRIAGE
+KEY TEST
+= KEY TEST
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Alisin ang kamay sa player. Pindutin ang START, saka pindutin ang bawat key na pangalanan ng rockslop, isang beses, at bitawan.
+START
+= START
 HANDS OFF THE KEYS
 = HUWAG HAWAKAN ANG MGA KEY
 rockslop reads the keys at rest first · {0} s
 = binabasa muna ng rockslop ang mga key habang hindi pinipindot · {0} s
+PRESS {0}
+= PINDUTIN ANG {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= sa player, isang beses, saka bitawan: magpapatuloy ang rockslop kapag nakita ito · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= sa player: tapikin nang isang beses, huwag hawakan. magpapatuloy ang rockslop kapag nakita ito · {0} s
+UP
+= PATAAS
+DOWN
+= PABABA
+LEFT
+= KALIWA
+RIGHT
+= KANAN
+CENTRE
+= GITNA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= WALA SA PLAYER NA ITO
+I PRESSED IT, NOTHING HAPPENED
+= PININDOT KO, WALANG NANGYARI
+ANOTHER KEY NOT LISTED
+= IBANG KEY NA WALA SA LISTAHAN
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= pindutin ang key na hindi pinangalanan ng rockslop, isang beses, bitawan at itala kung alin ito: hinihingi ito ng issue nang magkakasunod · {0} s
+NO MORE KEYS
+= WALA NANG KEY
++{0} OTHER
+= +{0} IBA PA
 DOWNLOAD MODE: NOT YET
 = DOWNLOAD MODE: HINDI PA
 DOWNLOAD MODE: YES

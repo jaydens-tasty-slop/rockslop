@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = phím bật/tắt ở cạnh dưới
 reset pinhole on the back
 = lỗ reset ở mặt sau
+hard plastic case: white, black or another colour
+= vỏ nhựa cứng: trắng, đen hoặc màu khác
 M and Back keys beside the round pad
 = phím M và Quay lại cạnh vòng tròn
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 phím ở cạnh
 plastic case with a clip
 = vỏ nhựa có kẹp
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Bạn biết cách đưa máy vào chế độ tải không? Hãy cắm theo cách đó: phân tích đọc được nhiều nhất ở đó và bỏ qua các bước để vào đó.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Cắm máy khi đang bật, như bình thường. Nếu máy hỏi cách kết nối, hãy chọn Charge & Transfer (không chỉ sạc): nếu không rockslop không thấy được máy. rockslop theo dõi USB tìm thiết bị chưa từng có ở đó, và chỉ nhìn: không ghi gì vào máy.
 waiting for a new USB device
 = đang chờ thiết bị USB mới
 NOTHING NEW
 = KHÔNG CÓ GÌ MỚI
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Máy đã bật, và đặt ở Charge & Transfer nếu có hỏi chưa? Một số máy chỉ hiện ra khi giữ một phím lúc cắm cáp: thử lại khi giữ M hoặc phím giữa.
 THE CHIPS ROCKSLOP KNOWS
 = CÁC CHIP ROCKSLOP BIẾT
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = ĐÃ LƯU PHÂN TÍCH
 TRIAGE FAILED
 = PHÂN TÍCH LỖI
+KEY TEST
+= KIỂM TRA PHÍM
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Bỏ tay khỏi máy. Bấm BẮT ĐẦU, rồi bấm từng phím mà rockslop nêu tên, một lần, rồi thả.
+START
+= BẮT ĐẦU
 HANDS OFF THE KEYS
 = BỎ TAY KHỎI PHÍM
 rockslop reads the keys at rest first · {0} s
 = rockslop đọc các phím lúc không bấm trước · {0} giây
+PRESS {0}
+= BẤM {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= trên máy, một lần, rồi thả: rockslop đi tiếp khi thấy phím · {0} giây
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= trên máy: chạm một lần, đừng giữ. rockslop đi tiếp khi thấy phím · {0} giây
+UP
+= LÊN
+DOWN
+= XUỐNG
+LEFT
+= TRÁI
+RIGHT
+= PHẢI
+CENTRE
+= GIỮA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= NGUỒN
+NOT ON THIS PLAYER
+= KHÔNG CÓ TRÊN MÁY NÀY
+I PRESSED IT, NOTHING HAPPENED
+= ĐÃ BẤM, KHÔNG CÓ GÌ XẢY RA
+ANOTHER KEY NOT LISTED
+= PHÍM KHÁC KHÔNG CÓ TRONG DANH SÁCH
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= bấm một phím mà rockslop chưa nêu tên, một lần, rồi thả và ghi lại đó là phím nào: báo cáo sẽ hỏi theo thứ tự · {0} giây
+NO MORE KEYS
+= HẾT PHÍM
++{0} OTHER
+= +{0} KHÁC
 DOWNLOAD MODE: NOT YET
 = CHẾ ĐỘ TẢI: CHƯA
 DOWNLOAD MODE: YES

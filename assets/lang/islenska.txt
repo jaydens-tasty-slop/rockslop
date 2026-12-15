@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = on/off takki á neðri kanti
 reset pinhole on the back
 = endurræsingargat á bakinu
+hard plastic case: white, black or another colour
+= hart plasthulstur: hvítt, svart eða í öðrum lit
 M and Back keys beside the round pad
 = M og Back takkar við kringlótta flötinn
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 takkar á kantinum
 plastic case with a clip
 = plasthulstur með klemmu
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Veistu hvernig á að setja hann í niðurhalsham? Tengdu hann frekar þannig: triage les mest þar og sleppir skrefunum þangað.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Tengdu spilarann kveiktan, eins og venjulega. Ef hann spyr hvernig á að tengjast, veldu Charge & Transfer (ekki bara hleðsla): annars sér rockslop hann ekki. rockslop fylgist með USB eftir tæki sem var ekki þar áður, og horfir aðeins: ekkert er skrifað á það.
 waiting for a new USB device
 = bíð eftir nýju USB tæki
 NOTHING NEW
 = EKKERT NÝTT
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Er kveikt á honum og stilltur á Charge & Transfer, ef hann spurði? Sumir spilarar birtast aðeins meðan hnappi er haldið inni þegar snúran er tengd: reyndu aftur og haltu M eða miðhnappnum inni.
 THE CHIPS ROCKSLOP KNOWS
 = KUBBAR SEM ROCKSLOP ÞEKKIR
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE VISTAÐ
 TRIAGE FAILED
 = TRIAGE MISTÓKST
+KEY TEST
+= HNAPPAPRÓF
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Hendur af spilaranum. Ýttu á BYRJA, ýttu svo á hvern hnapp sem rockslop nefnir, einu sinni, og slepptu.
+START
+= BYRJA
 HANDS OFF THE KEYS
 = EKKI SNERTA HNAPPANA
 rockslop reads the keys at rest first · {0} s
 = rockslop les fyrst hnappana í hvíld · {0} s
+PRESS {0}
+= ÝTTU Á {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= á spilaranum, einu sinni, slepptu svo: rockslop heldur áfram þegar það sér hann · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= á spilaranum: snertu einu sinni, ekki halda. rockslop heldur áfram þegar það sér hann · {0} s
+UP
+= UPP
+DOWN
+= NIÐUR
+LEFT
+= VINSTRI
+RIGHT
+= HÆGRI
+CENTRE
+= MIÐJA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= EKKI Á ÞESSUM SPILARA
+I PRESSED IT, NOTHING HAPPENED
+= ÉG ÝTTI, EKKERT GERÐIST
+ANOTHER KEY NOT LISTED
+= ANNAR HNAPPUR SEM ER EKKI Á LISTANUM
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= ýttu á hnapp sem rockslop hefur ekki nefnt, einu sinni, slepptu og skrifaðu hjá þér hver það var: villutilkynningin biður um þá í réttri röð · {0} s
+NO MORE KEYS
+= ENGIR FLEIRI HNAPPAR
++{0} OTHER
+= +{0} AÐRIR
 DOWNLOAD MODE: NOT YET
 = NIÐURHALSHAM: EKKI ENN
 DOWNLOAD MODE: YES

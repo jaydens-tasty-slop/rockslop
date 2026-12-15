@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = alt kenarda aç/kapat tuşu
 reset pinhole on the back
 = arkada sıfırlama deliği
+hard plastic case: white, black or another colour
+= sert plastik kasa: beyaz, siyah veya başka bir renk
 M and Back keys beside the round pad
 = yuvarlak pedin yanında M ve Geri tuşları
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = kenarda 3 tuş
 plastic case with a clip
 = klipsli plastik kasa
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= İndirme moduna nasıl sokacağını biliyor musun? Onu bunun yerine öyle tak: triyaj orada en çok şeyi okur ve oraya varma adımlarını atlar.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Çaları açıkken, her zamanki gibi tak. Nasıl bağlanacağını sorarsa Charge & Transfer'i seç (yalnızca şarj değil): aksi halde rockslop onu göremez. rockslop USB'de daha önce olmayan bir aygıt olup olmadığına bakar ve yalnızca izler: aygıta hiçbir şey yazılmaz.
 waiting for a new USB device
 = yeni bir USB cihazı bekleniyor
 NOTHING NEW
 = YENİ BİR ŞEY YOK
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Açık mı ve sorduysa Charge & Transfer'e ayarlı mı? Bazı çalarlar yalnızca kablo takılırken bir tuş basılı tutulursa görünür: M tuşunu veya orta tuşu basılı tutarak yeniden dene.
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP'UN TANIDIĞI ÇİPLER
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRİYAJ KAYDEDİLDİ
 TRIAGE FAILED
 = TRİYAJ BAŞARISIZ
+KEY TEST
+= TUŞ TESTİ
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Çalardan elini çek. BAŞLAT'a bas, sonra rockslop'un adını verdiği her tuşa bir kez bas ve bırak.
+START
+= BAŞLAT
 HANDS OFF THE KEYS
 = TUŞLARA DOKUNMAYIN
 rockslop reads the keys at rest first · {0} s
 = rockslop önce tuşları boştayken okur · {0} sn
+PRESS {0}
+= BAS: {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= çalarda, bir kez, sonra bırak: rockslop gördüğünde devam eder · {0} sn
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= çalarda: bir kez dokun, basılı tutma. rockslop gördüğünde devam eder · {0} sn
+UP
+= YUKARI
+DOWN
+= AŞAĞI
+LEFT
+= SOL
+RIGHT
+= SAĞ
+CENTRE
+= ORTA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= GÜÇ
+NOT ON THIS PLAYER
+= BU ÇALARDA YOK
+I PRESSED IT, NOTHING HAPPENED
+= BASTIM, BİR ŞEY OLMADI
+ANOTHER KEY NOT LISTED
+= LİSTEDE OLMAYAN BAŞKA BİR TUŞ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= rockslop'un adını vermediği bir tuşa bir kez bas, bırak ve hangisi olduğunu not et: sorun kaydı bunları sırayla ister · {0} sn
+NO MORE KEYS
+= BAŞKA TUŞ YOK
++{0} OTHER
+= +{0} DİĞER
 DOWNLOAD MODE: NOT YET
 = İNDİRME MODU: HENÜZ DEĞİL
 DOWNLOAD MODE: YES

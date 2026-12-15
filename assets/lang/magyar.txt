@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = be/ki gomb az alsó élen
 reset pinhole on the back
 = reset lyuk a hátoldalon
+hard plastic case: white, black or another colour
+= kemény műanyag ház: fehér, fekete vagy más színű
 M and Back keys beside the round pad
 = M és Back gomb a kerek pad mellett
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 gomb az élen
 plastic case with a clip
 = műanyag ház csipesszel
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Tudod, hogyan kell letöltő módba tenni? Inkább így csatlakoztasd: a triázs ott olvas ki a legtöbbet, és kihagyja az odáig vezető lépéseket.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Csatlakoztasd a lejátszót bekapcsolva, ahogy szoktad. Ha rákérdez a csatlakozás módjára, válaszd a Charge & Transfer lehetőséget (ne csak a töltést): különben a rockslop nem látja. A rockslop az USB-n figyeli, megjelenik-e egy korábban nem ott lévő eszköz, és csak néz: nem ír rá semmit.
 waiting for a new USB device
 = várakozás új USB-eszközre
 NOTHING NEW
 = NINCS ÚJ
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Be van kapcsolva, és ha rákérdezett, Charge & Transfer módra van állítva? Egyes lejátszók csak akkor jelennek meg, ha a kábel bedugásakor egy gombot nyomva tartasz: próbáld újra az M vagy a középső gomb nyomva tartásával.
 THE CHIPS ROCKSLOP KNOWS
 = A ROCKSLOP ÁLTAL ISMERT LAPKÁK
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIÁZS MENTVE
 TRIAGE FAILED
 = TRIÁZS SIKERTELEN
+KEY TEST
+= GOMBTESZT
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Kezeket le a lejátszóról. Nyomd meg a START gombot, majd nyomd meg egyenként azokat a gombokat, amelyeket a rockslop megnevez, egyszer, és engedd el.
+START
+= START
 HANDS OFF THE KEYS
 = NE ÉRJEN A GOMBOKHOZ
 rockslop reads the keys at rest first · {0} s
 = a rockslop először nyugalmi állapotban olvassa a gombokat · {0} mp
+PRESS {0}
+= NYOMD MEG: {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= a lejátszón, egyszer, aztán engedd el: a rockslop továbblép, amint látja · {0} mp
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= a lejátszón: koppints egyszer, ne tartsd nyomva. A rockslop továbblép, amint látja · {0} mp
+UP
+= FEL
+DOWN
+= LE
+LEFT
+= BAL
+RIGHT
+= JOBB
+CENTRE
+= KÖZÉP
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NINCS ILYEN GOMB EZEN A LEJÁTSZÓN
+I PRESSED IT, NOTHING HAPPENED
+= MEGNYOMTAM, SEMMI NEM TÖRTÉNT
+ANOTHER KEY NOT LISTED
+= MÁSIK GOMB, AMI NINCS A LISTÁN
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= nyomj meg egy gombot, amelyet a rockslop nem nevezett meg, egyszer, engedd el, és jegyezd fel, melyik volt: a hibajelentés sorrendben kéri őket · {0} mp
+NO MORE KEYS
+= NINCS TÖBB GOMB
++{0} OTHER
+= +{0} MÁS
 DOWNLOAD MODE: NOT YET
 = LETÖLTŐ MÓD: MÉG NEM
 DOWNLOAD MODE: YES

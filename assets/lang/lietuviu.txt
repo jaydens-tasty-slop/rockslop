@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = įjungimo/išjungimo klavišas apatiniame krašte
 reset pinhole on the back
 = atstatymo skylutė gale
+hard plastic case: white, black or another colour
+= kietas plastikinis korpusas: baltas, juodas arba kitos spalvos
 M and Back keys beside the round pad
 = M ir Back klavišai šalia apvalaus kilimėlio
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 klavišai krašte
 plastic case with a clip
 = plastikinis korpusas su spaustuku
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Ar žinai, kaip jį perjungti į atsisiuntimo režimą? Prijunk jį taip: diagnozė ten perskaito daugiausia ir praleidžia žingsnius, kaip ten patekti.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Prijunk grotuvą įjungtą, kaip įprasta. Jei paklaus, kaip jungtis, pasirink Charge & Transfer (ne tik įkrovimas): kitaip rockslop jo nemato. rockslop stebi USB, ar neatsiras įrenginys, kurio ten anksčiau nebuvo, ir tik žiūri: į jį nieko nerašoma.
 waiting for a new USB device
 = laukiama naujo USB įrenginio
 NOTHING NEW
 = NIEKO NAUJO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Ar jis įjungtas ir, jei klausė, nustatytas į Charge & Transfer? Kai kurie grotuvai pasirodo tik tada, kai įkišant kabelį laikomas klavišas: bandyk dar kartą laikydamas M arba vidurinį klavišą.
 THE CHIPS ROCKSLOP KNOWS
 = LUSTAI, KURIUOS ŽINO ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOZĖ IŠSAUGOTA
 TRIAGE FAILED
 = DIAGNOZĖ NEPAVYKO
+KEY TEST
+= KLAVIŠŲ TESTAS
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Rankas šalin nuo grotuvo. Paspausk PRADĖTI, tada paspausk kiekvieną klavišą, kurį įvardija rockslop, vieną kartą, ir paleisk.
+START
+= PRADĖTI
 HANDS OFF THE KEYS
 = NELIESKITE KLAVIŠŲ
 rockslop reads the keys at rest first · {0} s
 = rockslop pirmiausia nuskaito klavišus ramybės būsenoje · {0} s
+PRESS {0}
+= PASPAUSK {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= grotuve, vieną kartą, tada paleisk: rockslop tęsia, kai jį pamato · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= grotuve: palieski vieną kartą, nelaikyk. rockslop tęsia, kai jį pamato · {0} s
+UP
+= AUKŠTYN
+DOWN
+= ŽEMYN
+LEFT
+= KAIRĖ
+RIGHT
+= DEŠINĖ
+CENTRE
+= CENTRAS
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= MAITINIMAS
+NOT ON THIS PLAYER
+= ŠIAME GROTUVE NĖRA
+I PRESSED IT, NOTHING HAPPENED
+= PASPAUDŽIAU, NIEKAS NEATSITIKO
+ANOTHER KEY NOT LISTED
+= KITAS KLAVIŠAS, KURIO NĖRA SĄRAŠE
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= paspausk klavišą, kurio rockslop neįvardijo, vieną kartą, paleisk ir pasižymėk, koks jis buvo: pranešime jų prašoma iš eilės · {0} s
+NO MORE KEYS
+= DAUGIAU KLAVIŠŲ NĖRA
++{0} OTHER
+= +{0} KITŲ
 DOWNLOAD MODE: NOT YET
 = ATSIS. REŽIMAS: DAR NE
 DOWNLOAD MODE: YES

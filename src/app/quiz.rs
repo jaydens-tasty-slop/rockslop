@@ -940,7 +940,10 @@ impl App {
                             pal::ACID,
                         ),
                     };
-                    text::glitch_title(&self.g, &title, vec2(x, y + 16.0), 22.0, col, Align::Left, 0.1, t, 5.0, tw);
+                    // a long title (another language's) gets smaller, not cut
+                    let n = title.chars().count().max(1) as f32;
+                    let fit = (tw / (text::measure(&self.g, Face::Display, &title, 22.0).x + 5.0 * (n - 1.0))).clamp(0.55, 1.0);
+                    text::glitch_title(&self.g, &title, vec2(x, y + 16.0), 22.0 * fit, col, Align::Left, 0.1, t, 5.0 * fit, tw);
                     y += 40.0;
                     for l in ui::wrap(&self.g, Face::Mono, &sub, 13.0, tw).iter().take(4) {
                         text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);

@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = av/på-tast på undersida
 reset pinhole on the back
 = resethol på baksida
+hard plastic case: white, black or another colour
+= hardt plasthus: kvitt, svart eller ein annan farge
 M and Back keys beside the round pad
 = M- og Back-tastar ved den runde knappen
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tastar på kanten
 plastic case with a clip
 = plastkabinett med klips
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Veit du korleis du set han i nedlastingsmodus? Koble han til slik i staden: triage les mest der og hoppar over stega for å kome dit.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Koble til spelaren påslått, slik du vanlegvis gjer. Spør han korleis han skal koplast til, vel Charge & Transfer (ikkje berre lading): elles kan ikkje rockslop sjå han. rockslop overvakar USB for ei eining som ikkje var der før, og berre ser på: ingenting blir skrive til han.
 waiting for a new USB device
 = ventar på ei ny USB-eining
 NOTHING NEW
 = INGENTING NYTT
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Er han påslått, og sett til Charge & Transfer om han spurde? Nokre spelarar dukkar berre opp medan ein tast blir halden inne når kabelen kjem i: prøv igjen og hald inne M eller midttasten.
 THE CHIPS ROCKSLOP KNOWS
 = BRIKKENE ROCKSLOP KJENNER
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE LAGRA
 TRIAGE FAILED
 = TRIAGE FEILA
+KEY TEST
+= TASTETEST
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Hendene av spelaren. Trykk START, så trykk kvar tast rockslop nemner, éin gong, og slepp.
+START
+= START
 HANDS OFF THE KEYS
 = SLEPP TASTANE
 rockslop reads the keys at rest first · {0} s
 = rockslop les først tastane i ro · {0} s
+PRESS {0}
+= TRYKK {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= på spelaren, éin gong, så slepp: rockslop går vidare når han ser tasten · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= på spelaren: trykk éin gong, ikkje hald inne. rockslop går vidare når han ser tasten · {0} s
+UP
+= OPP
+DOWN
+= NED
+LEFT
+= VENSTRE
+RIGHT
+= HØGRE
+CENTRE
+= MIDT
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= IKKJE PÅ DENNE SPELAREN
+I PRESSED IT, NOTHING HAPPENED
+= TRYKTE, INGENTING SKJEDDE
+ANOTHER KEY NOT LISTED
+= EIN ANNAN TAST, IKKJE I LISTA
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= trykk ein tast rockslop ikkje har nemnt, éin gong, slepp og noter kva det var: feilrapporten ber om dei i rekkjefølgje · {0} s
+NO MORE KEYS
+= INGEN FLEIRE TASTAR
++{0} OTHER
+= +{0} ANDRE
 DOWNLOAD MODE: NOT YET
 = NEDLASTINGSMODUS: IKKJE ENNO
 DOWNLOAD MODE: YES

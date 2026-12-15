@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = 아래 가장자리에 온/오프 키
 reset pinhole on the back
 = 뒷면에 리셋 구멍
+hard plastic case: white, black or another colour
+= 단단한 플라스틱 케이스: 흰색, 검은색 또는 다른 색
 M and Back keys beside the round pad
 = 둥근 패드 옆에 M과 Back 키
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 가장자리에 키 3개
 plastic case with a clip
 = 클립이 있는 플라스틱 케이스
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= 다운로드 모드로 넣는 방법을 아시나요? 대신 그 방법으로 연결하세요. 트리아지는 거기서 가장 많이 읽고, 거기까지 가는 단계를 건너뜁니다.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= 평소처럼 전원을 켠 채 플레이어를 연결하세요. 연결 방식을 물으면 Charge & Transfer(충전만 아님)를 선택하세요. 그렇지 않으면 rockslop이 볼 수 없습니다. rockslop은 USB에 전에 없던 기기가 나타나는지 지켜보며, 보기만 합니다. 기기에는 아무것도 쓰지 않습니다.
 waiting for a new USB device
 = 새 USB 기기 대기 중
 NOTHING NEW
 = 새 기기 없음
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 전원이 켜져 있고, 물었다면 Charge & Transfer로 설정했나요? 일부 플레이어는 케이블을 꽂을 때 키를 누르고 있어야만 나타납니다. M 또는 가운데 키를 누른 채 다시 시도하세요.
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP이 아는 칩
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = 트리아지 저장됨
 TRIAGE FAILED
 = 트리아지 실패
+KEY TEST
+= 키 테스트
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= 플레이어에서 손을 떼세요. 시작을 누른 다음 rockslop이 말하는 각 키를 한 번씩 누르고 떼세요.
+START
+= 시작
 HANDS OFF THE KEYS
 = 키에서 손을 떼세요
 rockslop reads the keys at rest first · {0} s
 = rockslop이 먼저 아무것도 누르지 않은 상태를 읽습니다 · {0}초
+PRESS {0}
+= {0} 누르기
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= 플레이어에서 한 번 누르고 떼세요: rockslop이 감지하면 넘어갑니다 · {0}초
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= 플레이어에서 한 번만 가볍게 누르세요. 길게 누르지 마세요. rockslop이 감지하면 넘어갑니다 · {0}초
+UP
+= 위
+DOWN
+= 아래
+LEFT
+= 왼쪽
+RIGHT
+= 오른쪽
+CENTRE
+= 가운데
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= 전원
+NOT ON THIS PLAYER
+= 이 플레이어에는 없음
+I PRESSED IT, NOTHING HAPPENED
+= 눌렀는데 반응 없음
+ANOTHER KEY NOT LISTED
+= 목록에 없는 다른 키
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= rockslop이 말하지 않은 키를 한 번 누르고 뗀 다음 어떤 키였는지 적어 두세요. 이슈에서 순서대로 물어봅니다 · {0}초
+NO MORE KEYS
+= 더 이상 키 없음
++{0} OTHER
+= 기타 +{0}
 DOWNLOAD MODE: NOT YET
 = 다운로드 모드: 아직
 DOWNLOAD MODE: YES

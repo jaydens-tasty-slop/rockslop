@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = бутон вкл./изкл. на долния ръб
 reset pinhole on the back
 = дупка за рестарт отзад
+hard plastic case: white, black or another colour
+= твърд пластмасов корпус: бял, черен или друг цвят
 M and Back keys beside the round pad
 = бутони M и Назад до кръглия пад
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 бутона на ръба
 plastic case with a clip
 = пластмасов корпус с клипс
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Знаете ли как да го включите в режим на изтегляне? Свържете го така: диагностиката чете най-много там и пропуска стъпките дотам.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Свържете плейъра включен, както обикновено. Ако пита как да се свърже, изберете Charge & Transfer (не само зареждане): иначе rockslop не го вижда. rockslop следи USB за устройство, което не е било там преди, и само гледа: нищо не се записва в него.
 waiting for a new USB device
 = чакам ново USB устройство
 NOTHING NEW
 = НИЩО НОВО
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Включен ли е и зададен ли е Charge & Transfer, ако е питал? Някои плейъри се появяват само докато бутон е натиснат при включването на кабела: опитайте пак, като държите M или централния бутон.
 THE CHIPS ROCKSLOP KNOWS
 = ЧИПОВЕТЕ, КОИТО ROCKSLOP ПОЗНАВА
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = ДИАГНОСТИКАТА Е ЗАПАЗЕНА
 TRIAGE FAILED
 = ДИАГНОСТИКАТА НЕУСПЕШНА
+KEY TEST
+= ТЕСТ НА БУТОНИТЕ
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Не пипайте плейъра. Натиснете СТАРТ, после натиснете всеки бутон, който rockslop назове, веднъж, и пуснете.
+START
+= СТАРТ
 HANDS OFF THE KEYS
 = НЕ ПИПАЙТЕ БУТОНИТЕ
 rockslop reads the keys at rest first · {0} s
 = rockslop първо чете бутоните в покой · {0} с
+PRESS {0}
+= НАТИСНЕТЕ {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= на плейъра, веднъж, после пуснете: rockslop продължава, когато го види · {0} с
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= на плейъра: натиснете веднъж, не дръжте. rockslop продължава, когато го види · {0} с
+UP
+= НАГОРЕ
+DOWN
+= НАДОЛУ
+LEFT
+= НАЛЯВО
+RIGHT
+= НАДЯСНО
+CENTRE
+= ЦЕНТЪР
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= ЗАХРАНВАНЕ
+NOT ON THIS PLAYER
+= НЯМА ГО НА ТОЗИ ПЛЕЙЪР
+I PRESSED IT, NOTHING HAPPENED
+= НАТИСНАХ ГО, НИЩО НЕ СТАНА
+ANOTHER KEY NOT LISTED
+= ДРУГ БУТОН, КОЙТО Е ИЗВЪН СПИСЪКА
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= натиснете бутон, който rockslop не е назовал, веднъж, после пуснете и отбележете кой е бил: докладът ги иска по ред · {0} с
+NO MORE KEYS
+= НЯМА ПОВЕЧЕ БУТОНИ
++{0} OTHER
+= +{0} ДРУГИ
 DOWNLOAD MODE: NOT YET
 = РЕЖИМ ИЗТЕГЛЯНЕ: ОЩЕ НЕ
 DOWNLOAD MODE: YES

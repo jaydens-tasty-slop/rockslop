@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = sisse/välja nupp alaservas
 reset pinhole on the back
 = lähtestusauk tagaküljel
+hard plastic case: white, black or another colour
+= kõva plastkorpus: valge, must või muud värvi
 M and Back keys beside the round pad
 = M- ja Tagasi-nupp ümmarguse padi kõrval
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 nuppu servas
 plastic case with a clip
 = plastkorpus klambriga
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Kas tead, kuidas see laadimisrežiimi panna? Ühenda see hoopis nii: diagnostika loeb seal kõige rohkem ja jätab sinna jõudmise sammud vahele.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Ühenda mängija sisselülitatuna, nagu tavaliselt. Kui see küsib ühendustüüpi, vali Charge & Transfer (mitte ainult laadimine): muidu rockslop seda ei näe. rockslop jälgib USB-d seadme suhtes, mida seal enne polnud, ja ainult vaatab: sinna ei kirjutata midagi.
 waiting for a new USB device
 = ootan uut USB-seadet
 NOTHING NEW
 = MIDAGI UUT EI OLE
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Kas see on sisse lülitatud ja vajadusel seatud režiimi Charge & Transfer? Mõned mängijad ilmuvad ainult siis, kui kaabli sisestamisel hoitakse nuppu all: proovi uuesti, hoides all M-i või keskmist nuppu.
 THE CHIPS ROCKSLOP KNOWS
 = KIIBID, MIDA ROCKSLOP TUNNEB
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOSTIKA SALVESTATUD
 TRIAGE FAILED
 = DIAGNOSTIKA EBAÕNNESTUS
+KEY TEST
+= NUPPUDE TEST
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Käed mängijalt ära. Vajuta START, seejärel vajuta iga nuppu, mida rockslop nimetab, üks kord, ja lase lahti.
+START
+= START
 HANDS OFF THE KEYS
 = KÄED NUPPUDELT ÄRA
 rockslop reads the keys at rest first · {0} s
 = rockslop loeb kõigepealt nuppe puhkeolekus · {0} s
+PRESS {0}
+= VAJUTA {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= mängijal, üks kord, siis lase lahti: rockslop läheb edasi, kui see nupu näeb · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= mängijal: puuduta üks kord, ära hoia. rockslop läheb edasi, kui see nupu näeb · {0} s
+UP
+= ÜLES
+DOWN
+= ALLA
+LEFT
+= VASAK
+RIGHT
+= PAREM
+CENTRE
+= KESK
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= TOIDE
+NOT ON THIS PLAYER
+= SEE POLE SELLEL MÄNGIJAL
+I PRESSED IT, NOTHING HAPPENED
+= VAJUTASIN, MIDAGI EI JUHTUNUD
+ANOTHER KEY NOT LISTED
+= TEINE NUPP, MIS POLE LOETELUS
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= vajuta nuppu, mida rockslop pole nimetanud, üks kord, lase lahti ja märgi üles, milline see oli: veateade küsib neid järjekorras · {0} s
+NO MORE KEYS
+= NUPPE POLE ENAM
++{0} OTHER
+= +{0} MUUD
 DOWNLOAD MODE: NOT YET
 = LAADIMISREŽIIM: VEEL MITTE
 DOWNLOAD MODE: YES

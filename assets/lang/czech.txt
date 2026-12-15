@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = tlačítko zap/vyp na spodní hraně
 reset pinhole on the back
 = otvor pro reset vzadu
+hard plastic case: white, black or another colour
+= tvrdé plastové pouzdro: bílé, černé nebo jiné barvy
 M and Back keys beside the round pad
 = tlačítka M a Zpět vedle kulatého padu
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tlačítka na hraně
 plastic case with a clip
 = plastové tělo s klipem
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Víš, jak ho přepnout do režimu stahování? Připoj ho takto: diagnostika tam přečte nejvíc a vynechá kroky, jak se tam dostat.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Připoj přehrávač zapnutý, jako obvykle. Pokud se zeptá, jak se připojit, vyber Charge & Transfer (ne jen nabíjení): jinak ho rockslop nevidí. rockslop sleduje USB, jestli se neobjeví nové zařízení, a jen se dívá: nic na něj nezapisuje.
 waiting for a new USB device
 = čekám na nové zařízení USB
 NOTHING NEW
 = NIC NOVÉHO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Je zapnutý a nastavený na Charge & Transfer, pokud se zeptal? Některé přehrávače se objeví, jen když při zasunutí kabelu držíš tlačítko: zkus to znovu s podrženým M nebo středním tlačítkem.
 THE CHIPS ROCKSLOP KNOWS
 = ČIPY, KTERÉ ROCKSLOP ZNÁ
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOSTIKA ULOŽENA
 TRIAGE FAILED
 = DIAGNOSTIKA SELHALA
+KEY TEST
+= TEST TLAČÍTEK
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Ruce pryč od přehrávače. Stiskni START, pak stiskni každé tlačítko, které rockslop jmenuje, jednou, a pusť.
+START
+= START
 HANDS OFF THE KEYS
 = NESAHEJTE NA TLAČÍTKA
 rockslop reads the keys at rest first · {0} s
 = rockslop nejprve čte tlačítka v klidu · {0} s
+PRESS {0}
+= STISKNI {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= na přehrávači, jednou, pak pusť: rockslop pokračuje, když ho zachytí · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= na přehrávači: klepni jednou, nedrž. rockslop pokračuje, když ho zachytí · {0} s
+UP
+= NAHORU
+DOWN
+= DOLŮ
+LEFT
+= VLEVO
+RIGHT
+= VPRAVO
+CENTRE
+= STŘED
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= NAPÁJENÍ
+NOT ON THIS PLAYER
+= NA TOMTO PŘEHRÁVAČI NENÍ
+I PRESSED IT, NOTHING HAPPENED
+= STISKL JSEM, NIC SE NESTALO
+ANOTHER KEY NOT LISTED
+= DALŠÍ TLAČÍTKO MIMO SEZNAM
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= stiskni tlačítko, které rockslop nejmenoval, jednou, pusť a poznamenej si, které to bylo: hlášení je chce popořadě · {0} s
+NO MORE KEYS
+= ŽÁDNÁ DALŠÍ TLAČÍTKA
++{0} OTHER
+= +{0} DALŠÍ
 DOWNLOAD MODE: NOT YET
 = REŽIM STAHOVÁNÍ: ZATÍM NE
 DOWNLOAD MODE: YES

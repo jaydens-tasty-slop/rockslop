@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = tipka on/off na donjem rubu
 reset pinhole on the back
 = rupica za reset straga
+hard plastic case: white, black or another colour
+= tvrdo plastično kućište: bijelo, crno ili druge boje
 M and Back keys beside the round pad
 = tipke M i Back pokraj okruglog pada
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tipke na rubu
 plastic case with a clip
 = plastično kućište s kopčom
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Znaš li kako ga staviti u način preuzimanja? Spoji ga tako: triage tamo čita najviše i preskače korake do tamo.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Spoji uređaj uključen, kao i inače. Ako pita kako se povezati, odaberi Charge & Transfer (ne samo punjenje): inače ga rockslop ne vidi. rockslop prati USB za uređaj kojeg prije nije bilo, i samo gleda: ništa se na njega ne piše.
 waiting for a new USB device
 = čekanje novog USB uređaja
 NOTHING NEW
 = NIŠTA NOVO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Je li uključen i postavljen na Charge & Transfer, ako je pitao? Neki se uređaji pojave samo dok se drži tipka pri uključivanju kabela: pokušaj opet držeći M ili središnju tipku.
 THE CHIPS ROCKSLOP KNOWS
 = ČIPOVI KOJE ROCKSLOP POZNAJE
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE SPREMLJEN
 TRIAGE FAILED
 = TRIAGE NIJE USPIO
+KEY TEST
+= TEST TIPKI
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Miči ruke s uređaja. Pritisni START, zatim pritisni svaku tipku koju rockslop imenuje, jednom, i pusti.
+START
+= START
 HANDS OFF THE KEYS
 = NE DIRAJTE TIPKE
 rockslop reads the keys at rest first · {0} s
 = rockslop najprije čita tipke u mirovanju · {0} s
+PRESS {0}
+= PRITISNI {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= na uređaju, jednom, zatim pusti: rockslop nastavlja kad je vidi · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= na uređaju: dotakni jednom, ne drži. rockslop nastavlja kad je vidi · {0} s
+UP
+= GORE
+DOWN
+= DOLJE
+LEFT
+= LIJEVO
+RIGHT
+= DESNO
+CENTRE
+= SREDINA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NEMA JE NA OVOM UREĐAJU
+I PRESSED IT, NOTHING HAPPENED
+= PRITISNUO SAM, NIŠTA SE NIJE DOGODILO
+ANOTHER KEY NOT LISTED
+= JOŠ JEDNA TIPKA, NIJE NA POPISU
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= pritisni tipku koju rockslop nije imenovao, jednom, pusti i zabilježi koja je bila: prijava ih traži redom · {0} s
+NO MORE KEYS
+= NEMA VIŠE TIPKI
++{0} OTHER
+= +{0} OSTALIH
 DOWNLOAD MODE: NOT YET
 = NAČIN PREUZIMANJA: JOŠ NE
 DOWNLOAD MODE: YES

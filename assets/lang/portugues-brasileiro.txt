@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = tecla liga/desliga na borda de baixo
 reset pinhole on the back
 = furo de reset atrás
+hard plastic case: white, black or another colour
+= caixa de plástico rígido: branca, preta ou de outra cor
 M and Back keys beside the round pad
 = teclas M e Back ao lado do pad redondo
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 teclas na borda
 plastic case with a clip
 = caixa de plástico com clipe
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Sabe como colocá-lo em modo download? Conecte-o assim: a triagem lê mais lá e pula os passos para chegar lá.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Conecte o player ligado, como normalmente faz. Se ele perguntar como conectar, escolha Charge & Transfer (não só carregar): senão o rockslop não consegue vê-lo. O rockslop observa a USB por um dispositivo que não estava lá antes, e só olha: nada é gravado nele.
 waiting for a new USB device
 = aguardando um novo dispositivo USB
 NOTHING NEW
 = NADA NOVO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Está ligado e em Charge & Transfer, se perguntou? Alguns players só aparecem enquanto uma tecla é segurada ao ligar o cabo: tente de novo segurando M ou a tecla central.
 THE CHIPS ROCKSLOP KNOWS
 = OS CHIPS QUE O ROCKSLOP CONHECE
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGEM SALVA
 TRIAGE FAILED
 = TRIAGEM FALHOU
+KEY TEST
+= TESTE DE TECLAS
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Tire as mãos do player. Aperte INICIAR, depois aperte cada tecla que o rockslop nomear, uma vez, e solte.
+START
+= INICIAR
 HANDS OFF THE KEYS
 = TIRE AS MÃOS DAS TECLAS
 rockslop reads the keys at rest first · {0} s
 = o rockslop primeiro lê as teclas em repouso · {0} s
+PRESS {0}
+= APERTE {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= no player, uma vez, depois solte: o rockslop segue quando a vê · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= no player: toque uma vez, não segure. O rockslop segue quando a vê · {0} s
+UP
+= CIMA
+DOWN
+= BAIXO
+LEFT
+= ESQUERDA
+RIGHT
+= DIREITA
+CENTRE
+= CENTRO
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NÃO TEM NESTE PLAYER
+I PRESSED IT, NOTHING HAPPENED
+= APERTEI, NADA ACONTECEU
+ANOTHER KEY NOT LISTED
+= OUTRA TECLA FORA DA LISTA
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= aperte uma tecla que o rockslop não nomeou, uma vez, solte e anote qual era: a issue pede em ordem · {0} s
+NO MORE KEYS
+= SEM MAIS TECLAS
++{0} OTHER
+= +{0} OUTRAS
 DOWNLOAD MODE: NOT YET
 = MODO DOWNLOAD: AINDA NÃO
 DOWNLOAD MODE: YES

@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = aan/uit-toets op de onderrand
 reset pinhole on the back
 = resetgaatje aan de achterkant
+hard plastic case: white, black or another colour
+= harde kunststof behuizing: wit, zwart of een andere kleur
 M and Back keys beside the round pad
 = M- en Back-toetsen naast het ronde pad
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 toetsen op de rand
 plastic case with a clip
 = kunststof behuizing met een clip
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Weet je hoe je hem in downloadmodus zet? Sluit hem dan zo aan: triage leest daar het meest en slaat de stappen om er te komen over.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Sluit de speler ingeschakeld aan, zoals je normaal doet. Vraagt hij hoe hij moet verbinden, kies dan Charge & Transfer (niet alleen opladen): anders kan rockslop hem niet zien. rockslop bewaakt USB op een apparaat dat er eerst niet was, en kijkt alleen: er wordt niets naar geschreven.
 waiting for a new USB device
 = wachten op een nieuw USB-apparaat
 NOTHING NEW
 = NIETS NIEUWS
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Staat hij aan, en op Charge & Transfer als hij het vroeg? Sommige spelers verschijnen alleen terwijl een toets ingedrukt wordt gehouden bij het insteken van de kabel: probeer opnieuw met M of de middelste toets ingedrukt.
 THE CHIPS ROCKSLOP KNOWS
 = DE CHIPS DIE ROCKSLOP KENT
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE BEWAARD
 TRIAGE FAILED
 = TRIAGE MISLUKT
+KEY TEST
+= TOETSENTEST
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Handen van de speler. Druk op START, druk dan op elke toets die rockslop noemt, één keer, en laat los.
+START
+= START
 HANDS OFF THE KEYS
 = HANDEN VAN DE TOETSEN
 rockslop reads the keys at rest first · {0} s
 = rockslop leest eerst de toetsen in rust · {0} s
+PRESS {0}
+= DRUK OP {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= op de speler, één keer, laat dan los: rockslop gaat verder zodra hij hem ziet · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= op de speler: tik één keer, houd niet vast. rockslop gaat verder zodra hij hem ziet · {0} s
+UP
+= OMHOOG
+DOWN
+= OMLAAG
+LEFT
+= LINKS
+RIGHT
+= RECHTS
+CENTRE
+= MIDDEN
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NIET OP DEZE SPELER
+I PRESSED IT, NOTHING HAPPENED
+= INGEDRUKT, NIKS GEBEURD
+ANOTHER KEY NOT LISTED
+= NOG EEN TOETS, NIET IN DE LIJST
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= druk op een toets die rockslop niet heeft genoemd, één keer, laat los en noteer welke het was: het issue vraagt ze op volgorde · {0} s
+NO MORE KEYS
+= GEEN TOETSEN MEER
++{0} OTHER
+= +{0} ANDERE
 DOWNLOAD MODE: NOT YET
 = DOWNLOADMODUS: NOG NIET
 DOWNLOAD MODE: YES

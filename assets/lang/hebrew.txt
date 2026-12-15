@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = כפתור הפעלה/כיבוי בצד התחתון
 reset pinhole on the back
 = חור איפוס מאחור
+hard plastic case: white, black or another colour
+= מארז פלסטיק קשיח: לבן, שחור או בצבע אחר
 M and Back keys beside the round pad
 = כפתורי M וחזרה ליד הלוח העגול
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 כפתורים בצד
 plastic case with a clip
 = גוף פלסטיק עם קליפס
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= יודעים איך להעביר אותו למצב הורדה? חברו אותו כך במקום: ה-triage קורא שם הכי הרבה, ומדלג על השלבים להגיע לשם.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= חברו את הנגן כשהוא דולק, כרגיל. אם הוא שואל איך להתחבר, בחרו Charge & Transfer (לא טעינה בלבד): אחרת rockslop לא יכול לראות אותו. rockslop עוקב אחרי USB אחר התקן שלא היה שם קודם, ורק מסתכל: לא נכתב אליו דבר.
 waiting for a new USB device
 = ממתין למכשיר USB חדש
 NOTHING NEW
 = אין חדש
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= האם הוא דולק, ומוגדר ל-Charge & Transfer אם נשאל? חלק מהנגנים מופיעים רק כשמקש לחוץ בזמן חיבור הכבל: נסו שוב עם M לחוץ, או המקש האמצעי.
 THE CHIPS ROCKSLOP KNOWS
 = השבבים ש-ROCKSLOP מכיר
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE נשמר
 TRIAGE FAILED
 = TRIAGE נכשל
+KEY TEST
+= בדיקת מקשים
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= הרימו ידיים מהנגן. לחצו התחל, ואז לחצו כל מקש ש-rockslop מציין, פעם אחת, ושחררו.
+START
+= התחל
 HANDS OFF THE KEYS
 = אל תיגעו במקשים
 rockslop reads the keys at rest first · {0} s
 = rockslop קורא קודם את המקשים במנוחה · {0} שנ׳
+PRESS {0}
+= לחצו {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= על הנגן, פעם אחת, ואז שחררו: rockslop ממשיך כשהוא רואה אותו · {0} שנ׳
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= על הנגן: הקישו פעם אחת, אל תחזיקו. rockslop ממשיך כשהוא רואה אותו · {0} שנ׳
+UP
+= למעלה
+DOWN
+= למטה
+LEFT
+= שמאל
+RIGHT
+= ימין
+CENTRE
+= מרכז
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= לא קיים בנגן הזה
+I PRESSED IT, NOTHING HAPPENED
+= לחצתי, לא קרה כלום
+ANOTHER KEY NOT LISTED
+= מקש אחר שלא ברשימה
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= לחצו על מקש ש-rockslop לא ציין, פעם אחת, שחררו ורשמו איזה מקש זה היה: הדיווח מבקש אותם לפי הסדר · {0} שנ׳
+NO MORE KEYS
+= אין עוד מקשים
++{0} OTHER
+= +{0} אחרים
 DOWNLOAD MODE: NOT YET
 = מצב הורדה: עוד לא
 DOWNLOAD MODE: YES

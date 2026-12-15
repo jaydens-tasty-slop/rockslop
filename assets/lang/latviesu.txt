@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = ieslēgšanas taustiņš apakšējā malā
 reset pinhole on the back
 = atiestatīšanas caurumiņš aizmugurē
+hard plastic case: white, black or another colour
+= ciets plastmasas korpuss: balts, melns vai citā krāsā
 M and Back keys beside the round pad
 = M un Back taustiņi blakus apaļajam padam
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 taustiņi malā
 plastic case with a clip
 = plastmasas korpuss ar skavu
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Vai zini, kā to ieslēgt lejupielādes režīmā? Savieno to tā: triage tur nolasa visvairāk un izlaiž soļus, lai tur nonāktu.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Savieno atskaņotāju ieslēgtu, kā parasti. Ja tas jautā, kā savienot, izvēlies Charge & Transfer (ne tikai uzlāde): citādi rockslop to neredz. rockslop uzrauga USB, vai parādās ierīce, kuras tur agrāk nebija, un tikai skatās: tajā nekas netiek rakstīts.
 waiting for a new USB device
 = gaida jaunu USB ierīci
 NOTHING NEW
 = NEKA JAUNA
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Vai tas ir ieslēgts un iestatīts uz Charge & Transfer, ja jautāja? Daži atskaņotāji parādās tikai tad, kad kabeļa pievienošanas brīdī tiek turēts taustiņš: mēģini vēlreiz, turot M vai vidējo taustiņu.
 THE CHIPS ROCKSLOP KNOWS
 = MIKROSHĒMAS, KO ROCKSLOP ZINA
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE SAGLABĀTS
 TRIAGE FAILED
 = TRIAGE NEIZDEVĀS
+KEY TEST
+= TAUSTIŅU TESTS
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Rokas nost no atskaņotāja. Nospied SĀKT, tad nospied katru taustiņu, ko nosauc rockslop, vienreiz, un atlaid.
+START
+= SĀKT
 HANDS OFF THE KEYS
 = NEAIZTIECIET TAUSTIŅUS
 rockslop reads the keys at rest first · {0} s
 = rockslop vispirms nolasa taustiņus miera stāvoklī · {0} s
+PRESS {0}
+= NOSPIED {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= uz atskaņotāja, vienreiz, tad atlaid: rockslop turpina, kad to ierauga · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= uz atskaņotāja: pieskaries vienreiz, neturi. rockslop turpina, kad to ierauga · {0} s
+UP
+= AUGŠUP
+DOWN
+= LEJUP
+LEFT
+= PA KREISI
+RIGHT
+= PA LABI
+CENTRE
+= CENTRS
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= BAROŠANA
+NOT ON THIS PLAYER
+= ŠAJĀ ATSKAŅOTĀJĀ NAV
+I PRESSED IT, NOTHING HAPPENED
+= NOSPIEDU, NEKAS NENOTIKA
+ANOTHER KEY NOT LISTED
+= CITS TAUSTIŅŠ, KAS NAV SARAKSTĀ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= nospied taustiņu, ko rockslop nav nosaucis, vienreiz, atlaid un pieraksti, kurš tas bija: ziņojums tos prasa secībā · {0} s
+NO MORE KEYS
+= VAIRS NAV TAUSTIŅU
++{0} OTHER
+= +{0} CITI
 DOWNLOAD MODE: NOT YET
 = LEJUPL. REŽĪMS: VĒL NĒ
 DOWNLOAD MODE: YES

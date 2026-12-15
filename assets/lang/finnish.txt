@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = on/off-näppäin alareunassa
 reset pinhole on the back
 = reset-reikä takana
+hard plastic case: white, black or another colour
+= kova muovikotelo: valkoinen, musta tai muun värinen
 M and Back keys beside the round pad
 = M- ja Back-näppäimet pyöreän alustan vieressä
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 näppäintä reunassa
 plastic case with a clip
 = muovikuori ja klipsi
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Tiedätkö, miten sen saa lataustilaan? Liitä se mieluummin niin: triage lukee siellä eniten ja ohittaa vaiheet sinne pääsemiseksi.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Liitä soitin päällä, kuten tavallisesti. Jos se kysyy yhteystapaa, valitse Charge & Transfer (ei pelkkä lataus): muuten rockslop ei näe sitä. rockslop tarkkailee USB:tä laitteen varalta, jota siellä ei ollut aiemmin, ja vain katsoo: siihen ei kirjoiteta mitään.
 waiting for a new USB device
 = odotetaan uutta USB-laitetta
 NOTHING NEW
 = EI UUTTA
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Onko se päällä ja asetettu tilaan Charge & Transfer, jos se kysyi? Jotkin soittimet näkyvät vain, kun näppäintä pidetään kaapelia kytkettäessä: yritä uudelleen pitäen M:ää tai keskinäppäintä.
 THE CHIPS ROCKSLOP KNOWS
 = PIIRIT, JOTKA ROCKSLOP TUNTEE
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE TALLENNETTU
 TRIAGE FAILED
 = TRIAGE EPÄONNISTUI
+KEY TEST
+= NÄPPÄINTESTI
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Kädet irti soittimesta. Paina START, sitten paina jokaista rockslopin nimeämää näppäintä kerran ja päästä irti.
+START
+= START
 HANDS OFF THE KEYS
 = KÄDET IRTI NÄPPÄIMISTÄ
 rockslop reads the keys at rest first · {0} s
 = rockslop lukee ensin näppäimet levossa · {0} s
+PRESS {0}
+= PAINA {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= soittimessa, kerran, sitten päästä irti: rockslop jatkaa, kun se näkee sen · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= soittimessa: napauta kerran, älä pidä. rockslop jatkaa, kun se näkee sen · {0} s
+UP
+= YLÖS
+DOWN
+= ALAS
+LEFT
+= VASEN
+RIGHT
+= OIKEA
+CENTRE
+= KESKI
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= VIRTA
+NOT ON THIS PLAYER
+= EI TÄSSÄ SOITTIMESSA
+I PRESSED IT, NOTHING HAPPENED
+= PAINOIN, EI TAPAHTUNUT MITÄÄN
+ANOTHER KEY NOT LISTED
+= TOINEN NÄPPÄIN, JOTA EI LUETELLA
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= paina näppäintä, jota rockslop ei ole nimennyt, kerran, päästä irti ja merkitse muistiin, mikä se oli: raportti pyytää ne järjestyksessä · {0} s
+NO MORE KEYS
+= EI ENEMPÄÄ NÄPPÄIMIÄ
++{0} OTHER
+= +{0} MUUTA
 DOWNLOAD MODE: NOT YET
 = LATAUSTILA: EI VIELÄ
 DOWNLOAD MODE: YES

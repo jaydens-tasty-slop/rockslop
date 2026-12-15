@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = tastă pornit/oprit pe marginea de jos
 reset pinhole on the back
 = orificiu de reset pe spate
+hard plastic case: white, black or another colour
+= carcasă din plastic dur: albă, neagră sau de altă culoare
 M and Back keys beside the round pad
 = taste M și Back lângă padul rotund
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 taste pe margine
 plastic case with a clip
 = carcasă de plastic cu clemă
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Știi cum să-l pui în mod download? Conectează-l așa, în schimb: diagnosticul citește cel mai mult acolo și sare peste pașii pentru a ajunge acolo.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Conectează playerul pornit, ca de obicei. Dacă întreabă cum să se conecteze, alege Charge & Transfer (nu doar încărcare): altfel rockslop nu îl poate vedea. rockslop urmărește USB pentru un dispozitiv care nu era acolo înainte și doar se uită: nu se scrie nimic pe el.
 waiting for a new USB device
 = se așteaptă un dispozitiv USB nou
 NOTHING NEW
 = NIMIC NOU
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Este pornit și setat pe Charge & Transfer, dacă a întrebat? Unele playere apar doar cât timp o tastă este ținută apăsată la introducerea cablului: încearcă din nou ținând M sau tasta din centru.
 THE CHIPS ROCKSLOP KNOWS
 = CIPURILE CUNOSCUTE DE ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOSTIC SALVAT
 TRIAGE FAILED
 = DIAGNOSTIC EȘUAT
+KEY TEST
+= TEST TASTE
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Mâinile jos de pe player. Apasă START, apoi apasă fiecare tastă numită de rockslop, o dată, și dă drumul.
+START
+= START
 HANDS OFF THE KEYS
 = NU ATINGEȚI TASTELE
 rockslop reads the keys at rest first · {0} s
 = rockslop citește mai întâi tastele în repaus · {0} s
+PRESS {0}
+= APASĂ {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= pe player, o dată, apoi dă drumul: rockslop merge mai departe când o vede · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= pe player: atinge o dată, nu ține apăsat. rockslop merge mai departe când o vede · {0} s
+UP
+= SUS
+DOWN
+= JOS
+LEFT
+= STÂNGA
+RIGHT
+= DREAPTA
+CENTRE
+= CENTRU
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NU EXISTĂ PE ACEST PLAYER
+I PRESSED IT, NOTHING HAPPENED
+= AM APĂSAT, NU S-A ÎNTÂMPLAT NIMIC
+ANOTHER KEY NOT LISTED
+= ALTĂ TASTĂ, NU ESTE ÎN LISTĂ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= apasă o tastă pe care rockslop nu a numit-o, o dată, dă drumul și notează care a fost: raportul le cere în ordine · {0} s
+NO MORE KEYS
+= NU MAI SUNT TASTE
++{0} OTHER
+= +{0} ALTELE
 DOWNLOAD MODE: NOT YET
 = MOD DOWNLOAD: ÎNCĂ NU
 DOWNLOAD MODE: YES

@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = नीचे के किनारे पर ऑन/ऑफ़ बटन
 reset pinhole on the back
 = पीछे रीसेट छेद
+hard plastic case: white, black or another colour
+= सख़्त प्लास्टिक का केस: सफ़ेद, काला या किसी और रंग का
 M and Back keys beside the round pad
 = गोल पैड के पास M और Back बटन
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = किनारे पर 3 बटन
 plastic case with a clip
 = क्लिप वाला प्लास्टिक केस
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= क्या आप जानते हैं इसे डाउनलोड मोड में कैसे डालें? उसकी जगह इसे ऐसे जोड़ें: Triage वहाँ सबसे ज़्यादा पढ़ता है, और वहाँ पहुँचने के चरण छोड़ देता है।
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= प्लेयर को चालू करके जोड़ें, जैसा आप आम तौर पर करते हैं। अगर वह पूछे कि कैसे जुड़ना है, तो Charge & Transfer चुनें (सिर्फ़ चार्ज नहीं): वरना rockslop उसे देख नहीं सकता। rockslop USB पर ऐसे डिवाइस की निगरानी करता है जो पहले वहाँ नहीं था, और सिर्फ़ देखता है: उस पर कुछ नहीं लिखा जाता।
 waiting for a new USB device
 = नए USB डिवाइस की प्रतीक्षा
 NOTHING NEW
 = कुछ नया नहीं
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= क्या वह चालू है, और पूछे जाने पर Charge & Transfer पर सेट है? कुछ प्लेयर तभी दिखते हैं जब केबल लगाते समय कोई बटन दबाए रखा जाए: M या बीच का बटन दबाए रखकर फिर कोशिश करें।
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP की जानी चिपें
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = TRIAGE सहेजा
 TRIAGE FAILED
 = TRIAGE विफल
+KEY TEST
+= बटन परीक्षण
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= प्लेयर से हाथ हटाएँ। शुरू दबाएँ, फिर rockslop जो भी बटन बताए उसे एक बार दबाएँ और छोड़ दें।
+START
+= शुरू
 HANDS OFF THE KEYS
 = बटनों से हाथ हटाएँ
 rockslop reads the keys at rest first · {0} s
 = rockslop पहले बिना दबाए बटन पढ़ता है · {0} से.
+PRESS {0}
+= {0} दबाएँ
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= प्लेयर पर, एक बार, फिर छोड़ दें: rockslop उसे देखते ही आगे बढ़ता है · {0} से.
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= प्लेयर पर: एक बार थपथपाएँ, दबाए न रखें। rockslop उसे देखते ही आगे बढ़ता है · {0} से.
+UP
+= ऊपर
+DOWN
+= नीचे
+LEFT
+= बाएँ
+RIGHT
+= दाएँ
+CENTRE
+= बीच
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= इस प्लेयर पर नहीं है
+I PRESSED IT, NOTHING HAPPENED
+= मैंने दबाया, कुछ नहीं हुआ
+ANOTHER KEY NOT LISTED
+= एक और बटन, सूची में नहीं
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= कोई ऐसा बटन दबाएँ जिसका नाम rockslop ने नहीं बताया, एक बार, फिर छोड़ें और नोट करें कि वह कौन-सा था: रिपोर्ट उन्हें क्रम से माँगती है · {0} से.
+NO MORE KEYS
+= और बटन नहीं हैं
++{0} OTHER
+= +{0} और
 DOWNLOAD MODE: NOT YET
 = डाउनलोड मोड: अभी नहीं
 DOWNLOAD MODE: YES

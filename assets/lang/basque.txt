@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = piztu/itzali tekla beheko ertzean
 reset pinhole on the back
 = berrezartzeko zuloa atzealdean
+hard plastic case: white, black or another colour
+= plastiko gogorrezko kutxa: zuria, beltza edo beste kolore bat
 M and Back keys beside the round pad
 = M eta Atzera teklak pad borobilaren ondoan
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tekla ertzean
 plastic case with a clip
 = plastikozko kaxa, klipekin
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Badakizu deskarga moduan jartzen? Konektatu horrela: azterketak han gehien irakurtzen du, eta bertara iristeko urratsak saltatzen ditu.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Konektatu erreproduzitzailea piztuta, ohi bezala. Nola konektatu galdetzen badu, aukeratu Charge & Transfer (ez kargatu soilik): bestela rockslop-ek ezin du ikusi. rockslop-ek USB aztertzen du lehen ez zegoen gailu bat bilatzeko, eta begiratu baino ez du egiten: ez zaio ezer idazten.
 waiting for a new USB device
 = USB gailu berri baten zain
 NOTHING NEW
 = EZER EZ BERRIRIK
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Piztuta dago, eta Charge & Transfer aukeratuta galdetu badu? Erreproduzitzaile batzuk kablea sartzen den bitartean tekla bat sakatuta dagoenean soilik agertzen dira: saiatu berriro M edo erdiko tekla sakatuta.
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP-EK EZAGUTZEN DITUEN TXIPAK
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = AZTERKETA GORDETA
 TRIAGE FAILED
 = AZTERKETAK HUTS EGIN DU
+KEY TEST
+= TEKLA PROBA
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Eskuak erreproduzitzailetik kanpo. Sakatu HASI, eta ondoren sakatu rockslop-ek izendatzen duen tekla bakoitza, behin, eta askatu.
+START
+= HASI
 HANDS OFF THE KEYS
 = ESKUAK TEKLETATIK KANPO
 rockslop reads the keys at rest first · {0} s
 = rockslop-ek teklak geldi irakurtzen ditu lehenik · {0} s
+PRESS {0}
+= SAKATU {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= erreproduzitzailean, behin, eta askatu: rockslop-ek ikusten duenean jarraitzen du · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= erreproduzitzailean: ukitu behin, ez eutsi. rockslop-ek ikusten duenean jarraitzen du · {0} s
+UP
+= GORA
+DOWN
+= BEHERA
+LEFT
+= EZKERRA
+RIGHT
+= ESKUINA
+CENTRE
+= ERDIKOA
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= EZ DAGO ERREPRODUZITZAILE HONETAN
+I PRESSED IT, NOTHING HAPPENED
+= SAKATU DUT, EZ DA ZERIK GERTATU
+ANOTHER KEY NOT LISTED
+= BESTE TEKLA BAT, ZERRENDAN EZ DAGOENA
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= sakatu rockslop-ek izendatu ez duen tekla bat, behin, eta askatu, eta idatzi zein zen: txostenak ordenan eskatzen ditu · {0} s
+NO MORE KEYS
+= EZ DAGO TEKLA GEHIAGORIK
++{0} OTHER
+= +{0} BESTE
 DOWNLOAD MODE: NOT YET
 = DESKARGA MODUA: ORAINDIK EZ
 DOWNLOAD MODE: YES

@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = тастер укљ/искљ на доњој ивици
 reset pinhole on the back
 = рупица за ресет позади
+hard plastic case: white, black or another colour
+= тврдо пластично кућиште: бело, црно или друге боје
 M and Back keys beside the round pad
 = тастери M и Назад поред округлог пада
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 тастера на ивици
 plastic case with a clip
 = пластично кућиште са штипаљком
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Знаш ли како да га пребациш у режим преузимања? Повежи га тако: тријажа ту чита највише и прескаче кораке до тамо.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Повежи плејер укључен, као и обично. Ако пита како да се повеже, изабери Charge & Transfer (не само пуњење): иначе га rockslop не види. rockslop прати USB због уређаја којег раније није било, и само гледа: на њега се ништа не пише.
 waiting for a new USB device
 = чекам нови USB уређај
 NOTHING NEW
 = НИШТА НОВО
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Да ли је укључен и подешен на Charge & Transfer, ако је питао? Неки плејери се појаве само док се при убацивању кабла држи тастер: покушај поново држећи M или средњи тастер.
 THE CHIPS ROCKSLOP KNOWS
 = ЧИПОВИ КОЈЕ ROCKSLOP ПОЗНАЈЕ
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = ТРИЈАЖА САЧУВАНА
 TRIAGE FAILED
 = ТРИЈАЖА НЕУСПЕЛА
+KEY TEST
+= ТЕСТ ТАСТЕРА
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Склони руке с плејера. Притисни СТАРТ, па притисни сваки тастер који rockslop именује, једном, и пусти.
+START
+= СТАРТ
 HANDS OFF THE KEYS
 = НЕ ДИРАЈТЕ ТАСТЕРЕ
 rockslop reads the keys at rest first · {0} s
 = rockslop прво чита тастере у мировању · {0} с
+PRESS {0}
+= ПРИТИСНИ {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= на плејеру, једном, па пусти: rockslop наставља кад га види · {0} с
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= на плејеру: додирни једном, не држи. rockslop наставља кад га види · {0} с
+UP
+= ГОРЕ
+DOWN
+= ДОЛЕ
+LEFT
+= ЛЕВО
+RIGHT
+= ДЕСНО
+CENTRE
+= СРЕДИНА
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= НАПАЈАЊЕ
+NOT ON THIS PLAYER
+= НЕМА НА ОВОМ ПЛЕЈЕРУ
+I PRESSED IT, NOTHING HAPPENED
+= ПРИТИСНУО САМ, НИШТА СЕ НИЈЕ ДЕСИЛО
+ANOTHER KEY NOT LISTED
+= ЈОШ ЈЕДАН ТАСТЕР, НИЈЕ НА ЛИСТИ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= притисни тастер који rockslop није именовао, једном, пусти и запиши који је био: пријава их тражи редом · {0} с
+NO MORE KEYS
+= НЕМА ВИШЕ ТАСТЕРА
++{0} OTHER
+= +{0} ОСТАЛИХ
 DOWNLOAD MODE: NOT YET
 = РЕЖИМ ПРЕУЗИМАЊА: ЈОШ НЕ
 DOWNLOAD MODE: YES

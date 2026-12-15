@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = مفتاح تشغيل/إيقاف على الحافة السفلية
 reset pinhole on the back
 = ثقب إعادة الضبط في الخلف
+hard plastic case: white, black or another colour
+= علبة بلاستيكية صلبة: بيضاء أو سوداء أو بلون آخر
 M and Back keys beside the round pad
 = مفتاحا M ورجوع بجانب اللوحة المستديرة
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 مفاتيح على الحافة
 plastic case with a clip
 = هيكل بلاستيكي بمشبك
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= هل تعرف كيف تضعه في وضع التنزيل؟ وصّله بهذه الطريقة بدلًا من ذلك: يقرأ الفحص أكثر ما يمكن هناك، ويتخطى خطوات الوصول إليه.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= وصّل المشغّل وهو قيد التشغيل كما تفعل عادةً. إذا سأل عن طريقة الاتصال، فاختر Charge & Transfer (وليس الشحن فقط): لا يستطيع rockslop رؤيته بدونه. يراقب rockslop منفذ USB بحثًا عن جهاز لم يكن موجودًا من قبل، ويكتفي بالنظر: لا يُكتب شيء عليه.
 waiting for a new USB device
 = بانتظار جهاز USB جديد
 NOTHING NEW
 = لا جديد
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= هل هو قيد التشغيل، ومضبوط على Charge & Transfer إن سأل؟ بعض المشغّلات لا تظهر إلا والمفتاح مضغوط أثناء إدخال الكبل: أعد المحاولة مع الضغط على M أو المفتاح الأوسط.
 THE CHIPS ROCKSLOP KNOWS
 = الشرائح التي يعرفها ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = تم حفظ الفحص
 TRIAGE FAILED
 = فشل الفحص
+KEY TEST
+= اختبار المفاتيح
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= ارفع يديك عن المشغّل. اضغط ابدأ، ثم اضغط كل مفتاح يسمّيه rockslop مرة واحدة، ثم اتركه.
+START
+= ابدأ
 HANDS OFF THE KEYS
 = ارفع يديك عن المفاتيح
 rockslop reads the keys at rest first · {0} s
 = يقرأ rockslop المفاتيح وهي ساكنة أولاً · {0} ث
+PRESS {0}
+= اضغط {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= على المشغّل، مرة واحدة ثم اتركه: يتابع rockslop عندما يراه · {0} ث
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= على المشغّل: انقره مرة واحدة ولا تضغط مطولًا. يتابع rockslop عندما يراه · {0} ث
+UP
+= أعلى
+DOWN
+= أسفل
+LEFT
+= يسار
+RIGHT
+= يمين
+CENTRE
+= الوسط
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= الطاقة
+NOT ON THIS PLAYER
+= غير موجود في هذا المشغّل
+I PRESSED IT, NOTHING HAPPENED
+= ضغطته ولم يحدث شيء
+ANOTHER KEY NOT LISTED
+= مفتاح آخر غير مدرج
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= اضغط مفتاحًا لم يسمّه rockslop، مرة واحدة ثم اتركه، وسجّل أي مفتاح كان: يطلب البلاغ ذكرها بالترتيب · {0} ث
+NO MORE KEYS
+= لا مزيد من المفاتيح
++{0} OTHER
+= +{0} أخرى
 DOWNLOAD MODE: NOT YET
 = وضع التنزيل: ليس بعد
 DOWNLOAD MODE: YES

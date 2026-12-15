@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = 下の側面にオン/オフキー
 reset pinhole on the back
 = 背面にリセット穴
+hard plastic case: white, black or another colour
+= 硬いプラスチックのケース：白、黒、またはその他の色
 M and Back keys beside the round pad
 = 丸いパッドの横にMキーとBackキー
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 側面に3キー
 plastic case with a clip
 = クリップ付きプラスチック筐体
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= ダウンロード モードへの入れ方をご存じですか？その場合は、その方法で接続してください。トリアージはそこで最も多く読み取れ、そこに至る手順も省けます。
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= いつも通り、電源を入れたままプレーヤーを接続してください。接続方法を尋ねられたら、Charge & Transfer（充電のみは不可）を選んでください。そうしないと rockslop から見えません。rockslop は USB に以前なかったデバイスが現れるのを監視し、見るだけです。デバイスには何も書き込みません。
 waiting for a new USB device
 = 新しい USB デバイスを待機中
 NOTHING NEW
 = 新規なし
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= 電源は入っていますか。また、尋ねられた場合は Charge & Transfer になっていますか。ケーブルを挿すときにキーを押し続けないと現れないプレーヤーもあります。M またはセンターキーを押しながら、もう一度試してください。
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP が知っているチップ
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = トリアージ保存
 TRIAGE FAILED
 = トリアージ失敗
+KEY TEST
+= キーテスト
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= プレーヤーから手を離してください。スタートを押し、rockslop が示す各キーを1回ずつ押して離してください。
+START
+= スタート
 HANDS OFF THE KEYS
 = キーから手を離して
 rockslop reads the keys at rest first · {0} s
 = rockslop はまず何も押していない状態を読み取ります · {0} 秒
+PRESS {0}
+= {0} を押す
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= プレーヤーで1回押して離す：rockslop は検出すると先へ進みます · {0} 秒
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= プレーヤーで1回軽く押す（長押ししない）：rockslop は検出すると先へ進みます · {0} 秒
+UP
+= 上
+DOWN
+= 下
+LEFT
+= 左
+RIGHT
+= 右
+CENTRE
+= 中央
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= 電源
+NOT ON THIS PLAYER
+= このプレーヤーにはない
+I PRESSED IT, NOTHING HAPPENED
+= 押したが何も起きない
+ANOTHER KEY NOT LISTED
+= リストにない別のキー
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= rockslop が示していないキーを1回押して離し、どのキーだったかを控えてください：issue では順番に尋ねます · {0} 秒
+NO MORE KEYS
+= キーはもうない
++{0} OTHER
+= ほか +{0}
 DOWNLOAD MODE: NOT YET
 = ダウンロード モード：まだ
 DOWNLOAD MODE: YES

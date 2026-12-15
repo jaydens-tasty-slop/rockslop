@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = ปุ่มเปิด/ปิดที่ขอบล่าง
 reset pinhole on the back
 = รูรีเซ็ตด้านหลัง
+hard plastic case: white, black or another colour
+= เคสพลาสติกแข็ง: สีขาว สีดำ หรือสีอื่น
 M and Back keys beside the round pad
 = ปุ่ม M และย้อนกลับข้างแผ่นกลม
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 ปุ่มที่ขอบ
 plastic case with a clip
 = ตัวเครื่องพลาสติกมีคลิป
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= รู้วิธีเข้าโหมดดาวน์โหลดไหม? ให้เสียบแบบนั้นแทน: การคัดกรองอ่านได้มากที่สุดที่นั่น และข้ามขั้นตอนการเข้าไป
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= เสียบเครื่องขณะเปิดอยู่ตามปกติ หากเครื่องถามวิธีเชื่อมต่อ ให้เลือก Charge & Transfer (ไม่ใช่ชาร์จอย่างเดียว): ไม่เช่นนั้น rockslop จะมองไม่เห็นเครื่อง rockslop เฝ้าดู USB หาอุปกรณ์ที่ก่อนหน้านี้ไม่มี และดูเท่านั้น: ไม่มีการเขียนอะไรลงไป
 waiting for a new USB device
 = กำลังรออุปกรณ์ USB ใหม่
 NOTHING NEW
 = ไม่มีอะไรใหม่
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= เปิดเครื่องอยู่ และตั้งเป็น Charge & Transfer หากเครื่องถามหรือไม่ เครื่องบางรุ่นจะปรากฏเมื่อกดปุ่มค้างตอนเสียบสายเท่านั้น: ลองอีกครั้งโดยกด M หรือปุ่มกลางค้างไว้
 THE CHIPS ROCKSLOP KNOWS
 = ชิปที่ ROCKSLOP รู้จัก
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = บันทึกการคัดกรองแล้ว
 TRIAGE FAILED
 = การคัดกรองล้มเหลว
+KEY TEST
+= ทดสอบปุ่ม
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= ปล่อยมือจากเครื่อง กด เริ่ม แล้วกดแต่ละปุ่มที่ rockslop เอ่ยชื่อ ปุ่มละหนึ่งครั้ง แล้วปล่อย
+START
+= เริ่ม
 HANDS OFF THE KEYS
 = อย่าแตะปุ่ม
 rockslop reads the keys at rest first · {0} s
 = rockslop อ่านสถานะปุ่มตอนไม่ได้กดก่อน · {0} วิ
+PRESS {0}
+= กด {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= บนเครื่อง หนึ่งครั้ง แล้วปล่อย: rockslop จะไปต่อเมื่อเห็นปุ่ม · {0} วิ
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= บนเครื่อง: แตะหนึ่งครั้ง อย่ากดค้าง rockslop จะไปต่อเมื่อเห็นปุ่ม · {0} วิ
+UP
+= ขึ้น
+DOWN
+= ลง
+LEFT
+= ซ้าย
+RIGHT
+= ขวา
+CENTRE
+= กลาง
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= ไม่มีบนเครื่องนี้
+I PRESSED IT, NOTHING HAPPENED
+= กดแล้ว ไม่มีอะไรเกิดขึ้น
+ANOTHER KEY NOT LISTED
+= ปุ่มอื่นที่ไม่อยู่ในรายการ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= กดปุ่มที่ rockslop ไม่ได้เอ่ยชื่อหนึ่งครั้ง แล้วปล่อย และจดว่าเป็นปุ่มไหน: issue ขอข้อมูลตามลำดับ · {0} วิ
+NO MORE KEYS
+= ไม่มีปุ่มอื่นอีก
++{0} OTHER
+= อื่นๆ +{0}
 DOWNLOAD MODE: NOT YET
 = โหมดดาวน์โหลด: ยังไม่เข้า
 DOWNLOAD MODE: YES

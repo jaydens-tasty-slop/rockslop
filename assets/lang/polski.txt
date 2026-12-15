@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = przycisk włącz/wyłącz na dolnej krawędzi
 reset pinhole on the back
 = otwór reset z tyłu
+hard plastic case: white, black or another colour
+= twarda plastikowa obudowa: biała, czarna lub w innym kolorze
 M and Back keys beside the round pad
 = przyciski M i Back obok okrągłego pada
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 przyciski na krawędzi
 plastic case with a clip
 = plastikowa obudowa z klipsem
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Wiesz, jak przełączyć go w tryb pobierania? Podłącz go więc tak: diagnoza czyta tam najwięcej i pomija kroki potrzebne, by się tam dostać.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Podłącz włączony odtwarzacz, tak jak zwykle. Jeśli zapyta, jak się połączyć, wybierz Charge & Transfer (nie samo ładowanie): inaczej rockslop go nie zobaczy. rockslop obserwuje USB w poszukiwaniu urządzenia, którego wcześniej tam nie było, i tylko patrzy: nic na nie nie jest zapisywane.
 waiting for a new USB device
 = czekanie na nowe urządzenie USB
 NOTHING NEW
 = NIC NOWEGO
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Czy jest włączony i ustawiony na Charge & Transfer, jeśli o to zapytał? Niektóre odtwarzacze pojawiają się tylko, gdy przy wkładaniu kabla przytrzymany jest przycisk: spróbuj ponownie, trzymając M lub środkowy przycisk.
 THE CHIPS ROCKSLOP KNOWS
 = UKŁADY, KTÓRE ZNA ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOZA ZAPISANA
 TRIAGE FAILED
 = DIAGNOZA NIEUDANA
+KEY TEST
+= TEST PRZYCISKÓW
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Ręce precz od odtwarzacza. Naciśnij START, potem naciśnij każdy przycisk, który rockslop nazwie, raz, i puść.
+START
+= START
 HANDS OFF THE KEYS
 = NIE DOTYKAJ PRZYCISKÓW
 rockslop reads the keys at rest first · {0} s
 = rockslop najpierw odczytuje przyciski w spoczynku · {0} s
+PRESS {0}
+= NACIŚNIJ {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= na odtwarzaczu, raz, potem puść: rockslop idzie dalej, gdy go zobaczy · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= na odtwarzaczu: stuknij raz, nie przytrzymuj. rockslop idzie dalej, gdy go zobaczy · {0} s
+UP
+= GÓRA
+DOWN
+= DÓŁ
+LEFT
+= LEWO
+RIGHT
+= PRAWO
+CENTRE
+= ŚRODEK
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= ZASIL
+NOT ON THIS PLAYER
+= BRAK NA TYM ODTWARZACZU
+I PRESSED IT, NOTHING HAPPENED
+= NACISNĄŁEM, NIC SIĘ NIE STAŁO
+ANOTHER KEY NOT LISTED
+= INNY PRZYCISK SPOZA LISTY
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= naciśnij przycisk, którego rockslop nie nazwał, raz, puść i zanotuj, który to był: zgłoszenie prosi o nie po kolei · {0} s
+NO MORE KEYS
+= NIE MA WIĘCEJ PRZYCISKÓW
++{0} OTHER
+= +{0} INNE
 DOWNLOAD MODE: NOT YET
 = TRYB POBIERANIA: JESZCZE NIE
 DOWNLOAD MODE: YES

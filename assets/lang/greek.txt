@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = πλήκτρο on/off στην κάτω άκρη
 reset pinhole on the back
 = οπή reset πίσω
+hard plastic case: white, black or another colour
+= σκληρή πλαστική θήκη: λευκή, μαύρη ή άλλου χρώματος
 M and Back keys beside the round pad
 = πλήκτρα M και Back δίπλα στο στρογγυλό pad
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 πλήκτρα στην άκρη
 plastic case with a clip
 = πλαστική θήκη με κλιπ
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Ξέρετε πώς να το βάλετε σε λειτουργία λήψης; Συνδέστε το έτσι: το triage διαβάζει τα περισσότερα εκεί και παραλείπει τα βήματα για να φτάσετε εκεί.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Συνδέστε τη συσκευή αναμμένη, όπως συνήθως. Αν ρωτήσει πώς να συνδεθεί, επιλέξτε Charge & Transfer (όχι μόνο φόρτιση): αλλιώς το rockslop δεν μπορεί να τη δει. Το rockslop παρακολουθεί το USB για συσκευή που δεν ήταν εκεί πριν, και μόνο κοιτάζει: δεν γράφεται τίποτα σε αυτήν.
 waiting for a new USB device
 = αναμονή για νέα συσκευή USB
 NOTHING NEW
 = ΤΙΠΟΤΑ ΝΕΟ
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Είναι αναμμένη και ρυθμισμένη σε Charge & Transfer, αν ρώτησε; Ορισμένες συσκευές εμφανίζονται μόνο όσο κρατιέται ένα πλήκτρο κατά την εισαγωγή του καλωδίου: δοκιμάστε ξανά κρατώντας το M ή το κεντρικό πλήκτρο.
 THE CHIPS ROCKSLOP KNOWS
 = ΤΑ ΤΣΙΠ ΠΟΥ ΞΕΡΕΙ ΤΟ ROCKSLOP
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = ΤΟ TRIAGE ΑΠΟΘΗΚΕΥΤΗΚΕ
 TRIAGE FAILED
 = ΤΟ TRIAGE ΑΠΕΤΥΧΕ
+KEY TEST
+= ΔΟΚΙΜΗ ΠΛΗΚΤΡΩΝ
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= Αφήστε τη συσκευή. Πατήστε ΕΝΑΡΞΗ, μετά πατήστε κάθε πλήκτρο που ονομάζει το rockslop, μία φορά, και αφήστε το.
+START
+= ΕΝΑΡΞΗ
 HANDS OFF THE KEYS
 = ΜΗΝ ΑΓΓΙΖΕΤΕ ΤΑ ΠΛΗΚΤΡΑ
 rockslop reads the keys at rest first · {0} s
 = το rockslop διαβάζει πρώτα τα πλήκτρα σε ηρεμία · {0} δ
+PRESS {0}
+= ΠΑΤΗΣΤΕ {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= στη συσκευή, μία φορά, μετά αφήστε: το rockslop συνεχίζει όταν το δει · {0} δ
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= στη συσκευή: πατήστε μία φορά, μην κρατάτε. το rockslop συνεχίζει όταν το δει · {0} δ
+UP
+= ΠΑΝΩ
+DOWN
+= ΚΑΤΩ
+LEFT
+= ΑΡΙΣΤΕΡΑ
+RIGHT
+= ΔΕΞΙΑ
+CENTRE
+= ΚΕΝΤΡΟ
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= ΛΕΙΤΟΥΡΓΙΑ
+NOT ON THIS PLAYER
+= ΔΕΝ ΥΠΑΡΧΕΙ ΣΕ ΑΥΤΗ ΤΗ ΣΥΣΚΕΥΗ
+I PRESSED IT, NOTHING HAPPENED
+= ΤΟ ΠΑΤΗΣΑ, ΔΕΝ ΕΓΙΝΕ ΤΙΠΟΤΑ
+ANOTHER KEY NOT LISTED
+= ΑΛΛΟ ΠΛΗΚΤΡΟ ΕΚΤΟΣ ΛΙΣΤΑΣ
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= πατήστε ένα πλήκτρο που δεν έχει ονομάσει το rockslop, μία φορά, αφήστε το και σημειώστε ποιο ήταν: η αναφορά τα ζητά με τη σειρά · {0} δ
+NO MORE KEYS
+= ΔΕΝ ΥΠΑΡΧΟΥΝ ΑΛΛΑ ΠΛΗΚΤΡΑ
++{0} OTHER
+= +{0} ΑΛΛΑ
 DOWNLOAD MODE: NOT YET
 = ΛΕΙΤ. ΛΗΨΗΣ: ΟΧΙ ΑΚΟΜΑ
 DOWNLOAD MODE: YES

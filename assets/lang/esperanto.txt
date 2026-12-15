@@ -725,6 +725,8 @@ on/off key on the bottom edge
 = ŝalt/malŝalt-klavo sur la malsupra rando
 reset pinhole on the back
 = restarigtruo malantaŭe
+hard plastic case: white, black or another colour
+= malmola plasta skatolo: blanka, nigra aŭ alia koloro
 M and Back keys beside the round pad
 = M- kaj Reen-klavoj apud la ronda plato
 the centre of the pad is the power key
@@ -769,10 +771,16 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 klavoj sur la rando
 plastic case with a clip
 = plasta kesto kun krampo
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
+= Ĉu vi scias meti ĝin en elŝutan modon? Konektu ĝin tiel anstataŭe: la diagnozo legas plejon tie, kaj preterlasas la paŝojn por atingi ĝin.
+Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
+= Konektu la ludilon ŝaltita, kiel kutime. Se ĝi demandas pri la konekto, elektu Charge & Transfer (ne nur ŝargado): alie rockslop ne povas vidi ĝin. rockslop gvatas USB por aparato kiu antaŭe ne estis tie, kaj nur rigardas: nenio skribiĝas sur ĝi.
 waiting for a new USB device
 = atendo de nova USB-aparato
 NOTHING NEW
 = NENIO NOVA
+Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
+= Ĉu ĝi estas ŝaltita, kaj agordita al Charge & Transfer se ĝi demandis? Kelkaj ludiloj aperas nur dum klavo estas tenata kiam la kablo enŝoviĝas: reprovu tenante M aŭ la mezan klavon.
 THE CHIPS ROCKSLOP KNOWS
 = LA PECETOJ, KIUJN ROCKSLOP KONAS
 SAME CHIP
@@ -807,10 +815,50 @@ TRIAGE SAVED
 = DIAGNOZO KONSERVITA
 TRIAGE FAILED
 = DIAGNOZO MALSUKCESIS
+KEY TEST
+= KLAVA TESTO
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+= For la manojn de la ludilo. Premu KOMENCI, poste premu ĉiun klavon kiun rockslop nomas, unufoje, kaj lasu ĝin.
+START
+= KOMENCI
 HANDS OFF THE KEYS
 = NE TUŜU LA KLAVOJN
 rockslop reads the keys at rest first · {0} s
 = rockslop unue legas la klavojn en ripozo · {0} s
+PRESS {0}
+= PREMU {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+= sur la ludilo, unufoje, poste lasu: rockslop daŭrigas kiam ĝi vidas ĝin · {0} s
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+= sur la ludilo: tuŝu unufoje, ne tenu. rockslop daŭrigas kiam ĝi vidas ĝin · {0} s
+UP
+= SUPREN
+DOWN
+= SUBEN
+LEFT
+= MALDEKSTREN
+RIGHT
+= DEKSTREN
+CENTRE
+= MEZO
+VOL+
+= VOL+
+VOL-
+= VOL-
+POWER
+= POWER
+NOT ON THIS PLAYER
+= NE ESTAS SUR ĈI TIU LUDILO
+I PRESSED IT, NOTHING HAPPENED
+= MI PREMIS, NENIO OKAZIS
+ANOTHER KEY NOT LISTED
+= ALIA KLAVO NE LISTIGITA
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+= premu klavon kiun rockslop ne nomis, unufoje, lasu kaj notu kiu ĝi estis: la raporto petas ilin laŭorde · {0} s
+NO MORE KEYS
+= NE PLI DA KLAVOJ
++{0} OTHER
+= +{0} ALIAJ
 DOWNLOAD MODE: NOT YET
 = ELŜUTA MODO: ANKORAŬ NE
 DOWNLOAD MODE: YES
