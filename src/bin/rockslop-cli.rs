@@ -180,6 +180,13 @@ fn main() -> ExitCode {
     if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
     }
+    // a newer rockslop? asked beside the command (at most once a day),
+    // said at its end if the answer is in by then
+    let newer = (!o.demo).then(|| {
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || tx.send(rockslop::update::check()));
+        rx
+    });
     let r = match args.first().map(String::as_str) {
         Some("status") => status(&o),
         Some("check") if args.len() == 2 => check(Path::new(&args[1])).map(|_| ()),
@@ -234,6 +241,9 @@ fn main() -> ExitCode {
         Some("triage") if args.len() == 1 => triage(&o, Vec::new()),
         _ => return usage(),
     };
+    if let Some(Ok(Some(n))) = newer.map(|rx| rx.recv_timeout(Duration::from_millis(300))) {
+        eprintln!("A newer rockslop is out ({}): {}", n.tag, n.url);
+    }
     match r {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = STÄNG AV, HÅLL {0}, ANSLUT USB
 OPEN THE ISSUE
 = ÖPPNA ÄRENDET
+UPDATE AVAILABLE
+= UPPDATERING FINNS
+rockslop {0} is out
+= rockslop {0} är ute
+A NEWER ROCKSLOP IS OUT
+= EN NYARE ROCKSLOP ÄR UTE
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Det här är version {0}. Version {1} är ute: nyare versioner känner till fler spelare och rättar fel. Hämta den innan du installerar.
+GET IT
+= HÄMTA
 COPY PATH
 = KOPIERA SÖKVÄG
 PATH COPIED

@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = 電源オフ、{0} 長押し、USB 接続
 OPEN THE ISSUE
 = ISSUE を開く
+UPDATE AVAILABLE
+= アップデートあり
+rockslop {0} is out
+= rockslop {0} が出ました
+A NEWER ROCKSLOP IS OUT
+= 新しい ROCKSLOP が出ました
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= これはビルド {0} です。ビルド {1} が出ています。新しいビルドは対応プレーヤーが増え、バグも直っています。書き込む前に入手してください。
+GET IT
+= 入手する
 COPY PATH
 = パスをコピー
 PATH COPIED

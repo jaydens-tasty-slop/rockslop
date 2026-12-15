@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = KIKAPCSOL, TARTSD: {0}, USB BE
 OPEN THE ISSUE
 = HIBAJELENTÉS NYITÁSA
+UPDATE AVAILABLE
+= FRISSÍTÉS ELÉRHETŐ
+rockslop {0} is out
+= megjelent a rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= MEGJELENT EGY ÚJABB ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Ez a(z) {0} verzió. Megjelent a(z) {1} verzió: az újabb verziók több lejátszót ismernek, és hibákat javítanak. Töltsd le telepítés előtt.
+GET IT
+= LETÖLTÉS
 COPY PATH
 = ÚTVONAL MÁSOLÁSA
 PATH COPIED

@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = ИЗКЛЮЧИ ГО, ДРЪЖ {0}, СВЪРЖИ USB
 OPEN THE ISSUE
 = ОТВОРИ ISSUE
+UPDATE AVAILABLE
+= ИМА ОБНОВЛЕНИЕ
+rockslop {0} is out
+= излезе rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= ИЗЛЕЗЕ ПО-НОВ ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Това е версия {0}. Излезе версия {1}: по-новите версии познават повече плейъри и поправят грешки. Изтегли я, преди да инсталираш.
+GET IT
+= ИЗТЕГЛИ
 COPY PATH
 = КОПИРАЙ ПЪТЯ
 PATH COPIED

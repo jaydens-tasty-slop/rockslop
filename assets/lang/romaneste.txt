@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = OPREȘTE, ȚINE {0}, CONECTEAZĂ USB
 OPEN THE ISSUE
 = DESCHIDE RAPORTUL
+UPDATE AVAILABLE
+= ACTUALIZARE DISPONIBILĂ
+rockslop {0} is out
+= a apărut rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= A APĂRUT UN ROCKSLOP MAI NOU
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Aceasta este versiunea {0}. A apărut versiunea {1}: versiunile noi cunosc mai multe playere și repară erori. Descarc-o înainte de instalare.
+GET IT
+= DESCARC-O
 COPY PATH
 = COPIAZĂ CALEA
 PATH COPIED

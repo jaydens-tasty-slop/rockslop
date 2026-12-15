@@ -181,6 +181,8 @@ async fn run(args: Vec<String>) {
         // itself (and goes on to the player it names)
         quiz: arg(&args, "--quiz").map(|q| q.split(',').map(str::to_string).collect()),
         anyway: has("--anyway"),
+        update_check: shot.is_none(),
+        newer: arg(&args, "--newer"),
     };
     let audio = if shot.is_some() { Audio::silent() } else { Audio::new() };
     if has("--mute") || (shot.is_none() && app::muted_last_time()) {

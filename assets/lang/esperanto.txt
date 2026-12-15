@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = MALŜALTU, TENU {0}, KONEKTU USB
 OPEN THE ISSUE
 = MALFERMI LA ISSUE
+UPDATE AVAILABLE
+= ĜISDATIGO HAVEBLAS
+rockslop {0} is out
+= rockslop {0} aperis
+A NEWER ROCKSLOP IS OUT
+= PLI NOVA ROCKSLOP APERIS
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Ĉi tio estas versio {0}. Versio {1} aperis: pli novaj versioj konas pli da ludiloj kaj riparas cimojn. Elŝutu ĝin antaŭ ol instali.
+GET IT
+= ELŜUTI
 COPY PATH
 = KOPII VOJON
 PATH COPIED

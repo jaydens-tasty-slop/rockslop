@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = AUSSCHALTEN, {0} HALTEN, USB ANSCHLIESSEN
 OPEN THE ISSUE
 = ISSUE ÖFFNEN
+UPDATE AVAILABLE
+= UPDATE VERFÜGBAR
+rockslop {0} is out
+= rockslop {0} ist da
+A NEWER ROCKSLOP IS OUT
+= EIN NEUERES ROCKSLOP IST DA
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Das ist Version {0}. Version {1} ist da: Neuere Versionen kennen mehr Player und beheben Fehler. Hol sie dir vor dem Flashen.
+GET IT
+= HOLEN
 COPY PATH
 = PFAD KOPIEREN
 PATH COPIED

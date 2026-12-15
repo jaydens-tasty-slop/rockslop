@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = SPEGNI, TIENI {0}, COLLEGA USB
 OPEN THE ISSUE
 = APRI LA ISSUE
+UPDATE AVAILABLE
+= AGGIORNAMENTO DISPONIBILE
+rockslop {0} is out
+= è uscito rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= È USCITO UN ROCKSLOP PIÙ NUOVO
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Questa è la versione {0}. È uscita la versione {1}: le versioni nuove conoscono più lettori e correggono errori. Scaricala prima di installare.
+GET IT
+= SCARICA
 COPY PATH
 = COPIA PERCORSO
 PATH COPIED

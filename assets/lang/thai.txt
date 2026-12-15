@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = ปิดเครื่อง กด {0} ค้าง เสียบ USB
 OPEN THE ISSUE
 = เปิด ISSUE
+UPDATE AVAILABLE
+= มีอัปเดต
+rockslop {0} is out
+= rockslop {0} ออกแล้ว
+A NEWER ROCKSLOP IS OUT
+= มี ROCKSLOP รุ่นใหม่กว่าแล้ว
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= นี่คือรุ่น {0} รุ่น {1} ออกแล้ว: รุ่นใหม่รู้จักเครื่องเล่นมากขึ้นและแก้บั๊ก ดาวน์โหลดก่อนติดตั้ง
+GET IT
+= ดาวน์โหลด
 COPY PATH
 = คัดลอกพาธ
 PATH COPIED

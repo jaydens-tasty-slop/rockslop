@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = ITZALI, EUTSI {0}, KONEKTATU USB
 OPEN THE ISSUE
 = IREKI ISSUE-A
+UPDATE AVAILABLE
+= EGUNERAPENA ESKURAGARRI
+rockslop {0} is out
+= rockslop {0} kaleratu da
+A NEWER ROCKSLOP IS OUT
+= ROCKSLOP BERRIAGO BAT ATERA DA
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Hau {0} bertsioa da. {1} bertsioa atera da: bertsio berriagoek erreproduzitzaile gehiago ezagutzen dituzte eta akatsak konpontzen dituzte. Hartu instalatu aurretik.
+GET IT
+= HARTU
 COPY PATH
 = KOPIATU BIDEA
 PATH COPIED

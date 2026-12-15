@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = 关机，按住 {0}，连接 USB
 OPEN THE ISSUE
 = 打开 ISSUE
+UPDATE AVAILABLE
+= 有可用更新
+rockslop {0} is out
+= rockslop {0} 已发布
+A NEWER ROCKSLOP IS OUT
+= ROCKSLOP 有新版本了
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= 当前版本是 {0}。{1} 版本已发布：新版本支持更多播放器，并修复了错误。刷机前请先更新。
+GET IT
+= 获取
 COPY PATH
 = 复制路径
 PATH COPIED

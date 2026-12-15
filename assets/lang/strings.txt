@@ -817,6 +817,17 @@ Power the player off first, then hold {0} before the cable goes in, and keep hol
 Cut short? Nothing is lost: switch it off, hold {0}, connect USB and flash again
 SWITCH IT OFF, HOLD {0}, CONNECT USB
 OPEN THE ISSUE
+# a newer rockslop is out: a glowing link to its download (top right), and
+# a log line. {0} = the new build's name, 20261216_090000-1a2b3c4
+UPDATE AVAILABLE
+rockslop {0} is out
+# the same, as a popup when rockslop starts
+A NEWER ROCKSLOP IS OUT
+# {0} = this build's version, {1} = the new one's (20261216_090512-1a2b3c4,
+# as BUILD shows it top left)
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+# opens the new build's download page
+GET IT
 COPY PATH
 PATH COPIED
 # a player of a known family whose firmware rockslop doesn't know: flashing

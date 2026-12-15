@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = ZET UIT, HOUD {0} IN, SLUIT USB AAN
 OPEN THE ISSUE
 = ISSUE OPENEN
+UPDATE AVAILABLE
+= UPDATE BESCHIKBAAR
+rockslop {0} is out
+= rockslop {0} is uit
+A NEWER ROCKSLOP IS OUT
+= ER IS EEN NIEUWERE ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Dit is versie {0}. Versie {1} is uit: nieuwere versies kennen meer spelers en lossen fouten op. Haal hem voor je gaat installeren.
+GET IT
+= DOWNLOADEN
 COPY PATH
 = PAD KOPIËREN
 PATH COPIED

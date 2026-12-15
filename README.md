@@ -260,6 +260,16 @@ When GitHub can't be reached, the list from last time stands, and
 packages already downloaded still flash. `ROCKSLOP_RELEASES=URL` reads
 another releases list (a fork's `.../releases` API URL).
 
+### Updates
+
+At most once a day, rockslop asks GitHub for its own latest release
+(the answer is kept in `rockslop/update.json` in the same cache
+directory, and a failed ask waits a day too). If it's newer than the
+running build, a popup says so on the first screen; **GET IT** opens the
+release's page, and **NOT NOW** leaves **UPDATE AVAILABLE** glowing top
+right. `rockslop-cli` prints a line at the end of a command instead.
+Builds without a version (`dev`) don't ask.
+
 Releases are steered on GitHub, by editing them. A pre-release stays in
 the version list (marked PRE) but is never picked by itself. A release
 whose title or notes say `rockslop: hide` isn't listed at all (a broken

@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = أطفئه، اضغط {0}، وصّل USB
 OPEN THE ISSUE
 = افتح البلاغ
+UPDATE AVAILABLE
+= تحديث متوفر
+rockslop {0} is out
+= صدر rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= صدرت نسخة أحدث من ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= هذه النسخة {0}. صدرت النسخة {1}: النسخ الأحدث تعرف مشغلات أكثر وتصلح أخطاء. نزّلها قبل التثبيت.
+GET IT
+= نزّلها
 COPY PATH
 = انسخ المسار
 PATH COPIED

@@ -64,6 +64,11 @@ pub struct Opts {
     /// the demo answers the quiz by itself, with these (answer labels, or
     /// "unsure")
     pub quiz: Option<Vec<String>>,
+    /// ask GitHub (at most once a day) whether a newer rockslop is out (not
+    /// for screenshots)
+    pub update_check: bool,
+    /// a newer build to show as out, whatever GitHub says (screenshots)
+    pub newer: Option<String>,
     /// the demo's auto pilot goes for FLASH ANYWAY on a player rockslop
     /// doesn't know (and stops at the second question)
     pub anyway: bool,
@@ -558,6 +563,13 @@ pub struct App {
     bottom_free: (f32, f32),
     /// when a report was last copied to the clipboard
     copied: f32,
+    /// a newer rockslop, once the check at start has said so
+    newer: Option<rockslop::update::Newer>,
+    newer_rx: Option<std::sync::mpsc::Receiver<Option<rockslop::update::Newer>>>,
+    /// the newer build's popup: due (once, on the first screen with
+    /// nothing running), then up since
+    newer_due: bool,
+    newer_pop: Option<f32>,
     /// which board the player is, from its last probe
     board: Option<Ident>,
     /// whose download-mode steps the link screen shows (the YP3 family's
@@ -674,6 +686,13 @@ impl App {
             Kind::Yp4 => Board::Yp4,
             _ => Board::Yp3,
         });
+        // the update check runs beside the app: GitHub may be slow
+        let newer = opts.newer.clone().map(|tag| rockslop::update::Newer { tag, url: format!("https://github.com/{}/releases/latest", rockslop::update::REPO) });
+        let newer_rx = opts.update_check.then(|| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            std::thread::spawn(move || tx.send(rockslop::update::check()));
+            rx
+        });
         let lcd = render_target(128, 160);
         lcd.texture.set_filter(FilterMode::Nearest);
         let lcd_light = render_target(128, 160);
@@ -734,6 +753,10 @@ impl App {
             credits_due: false,
             bottom_free: (0.0, 0.0),
             copied: -10.0,
+            newer_due: newer.is_some(),
+            newer,
+            newer_rx,
+            newer_pop: None,
             board: None,
             link_board,
             flavours,
@@ -1030,6 +1053,25 @@ impl App {
     }
 
     fn events(&mut self) {
+        if let Some(n) = self.newer_rx.as_ref().and_then(|rx| rx.try_recv().ok()) {
+            self.newer_rx = None;
+            if let Some(n) = n {
+                self.say(Lvl::Ok, tf("rockslop {0} is out", &[&n.tag]));
+                self.newer = Some(n);
+                self.newer_due = true;
+            }
+        }
+        // its popup: on the first screen, never over a job or another
+        // question
+        let calm = self.picker.is_none() && self.waiver.is_none() && self.reader.is_none() && self.sure.is_none();
+        if self.newer_due && self.screen == Screen::Select && self.screen_t > 0.8 && !self.hub.busy && calm {
+            self.newer_due = false;
+            self.newer_pop = Some(self.time);
+            self.kick = self.kick.max(0.6);
+            self.flash = 0.4;
+            self.flash_col = pal::ACID;
+            self.audio.sfx(Sfx::Confirm);
+        }
         for e in self.hub.poll() {
             match e {
                 Event::Presence(_) => {}
@@ -1343,6 +1385,12 @@ impl App {
         if self.sure.is_some() {
             if is_key_pressed(KeyCode::Escape) {
                 self.sure = None;
+            }
+            return;
+        }
+        if self.newer_pop.is_some() {
+            if is_key_pressed(KeyCode::Escape) {
+                self.newer_pop = None;
             }
             return;
         }
@@ -2887,7 +2935,7 @@ impl App {
         let s = self.screen;
         // under the picker, nothing sees the pointer
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
-        if self.picker.is_some() || self.waiver.is_some() || self.reader.is_some() || self.sure.is_some() {
+        if self.picker.is_some() || self.waiver.is_some() || self.reader.is_some() || self.sure.is_some() || self.newer_pop.is_some() {
             self.ui.hide_pointer();
         }
         if s != Screen::Boot {
@@ -2935,11 +2983,47 @@ impl App {
         if self.sure.is_some() {
             self.sure_ask();
         }
+        if self.newer_pop.is_some() {
+            self.newer_ask();
+        }
         if let Some(p) = &mut self.picker {
             p.draw(&mut self.ui, &self.g);
         }
         for s in self.ui.sfx.drain(..) {
             self.audio.sfx(s);
+        }
+    }
+
+    /// A newer rockslop: hard to miss, once; NOT NOW leaves the glowing
+    /// link top right.
+    fn newer_ask(&mut self) {
+        let (Some(t0), Some(n)) = (self.newer_pop, self.newer.clone()) else { return };
+        let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
+        let a = window(st, 0.0, 0.35);
+        draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.0, 0.02, 0.01, 0.75 * a));
+        let w = sz.x.min(600.0);
+        let tw = w - 52.0;
+        let q = tf(
+            "This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.",
+            &[&rockslop::VERSION, &n.tag],
+        );
+        let lines = ui::wrap(&self.g, Face::Mono, &q, 13.0, tw);
+        let h = 196.0 + lines.len().min(5) as f32 * 18.0;
+        let p = Rect::new((sz.x - w).max(0.0) / 2.0, sz.y / 2.0 - h / 2.0, w, h);
+        ui::panel(p, pal::ACID, a);
+        ui::header(&self.g, vec2(p.x + 26.0, p.y + 34.0), tw, tr("UPDATE AVAILABLE"), pal::ACID, a, t);
+        text::glitch_title(&self.g, tr("A NEWER ROCKSLOP IS OUT"), vec2(p.x + 26.0, p.y + 74.0), 22.0, pal::ACID, Align::Left, 0.1, t, 4.0, tw);
+        for (k, l) in lines.iter().take(5).enumerate() {
+            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 104.0 + k as f32 * 18.0), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+        }
+        let by = p.y + p.h - 66.0;
+        let ba = window(st, 0.4, 0.4);
+        let lw = (tw * 0.34).max(ui::button_width(&self.g, tr("NOT NOW"), 40.0)).min(tw * 0.45);
+        if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by + 4.0, lw, 36.0), tr("NOT NOW"), Tone::Secondary, ba, true) {
+            self.newer_pop = None;
+        } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + lw, by, tw - lw - 14.0, 44.0), &format!("{} \u{2197}", tr("GET IT")), Tone::Primary, ba, true) {
+            credits::open_url(&n.url);
+            self.newer_pop = None;
         }
     }
 
@@ -3252,7 +3336,18 @@ impl App {
         // the language button: top right, left of the clock, clear of the steps
         let clock_w = text::measure(&self.g, Face::Mono, "T+00:00.00", 12.0).x;
         let bus_w = text::measure(&self.g, Face::Mono, &bus, 11.0).x + 14.0;
-        self.lang_button(sz.x - 36.0 - clock_w.max(bus_w) - 26.0, x0 + total_w + 20.0, a);
+        let right = sz.x - 36.0 - clock_w.max(bus_w) - 26.0;
+        self.lang_button(right, x0 + total_w + 20.0, a);
+        // a newer rockslop: under the language button, glowing
+        if let Some(n) = &self.newer {
+            let label = tr("UPDATE AVAILABLE");
+            let lw = ui::link_width(&self.g, Face::Semi, label);
+            let r = Rect::new(right - lw, 76.0, lw, 24.0);
+            let c = pal::mix(pal::ACID, pal::WHITE, 0.3 * (0.5 + 0.5 * (t * 3.0).sin()));
+            if ui::link(&mut self.ui, &self.g, r, label, Face::Semi, c, a) {
+                credits::open_url(&n.url);
+            }
+        }
         if report {
             self.report_bug();
         }

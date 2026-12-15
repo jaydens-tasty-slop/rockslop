@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = KAPAT, {0} BASILI TUT, USB BAĞLA
 OPEN THE ISSUE
 = KAYDI AÇ
+UPDATE AVAILABLE
+= GÜNCELLEME VAR
+rockslop {0} is out
+= rockslop {0} çıktı
+A NEWER ROCKSLOP IS OUT
+= DAHA YENİ BİR ROCKSLOP ÇIKTI
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Bu sürüm {0}. {1} sürümü çıktı: yeni sürümler daha çok çalar tanıyor ve hataları düzeltiyor. Kurmadan önce indir.
+GET IT
+= İNDİR
 COPY PATH
 = YOLU KOPYALA
 PATH COPIED

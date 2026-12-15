@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = SLÖKKTU, HALDTU {0}, TENGDU USB
 OPEN THE ISSUE
 = OPNA TILKYNNINGU
+UPDATE AVAILABLE
+= UPPFÆRSLA Í BOÐI
+rockslop {0} is out
+= rockslop {0} er komið út
+A NEWER ROCKSLOP IS OUT
+= NÝRRA ROCKSLOP ER KOMIÐ ÚT
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Þetta er útgáfa {0}. Útgáfa {1} er komin út: nýrri útgáfur þekkja fleiri spilara og laga villur. Sæktu hana áður en þú setur upp.
+GET IT
+= SÆKJA
 COPY PATH
 = AFRITA SLÓÐ
 PATH COPIED

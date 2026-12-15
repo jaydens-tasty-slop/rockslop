@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = ΚΛΕΙΣΕ, ΚΡΑΤΑ {0}, ΣΥΝΔΕΣΕ USB
 OPEN THE ISSUE
 = ΑΝΟΙΓΜΑ ISSUE
+UPDATE AVAILABLE
+= ΔΙΑΘΕΣΙΜΗ ΕΝΗΜΕΡΩΣΗ
+rockslop {0} is out
+= κυκλοφόρησε το rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= ΚΥΚΛΟΦΟΡΗΣΕ ΝΕΟΤΕΡΟ ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Αυτή είναι η έκδοση {0}. Κυκλοφόρησε η έκδοση {1}: οι νεότερες εκδόσεις γνωρίζουν περισσότερες συσκευές και διορθώνουν σφάλματα. Κατέβασέ την πριν την εγκατάσταση.
+GET IT
+= ΚΑΤΕΒΑΣΕ
 COPY PATH
 = ΑΝΤΙΓΡ. ΔΙΑΔΡΟΜΗΣ
 PATH COPIED

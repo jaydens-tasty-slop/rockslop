@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = 끄기, {0} 누르기, USB 연결
 OPEN THE ISSUE
 = 이슈 열기
+UPDATE AVAILABLE
+= 업데이트 있음
+rockslop {0} is out
+= rockslop {0} 출시
+A NEWER ROCKSLOP IS OUT
+= 새 ROCKSLOP이 나왔어요
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= 지금은 빌드 {0}입니다. 빌드 {1}이(가) 나왔습니다. 새 빌드는 더 많은 플레이어를 알고 버그도 고쳤습니다. 설치하기 전에 받으세요.
+GET IT
+= 받기
 COPY PATH
 = 경로 복사
 PATH COPIED

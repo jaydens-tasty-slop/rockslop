@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = SAMMUTA, PIDÄ {0}, KYTKE USB
 OPEN THE ISSUE
 = AVAA ISSUE
+UPDATE AVAILABLE
+= PÄIVITYS SAATAVILLA
+rockslop {0} is out
+= rockslop {0} on julkaistu
+A NEWER ROCKSLOP IS OUT
+= UUDEMPI ROCKSLOP ON JULKAISTU
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Tämä on versio {0}. Versio {1} on julkaistu: uudemmat versiot tuntevat enemmän soittimia ja korjaavat virheitä. Hae se ennen asennusta.
+GET IT
+= HAE SE
 COPY PATH
 = KOPIOI POLKU
 PATH COPIED

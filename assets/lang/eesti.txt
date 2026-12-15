@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = LÜLITA VÄLJA, HOIA {0}, ÜHENDA USB
 OPEN THE ISSUE
 = AVA ISSUE
+UPDATE AVAILABLE
+= UUENDUS SAADAVAL
+rockslop {0} is out
+= rockslop {0} on väljas
+A NEWER ROCKSLOP IS OUT
+= UUEM ROCKSLOP ON VÄLJAS
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= See on versioon {0}. Versioon {1} on väljas: uuemad versioonid tunnevad rohkem mängijaid ja parandavad vigu. Hangi see enne paigaldamist.
+GET IT
+= HANGI
 COPY PATH
 = KOPEERI TEE
 PATH COPIED

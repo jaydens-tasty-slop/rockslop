@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = IZSLĒDZ, TURI {0}, PIESLĒDZ USB
 OPEN THE ISSUE
 = ATVĒRT PIETEIKUMU
+UPDATE AVAILABLE
+= PIEEJAMS ATJAUNINĀJUMS
+rockslop {0} is out
+= iznācis rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= IZNĀCIS JAUNĀKS ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Šī ir versija {0}. Iznākusi versija {1}: jaunākas versijas pazīst vairāk atskaņotāju un labo kļūdas. Lejupielādē to pirms instalēšanas.
+GET IT
+= LEJUPIELĀDĒT
 COPY PATH
 = KOPĒT CEĻU
 PATH COPIED

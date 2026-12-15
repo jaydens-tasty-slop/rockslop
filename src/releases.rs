@@ -190,7 +190,7 @@ pub fn cache_dir() -> PathBuf {
     base.unwrap_or_else(std::env::temp_dir).join("rockslop")
 }
 
-fn agent(https_only: bool) -> ureq::Agent {
+pub(crate) fn agent(https_only: bool) -> ureq::Agent {
     ureq::Agent::config_builder()
         .user_agent(format!("rockslop/{}", crate::VERSION))
         .https_only(https_only)

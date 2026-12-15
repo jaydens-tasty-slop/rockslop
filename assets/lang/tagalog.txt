@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = I-OFF, HAWAKAN ANG {0}, IKONEKTA ANG USB
 OPEN THE ISSUE
 = BUKSAN ANG ISSUE
+UPDATE AVAILABLE
+= MAY UPDATE
+rockslop {0} is out
+= labas na ang rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= MAY BAGONG ROCKSLOP NA
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Ito ang bersyon {0}. Labas na ang bersyon {1}: mas maraming player ang kilala ng mga bagong bersyon at may mga naayos na bug. Kunin ito bago mag-install.
+GET IT
+= KUNIN
 COPY PATH
 = KOPYAHIN ANG PATH
 PATH COPIED

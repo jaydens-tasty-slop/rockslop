@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = बंद करें, {0} दबाएँ, USB लगाएँ
 OPEN THE ISSUE
 = इश्यू खोलें
+UPDATE AVAILABLE
+= अपडेट उपलब्ध
+rockslop {0} is out
+= rockslop {0} आ गया है
+A NEWER ROCKSLOP IS OUT
+= ROCKSLOP का नया संस्करण आया है
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= यह संस्करण {0} है। संस्करण {1} आ गया है: नए संस्करण ज़्यादा प्लेयर पहचानते हैं और गड़बड़ियाँ ठीक करते हैं। इंस्टॉल करने से पहले इसे लें।
+GET IT
+= डाउनलोड करें
 COPY PATH
 = पाथ कॉपी करें
 PATH COPIED

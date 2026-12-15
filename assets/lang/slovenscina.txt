@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = IZKLOPI, DRŽI {0}, PRIKLOPI USB
 OPEN THE ISSUE
 = ODPRI PRIJAVO
+UPDATE AVAILABLE
+= NA VOLJO POSODOBITEV
+rockslop {0} is out
+= izšel je rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= IZŠEL JE NOVEJŠI ROCKSLOP
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= To je različica {0}. Izšla je različica {1}: novejše različice poznajo več predvajalnikov in popravljajo napake. Prenesi jo pred namestitvijo.
+GET IT
+= PRENESI
 COPY PATH
 = KOPIRAJ POT
 PATH COPIED

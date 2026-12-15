@@ -57,6 +57,7 @@ pub mod pkg;
 pub mod quiz;
 pub mod releases;
 pub mod triage;
+pub mod update;
 
 #[cfg(test)]
 mod tests {

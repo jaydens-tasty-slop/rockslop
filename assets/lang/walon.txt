@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = DISTINDOZ, TÉNOZ {0}, BRANTCHOZ L' USB
 OPEN THE ISSUE
 = DROVI L' RAPOIRT
+UPDATE AVAILABLE
+= NOVELE MODIFICACION
+rockslop {0} is out
+= rockslop {0} est foû
+A NEWER ROCKSLOP IS OUT
+= ON PUS NOVÊ ROCKSLOP EST FOÛ
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Çouchal, c' est l' modêye {0}. L' modêye {1} est foû: les pus noveas modêyes cnoxhèt pus d' apareys et coridjèt des bugs. Prindoz-l divant d' astaler.
+GET IT
+= LE PRINDE
 COPY PATH
 = COPYÎ LI CHEMIN
 PATH COPIED

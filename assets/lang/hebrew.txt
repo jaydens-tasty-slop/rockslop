@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = כבו, החזיקו {0}, חברו USB
 OPEN THE ISSUE
 = פתיחת הבעיה
+UPDATE AVAILABLE
+= יש עדכון
+rockslop {0} is out
+= rockslop {0} יצא
+A NEWER ROCKSLOP IS OUT
+= יצא ROCKSLOP חדש יותר
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= זו גרסה {0}. יצאה גרסה {1}: גרסאות חדשות מכירות יותר נגנים ומתקנות באגים. הורידו אותה לפני ההתקנה.
+GET IT
+= להורדה
 COPY PATH
 = העתקת נתיב
 PATH COPIED

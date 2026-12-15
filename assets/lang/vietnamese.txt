@@ -887,6 +887,16 @@ SWITCH IT OFF, HOLD {0}, CONNECT USB
 = TẮT MÁY, GIỮ {0}, NỐI USB
 OPEN THE ISSUE
 = MỞ ISSUE
+UPDATE AVAILABLE
+= CÓ BẢN CẬP NHẬT
+rockslop {0} is out
+= đã có rockslop {0}
+A NEWER ROCKSLOP IS OUT
+= ĐÃ CÓ ROCKSLOP MỚI HƠN
+This is build {0}. Build {1} is out: newer builds know more players and fix bugs. Get it before you flash.
+= Đây là bản {0}. Bản {1} đã ra: bản mới nhận ra nhiều máy hơn và sửa lỗi. Hãy tải về trước khi cài.
+GET IT
+= TẢI VỀ
 COPY PATH
 = SAO CHÉP ĐƯỜNG DẪN
 PATH COPIED
