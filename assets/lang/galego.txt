@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PREME CADA TECLA, UNHA A UNHA
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = un segundo cada unha, e sóltaa; preme brevemente a tecla de acender ou a central, non a manteñas · quedan {0} s
+DOWNLOAD MODE: NOT YET
+= MODO DESCARGA: AÍNDA NON
+DOWNLOAD MODE: YES
+= MODO DESCARGA: SI
+the player is running its own firmware
+= o reprodutor está a executar o seu propio firmware
+it started normally again: try the next key
+= arrancou normalmente outra vez: proba a seguinte tecla
+unplugged: waiting for it to come back
+= desconectado: agardando a que volva
+let go of the key: triage starts
+= solta a tecla: comeza o triage
+Triage reads the most in download mode. To get there:
+= O triage le máis en modo descarga. Para chegar alí:
+1. Unplug the player and switch it off.
+= 1. Desconecta o reprodutor e apágao.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Mantén unha tecla e volve conectar o cable. Segue uns 3 segundos e despois sóltaa.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. En modo descarga a pantalla queda escura, e rockslop amósao aquí. Se a pantalla se acende, desconéctao e proba a seguinte tecla.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Proba primeiro Abaixo (VOL nunha roda), despois Esquerda (anterior), despois Dereita (seguinte), despois as outras.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Proba primeiro M, despois Power + Vol-, despois Vol-, despois as outras.
+Try the on/off key first, then the others.
+= Proba primeiro a tecla on/off, despois as outras.
+TRIAGE IT AS IT IS
+= TRIAGE TAL COMO ESTÁ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Anexa este ficheiro á nova incidencia, con fotos do frontal, a parte traseira e todos os bordos. rockslop abriu a incidencia no navegador.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Anexa este ficheiro a unha nova incidencia, con fotos do frontal, a parte traseira e todos os bordos: ABRIR A INCIDENCIA crea unha.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= O ficheiro contén unha copia do firmware do reprodutor e da súa configuración, incluído o seu enderezo Bluetooth. Prefires non publicalo? Envíao por correo a {0}, co número da incidencia no asunto.
 sold as {0}
 = vendido como {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NON SABES CAL TES?
 a few questions about how it looks
 = unhas preguntas sobre o seu aspecto
+NOT ON THE LIST?
+= NON ESTÁ NA LISTA?
+rockslop reads it for a bug report, and writes nothing
+= rockslop leo para un informe de erro, e non escribe nada
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = MANTÉN POWER + VOL-
 HOLD VOL-

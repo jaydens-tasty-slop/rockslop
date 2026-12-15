@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = NOSPIEDIET KATRU TAUSTIŅU, PA VIENAM
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = katru apmēram sekundi, tad atlaidiet; barošanas vai vidējo taustiņu tikai īsi nospiediet, neturiet · atlikušas {0} s
+DOWNLOAD MODE: NOT YET
+= LEJUPL. REŽĪMS: VĒL NĒ
+DOWNLOAD MODE: YES
+= LEJUPL. REŽĪMS: JĀ
+the player is running its own firmware
+= atskaņotājā darbojas tā paša firmware
+it started normally again: try the next key
+= tas atkal startēja normāli: mēģini nākamo taustiņu
+unplugged: waiting for it to come back
+= atvienots: gaida, kad tas atgriezīsies
+let go of the key: triage starts
+= atlaid taustiņu: triage sākas
+Triage reads the most in download mode. To get there:
+= Triage visvairāk nolasa lejupielādes režīmā. Kā tur nokļūt:
+1. Unplug the player and switch it off.
+= 1. Atvieno atskaņotāju un izslēdz to.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Turi vienu taustiņu un pievieno kabeli atpakaļ. Turi apmēram 3 sekundes, tad atlaid.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Lejupielādes režīmā ekrāns paliek tumšs, un rockslop to rāda šeit. Ja ekrāns iedegas, atvieno to un mēģini nākamo taustiņu.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Vispirms mēģini Lejup (VOL uz riteņa), tad Pa kreisi (iepriekšējais), tad Pa labi (nākamais), tad pārējos.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Vispirms mēģini M, tad Power + Vol-, tad Vol-, tad pārējos.
+Try the on/off key first, then the others.
+= Vispirms mēģini ieslēgšanas taustiņu, tad pārējos.
+TRIAGE IT AS IT IS
+= TRIAGE, KĀDS TAS IR
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Pievieno šo failu jaunajam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas. rockslop atvēra pieteikumu pārlūkā.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Pievieno šo failu jaunam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas: ATVĒRT PIETEIKUMU to sāk.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Failā ir atskaņotāja programmaparatūras un iestatījumu kopija, arī tā Bluetooth adrese. Negribat to publicēt? Nosūtiet to pa e-pastu uz {0}, tēmā norādot problēmas numuru.
 sold as {0}
 = pārdod kā {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NEZINI, KĀDS TEV IR?
 a few questions about how it looks
 = daži jautājumi par izskatu
+NOT ON THE LIST?
+= NAV SARAKSTĀ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop to nolasa kļūdas ziņojumam un neko neraksta
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = TURI POWER + VOL-
 HOLD VOL-

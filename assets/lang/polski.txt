@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = NACIŚNIJ KAŻDY PRZYCISK, PO KOLEI
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = każdy na około sekundę, potem puść; przycisk zasilania lub środkowy tylko krótko naciśnij, nie przytrzymuj · zostało {0} s
+DOWNLOAD MODE: NOT YET
+= TRYB POBIERANIA: JESZCZE NIE
+DOWNLOAD MODE: YES
+= TRYB POBIERANIA: TAK
+the player is running its own firmware
+= odtwarzacz działa na własnym firmware
+it started normally again: try the next key
+= znów uruchomił się normalnie: spróbuj następnego przycisku
+unplugged: waiting for it to come back
+= odłączony: czekam, aż wróci
+let go of the key: triage starts
+= puść przycisk: diagnoza się zaczyna
+Triage reads the most in download mode. To get there:
+= Diagnoza odczytuje najwięcej w trybie pobierania. Jak tam dotrzeć:
+1. Unplug the player and switch it off.
+= 1. Odłącz odtwarzacz i wyłącz go.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Przytrzymaj jeden przycisk i podłącz kabel z powrotem. Trzymaj około 3 sekund, potem puść.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. W trybie pobierania ekran pozostaje ciemny, a rockslop pokazuje to tutaj. Jeśli ekran się zaświeci, odłącz go i spróbuj następnego przycisku.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Najpierw spróbuj W dół (VOL na kółku), potem W lewo (poprzedni), potem W prawo (następny), potem pozostałych.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Najpierw spróbuj M, potem Power + Vol-, potem Vol-, potem pozostałych.
+Try the on/off key first, then the others.
+= Najpierw spróbuj przycisku włącz/wyłącz, potem pozostałych.
+TRIAGE IT AS IT IS
+= DIAGNOZA W OBECNYM STANIE
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Dołącz ten plik do nowego zgłoszenia, ze zdjęciami przodu, tyłu i każdej krawędzi. rockslop otworzył zgłoszenie w przeglądarce.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Dołącz ten plik do nowego zgłoszenia, ze zdjęciami przodu, tyłu i każdej krawędzi: OTWÓRZ ZGŁOSZENIE zaczyna je.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Plik zawiera kopię oprogramowania odtwarzacza i jego ustawień, w tym adres Bluetooth. Wolisz tego nie publikować? Wyślij go mailem na {0}, z numerem zgłoszenia w temacie.
 sold as {0}
 = sprzedawany jako {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NIE WIESZ, KTÓRY MASZ?
 a few questions about how it looks
 = kilka pytań o to, jak wygląda
+NOT ON THE LIST?
+= NIE MA NA LIŚCIE?
+rockslop reads it for a bug report, and writes nothing
+= rockslop odczytuje go do zgłoszenia błędu i niczego nie zapisuje
+TRIAGE
+= DIAGNOZA
 HOLD POWER + VOL-
 = TRZYMAJ POWER + VOL-
 HOLD VOL-

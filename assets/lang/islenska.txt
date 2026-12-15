@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = ÝTTU Á HVERN HNAPP, EINN Í EINU
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = um sekúndu hvern, slepptu svo; ýttu stutt á aflhnappinn eða miðhnappinn, ekki halda honum inni · {0} s eftir
+DOWNLOAD MODE: NOT YET
+= NIÐURHALSHAM: EKKI ENN
+DOWNLOAD MODE: YES
+= NIÐURHALSHAM: JÁ
+the player is running its own firmware
+= spilarinn keyrir sitt eigið firmware
+it started normally again: try the next key
+= hann ræsti sig eðlilega aftur: prófaðu næsta hnapp
+unplugged: waiting for it to come back
+= úr sambandi: beðið eftir að hann komi aftur
+let go of the key: triage starts
+= slepptu hnappnum: triage hefst
+Triage reads the most in download mode. To get there:
+= Triage les mest í niðurhalsham. Svona kemstu þangað:
+1. Unplug the player and switch it off.
+= 1. Taktu spilarann úr sambandi og slökktu á honum.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Haltu einum hnapp inni og tengdu snúruna aftur. Haltu áfram í um 3 sekúndur, slepptu svo.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Í niðurhalsham helst skjárinn dimmur og rockslop sýnir það hér. Ef skjárinn kviknar, taktu hann úr sambandi og prófaðu næsta hnapp.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Prófaðu fyrst Niður (VOL á hjóli), svo Vinstri (fyrra), svo Hægri (næsta), svo hina.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Prófaðu fyrst M, svo Power + Vol-, svo Vol-, svo hina.
+Try the on/off key first, then the others.
+= Prófaðu fyrst on/off hnappinn, svo hina.
+TRIAGE IT AS IT IS
+= TRIAGE EINS OG HANN ER
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti. rockslop opnaði tilkynninguna í vafranum.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti: OPNA TILKYNNINGU býr til eina.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Skráin geymir afrit af fastbúnaði spilarans og stillingum hans, þar á meðal Bluetooth-vistfangi hans. Viltu ekki birta það opinberlega? Sendu hana frekar í tölvupósti á {0}, með númeri málsins í efnislínunni.
 sold as {0}
 = seldur sem {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = VEIST EKKI HVAÐA ÞÚ ERT MEÐ?
 a few questions about how it looks
 = nokkrar spurningar um útlitið
+NOT ON THE LIST?
+= EKKI Á LISTANUM?
+rockslop reads it for a bug report, and writes nothing
+= rockslop les hann fyrir villutilkynningu og skrifar ekkert
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = HALDA POWER + VOL-
 HOLD VOL-

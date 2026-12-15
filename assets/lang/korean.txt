@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = 키를 하나씩 누르세요
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = 각각 1초쯤 누르고 떼세요. 전원 키나 가운데 키는 짧게만 누르고 길게 누르지 마세요 · {0}초 남음
+DOWNLOAD MODE: NOT YET
+= 다운로드 모드: 아직
+DOWNLOAD MODE: YES
+= 다운로드 모드: 예
+the player is running its own firmware
+= 플레이어가 자체 펌웨어로 실행 중
+it started normally again: try the next key
+= 다시 정상 부팅됨: 다음 키를 시도하세요
+unplugged: waiting for it to come back
+= 연결 해제: 다시 연결되기를 기다리는 중
+let go of the key: triage starts
+= 키에서 손을 떼세요: 트리아지 시작
+Triage reads the most in download mode. To get there:
+= 트리아지는 다운로드 모드에서 가장 많이 읽습니다. 들어가는 방법:
+1. Unplug the player and switch it off.
+= 1. 플레이어를 뽑고 전원을 끄세요.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. 키 하나를 누른 채 케이블을 다시 꽂으세요. 약 3초 더 누르고 있다가 떼세요.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. 다운로드 모드에서는 화면이 꺼진 채이고, rockslop이 여기에 표시합니다. 화면이 켜지면 뽑고 다음 키를 시도하세요.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= 먼저 아래(휠은 VOL), 그다음 왼쪽(이전), 그다음 오른쪽(다음), 이후 나머지 키를 시도하세요.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= 먼저 M, 그다음 Power + Vol-, 그다음 Vol-, 이후 나머지 키를 시도하세요.
+Try the on/off key first, then the others.
+= 먼저 온/오프 키, 이후 나머지 키를 시도하세요.
+TRIAGE IT AS IT IS
+= 지금 상태로 트리아지
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요. rockslop이 브라우저에서 이슈를 열었습니다.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요: 이슈 열기로 시작합니다.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= 이 파일에는 플레이어 펌웨어와 설정의 사본이 들어 있으며, 블루투스 주소도 포함됩니다. 공개하고 싶지 않다면 대신 {0} 으로 이메일을 보내 주세요. 제목에 이슈 번호를 적어 주세요.
 sold as {0}
 = {0}로 판매
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = 무엇인지 모르시나요?
 a few questions about how it looks
 = 외관에 관한 몇 가지 질문
+NOT ON THE LIST?
+= 목록에 없나요?
+rockslop reads it for a bug report, and writes nothing
+= rockslop이 버그 신고용으로 읽기만 하고 아무것도 쓰지 않습니다
+TRIAGE
+= 트리아지
 HOLD POWER + VOL-
 = POWER + VOL- 누르기
 HOLD VOL-

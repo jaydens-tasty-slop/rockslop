@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = BẤM TỪNG PHÍM MỘT
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = mỗi phím khoảng một giây rồi thả; phím nguồn hoặc phím giữa chỉ bấm nhẹ, đừng giữ · còn {0} giây
+DOWNLOAD MODE: NOT YET
+= CHẾ ĐỘ TẢI: CHƯA
+DOWNLOAD MODE: YES
+= CHẾ ĐỘ TẢI: CÓ
+the player is running its own firmware
+= máy đang chạy firmware của chính nó
+it started normally again: try the next key
+= máy lại khởi động bình thường: thử phím tiếp theo
+unplugged: waiting for it to come back
+= đã rút: đang chờ máy cắm lại
+let go of the key: triage starts
+= nhả phím: bắt đầu phân tích
+Triage reads the most in download mode. To get there:
+= Phân tích đọc được nhiều nhất ở chế độ tải. Cách vào:
+1. Unplug the player and switch it off.
+= 1. Rút cáp và tắt máy.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Giữ một phím rồi cắm lại cáp. Giữ khoảng 3 giây rồi nhả.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Ở chế độ tải màn hình vẫn tối, và rockslop hiện điều đó ở đây. Nếu màn hình sáng lên, rút cáp và thử phím tiếp theo.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Thử Xuống trước (VOL trên vòng xoay), rồi Trái (lùi bài), rồi Phải (tới bài), rồi các phím khác.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Thử M trước, rồi Power + Vol-, rồi Vol-, rồi các phím khác.
+Try the on/off key first, then the others.
+= Thử phím bật/tắt trước, rồi các phím khác.
+TRIAGE IT AS IT IS
+= PHÂN TÍCH NGUYÊN TRẠNG
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh. rockslop đã mở issue trong trình duyệt.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh: MỞ ISSUE sẽ tạo một cái.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Tệp chứa một bản sao firmware của máy nghe nhạc và các cài đặt của nó, gồm cả địa chỉ Bluetooth. Không muốn đăng công khai? Hãy gửi email tệp tới {0}, kèm số của issue trong tiêu đề.
 sold as {0}
 = bán với tên {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = KHÔNG BIẾT MÁY MÌNH LÀ GÌ?
 a few questions about how it looks
 = vài câu hỏi về hình dáng
+NOT ON THE LIST?
+= KHÔNG CÓ TRONG DANH SÁCH?
+rockslop reads it for a bug report, and writes nothing
+= rockslop đọc máy để làm báo cáo lỗi, và không ghi gì
+TRIAGE
+= PHÂN TÍCH
 HOLD POWER + VOL-
 = GIỮ POWER + VOL-
 HOLD VOL-

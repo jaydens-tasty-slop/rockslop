@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = JEDE TASTE EINZELN DRÜCKEN
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = jeweils etwa eine Sekunde, dann loslassen; die Power- oder mittlere Taste nur antippen, nicht halten · noch {0} s
+DOWNLOAD MODE: NOT YET
+= DOWNLOAD-MODUS: NOCH NICHT
+DOWNLOAD MODE: YES
+= DOWNLOAD-MODUS: JA
+the player is running its own firmware
+= der Player läuft mit seiner eigenen Firmware
+it started normally again: try the next key
+= er ist wieder normal gestartet: nächste Taste probieren
+unplugged: waiting for it to come back
+= abgesteckt: warte, bis er wieder da ist
+let go of the key: triage starts
+= Taste loslassen: die Diagnose beginnt
+Triage reads the most in download mode. To get there:
+= Im Download-Modus liest die Diagnose am meisten. So kommst du hin:
+1. Unplug the player and switch it off.
+= 1. Stecke den Player ab und schalte ihn aus.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Halte eine Taste und stecke das Kabel wieder ein. Halte etwa 3 Sekunden weiter, dann lass los.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Im Download-Modus bleibt der Bildschirm dunkel, und rockslop zeigt es hier an. Leuchtet der Bildschirm auf, stecke ihn ab und probiere die nächste Taste.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Probiere zuerst Ab (VOL am Rad), dann Links (zurück), dann Rechts (vor), dann die übrigen.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Probiere zuerst M, dann Power + Vol-, dann Vol-, dann die übrigen.
+Try the on/off key first, then the others.
+= Probiere zuerst die Ein/Aus-Taste, dann die übrigen.
+TRIAGE IT AS IT IS
+= DIAGNOSE IM IST-ZUSTAND
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Hänge diese Datei an das neue Issue, mit Fotos von Vorderseite, Rückseite und allen Kanten. rockslop hat das Issue im Browser geöffnet.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Hänge diese Datei an ein neues Issue, mit Fotos von Vorderseite, Rückseite und allen Kanten: ISSUE ÖFFNEN startet eines.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Die Datei enthält eine Kopie der Firmware des Players und seiner Einstellungen, auch seine Bluetooth-Adresse. Lieber nicht öffentlich posten? Schick sie stattdessen per E-Mail an {0}, mit der Nummer des Issues im Betreff.
 sold as {0}
 = verkauft als {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = WEISST DU NICHT, WELCHEN DU HAST?
 a few questions about how it looks
 = ein paar Fragen zum Aussehen
+NOT ON THE LIST?
+= NICHT IN DER LISTE?
+rockslop reads it for a bug report, and writes nothing
+= rockslop liest ihn für einen Fehlerbericht aus und schreibt nichts
+TRIAGE
+= DIAGNOSE
 HOLD POWER + VOL-
 = POWER + VOL- HALTEN
 HOLD VOL-

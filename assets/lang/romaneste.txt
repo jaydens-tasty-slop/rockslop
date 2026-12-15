@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = APĂSAȚI FIECARE TASTĂ, PE RÂND
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = cam o secundă fiecare, apoi eliberați; atingeți scurt tasta de pornire sau cea din mijloc, nu o țineți apăsată · mai sunt {0} s
+DOWNLOAD MODE: NOT YET
+= MOD DOWNLOAD: ÎNCĂ NU
+DOWNLOAD MODE: YES
+= MOD DOWNLOAD: DA
+the player is running its own firmware
+= playerul rulează propriul firmware
+it started normally again: try the next key
+= a pornit iar normal: încearcă tasta următoare
+unplugged: waiting for it to come back
+= deconectat: aștept să revină
+let go of the key: triage starts
+= eliberează tasta: diagnosticul începe
+Triage reads the most in download mode. To get there:
+= Diagnosticul citește cel mai mult în modul download. Ca să ajungi acolo:
+1. Unplug the player and switch it off.
+= 1. Deconectează playerul și oprește-l.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Ține apăsată o tastă și conectează cablul la loc. Ține cam 3 secunde, apoi eliberează.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. În modul download ecranul rămâne întunecat, iar rockslop arată asta aici. Dacă ecranul se aprinde, deconectează-l și încearcă tasta următoare.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Încearcă întâi Jos (VOL pe rotiță), apoi Stânga (anterioară), apoi Dreapta (următoare), apoi celelalte.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Încearcă întâi M, apoi Power + Vol-, apoi Vol-, apoi celelalte.
+Try the on/off key first, then the others.
+= Încearcă întâi tasta pornit/oprit, apoi celelalte.
+TRIAGE IT AS IT IS
+= DIAGNOSTICHEAZĂ AȘA CUM E
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Atașează acest fișier la noul raport, cu poze din față, din spate și de pe toate marginile. rockslop a deschis raportul în browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Atașează acest fișier la un raport nou, cu poze din față, din spate și de pe toate marginile: DESCHIDE RAPORTUL pornește unul.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Fișierul conține o copie a firmware-ului playerului și a setărilor lui, inclusiv adresa lui Bluetooth. Preferați să nu-l publicați? Trimiteți-l prin e-mail la {0}, cu numărul problemei în subiect.
 sold as {0}
 = vândut ca {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NU ȘTII CARE ÎL AI?
 a few questions about how it looks
 = câteva întrebări despre cum arată
+NOT ON THE LIST?
+= NU E PE LISTĂ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop îl citește pentru un raport de bug și nu scrie nimic
+TRIAGE
+= DIAGNOZĂ
 HOLD POWER + VOL-
 = ȚINE POWER + VOL-
 HOLD VOL-

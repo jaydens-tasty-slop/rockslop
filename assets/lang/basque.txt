@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = SAKATU TEKLA BAKOITZA, BANAN-BANAN
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = segundo bat inguru bakoitza, gero askatu; sakatu laburki pizteko tekla edo erdikoa, ez eutsi · {0} s falta
+DOWNLOAD MODE: NOT YET
+= DESKARGA MODUA: ORAINDIK EZ
+DOWNLOAD MODE: YES
+= DESKARGA MODUA: BAI
+the player is running its own firmware
+= erreproduzitzailea bere firmwarea exekutatzen ari da
+it started normally again: try the next key
+= berriro normal abiarazi da: probatu hurrengo tekla
+unplugged: waiting for it to come back
+= deskonektatuta: itzuli arte zain
+let go of the key: triage starts
+= askatu tekla: azterketa hasten da
+Triage reads the most in download mode. To get there:
+= Azterketak deskarga moduan irakurtzen du gehien. Hara iristeko:
+1. Unplug the player and switch it off.
+= 1. Deskonektatu erreproduzitzailea eta itzali.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Eutsi tekla bati eta konektatu kablea berriro. Jarraitu 3 segundo inguru, gero askatu.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Deskarga moduan pantaila ilun geratzen da, eta rockslop-ek hemen erakusten du. Pantaila pizten bada, deskonektatu eta probatu hurrengo tekla.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Probatu lehenik Behera (VOL gurpilean), gero Ezkerra (aurrekoa), gero Eskuina (hurrengoa), gero besteak.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Probatu lehenik M, gero Power + Vol-, gero Vol-, gero besteak.
+Try the on/off key first, then the others.
+= Probatu lehenik piztu/itzali tekla, gero besteak.
+TRIAGE IT AS IT IS
+= AZTERTU DAGOEN BEZALA
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Erantsi fitxategi hau issue berriari, aurrealdearen, atzealdearen eta ertz guztien argazkiekin. rockslop-ek issue-a zure nabigatzailean ireki du.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Erantsi fitxategi hau issue berri bati, aurrealdearen, atzealdearen eta ertz guztien argazkiekin: IREKI ISSUE-A botoiak bat hasten du.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Fitxategiak zure erreproduzigailuaren firmwarearen eta ezarpenen kopia bat dauka, Bluetooth helbidea barne. Ez duzu publikoki argitaratu nahi? Bidali {0} helbidera posta elektronikoz, gaian arazoaren zenbakiarekin.
 sold as {0}
 = {0} izenarekin saltzen da
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = EZ DAKIZU ZEIN DUZUN?
 a few questions about how it looks
 = itxuraz egindako galdera batzuk
+NOT ON THE LIST?
+= EZ DAGO ZERRENDAN?
+rockslop reads it for a bug report, and writes nothing
+= rockslop-ek akats-txosten baterako irakurtzen du, eta ez du ezer idazten
+TRIAGE
+= AZTERTU
 HOLD POWER + VOL-
 = EUTSI POWER + VOL-
 HOLD VOL-

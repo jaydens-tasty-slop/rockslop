@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = STLAČTE KAŽDÉ TLAČIDLO, JEDNO PO DRUHOM
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = každé asi na sekundu, potom pustite; tlačidlo napájania alebo stredné len krátko stlačte, nedržte ho · zostáva {0} s
+DOWNLOAD MODE: NOT YET
+= REŽIM SŤAHOVANIA: ZATIAĽ NIE
+DOWNLOAD MODE: YES
+= REŽIM SŤAHOVANIA: ÁNO
+the player is running its own firmware
+= prehrávač beží na vlastnom firmvéri
+it started normally again: try the next key
+= znova sa normálne spustil: skús ďalšie tlačidlo
+unplugged: waiting for it to come back
+= odpojené: čakám, kým sa vráti
+let go of the key: triage starts
+= pusti tlačidlo: triáž začína
+Triage reads the most in download mode. To get there:
+= Triáž prečíta najviac v režime sťahovania. Ako sa tam dostať:
+1. Unplug the player and switch it off.
+= 1. Odpoj prehrávač a vypni ho.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Podrž jedno tlačidlo a znova zapoj kábel. Drž asi 3 sekundy, potom pusti.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. V režime sťahovania zostane obrazovka tmavá a rockslop to ukáže tu. Ak sa obrazovka rozsvieti, odpoj ho a skús ďalšie tlačidlo.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Skús najprv Dole (VOL na koliesku), potom Vľavo (predchádzajúci), potom Vpravo (ďalší), potom ostatné.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Skús najprv M, potom Power + Vol-, potom Vol-, potom ostatné.
+Try the on/off key first, then the others.
+= Skús najprv tlačidlo zap/vyp, potom ostatné.
+TRIAGE IT AS IT IS
+= TRIÁŽ TAK, AKO JE
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Prilož tento súbor k novému hláseniu s fotkami spredu, zozadu a všetkých okrajov. rockslop otvoril hlásenie v prehliadači.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Prilož tento súbor k novému hláseniu s fotkami spredu, zozadu a všetkých okrajov: OTVORIŤ HLÁSENIE ho začne.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Súbor obsahuje kópiu firmvéru prehrávača a jeho nastavení vrátane adresy Bluetooth. Nechcete to zverejniť? Pošlite ho e-mailom na {0}, s číslom problému v predmete.
 sold as {0}
 = predávaný ako {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NEVIEŠ, KTORÝ MÁŠ?
 a few questions about how it looks
 = pár otázok o jeho vzhľade
+NOT ON THE LIST?
+= NIE JE V ZOZNAME?
+rockslop reads it for a bug report, and writes nothing
+= rockslop ho prečíta pre hlásenie chyby a nič nezapíše
+TRIAGE
+= TRIÁŽ
 HOLD POWER + VOL-
 = DRŽ POWER + VOL-
 HOLD VOL-

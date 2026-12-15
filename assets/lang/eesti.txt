@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = VAJUTA IGAT NUPPU, ÜKSHAAVAL
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = igaüht umbes sekund, siis lase lahti; toitenuppu või keskmist nuppu vajuta lühidalt, ära hoia · jäänud {0} s
+DOWNLOAD MODE: NOT YET
+= LAADIMISREŽIIM: VEEL MITTE
+DOWNLOAD MODE: YES
+= LAADIMISREŽIIM: JAH
+the player is running its own firmware
+= mängijas töötab tema oma firmware
+it started normally again: try the next key
+= see käivitus jälle tavaliselt: proovi järgmist nuppu
+unplugged: waiting for it to come back
+= lahti ühendatud: ootan selle tagasitulekut
+let go of the key: triage starts
+= lase nupp lahti: diagnostika algab
+Triage reads the most in download mode. To get there:
+= Diagnostika loeb kõige rohkem laadimisrežiimis. Sinna jõudmiseks:
+1. Unplug the player and switch it off.
+= 1. Ühenda mängija lahti ja lülita see välja.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Hoia üht nuppu all ja ühenda kaabel tagasi. Hoia umbes 3 sekundit, siis lase lahti.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Laadimisrežiimis jääb ekraan tumedaks ja rockslop näitab seda siin. Kui ekraan süttib, ühenda see lahti ja proovi järgmist nuppu.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Proovi esmalt Alla (VOL rattal), siis Vasak (eelmine), siis Parem (järgmine), siis teisi.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Proovi esmalt M, siis Power + Vol-, siis Vol-, siis teisi.
+Try the on/off key first, then the others.
+= Proovi esmalt sisse/välja nuppu, siis teisi.
+TRIAGE IT AS IT IS
+= DIAGNOOSI PRAEGUSEL KUJUL
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast. rockslop avas issue sinu brauseris.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast: AVA ISSUE loob selle.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Fail sisaldab koopiat mängija püsivarast ja seadetest, sealhulgas selle Bluetoothi aadressi. Ei taha seda avalikult postitada? Saada see hoopis e-postiga aadressile {0}, teema reale probleemi number.
 sold as {0}
 = müüakse kui {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = EI TEA, MILLINE SUL ON?
 a few questions about how it looks
 = paar küsimust selle väljanägemise kohta
+NOT ON THE LIST?
+= POLE NIMEKIRJAS?
+rockslop reads it for a bug report, and writes nothing
+= rockslop loeb seda vea aruande jaoks ega kirjuta midagi
+TRIAGE
+= DIAGNOOSI
 HOLD POWER + VOL-
 = HOIA POWER + VOL-
 HOLD VOL-

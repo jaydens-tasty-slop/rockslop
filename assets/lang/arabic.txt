@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = اضغط كل مفتاح مرة، واحداً تلو الآخر
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = نحو ثانية لكل مفتاح ثم اتركه؛ انقر مفتاح التشغيل أو المفتاح الأوسط ولا تضغط عليه مطولاً · بقي {0} ث
+DOWNLOAD MODE: NOT YET
+= وضع التنزيل: ليس بعد
+DOWNLOAD MODE: YES
+= وضع التنزيل: نعم
+the player is running its own firmware
+= المشغل يعمل ببرنامجه الخاص
+it started normally again: try the next key
+= بدأ بشكل عادي مجددًا: جرّب المفتاح التالي
+unplugged: waiting for it to come back
+= بلا كابل: بانتظار عودته
+let go of the key: triage starts
+= اترك المفتاح: يبدأ الفحص
+Triage reads the most in download mode. To get there:
+= يقرأ الفحص أكثر ما يمكن في وضع التنزيل. للوصول إليه:
+1. Unplug the player and switch it off.
+= 1. افصل المشغل وأطفئه.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. اضغط مفتاحًا واحدًا مطولًا وأعد توصيل الكابل. استمر نحو 3 ثوانٍ، ثم اترك.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. في وضع التنزيل تبقى الشاشة مظلمة، ويُظهر rockslop ذلك هنا. إذا أضاءت الشاشة، افصله وجرّب المفتاح التالي.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= جرّب الأسفل أولًا (VOL على العجلة)، ثم اليسار (السابق)، ثم اليمين (التالي)، ثم البقية.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= جرّب M أولًا، ثم Power + Vol-، ثم Vol-، ثم البقية.
+Try the on/off key first, then the others.
+= جرّب مفتاح التشغيل/الإيقاف أولًا، ثم البقية.
+TRIAGE IT AS IT IS
+= افحصه كما هو
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = أرفق هذا الملف بالبلاغ الجديد، مع صور للواجهة والخلف وكل حافة. فتح rockslop البلاغ في متصفحك.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = أرفق هذا الملف ببلاغ جديد، مع صور للواجهة والخلف وكل حافة: يبدأ زر افتح البلاغ بلاغًا.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= يحتوي الملف على نسخة من برنامج مشغّلك الثابت وإعداداته، ومنها عنوان البلوتوث الخاص به. لا تريد نشر ذلك علناً؟ أرسله بالبريد إلى {0} بدلاً من ذلك، مع رقم البلاغ في الموضوع.
 sold as {0}
 = يُباع باسم {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = لا تعرف أيّها لديك؟
 a few questions about how it looks
 = بضعة أسئلة عن شكله
+NOT ON THE LIST?
+= ليس في القائمة؟
+rockslop reads it for a bug report, and writes nothing
+= يقرؤه rockslop لبلاغ خلل، ولا يكتب شيئًا
+TRIAGE
+= افحص
 HOLD POWER + VOL-
 = اضغط POWER + VOL-
 HOLD VOL-

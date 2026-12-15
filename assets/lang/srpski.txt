@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = ПРИТИСНИТЕ СВАКИ ТАСТЕР, ЈЕДАН ПО ЈЕДАН
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = сваки око секунду, па пустите; тастер за напајање или средњи само кратко притисните, не држите га · још {0} с
+DOWNLOAD MODE: NOT YET
+= РЕЖИМ ПРЕУЗИМАЊА: ЈОШ НЕ
+DOWNLOAD MODE: YES
+= РЕЖИМ ПРЕУЗИМАЊА: ДА
+the player is running its own firmware
+= плејер покреће свој фирмвер
+it started normally again: try the next key
+= опет се нормално покренуо: пробај следећи тастер
+unplugged: waiting for it to come back
+= искључен: чекам да се врати
+let go of the key: triage starts
+= пусти тастер: тријажа почиње
+Triage reads the most in download mode. To get there:
+= Тријажа највише чита у режиму преузимања. Како стићи до њега:
+1. Unplug the player and switch it off.
+= 1. Искључи плејер из USB-а и угаси га.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Држи један тастер и поново утакни кабл. Држи око 3 секунде, па пусти.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. У режиму преузимања екран остаје таман, а rockslop то приказује овде. Ако се екран упали, искључи га и пробај следећи тастер.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Прво пробај Доле (VOL на точкићу), па Лево (претходни), па Десно (следећи), па остале.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Прво пробај M, па Power + Vol-, па Vol-, па остале.
+Try the on/off key first, then the others.
+= Прво пробај тастер укљ/искљ, па остале.
+TRIAGE IT AS IT IS
+= ТРИЈАЖА У ТРЕНУТНОМ СТАЊУ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Приложи овај фајл новој пријави, са фотографијама спреда, позади и свих ивица. rockslop је отворио пријаву у прегледачу.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Приложи овај фајл новој пријави, са фотографијама спреда, позади и свих ивица: ОТВОРИ ПРИЈАВУ је започиње.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Датотека садржи копију фирмвера плејера и његових подешавања, укључујући његову Bluetooth адресу. Радије то не бисте објавили јавно? Пошаљите је е-поштом на {0}, са бројем пријаве у наслову.
 sold as {0}
 = продаје се као {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = НЕ ЗНАШ КОЈИ ИМАШ?
 a few questions about how it looks
 = неколико питања о изгледу
+NOT ON THE LIST?
+= НИЈЕ НА СПИСКУ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop га чита за пријаву грешке и ништа не пише
+TRIAGE
+= ТРИЈАЖА
 HOLD POWER + VOL-
 = ДРЖИ POWER + VOL-
 HOLD VOL-

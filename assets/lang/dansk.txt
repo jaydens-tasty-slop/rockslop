@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = TRYK PÅ HVER TAST, ÉN AD GANGEN
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = cirka et sekund hver, og slip så; tryk kort på tænd- eller midtertasten, hold den ikke · {0} s tilbage
+DOWNLOAD MODE: NOT YET
+= DOWNLOADTILSTAND: IKKE ENDNU
+DOWNLOAD MODE: YES
+= DOWNLOADTILSTAND: JA
+the player is running its own firmware
+= afspilleren kører sin egen firmware
+it started normally again: try the next key
+= den startede normalt igen: prøv den næste tast
+unplugged: waiting for it to come back
+= frakoblet: venter på, at den kommer tilbage
+let go of the key: triage starts
+= slip tasten: undersøgelsen starter
+Triage reads the most in download mode. To get there:
+= Undersøgelsen læser mest i downloadtilstand. Sådan kommer du dertil:
+1. Unplug the player and switch it off.
+= 1. Tag stikket ud af afspilleren, og sluk den.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Hold én tast nede, og sæt kablet i igen. Bliv ved i cirka 3 sekunder, og slip så.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. I downloadtilstand forbliver skærmen mørk, og rockslop viser det her. Hvis skærmen lyser op, så tag stikket ud og prøv den næste tast.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Prøv først Ned (VOL på et hjul), så Venstre (forrige), så Højre (næste), så de andre.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Prøv først M, så Power + Vol-, så Vol-, så de andre.
+Try the on/off key first, then the others.
+= Prøv først tænd/sluk-tasten, så de andre.
+TRIAGE IT AS IT IS
+= UNDERSØG DEN, SOM DEN ER
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Vedhæft filen til den nye issue, med billeder af forsiden, bagsiden og alle kanter. rockslop åbnede issuen i din browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Vedhæft filen til en ny issue, med billeder af forsiden, bagsiden og alle kanter: ÅBN ISSUEN starter en.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Filen indeholder en kopi af afspillerens firmware og dens indstillinger, også dens Bluetooth-adresse. Vil du hellere ikke lægge det offentligt ud? Send den i stedet med e-mail til {0}, med sagens nummer i emnet.
 sold as {0}
 = solgt som {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = VED DU IKKE, HVILKEN DU HAR?
 a few questions about how it looks
 = et par spørgsmål om, hvordan den ser ud
+NOT ON THE LIST?
+= IKKE PÅ LISTEN?
+rockslop reads it for a bug report, and writes nothing
+= rockslop læser den til en fejlrapport og skriver intet
+TRIAGE
+= UNDERSØG
 HOLD POWER + VOL-
 = HOLD POWER + VOL-
 HOLD VOL-

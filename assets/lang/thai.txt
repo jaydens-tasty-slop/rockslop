@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = กดทีละปุ่ม
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = กดแต่ละปุ่มประมาณหนึ่งวินาทีแล้วปล่อย ปุ่มเปิดเครื่องหรือปุ่มกลางให้แตะสั้น ๆ อย่ากดค้าง · เหลือ {0} วิ
+DOWNLOAD MODE: NOT YET
+= โหมดดาวน์โหลด: ยังไม่เข้า
+DOWNLOAD MODE: YES
+= โหมดดาวน์โหลด: เข้าแล้ว
+the player is running its own firmware
+= เครื่องกำลังรันเฟิร์มแวร์ของตัวเอง
+it started normally again: try the next key
+= เครื่องเปิดตามปกติอีกครั้ง: ลองปุ่มถัดไป
+unplugged: waiting for it to come back
+= ถอดสายแล้ว: รอให้เสียบกลับ
+let go of the key: triage starts
+= ปล่อยปุ่ม: เริ่มคัดกรอง
+Triage reads the most in download mode. To get there:
+= การคัดกรองอ่านได้มากที่สุดในโหมดดาวน์โหลด วิธีเข้า:
+1. Unplug the player and switch it off.
+= 1. ถอดสายเครื่องแล้วปิดเครื่อง
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. กดปุ่มหนึ่งค้างไว้แล้วเสียบสายกลับ กดค้างต่อประมาณ 3 วินาที แล้วปล่อย
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. ในโหมดดาวน์โหลด หน้าจอจะมืดอยู่ และ rockslop จะแสดงที่นี่ ถ้าหน้าจอติด ให้ถอดสายแล้วลองปุ่มถัดไป
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= ลองปุ่มลงก่อน (VOL บนวงล้อ) แล้วปุ่มซ้าย (ก่อนหน้า) แล้วปุ่มขวา (ถัดไป) แล้วปุ่มอื่น ๆ
+Try M first, then Power + Vol-, then Vol-, then the others.
+= ลอง M ก่อน แล้ว Power + Vol- แล้ว Vol- แล้วปุ่มอื่น ๆ
+Try the on/off key first, then the others.
+= ลองปุ่มเปิด/ปิดก่อน แล้วปุ่มอื่น ๆ
+TRIAGE IT AS IT IS
+= คัดกรองตามที่เป็นอยู่
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ rockslop เปิด issue ในเบราว์เซอร์ให้แล้ว
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ: เปิด ISSUE จะเริ่มอันใหม่
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= ไฟล์นี้มีสำเนาเฟิร์มแวร์ของเครื่องเล่นและการตั้งค่า รวมถึงที่อยู่บลูทูธของมัน ไม่อยากโพสต์สาธารณะ? ส่งอีเมลไปที่ {0} แทน โดยใส่หมายเลขปัญหาในหัวเรื่อง
 sold as {0}
 = ขายในชื่อ {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = ไม่รู้ว่าเครื่องคุณคือรุ่นไหน?
 a few questions about how it looks
 = คำถามสั้น ๆ เกี่ยวกับรูปร่าง
+NOT ON THE LIST?
+= ไม่อยู่ในรายการ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop อ่านเครื่องเพื่อรายงานบั๊ก และไม่เขียนอะไรเลย
+TRIAGE
+= คัดกรอง
 HOLD POWER + VOL-
 = กด POWER + VOL- ค้าง
 HOLD VOL-

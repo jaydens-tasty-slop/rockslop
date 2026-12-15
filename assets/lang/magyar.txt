@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = NYOMJA MEG EGYENKÉNT MINDEN GOMBOT
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = mindegyiket kb. egy másodpercig, aztán engedje el; a bekapcsoló- vagy középső gombot csak röviden nyomja meg, ne tartsa · még {0} mp
+DOWNLOAD MODE: NOT YET
+= LETÖLTŐ MÓD: MÉG NEM
+DOWNLOAD MODE: YES
+= LETÖLTŐ MÓD: IGEN
+the player is running its own firmware
+= a lejátszó a saját firmware-ét futtatja
+it started normally again: try the next key
+= újra normálisan elindult: próbáld a következő gombot
+unplugged: waiting for it to come back
+= leválasztva: várakozás a visszatérésére
+let go of the key: triage starts
+= engedd el a gombot: indul a triázs
+Triage reads the most in download mode. To get there:
+= A triázs letöltő módban olvas a legtöbbet. Így jutsz oda:
+1. Unplug the player and switch it off.
+= 1. Húzd ki a lejátszót, és kapcsold ki.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Tarts nyomva egy gombot, és dugd vissza a kábelt. Tartsd még kb. 3 másodpercig, aztán engedd el.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Letöltő módban a képernyő sötét marad, és a rockslop itt jelzi. Ha a képernyő világítani kezd, húzd ki, és próbáld a következő gombot.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Próbáld először: Le (keréken VOL), aztán Bal (előző), aztán Jobb (következő), aztán a többit.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Próbáld először: M, aztán Power + Vol-, aztán Vol-, aztán a többit.
+Try the on/off key first, then the others.
+= Próbáld először a be/ki gombot, aztán a többit.
+TRIAGE IT AS IT IS
+= TRIÁZS ÚGY, AHOGY VAN
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Csatold ezt a fájlt az új hibajelentéshez, az előlap, a hátlap és minden él fotójával. A rockslop megnyitotta a böngésződben.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Csatold ezt a fájlt egy új hibajelentéshez, az előlap, a hátlap és minden él fotójával: a HIBAJELENTÉS NYITÁSA elindít egyet.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= A fájl a lejátszó firmware-ének és beállításainak másolatát tartalmazza, a Bluetooth-címét is. Nem szeretné nyilvánosan közzétenni? Küldje el inkább e-mailben a(z) {0} címre, a tárgyban a hibajegy számával.
 sold as {0}
 = {0} néven árulják
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NEM TUDOD, MELYIK VAN NÁLAD?
 a few questions about how it looks
 = néhány kérdés a kinézetéről
+NOT ON THE LIST?
+= NINCS A LISTÁN?
+rockslop reads it for a bug report, and writes nothing
+= a rockslop kiolvassa egy hibajelentéshez, és semmit nem ír
+TRIAGE
+= TRIÁZS
 HOLD POWER + VOL-
 = TARTSD: POWER + VOL-
 HOLD VOL-

@@ -157,6 +157,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E806 | CLI: no release with that version has a package for the player. | `rockslop-cli releases` lists them. |
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
 | E809 | CLI triage: no new USB device turned up in time. | Plug the player in, switched on; some only show up while a key is held as the cable goes in. `--wait` gives it longer. |
+| E810 | CLI triage: a known chip turned up in its own firmware, and didn't come back in download mode in time. | Switch it off, hold one key and plug the cable in; try each key in turn (the steps it prints). `--wait` gives it longer; `--as-is` triages it in its own firmware (USB only). |
 | E901 | The flasher crashed. A bug. | Report it with the message. |
 | E902 | TS17: an internal command list is too long. A bug. | Report it. |
 | E903 | rockslop's own copy of the TS17 rescue stub fails its checksum. rockslop won't start. | Download rockslop again. |

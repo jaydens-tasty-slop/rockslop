@@ -17,6 +17,11 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 /// What triage can't read yet, for the archive's to-do list.
+/// Where a kit goes that its owner would rather not post (the new-player
+/// form and the site's triage page say the same).
+pub const KIT_EMAIL: &str = "rockslop@jayd.ml";
+pub const KIT_PRIVATE: &str = "The kit holds a copy of your player's firmware and its settings, including its Bluetooth address.";
+
 pub const NO_FLASH: &str = "flash: not read (rockslop reads it in download mode, for a chip it knows)";
 pub const NO_BOOT_ROM: &str = "boot ROM: no read path in rockslop for this chip yet";
 pub const LATER: &str = "helper payloads (PMU registers, GPIO, ADC, LCD id) and the active tests (buttons, screen, backlight, tone): each port's later work";
@@ -120,12 +125,31 @@ impl Class {
     }
 }
 
+/// The devices on the bus now that weren't in `base`.
+fn new<'a>(base: &[Plugged], now: &'a [Plugged]) -> Vec<&'a Plugged> {
+    now.iter().filter(|p| !base.iter().any(|b| same(b, p))).collect()
+}
+
+/// The same device, as far as the bus tells: its port and ids.
+pub fn same(a: &Plugged, b: &Plugged) -> bool {
+    (a.at, a.vid, a.pid) == (b.at, b.vid, b.pid)
+}
+
 /// The device the unknown path is about: one that turned up since `base`
-/// (a chip rockslop knows first), else one of ours already plugged in.
+/// (a chip rockslop knows first), else a chip of ours already plugged in
+/// (not a player running Rockbox: there's nothing to triage in that).
 pub fn pick<'a>(base: &[Plugged], now: &'a [Plugged]) -> Option<&'a Plugged> {
-    let new: Vec<&Plugged> = now.iter().filter(|p| !base.iter().any(|b| (b.at, b.vid, b.pid) == (p.at, p.vid, p.pid))).collect();
+    let new = new(base, now);
     let ours = |p: &&Plugged| Class::of(p) != Class::Unknown;
-    new.iter().copied().find(ours).or(new.first().copied()).or_else(|| now.iter().find(|p| usb::ours(p.vid) && ours(p)))
+    let chip = |p: &&Plugged| usb::ours(p.vid) && matches!(Class::of(p), Class::Known { .. } | Class::Actions);
+    new.iter().copied().find(ours).or(new.first().copied()).or_else(|| now.iter().find(chip))
+}
+
+/// While the user looks for a `family`'s download mode: only a device of
+/// that family that turned up since `base` (download mode first).
+pub fn pick_family<'a>(base: &[Plugged], now: &'a [Plugged], family: Family) -> Option<&'a Plugged> {
+    let new: Vec<&Plugged> = new(base, now).into_iter().filter(|p| Class::of(p).family() == Some(family)).collect();
+    new.iter().copied().find(|p| Class::of(p).readable().is_some()).or(new.first().copied())
 }
 
 /// How a family's download mode shows on the bus (what's linked on the
@@ -145,12 +169,16 @@ pub struct Report {
     pub path: PathBuf,
     pub title: String,
     pub body: String,
+    /// it holds the player's flash: its firmware and settings (the owner
+    /// may rather email it)
+    pub firmware: bool,
 }
 
 impl Report {
-    /// A new issue on GitHub, filled in.
+    /// A new issue on GitHub, filled in: the rockbox repository's new-player form, rockslop's block in its
+    /// `rockslop` field (the rest of the form is the reporter's).
     pub fn url(&self) -> String {
-        crate::issue_url(&self.title, &self.body)
+        crate::issue_form_url(Some("new-player.yml"), "rockslop", &self.title, &self.body)
     }
 }
 
@@ -243,12 +271,13 @@ impl Archive {
         std::fs::create_dir_all(dir)
             .and_then(|_| std::fs::write(&path, self.zip()))
             .map_err(|e| err!(E430, "could not save the triage archive {}: {e}", path.display()))?;
-        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path) })
+        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path), firmware: !self.files.is_empty() })
     }
 
+    /// The form's own title starts "New player: ".
     fn title(&self) -> String {
-        let what = self.class.family().map_or("an unknown player".to_string(), |f| format!("a new {} player", f.chip()));
-        format!("Triage: {what} ({})", self.usb.id())
+        let what = self.class.family().map_or("unknown", Family::chip);
+        format!("New player: {what} ({})", self.usb.id())
     }
 
     /// The issue's text: short, as a link carries it.
@@ -266,10 +295,12 @@ impl Archive {
         for (n, d, _) in &self.files {
             s += &format!("- {n}: {} bytes, sha256 {}\n", d.len(), &hex(&sha256(d))[..16]);
         }
+        // the file's name only: its folder names the user's account
         let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        let dir = path.parent().map(|d| d.display().to_string()).unwrap_or_default();
-        s += &format!("\nPlease attach {file} (rockslop saved it in {dir}).\n");
-        s += "Add photos of the front, the back and every edge, and say where you bought it and what it was sold as.\n";
+        s += &format!("\nPlease attach {file} (rockslop shows where it saved it).\n");
+        if !self.files.is_empty() {
+            s += &format!("{KIT_PRIVATE} If you'd rather not post that publicly, email it to {KIT_EMAIL} instead, with the issue's number in the subject.\n");
+        }
         s
     }
 }
@@ -367,6 +398,22 @@ mod tests {
         assert_eq!(pick(&[mouse.clone()], &[mouse.clone(), phone.clone()]), Some(&phone));
         assert_eq!(pick(&[mouse.clone()], &[mouse.clone(), phone.clone(), player.clone()]), Some(&player), "a known chip first");
         assert_eq!(pick(&[mouse.clone(), player.clone()], &[mouse.clone(), player.clone()]), Some(&player), "one of ours, plugged in already");
+        let rockbox = dev(0x1209, 0x0001, None);
+        assert!(pick(&[rockbox.clone()], &[rockbox.clone()]).is_none(), "not a player running Rockbox already");
+        assert_eq!(pick(&[rockbox.clone(), player.clone()], &[rockbox.clone(), player.clone()]), Some(&player));
+    }
+
+    #[test]
+    fn picks_the_family_while_looking_for_download_mode() {
+        let other = Plugged { at: (5, 3), ..dev(0x1209, 0x0001, None) };
+        let stick = Plugged { at: (5, 7), ..dev(0x0781, 0x5581, None) };
+        let stock = dev(0x301a, 0x2801, None);
+        let rom = dev(0x301a, 0x2800, Some("20201111000001"));
+        let base = [other.clone()];
+        assert!(pick_family(&base, &[other.clone()], Family::Sl6801).is_none(), "not a player already there");
+        assert!(pick_family(&base, &[other.clone(), stick.clone()], Family::Sl6801).is_none(), "nor another device");
+        assert_eq!(pick_family(&base, &[other.clone(), stock.clone()], Family::Sl6801), Some(&stock));
+        assert_eq!(pick_family(&base, &[stock.clone(), rom.clone()], Family::Sl6801), Some(&rom), "download mode first");
     }
 
     #[test]
@@ -389,6 +436,7 @@ mod tests {
         assert!(r.path.exists() && r.title.contains("SL6801"));
         let url = r.url();
         assert!(url.len() < 6500 && url.contains("attach"), "{}", url.len());
+        assert!(!r.body.contains(&dir.display().to_string()), "no folder, so no account name, in a public issue");
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(dos_time("20261213-221530"), ((22 << 11) | (15 << 5) | 15, (46 << 9) | (12 << 5) | 13));
     }

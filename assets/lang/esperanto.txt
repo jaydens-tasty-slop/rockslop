@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PREMU ĈIUN KLAVON, UNU POST ALIA
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = ĉirkaŭ sekundon ĉiun, poste lasu; nur frapetu la ŝaltoklavon aŭ la mezan klavon, ne tenu ĝin · restas {0} s
+DOWNLOAD MODE: NOT YET
+= ELŜUTA MODO: ANKORAŬ NE
+DOWNLOAD MODE: YES
+= ELŜUTA MODO: JES
+the player is running its own firmware
+= la ludilo rulas sian propran programaron
+it started normally again: try the next key
+= ĝi denove normale startis: provu la sekvan klavon
+unplugged: waiting for it to come back
+= malkonektita: atendante, ke ĝi revenu
+let go of the key: triage starts
+= lasu la klavon: diagnozo komenciĝas
+Triage reads the most in download mode. To get there:
+= Diagnozo legas plej multe en elŝuta modo. Por atingi ĝin:
+1. Unplug the player and switch it off.
+= 1. Malkonektu la ludilon kaj malŝaltu ĝin.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Tenu unu klavon kaj rekonektu la kablon. Daŭre tenu ĉirkaŭ 3 sekundojn, poste lasu.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. En elŝuta modo la ekrano restas malhela, kaj rockslop montras tion ĉi tie. Se la ekrano ekbrilas, malkonektu ĝin kaj provu la sekvan klavon.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Provu unue Malsupren (VOL sur rado), poste Maldekstren (antaŭa), poste Dekstren (sekva), poste la aliajn.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Provu unue M, poste Power + Vol-, poste Vol-, poste la aliajn.
+Try the on/off key first, then the others.
+= Provu unue la ŝalt/malŝalt-klavon, poste la aliajn.
+TRIAGE IT AS IT IS
+= DIAGNOZI KIEL ĜI ESTAS
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Aldonu ĉi tiun dosieron al la nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando. rockslop malfermis la issue en via retumilo.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Aldonu ĉi tiun dosieron al nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando: MALFERMI LA ISSUE komencas unu.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= La dosiero enhavas kopion de la mikroprogramo de via ludilo kaj ĝiaj agordoj, inkluzive de ĝia Bluetooth-adreso. Ĉu vi preferas ne publikigi tion? Retpoŝtu ĝin al {0}, kun la numero de la raporto en la temo.
 sold as {0}
 = vendata kiel {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = ĈU VI NE SCIAS, KIUN VI HAVAS?
 a few questions about how it looks
 = kelkaj demandoj pri ĝia aspekto
+NOT ON THE LIST?
+= NE EN LA LISTO?
+rockslop reads it for a bug report, and writes nothing
+= rockslop legas ĝin por cimraporto, kaj skribas nenion
+TRIAGE
+= DIAGNOZI
 HOLD POWER + VOL-
 = TENU POWER + VOL-
 HOLD VOL-

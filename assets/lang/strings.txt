@@ -771,8 +771,28 @@ HANDS OFF THE KEYS
 rockslop reads the keys at rest first · {0} s
 PRESS EACH KEY, ONE AT A TIME
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+# triage, a chip rockslop knows in its own firmware: the screen walks the
+# user to download mode, key by key, and its light says when it's there
+DOWNLOAD MODE: NOT YET
+DOWNLOAD MODE: YES
+the player is running its own firmware
+it started normally again: try the next key
+unplugged: waiting for it to come back
+let go of the key: triage starts
+Triage reads the most in download mode. To get there:
+1. Unplug the player and switch it off.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+# the keys to try first, by chip: VOL, previous and next as on a click wheel
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+Try M first, then Power + Vol-, then Vol-, then the others.
+Try the on/off key first, then the others.
+# in its own firmware, triage reads only what USB tells
+TRIAGE IT AS IT IS
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+# {0} = an email address
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 # the brands a player is sold under (proper nouns, as on the box): "sold as AGPTEK M7"
 sold as {0}
 # the first screen: every model in a list, by family ({0} = the family's
@@ -783,6 +803,10 @@ COMING SOON
 # under the list: the quiz, for someone who can't tell
 DON'T KNOW WHICH ONE YOU HAVE?
 a few questions about how it looks
+# under it: triage, for a player that isn't on the list or won't work
+NOT ON THE LIST?
+rockslop reads it for a bug report, and writes nothing
+TRIAGE
 # the M7's and D30's download mode: keys on the edge, held while the cable
 # goes in. {0} = the keys, as printed on the player ("POWER + VOL-", "VOL-")
 HOLD POWER + VOL-

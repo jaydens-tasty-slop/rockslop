@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PESKIZ SO TCHAKE BOUT, YINK APRÉS L' ÔTE
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = ene segonde tchaskeun, pwis låchîz; tchôkîz å court so l' bout d' alumaedje ou do mitan, nel tinoz nén · co {0} s
+DOWNLOAD MODE: NOT YET
+= MODE TCHERDJ.: NÉN CO
+DOWNLOAD MODE: YES
+= MODE TCHERDJ.: OYI
+the player is running its own firmware
+= l' aparey tourne so s' prôpe firmware
+it started normally again: try the next key
+= il a rinondé normålmint: sayîz l' bout shuvant
+unplugged: waiting for it to come back
+= distchaedjî: ratindant k' i rvinve
+let go of the key: triage starts
+= lâchîz l' bout: li triaje cmince
+Triage reads the most in download mode. To get there:
+= Li triaje lit l' pus e mode tcherdjaedje. Po î ariver:
+1. Unplug the player and switch it off.
+= 1. Distchaedjîz l' aparey et distindez-l.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Tinez on bout et rconectez l' cåbe. Continouwez a tinre 3 segondes a pô près, pwis lâchîz.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. E mode tcherdjaedje, li waitroûle dimeure noere, et rockslop l' mostere chal. Si l' waitroûle s' alume, distchaedjîz-le et sayîz l' bout shuvant.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Sayîz d' abord Dizo (VOL so ene roye), pwis Hintche (di dvant), pwis Droete (shuvant), pwis les ôtes.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Sayîz d' abord M, pwis Power + Vol-, pwis Vol-, pwis les ôtes.
+Try the on/off key first, then the others.
+= Sayîz d' abord li bout alumer/distinde, pwis les ôtes.
+TRIAGE IT AS IT IS
+= TRIAJE TEL K' IL EST
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Djondoz ci fitchî å novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds. rockslop a drovou l' rapoirt dins vosse betchteu.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Djondoz ci fitchî a on novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds: DROVI L' RAPOIRT end enonde on.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Li fitchî a ene copeye do firmware di vosse djouweu et di ses apontiaedjes, avou s' adresse Bluetooth. Vos n' voloz nén l' mete al vuwe di tertos? Evoyîz-l' pa emile a {0}, avou l' limero do raport dins l' sudjet.
 sold as {0}
 = vindou come {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = VOS NE SÂVEZ NÉ LI QUEL VOS AVOZ?
 a few questions about how it looks
 = cwékes dmandes so s' aparence
+NOT ON THE LIST?
+= NÉN DINS L' DJIVÊYE?
+rockslop reads it for a bug report, and writes nothing
+= rockslop el lét po on rapoirt di bug, et n' scrît rén
+TRIAGE
+= TRIAJE
 HOLD POWER + VOL-
 = TÉNOZ POWER + VOL-
 HOLD VOL-

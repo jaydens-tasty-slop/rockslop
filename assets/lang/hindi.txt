@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = हर बटन एक-एक करके दबाएँ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = हर एक लगभग एक सेकंड, फिर छोड़ दें; पावर या बीच वाला बटन बस हल्का दबाएँ, दबाए न रखें · {0} से. बाकी
+DOWNLOAD MODE: NOT YET
+= डाउनलोड मोड: अभी नहीं
+DOWNLOAD MODE: YES
+= डाउनलोड मोड: हाँ
+the player is running its own firmware
+= प्लेयर अपना ही फ़र्मवेयर चला रहा है
+it started normally again: try the next key
+= यह फिर से सामान्य रूप से चालू हुआ: अगला बटन आज़माएँ
+unplugged: waiting for it to come back
+= अनप्लग: इसके वापस आने का इंतज़ार
+let go of the key: triage starts
+= बटन छोड़ें: triage शुरू होता है
+Triage reads the most in download mode. To get there:
+= Triage डाउनलोड मोड में सबसे ज़्यादा पढ़ता है। वहाँ पहुँचने के लिए:
+1. Unplug the player and switch it off.
+= 1. प्लेयर अनप्लग करें और बंद करें।
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. एक बटन दबाए रखें और केबल फिर से लगाएँ। लगभग 3 सेकंड दबाए रखें, फिर छोड़ दें।
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. डाउनलोड मोड में स्क्रीन अंधेरी रहती है, और rockslop इसे यहाँ दिखाता है। अगर स्क्रीन जल उठे, तो अनप्लग करें और अगला बटन आज़माएँ।
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= पहले नीचे (व्हील पर VOL), फिर बायाँ (पिछला), फिर दायाँ (अगला), फिर बाकी आज़माएँ।
+Try M first, then Power + Vol-, then Vol-, then the others.
+= पहले M, फिर Power + Vol-, फिर Vol-, फिर बाकी आज़माएँ।
+Try the on/off key first, then the others.
+= पहले ऑन/ऑफ़ बटन, फिर बाकी आज़माएँ।
+TRIAGE IT AS IT IS
+= जैसा है वैसा TRIAGE
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ। rockslop ने इश्यू आपके ब्राउज़र में खोल दिया।
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ: इश्यू खोलें से एक शुरू होता है।
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= इस फ़ाइल में आपके प्लेयर के फ़र्मवेयर और उसकी सेटिंग्स की कॉपी है, उसका ब्लूटूथ पता भी। इसे सार्वजनिक नहीं करना चाहते? इसकी जगह इसे {0} पर ईमेल करें, विषय में इश्यू का नंबर लिखें।
 sold as {0}
 = {0} नाम से बिकता है
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = पता नहीं कौन सा है?
 a few questions about how it looks
 = रूप-रंग के बारे में कुछ सवाल
+NOT ON THE LIST?
+= सूची में नहीं है?
+rockslop reads it for a bug report, and writes nothing
+= rockslop बग रिपोर्ट के लिए इसे पढ़ता है, और कुछ नहीं लिखता
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = POWER + VOL- दबाए रखें
 HOLD VOL-

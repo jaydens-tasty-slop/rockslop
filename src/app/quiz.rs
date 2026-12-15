@@ -5,7 +5,7 @@
 use super::*;
 use rockslop::device::usb::Plugged;
 use rockslop::quiz::{reach, said, Leaf, Next, Part, Verdict, What, LEAVES, QUESTIONS};
-use rockslop::triage::{self, Class, Report};
+use rockslop::triage::{self, Class, Family, Report};
 
 /// Where the quiz is: a question, or the player it named.
 #[derive(Clone, Copy)]
@@ -143,6 +143,22 @@ pub(super) struct Hunt {
     triage: Triage,
     /// the quiz's answers, for the archive
     answers: Vec<(String, String)>,
+    /// a chip rockslop knows turned up in its own firmware: the screen
+    /// walks the user to its download mode, and watches for it
+    coach: Option<Family>,
+    /// how often it came back in its own firmware since (a key that
+    /// wasn't it)
+    tries: u32,
+}
+
+/// The keys to try first for a family's download mode (each board's own,
+/// as the site lists them).
+fn download_keys(f: Family) -> &'static str {
+    match f {
+        Family::Sl6801 => tr("Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others."),
+        Family::Sl6806 => tr("Try M first, then Power + Vol-, then Vol-, then the others."),
+        Family::Lark => tr("Try the on/off key first, then the others."),
+    }
 }
 
 impl Hunt {
@@ -156,6 +172,8 @@ impl Hunt {
 
 /// How long the watch waits before it says nothing new turned up.
 const NOTHING_AFTER: f32 = 20.0;
+/// How long DOWNLOAD MODE: YES shows before triage starts by itself.
+const COACHED_START: f32 = 2.0;
 
 impl App {
     pub(super) fn open_quiz(&mut self) {
@@ -584,11 +602,17 @@ impl App {
 
     // ------------------------------------------------------------ unknown
 
+    /// TRIAGE on the first screen: straight to the unknown path, no quiz.
+    pub(super) fn open_triage(&mut self) {
+        self.quiz = None;
+        self.open_hunt(None);
+    }
+
     /// The unknown path: watch USB for the player (or triage `found`, the
     /// player that is linked already).
     fn open_hunt(&mut self, found: Option<Plugged>) {
         let answers = self.quiz.as_ref().map(Quiz::answers).unwrap_or_default();
-        self.hunt = Some(Hunt { base: None, found: found.map(|p| (p, self.time)), triage: Triage::Idle, answers });
+        self.hunt = Some(Hunt { base: None, found: found.map(|p| (p, self.time)), triage: Triage::Idle, answers, coach: None, tries: 0 });
         self.reset_job(false);
         self.link.lines.clear();
         self.go(Screen::Unknown);
@@ -626,15 +650,41 @@ impl App {
         let idle = matches!(h.triage, Triage::Idle);
         if idle && h.found.as_ref().is_some_and(|(f, _)| !all.iter().any(|p| (p.vid, p.pid) == (f.vid, f.pid))) {
             h.found = None;
-            *base = all.clone();
+            if h.coach.is_some() {
+                // what was there at the start and still is: anything else
+                // is the player back (in download mode, maybe at once)
+                base.retain(|b| all.iter().any(|p| triage::same(b, p)));
+            } else {
+                *base = all.clone();
+            }
         }
         if h.found.is_none() {
-            if let Some(p) = triage::pick(base, &all) {
+            let p = match h.coach {
+                Some(f) => triage::pick_family(base, &all, f),
+                None => triage::pick(base, &all),
+            };
+            if let Some(p) = p {
+                let class = Class::of(p);
+                if let Class::Known { family, rom: false } = class {
+                    // its own firmware: walk the user to download mode
+                    if h.coach == Some(family) {
+                        h.tries += 1;
+                    }
+                    h.coach = Some(family);
+                }
                 h.found = Some((p.clone(), self.time));
-                self.audio.sfx(Sfx::Link);
-                self.flash = 0.45;
-                self.flash_col = pal::CYAN;
-                self.kick = 0.6;
+                if h.coach.is_some() && class.readable().is_some() {
+                    // there: let go of the key, triage starts
+                    self.audio.sfx(Sfx::Confirm);
+                    self.flash = 0.6;
+                    self.flash_col = pal::ACID;
+                    self.kick = 0.8;
+                } else {
+                    self.audio.sfx(Sfx::Link);
+                    self.flash = 0.45;
+                    self.flash_col = pal::CYAN;
+                    self.kick = 0.6;
+                }
                 self.usb_hot = 1.0;
             }
         }
@@ -665,9 +715,17 @@ impl App {
             self.go(Screen::Select);
             return;
         }
-        // the demo's auto pilot triages what turned up, after a look
         let Some(h) = &self.hunt else { return };
-        let auto = self.opts.demo && self.opts.auto && matches!(h.triage, Triage::Idle);
+        // download mode, after the walk there: triage starts by itself,
+        // once the user has seen it
+        if let (Triage::Idle, Some(_), Some((p, at))) = (&h.triage, h.coach, &h.found) {
+            if Class::of(p).readable().is_some() && self.time - at > COACHED_START {
+                return self.start_triage();
+            }
+        }
+        // the demo's auto pilot triages what turned up, after a look (not
+        // a player in its own firmware: it walks to download mode first)
+        let auto = self.opts.demo && self.opts.auto && matches!(h.triage, Triage::Idle) && h.coach.is_none();
         if let (true, Some((p, at))) = (auto, &h.found) {
             if self.time - at > 2.5 && !matches!(Class::of(p), Class::Rockbox(_)) {
                 self.start_triage();
@@ -680,6 +738,9 @@ impl App {
         let (sz, t, st) = (self.g.size(), self.time, self.screen_t);
         let found = h.found.clone();
         let class = found.as_ref().map(|(p, _)| Class::of(p));
+        // walking the user to download mode: the radar is its light
+        let coach = h.coach.filter(|_| matches!(h.triage, Triage::Idle));
+        let there = class.is_some_and(|c| c.readable().is_some());
         // the chips rockslop knows, under the players on the left
         let ka = window(st, 0.4, 0.6);
         let chips = ["SL6801", "ACTIONS LARK", "SL6806"];
@@ -711,7 +772,7 @@ impl App {
         let (x, tw) = (panel.x + 26.0, panel.w - 52.0);
         let mut y = panel.y + 62.0;
         // what to do: plug it in as usual (nothing is written to it)
-        if found.is_none() {
+        if found.is_none() && coach.is_none() {
             let how = tr("Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.");
             for l in ui::wrap(&self.g, Face::Mono, how, 13.0, tw).iter().take(5) {
                 text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
@@ -722,6 +783,8 @@ impl App {
         // the radar, and what's on it
         let waited = st > NOTHING_AFTER;
         let (title, col) = match class {
+            _ if coach.is_some() && there => (tr("DOWNLOAD MODE: YES"), pal::ACID),
+            _ if coach.is_some() => (tr("DOWNLOAD MODE: NOT YET"), pal::AMBER),
             Some(c) => class_title(c),
             None if waited => (tr("NOTHING NEW"), pal::AMBER),
             None => (tr("SCANNING"), pal::scale(pal::CYAN, 0.8)),
@@ -734,6 +797,13 @@ impl App {
         let tx = x + 104.0;
         text::glitch_title(&self.g, title, vec2(tx, y + 32.0), 18.0, pal::alpha(pal::mix(col, pal::WHITE, 0.3), ap), Align::Left, 0.04, t, 3.0, tw - 104.0);
         let sub = match (&found, class) {
+            _ if coach.is_some() => match found {
+                Some(_) if there => tr("let go of the key: triage starts"),
+                Some(_) if h.tries > 0 => tr("it started normally again: try the next key"),
+                Some(_) => tr("the player is running its own firmware"),
+                None => tr("unplugged: waiting for it to come back"),
+            }
+            .to_string(),
             (Some((p, _)), Some(c)) => {
                 let what = match c {
                     Class::Known { family, rom } => format!("{}  \u{b7}  {}", family.chip(), if rom { tr("DOWNLOAD MODE") } else { tr("STOCK FIRMWARE") }),
@@ -752,6 +822,38 @@ impl App {
         let ba = window(st, 0.5, 0.4);
         let mut act = None;
         match (&h.triage, class) {
+            // the walk to download mode: the steps, and a way on without it
+            (Triage::Idle, _) if coach.is_some() => {
+                if !there {
+                    let f = coach.unwrap();
+                    let steps = [
+                        tr("Triage reads the most in download mode. To get there:"),
+                        tr("1. Unplug the player and switch it off."),
+                        tr("2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go."),
+                        tr("3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key."),
+                        download_keys(f),
+                    ];
+                    for (k, s) in steps.iter().enumerate() {
+                        let c = if k == steps.len() - 1 { pal::ACID } else { pal::ICE };
+                        for l in ui::wrap(&self.g, Face::Mono, s, 13.0, tw) {
+                            if y > fb.y - 12.0 {
+                                break;
+                            }
+                            text::draw(&self.g, Face::Mono, &l, vec2(x, y), 13.0, pal::alpha(c, ap), Align::Left);
+                            y += 18.0;
+                        }
+                        y += 6.0;
+                    }
+                    // in its own firmware still: triage what USB tells
+                    if found.is_some() {
+                        let label = tr("TRIAGE IT AS IT IS");
+                        let bw = ui::button_width(&self.g, label, 40.0).clamp(200.0, tw);
+                        if ui::button(&mut self.ui, &self.g, Rect::new(fb.x, fb.y + 9.0, bw, fb.h - 18.0), label, Tone::Secondary, ba, true) {
+                            act = Some(None);
+                        }
+                    }
+                }
+            }
             (Triage::Idle, Some(c)) => {
                 let family = c.family().map(|f| f.kind().name());
                 let says = match c {
@@ -844,6 +946,22 @@ impl App {
                 for l in ui::wrap(&self.g, Face::Mono, what, 13.0, tw).iter().take(5) {
                     text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                     y += 18.0;
+                }
+                // its flash is the player's own: the owner may rather not
+                // post it
+                if r.firmware {
+                    y += 8.0;
+                    let private = tf(
+                        "The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.",
+                        &[&triage::KIT_EMAIL],
+                    );
+                    for l in ui::wrap(&self.g, Face::Mono, &private, 12.0, tw).iter().take(5) {
+                        if y > fb.y - 10.0 {
+                            break;
+                        }
+                        text::draw(&self.g, Face::Mono, l, vec2(x, y), 12.0, pal::alpha(pal::scale(pal::ICE, 0.75), ap), Align::Left);
+                        y += 16.0;
+                    }
                 }
                 if ui::button(&mut self.ui, &self.g, fb, &format!("{} \u{2197}", tr("OPEN THE ISSUE")), Tone::Primary, ba, true) {
                     credits::open_url(&r.url());

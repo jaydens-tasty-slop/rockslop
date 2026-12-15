@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = ΠΑΤΗΣΤΕ ΚΑΘΕ ΠΛΗΚΤΡΟ, ΕΝΑ-ΕΝΑ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = περίπου ένα δευτερόλεπτο το καθένα, μετά αφήστε το. Το πλήκτρο τροφοδοσίας ή το κεντρικό πατήστε το σύντομα, μην το κρατάτε · απομένουν {0} δ
+DOWNLOAD MODE: NOT YET
+= ΛΕΙΤ. ΛΗΨΗΣ: ΟΧΙ ΑΚΟΜΑ
+DOWNLOAD MODE: YES
+= ΛΕΙΤ. ΛΗΨΗΣ: ΝΑΙ
+the player is running its own firmware
+= η συσκευή τρέχει το δικό της firmware
+it started normally again: try the next key
+= ξεκίνησε πάλι κανονικά: δοκίμασε το επόμενο πλήκτρο
+unplugged: waiting for it to come back
+= αποσυνδεδεμένο: περιμένω να επιστρέψει
+let go of the key: triage starts
+= άφησε το πλήκτρο: το triage ξεκινά
+Triage reads the most in download mode. To get there:
+= Το triage διαβάζει τα περισσότερα σε λειτουργία λήψης. Για να φτάσεις εκεί:
+1. Unplug the player and switch it off.
+= 1. Αποσύνδεσε τη συσκευή και σβήσε την.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Κράτα ένα πλήκτρο και ξανασύνδεσε το καλώδιο. Κράτα περίπου 3 δευτερόλεπτα, μετά άφησε.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Σε λειτουργία λήψης η οθόνη μένει σκοτεινή, και το rockslop το δείχνει εδώ. Αν η οθόνη ανάψει, αποσύνδεσέ τη και δοκίμασε το επόμενο πλήκτρο.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Δοκίμασε πρώτα Κάτω (VOL σε τροχό), μετά Αριστερά (προηγούμενο), μετά Δεξιά (επόμενο), μετά τα υπόλοιπα.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Δοκίμασε πρώτα M, μετά Power + Vol-, μετά Vol-, μετά τα υπόλοιπα.
+Try the on/off key first, then the others.
+= Δοκίμασε πρώτα το πλήκτρο on/off, μετά τα υπόλοιπα.
+TRIAGE IT AS IT IS
+= TRIAGE ΩΣ ΕΧΕΙ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Επισύναψε αυτό το αρχείο στο νέο issue, με φωτογραφίες μπροστά, πίσω και από κάθε άκρη. Το rockslop άνοιξε το issue στον περιηγητή σου.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Επισύναψε αυτό το αρχείο σε νέο issue, με φωτογραφίες μπροστά, πίσω και από κάθε άκρη: το ΑΝΟΙΓΜΑ ISSUE ξεκινά ένα.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Το αρχείο περιέχει αντίγραφο του υλικολογισμικού της συσκευής και των ρυθμίσεών της, μαζί με τη διεύθυνση Bluetooth της. Προτιμάτε να μην το δημοσιεύσετε; Στείλτε το με email στο {0}, με τον αριθμό του θέματος στο θέμα.
 sold as {0}
 = πωλείται ως {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = ΔΕΝ ΞΕΡΕΙΣ ΠΟΙΟ ΕΧΕΙΣ;
 a few questions about how it looks
 = λίγες ερωτήσεις για την εμφάνιση
+NOT ON THE LIST?
+= ΔΕΝ ΕΙΝΑΙ ΣΤΗ ΛΙΣΤΑ;
+rockslop reads it for a bug report, and writes nothing
+= το rockslop τη διαβάζει για αναφορά σφάλματος, και δεν γράφει τίποτα
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = ΚΡΑΤΑ POWER + VOL-
 HOLD VOL-

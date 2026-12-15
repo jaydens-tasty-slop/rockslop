@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PREMEU CADA TECLA, D'UNA EN UNA
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = un segon cadascuna, i deixeu-la anar; premeu breument la tecla d'engegada o la central, no la mantingueu · queden {0} s
+DOWNLOAD MODE: NOT YET
+= MODE DESCÀRREGA: ENCARA NO
+DOWNLOAD MODE: YES
+= MODE DESCÀRREGA: SÍ
+the player is running its own firmware
+= el reproductor executa el seu propi firmware
+it started normally again: try the next key
+= ha tornat a arrencar normalment: prova la tecla següent
+unplugged: waiting for it to come back
+= desconnectat: esperant que torni
+let go of the key: triage starts
+= deixa anar la tecla: comença el diagnòstic
+Triage reads the most in download mode. To get there:
+= El diagnòstic llegeix més en mode descàrrega. Per arribar-hi:
+1. Unplug the player and switch it off.
+= 1. Desconnecta el reproductor i apaga'l.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Mantén una tecla i torna a connectar el cable. Continua uns 3 segons i després deixa-la anar.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. En mode descàrrega la pantalla queda fosca, i rockslop ho mostra aquí. Si la pantalla s'encén, desconnecta'l i prova la tecla següent.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Prova primer Avall (VOL en una roda), després Esquerra (anterior), després Dreta (següent), després les altres.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Prova primer M, després Power + Vol-, després Vol-, després les altres.
+Try the on/off key first, then the others.
+= Prova primer la tecla d'engegada/apagada, després les altres.
+TRIAGE IT AS IT IS
+= DIAGNOSTICA'L TAL COM ESTÀ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Adjunta aquest fitxer a la nova incidència, amb fotos del davant, el darrere i totes les vores. rockslop ha obert la incidència al navegador.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Adjunta aquest fitxer a una nova incidència, amb fotos del davant, el darrere i totes les vores: OBRE LA INCIDÈNCIA en crea una.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= El fitxer conté una còpia del firmware del reproductor i de la seva configuració, inclosa l'adreça Bluetooth. Preferiu no publicar-ho? Envieu-lo per correu a {0}, amb el número de la incidència a l'assumpte.
 sold as {0}
 = es ven com a {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NO SAPS QUIN TENS?
 a few questions about how it looks
 = unes quantes preguntes sobre l'aspecte
+NOT ON THE LIST?
+= NO ÉS A LA LLISTA?
+rockslop reads it for a bug report, and writes nothing
+= rockslop el llegeix per a un informe d'error, i no hi escriu res
+TRIAGE
+= DIAGNOSTICA'L
 HOLD POWER + VOL-
 = MANTÉN POWER + VOL-
 HOLD VOL-

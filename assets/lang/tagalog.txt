@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PINDUTIN ANG BAWAT KEY, ISA-ISA
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = mga isang segundo bawat isa, saka bitawan; pindutin lang saglit ang power key o ang nasa gitna, huwag diinan nang matagal · {0} s pa
+DOWNLOAD MODE: NOT YET
+= DOWNLOAD MODE: HINDI PA
+DOWNLOAD MODE: YES
+= DOWNLOAD MODE: OO
+the player is running its own firmware
+= tumatakbo ang player sa sarili nitong firmware
+it started normally again: try the next key
+= normal ulit itong nag-on: subukan ang susunod na key
+unplugged: waiting for it to come back
+= nakatanggal: hinihintay itong bumalik
+let go of the key: triage starts
+= bitawan ang key: magsisimula ang triage
+Triage reads the most in download mode. To get there:
+= Pinakamaraming nababasa ng triage sa download mode. Para makarating doon:
+1. Unplug the player and switch it off.
+= 1. Tanggalin sa cable ang player at patayin ito.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Hawakan ang isang key at isaksak ulit ang cable. Patuloy na hawakan nang mga 3 segundo, saka bitawan.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Sa download mode, nananatiling madilim ang screen, at ipinapakita ito ng rockslop dito. Kung umilaw ang screen, tanggalin ito at subukan ang susunod na key.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Subukan muna ang Down (VOL sa wheel), tapos Left (nakaraan), tapos Right (susunod), tapos ang iba.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Subukan muna ang M, tapos Power + Vol-, tapos Vol-, tapos ang iba.
+Try the on/off key first, then the others.
+= Subukan muna ang on/off key, tapos ang iba.
+TRIAGE IT AS IT IS
+= TRIAGE NANG GANITO
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid. Binuksan ng rockslop ang issue sa browser mo.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid: sinisimulan ito ng BUKSAN ANG ISSUE.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Ang file ay may kopya ng firmware ng iyong player at ng mga setting nito, kasama ang Bluetooth address nito. Ayaw mo itong i-post sa publiko? I-email na lang ito sa {0}, kasama ang numero ng issue sa subject.
 sold as {0}
 = ibinebenta bilang {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = HINDI ALAM KUNG ALIN ANG MERON KA?
 a few questions about how it looks
 = ilang tanong tungkol sa itsura nito
+NOT ON THE LIST?
+= WALA SA LISTAHAN?
+rockslop reads it for a bug report, and writes nothing
+= binabasa ito ng rockslop para sa bug report, at walang isinusulat
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = HAWAKAN ANG POWER + VOL-
 HOLD VOL-

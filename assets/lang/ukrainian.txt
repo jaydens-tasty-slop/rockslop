@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = НАТИСНІТЬ КОЖНУ КНОПКУ ПО ЧЕРЗІ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = приблизно на секунду кожну, потім відпустіть; кнопку живлення чи центральну лише коротко натисніть, не утримуйте · лишилося {0} с
+DOWNLOAD MODE: NOT YET
+= РЕЖИМ ЗАВАНТАЖЕННЯ: ЩЕ НІ
+DOWNLOAD MODE: YES
+= РЕЖИМ ЗАВАНТАЖЕННЯ: ТАК
+the player is running its own firmware
+= плеєр працює на своїй прошивці
+it started normally again: try the next key
+= він знову запустився як звичайно: спробуй наступну кнопку
+unplugged: waiting for it to come back
+= відключено: чекаємо, поки він повернеться
+let go of the key: triage starts
+= відпусти кнопку: тріаж починається
+Triage reads the most in download mode. To get there:
+= Найбільше тріаж читає в режимі завантаження. Як туди потрапити:
+1. Unplug the player and switch it off.
+= 1. Відключи плеєр і вимкни його.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Затисни одну кнопку й знову підключи кабель. Тримай приблизно 3 секунди, потім відпусти.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. У режимі завантаження екран лишається темним, і rockslop показує це тут. Якщо екран засвітився, відключи плеєр і спробуй наступну кнопку.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Спершу спробуй «вниз» (VOL на колесі), потім «вліво» (назад), потім «вправо» (вперед), потім інші.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Спершу спробуй M, потім Power + Vol-, потім Vol-, потім інші.
+Try the on/off key first, then the others.
+= Спершу спробуй кнопку вкл/викл, потім інші.
+TRIAGE IT AS IT IS
+= ТРІАЖ ЯК Є
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Додай цей файл до нового звернення з фото спереду, ззаду й усіх країв. rockslop відкрив звернення у твоєму браузері.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Додай цей файл до нового звернення з фото спереду, ззаду й усіх країв: ВІДКРИТИ ЗВЕРНЕННЯ створює його.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Файл містить копію прошивки плеєра та його налаштувань, зокрема його адресу Bluetooth. Не хочете публікувати це відкрито? Надішліть його листом на {0}, вказавши номер звернення в темі.
 sold as {0}
 = продається як {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = НЕ ЗНАЄШ, ЯКИЙ У ТЕБЕ?
 a few questions about how it looks
 = кілька питань про вигляд
+NOT ON THE LIST?
+= НЕМАЄ У СПИСКУ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop читає його для звіту про помилку й нічого не пише
+TRIAGE
+= ТРІАЖ
 HOLD POWER + VOL-
 = ТРИМАЙ POWER + VOL-
 HOLD VOL-

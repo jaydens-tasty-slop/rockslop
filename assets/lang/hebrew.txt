@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = לחצו על כל מקש, אחד אחד
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = כשנייה כל אחד, ואז שחררו; על מקש ההפעלה או המקש האמצעי לחצו קצרות, אל תחזיקו · נותרו {0} שנ׳
+DOWNLOAD MODE: NOT YET
+= מצב הורדה: עוד לא
+DOWNLOAD MODE: YES
+= מצב הורדה: כן
+the player is running its own firmware
+= הנגן מריץ את הקושחה שלו
+it started normally again: try the next key
+= הוא עלה שוב כרגיל: נסו את המקש הבא
+unplugged: waiting for it to come back
+= מנותק: ממתין שיחזור
+let go of the key: triage starts
+= שחררו את המקש: ה-triage מתחיל
+Triage reads the most in download mode. To get there:
+= ה-triage קורא הכי הרבה במצב הורדה. כדי להגיע לשם:
+1. Unplug the player and switch it off.
+= 1. נתקו את הנגן וכבו אותו.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. החזיקו מקש אחד וחברו שוב את הכבל. המשיכו להחזיק כ-3 שניות, ואז שחררו.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. במצב הורדה המסך נשאר כהה, ו-rockslop מראה את זה כאן. אם המסך נדלק, נתקו אותו ונסו את המקש הבא.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= נסו קודם למטה (VOL בגלגל), אחר כך שמאלה (הקודם), אחר כך ימינה (הבא), ואז את השאר.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= נסו קודם M, אחר כך Power + Vol-, אחר כך Vol-, ואז את השאר.
+Try the on/off key first, then the others.
+= נסו קודם את מקש ההפעלה/כיבוי, ואז את השאר.
+TRIAGE IT AS IT IS
+= TRIAGE כמו שהוא
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = צרפו קובץ זה לבעיה החדשה, עם תמונות של החזית, הגב וכל צד. rockslop פתח את הבעיה בדפדפן.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = צרפו קובץ זה לבעיה חדשה, עם תמונות של החזית, הגב וכל צד: פתיחת הבעיה פותחת אחת.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= הקובץ מכיל עותק של הקושחה של הנגן ושל ההגדרות שלו, כולל כתובת ה-Bluetooth שלו. מעדיפים לא לפרסם זאת בפומבי? שלחו אותו בדוא״ל אל {0}, עם מספר הדיווח בנושא.
 sold as {0}
 = נמכר כ-{0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = לא יודעים איזה יש לכם?
 a few questions about how it looks
 = כמה שאלות על המראה שלו
+NOT ON THE LIST?
+= לא ברשימה?
+rockslop reads it for a bug report, and writes nothing
+= rockslop קורא אותו לדיווח באג, ולא כותב דבר
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = החזיקו POWER + VOL-
 HOLD VOL-

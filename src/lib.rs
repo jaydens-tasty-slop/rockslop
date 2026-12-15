@@ -15,6 +15,12 @@ pub const ISSUES: &str = "https://github.com/jaydens-tasty-slop/rockbox/issues";
 /// carries so much: a longer `body` is cut at a line, with a note to paste
 /// the rest (the caller puts it on the clipboard).
 pub fn issue_url(title: &str, body: &str) -> String {
+    issue_form_url(None, "body", title, body)
+}
+
+/// The same, for an issue form (`template`, a file in the repository's
+/// .github/ISSUE_TEMPLATE): `body` goes in its `field`, by the field's id.
+pub fn issue_form_url(template: Option<&str>, field: &str, title: &str, body: &str) -> String {
     const ROOM: usize = 6000;
     fn enc(s: &str) -> String {
         s.bytes()
@@ -33,7 +39,11 @@ pub fn issue_url(title: &str, body: &str) -> String {
         text += line;
         text.push('\n');
     }
-    let mut url = format!("{ISSUES}/new?body={}", enc(&text));
+    let mut url = format!("{ISSUES}/new?");
+    if let Some(t) = template {
+        url += &format!("template={}&", enc(t));
+    }
+    url += &format!("{}={}", enc(field), enc(&text));
     if !title.is_empty() {
         url += &format!("&title={}", enc(title));
     }
@@ -58,5 +68,8 @@ mod tests {
         let long: String = (0..2000).map(|i| format!("log line {i}\n")).collect();
         let u = super::issue_url("", &long);
         assert!(u.len() < 7000 && u.contains("clipboard") && !u.contains("title="));
+        // an issue form takes its text in a field of its own
+        let u = super::issue_form_url(Some("new-player.yml"), "rockslop", "New player: SL6801", "a\n");
+        assert!(u.ends_with("/issues/new?template=new-player.yml&rockslop=a%0A&title=New%20player%3A%20SL6801"), "{u}");
     }
 }

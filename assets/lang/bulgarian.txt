@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = НАТИСНЕТЕ ВСЕКИ БУТОН, ЕДИН ПО ЕДИН
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = около секунда всеки, после пуснете; натиснете кратко бутона за захранване или средния, не го задържайте · остават {0} с
+DOWNLOAD MODE: NOT YET
+= РЕЖИМ ИЗТЕГЛЯНЕ: ОЩЕ НЕ
+DOWNLOAD MODE: YES
+= РЕЖИМ ИЗТЕГЛЯНЕ: ДА
+the player is running its own firmware
+= плеърът работи със собствения си фърмуер
+it started normally again: try the next key
+= пак тръгна нормално: опитай следващия бутон
+unplugged: waiting for it to come back
+= изключен от USB: чакам да се върне
+let go of the key: triage starts
+= пусни бутона: диагностиката започва
+Triage reads the most in download mode. To get there:
+= Диагностиката чете най-много в режим на изтегляне. Как да стигнеш дотам:
+1. Unplug the player and switch it off.
+= 1. Извади кабела на плеъра и го изключи.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Задръж един бутон и включи кабела отново. Дръж около 3 секунди, после пусни.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. В режим на изтегляне екранът остава тъмен и rockslop го показва тук. Ако екранът светне, извади кабела и опитай следващия бутон.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Първо опитай „надолу“ (VOL на колелото), после „наляво“ (предишен), после „надясно“ (следващ), после останалите.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Първо опитай M, после Power + Vol-, после Vol-, после останалите.
+Try the on/off key first, then the others.
+= Първо опитай бутона вкл./изкл., после останалите.
+TRIAGE IT AS IT IS
+= ДИАГНОСТИКА КАКТО Е
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Прикачи този файл към новия issue, със снимки на предната част, гърба и всеки ръб. rockslop отвори issue в браузъра ти.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Прикачи този файл към нов issue, със снимки на предната част, гърба и всеки ръб: ОТВОРИ ISSUE започва един.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Файлът съдържа копие на фърмуера на плейъра и настройките му, включително Bluetooth адреса му. Не искате да го публикувате? Изпратете го по имейл на {0}, с номера на проблема в темата.
 sold as {0}
 = продава се като {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = НЕ ЗНАЕШ КОЙ ИМАШ?
 a few questions about how it looks
 = няколко въпроса за външния му вид
+NOT ON THE LIST?
+= НЕ Е В СПИСЪКА?
+rockslop reads it for a bug report, and writes nothing
+= rockslop го чете за доклад за грешка и не записва нищо
+TRIAGE
+= ДИАГНОСТИКА
 HOLD POWER + VOL-
 = ДРЪЖ POWER + VOL-
 HOLD VOL-

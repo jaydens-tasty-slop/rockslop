@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = APPUYEZ SUR CHAQUE TOUCHE, UNE À LA FOIS
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = environ une seconde chacune, puis relâchez ; touchez brièvement la touche marche ou centrale, sans la maintenir · encore {0} s
+DOWNLOAD MODE: NOT YET
+= MODE TÉLÉCHARG. : PAS ENCORE
+DOWNLOAD MODE: YES
+= MODE TÉLÉCHARG. : OUI
+the player is running its own firmware
+= le lecteur tourne sur son propre firmware
+it started normally again: try the next key
+= il a redémarré normalement : essayez la touche suivante
+unplugged: waiting for it to come back
+= débranché : en attente de son retour
+let go of the key: triage starts
+= relâchez la touche : le triage commence
+Triage reads the most in download mode. To get there:
+= Le triage lit le plus en mode téléchargement. Pour y arriver :
+1. Unplug the player and switch it off.
+= 1. Débranchez le lecteur et éteignez-le.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Maintenez une touche et rebranchez le câble. Continuez environ 3 secondes, puis relâchez.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. En mode téléchargement l'écran reste noir, et rockslop l'affiche ici. Si l'écran s'allume, débranchez-le et essayez la touche suivante.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Essayez d'abord Bas (VOL sur une molette), puis Gauche (précédent), puis Droite (suivant), puis les autres.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Essayez d'abord M, puis Power + Vol-, puis Vol-, puis les autres.
+Try the on/off key first, then the others.
+= Essayez d'abord la touche marche/arrêt, puis les autres.
+TRIAGE IT AS IT IS
+= TRIAGE EN L'ÉTAT
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Joignez ce fichier au nouveau ticket, avec des photos de la face, du dos et de chaque tranche. rockslop a ouvert le ticket dans votre navigateur.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Joignez ce fichier à un nouveau ticket, avec des photos de la face, du dos et de chaque tranche : OUVRIR LE TICKET en crée un.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Le fichier contient une copie du micrologiciel du lecteur et de ses réglages, dont son adresse Bluetooth. Vous préférez ne pas le publier ? Envoyez-le plutôt par e-mail à {0}, avec le numéro du ticket dans l'objet.
 sold as {0}
 = vendu sous le nom {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = VOUS NE SAVEZ PAS LEQUEL VOUS AVEZ ?
 a few questions about how it looks
 = quelques questions sur son aspect
+NOT ON THE LIST?
+= PAS DANS LA LISTE ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop le lit pour un rapport de bug, et n'écrit rien
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = MAINTENIR POWER + VOL-
 HOLD VOL-

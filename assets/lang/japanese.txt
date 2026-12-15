@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = キーを一つずつ押して
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = 各キー約1秒押して離す。電源キーや中央キーは軽く押すだけで、長押ししない · 残り {0} 秒
+DOWNLOAD MODE: NOT YET
+= ダウンロード モード：まだ
+DOWNLOAD MODE: YES
+= ダウンロード モード：はい
+the player is running its own firmware
+= プレーヤーは自分のファームウェアで動作中
+it started normally again: try the next key
+= また普通に起動しました：次のキーを試して
+unplugged: waiting for it to come back
+= 未接続：再接続を待っています
+let go of the key: triage starts
+= キーを離して：トリアージ開始
+Triage reads the most in download mode. To get there:
+= トリアージはダウンロード モードで最も多く読めます。入り方：
+1. Unplug the player and switch it off.
+= 1. プレーヤーを抜いて電源を切る。
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. キーを一つ押したままケーブルを挿し直す。約3秒押し続けてから離す。
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. ダウンロード モードでは画面は暗いままで、rockslop がここに表示します。画面が点いたら、抜いて次のキーを試す。
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= まず下（ホイールでは VOL）、次に左（前へ）、次に右（次へ）、その後ほかのキーを試す。
+Try M first, then Power + Vol-, then Vol-, then the others.
+= まず M、次に Power + Vol-、次に Vol-、その後ほかのキーを試す。
+Try the on/off key first, then the others.
+= まずオン/オフキー、その後ほかのキーを試す。
+TRIAGE IT AS IT IS
+= このままトリアージ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください。rockslop がブラウザーで issue を開きました。
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください：ISSUE を開くで作成できます。
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= このファイルにはプレーヤーのファームウェアと設定のコピーが含まれ、Bluetooth アドレスも入っています。公開したくない場合は、代わりに {0} へメールで送ってください。件名に Issue の番号を入れてください。
 sold as {0}
 = {0} として販売
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = どれかわからない？
 a few questions about how it looks
 = 見た目についていくつか質問
+NOT ON THE LIST?
+= リストにない？
+rockslop reads it for a bug report, and writes nothing
+= rockslop がバグ報告用に読み取り、何も書き込みません
+TRIAGE
+= トリアージ
 HOLD POWER + VOL-
 = POWER + VOL- を押し続ける
 HOLD VOL-

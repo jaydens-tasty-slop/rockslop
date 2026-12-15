@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = TRYCK PÅ VARJE KNAPP, EN I TAGET
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = ungefär en sekund var, släpp sedan; tryck bara kort på ström- eller mittknappen, håll den inte · {0} s kvar
+DOWNLOAD MODE: NOT YET
+= NEDLADDNINGSLÄGE: INTE ÄN
+DOWNLOAD MODE: YES
+= NEDLADDNINGSLÄGE: JA
+the player is running its own firmware
+= spelaren kör sin egen firmware
+it started normally again: try the next key
+= den startade normalt igen: prova nästa knapp
+unplugged: waiting for it to come back
+= urkopplad: väntar på att den kommer tillbaka
+let go of the key: triage starts
+= släpp knappen: triage startar
+Triage reads the most in download mode. To get there:
+= Triage läser mest i nedladdningsläge. Så kommer du dit:
+1. Unplug the player and switch it off.
+= 1. Koppla ur spelaren och stäng av den.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Håll en knapp och sätt i kabeln igen. Håll kvar i ungefär 3 sekunder och släpp sedan.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. I nedladdningsläge förblir skärmen mörk, och rockslop visar det här. Om skärmen tänds, koppla ur den och prova nästa knapp.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Prova först Ned (VOL på ett hjul), sedan Vänster (föregående), sedan Höger (nästa), sedan de andra.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Prova först M, sedan Power + Vol-, sedan Vol-, sedan de andra.
+Try the on/off key first, then the others.
+= Prova först på/av-knappen, sedan de andra.
+TRIAGE IT AS IT IS
+= TRIAGE SOM DEN ÄR
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Bifoga filen till det nya ärendet, med bilder på fram, baksida och alla kanter. rockslop öppnade ärendet i din webbläsare.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Bifoga filen till ett nytt ärende, med bilder på fram, baksida och alla kanter: ÖPPNA ÄRENDET startar ett.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Filen innehåller en kopia av spelarens firmware och dess inställningar, även dess Bluetooth-adress. Vill du hellre inte lägga ut det offentligt? Mejla den till {0} i stället, med ärendets nummer i ämnesraden.
 sold as {0}
 = säljs som {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = VET DU INTE VILKEN DU HAR?
 a few questions about how it looks
 = några frågor om hur den ser ut
+NOT ON THE LIST?
+= INTE MED I LISTAN?
+rockslop reads it for a bug report, and writes nothing
+= rockslop läser den för en felrapport och skriver inget
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = HÅLL POWER + VOL-
 HOLD VOL-

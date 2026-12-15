@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = DRUK ELKE TOETS IN, ÉÉN VOOR ÉÉN
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = elk ongeveer een seconde, dan loslaten; tik de aan/uit- of middelste toets alleen aan, niet vasthouden · nog {0} s
+DOWNLOAD MODE: NOT YET
+= DOWNLOADMODUS: NOG NIET
+DOWNLOAD MODE: YES
+= DOWNLOADMODUS: JA
+the player is running its own firmware
+= de speler draait zijn eigen firmware
+it started normally again: try the next key
+= hij startte terug normaal op: probeer de volgende toets
+unplugged: waiting for it to come back
+= uitgestoken: wachten tot hij terug is
+let go of the key: triage starts
+= laat de toets los: triage begint
+Triage reads the most in download mode. To get there:
+= Triage leest het meest in downloadmodus. Zo geraak je daar:
+1. Unplug the player and switch it off.
+= 1. Steek de speler uit en zet hem af.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Houd één toets ingedrukt en steek de kabel terug in. Houd ongeveer 3 seconden vast en laat dan los.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. In downloadmodus blijft het scherm donker, en rockslop toont het hier. Licht het scherm op, steek hem dan uit en probeer de volgende toets.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Probeer eerst Omlaag (VOL op een wiel), dan Links (vorige), dan Rechts (volgende), dan de rest.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Probeer eerst M, dan Power + Vol-, dan Vol-, dan de rest.
+Try the on/off key first, then the others.
+= Probeer eerst de aan/uit-toets, dan de rest.
+TRIAGE IT AS IT IS
+= TRIAGE ZOALS HIJ IS
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Voeg dit bestand toe aan het nieuwe issue, met foto's van de voorkant, de achterkant en elke rand. rockslop opende het issue in je browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Voeg dit bestand toe aan een nieuw issue, met foto's van de voorkant, de achterkant en elke rand: ISSUE OPENEN start er een.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Het bestand bevat een kopie van de firmware van de speler en zijn instellingen, ook zijn Bluetooth-adres. Liever niet openbaar plaatsen? Mail het dan naar {0}, met het nummer van de issue in het onderwerp.
 sold as {0}
 = verkocht als {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = WEET JE NIET WELKE JE HEBT?
 a few questions about how it looks
 = een paar vragen over hoe hij eruitziet
+NOT ON THE LIST?
+= NIET IN DE LIJST?
+rockslop reads it for a bug report, and writes nothing
+= rockslop leest hem uit voor een bugmelding, en schrijft niets
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = HOUD POWER + VOL- IN
 HOLD VOL-

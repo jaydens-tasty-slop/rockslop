@@ -3508,13 +3508,15 @@ impl App {
             }
             y += 8.0;
         }
-        // don't know which? the quiz: below the list, bright but smaller
+        // don't know which? the quiz; not on the list, or it won't work?
+        // triage. Below the list, bright but smaller
         let qa = window(st, 0.8, 0.6);
-        let qr = Rect::new(list.x, y + 6.0, list.w, 82.0);
+        let qr = Rect::new(list.x, y + 6.0, list.w, 142.0);
         let pulse = 0.75 + 0.25 * (t * 2.2).sin();
         ui::panel(qr, pal::alpha(pal::MAGENTA, pulse), qa);
         let label = tr("FIND OUT");
-        let bw = ui::button_width(&self.g, label, 40.0).clamp(120.0, qr.w * 0.4);
+        let triage = tr("TRIAGE");
+        let bw = ui::button_width(&self.g, label, 40.0).max(ui::button_width(&self.g, triage, 40.0)).clamp(120.0, qr.w * 0.4);
         let tw = qr.w - bw - 44.0;
         let ask = tr("DON'T KNOW WHICH ONE YOU HAVE?");
         let lines = ui::wrap(&self.g, Face::Semi, ask, 13.0, tw);
@@ -3526,6 +3528,17 @@ impl App {
         text::draw_fit(&self.g, Face::Mono, tr("a few questions about how it looks"), vec2(qr.x + 18.0, ly + 4.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.7), qa), Align::Left, tw);
         if ui::button(&mut self.ui, &self.g, Rect::new(qr.x + qr.w - bw - 16.0, qr.y + 21.0, bw, 40.0), label, Tone::Bright, qa, true) {
             self.open_quiz();
+            return;
+        }
+        let ry = qr.y + 80.0;
+        draw_line(qr.x + 18.0, ry - 4.0, qr.x + qr.w - 18.0, ry - 4.0, 1.0, pal::alpha(pal::MAGENTA, 0.35 * qa));
+        text::draw_fit(&self.g, Face::Semi, tr("NOT ON THE LIST?"), vec2(qr.x + 18.0, ry + 20.0), 13.0, pal::alpha(pal::WHITE, qa), Align::Left, tw);
+        let why = ui::wrap(&self.g, Face::Mono, tr("rockslop reads it for a bug report, and writes nothing"), 11.0, tw);
+        for (k, l) in why.iter().take(2).enumerate() {
+            text::draw(&self.g, Face::Mono, l, vec2(qr.x + 18.0, ry + 38.0 + k as f32 * 13.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.7), qa), Align::Left);
+        }
+        if ui::button(&mut self.ui, &self.g, Rect::new(qr.x + qr.w - bw - 16.0, ry + 6.0, bw, 40.0), triage, Tone::Bright, qa, true) {
+            self.open_triage();
             return;
         }
         // the model in focus: what to check it against, and its photos

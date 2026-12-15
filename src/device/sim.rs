@@ -229,6 +229,20 @@ fn strangers() -> Vec<usb::Plugged> {
     ]
 }
 
+/// A player that turned up in its own firmware, `el` s into the watch,
+/// as the user walks it to download mode: unplugged, back in its own
+/// firmware (the wrong key), unplugged, then in download mode.
+fn key_hunt(p: usb::Plugged, el: f64) -> Option<usb::Plugged> {
+    let crate::triage::Class::Known { family, rom: false } = crate::triage::Class::of(&p) else { return Some(p) };
+    match el {
+        e if e < 8.0 => Some(p),
+        e if e < 10.0 => None,
+        e if e < 14.0 => Some(p),
+        e if e < 16.0 => None,
+        _ => Some(usb::Plugged { at: p.at, ..crate::triage::in_download_mode(family.kind()) }),
+    }
+}
+
 impl Backend for Sim {
     fn scan(&mut self, ev: &Sink) -> Vec<Seen> {
         if let Some((since, last)) = &self.survey {
@@ -239,7 +253,8 @@ impl Backend for Sim {
                 usb::Plugged { at: (1, 4), vid: 0x8087, pid: 0x0026, ..Default::default() },
             ];
             if self.now() - since > 3.0 && !self.found.is_empty() {
-                bus.push(self.found[(self.surveys - 1) % self.found.len()].clone());
+                let p = self.found[(self.surveys - 1) % self.found.len()].clone();
+                bus.extend(key_hunt(p, self.now() - since));
             }
             if &bus != last {
                 ev.send(Event::Bus(bus.clone()));

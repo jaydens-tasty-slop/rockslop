@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PAINA JOKAISTA NÄPPÄINTÄ, YKSI KERRALLAAN
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = noin sekunti kutakin, sitten irti; napauta virta- tai keskinäppäintä, älä pidä pohjassa · {0} s jäljellä
+DOWNLOAD MODE: NOT YET
+= LATAUSTILA: EI VIELÄ
+DOWNLOAD MODE: YES
+= LATAUSTILA: KYLLÄ
+the player is running its own firmware
+= soittimessa on käynnissä sen oma firmware
+it started normally again: try the next key
+= se käynnistyi taas normaalisti: kokeile seuraavaa näppäintä
+unplugged: waiting for it to come back
+= irrotettu: odotetaan sen paluuta
+let go of the key: triage starts
+= päästä näppäin irti: triage alkaa
+Triage reads the most in download mode. To get there:
+= Triage lukee eniten lataustilassa. Sinne pääset näin:
+1. Unplug the player and switch it off.
+= 1. Irrota soitin ja sammuta se.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Pidä yhtä näppäintä painettuna ja kytke kaapeli takaisin. Pidä noin 3 sekuntia ja päästä sitten irti.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Lataustilassa näyttö pysyy pimeänä, ja rockslop näyttää sen tässä. Jos näyttö syttyy, irrota se ja kokeile seuraavaa näppäintä.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Kokeile ensin Alas (VOL pyörässä), sitten Vasen (edellinen), sitten Oikea (seuraava), sitten muita.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Kokeile ensin M, sitten Power + Vol-, sitten Vol-, sitten muita.
+Try the on/off key first, then the others.
+= Kokeile ensin on/off-näppäintä, sitten muita.
+TRIAGE IT AS IT IS
+= TRIAGE SELLAISENAAN
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta. rockslop avasi issuen selaimessasi.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta: AVAA ISSUE aloittaa sen.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Tiedosto sisältää kopion soittimen laiteohjelmistosta ja asetuksista, myös sen Bluetooth-osoitteen. Etkö halua julkaista sitä? Lähetä se sähköpostilla osoitteeseen {0}, aiheeseen ilmoituksen numero.
 sold as {0}
 = myydään nimellä {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = EI TIEDÄ, MIKÄ SINULLA ON?
 a few questions about how it looks
 = muutama kysymys ulkonäöstä
+NOT ON THE LIST?
+= EI LISTALLA?
+rockslop reads it for a bug report, and writes nothing
+= rockslop lukee sen virheraporttia varten eikä kirjoita mitään
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = PIDÄ POWER + VOL-
 HOLD VOL-

@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = НАЖМИТЕ КАЖДУЮ КНОПКУ ПО ОЧЕРЕДИ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = примерно на секунду каждую, затем отпустите; кнопку питания или центральную только коротко нажмите, не удерживайте · осталось {0} с
+DOWNLOAD MODE: NOT YET
+= РЕЖИМ ЗАГРУЗКИ: ЕЩЁ НЕТ
+DOWNLOAD MODE: YES
+= РЕЖИМ ЗАГРУЗКИ: ДА
+the player is running its own firmware
+= плеер работает на своей прошивке
+it started normally again: try the next key
+= он снова запустился как обычно: попробуй следующую кнопку
+unplugged: waiting for it to come back
+= отключён: ждём, пока он вернётся
+let go of the key: triage starts
+= отпусти кнопку: диагностика начинается
+Triage reads the most in download mode. To get there:
+= Больше всего диагностика читает в режиме загрузки. Как туда попасть:
+1. Unplug the player and switch it off.
+= 1. Отключи плеер от USB и выключи его.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Зажми одну кнопку и снова подключи кабель. Держи около 3 секунд, потом отпусти.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. В режиме загрузки экран остаётся тёмным, и rockslop показывает это здесь. Если экран загорелся, отключи плеер и попробуй следующую кнопку.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Сначала попробуй «вниз» (VOL на колесе), потом «влево» (назад), потом «вправо» (вперёд), потом остальные.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Сначала попробуй M, потом Power + Vol-, потом Vol-, потом остальные.
+Try the on/off key first, then the others.
+= Сначала попробуй кнопку вкл/выкл, потом остальные.
+TRIAGE IT AS IT IS
+= ДИАГНОСТИКА КАК ЕСТЬ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Приложи этот файл к новому обращению, с фото лицевой стороны, задней и каждой грани. rockslop открыл обращение в браузере.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Приложи этот файл к новому обращению, с фото лицевой стороны, задней и каждой грани: ОТКРЫТЬ ОБРАЩЕНИЕ создаёт его.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= В файле копия прошивки плеера и его настроек, включая его адрес Bluetooth. Не хотите публиковать это открыто? Отправьте его письмом на {0}, указав номер обращения в теме.
 sold as {0}
 = продаётся как {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = НЕ ЗНАЕШЬ, КАКОЙ У ТЕБЯ?
 a few questions about how it looks
 = несколько вопросов о внешнем виде
+NOT ON THE LIST?
+= НЕТ В СПИСКЕ?
+rockslop reads it for a bug report, and writes nothing
+= rockslop читает его для отчёта об ошибке и ничего не пишет
+TRIAGE
+= ДИАГНОСТИКА
 HOLD POWER + VOL-
 = ДЕРЖИ POWER + VOL-
 HOLD VOL-

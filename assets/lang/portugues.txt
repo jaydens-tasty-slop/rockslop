@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PRIMA CADA TECLA, UMA DE CADA VEZ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = cerca de um segundo cada, depois largue; prima brevemente a tecla de energia ou a central, não a mantenha · faltam {0} s
+DOWNLOAD MODE: NOT YET
+= MODO DOWNLOAD: AINDA NÃO
+DOWNLOAD MODE: YES
+= MODO DOWNLOAD: SIM
+the player is running its own firmware
+= o leitor está a correr o seu próprio firmware
+it started normally again: try the next key
+= arrancou normalmente outra vez: tente a tecla seguinte
+unplugged: waiting for it to come back
+= desligado: à espera que volte
+let go of the key: triage starts
+= solte a tecla: a triagem começa
+Triage reads the most in download mode. To get there:
+= A triagem lê mais no modo download. Para lá chegar:
+1. Unplug the player and switch it off.
+= 1. Retire o cabo do leitor e desligue-o.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Mantenha premida uma tecla e volte a ligar o cabo. Continue a premir cerca de 3 segundos e depois solte.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. No modo download o ecrã fica escuro, e o rockslop mostra-o aqui. Se o ecrã acender, retire o cabo e tente a tecla seguinte.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Tente primeiro Baixo (VOL numa roda), depois Esquerda (anterior), depois Direita (seguinte), depois as outras.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Tente primeiro M, depois Power + Vol-, depois Vol-, depois as outras.
+Try the on/off key first, then the others.
+= Tente primeiro a tecla liga/desliga, depois as outras.
+TRIAGE IT AS IT IS
+= TRIAGEM TAL COMO ESTÁ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Anexe este ficheiro à nova issue, com fotos da frente, de trás e de cada aresta. O rockslop abriu a issue no seu navegador.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Anexe este ficheiro a uma nova issue, com fotos da frente, de trás e de cada aresta: ABRIR A ISSUE inicia uma.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= O ficheiro contém uma cópia do firmware do leitor e das definições dele, incluindo o endereço Bluetooth. Prefere não publicar isso? Envie-o por e-mail para {0}, com o número do problema no assunto.
 sold as {0}
 = vendido como {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NÃO SABE QUAL TEM?
 a few questions about how it looks
 = algumas perguntas sobre a aparência
+NOT ON THE LIST?
+= NÃO ESTÁ NA LISTA?
+rockslop reads it for a bug report, and writes nothing
+= o rockslop lê-o para um relatório de bug, e não grava nada
+TRIAGE
+= TRIAGEM
 HOLD POWER + VOL-
 = SEGURE POWER + VOL-
 HOLD VOL-

@@ -172,6 +172,13 @@ power button about 7 seconds restarts the player.
 
 The GUI shows these steps on screen. The CLI prints them.
 
+A player that isn't listed, or doesn't work: press **TRIAGE** on the first
+screen and plug it in. If it's a chip rockslop knows, in its own firmware,
+the screen walks you to download mode key by key, and says DOWNLOAD MODE:
+YES once it's there (the screen stays dark); triage then starts by itself,
+reads the player without writing anything, and saves an archive for a bug
+report.
+
 ## Using it
 
 ```
@@ -194,7 +201,8 @@ rockslop-cli flash PLAYER IMAGE --effing-send-it  # write any whole-flash image:
 rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted
 rockslop-cli quiz                # which player is mine? a few questions about how it looks
-rockslop-cli triage              # a player rockslop doesn't know: read it (writing nothing) for a bug report
+rockslop-cli triage [--as-is]    # a player rockslop doesn't know: read it (writing nothing) for a bug report;
+                                 # a known chip in its own firmware: walks you to download mode first (--as-is: don't)
     --yes  (don't ask)  --wait SECS  (default 300)  --demo
     --no-backsies  (sign the first flash's waiver without typing it)
 ```

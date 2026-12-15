@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PREMI OGNI TASTO, UNO ALLA VOLTA
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = circa un secondo ciascuno, poi rilascia; premi brevemente il tasto di accensione o quello centrale, senza tenerlo premuto · ancora {0} s
+DOWNLOAD MODE: NOT YET
+= MODO DOWNLOAD: NON ANCORA
+DOWNLOAD MODE: YES
+= MODO DOWNLOAD: SÌ
+the player is running its own firmware
+= il lettore sta eseguendo il suo firmware
+it started normally again: try the next key
+= si è riavviato normalmente: prova il tasto successivo
+unplugged: waiting for it to come back
+= scollegato: in attesa che torni
+let go of the key: triage starts
+= rilascia il tasto: il triage inizia
+Triage reads the most in download mode. To get there:
+= Il triage legge di più in modo download. Per arrivarci:
+1. Unplug the player and switch it off.
+= 1. Scollega il lettore e spegnilo.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Tieni premuto un tasto e ricollega il cavo. Continua per circa 3 secondi, poi rilascia.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. In modo download lo schermo resta scuro, e rockslop lo mostra qui. Se lo schermo si accende, scollegalo e prova il tasto successivo.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Prova prima Giù (VOL su una rotella), poi Sinistra (precedente), poi Destra (successivo), poi gli altri.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Prova prima M, poi Power + Vol-, poi Vol-, poi gli altri.
+Try the on/off key first, then the others.
+= Prova prima il tasto on/off, poi gli altri.
+TRIAGE IT AS IT IS
+= TRIAGE COSÌ COM'È
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Allega questo file alla nuova issue, con foto di fronte, retro e ogni bordo. rockslop ha aperto la issue nel browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Allega questo file a una nuova issue, con foto di fronte, retro e ogni bordo: APRI LA ISSUE ne avvia una.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Il file contiene una copia del firmware del lettore e delle sue impostazioni, compreso il suo indirizzo Bluetooth. Preferisci non pubblicarlo? Invialo invece per email a {0}, con il numero della segnalazione nell'oggetto.
 sold as {0}
 = venduto come {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NON SAI QUAL HAI?
 a few questions about how it looks
 = poche domande sul suo aspetto
+NOT ON THE LIST?
+= NON È NELLA LISTA?
+rockslop reads it for a bug report, and writes nothing
+= rockslop lo legge per una segnalazione di bug, e non scrive nulla
+TRIAGE
+= TRIAGE
 HOLD POWER + VOL-
 = TIENI POWER + VOL-
 HOLD VOL-

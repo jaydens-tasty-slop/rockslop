@@ -25,7 +25,11 @@
 //!   rockslop-cli triage                        a player rockslop doesn't know:
 //!                                              wait for it on USB, read what
 //!                                              can be read (writing nothing),
-//!                                              and save it for a bug report
+//!                                              and save it for a bug report.
+//!                                              A known chip in its own
+//!                                              firmware: it walks you to
+//!                                              download mode first, unless
+//!                                              --as-is
 //!
 //! PLAYER is yp3, ts17, ts28, yp4, m7 or d30; a model's name (yp3-s,
 //! yp3-a) works too. The YP4, M7 and D30 can't report their battery in
@@ -66,7 +70,8 @@ use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyS
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
-use rockslop::triage::{self, Class};
+use rockslop::device::usb::Plugged;
+use rockslop::triage::{self, Class, Family};
 use std::io::{IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -84,6 +89,8 @@ struct Opts {
     send_it: bool,
     /// a touch player's build, if named (else the one picked last time)
     flavour: Option<Flavour>,
+    /// triage a known chip in its own firmware without download mode
+    as_is: bool,
 }
 
 fn usage() -> ExitCode {
@@ -92,7 +99,7 @@ fn usage() -> ExitCode {
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
          restore PLAYER [IMAGE] | backups [PLAYER] | card | quiz | triage\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --version\n\
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --version\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
         rockslop::ISSUES
@@ -124,7 +131,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -138,6 +145,10 @@ fn main() -> ExitCode {
             }
             "--no-backsies" => {
                 o.no_backsies = true;
+                args.remove(i);
+            }
+            "--as-is" => {
+                o.as_is = true;
                 args.remove(i);
             }
             "--any-board" => {
@@ -340,7 +351,11 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
         }
         std::thread::sleep(Duration::from_millis(100));
     }
-    let p = found.unwrap();
+    let mut p = found.unwrap();
+    if let (Class::Known { family, rom: false }, false) = (Class::of(&p), o.as_is) {
+        println!("found    {}  ({}, in its own firmware)", p.describe(), family.chip());
+        p = download_mode(&mut h, o, base.unwrap_or_default(), p, family, t0)?;
+    }
     let class = Class::of(&p);
     println!("found    {}", p.describe());
     println!("what     {}", class.label(&p));
@@ -361,6 +376,50 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     confirm(o, "Triage it (it only reads)")?;
     h.send(Cmd::Triage { usb: p, answers });
     run(&mut h, true, None)
+}
+
+/// Walk the user to a `family` player's download mode, watching the bus
+/// from `base` for it to come back there: the player in download mode.
+fn download_mode(h: &mut Hub, o: &Opts, mut base: Vec<Plugged>, mut p: Plugged, family: Family, t0: Instant) -> Result<Plugged, String> {
+    let keys = match family {
+        Family::Sl6801 => "Down first (VOL on a wheel), then Left (previous), then Right (next), then the others",
+        Family::Sl6806 => "M first, then Power + Vol-, then Vol-, then the others",
+        Family::Lark => "the on/off key first, then the others",
+    };
+    println!("Triage reads the most in download mode. To get there:");
+    println!("  1. Unplug the player and switch it off.");
+    println!("  2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.");
+    println!("  3. In download mode the screen stays dark, and this says so. If the screen lights up, unplug it and try the next key.");
+    println!("  Try {keys}.");
+    println!("(Can't get there? rockslop-cli triage --as-is saves what USB tells.)");
+    let mut gone = false;
+    loop {
+        for e in h.poll() {
+            let Event::Bus(all) = e else { continue };
+            if !gone && !all.iter().any(|q| triage::same(q, &p)) {
+                gone = true;
+                // what was there at the start and still is: anything else
+                // is the player back
+                base.retain(|b| all.iter().any(|q| triage::same(b, q)));
+                println!("download mode: not yet (unplugged: waiting for it to come back)");
+            }
+            if !gone {
+                continue;
+            }
+            if let Some(q) = triage::pick_family(&base, &all, family) {
+                if Class::of(q).readable().is_some() {
+                    println!("download mode: YES. Let go of the key.");
+                    return Ok(q.clone());
+                }
+                println!("download mode: not yet (it started normally again: try the next key)");
+                (p, gone) = (q.clone(), false);
+            }
+        }
+        if t0.elapsed() > o.wait {
+            return Err(err!(E810, "the player didn't come up in download mode in {} s (rockslop-cli triage --as-is saves what USB tells)", o.wait.as_secs()));
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
 }
 
 fn hub(o: &Opts) -> Hub {
@@ -966,7 +1025,8 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 Event::Triaged(r) => {
                     bar.done();
                     println!("archive  {}", r.path.display());
-                    println!("Attach it to a new issue, with photos of the front, the back and every edge:");
+                    println!("Open this link: it fills in a new-player issue. Attach the file there, with photos of the front, the back and every edge.");
+                    println!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL);
                     println!("  {}", r.url());
                     return Ok(());
                 }

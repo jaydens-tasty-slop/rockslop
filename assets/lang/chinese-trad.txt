@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = 逐一按下每個按鍵
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = 每個約一秒，然後放開；電源鍵或中心鍵輕按即可，不要長按 · 剩餘 {0} 秒
+DOWNLOAD MODE: NOT YET
+= 下載模式：尚未
+DOWNLOAD MODE: YES
+= 下載模式：是
+the player is running its own firmware
+= 播放器正在執行自己的韌體
+it started normally again: try the next key
+= 它又正常啟動了：試試下一個鍵
+unplugged: waiting for it to come back
+= 已拔下：等它重新接上
+let go of the key: triage starts
+= 放開按鍵：診斷開始
+Triage reads the most in download mode. To get there:
+= 診斷在下載模式下讀得最多。進入方法：
+1. Unplug the player and switch it off.
+= 1. 拔下播放器並關機。
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. 按住一個鍵，重新插上傳輸線。繼續按住約 3 秒，然後放開。
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. 在下載模式下螢幕保持黑屏，rockslop 會在這裡顯示。如果螢幕亮了，拔下它，試下一個鍵。
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= 先試下鍵（滾輪上的 VOL），再試左鍵（上一首），再試右鍵（下一首），然後試其他鍵。
+Try M first, then Power + Vol-, then Vol-, then the others.
+= 先試 M，再試 Power + Vol-，再試 Vol-，然後試其他鍵。
+Try the on/off key first, then the others.
+= 先試開/關鍵，然後試其他鍵。
+TRIAGE IT AS IT IS
+= 按現狀診斷
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = 把這個檔案附到新 issue，並附上正面、背面和每個邊緣的照片。rockslop 已在你的瀏覽器中開啟該 issue。
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = 把這個檔案附到新 issue，並附上正面、背面和每個邊緣的照片：點「開啟 ISSUE」即可新建。
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= 該檔案包含播放器韌體及其設定的副本，其中有它的藍牙位址。不想公開發布？請改為寄信到 {0}，並在主旨中註明問題編號。
 sold as {0}
 = 銷售名稱：{0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = 不知道你的是哪個？
 a few questions about how it looks
 = 幾個關於外觀的問題
+NOT ON THE LIST?
+= 不在清單上？
+rockslop reads it for a bug report, and writes nothing
+= rockslop 讀取它用於錯誤回報，不寫入任何內容
+TRIAGE
+= 診斷
 HOLD POWER + VOL-
 = 按住 POWER + VOL-
 HOLD VOL-

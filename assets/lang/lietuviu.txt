@@ -819,10 +819,40 @@ PRESS EACH KEY, ONE AT A TIME
 = PASPAUSKITE KIEKVIENĄ KLAVIŠĄ PO VIENĄ
 about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 = kiekvieną maždaug sekundę, tada atleiskite; maitinimo ar vidurinį klavišą tik trumpai spustelėkite, nelaikykite · liko {0} s
+DOWNLOAD MODE: NOT YET
+= ATSIS. REŽIMAS: DAR NE
+DOWNLOAD MODE: YES
+= ATSIS. REŽIMAS: TAIP
+the player is running its own firmware
+= grotuvas veikia su savo firmware
+it started normally again: try the next key
+= jis vėl įsijungė įprastai: bandyk kitą klavišą
+unplugged: waiting for it to come back
+= atjungta: laukiama, kol jis grįš
+let go of the key: triage starts
+= atleisk klavišą: diagnozė prasideda
+Triage reads the most in download mode. To get there:
+= Diagnozė daugiausia perskaito atsisiuntimo režimu. Kaip ten patekti:
+1. Unplug the player and switch it off.
+= 1. Atjunk grotuvą ir išjunk jį.
+2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
+= 2. Laikyk vieną klavišą ir vėl prijunk kabelį. Laikyk apie 3 sekundes, tada atleisk.
+3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
+= 3. Atsisiuntimo režimu ekranas lieka tamsus, ir rockslop tai rodo čia. Jei ekranas užsidega, atjunk jį ir bandyk kitą klavišą.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+= Pirma bandyk Žemyn (VOL ant ratuko), tada Kairėn (ankstesnis), tada Dešinėn (kitas), tada likusius.
+Try M first, then Power + Vol-, then Vol-, then the others.
+= Pirma bandyk M, tada Power + Vol-, tada Vol-, tada likusius.
+Try the on/off key first, then the others.
+= Pirma bandyk įjungimo/išjungimo klavišą, tada likusius.
+TRIAGE IT AS IT IS
+= DIAGNOZUOK TOKĮ, KOKS YRA
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis. rockslop atidarė pranešimą naršyklėje.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 = Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis: ATIDARYTI PRANEŠIMĄ pradeda naują.
+The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+= Faile yra grotuvo programinės aparatinės įrangos ir jo nustatymų kopija, įskaitant jo Bluetooth adresą. Nenorite to skelbti viešai? Išsiųskite jį el. paštu adresu {0}, temoje nurodę pranešimo numerį.
 sold as {0}
 = parduodamas kaip {0}
 {0} FAMILY
@@ -835,6 +865,12 @@ DON'T KNOW WHICH ONE YOU HAVE?
 = NEŽINAI, KURĮ TURI?
 a few questions about how it looks
 = keli klausimai apie jo išvaizdą
+NOT ON THE LIST?
+= NĖRA SĄRAŠE?
+rockslop reads it for a bug report, and writes nothing
+= rockslop jį perskaito pranešimui apie klaidą ir nieko neįrašo
+TRIAGE
+= DIAGNOZUOK
 HOLD POWER + VOL-
 = LAIKYK POWER + VOL-
 HOLD VOL-
