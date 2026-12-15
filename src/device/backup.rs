@@ -208,6 +208,9 @@ const SL6801_BOOT: (u32, u32, &str) = (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb
 const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "3b8c6abe37c52ede4ade536275ee0cb772b68861ed78b27246c7728fefc66661")]),
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "8fcf7b63b576031a34b279cb81cfefd8ddf13f0423a168ef53c6296a6c35b7ad")]),
+    // the black YP3-S's stock build (FIRM length 0x174270): rockslop#3,
+    // #4, #11; the same board (new-targets/YP3-S.md, 2026-12-10)
+    (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "11fe0efc6ad6c546f3e988fd9aff10c238176ad190e7cffb7c77b98692015751")]),
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
     (Board::Yp3T28m, &[SL6801_BOOT, (0xD000, 0xD01C, "17e88783fc0261f5bff665adc5dd5d466b1fe14939247d851fcb08e8f5e1b110")]),
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
@@ -242,6 +245,7 @@ pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
 const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43", "72c3484c208998740a8f7e5e69856947b81dce7a57ade8bc55a4b6f5ac9a9d44"),
     (Board::Yp3S, "yp3_2.0.43", "c5a3e26f050372be223dbdbf9adbfacaf7d84e457d95b4cd1914ccbd4dded338"),
+    (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
