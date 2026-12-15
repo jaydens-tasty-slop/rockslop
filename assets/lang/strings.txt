@@ -765,6 +765,12 @@ CONTINUE
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 TRIAGE SAVED
 TRIAGE FAILED
+# triage's key test: first the keys at rest, then the user presses each
+# one. {0} = seconds left
+HANDS OFF THE KEYS
+rockslop reads the keys at rest first · {0} s
+PRESS EACH KEY, ONE AT A TIME
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 # the brands a player is sold under (proper nouns, as on the box): "sold as AGPTEK M7"
@@ -801,5 +807,10 @@ YES, FLASH IT
 triage: {0} ({1})
 not in download mode for a chip rockslop reads: the archive holds what USB tells
 reading the boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+the key ladder's ADC didn't start: keys on it won't show
+# {0} = the error
+register snapshot: {0}
+key test: {0}
 triage archive -> {0}
 could not save the triage archive {0}: {1}

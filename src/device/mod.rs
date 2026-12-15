@@ -8,6 +8,7 @@ pub mod rdm;
 pub mod real;
 pub mod sdcard;
 pub mod sim;
+pub mod sl6801_triage;
 pub mod sl6806;
 #[cfg(windows)]
 pub mod spt;
@@ -157,6 +158,19 @@ pub enum Lvl {
     Dim,
 }
 
+/// A step of triage's key capture, with its seconds left.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeyStep {
+    /// hands off: the keys at rest
+    Rest(u32),
+    /// each key once, one at a time
+    Press(u32),
+}
+
+/// How long triage's key capture rests, and then listens for presses.
+pub const KEYS_REST: u32 = 3;
+pub const KEYS_PRESS: u32 = 15;
+
 #[derive(Clone, Debug)]
 pub enum Event {
     Presence(Vec<Seen>),
@@ -197,6 +211,8 @@ pub enum Event {
     Bus(Vec<usb::Plugged>),
     /// a triage archive is saved
     Triaged(crate::triage::Report),
+    /// triage's key capture: what the user does now (None: it's over)
+    Keys(Option<KeyStep>),
     /// a kick (stock -> download mode) or probe finished
     Ready,
     Done(Outcome),

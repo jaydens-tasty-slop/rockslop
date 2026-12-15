@@ -811,6 +811,14 @@ TRIAGE SAVED
 = DIAGNOSTIC SALVAT
 TRIAGE FAILED
 = DIAGNOSTIC EȘUAT
+HANDS OFF THE KEYS
+= NU ATINGEȚI TASTELE
+rockslop reads the keys at rest first · {0} s
+= rockslop citește mai întâi tastele în repaus · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= APĂSAȚI FIECARE TASTĂ, PE RÂND
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= cam o secundă fiecare, apoi eliberați; atingeți scurt tasta de pornire sau cea din mijloc, nu o țineți apăsată · mai sunt {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Atașează acest fișier la noul raport, cu poze din față, din spate și de pe toate marginile. rockslop a deschis raportul în browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nu e în mod download pentru un cip pe care rockslop îl citește: arhiva conține ce spune USB
 reading the boot ROM, {0} KiB
 = se citește boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= citesc registrele PMU și ale SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC-ul scării de taste nu a pornit: tastele de pe ea nu vor apărea
+register snapshot: {0}
+= instantaneu al registrelor: {0}
+key test: {0}
+= testul tastelor: {0}
 triage archive -> {0}
 = arhivă de diagnostic -> {0}
 could not save the triage archive {0}: {1}

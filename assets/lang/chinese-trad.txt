@@ -811,6 +811,14 @@ TRIAGE SAVED
 = 診斷已儲存
 TRIAGE FAILED
 = 診斷失敗
+HANDS OFF THE KEYS
+= 請勿觸碰按鍵
+rockslop reads the keys at rest first · {0} s
+= rockslop 先讀取按鍵的靜止狀態 · {0} 秒
+PRESS EACH KEY, ONE AT A TIME
+= 逐一按下每個按鍵
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= 每個約一秒，然後放開；電源鍵或中心鍵輕按即可，不要長按 · 剩餘 {0} 秒
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = 把這個檔案附到新 issue，並附上正面、背面和每個邊緣的照片。rockslop 已在你的瀏覽器中開啟該 issue。
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = 沒有為 rockslop 讀取的晶片進入下載模式：封存檔裡只有 USB 回報的內容
 reading the boot ROM, {0} KiB
 = 正在讀取開機 ROM，{0} KiB
+reading the PMU's and the SoC's registers
+= 正在讀取 PMU 和 SoC 的暫存器
+the key ladder's ADC didn't start: keys on it won't show
+= 按鍵電阻鏈的 ADC 未啟動：其上的按鍵將不會顯示
+register snapshot: {0}
+= 暫存器快照：{0}
+key test: {0}
+= 按鍵測試：{0}
 triage archive -> {0}
 = 診斷封存檔 -> {0}
 could not save the triage archive {0}: {1}

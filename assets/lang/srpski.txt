@@ -811,6 +811,14 @@ TRIAGE SAVED
 = ТРИЈАЖА САЧУВАНА
 TRIAGE FAILED
 = ТРИЈАЖА НЕУСПЕЛА
+HANDS OFF THE KEYS
+= НЕ ДИРАЈТЕ ТАСТЕРЕ
+rockslop reads the keys at rest first · {0} s
+= rockslop прво чита тастере у мировању · {0} с
+PRESS EACH KEY, ONE AT A TIME
+= ПРИТИСНИТЕ СВАКИ ТАСТЕР, ЈЕДАН ПО ЈЕДАН
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= сваки око секунду, па пустите; тастер за напајање или средњи само кратко притисните, не држите га · још {0} с
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Приложи овај фајл новој пријави, са фотографијама спреда, позади и свих ивица. rockslop је отворио пријаву у прегледачу.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = није у режиму преузимања за чип који rockslop чита: архива садржи оно што USB каже
 reading the boot ROM, {0} KiB
 = читам boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= читам регистре PMU-а и SoC-а
+the key ladder's ADC didn't start: keys on it won't show
+= ADC лествице тастера се није покренуо: тастери на њој се неће видети
+register snapshot: {0}
+= снимак регистара: {0}
+key test: {0}
+= тест тастера: {0}
 triage archive -> {0}
 = архива тријаже -> {0}
 could not save the triage archive {0}: {1}

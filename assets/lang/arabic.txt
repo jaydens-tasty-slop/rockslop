@@ -811,6 +811,14 @@ TRIAGE SAVED
 = تم حفظ الفحص
 TRIAGE FAILED
 = فشل الفحص
+HANDS OFF THE KEYS
+= ارفع يديك عن المفاتيح
+rockslop reads the keys at rest first · {0} s
+= يقرأ rockslop المفاتيح وهي ساكنة أولاً · {0} ث
+PRESS EACH KEY, ONE AT A TIME
+= اضغط كل مفتاح مرة، واحداً تلو الآخر
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= نحو ثانية لكل مفتاح ثم اتركه؛ انقر مفتاح التشغيل أو المفتاح الأوسط ولا تضغط عليه مطولاً · بقي {0} ث
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = أرفق هذا الملف بالبلاغ الجديد، مع صور للواجهة والخلف وكل حافة. فتح rockslop البلاغ في متصفحك.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ليس في وضع التنزيل لشريحة يقرؤها rockslop: يحتوي الأرشيف ما يخبره به USB
 reading the boot ROM, {0} KiB
 = قراءة ROM الإقلاع، {0} KiB
+reading the PMU's and the SoC's registers
+= قراءة سجلات PMU والمعالج
+the key ladder's ADC didn't start: keys on it won't show
+= محوّل ADC لسلّم المفاتيح لم يبدأ: المفاتيح عليه لن تظهر
+register snapshot: {0}
+= لقطة السجلات: {0}
+key test: {0}
+= اختبار المفاتيح: {0}
 triage archive -> {0}
 = أرشيف الفحص -> {0}
 could not save the triage archive {0}: {1}

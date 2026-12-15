@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIÁŽ ULOŽENÁ
 TRIAGE FAILED
 = TRIÁŽ ZLYHALA
+HANDS OFF THE KEYS
+= NEDOTÝKAJTE SA TLAČIDIEL
+rockslop reads the keys at rest first · {0} s
+= rockslop najprv číta tlačidlá v pokoji · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= STLAČTE KAŽDÉ TLAČIDLO, JEDNO PO DRUHOM
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= každé asi na sekundu, potom pustite; tlačidlo napájania alebo stredné len krátko stlačte, nedržte ho · zostáva {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Prilož tento súbor k novému hláseniu s fotkami spredu, zozadu a všetkých okrajov. rockslop otvoril hlásenie v prehliadači.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nie v režime sťahovania pre čip, ktorý rockslop číta: archív obsahuje, čo USB povie
 reading the boot ROM, {0} KiB
 = čítam boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= čítam registre PMU a SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC rebríčka tlačidiel sa nespustil: tlačidlá na ňom nebude vidno
+register snapshot: {0}
+= snímka registrov: {0}
+key test: {0}
+= test tlačidiel: {0}
 triage archive -> {0}
 = archív triáže -> {0}
 could not save the triage archive {0}: {1}

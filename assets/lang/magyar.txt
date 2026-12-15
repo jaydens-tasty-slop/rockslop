@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIÁZS MENTVE
 TRIAGE FAILED
 = TRIÁZS SIKERTELEN
+HANDS OFF THE KEYS
+= NE ÉRJEN A GOMBOKHOZ
+rockslop reads the keys at rest first · {0} s
+= a rockslop először nyugalmi állapotban olvassa a gombokat · {0} mp
+PRESS EACH KEY, ONE AT A TIME
+= NYOMJA MEG EGYENKÉNT MINDEN GOMBOT
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= mindegyiket kb. egy másodpercig, aztán engedje el; a bekapcsoló- vagy középső gombot csak röviden nyomja meg, ne tartsa · még {0} mp
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Csatold ezt a fájlt az új hibajelentéshez, az előlap, a hátlap és minden él fotójával. A rockslop megnyitotta a böngésződben.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nem letöltő módban, a rockslop által olvasott lapkához: az archívum azt tartalmazza, amit az USB mond
 reading the boot ROM, {0} KiB
 = a boot ROM olvasása, {0} KiB
+reading the PMU's and the SoC's registers
+= a PMU és a SoC regisztereinek olvasása
+the key ladder's ADC didn't start: keys on it won't show
+= a gomblétra ADC-je nem indult el: a rajta lévő gombok nem látszanak
+register snapshot: {0}
+= regiszterpillanatkép: {0}
+key test: {0}
+= gombteszt: {0}
 triage archive -> {0}
 = triázs archívum -> {0}
 could not save the triage archive {0}: {1}

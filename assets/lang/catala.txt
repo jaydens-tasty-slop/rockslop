@@ -811,6 +811,14 @@ TRIAGE SAVED
 = DIAGNÒSTIC DESAT
 TRIAGE FAILED
 = DIAGNÒSTIC FALLIT
+HANDS OFF THE KEYS
+= NO TOQUEU LES TECLES
+rockslop reads the keys at rest first · {0} s
+= rockslop primer llegeix les tecles en repòs · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PREMEU CADA TECLA, D'UNA EN UNA
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= un segon cadascuna, i deixeu-la anar; premeu breument la tecla d'engegada o la central, no la mantingueu · queden {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Adjunta aquest fitxer a la nova incidència, amb fotos del davant, el darrere i totes les vores. rockslop ha obert la incidència al navegador.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = no és en mode descàrrega per a un xip que rockslop llegeix: l'arxiu conté el que informa l'USB
 reading the boot ROM, {0} KiB
 = llegint la ROM d'arrencada, {0} KiB
+reading the PMU's and the SoC's registers
+= llegint els registres del PMU i del SoC
+the key ladder's ADC didn't start: keys on it won't show
+= l'ADC de l'escala de tecles no s'ha engegat: les seves tecles no es veuran
+register snapshot: {0}
+= instantània de registres: {0}
+key test: {0}
+= prova de tecles: {0}
 triage archive -> {0}
 = arxiu de diagnòstic -> {0}
 could not save the triage archive {0}: {1}

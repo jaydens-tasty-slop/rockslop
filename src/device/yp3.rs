@@ -220,6 +220,17 @@ impl Yp3 {
         Ok(w)
     }
 
+    /// One 32-bit word of the SoC's address space, through the payload.
+    pub fn read32(&mut self, addr: u32) -> Result<u32, String> {
+        Ok(self.ok(Op::Read32, [addr, 0, 0])?[3])
+    }
+
+    /// A 32-bit write (a peripheral's register: never flash, never the
+    /// PMU); the word read back after it.
+    pub fn write32(&mut self, addr: u32, v: u32) -> Result<u32, String> {
+        Ok(self.ok(Op::Write32, [addr, v, 0])?[3])
+    }
+
     pub fn info(&mut self) -> Result<[u32; 16], String> {
         self.ok(Op::Info, [0; 3])
     }

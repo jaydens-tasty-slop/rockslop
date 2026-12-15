@@ -20,6 +20,7 @@ use std::path::{Path, PathBuf};
 pub const NO_FLASH: &str = "flash: not read (rockslop reads it in download mode, for a chip it knows)";
 pub const NO_BOOT_ROM: &str = "boot ROM: no read path in rockslop for this chip yet";
 pub const LATER: &str = "helper payloads (PMU registers, GPIO, ADC, LCD id) and the active tests (buttons, screen, backlight, tone): each port's later work";
+pub const LATER_SL6801: &str = "the LCD controller's id, and the active screen, backlight and tone tests: later";
 
 /// A chip rockslop knows, by the player it first came in.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE सहेजा
 TRIAGE FAILED
 = TRIAGE विफल
+HANDS OFF THE KEYS
+= बटनों से हाथ हटाएँ
+rockslop reads the keys at rest first · {0} s
+= rockslop पहले बिना दबाए बटन पढ़ता है · {0} से.
+PRESS EACH KEY, ONE AT A TIME
+= हर बटन एक-एक करके दबाएँ
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= हर एक लगभग एक सेकंड, फिर छोड़ दें; पावर या बीच वाला बटन बस हल्का दबाएँ, दबाए न रखें · {0} से. बाकी
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ। rockslop ने इश्यू आपके ब्राउज़र में खोल दिया।
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = rockslop की पढ़ी जाने वाली चिप के लिए डाउनलोड मोड में नहीं: आर्काइव में वही है जो USB बताता है
 reading the boot ROM, {0} KiB
 = बूट ROM पढ़ रहे हैं, {0} KiB
+reading the PMU's and the SoC's registers
+= PMU और SoC के रजिस्टर पढ़े जा रहे हैं
+the key ladder's ADC didn't start: keys on it won't show
+= बटन लैडर का ADC चालू नहीं हुआ: उस पर के बटन नहीं दिखेंगे
+register snapshot: {0}
+= रजिस्टर स्नैपशॉट: {0}
+key test: {0}
+= बटन परीक्षण: {0}
 triage archive -> {0}
 = triage आर्काइव -> {0}
 could not save the triage archive {0}: {1}

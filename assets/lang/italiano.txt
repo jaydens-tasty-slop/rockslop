@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE SALVATO
 TRIAGE FAILED
 = TRIAGE FALLITO
+HANDS OFF THE KEYS
+= GIÙ LE MANI DAI TASTI
+rockslop reads the keys at rest first · {0} s
+= rockslop legge prima i tasti a riposo · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PREMI OGNI TASTO, UNO ALLA VOLTA
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= circa un secondo ciascuno, poi rilascia; premi brevemente il tasto di accensione o quello centrale, senza tenerlo premuto · ancora {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Allega questo file alla nuova issue, con foto di fronte, retro e ogni bordo. rockslop ha aperto la issue nel browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = non in modo download per un chip che rockslop legge: l'archivio contiene ciò che dice l'USB
 reading the boot ROM, {0} KiB
 = lettura della boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= lettura dei registri del PMU e del SoC
+the key ladder's ADC didn't start: keys on it won't show
+= l'ADC della scala dei tasti non è partito: i suoi tasti non si vedranno
+register snapshot: {0}
+= istantanea dei registri: {0}
+key test: {0}
+= test dei tasti: {0}
 triage archive -> {0}
 = archivio triage -> {0}
 could not save the triage archive {0}: {1}

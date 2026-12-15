@@ -811,6 +811,14 @@ TRIAGE SAVED
 = トリアージ保存
 TRIAGE FAILED
 = トリアージ失敗
+HANDS OFF THE KEYS
+= キーから手を離して
+rockslop reads the keys at rest first · {0} s
+= rockslop はまず何も押していない状態を読み取ります · {0} 秒
+PRESS EACH KEY, ONE AT A TIME
+= キーを一つずつ押して
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= 各キー約1秒押して離す。電源キーや中央キーは軽く押すだけで、長押ししない · 残り {0} 秒
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください。rockslop がブラウザーで issue を開きました。
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = rockslop が読むチップではダウンロード モードではない：アーカイブには USB が返す内容を保存
 reading the boot ROM, {0} KiB
 = ブート ROM を読み込み中、{0} KiB
+reading the PMU's and the SoC's registers
+= PMU と SoC のレジスタを読み取り中
+the key ladder's ADC didn't start: keys on it won't show
+= キーラダーの ADC が起動しない：そのキーは表示されない
+register snapshot: {0}
+= レジスタのスナップショット：{0}
+key test: {0}
+= キーテスト：{0}
 triage archive -> {0}
 = トリアージ アーカイブ -> {0}
 could not save the triage archive {0}: {1}

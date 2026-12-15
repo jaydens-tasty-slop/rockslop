@@ -811,6 +811,14 @@ TRIAGE SAVED
 = ĐÃ LƯU PHÂN TÍCH
 TRIAGE FAILED
 = PHÂN TÍCH LỖI
+HANDS OFF THE KEYS
+= BỎ TAY KHỎI PHÍM
+rockslop reads the keys at rest first · {0} s
+= rockslop đọc các phím lúc không bấm trước · {0} giây
+PRESS EACH KEY, ONE AT A TIME
+= BẤM TỪNG PHÍM MỘT
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= mỗi phím khoảng một giây rồi thả; phím nguồn hoặc phím giữa chỉ bấm nhẹ, đừng giữ · còn {0} giây
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh. rockslop đã mở issue trong trình duyệt.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = không ở chế độ tải với chip rockslop đọc: kho lưu chứa những gì USB cho biết
 reading the boot ROM, {0} KiB
 = đang đọc boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= đang đọc thanh ghi của PMU và SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC của thang phím không khởi động: các phím trên đó sẽ không hiện
+register snapshot: {0}
+= ảnh chụp thanh ghi: {0}
+key test: {0}
+= kiểm tra phím: {0}
 triage archive -> {0}
 = kho phân tích -> {0}
 could not save the triage archive {0}: {1}

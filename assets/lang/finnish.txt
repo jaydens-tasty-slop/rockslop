@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE TALLENNETTU
 TRIAGE FAILED
 = TRIAGE EPÄONNISTUI
+HANDS OFF THE KEYS
+= KÄDET IRTI NÄPPÄIMISTÄ
+rockslop reads the keys at rest first · {0} s
+= rockslop lukee ensin näppäimet levossa · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PAINA JOKAISTA NÄPPÄINTÄ, YKSI KERRALLAAN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= noin sekunti kutakin, sitten irti; napauta virta- tai keskinäppäintä, älä pidä pohjassa · {0} s jäljellä
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta. rockslop avasi issuen selaimessasi.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ei lataustilassa piirille, jota rockslop lukee: arkisto sisältää USB:n kertoman
 reading the boot ROM, {0} KiB
 = luetaan boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= luetaan PMU:n ja SoC:n rekisterit
+the key ladder's ADC didn't start: keys on it won't show
+= näppäintikkaiden ADC ei käynnistynyt: sen näppäimet eivät näy
+register snapshot: {0}
+= rekisterivedos: {0}
+key test: {0}
+= näppäintesti: {0}
 triage archive -> {0}
 = triage-arkisto -> {0}
 could not save the triage archive {0}: {1}

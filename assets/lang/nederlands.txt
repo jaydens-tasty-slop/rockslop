@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE BEWAARD
 TRIAGE FAILED
 = TRIAGE MISLUKT
+HANDS OFF THE KEYS
+= HANDEN VAN DE TOETSEN
+rockslop reads the keys at rest first · {0} s
+= rockslop leest eerst de toetsen in rust · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= DRUK ELKE TOETS IN, ÉÉN VOOR ÉÉN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= elk ongeveer een seconde, dan loslaten; tik de aan/uit- of middelste toets alleen aan, niet vasthouden · nog {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Voeg dit bestand toe aan de nieuwe issue, met foto's van de voor- en achterkant en elke rand. rockslop heeft de issue in je browser geopend.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = niet in downloadmodus voor een chip die rockslop leest: het archief bevat wat USB meldt
 reading the boot ROM, {0} KiB
 = boot-ROM lezen, {0} KiB
+reading the PMU's and the SoC's registers
+= registers van PMU en SoC lezen
+the key ladder's ADC didn't start: keys on it won't show
+= de ADC van de toetsladder startte niet: toetsen daarop verschijnen niet
+register snapshot: {0}
+= registermomentopname: {0}
+key test: {0}
+= toetstest: {0}
 triage archive -> {0}
 = triagearchief -> {0}
 could not save the triage archive {0}: {1}

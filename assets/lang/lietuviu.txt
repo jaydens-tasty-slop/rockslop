@@ -811,6 +811,14 @@ TRIAGE SAVED
 = DIAGNOZĖ IŠSAUGOTA
 TRIAGE FAILED
 = DIAGNOZĖ NEPAVYKO
+HANDS OFF THE KEYS
+= NELIESKITE KLAVIŠŲ
+rockslop reads the keys at rest first · {0} s
+= rockslop pirmiausia nuskaito klavišus ramybės būsenoje · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PASPAUSKITE KIEKVIENĄ KLAVIŠĄ PO VIENĄ
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= kiekvieną maždaug sekundę, tada atleiskite; maitinimo ar vidurinį klavišą tik trumpai spustelėkite, nelaikykite · liko {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis. rockslop atidarė pranešimą naršyklėje.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ne atsisiuntimo režimu lustui, kurį skaito rockslop: archyve tik tai, ką pasako USB
 reading the boot ROM, {0} KiB
 = skaitoma paleidimo ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= skaitomi PMU ir SoC registrai
+the key ladder's ADC didn't start: keys on it won't show
+= klavišų kopėčių ADC nepasileido: jo klavišai nebus matomi
+register snapshot: {0}
+= registrų momentinė kopija: {0}
+key test: {0}
+= klavišų testas: {0}
 triage archive -> {0}
 = diagnozės archyvas -> {0}
 could not save the triage archive {0}: {1}

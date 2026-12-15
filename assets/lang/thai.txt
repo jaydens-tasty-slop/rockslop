@@ -811,6 +811,14 @@ TRIAGE SAVED
 = บันทึกการคัดกรองแล้ว
 TRIAGE FAILED
 = การคัดกรองล้มเหลว
+HANDS OFF THE KEYS
+= อย่าแตะปุ่ม
+rockslop reads the keys at rest first · {0} s
+= rockslop อ่านสถานะปุ่มตอนไม่ได้กดก่อน · {0} วิ
+PRESS EACH KEY, ONE AT A TIME
+= กดทีละปุ่ม
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= กดแต่ละปุ่มประมาณหนึ่งวินาทีแล้วปล่อย ปุ่มเปิดเครื่องหรือปุ่มกลางให้แตะสั้น ๆ อย่ากดค้าง · เหลือ {0} วิ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ rockslop เปิด issue ในเบราว์เซอร์ให้แล้ว
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ไม่ได้อยู่ในโหมดดาวน์โหลดสำหรับชิปที่ rockslop อ่าน: ไฟล์เก็บเท่าที่ USB บอก
 reading the boot ROM, {0} KiB
 = กำลังอ่าน boot ROM {0} KiB
+reading the PMU's and the SoC's registers
+= กำลังอ่านรีจิสเตอร์ของ PMU และ SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC ของบันไดปุ่มไม่เริ่มทำงาน: ปุ่มบนนั้นจะไม่แสดง
+register snapshot: {0}
+= สแนปช็อตรีจิสเตอร์: {0}
+key test: {0}
+= ทดสอบปุ่ม: {0}
 triage archive -> {0}
 = ไฟล์คัดกรอง -> {0}
 could not save the triage archive {0}: {1}

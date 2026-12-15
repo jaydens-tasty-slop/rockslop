@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRİYAJ KAYDEDİLDİ
 TRIAGE FAILED
 = TRİYAJ BAŞARISIZ
+HANDS OFF THE KEYS
+= TUŞLARA DOKUNMAYIN
+rockslop reads the keys at rest first · {0} s
+= rockslop önce tuşları boştayken okur · {0} sn
+PRESS EACH KEY, ONE AT A TIME
+= HER TUŞA TEK TEK BASIN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= her birine yaklaşık bir saniye basıp bırakın; güç veya orta tuşa kısaca dokunun, basılı tutmayın · {0} sn kaldı
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Bu dosyayı yeni kayda ekle; ön, arka ve her kenarın fotoğraflarıyla. rockslop kaydı tarayıcında açtı.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = rockslop'un okuduğu çip için indirme modunda değil: arşiv USB'nin söylediğini tutar
 reading the boot ROM, {0} KiB
 = boot ROM okunuyor, {0} KiB
+reading the PMU's and the SoC's registers
+= PMU ve SoC yazmaçları okunuyor
+the key ladder's ADC didn't start: keys on it won't show
+= tuş merdiveninin ADC'si başlamadı: üzerindeki tuşlar görünmeyecek
+register snapshot: {0}
+= yazmaç anlık görüntüsü: {0}
+key test: {0}
+= tuş testi: {0}
 triage archive -> {0}
 = triyaj arşivi -> {0}
 could not save the triage archive {0}: {1}

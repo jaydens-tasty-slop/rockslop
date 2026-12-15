@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE SPARAD
 TRIAGE FAILED
 = TRIAGE MISSLYCKADES
+HANDS OFF THE KEYS
+= SLÄPP KNAPPARNA
+rockslop reads the keys at rest first · {0} s
+= rockslop läser först knapparna i vila · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= TRYCK PÅ VARJE KNAPP, EN I TAGET
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= ungefär en sekund var, släpp sedan; tryck bara kort på ström- eller mittknappen, håll den inte · {0} s kvar
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Bifoga filen till det nya ärendet, med bilder på fram, baksida och alla kanter. rockslop öppnade ärendet i din webbläsare.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = inte i nedladdningsläge för ett chip rockslop läser: arkivet innehåller vad USB berättar
 reading the boot ROM, {0} KiB
 = läser boot-ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= läser PMU:ns och SoC:ns register
+the key ladder's ADC didn't start: keys on it won't show
+= knappstegens ADC startade inte: knapparna på den syns inte
+register snapshot: {0}
+= registerögonblicksbild: {0}
+key test: {0}
+= knapptest: {0}
 triage archive -> {0}
 = triagearkiv -> {0}
 could not save the triage archive {0}: {1}

@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAJE SCHAPÉ
 TRIAGE FAILED
 = TRIAJE FALÎ
+HANDS OFF THE KEYS
+= NE TOUCHÎZ PUS ÅS BOUTS
+rockslop reads the keys at rest first · {0} s
+= rockslop lét d' abôrd les bouts å rpos · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PESKIZ SO TCHAKE BOUT, YINK APRÉS L' ÔTE
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= ene segonde tchaskeun, pwis låchîz; tchôkîz å court so l' bout d' alumaedje ou do mitan, nel tinoz nén · co {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Djondoz ci fitchî å novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds. rockslop a drovou l' rapoirt dins vosse betchteu.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nén e mode tcherdjaedje po ene puce ki rockslop lit: l' årtchive tént çou ki l' USB dit
 reading the boot ROM, {0} KiB
 = lecteure do boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= lét les registes do PMU et do SoC
+the key ladder's ADC didn't start: keys on it won't show
+= l' ADC del schåle des bouts n' a nén cmincî: ses bouts ne s' veyront nén
+register snapshot: {0}
+= imådje des registes: {0}
+key test: {0}
+= saye des bouts: {0}
 triage archive -> {0}
 = årtchive di triaje -> {0}
 could not save the triage archive {0}: {1}

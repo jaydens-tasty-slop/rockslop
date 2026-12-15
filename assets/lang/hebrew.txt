@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE נשמר
 TRIAGE FAILED
 = TRIAGE נכשל
+HANDS OFF THE KEYS
+= אל תיגעו במקשים
+rockslop reads the keys at rest first · {0} s
+= rockslop קורא קודם את המקשים במנוחה · {0} שנ׳
+PRESS EACH KEY, ONE AT A TIME
+= לחצו על כל מקש, אחד אחד
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= כשנייה כל אחד, ואז שחררו; על מקש ההפעלה או המקש האמצעי לחצו קצרות, אל תחזיקו · נותרו {0} שנ׳
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = צרפו קובץ זה לבעיה החדשה, עם תמונות של החזית, הגב וכל צד. rockslop פתח את הבעיה בדפדפן.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = לא במצב הורדה עבור שבב ש-rockslop קורא: הארכיון מכיל את מה ש-USB מדווח
 reading the boot ROM, {0} KiB
 = קורא את ה-boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= קורא את הרגיסטרים של ה-PMU וה-SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ה-ADC של סולם המקשים לא התחיל: המקשים שעליו לא יופיעו
+register snapshot: {0}
+= תמונת רגיסטרים: {0}
+key test: {0}
+= בדיקת מקשים: {0}
 triage archive -> {0}
 = ארכיון triage -> {0}
 could not save the triage archive {0}: {1}

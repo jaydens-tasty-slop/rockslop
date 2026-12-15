@@ -811,6 +811,14 @@ TRIAGE SAVED
 = DIAGNOZA ZAPISANA
 TRIAGE FAILED
 = DIAGNOZA NIEUDANA
+HANDS OFF THE KEYS
+= NIE DOTYKAJ PRZYCISKÓW
+rockslop reads the keys at rest first · {0} s
+= rockslop najpierw odczytuje przyciski w spoczynku · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= NACIŚNIJ KAŻDY PRZYCISK, PO KOLEI
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= każdy na około sekundę, potem puść; przycisk zasilania lub środkowy tylko krótko naciśnij, nie przytrzymuj · zostało {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Dołącz ten plik do nowego zgłoszenia, ze zdjęciami przodu, tyłu i każdej krawędzi. rockslop otworzył zgłoszenie w przeglądarce.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nie w trybie pobierania dla układu, który rockslop czyta: archiwum zawiera to, co mówi USB
 reading the boot ROM, {0} KiB
 = odczyt boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= odczyt rejestrów PMU i SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC drabinki przycisków nie wystartował: przyciski na niej nie będą widoczne
+register snapshot: {0}
+= zrzut rejestrów: {0}
+key test: {0}
+= test przycisków: {0}
 triage archive -> {0}
 = archiwum diagnozy -> {0}
 could not save the triage archive {0}: {1}

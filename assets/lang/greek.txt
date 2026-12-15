@@ -811,6 +811,14 @@ TRIAGE SAVED
 = ΤΟ TRIAGE ΑΠΟΘΗΚΕΥΤΗΚΕ
 TRIAGE FAILED
 = ΤΟ TRIAGE ΑΠΕΤΥΧΕ
+HANDS OFF THE KEYS
+= ΜΗΝ ΑΓΓΙΖΕΤΕ ΤΑ ΠΛΗΚΤΡΑ
+rockslop reads the keys at rest first · {0} s
+= το rockslop διαβάζει πρώτα τα πλήκτρα σε ηρεμία · {0} δ
+PRESS EACH KEY, ONE AT A TIME
+= ΠΑΤΗΣΤΕ ΚΑΘΕ ΠΛΗΚΤΡΟ, ΕΝΑ-ΕΝΑ
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= περίπου ένα δευτερόλεπτο το καθένα, μετά αφήστε το. Το πλήκτρο τροφοδοσίας ή το κεντρικό πατήστε το σύντομα, μην το κρατάτε · απομένουν {0} δ
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Επισύναψε αυτό το αρχείο στο νέο issue, με φωτογραφίες μπροστά, πίσω και από κάθε άκρη. Το rockslop άνοιξε το issue στον περιηγητή σου.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = όχι σε λειτουργία λήψης για τσιπ που διαβάζει το rockslop: το αρχείο έχει όσα λέει το USB
 reading the boot ROM, {0} KiB
 = ανάγνωση boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= ανάγνωση καταχωρητών PMU και SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ο ADC της σκάλας πλήκτρων δεν ξεκίνησε: τα πλήκτρα του δεν θα φανούν
+register snapshot: {0}
+= στιγμιότυπο καταχωρητών: {0}
+key test: {0}
+= δοκιμή πλήκτρων: {0}
 triage archive -> {0}
 = αρχείο triage -> {0}
 could not save the triage archive {0}: {1}

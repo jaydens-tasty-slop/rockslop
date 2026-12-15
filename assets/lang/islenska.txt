@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE VISTAÐ
 TRIAGE FAILED
 = TRIAGE MISTÓKST
+HANDS OFF THE KEYS
+= EKKI SNERTA HNAPPANA
+rockslop reads the keys at rest first · {0} s
+= rockslop les fyrst hnappana í hvíld · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= ÝTTU Á HVERN HNAPP, EINN Í EINU
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= um sekúndu hvern, slepptu svo; ýttu stutt á aflhnappinn eða miðhnappinn, ekki halda honum inni · {0} s eftir
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti. rockslop opnaði tilkynninguna í vafranum.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ekki í niðurhalshami fyrir kubb sem rockslop les: safnið geymir það sem USB segir
 reading the boot ROM, {0} KiB
 = les ræsi-ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= les gistur PMU og SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC hnappastigans fór ekki í gang: hnapparnir á honum sjást ekki
+register snapshot: {0}
+= gistamynd: {0}
+key test: {0}
+= hnappapróf: {0}
 triage archive -> {0}
 = triage safn -> {0}
 could not save the triage archive {0}: {1}

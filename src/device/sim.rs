@@ -561,10 +561,23 @@ impl Sim {
                         self.nap(60);
                     }
                     a.add("bootrom.bin", self.firmware(lo, (hi - lo) as usize), "the SL6801's boot ROM");
+                    // the key capture, played: rest, then three presses
+                    for s in (1..=KEYS_REST).rev() {
+                        ev.send(Event::Keys(Some(KeyStep::Rest(s))));
+                        self.nap(1000);
+                    }
+                    for s in (1..=KEYS_PRESS).rev() {
+                        ev.send(Event::Keys(Some(KeyStep::Press(s))));
+                        self.nap(1000);
+                    }
+                    ev.send(Event::Keys(None));
+                    ev.probe("KEYS", "3 presses seen, 360 samples", None);
+                    a.fact("KEYS", "3 presses seen");
+                    a.todo(crate::triage::LATER_SL6801);
                 } else {
                     a.todo(crate::triage::NO_BOOT_ROM);
+                    a.todo(crate::triage::LATER);
                 }
-                a.todo(crate::triage::LATER);
             }
             None => {
                 ev.warn("not in download mode for a chip rockslop reads: the archive holds what USB tells");

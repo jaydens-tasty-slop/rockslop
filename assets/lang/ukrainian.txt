@@ -811,6 +811,14 @@ TRIAGE SAVED
 = ТРІАЖ ЗБЕРЕЖЕНО
 TRIAGE FAILED
 = ТРІАЖ НЕ ВДАВСЯ
+HANDS OFF THE KEYS
+= НЕ ТОРКАЙТЕСЯ КНОПОК
+rockslop reads the keys at rest first · {0} s
+= rockslop спершу зчитує кнопки в спокої · {0} с
+PRESS EACH KEY, ONE AT A TIME
+= НАТИСНІТЬ КОЖНУ КНОПКУ ПО ЧЕРЗІ
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= приблизно на секунду кожну, потім відпустіть; кнопку живлення чи центральну лише коротко натисніть, не утримуйте · лишилося {0} с
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Додай цей файл до нового звернення з фото спереду, ззаду й усіх країв. rockslop відкрив звернення у твоєму браузері.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = не в режимі завантаження для чипа, який читає rockslop: архів містить те, що каже USB
 reading the boot ROM, {0} KiB
 = читаю boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= читання регістрів PMU і SoC
+the key ladder's ADC didn't start: keys on it won't show
+= АЦП драбини кнопок не запустився: кнопки на ній не буде видно
+register snapshot: {0}
+= знімок регістрів: {0}
+key test: {0}
+= тест кнопок: {0}
 triage archive -> {0}
 = архів тріажу -> {0}
 could not save the triage archive {0}: {1}

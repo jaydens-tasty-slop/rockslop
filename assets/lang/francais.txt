@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE ENREGISTRÉ
 TRIAGE FAILED
 = TRIAGE ÉCHOUÉ
+HANDS OFF THE KEYS
+= NE TOUCHEZ PLUS AUX TOUCHES
+rockslop reads the keys at rest first · {0} s
+= rockslop lit d'abord les touches au repos · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= APPUYEZ SUR CHAQUE TOUCHE, UNE À LA FOIS
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= environ une seconde chacune, puis relâchez ; touchez brièvement la touche marche ou centrale, sans la maintenir · encore {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Joignez ce fichier au nouveau ticket, avec des photos de la face, du dos et de chaque tranche. rockslop a ouvert le ticket dans votre navigateur.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = pas en mode téléchargement pour une puce que rockslop lit : l'archive contient ce que l'USB indique
 reading the boot ROM, {0} KiB
 = lecture de la ROM de boot, {0} KiB
+reading the PMU's and the SoC's registers
+= lecture des registres du PMU et du SoC
+the key ladder's ADC didn't start: keys on it won't show
+= l'ADC de l'échelle de touches n'a pas démarré : ses touches n'apparaîtront pas
+register snapshot: {0}
+= instantané des registres : {0}
+key test: {0}
+= test des touches : {0}
 triage archive -> {0}
 = archive de triage -> {0}
 could not save the triage archive {0}: {1}

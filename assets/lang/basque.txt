@@ -811,6 +811,14 @@ TRIAGE SAVED
 = AZTERKETA GORDETA
 TRIAGE FAILED
 = AZTERKETAK HUTS EGIN DU
+HANDS OFF THE KEYS
+= ESKUAK TEKLETATIK KANPO
+rockslop reads the keys at rest first · {0} s
+= rockslop-ek teklak geldi irakurtzen ditu lehenik · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= SAKATU TEKLA BAKOITZA, BANAN-BANAN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= segundo bat inguru bakoitza, gero askatu; sakatu laburki pizteko tekla edo erdikoa, ez eutsi · {0} s falta
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Erantsi fitxategi hau issue berriari, aurrealdearen, atzealdearen eta ertz guztien argazkiekin. rockslop-ek issue-a zure nabigatzailean ireki du.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ez dago deskarga moduan rockslop-ek irakurtzen duen txip baterako: artxiboak USB-k esaten duena dauka
 reading the boot ROM, {0} KiB
 = boot ROM-a irakurtzen, {0} KiB
+reading the PMU's and the SoC's registers
+= PMUaren eta SoCaren erregistroak irakurtzen
+the key ladder's ADC didn't start: keys on it won't show
+= tekla-eskailerako ADCa ez da abiarazi: haren teklak ez dira agertuko
+register snapshot: {0}
+= erregistroen argazkia: {0}
+key test: {0}
+= teklen proba: {0}
 triage archive -> {0}
 = azterketa-artxiboa -> {0}
 could not save the triage archive {0}: {1}

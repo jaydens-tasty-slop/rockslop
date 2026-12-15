@@ -4,7 +4,7 @@
 //! 1 MiB is moved to `rockslop.log.1` when the next run starts. Off until a
 //! front end calls `open` (the simulator and the tests leave it off).
 
-use crate::device::{backup, Event, Lvl};
+use crate::device::{backup, Event, KeyStep, Lvl, KEYS_PRESS, KEYS_REST};
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -85,6 +85,10 @@ pub fn event(e: &Event) {
         Event::NeedRom(b) => line("USB", if *b { "waiting for download mode (M + USB)" } else { "download mode answering" }),
         Event::Bus(all) => line("BUS", &all.iter().map(|p| p.id()).collect::<Vec<_>>().join(" ")),
         Event::Triaged(r) => line("TRIAGE", &format!("saved {}", r.path.display())),
+        // the countdown: its start is enough
+        Event::Keys(Some(KeyStep::Rest(s))) if *s == KEYS_REST => line("KEYS", "hands off"),
+        Event::Keys(Some(KeyStep::Press(s))) if *s == KEYS_PRESS => line("KEYS", "press each key"),
+        Event::Keys(_) => {}
         Event::Ready => line("READY", ""),
         Event::Done(o) => line("DONE", &format!("{o:?}")),
         Event::Failed(e) => line("FAIL", e),

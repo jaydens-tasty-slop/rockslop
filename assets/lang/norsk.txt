@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE LAGRET
 TRIAGE FAILED
 = TRIAGE FEILET
+HANDS OFF THE KEYS
+= SLIPP TASTENE
+rockslop reads the keys at rest first · {0} s
+= rockslop leser først tastene i ro · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= TRYKK PÅ HVER TAST, ÉN OM GANGEN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= omtrent et sekund hver, så slipp; trykk kort på strøm- eller midttasten, ikke hold den inne · {0} s igjen
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Legg ved denne filen i den nye saken, med bilder av forsiden, baksiden og hver kant. rockslop åpnet saken i nettleseren din.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ikke i nedlastingsmodus for en brikke rockslop leser: arkivet inneholder det USB forteller
 reading the boot ROM, {0} KiB
 = leser boot-ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= leser registrene til PMU og SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC-en til tastestigen startet ikke: tastene på den vises ikke
+register snapshot: {0}
+= registerbilde: {0}
+key test: {0}
+= tastetest: {0}
 triage archive -> {0}
 = triagearkiv -> {0}
 could not save the triage archive {0}: {1}

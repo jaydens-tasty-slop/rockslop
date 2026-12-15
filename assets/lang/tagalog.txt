@@ -811,6 +811,14 @@ TRIAGE SAVED
 = NA-SAVE ANG TRIAGE
 TRIAGE FAILED
 = BIGO ANG TRIAGE
+HANDS OFF THE KEYS
+= HUWAG HAWAKAN ANG MGA KEY
+rockslop reads the keys at rest first · {0} s
+= binabasa muna ng rockslop ang mga key habang hindi pinipindot · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PINDUTIN ANG BAWAT KEY, ISA-ISA
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= mga isang segundo bawat isa, saka bitawan; pindutin lang saglit ang power key o ang nasa gitna, huwag diinan nang matagal · {0} s pa
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid. Binuksan ng rockslop ang issue sa browser mo.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = wala sa download mode para sa chip na binabasa ng rockslop: laman ng archive ang sinasabi ng USB
 reading the boot ROM, {0} KiB
 = binabasa ang boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= binabasa ang mga register ng PMU at SoC
+the key ladder's ADC didn't start: keys on it won't show
+= hindi nagsimula ang ADC ng key ladder: hindi lalabas ang mga key dito
+register snapshot: {0}
+= snapshot ng mga register: {0}
+key test: {0}
+= pagsubok ng key: {0}
 triage archive -> {0}
 = triage archive -> {0}
 could not save the triage archive {0}: {1}

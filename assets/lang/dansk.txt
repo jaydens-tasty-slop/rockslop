@@ -811,6 +811,14 @@ TRIAGE SAVED
 = UNDERSØGELSE GEMT
 TRIAGE FAILED
 = UNDERSØGELSE FEJLEDE
+HANDS OFF THE KEYS
+= SLIP TASTERNE
+rockslop reads the keys at rest first · {0} s
+= rockslop læser først tasterne i hvile · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= TRYK PÅ HVER TAST, ÉN AD GANGEN
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= cirka et sekund hver, og slip så; tryk kort på tænd- eller midtertasten, hold den ikke · {0} s tilbage
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Vedhæft filen til den nye issue, med billeder af forsiden, bagsiden og alle kanter. rockslop åbnede issuen i din browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ikke i downloadtilstand for en chip, rockslop læser: arkivet har det, USB fortæller
 reading the boot ROM, {0} KiB
 = læser boot-ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= læser PMU'ens og SoC'ens registre
+the key ladder's ADC didn't start: keys on it won't show
+= tastestigens ADC startede ikke: tasterne på den vises ikke
+register snapshot: {0}
+= registerbillede: {0}
+key test: {0}
+= tastetest: {0}
 triage archive -> {0}
 = undersøgelsesarkiv -> {0}
 could not save the triage archive {0}: {1}

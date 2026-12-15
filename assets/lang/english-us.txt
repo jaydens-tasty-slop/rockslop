@@ -8,3 +8,5 @@ cancelled
 = canceled
 rockslop does not recognise this firmware
 = rockslop does not recognize this firmware
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= about a second each, then let go; tap the power or center key, don't hold it · {0} s left

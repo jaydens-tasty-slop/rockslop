@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, Lvl, Mode, Outcome, Phase, Sect};
+use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Lvl, Mode, Outcome, Phase, Sect};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -368,6 +368,8 @@ struct Job {
     need_disk: bool,
     /// more than one player's Rockbox disk: the card step waits
     several: bool,
+    /// triage's key capture: what the user does now
+    keys: Option<KeyStep>,
     /// the YP4 family's download mode closed: connect again, holding M
     need_rom: bool,
     /// a card sync to a card in a card reader (Cmd::SyncTo)
@@ -410,6 +412,13 @@ struct SyncView {
     rate_done: f32,
     /// top-level folders: name, files, when one last landed
     dirs: Vec<(String, usize, f32)>,
+}
+
+/// A link failure that means a variant rockslop doesn't know yet, of a
+/// chip it does: the identity checks (USB, chip, CPU, flash chip, NOR
+/// layout). Triage reads it for a report.
+fn triageable(e: &str) -> bool {
+    ["E260", "E261", "E262", "E263", "E264", "E265", "E268"].iter().any(|c| e.starts_with(c))
 }
 
 /// The link status block's room under its lines for COPY REPORT and
@@ -1133,6 +1142,18 @@ impl App {
                         }
                     }
                     self.board = Some(id);
+                }
+                Event::Keys(k) => {
+                    // each step's start: a kick; GO gets a flash and a beep
+                    if matches!((self.job.keys, k), (None, Some(_)) | (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
+                        self.kick = self.kick.max(0.5);
+                    }
+                    if matches!((self.job.keys, k), (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
+                        self.audio.sfx(Sfx::Confirm);
+                        self.flash = 0.3;
+                        self.flash_col = pal::ACID;
+                    }
+                    self.job.keys = k;
                 }
                 Event::Several(b) => {
                     if b && !self.job.several {
@@ -3815,7 +3836,16 @@ impl App {
         }
         if let Some(e) = self.link.error.clone() {
             let cw = (r.w - 160.0).min(190.0);
-            self.copy_button(Rect::new(r.x + r.w - 160.0 - cw, r.y + r.h - 44.0, cw, 38.0), &e, a);
+            let at = Rect::new(r.x + r.w - 160.0 - cw, r.y + r.h - 44.0, cw, 38.0);
+            // a chip rockslop knows that failed a check (another flash
+            // chip, another layout): a variant to learn, so triage first
+            if triageable(&e) {
+                if ui::button(&mut self.ui, &self.g, at, tr("TRIAGE IT"), Tone::Primary, a, true) {
+                    self.triage_linked();
+                }
+            } else {
+                self.copy_button(at, &e, a);
+            }
             if ui::button(&mut self.ui, &self.g, Rect::new(r.x + r.w - 150.0, r.y + r.h - 44.0, 150.0, 38.0), tr("RETRY"), Tone::Primary, a, true) {
                 self.link = LinkState::default();
             }

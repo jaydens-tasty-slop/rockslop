@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE SAGLABĀTS
 TRIAGE FAILED
 = TRIAGE NEIZDEVĀS
+HANDS OFF THE KEYS
+= NEAIZTIECIET TAUSTIŅUS
+rockslop reads the keys at rest first · {0} s
+= rockslop vispirms nolasa taustiņus miera stāvoklī · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= NOSPIEDIET KATRU TAUSTIŅU, PA VIENAM
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= katru apmēram sekundi, tad atlaidiet; barošanas vai vidējo taustiņu tikai īsi nospiediet, neturiet · atlikušas {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Pievieno šo failu jaunajam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas. rockslop atvēra pieteikumu pārlūkā.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nav lejupielādes režīmā mikroshēmai, ko rockslop lasa: arhīvā ir tas, ko pasaka USB
 reading the boot ROM, {0} KiB
 = lasa sāknēšanas ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= lasu PMU un SoC reģistrus
+the key ladder's ADC didn't start: keys on it won't show
+= taustiņu kāpņu ADC nepalaidās: tā taustiņi netiks rādīti
+register snapshot: {0}
+= reģistru momentuzņēmums: {0}
+key test: {0}
+= taustiņu tests: {0}
 triage archive -> {0}
 = triage arhīvs -> {0}
 could not save the triage archive {0}: {1}

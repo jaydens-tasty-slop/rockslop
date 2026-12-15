@@ -811,6 +811,14 @@ TRIAGE SAVED
 = TRIAGE SPREMLJEN
 TRIAGE FAILED
 = TRIAGE NIJE USPIO
+HANDS OFF THE KEYS
+= NE DIRAJTE TIPKE
+rockslop reads the keys at rest first · {0} s
+= rockslop najprije čita tipke u mirovanju · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PRITISNITE SVAKU TIPKU, JEDNU PO JEDNU
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= svaku otprilike sekundu, zatim pustite; tipku za napajanje ili srednju samo kratko pritisnite, ne držite je · još {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Priložite ovu datoteku novoj prijavi, s fotografijama prednje strane, stražnje strane i svakog ruba. rockslop je otvorio prijavu u vašem pregledniku.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = nije u načinu preuzimanja za čip koji rockslop čita: arhiva sadrži što USB javlja
 reading the boot ROM, {0} KiB
 = čitanje boot ROM-a, {0} KiB
+reading the PMU's and the SoC's registers
+= čitam registre PMU-a i SoC-a
+the key ladder's ADC didn't start: keys on it won't show
+= ADC ljestvice tipki nije se pokrenuo: tipke na njoj neće se vidjeti
+register snapshot: {0}
+= snimka registara: {0}
+key test: {0}
+= test tipki: {0}
 triage archive -> {0}
 = triage arhiva -> {0}
 could not save the triage archive {0}: {1}

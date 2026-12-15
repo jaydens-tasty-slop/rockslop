@@ -10,6 +10,7 @@ use super::backup::{self, Backup};
 use super::board;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
+use super::sl6801_triage;
 use super::sl6806::{self, Rom};
 use super::ts17::{self, Ts17};
 use super::usb;
@@ -1037,6 +1038,10 @@ fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> 
             put("CPU", format!("CPUID 0x{:08X}", y.info()?[8]));
             let j = y.jedec()?;
             put("FLASH", format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]));
+            // the third byte is the size's log2: the payload reads 2 MiB
+            if (0x16..0x20).contains(&j[2]) {
+                a.todo(&format!("flash: the chip is {} MiB; rockslop's payload reads only its first 2 MiB", 1u32 << (j[2] - 20)));
+            }
         }
         Dev::Ts17(t) => {
             put("CHIP", format!("0x{:04X}", t.identify()?));
@@ -1074,10 +1079,60 @@ fn boot_rom(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), Strin
 /// inputs with pulls on and off, every ADC channel and the LCD controller's
 /// id; then the active tests with the user (each button in turn, a red
 /// screen, the backlight, a tone). Each adds its results to the archive.
-fn helpers(d: &mut Dev, a: &mut triage::Archive, _ev: &Sink) -> Result<(), String> {
+fn helpers(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     match d {
-        Dev::Yp3(_) | Dev::Ts17(_) | Dev::Yp4(_) => a.todo(triage::LATER),
+        // each best effort: what the dumps before them read is saved anyway
+        Dev::Yp3(y) => {
+            ev.info("reading the PMU's and the SoC's registers");
+            match sl6801_triage::snapshot(y, &mut |f| ev.progress(f)) {
+                Ok(snap) => a.add("registers.txt", snap.into_bytes(), "the PMU's registers and the SoC's clock, GPIO, trim, LCD and ADC blocks, in download mode"),
+                Err(e) => {
+                    ev.warn(format!("register snapshot: {e}"));
+                    a.todo(&format!("registers: the snapshot stopped ({e})"));
+                }
+            }
+            if let Err(e) = keys(y, a, ev) {
+                ev.send(Event::Keys(None));
+                ev.warn(format!("key test: {e}"));
+                a.todo(&format!("keys: the key test stopped ({e})"));
+            }
+            a.todo(triage::LATER_SL6801);
+        }
+        Dev::Ts17(_) | Dev::Yp4(_) => a.todo(triage::LATER),
     }
+    Ok(())
+}
+
+/// Triage's key capture on the SL6801: the keys at rest, then each one
+/// pressed once while rockslop samples the pads, the ladder and the PMU.
+fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+    let ladder = sl6801_triage::ladder_on(y)?;
+    if !ladder {
+        ev.warn("the key ladder's ADC didn't start: keys on it won't show");
+    }
+    let t0 = Instant::now();
+    let mut take = |secs: u32, step: fn(u32) -> KeyStep| -> Result<Vec<sl6801_triage::Sample>, String> {
+        let mut out = Vec::new();
+        let start = Instant::now();
+        let mut said = u32::MAX;
+        while start.elapsed() < Duration::from_secs(secs as u64) {
+            let left = secs - start.elapsed().as_secs() as u32;
+            if left != said {
+                said = left;
+                ev.send(Event::Keys(Some(step(left))));
+            }
+            out.push(sl6801_triage::sample(y, t0, ladder)?);
+        }
+        Ok(out)
+    };
+    let rest = take(KEYS_REST, KeyStep::Rest)?;
+    let press = take(KEYS_PRESS, KeyStep::Press)?;
+    ev.send(Event::Keys(None));
+    let (csv, sum, n) = sl6801_triage::report(&rest, &press, ladder);
+    ev.probe("KEYS", format!("{n} presses seen, {} samples", rest.len() + press.len()), None);
+    a.fact("KEYS", format!("{n} presses seen"));
+    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each press and what it changed");
+    a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads, ladder, PMU");
     Ok(())
 }
 

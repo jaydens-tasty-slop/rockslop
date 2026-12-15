@@ -793,14 +793,32 @@ impl App {
                 let phases = [Phase::Connect, Phase::Probe, Phase::Backup, Phase::Done];
                 ui::phase_bar(&self.g, Rect::new(x, y, tw, 40.0), &phases, self.job.phase, self.job.progress, false, ap, t);
                 y += 58.0;
-                for l in self.link.lines.iter().take(5) {
-                    text::draw(&self.g, Face::Mono, &l.key, vec2(x, y), 12.0, pal::alpha(pal::DIM, ap), Align::Left);
-                    text::draw_fit(&self.g, Face::Mono, &l.val, vec2(x + 84.0, y), 12.0, pal::alpha(pal::ICE, ap), Align::Left, tw - 84.0);
-                    y += 16.0;
-                }
-                if !self.job.sectors.is_empty() {
-                    let mr = Rect::new(x, y + 8.0, tw, (fb.y + fb.h - y - 8.0).max(30.0));
-                    ui::sector_map(mr, &self.job.sectors, &self.job.heat, ap, t);
+                // the key capture: the user's part, big
+                if let Some(k) = self.job.keys {
+                    let (title, sub, col) = match k {
+                        KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS"), tf("rockslop reads the keys at rest first · {0} s", &[&s.to_string()]), pal::AMBER),
+                        KeyStep::Press(s) => (
+                            tr("PRESS EACH KEY, ONE AT A TIME"),
+                            tf("about a second each, then let go; tap the power or centre key, don't hold it · {0} s left", &[&s.to_string()]),
+                            pal::ACID,
+                        ),
+                    };
+                    text::glitch_title(&self.g, title, vec2(x, y + 16.0), 22.0, col, Align::Left, 0.1, t, 5.0, tw);
+                    y += 40.0;
+                    for l in ui::wrap(&self.g, Face::Mono, &sub, 13.0, tw).iter().take(4) {
+                        text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
+                        y += 18.0;
+                    }
+                } else {
+                    for l in self.link.lines.iter().take(5) {
+                        text::draw(&self.g, Face::Mono, &l.key, vec2(x, y), 12.0, pal::alpha(pal::DIM, ap), Align::Left);
+                        text::draw_fit(&self.g, Face::Mono, &l.val, vec2(x + 84.0, y), 12.0, pal::alpha(pal::ICE, ap), Align::Left, tw - 84.0);
+                        y += 16.0;
+                    }
+                    if !self.job.sectors.is_empty() {
+                        let mr = Rect::new(x, y + 8.0, tw, (fb.y + fb.h - y - 8.0).max(30.0));
+                        ui::sector_map(mr, &self.job.sectors, &self.job.heat, ap, t);
+                    }
                 }
             }
             (Triage::Done(r), _) => {

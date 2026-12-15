@@ -811,6 +811,14 @@ TRIAGE SAVED
 = DIAGNOZO KONSERVITA
 TRIAGE FAILED
 = DIAGNOZO MALSUKCESIS
+HANDS OFF THE KEYS
+= NE TUŜU LA KLAVOJN
+rockslop reads the keys at rest first · {0} s
+= rockslop unue legas la klavojn en ripozo · {0} s
+PRESS EACH KEY, ONE AT A TIME
+= PREMU ĈIUN KLAVON, UNU POST ALIA
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= ĉirkaŭ sekundon ĉiun, poste lasu; nur frapetu la ŝaltoklavon aŭ la mezan klavon, ne tenu ĝin · restas {0} s
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Aldonu ĉi tiun dosieron al la nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando. rockslop malfermis la issue en via retumilo.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = ne en elŝuta modo por peceto, kiun rockslop legas: la arkivo havas tion, kion USB diras
 reading the boot ROM, {0} KiB
 = legado de la boot-ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= legas la registrojn de PMU kaj SoC
+the key ladder's ADC didn't start: keys on it won't show
+= la ADC de la klavŝtupetaro ne ekfunkciis: ĝiaj klavoj ne aperos
+register snapshot: {0}
+= registra momentfoto: {0}
+key test: {0}
+= klavotesto: {0}
 triage archive -> {0}
 = diagnoza arkivo -> {0}
 could not save the triage archive {0}: {1}

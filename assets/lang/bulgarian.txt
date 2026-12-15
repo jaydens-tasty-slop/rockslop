@@ -811,6 +811,14 @@ TRIAGE SAVED
 = ДИАГНОСТИКАТА Е ЗАПАЗЕНА
 TRIAGE FAILED
 = ДИАГНОСТИКАТА НЕУСПЕШНА
+HANDS OFF THE KEYS
+= НЕ ПИПАЙТЕ БУТОНИТЕ
+rockslop reads the keys at rest first · {0} s
+= rockslop първо чете бутоните в покой · {0} с
+PRESS EACH KEY, ONE AT A TIME
+= НАТИСНЕТЕ ВСЕКИ БУТОН, ЕДИН ПО ЕДИН
+about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+= около секунда всеки, после пуснете; натиснете кратко бутона за захранване или средния, не го задържайте · остават {0} с
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 = Прикачи този файл към новия issue, със снимки на предната част, гърба и всеки ръб. rockslop отвори issue в браузъра ти.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
@@ -865,6 +873,14 @@ not in download mode for a chip rockslop reads: the archive holds what USB tells
 = не е в режим на изтегляне за чип, който rockslop чете: архивът съдържа каквото казва USB
 reading the boot ROM, {0} KiB
 = чета boot ROM, {0} KiB
+reading the PMU's and the SoC's registers
+= чета регистрите на PMU и на SoC
+the key ladder's ADC didn't start: keys on it won't show
+= ADC на стълбицата с бутони не тръгна: бутоните по нея няма да се видят
+register snapshot: {0}
+= снимка на регистрите: {0}
+key test: {0}
+= тест на бутоните: {0}
 triage archive -> {0}
 = архив на диагностиката -> {0}
 could not save the triage archive {0}: {1}

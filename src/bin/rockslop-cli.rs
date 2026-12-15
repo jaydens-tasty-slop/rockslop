@@ -62,7 +62,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, Kind, Lvl, Mode, Phase};
+use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Kind, Lvl, Mode, Phase, KEYS_PRESS, KEYS_REST};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -951,6 +951,18 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     println!();
                 }
                 Event::Ready if !job => return Ok(()),
+                // the key capture: the user's part, loud
+                Event::Keys(Some(KeyStep::Rest(s))) if s == KEYS_REST => {
+                    bar.done();
+                    println!();
+                    println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)");
+                }
+                Event::Keys(Some(KeyStep::Press(s))) if s == KEYS_PRESS => {
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
+                    println!("{bell}!!! NOW PRESS EACH KEY ONCE, one at a time, about a second each, then let go ({KEYS_PRESS} s).");
+                    println!("!!! Tap the power or centre key: don't hold it.");
+                }
+                Event::Keys(None) => println!("key test done"),
                 Event::Triaged(r) => {
                     bar.done();
                     println!("archive  {}", r.path.display());
