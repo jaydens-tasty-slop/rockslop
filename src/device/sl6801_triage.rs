@@ -4,8 +4,10 @@
 //! Addresses and recipes from the YP3 port (docs/hardware.md, the port's
 //! gpio/adc drivers; yp3-a, 2026-12-14). The snapshot only reads; the key
 //! capture also switches the key ladder's ADC on (clock gate, ADC block,
-//! the GPIO3.0 pad to analog), as Rockbox does at start-up: registers in
-//! the SoC, never flash or the PMU.
+//! the GPIO3.0 pad to analog), as Rockbox does at start-up, and probes
+//! GPIO3.12 with its pull-up and pull-down in turn (as the YP3's
+//! Left/Right scan does), putting its pulls back after: registers in the
+//! SoC, never flash or the PMU.
 
 use super::yp3::Yp3;
 use std::fmt::Write;
@@ -20,9 +22,15 @@ const GATE_ADC: u32 = 0x54;
 const GATE_TRIM: u32 = 0x58;
 const GATE_LCD: u32 = 0x5c;
 
+/// GPIO bank `b`'s registers: mux (4 bits a pad) at +0x00..0x10, levels
+/// at +0x10, pull fields A and B (2 bits a pad) at +0x24 and +0x2c.
+fn bank(b: u32) -> u32 {
+    0x4008_1000 + 0x40 * b
+}
+
 /// GPIO bank `b`'s pad levels.
 fn gpio_in(b: u32) -> u32 {
-    0x4008_1000 + 0x40 * b + 0x10
+    bank(b) + 0x10
 }
 const ADC: u32 = 0x4009_6000;
 /// ADC channel 1's sample: the key ladder on GPIO3.0, on every SL6801
@@ -143,44 +151,123 @@ pub fn ladder_on(y: &mut Yp3) -> Result<bool, String> {
     Ok(true)
 }
 
-/// One sample of everything a key can show: the four banks' pad levels,
-/// the ladder, the PMU's level (0x2a: bit 1 the centre key) and its
-/// latched key events (0x31).
+/// The pull probe: the pads probed (if plain, mux 0), and their pull
+/// words as found, with the pull-up and pull-down set. A key to ground
+/// reads low with the pull-up; one to the supply (the YP3's Left), high
+/// with the pull-down. A pad with no pull of its own floats in download
+/// mode, and shows neither.
+pub struct Pulls {
+    /// the pads probed, a mask per bank
+    pub mask: [u32; 4],
+    /// (address, as found, pull-up, pull-down) for each word that changes
+    words: Vec<(u32, u32, u32, u32)>,
+}
+
+/// Pull codes as fields A and B (the YP3 port's gpio driver: up A=2 B=2,
+/// down A=1 B=3).
+const PULL_UP: (u32, u32) = (2, 2);
+const PULL_DOWN: (u32, u32) = (1, 3);
+
+/// The pads probed: (bank, pad). Only GPIO3.12, the family's one known
+/// key pad (the YP3's Left and Right; the YP3-A's card detect). Not every
+/// plain pad: in download mode the panel's bus, its reset, the speaker
+/// amp's enable, the USB strap pads and the card's lines are plain pads
+/// too, and flipping their pulls clocks noise into a powered panel
+/// controller, buzzes the speaker or drops the USB link (yp3,
+/// 2026-12-15, from the port's pin table).
+const PROBED: &[(u32, u32)] = &[(3, 12)];
+
+/// The probed pads that are plain now, and their pull words.
+pub fn pulls(y: &mut Yp3) -> Result<Pulls, String> {
+    let mut mask = [0u32; 4];
+    let mut words = Vec::new();
+    for b in 0..4u32 {
+        for &(_, n) in PROBED.iter().filter(|&&(pb, _)| pb == b) {
+            let m = y.read32(bank(b) + 4 * (n / 8))?;
+            if (m >> (4 * (n % 8))) & 0xf == 0 {
+                mask[b as usize] |= 1 << n;
+            }
+        }
+        for half in 0..2u32 {
+            let pads = (mask[b as usize] >> (16 * half)) & 0xffff;
+            if pads == 0 {
+                continue;
+            }
+            for (off, pick) in [(0x24u32, 0usize), (0x2c, 1)] {
+                let addr = bank(b) + off + 4 * half;
+                let was = y.read32(addr)?;
+                let set = |v: (u32, u32)| {
+                    let f = if pick == 0 { v.0 } else { v.1 };
+                    (0..16).filter(|p| pads & 1 << p != 0).fold(was, |w, p| w & !(3 << (2 * p)) | f << (2 * p))
+                };
+                words.push((addr, was, set(PULL_UP), set(PULL_DOWN)));
+            }
+        }
+    }
+    Ok(Pulls { mask, words })
+}
+
+/// The pulls as found.
+pub fn pulls_back(y: &mut Yp3, p: &Pulls) -> Result<(), String> {
+    for &(addr, was, _, _) in &p.words {
+        y.write32(addr, was)?;
+    }
+    Ok(())
+}
+
+fn levels(y: &mut Yp3) -> Result<[u32; 4], String> {
+    let mut pads = [0; 4];
+    for (b, p) in pads.iter_mut().enumerate() {
+        *p = y.read32(gpio_in(b as u32))?;
+    }
+    Ok(pads)
+}
+
+/// One sample of everything a key can show: the four banks' pad levels
+/// with the plain pads pulled up, then pulled down; the ladder, the PMU's
+/// level (0x2a: bit 1 the centre key) and its latched key events (0x31).
 #[derive(Clone, Copy, PartialEq, Eq, Default)]
 pub struct Sample {
     pub ms: u32,
     pub pads: [u32; 4],
+    pub pads_dn: [u32; 4],
     pub ladder: u32,
     pub pmu2a: u32,
     pub pmu31: u32,
 }
 
-pub fn sample(y: &mut Yp3, t0: Instant, ladder: bool) -> Result<Sample, String> {
-    let mut pads = [0; 4];
-    for (b, p) in pads.iter_mut().enumerate() {
-        *p = y.read32(gpio_in(b as u32))?;
+pub fn sample(y: &mut Yp3, t0: Instant, ladder: bool, p: &Pulls) -> Result<Sample, String> {
+    for &(addr, _, up, _) in &p.words {
+        y.write32(addr, up)?;
     }
+    let pads = levels(y)?;
+    for &(addr, _, _, dn) in &p.words {
+        y.write32(addr, dn)?;
+    }
+    let pads_dn = levels(y)?;
     let ladder = if ladder { y.read32(ADC_KEYS)? & 0xfff } else { 0 };
     let (pmu2a, pmu31) = (y.pmu_read(0x2a)?, y.pmu_read(0x31)?);
-    Ok(Sample { ms: t0.elapsed().as_millis() as u32, pads, ladder, pmu2a, pmu31 })
+    Ok(Sample { ms: t0.elapsed().as_millis() as u32, pads, pads_dn, ladder, pmu2a, pmu31 })
 }
 
 /// How far the ladder may wander at rest and still count as idle.
 const LADDER_JITTER: u32 = 0x40;
 
 fn differs(s: &Sample, idle: &Sample) -> bool {
-    s.pads != idle.pads || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || s.pmu2a != idle.pmu2a || s.pmu31 != idle.pmu31
+    s.pads != idle.pads || s.pads_dn != idle.pads_dn || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || s.pmu2a != idle.pmu2a || s.pmu31 != idle.pmu31
 }
 
 /// What changed from rest, in words: pads that went high or low, the
 /// ladder's value, the PMU's bits.
 fn change(s: &Sample, idle: &Sample) -> String {
     let mut v = Vec::new();
-    for b in 0..4 {
-        let x = s.pads[b] ^ idle.pads[b];
-        for n in 0..32 {
-            if x & 1 << n != 0 {
-                v.push(format!("GPIO{b}.{n} {}", if s.pads[b] & 1 << n != 0 { "high" } else { "low" }));
+    for (now, was, pull) in [(&s.pads, &idle.pads, "pulled up"), (&s.pads_dn, &idle.pads_dn, "pulled down")] {
+        for b in 0..4 {
+            let x = now[b] ^ was[b];
+            for n in 0..32 {
+                if x & 1 << n != 0 {
+                    v.push(format!("GPIO{b}.{n} {} ({pull})", if now[b] & 1 << n != 0 { "high" } else { "low" }));
+                }
             }
         }
     }
@@ -201,22 +288,33 @@ fn change(s: &Sample, idle: &Sample) -> String {
 /// from rest. The PMU's key events latch, so after the centre key's first
 /// press they read as changed until the end: only the pads and the ladder
 /// end a press.
-pub fn report(rest: &[Sample], press: &[Sample], ladder: bool) -> (String, String, usize) {
-    let mut csv = String::from("ms,phase,gpio0,gpio1,gpio2,gpio3,ladder,pmu2a,pmu31\n");
+pub fn report(rest: &[Sample], press: &[Sample], ladder: bool, probed: [u32; 4]) -> (String, String, usize) {
+    let mut csv = String::from("ms,phase,gpio0_up,gpio1_up,gpio2_up,gpio3_up,gpio0_down,gpio1_down,gpio2_down,gpio3_down,ladder,pmu2a,pmu31\n");
     for (phase, ss) in [("rest", rest), ("press", press)] {
         for s in ss {
-            let _ = writeln!(csv, "{},{phase},{:08x},{:08x},{:08x},{:08x},{:03x},{:02x},{:02x}", s.ms, s.pads[0], s.pads[1], s.pads[2], s.pads[3], s.ladder, s.pmu2a, s.pmu31);
+            let (u, d) = (s.pads, s.pads_dn);
+            let _ = writeln!(csv, "{},{phase},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:03x},{:02x},{:02x}", s.ms, u[0], u[1], u[2], u[3], d[0], d[1], d[2], d[3], s.ladder, s.pmu2a, s.pmu31);
         }
     }
-    let idle = rest.iter().max_by_key(|a| rest.iter().filter(|b| b.pads == a.pads && b.ladder.abs_diff(a.ladder) <= LADDER_JITTER).count()).copied().unwrap_or_default();
+    let same = |a: &Sample, b: &Sample| a.pads == b.pads && a.pads_dn == b.pads_dn && a.ladder.abs_diff(b.ladder) <= LADDER_JITTER;
+    let idle = rest.iter().max_by_key(|a| rest.iter().filter(|b| same(a, b)).count()).copied().unwrap_or_default();
     let mut sum = String::from("# Key capture: the user pressed each key once, one at a time\n");
     let _ = writeln!(
         sum,
-        "rest: gpio 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}, ladder {}, PMU[0x2a] 0x{:02x}, PMU[0x31] 0x{:02x}",
+        "# pads probed with their pull-up, then pull-down (GPIO3.12 only, if plain): 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}; a key on another pad with no pull of its own doesn't show",
+        probed[0], probed[1], probed[2], probed[3]
+    );
+    let _ = writeln!(
+        sum,
+        "rest: gpio pulled up 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}, pulled down 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}, ladder {}, PMU[0x2a] 0x{:02x}, PMU[0x31] 0x{:02x}",
         idle.pads[0],
         idle.pads[1],
         idle.pads[2],
         idle.pads[3],
+        idle.pads_dn[0],
+        idle.pads_dn[1],
+        idle.pads_dn[2],
+        idle.pads_dn[3],
         if ladder { format!("0x{:03x}", idle.ladder) } else { "off (the ADC didn't start)".into() },
         idle.pmu2a,
         idle.pmu31
@@ -226,7 +324,7 @@ pub fn report(rest: &[Sample], press: &[Sample], ladder: bool) -> (String, Strin
         let _ = writeln!(sum, "# {unsettled} of {} rest samples differ from it (a key held, or a noisy pad)", rest.len());
     }
     // a press: pads or ladder away from rest; the PMU's latch rides along
-    let away = |s: &Sample| s.pads != idle.pads || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || (s.pmu2a ^ idle.pmu2a) & 2 != 0;
+    let away = |s: &Sample| s.pads != idle.pads || s.pads_dn != idle.pads_dn || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || (s.pmu2a ^ idle.pmu2a) & 2 != 0;
     let mut n = 0;
     let mut i = 0;
     let mut latched = idle.pmu31;
@@ -246,7 +344,7 @@ pub fn report(rest: &[Sample], press: &[Sample], ladder: bool) -> (String, Strin
         n += 1;
         let run = &press[start..i];
         // the run's commonest state names it
-        let mid = run.iter().max_by_key(|a| run.iter().filter(|b| b.pads == a.pads && b.ladder.abs_diff(a.ladder) <= LADDER_JITTER).count()).unwrap();
+        let mid = run.iter().max_by_key(|a| run.iter().filter(|b| same(a, b)).count()).unwrap();
         let (a, b) = (run[0].ms as f32 / 1000.0, run[run.len() - 1].ms as f32 / 1000.0);
         let _ = writeln!(sum, "{a:6.2} s  press {n}, {:.2} s: {}", b - a, change(mid, &Sample { pmu31: mid.pmu31, ..idle }));
     }
@@ -262,25 +360,30 @@ mod tests {
 
     #[test]
     fn presses_from_samples() {
-        let rest: Vec<Sample> = (0..20).map(|k| Sample { ms: k * 50, pads: [0, 0, 0, 1], ladder: 0xc95 + k % 3, pmu2a: 0x4c, pmu31: 0 }).collect();
+        // GPIO3.12 idles high pulled up, low pulled down (no key on it)
+        let at = |ms| Sample { ms, pads: [0, 0, 0, 1 | 1 << 12], pads_dn: [0, 0, 0, 1], ladder: 0xc96, pmu2a: 0x4c, pmu31: 0 };
+        let rest: Vec<Sample> = (0..20).map(|k| Sample { ladder: 0xc95 + k % 3, ..at(k * 50) }).collect();
         let mut press = Vec::new();
-        for k in 0..60u32 {
-            let mut s = Sample { ms: 1000 + k * 50, pads: [0, 0, 0, 1], ladder: 0xc96, pmu2a: 0x4c, pmu31: 0 };
+        for k in 0..80u32 {
+            let mut s = at(1000 + k * 50);
             match k {
-                // Down on the ladder, then the pad of GPIO3.12, then the
-                // centre key (PMU level and latch)
+                // Down on the ladder; Right (GPIO3.12 to ground: low
+                // pulled up); Left (to the supply: high pulled down); then
+                // the centre key (PMU level and latch)
                 5..=10 => s.ladder = 0x4a0,
-                20..=25 => s.pads[3] |= 1 << 12,
-                35..=38 => (s.pmu2a, s.pmu31) = (0x4e, 0x40),
-                39.. => s.pmu31 = 0x40,
+                20..=25 => s.pads[3] &= !(1 << 12),
+                35..=40 => s.pads_dn[3] |= 1 << 12,
+                55..=58 => (s.pmu2a, s.pmu31) = (0x4e, 0x40),
+                59.. => s.pmu31 = 0x40,
                 _ => {}
             }
             press.push(s);
         }
-        let (csv, sum, n) = report(&rest, &press, true);
-        assert_eq!(n, 3, "{sum}");
-        assert!(sum.contains("ladder 0x4a0") && sum.contains("GPIO3.12 high") && sum.contains("PMU[0x2a] 0x4e"), "{sum}");
+        let (csv, sum, n) = report(&rest, &press, true, [0, 0, 0, 1 << 12]);
+        assert_eq!(n, 4, "{sum}");
+        assert!(sum.contains("ladder 0x4a0") && sum.contains("PMU[0x2a] 0x4e"), "{sum}");
+        assert!(sum.contains("GPIO3.12 low (pulled up)") && sum.contains("GPIO3.12 high (pulled down)"), "{sum}");
         assert!(sum.contains("latched 0x40"), "{sum}");
-        assert_eq!(csv.lines().count(), 1 + 20 + 60);
+        assert_eq!(csv.lines().count(), 1 + 20 + 80);
     }
 }

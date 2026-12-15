@@ -1132,8 +1132,26 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     if !ladder {
         ev.warn("the key ladder's ADC didn't start: keys on it won't show");
     }
+    let pulls = sl6801_triage::pulls(y)?;
     let t0 = Instant::now();
-    let mut take = |secs: u32, step: fn(u32) -> KeyStep| -> Result<Vec<sl6801_triage::Sample>, String> {
+    let r = capture(y, ev, t0, ladder, &pulls);
+    // the pulls as found, whatever happened
+    let back = sl6801_triage::pulls_back(y, &pulls);
+    let (rest, press) = r?;
+    back?;
+    ev.send(Event::Keys(None));
+    let (csv, sum, n) = sl6801_triage::report(&rest, &press, ladder, pulls.mask);
+    ev.probe("KEYS", format!("{n} presses seen, {} samples", rest.len() + press.len()), None);
+    a.fact("KEYS", format!("{n} presses seen"));
+    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each press and what it changed");
+    a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
+    Ok(())
+}
+
+/// The warning, the keys at rest, then the presses.
+type Samples = Vec<sl6801_triage::Sample>;
+fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls) -> Result<(Samples, Samples), String> {
+    let mut take = |secs: u32, step: fn(u32) -> KeyStep| -> Result<Samples, String> {
         let mut out = Vec::new();
         let start = Instant::now();
         let mut said = u32::MAX;
@@ -1143,7 +1161,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
                 said = left;
                 ev.send(Event::Keys(Some(step(left))));
             }
-            out.push(sl6801_triage::sample(y, t0, ladder)?);
+            out.push(sl6801_triage::sample(y, t0, ladder, pulls)?);
         }
         Ok(out)
     };
@@ -1152,13 +1170,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     take(KEYS_READY, KeyStep::Ready)?;
     let rest = take(KEYS_REST, KeyStep::Rest)?;
     let press = take(KEYS_PRESS, KeyStep::Press)?;
-    ev.send(Event::Keys(None));
-    let (csv, sum, n) = sl6801_triage::report(&rest, &press, ladder);
-    ev.probe("KEYS", format!("{n} presses seen, {} samples", rest.len() + press.len()), None);
-    a.fact("KEYS", format!("{n} presses seen"));
-    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each press and what it changed");
-    a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads, ladder, PMU");
-    Ok(())
+    Ok((rest, press))
 }
 
 /// Which board, from the whole flash. With Rockbox on it a YP3-S and a
