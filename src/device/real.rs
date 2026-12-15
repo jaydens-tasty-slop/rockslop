@@ -978,7 +978,21 @@ impl Real {
                         ev.warn(format!("that image is not this player's ({why}): taking {} instead", own.path.display()));
                         img = data;
                     }
-                    None => return Err(err!(E427, "this image is not this player's: {why}. Nothing was written")),
+                    None => {
+                        // what is here, to pick from (or to see that none is)
+                        let here: Vec<String> = backup::list(kind)
+                            .into_iter()
+                            .filter(|b| b.stock)
+                            .map(|b| format!("{} ({})", b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), backup::what(kind, &b)))
+                            .collect();
+                        let model = if id.boards.is_empty() { "a model rockslop doesn't know".to_string() } else { id.boards.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or ") };
+                        return Err(err!(
+                            E427,
+                            "this image is not this player's: {why}. No stock backup on this computer is this player's ({model}); the stock ones here: {}. Its own may be on its card, .rockbox/{}-...-stock.bin, left there when rockslop flashed it: pass that as IMAGE. Nothing was written",
+                            if here.is_empty() { "none".to_string() } else { here.join("; ") },
+                            kind.id()
+                        ));
+                    }
                 }
             }
             // the YP4 family: the window is the unit's own, and the image's

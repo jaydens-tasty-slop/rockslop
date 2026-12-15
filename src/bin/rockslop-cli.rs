@@ -993,7 +993,7 @@ fn backups(kind: Option<Kind>) {
         for b in backup::list(k) {
             any = true;
             let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-            println!("  {:5} unit {:08x}  {}  {:5}  {name}", k.name(), b.fingerprint, b.stamp, if b.stock { "stock" } else { "other" });
+            println!("  {:5} unit {:08x}  {}  {:5}  {name}  ({})", k.name(), b.fingerprint, b.stamp, if b.stock { "stock" } else { "other" }, backup::what(k, &b));
         }
     }
     if !any {

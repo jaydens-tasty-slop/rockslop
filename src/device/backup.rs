@@ -149,6 +149,23 @@ pub fn fitting(kind: Kind, cur: &[u8], boards: &[Board]) -> Option<(Backup, Vec<
     })
 }
 
+/// What a backup holds, for a list: the model and stock version rockslop
+/// knows it as, else the model its boot region says, and whether it has
+/// Rockbox in it.
+pub fn what(kind: Kind, b: &Backup) -> String {
+    let img = match load(&b.path, kind.geometry().size as usize) {
+        Ok(i) => i,
+        Err(e) => return format!("unreadable: {e}"),
+    };
+    match known(kind, &img) {
+        Some((board, v)) => format!("{} stock {v}", board.name()),
+        None => {
+            let model = super::board::of_image(kind, &img).map_or("model unknown", Board::name);
+            format!("{model}, {}", if is_stock(kind, &img) { "stock" } else { "Rockbox in it" })
+        }
+    }
+}
+
 /// An existing backup with exactly this content, if any.
 pub fn find_same(kind: Kind, fingerprint: u32, image: &[u8]) -> Option<Backup> {
     let want = sha256(image);
