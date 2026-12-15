@@ -251,6 +251,10 @@ NO USB DISK
 = USB डिस्क नहीं
 SET USB MODE TO MASS STORAGE
 = USB Mode को Mass Storage पर सेट करें
+UNPLUG THE OTHER PLAYERS
+= बाकी प्लेयर अनप्लग करें
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP नहीं जानता कि कौन-सा कार्ड इसका है
 SD CARD
 = SD कार्ड
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = कुल {0} सेकंड
 {0} loaded, checksum OK
 = {0} लोड हुआ, चेकसम ठीक
-backup is from another unit; its per-unit sectors are left alone
-= बैकअप दूसरी यूनिट का है; यूनिट-विशिष्ट सेक्टर छोड़ दिए गए
 waiting for Rockbox's USB disk
 = Rockbox की USB डिस्क की प्रतीक्षा
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 हाथ से डाउनलोड मोड में जाता है: USB जोड़ते समय Down दबाए रखें
 battery too low to flash safely ({0})
 = सुरक्षित फ़्लैश के लिए बैटरी बहुत कम ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1} प्लेयर प्लग इन हैं और USB पर उन्हें अलग पहचानने का कोई तरीका नहीं: जिसे इंस्टॉल करना है उसके सिवा सब अनप्लग करें। कुछ नहीं लिखा गया
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= Rockbox चलाने वाले एक से अधिक प्लेयर प्लग इन हैं: जिसे इंस्टॉल करना है उसके सिवा सब अनप्लग करें, कार्ड चरण जारी है
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Rockbox चलाने वाले {0} प्लेयर प्लग इन हैं और पता नहीं चलता कि कौन-सा कार्ड इसका है: बाकी अनप्लग करें, फिर कार्ड सिंक करें
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= प्लेयर की पावर चिप ने स्टार्ट-अप सेटिंग नहीं ली (PMU{0} में 0x{1} है, 0x{2} नहीं): चालू करने के लिए बंद करके फिर चालू करें
+this player is the {0}, not the {1} picked: installing for the {2}
+= यह प्लेयर {0} है, चुना हुआ {1} नहीं: {2} के लिए इंस्टॉल हो रहा है
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= इमेज के सेटिंग और कैलिब्रेशन सेक्टर प्लेयर के सेक्टरों से अलग हैं (दूसरी यूनिट, या बाद में सहेजी सेटिंग): प्लेयर के ही रहेंगे
 the player came back in download mode: the new firmware did not start
 = प्लेयर डाउनलोड मोड में लौट आया: नया फ़र्मवेयर शुरू नहीं हुआ
 this package is for {0}, not {1}

@@ -251,6 +251,10 @@ NO USB DISK
 = NENIU USB-DISKO
 SET USB MODE TO MASS STORAGE
 = AGORDU USB MODE AL MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= MALKONEKTU LA ALIAJN LUDILOJN
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NE SCIAS KIU KARTO ESTAS DE ĈI TIU
 SD CARD
 = SD-KARTO
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = sume {0} s
 {0} loaded, checksum OK
 = {0} ŝargita, kontrolsumo OK
-backup is from another unit; its per-unit sectors are left alone
-= la kopio estas de alia ekzemplero; ĝiaj ekzempler-propraj sektoroj restas netuŝitaj
 waiting for Rockbox's USB disk
 = atendante la USB-diskon de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = la YP3 eniras elŝutan modon permane: tenu Down dum konekto de USB
 battery too low to flash safely ({0})
 = akumulilo tro malplena por sekura flash-skribo ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} ludiloj {1} estas konektitaj kaj nenio distingas ilin per USB: malkonektu ĉiujn krom tiu por instali. Nenio estis skribita
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= pli ol unu ludilo kun Rockbox estas konektita: malkonektu ĉiujn krom la instalata, kaj la karta paŝo daŭras
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} ludiloj kun Rockbox estas konektitaj kaj nenio montras kiu karto apartenas al ĉi tiu: malkonektu la aliajn, poste SINKRONIGI LA KARTON
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= la energi-peceto de la ludilo ne akceptis la startan agordon (PMU{0} legas 0x{1}, ne 0x{2}): malŝaltu kaj reŝaltu ĝin por starti
+this player is the {0}, not the {1} picked: installing for the {2}
+= ĉi tiu ludilo estas la {0}, ne la elektita {1}: instalado por la {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= la agordaj kaj kalibraj sektoroj de la bildo diferencas de tiuj de la ludilo (alia ekzemplero, aŭ agordoj konservitaj poste): tiuj de la ludilo restas
 the player came back in download mode: the new firmware did not start
 = la ludilo revenis en elŝuta modo: la nova programaro ne ekfunkciis
 this package is for {0}, not {1}

@@ -80,6 +80,7 @@ pub fn event(e: &Event) {
         Event::NeedCard(b) => line("CARD", if *b { "no card in the player" } else { "card present" }),
         Event::Board(id) => line("BOARD", &format!("{} ({})", id.label(), id.why)),
         Event::NeedDisk(b) => line("CARD", if *b { "no USB disk from Rockbox" } else { "USB disk present" }),
+        Event::Several(b) => line("CARD", if *b { "several Rockbox disks" } else { "one Rockbox disk" }),
         Event::CardOffer(o) => line("CARD", &format!("offered {} ({} bytes, {}) at {}", o.label, o.size, o.fs, o.mount.display())),
         Event::NeedRom(b) => line("USB", if *b { "waiting for download mode (M + USB)" } else { "download mode answering" }),
         Event::Bus(all) => line("BUS", &all.iter().map(|p| p.id()).collect::<Vec<_>>().join(" ")),

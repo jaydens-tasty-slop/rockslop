@@ -251,6 +251,10 @@ NO USB DISK
 = INGEN USB-DISK
 SET USB MODE TO MASS STORAGE
 = SÆT USB MODE TIL MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= FRAKOBL DE ANDRE AFSPILLERE
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP KAN IKKE SE, HVILKET KORT DER HØRER TIL
 SD CARD
 = SD-KORT
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = i alt {0} s
 {0} loaded, checksum OK
 = {0} indlæst, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= backup er fra en anden enhed; dens enhedsspecifikke sektorer røres ikke
 waiting for Rockbox's USB disk
 = venter på Rockbox' USB-disk
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 går i downloadtilstand manuelt: hold DOWN nede, mens du tilslutter USB
 battery too low to flash safely ({0})
 = batteri for lavt til sikker flashing ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1}-afspillere er tilsluttet, og intet adskiller dem på USB: frakobl alle undtagen den, der skal installeres. Intet blev skrevet
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= mere end én afspiller med Rockbox er tilsluttet: frakobl alle undtagen den, der installeres, og korttrinnet fortsætter
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} afspillere med Rockbox er tilsluttet, og intet viser, hvilket kort der hører til denne: frakobl de andre, og SYNKRONISÉR KORTET
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= afspillerens strømchip tog ikke imod opstartsindstillingen (PMU{0} viser 0x{1}, ikke 0x{2}): sluk og tænd den for at starte den
+this player is the {0}, not the {1} picked: installing for the {2}
+= denne afspiller er {0}, ikke den valgte {1}: installerer til {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= billedets indstillings- og kalibreringssektorer afviger fra afspillerens (en anden enhed, eller indstillinger gemt siden): afspillerens bevares
 the player came back in download mode: the new firmware did not start
 = afspilleren kom tilbage i downloadtilstand: den nye firmware startede ikke
 this package is for {0}, not {1}

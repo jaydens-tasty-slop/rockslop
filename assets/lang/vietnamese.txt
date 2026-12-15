@@ -251,6 +251,10 @@ NO USB DISK
 = KHÔNG CÓ Ổ USB
 SET USB MODE TO MASS STORAGE
 = ĐẶT CHẾ ĐỘ USB THÀNH Ổ LƯU TRỮ
+UNPLUG THE OTHER PLAYERS
+= RÚT CÁC MÁY KHÁC
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP KHÔNG BIẾT THẺ NÀO LÀ CỦA MÁY NÀY
 SD CARD
 = THẺ SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = tổng {0} s
 {0} loaded, checksum OK
 = đã nạp {0}, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= bản sao lưu từ máy khác; các sector riêng của máy được để yên
 waiting for Rockbox's USB disk
 = đang chờ ổ USB của Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 vào chế độ tải bằng tay: giữ Down khi cắm USB
 battery too low to flash safely ({0})
 = pin quá yếu để flash an toàn ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Đang cắm {0} máy {1} và USB không phân biệt được: hãy rút hết trừ máy cần cài. Chưa ghi gì cả
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= đang cắm nhiều hơn một máy chạy Rockbox: hãy rút hết trừ máy đang cài, bước thẻ vẫn tiếp tục
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Đang cắm {0} máy chạy Rockbox và không biết thẻ nào là của máy này: hãy rút các máy khác, rồi ĐỒNG BỘ THẺ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= chip nguồn của máy không nhận cài đặt khởi động (PMU{0} đọc 0x{1}, không phải 0x{2}): tắt rồi bật lại để khởi động
+this player is the {0}, not the {1} picked: installing for the {2}
+= máy này là {0}, không phải {1} đã chọn: đang cài cho {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= vùng cài đặt và hiệu chuẩn của ảnh khác với của máy (máy khác, hoặc cài đặt đã lưu về sau): giữ nguyên của máy
 the player came back in download mode: the new firmware did not start
 = máy quay lại chế độ tải: firmware mới không khởi động
 this package is for {0}, not {1}

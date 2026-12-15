@@ -251,6 +251,10 @@ NO USB DISK
 = USB 디스크 없음
 SET USB MODE TO MASS STORAGE
 = USB 모드를 대용량 저장 장치로 설정
+UNPLUG THE OTHER PLAYERS
+= 다른 플레이어 분리
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP이 이 플레이어의 카드를 알 수 없음
 SD CARD
 = SD 카드
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = 총 {0}초
 {0} loaded, checksum OK
 = {0} 로드됨, 체크섬 OK
-backup is from another unit; its per-unit sectors are left alone
-= 백업이 다른 기기의 것입니다; 기기별 섹터는 건드리지 않습니다
 waiting for Rockbox's USB disk
 = Rockbox의 USB 디스크 대기 중
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3는 수동으로 다운로드 모드에 진입: USB 연결 중 아래 키를 길게 누르세요
 battery too low to flash safely ({0})
 = 배터리가 부족하여 안전하게 플래시할 수 없음 ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {1} 플레이어 {0}대가 연결되어 있고 USB로는 구분할 수 없음: 설치할 것만 남기고 모두 분리하세요. 아무것도 기록되지 않았습니다
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= Rockbox가 실행 중인 플레이어가 둘 이상 연결됨: 설치할 것만 남기고 모두 분리하세요, 카드 단계는 계속됩니다
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Rockbox가 실행 중인 플레이어 {0}대가 연결되어 있고 어느 카드가 이 플레이어 것인지 알 수 없음: 나머지를 분리한 다음 카드 동기화
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= 플레이어의 전원 칩이 시작 설정을 받아들이지 않음 (PMU{0} 값 0x{1}, 0x{2} 아님): 껐다 켜서 시작하세요
+this player is the {0}, not the {1} picked: installing for the {2}
+= 이 플레이어는 {0}이며 선택한 {1}이 아님: {2}용으로 설치 중
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= 이미지의 설정 및 보정 섹터가 플레이어의 것과 다름 (다른 기기이거나 이후 저장된 설정): 플레이어의 것을 유지함
 the player came back in download mode: the new firmware did not start
 = 플레이어가 다운로드 모드로 돌아옴: 새 펌웨어가 시작되지 않음
 this package is for {0}, not {1}

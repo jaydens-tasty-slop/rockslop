@@ -251,6 +251,10 @@ NO USB DISK
 = GEEN USB-SCHIJF
 SET USB MODE TO MASS STORAGE
 = ZET USB-MODUS OP MASSAOPSLAG
+UNPLUG THE OTHER PLAYERS
+= ONTKOPPEL DE ANDERE SPELERS
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP WEET NIET WELKE KAART BIJ DEZE HOORT
 SD CARD
 = SD-KAART
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = totaal {0} s
 {0} loaded, checksum OK
 = {0} geladen, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= backup komt van een ander apparaat; de apparaatspecifieke sectoren blijven ongemoeid
 waiting for Rockbox's USB disk
 = wachten op de USB-schijf van Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = de YP3 gaat met de hand in downloadmodus: houd DOWN ingedrukt tijdens het aansluiten van USB
 battery too low to flash safely ({0})
 = batterij te zwak om veilig te flashen ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1}-spelers zijn aangesloten en niets onderscheidt ze via USB: ontkoppel alle behalve die je wilt installeren. Er is niets geschreven
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= meer dan één speler met Rockbox is aangesloten: ontkoppel alle behalve die geïnstalleerd wordt, en de kaartstap gaat door
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} spelers met Rockbox zijn aangesloten en niets toont welke kaart bij deze hoort: ontkoppel de andere, daarna KAART SYNCHRONISEREN
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= de voedingschip van de speler nam de opstartinstelling niet over (PMU{0} leest 0x{1}, niet 0x{2}): zet hem uit en weer aan om te starten
+this player is the {0}, not the {1} picked: installing for the {2}
+= deze speler is de {0}, niet de gekozen {1}: installeren voor de {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= de instellings- en kalibratiesectoren van het image wijken af van die van de speler (ander toestel, of sindsdien opgeslagen instellingen): die van de speler blijven
 the player came back in download mode: the new firmware did not start
 = de speler kwam terug in downloadmodus: de nieuwe firmware startte niet
 this package is for {0}, not {1}

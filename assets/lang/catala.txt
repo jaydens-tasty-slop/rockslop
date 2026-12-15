@@ -251,6 +251,10 @@ NO USB DISK
 = SENSE DISC USB
 SET USB MODE TO MASS STORAGE
 = POSA USB MODE A MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= DESCONNECTA ELS ALTRES REPRODUCTORS
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NO SAP QUINA TARGETA ÉS D'AQUEST
 SD CARD
 = TARGETA SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = total {0} s
 {0} loaded, checksum OK
 = {0} carregat, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= la còpia és d'una altra unitat; els seus sectors propis de cada unitat es deixen intactes
 waiting for Rockbox's USB disk
 = esperant el disc USB de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = el YP3 entra en mode descàrrega a mà: mantén Down en connectar l'USB
 battery too low to flash safely ({0})
 = bateria massa baixa per flaixejar amb seguretat ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Hi ha {0} reproductors {1} connectats i res no els distingeix per USB: desconnecta tots menys el que s'ha d'instal·lar. No s'ha escrit res
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= hi ha més d'un reproductor amb Rockbox connectat: desconnecta tots menys el que s'instal·la, i el pas de la targeta continua
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Hi ha {0} reproductors amb Rockbox connectats i res indica quina targeta és la d'aquest: desconnecta els altres i després SINCRONITZA TARGETA
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= el xip d'energia del reproductor no ha pres l'ajust d'arrencada (PMU{0} llegeix 0x{1}, no 0x{2}): apaga'l i engega'l per arrencar-lo
+this player is the {0}, not the {1} picked: installing for the {2}
+= aquest reproductor és el {0}, no el {1} triat: s'instal·la per al {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= els sectors d'ajustos i calibratge de la imatge difereixen dels del reproductor (una altra unitat, o ajustos desats des d'aleshores): es mantenen els del reproductor
 the player came back in download mode: the new firmware did not start
 = el reproductor ha tornat en mode descàrrega: el nou firmware no ha arrencat
 this package is for {0}, not {1}

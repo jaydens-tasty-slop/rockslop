@@ -251,6 +251,10 @@ NO USB DISK
 = ΧΩΡΙΣ ΔΙΣΚΟ USB
 SET USB MODE TO MASS STORAGE
 = ΟΡΙΣΕ ΛΕΙΤΟΥΡΓΙΑ USB ΣΕ ΕΣΩΤΕΡΙΚΗ ΜΝΗΜΗ
+UNPLUG THE OTHER PLAYERS
+= ΑΠΟΣΥΝΔΕΣΕ ΤΙΣ ΑΛΛΕΣ ΣΥΣΚΕΥΕΣ
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ΤΟ ROCKSLOP ΔΕΝ ΞΕΡΕΙ ΠΟΙΑ ΚΑΡΤΑ ΕΙΝΑΙ ΑΥΤΗΣ
 SD CARD
 = ΚΑΡΤΑ SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = σύνολο {0} s
 {0} loaded, checksum OK
 = {0} φορτώθηκε, άθροισμα ελέγχου OK
-backup is from another unit; its per-unit sectors are left alone
-= το αντίγραφο είναι από άλλη μονάδα. οι τομείς της κάθε μονάδας μένουν ανέγγιχτοι
 waiting for Rockbox's USB disk
 = αναμονή για δίσκο USB του Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = το YP3 μπαίνει σε λειτουργία λήψης χειροκίνητα: κράτα Down κατά τη σύνδεση USB
 battery too low to flash safely ({0})
 = η μπαταρία είναι πολύ χαμηλή για ασφαλές flash ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Είναι συνδεδεμένες {0} συσκευές {1} και τίποτα δεν τις ξεχωρίζει στο USB. αποσύνδεσε όλες εκτός από αυτήν που θα εγκατασταθεί. Δεν γράφτηκε τίποτα
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= είναι συνδεδεμένη πάνω από μία συσκευή με Rockbox. αποσύνδεσε όλες εκτός από αυτήν που εγκαθίσταται και το βήμα της κάρτας συνεχίζεται
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Είναι συνδεδεμένες {0} συσκευές με Rockbox και τίποτα δεν δείχνει ποια κάρτα είναι αυτής. αποσύνδεσε τις άλλες και μετά ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= το τσιπ ισχύος της συσκευής δεν δέχτηκε τη ρύθμιση εκκίνησης (το PMU{0} διαβάζει 0x{1}, όχι 0x{2}). σβήσε την και άναψέ την για εκκίνηση
+this player is the {0}, not the {1} picked: installing for the {2}
+= αυτή η συσκευή είναι η {0}, όχι η {1} που επιλέχθηκε. εγκατάσταση για την {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= τα τμήματα ρυθμίσεων και βαθμονόμησης της εικόνας διαφέρουν από της συσκευής (άλλη μονάδα ή ρυθμίσεις που αποθηκεύτηκαν έκτοτε). μένουν της συσκευής
 the player came back in download mode: the new firmware did not start
 = η συσκευή επέστρεψε σε λειτουργία λήψης: το νέο firmware δεν ξεκίνησε
 this package is for {0}, not {1}

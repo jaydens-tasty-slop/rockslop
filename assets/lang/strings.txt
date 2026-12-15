@@ -354,6 +354,9 @@ THEN PRESS RESET
 # own menu words, as in the "no USB disk from Rockbox yet" log line.
 NO USB DISK
 SET USB MODE TO MASS STORAGE
+# more than one player running Rockbox is plugged in: which card is this one's?
+UNPLUG THE OTHER PLAYERS
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
 SD CARD
 NO CARD
 READ BACK
@@ -496,7 +499,6 @@ firmware is up
 Rockbox did not show up as a USB disk; the card was not updated
 total {0} s
 {0} loaded, checksum OK
-backup is from another unit; its per-unit sectors are left alone
 waiting for Rockbox's USB disk
 # the menu path is the player's: use Rockbox's own names for these menus
 # and for "Mass Storage" in this language
@@ -551,6 +553,16 @@ the player did not come back in download mode
 the YP3 enters download mode by hand: hold Down while connecting USB
 # {0} = a voltage such as "3.21 V"
 battery too low to flash safely ({0})
+# several identical players plugged in at once; {0} = a number, {1} = YP3, TS17 or YP4
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+# {0} = a number; SYNC THE CARD is the button
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+# after a good write; PMU{0} is a register (PMU20), 0x{1} and 0x{2} hex bytes
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+# {0} and {2}: the model plugged in (YP3-A); {1}: the model picked in the list (YP3-S)
+this player is the {0}, not the {1} picked: installing for the {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
 the player came back in download mode: the new firmware did not start
 this package is for {0}, not {1}
 this player's flash at 0x{0} is not what the package was built for; nothing was written

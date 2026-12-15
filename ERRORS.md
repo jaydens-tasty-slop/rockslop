@@ -53,6 +53,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E216 | Some other USB error (message follows). | Reconnect and retry. Report it if it repeats. |
 | E217 | A USB write was cut short. | Check the cable. Retry. |
 | E218 | The player sent an empty reply. | Reconnect in download mode. Retry. |
+| E219 | Two or more players of one family are plugged in (two YP3-family players, say: in download mode or running Rockbox). They look the same on USB (the same id, and in download mode the same serial on every unit), so nothing tells which one a flash would reach, or whose card it would fill. Nothing was written. | Unplug all but the one to install, then try again. |
 | E220 | The boot ROM sent a garbled status. | Reconnect in download mode. Retry. |
 | E221 | The boot ROM rejected a command. | Reconnect in download mode. Retry. |
 | E222 | Windows: the player's download mode has no disk to send commands through. | Reconnect it in download mode. If it repeats, install WinUSB with Zadig. |
@@ -123,6 +124,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E502 | The card could not be mounted (five tries). | Mount it yourself, then flash again. Unchanged sectors are skipped. |
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |
 | E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Put a card in the player and press RESET. Then SYNC THE CARD (`rockslop-cli sync`). |
+| E505 | The firmware is in, but more than one player running Rockbox stayed plugged in through the card step (ten minutes), and nothing tells which card is this one's. Nothing was written to any card. | Unplug the others, then SYNC THE CARD (`rockslop-cli sync`). |
 | E510 | Not enough free space on the card. | Free some space. Flash again. |
 | E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. |
 | E512 | The wait for a card in a card reader was cancelled. | Nothing to do. |

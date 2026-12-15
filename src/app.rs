@@ -366,6 +366,8 @@ struct Job {
     need_card: bool,
     /// Rockbox is up without a USB disk (USB Mode: Charge Only?)
     need_disk: bool,
+    /// more than one player's Rockbox disk: the card step waits
+    several: bool,
     /// the YP4 family's download mode closed: connect again, holding M
     need_rom: bool,
     /// a card sync to a card in a card reader (Cmd::SyncTo)
@@ -385,7 +387,7 @@ struct Job {
 impl Job {
     /// waiting on the user (a card, the disk, or the ROM): amber
     fn waiting(&self) -> bool {
-        self.need_card || self.need_disk || self.need_rom
+        self.need_card || self.need_disk || self.need_rom || self.several
     }
 }
 
@@ -1132,6 +1134,14 @@ impl App {
                     }
                     self.board = Some(id);
                 }
+                Event::Several(b) => {
+                    if b && !self.job.several {
+                        self.kick = 0.7;
+                        self.flash = 0.4;
+                        self.flash_col = pal::AMBER;
+                    }
+                    self.job.several = b;
+                }
                 Event::NeedDisk(b) => {
                     if b && !self.job.need_disk {
                         self.kick = 0.7;
@@ -1164,6 +1174,7 @@ impl App {
                     self.job.need_card = false;
                     self.job.need_disk = false;
                     self.job.need_rom = false;
+                    self.job.several = false;
                 }
                 Event::CardOffer(o) => {
                     if let Some(r) = &mut self.reader {
@@ -1194,6 +1205,7 @@ impl App {
                         self.job.need_card = false;
                         self.job.need_disk = false;
                         self.job.need_rom = false;
+                        self.job.several = false;
                     } else {
                         self.link.probing = false;
                         self.link.error = Some(e);
@@ -4643,6 +4655,23 @@ impl App {
             if let Some(p) = self.anchor_px(self.sel, Feature::Usb) {
                 trace(p, vec2(r.x + r.w / 2.0, r.y + r.h), pal::AMBER, 1.0, t);
             }
+        } else if job.several {
+            // two players' disks: which card is this one's, nothing tells
+            let na = ease_out_cubic(clamp01(st.min(9.0)));
+            let r = Rect::new(cx - 230.0, 150.0, 460.0, 92.0);
+            ui::panel(r, pal::AMBER, na);
+            text::glitch_title(&self.g, tr("UNPLUG THE OTHER PLAYERS"), vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
+            text::draw_spaced_fit(
+                &self.g,
+                Face::Semi,
+                tr("ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S"),
+                vec2(r.x + r.w / 2.0, r.y + 72.0),
+                12.0,
+                pal::ICE,
+                Align::Center,
+                3.0,
+                r.w - 30.0,
+            );
         } else if job.need_disk {
             // Rockbox is up and charging, but offers no disk: the setting
             // is on the player, so say where

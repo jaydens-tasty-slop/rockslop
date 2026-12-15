@@ -251,6 +251,10 @@ NO USB DISK
 = ไม่มีดิสก์ USB
 SET USB MODE TO MASS STORAGE
 = ตั้ง USB Mode เป็น Mass Storage
+UNPLUG THE OTHER PLAYERS
+= ถอดสายเครื่องอื่น
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP ไม่รู้ว่าการ์ดใบไหนเป็นของเครื่องนี้
 SD CARD
 = การ์ด SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = รวม {0} วินาที
 {0} loaded, checksum OK
 = โหลด {0} แล้ว เช็กซัม OK
-backup is from another unit; its per-unit sectors are left alone
-= ไฟล์สำรองมาจากเครื่องอื่น; เซกเตอร์เฉพาะเครื่องจึงไม่ถูกแตะ
 waiting for Rockbox's USB disk
 = รอดิสก์ USB ของ Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 เข้าโหมดดาวน์โหลดด้วยมือ: กด Down ค้างขณะเสียบ USB
 battery too low to flash safely ({0})
 = แบตเตอรี่ต่ำเกินกว่าจะแฟลชอย่างปลอดภัย ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= เสียบเครื่อง {1} อยู่ {0} เครื่อง และ USB แยกไม่ออก: ถอดสายทุกเครื่องยกเว้นเครื่องที่จะติดตั้ง ยังไม่ได้เขียนอะไร
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= เสียบเครื่องที่รัน Rockbox มากกว่าหนึ่งเครื่อง: ถอดสายทุกเครื่องยกเว้นเครื่องที่ติดตั้ง ขั้นตอนการ์ดดำเนินต่อ
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= เสียบเครื่องที่รัน Rockbox อยู่ {0} เครื่อง และไม่รู้ว่าการ์ดใบไหนเป็นของเครื่องนี้: ถอดสายเครื่องอื่น แล้วซิงก์การ์ด
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= ชิปจ่ายไฟของเครื่องไม่รับค่าเริ่มต้น (PMU{0} อ่านได้ 0x{1} ไม่ใช่ 0x{2}): ปิดแล้วเปิดเครื่องใหม่เพื่อเริ่มทำงาน
+this player is the {0}, not the {1} picked: installing for the {2}
+= เครื่องนี้คือ {0} ไม่ใช่ {1} ที่เลือก: กำลังติดตั้งสำหรับ {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= เซกเตอร์การตั้งค่าและการสอบเทียบของอิมเมจต่างจากในเครื่อง (เครื่องอื่น หรือมีการบันทึกค่าไว้ภายหลัง): ของในเครื่องคงอยู่
 the player came back in download mode: the new firmware did not start
 = เครื่องกลับมาในโหมดดาวน์โหลด: เฟิร์มแวร์ใหม่ไม่ทำงาน
 this package is for {0}, not {1}

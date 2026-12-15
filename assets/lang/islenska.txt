@@ -251,6 +251,10 @@ NO USB DISK
 = ENGINN USB DISKUR
 SET USB MODE TO MASS STORAGE
 = STILLA USB MODE Á MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= TAKTU AÐRA SPILARA ÚR SAMB.
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP VEIT EKKI HVER KORT ÞESSA ER
 SD CARD
 = SD KORT
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = alls {0} s
 {0} loaded, checksum OK
 = {0} hlaðið, tékksumma í lagi
-backup is from another unit; its per-unit sectors are left alone
-= afritið er úr öðru tæki; sérgeirar hvers tækis eru látnir í friði
 waiting for Rockbox's USB disk
 = bíð eftir USB diski Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 fer í niðurhalsham handvirkt: haltu Down við USB tengingu
 battery too low to flash safely ({0})
 = of lítið á batteríi til að flasha örugglega ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1} spilarar eru tengdir og ekkert greinir þá að á USB: taktu alla úr sambandi nema þann sem á að setja upp. Engu var skrifað
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= fleiri en einn spilari með Rockbox er tengdur: taktu alla úr sambandi nema þann sem er settur upp, og kortaskrefið heldur áfram
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} spilarar með Rockbox eru tengdir og ekkert sýnir hvaða kort tilheyrir þessum: taktu hina úr sambandi, svo SAMSTILLA KORTIÐ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= orkukubbur spilarans tók ekki við ræsistillingunni (PMU{0} les 0x{1}, ekki 0x{2}): slökktu og kveiktu á honum til að ræsa hann
+this player is the {0}, not the {1} picked: installing for the {2}
+= þessi spilari er {0}, ekki {1} sem var valinn: set upp fyrir {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= stillinga- og kvörðunarsvæði myndarinnar eru önnur en spilarans (önnur eining, eða stillingar vistaðar síðan): svæði spilarans haldast
 the player came back in download mode: the new firmware did not start
 = spilarinn kom aftur í niðurhalsham: nýja firmware ræsti sig ekki
 this package is for {0}, not {1}

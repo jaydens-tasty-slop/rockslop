@@ -322,7 +322,8 @@ pub fn import(kind: Kind, path: &Path) -> Result<Backup, String> {
 /// plugged in (its disk is mounted if need be), taken into the backups:
 /// RETURN TO STOCK's next place to look after this computer.
 pub fn from_card(kind: Kind) -> Result<Option<Backup>, String> {
-    if matches!(sdcard::look(), Look::Absent | Look::NoMedia) {
+    // several players' cards: which is this one's, nothing tells
+    if matches!(sdcard::look(), Look::Absent | Look::NoMedia | Look::Several(_)) {
         return Ok(None);
     }
     // unplugged meanwhile, or not mountable: nothing found

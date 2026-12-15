@@ -251,6 +251,10 @@ NO USB DISK
 = BREZ USB DISKA
 SET USB MODE TO MASS STORAGE
 = NASTAVI USB MODE NA MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= ODKLOPI DRUGE PREDVAJALNIKE
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NE VE, KATERA KARTICA JE OD TEGA
 SD CARD
 = SD KARTICA
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = skupaj {0} s
 {0} loaded, checksum OK
 = naloženo: {0}, kontrolna vsota OK
-backup is from another unit; its per-unit sectors are left alone
-= kopija je z druge enote; sektorji, specifični za enoto, ostanejo nedotaknjeni
 waiting for Rockbox's USB disk
 = čakam na USB disk Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 v način prenosa vstopi ročno: drži Dol med priklopom USB
 battery too low to flash safely ({0})
 = baterija je prešibka za varno pisanje ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Priključenih je {0} predvajalnikov {1} in prek USB jih ni mogoče ločiti: odklopi vse razen tistega za namestitev. Nič ni bilo zapisano
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= priključen je več kot en predvajalnik z Rockboxom: odklopi vse razen nameščanega, korak s kartico se nadaljuje
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Priključenih je {0} predvajalnikov z Rockboxom in nič ne kaže, katera kartica je od tega: odklopi druge, nato SINHRONIZIRAJ KARTICO
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= napajalni čip predvajalnika ni sprejel zagonske nastavitve (PMU{0} bere 0x{1}, ne 0x{2}): izklopi in vklopi ga, da se zažene
+this player is the {0}, not the {1} picked: installing for the {2}
+= ta predvajalnik je {0}, ne izbrani {1}: nameščanje za {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= sektorji nastavitev in kalibracije slike se razlikujejo od tistih v predvajalniku (druga enota ali pozneje shranjene nastavitve): tisti v predvajalniku ostanejo
 the player came back in download mode: the new firmware did not start
 = predvajalnik se je vrnil v način prenosa: novi firmware se ni zagnal
 this package is for {0}, not {1}

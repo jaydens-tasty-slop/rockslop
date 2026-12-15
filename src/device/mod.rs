@@ -181,6 +181,9 @@ pub enum Event {
     NeedCard(bool),
     /// Rockbox is up but shows no USB disk: its USB Mode may be Charge Only
     NeedDisk(bool),
+    /// more than one player's Rockbox disk is plugged in: the card step
+    /// waits until only one is
+    Several(bool),
     /// a card turned up in a card reader: the user says whether it's the
     /// player's (then `Cmd::SyncTo`)
     CardOffer(sdcard::Offer),

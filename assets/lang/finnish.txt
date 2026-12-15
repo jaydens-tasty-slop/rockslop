@@ -251,6 +251,10 @@ NO USB DISK
 = EI USB-LEVYÄ
 SET USB MODE TO MASS STORAGE
 = ASETA USB MODE ARVOON MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= IRROTA MUUT SOITTIMET
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP EI TIEDÄ, MIKÄ KORTTI KUULUU TÄLLE
 SD CARD
 = SD-KORTTI
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = yhteensä {0} s
 {0} loaded, checksum OK
 = ladattu: {0}, tarkistussumma OK
-backup is from another unit; its per-unit sectors are left alone
-= varmuuskopio on toisesta laitteesta; sen laitekohtaiset sektorit jätetään rauhaan
 waiting for Rockbox's USB disk
 = odotetaan Rockboxin USB-levyä
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 siirtyy lataustilaan käsin: pidä Alas painettuna USB:tä liittäessä
 battery too low to flash safely ({0})
 = akku on liian tyhjä turvalliseen kirjoitukseen ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1}-soitinta on kytketty, eikä USB:llä voi erottaa niitä toisistaan: irrota kaikki paitsi asennettava. Mitään ei kirjoitettu
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= useampi kuin yksi Rockboxia ajava soitin on kytketty: irrota kaikki paitsi asennettava, korttivaihe jatkuu
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} Rockboxia ajavaa soitinta on kytketty, eikä mikään kerro, mikä kortti kuuluu tälle: irrota muut, sitten SYNKRONOI KORTTI
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= soittimen virtapiiri ei ottanut käynnistysasetusta käyttöön (PMU{0} lukee 0x{1}, ei 0x{2}): sammuta ja käynnistä se uudelleen
+this player is the {0}, not the {1} picked: installing for the {2}
+= tämä soitin on {0}, ei valittu {1}: asennetaan mallille {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= levykuvan asetus- ja kalibrointisektorit eroavat soittimen omista (toinen yksilö tai sittemmin tallennetut asetukset): soittimen omat säilyvät
 the player came back in download mode: the new firmware did not start
 = soitin palasi lataustilaan: uusi firmware ei käynnistynyt
 this package is for {0}, not {1}

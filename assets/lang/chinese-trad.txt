@@ -251,6 +251,10 @@ NO USB DISK
 = 無 USB 磁碟
 SET USB MODE TO MASS STORAGE
 = 將 USB Mode 設為 Mass Storage
+UNPLUG THE OTHER PLAYERS
+= 拔除其他播放器
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP 無法判斷哪張卡屬於這台
 SD CARD
 = SD 卡
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = 共 {0} 秒
 {0} loaded, checksum OK
 = 已載入 {0}，檢查碼正常
-backup is from another unit; its per-unit sectors are left alone
-= 備份來自另一台裝置；其機台專屬磁區保持不動
 waiting for Rockbox's USB disk
 = 等待 Rockbox 的 USB 磁碟
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 需手動進入下載模式：連接 USB 時按住 下鍵
 battery too low to flash safely ({0})
 = 電量過低，無法安全刷寫（{0}）
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= 已連接 {0} 台 {1} 播放器，USB 上無法區分：請拔除要安裝的那台以外的所有播放器。未寫入任何資料
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= 已連接多台執行 Rockbox 的播放器：請拔除要安裝的那台以外的所有播放器，記憶卡步驟繼續進行
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= 已連接 {0} 台執行 Rockbox 的播放器，無法判斷哪張記憶卡屬於這台：請拔除其他播放器，然後同步記憶卡
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= 播放器的電源晶片未接受啟動設定（PMU{0} 讀數為 0x{1}，而非 0x{2}）：關機再開機以啟動
+this player is the {0}, not the {1} picked: installing for the {2}
+= 這台播放器是 {0}，而非所選的 {1}：按 {2} 安裝
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= 映像的設定和校準磁區與播放器的不同（另一台裝置，或之後儲存過設定）：保留播放器的
 the player came back in download mode: the new firmware did not start
 = 播放器已回到下載模式：新韌體未能啟動
 this package is for {0}, not {1}

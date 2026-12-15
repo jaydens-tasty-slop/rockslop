@@ -251,6 +251,10 @@ NO USB DISK
 = НЕМА USB ДИСКА
 SET USB MODE TO MASS STORAGE
 = ПОДЕСИ USB РЕЖИМ НА МАСОВНО СКЛАДИШТЕ
+UNPLUG THE OTHER PLAYERS
+= ИСКОПЧАЈ ОСТАЛЕ ПЛЕЈЕРЕ
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP НЕ ЗНА КОЈА ЈЕ КАРТИЦА ОВОГ
 SD CARD
 = SD КАРТИЦА
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = укупно {0} с
 {0} loaded, checksum OK
 = {0} учитан, контролна сума OK
-backup is from another unit; its per-unit sectors are left alone
-= копија је са другог уређаја; његови индивидуални сектори су остављени
 waiting for Rockbox's USB disk
 = чекање на Rockbox USB диск
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 у режим преузимања улази ручно: држи Доле при повезивању USB-а
 battery too low to flash safely ({0})
 = батерија је преслаба за безбедно флешовање ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Прикључено је {0} плејера {1} и USB их не разликује: ископчај све осим оног за инсталацију. Ништа није уписано
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= прикључено је више од једног плејера са Rockbox-ом: ископчај све осим оног који се инсталира, корак са картицом се наставља
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Прикључено је {0} плејера са Rockbox-ом и ништа не показује која је картица овог: ископчај остале, па СИНХРОНИЗУЈ КАРТИЦУ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= напојни чип плејера није прихватио подешавање покретања (PMU{0} чита 0x{1}, а не 0x{2}): искључи га и укључи да се покрене
+this player is the {0}, not the {1} picked: installing for the {2}
+= овај плејер је {0}, а не изабрани {1}: инсталира се за {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= секције подешавања и калибрације слике разликују се од оних на плејеру (друга јединица или касније сачувана подешавања): плејерове остају
 the player came back in download mode: the new firmware did not start
 = плејер се вратио у режим преузимања: нови фирмвер се није покренуо
 this package is for {0}, not {1}

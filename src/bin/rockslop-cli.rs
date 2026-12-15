@@ -879,6 +879,7 @@ fn card() {
         Look::Absent => println!("no Rockbox USB disk on this computer"),
         Look::NoMedia => println!("Rockbox's USB disk is there, but holds no microSD card"),
         Look::Unmounted(v) => println!("{v}: not mounted"),
+        Look::Several(n) => println!("{n} players running Rockbox are plugged in: unplug all but one"),
         Look::Ready(c) => {
             let free = sdcard::free_space(&c).map(|b| format!(", {} MiB free", b >> 20)).unwrap_or_default();
             println!("{} on {} (disk {}){free}", c.volume, c.mount.display(), c.disk);
@@ -932,6 +933,14 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 }
                 // easily missed among the progress lines: a banner, and the
                 // terminal's bell
+                Event::Several(true) => {
+                    bar.done();
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
+                    println!("{bell}");
+                    println!("!!! MORE THAN ONE PLAYER running Rockbox is plugged in: nothing tells which card");
+                    println!("!!! is this one's. Unplug all but the one being installed; the card step then goes on.");
+                    println!();
+                }
                 Event::NeedDisk(true) => {
                     bar.done();
                     let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };

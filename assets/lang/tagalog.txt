@@ -251,6 +251,10 @@ NO USB DISK
 = WALANG USB DISK
 SET USB MODE TO MASS STORAGE
 = ITAKDA ANG USB MODE SA MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= TANGGALIN ANG IBANG PLAYER
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= HINDI ALAM NG ROCKSLOP KUNG ALIN ANG CARD NITO
 SD CARD
 = SD CARD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = kabuuang {0} s
 {0} loaded, checksum OK
 = {0} na-load, tama ang checksum
-backup is from another unit; its per-unit sectors are left alone
-= galing sa ibang unit ang backup; hindi ginagalaw ang per-unit na sektor
 waiting for Rockbox's USB disk
 = naghihintay sa USB disk ng Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = manu-manong pumapasok ang YP3 sa download mode: hawakan ang Down habang kumokonekta ang USB
 battery too low to flash safely ({0})
 = masyadong mahina ang batirya para ligtas mag-flash ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1} player ang naka-plug in at walang makapagsabi sa USB kung alin: tanggalin ang lahat maliban sa ii-install. Walang naisulat
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= mahigit isang player na may Rockbox ang naka-plug in: tanggalin ang lahat maliban sa ii-install, tuloy ang hakbang ng card
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} player na may Rockbox ang naka-plug in at walang nagsasabi kung aling card ang sa player na ito: tanggalin ang iba, saka I-SYNC ANG CARD
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= hindi tinanggap ng power chip ng player ang start-up setting (PMU{0} ay 0x{1}, hindi 0x{2}): patayin at buksan ulit ito para mag-start
+this player is the {0}, not the {1} picked: installing for the {2}
+= ang player na ito ay ang {0}, hindi ang napiling {1}: ini-install para sa {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= iba ang settings at calibration sectors ng image sa player (ibang unit, o settings na na-save mula noon): mananatili ang sa player
 the player came back in download mode: the new firmware did not start
 = bumalik ang player sa download mode: hindi nag-start ang bagong firmware
 this package is for {0}, not {1}

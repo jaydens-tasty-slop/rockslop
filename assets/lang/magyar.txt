@@ -251,6 +251,10 @@ NO USB DISK
 = NINCS USB LEMEZ
 SET USB MODE TO MASS STORAGE
 = USB MÓDOT CSERÉLHETŐ LEMEZ MÓDRA
+UNPLUG THE OTHER PLAYERS
+= HÚZD KI A TÖBBI LEJÁTSZÓT
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= A ROCKSLOP NEM TUDJA, MELYIK KÁRTYA EZÉ
 SD CARD
 = SD KÁRTYA
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = összesen {0} s
 {0} loaded, checksum OK
 = betöltve: {0}, ellenőrzőösszeg OK
-backup is from another unit; its per-unit sectors are left alone
-= a mentés másik egységről való; az egységspecifikus szektorok érintetlenek
 waiting for Rockbox's USB disk
 = várakozás a Rockbox USB lemezére
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = a YP3 kézzel lép letöltő módba: tartsd lenyomva a Le gombot USB csatlakoztatáskor
 battery too low to flash safely ({0})
 = az akku túl gyenge a biztonságos íráshoz ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} db {1} lejátszó csatlakozik, és USB-n semmi sem különbözteti meg őket: húzd ki mindet, kivéve a telepítendőt. Semmi sem íródott
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= egynél több Rockboxot futtató lejátszó csatlakozik: húzd ki mindet, kivéve a telepítendőt, a kártyalépés folytatódik
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} Rockboxot futtató lejátszó csatlakozik, és semmi sem mutatja, melyik kártya ennek a lejátszóé: húzd ki a többit, majd KÁRTYA SZINKRONIZÁLÁSA
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= a lejátszó tápchipje nem fogadta el az indítási beállítást (a PMU{0} 0x{1}, nem 0x{2}): kapcsold ki és be az induláshoz
+this player is the {0}, not the {1} picked: installing for the {2}
+= ez a lejátszó a(z) {0}, nem a kiválasztott {1}: telepítés a(z) {2} számára
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= a lemezkép beállítás- és kalibrációs szektorai eltérnek a lejátszóétól (másik példány, vagy azóta mentett beállítások): a lejátszóé marad
 the player came back in download mode: the new firmware did not start
 = a lejátszó letöltő módba tért vissza: az új firmware nem indult el
 this package is for {0}, not {1}

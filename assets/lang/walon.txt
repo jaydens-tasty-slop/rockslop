@@ -251,6 +251,10 @@ NO USB DISK
 = NOU DISK USB
 SET USB MODE TO MASS STORAGE
 = METEZ USB MODE SO MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= DISTCHÔKÎZ LES ÔTES APARÈS
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NI SÅ NÉN CWATE CARTE EST DI CIST-CI
 SD CARD
 = CARTE SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = total {0} s
 {0} loaded, checksum OK
 = {0} tcherdjî, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= li schape vént d' ene ôte unité; ses sectôrs po ç' unité sont léyîs en pé
 waiting for Rockbox's USB disk
 = ratindant l' disk USB di Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = li YP3 intére e mode tcherdjaedje a mwin: tinez Down tot conectant l' USB
 battery too low to flash safely ({0})
 = batreye trop basse po flashî en såvrté ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} aparey {1} sont branchîs et rin ni les distrindje so l' USB: distchôkîz tos sacwants ci ki doet esse astalé. Ri n' a stî scrit
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= pus d' on aparey avou Rockbox est branchî: distchôkîz tos sacwants ci k' on astale, et l' etape di l' carte continouwe
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} aparès avou Rockbox sont branchîs et rin ni mostere cwate carte est di cist-ci: distchôkîz les ôtes, adon SINCRONIZER LI CARTE
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= li puce d' alimintåcion di l' aparey n' a nén priyis l' apontiaedje di dispårt (PMU{0} lét 0x{1}, nén 0x{2}): distindez-l, adon alumez-l po l' dispårti
+this player is the {0}, not the {1} picked: installing for the {2}
+= cist aparey est li {0}, nén l' {1} tchoezi: astalaedje po l' {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= les sektêrs d' apontiaedjes et d' calibraedje di l' imådje sont diferins di ces di l' aparey (ôte unité, ou apontiaedjes schapés dispoy): ces di l' aparey restèt
 the player came back in download mode: the new firmware did not start
 = l' aparey est rvenou e mode tcherdjaedje: li novea firmware n' a nén enondé
 this package is for {0}, not {1}

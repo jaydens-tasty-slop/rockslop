@@ -251,6 +251,10 @@ NO USB DISK
 = USB DISKORIK EZ
 SET USB MODE TO MASS STORAGE
 = JARRI USB MODE MASS STORAGE GISA
+UNPLUG THE OTHER PLAYERS
+= DESKONEKTATU BESTE ERREPRODUZITZAILEAK
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOPEK EZIN DU JAKIN ZEIN TXARTEL DEN HONENA
 SD CARD
 = SD TXARTELA
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = guztira {0} s
 {0} loaded, checksum OK
 = {0} kargatuta, kontrol-batukaria OK
-backup is from another unit; its per-unit sectors are left alone
-= babeskopia beste unitate batekoa da; unitate bakoitzaren sektoreak ukitu gabe
 waiting for Rockbox's USB disk
 = Rockboxen USB diskoaren zain
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3k eskuz sartzen da deskarga moduan: eutsi Down USBa konektatzean
 battery too low to flash safely ({0})
 = bateria baxuegia segurtasunez flasheatzeko ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1} erreproduzitzaile konektatuta daude eta USBn ezin dira bereizi: deskonektatu instalatzekoa ez beste guztiak. Ez da ezer idatzi
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= Rockbox exekutatzen duen erreproduzitzaile bat baino gehiago konektatuta dago: deskonektatu instalatzekoa ez beste guztiak, eta txartelaren urratsak jarraitzen du
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Rockbox exekutatzen duten {0} erreproduzitzaile konektatuta daude eta ezin da jakin zein txartel den honena: deskonektatu besteak, gero SINKRONIZATU TXARTELA
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= erreproduzitzailearen energia-txipak ez du abioko ezarpena onartu (PMU{0}-k 0x{1} irakurtzen du, ez 0x{2}): itzali eta piztu abiarazteko
+this player is the {0}, not the {1} picked: installing for the {2}
+= erreproduzitzaile hau {0} da, ez aukeratutako {1}: {2}rentzat instalatzen
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= irudiaren ezarpen eta kalibrazio sektoreak erreproduzitzailearenak ez bezalakoak dira (beste unitate bat, edo geroztik gordetako ezarpenak): erreproduzitzailearenak mantentzen dira
 the player came back in download mode: the new firmware did not start
 = erreproduzitzailea deskarga moduan itzuli da: firmware berria ez da abiatu
 this package is for {0}, not {1}

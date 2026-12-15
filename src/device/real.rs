@@ -103,6 +103,18 @@ impl Real {
     }
 }
 
+/// One player of a family at a time: two look the same on USB (the
+/// SL6801's and SL6806's download modes give one id and one serial on
+/// every unit, and Rockbox one id per family), so nothing tells which one
+/// a job would reach, or whose card it would fill.
+fn one_player(kind: Kind) -> Result<(), String> {
+    let n = seen_now().iter().filter(|s| s.kind == kind).count();
+    if n > 1 {
+        return Err(err!(E219, "{n} {} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written", kind.name()));
+    }
+    Ok(())
+}
+
 fn seen_now() -> Vec<Seen> {
     let mut out = Vec::new();
     for a in usb::list() {
@@ -352,6 +364,7 @@ fn rom_session(ev: &Sink, wait: bool, key: &str) -> Result<Rom, String> {
 impl Real {
     /// `wait`: a YP4 that isn't answering is asked for again (a flash).
     fn connect(&mut self, kind: Kind, wait: bool, ev: &Sink) -> Result<Dev, String> {
+        one_player(kind)?;
         let (vid, rom, _, _) = ident(kind);
         ev.info(format!("attaching to {vid:04x}:{rom:04x}"));
         Ok(match kind {
@@ -798,7 +811,9 @@ impl Real {
             }
         }
         // what goes on the card for the way back
-        let stock = if bk.stock { Some(bk.clone()) } else { backup::stock_for(kind, Some(bk.fingerprint)) };
+        // (this unit's, or one with its exact boot region: never another
+        // model's or version's)
+        let stock = if bk.stock { Some(bk.clone()) } else { backup::fitting(kind, &cur, &id.boards).map(|(b, _)| b) };
         match &stock {
             Some(b) => self.stock.insert(kind, b.clone()),
             None => self.stock.remove(&kind),
@@ -873,7 +888,9 @@ impl Real {
     fn sync(&mut self, kind: Kind, path: &Path, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let pkg = package_for(kind, path)?;
-        let stock = self.stock.get(&kind).cloned().or_else(|| backup::stock_for(kind, None));
+        // the stock backup a flash here chose for this player, if any: with
+        // no flash to read, nothing tells which other one is its
+        let stock = self.stock.get(&kind).cloned();
         let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
@@ -890,7 +907,7 @@ impl Real {
         let Some(r) = sdcard::readers().0.into_iter().find(|r| r.card.mount == mount) else {
             return Err(err!(E513, "the card in the card reader went away: put it back, then try again"));
         };
-        let stock = self.stock.get(&kind).cloned().or_else(|| backup::stock_for(kind, None));
+        let stock = self.stock.get(&kind).cloned();
         let (files, bytes, reset) = fill_card(kind, &pkg, stock.as_ref(), r.card, true, ev)?;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
@@ -1107,6 +1124,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     let mut asked = false;
     let mut no_disk = false;
     let mut hinted = 0.0;
+    let mut several = false;
     let card = sdcard::wait_card(Duration::from_secs(600), |look, el| {
         // Rockbox is up but offers no disk: the card's settings can keep
         // it to charging (USB Mode, on both players), or it missed the
@@ -1119,6 +1137,15 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
         if absent && el >= hinted {
             hinted = el + 120.0;
             ev.warn("no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)");
+        }
+        // two players' disks: which card is this one's, nothing tells
+        let many = matches!(look, Look::Several(_));
+        if many != several {
+            several = many;
+            ev.send(Event::Several(many));
+            if many {
+                ev.warn("more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on");
+            }
         }
         let none = matches!(look, Look::NoMedia);
         if none != asked {
@@ -1135,6 +1162,9 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
     }
     if no_disk {
         ev.send(Event::NeedDisk(false));
+    }
+    if several {
+        ev.send(Event::Several(false));
     }
     fill_card(kind, pkg, stock, card, false, ev)
 }

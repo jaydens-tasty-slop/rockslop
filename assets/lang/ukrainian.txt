@@ -251,6 +251,10 @@ NO USB DISK
 = НЕМА USB-ДИСКА
 SET USB MODE TO MASS STORAGE
 = ВИБЕРИ USB РЕЖИМ: НАКОПИЧУВАЧ
+UNPLUG THE OTHER PLAYERS
+= ВІДКЛЮЧИ ІНШІ ПЛЕЄРИ
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP НЕ ЗНАЄ, ЯКА КАРТКА В ЦЬОГО
 SD CARD
 = SD-КАРТА
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = усього {0} с
 {0} loaded, checksum OK
 = {0} завантажено, контрольна сума OK
-backup is from another unit; its per-unit sectors are left alone
-= копія з іншого плеєра; його індивідуальні сектори не чіпали
 waiting for Rockbox's USB disk
 = очікування USB-диска Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 входить у режим завантаження вручну: тримай Вниз під час підключення USB
 battery too low to flash safely ({0})
 = заряд акумулятора замалий для безпечної прошивки ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Підключено {0} плеєрів {1}, і по USB їх не розрізнити: відключи всі, крім того, що встановлюється. Нічого не записано
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= підключено більше одного плеєра з Rockbox: відключи всі, крім того, що встановлюється, крок з карткою триває
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Підключено {0} плеєрів з Rockbox, і незрозуміло, яка картка належить цьому: відключи інші, потім СИНХРОНІЗУВАТИ КАРТУ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= чип живлення плеєра не прийняв налаштування запуску (PMU{0} читає 0x{1}, а не 0x{2}): вимкни й увімкни його, щоб запустити
+this player is the {0}, not the {1} picked: installing for the {2}
+= цей плеєр — {0}, а не обраний {1}: встановлення для {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= сектори налаштувань і калібрування образу відрізняються від плеєрних (інший екземпляр або налаштування, збережені пізніше): плеєрні лишаються
 the player came back in download mode: the new firmware did not start
 = плеєр повернувся в режим завантаження: нова прошивка не запустилась
 this package is for {0}, not {1}

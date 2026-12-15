@@ -251,6 +251,10 @@ NO USB DISK
 = SEN DISCO USB
 SET USB MODE TO MASS STORAGE
 = PON USB MODE EN MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= DESCONECTA OS OUTROS REPRODUTORES
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NON SABE QUE TARXETA É DESTE
 SD CARD
 = TARXETA SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = total {0} s
 {0} loaded, checksum OK
 = {0} cargado, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= a copia é doutra unidade; os seus sectores propios de cada unidade déixanse intactos
 waiting for Rockbox's USB disk
 = agardando o disco USB de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = o YP3 entra en modo descarga a man: mantén Down ao conectar o USB
 battery too low to flash safely ({0})
 = batería demasiado baixa para flashear con seguridade ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Hai {0} reprodutores {1} conectados e nada os distingue por USB: desconecta todos menos o que se vai instalar. Non se escribiu nada
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= hai máis dun reprodutor con Rockbox conectado: desconecta todos menos o que se instala, e o paso da tarxeta continúa
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Hai {0} reprodutores con Rockbox conectados e nada indica que tarxeta é a deste: desconecta os outros e despois SINCRONIZAR TARXETA
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= o chip de enerxía do reprodutor non colleu o axuste de arranque (PMU{0} le 0x{1}, non 0x{2}): apágao e acéndeo para arrancalo
+this player is the {0}, not the {1} picked: installing for the {2}
+= este reprodutor é o {0}, non o {1} escollido: instálase para o {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= os sectores de axustes e calibración da imaxe difiren dos do reprodutor (outra unidade, ou axustes gardados despois): consérvanse os do reprodutor
 the player came back in download mode: the new firmware did not start
 = o reprodutor volveu en modo descarga: o novo firmware non arrincou
 this package is for {0}, not {1}

@@ -251,6 +251,10 @@ NO USB DISK
 = NESSUN DISCO USB
 SET USB MODE TO MASS STORAGE
 = MODALITÀ USB SU MEMORIA DI MASSA
+UNPLUG THE OTHER PLAYERS
+= SCOLLEGA GLI ALTRI LETTORI
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NON SA QUALE SCHEDA SIA DI QUESTO
 SD CARD
 = SCHEDA SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = totale {0} s
 {0} loaded, checksum OK
 = {0} caricato, checksum OK
-backup is from another unit; its per-unit sectors are left alone
-= il backup proviene da un altro esemplare; i suoi settori specifici sono lasciati intatti
 waiting for Rockbox's USB disk
 = in attesa del disco USB di Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = lo YP3 entra in modo download a mano: tieni premuto Down collegando l'USB
 battery too low to flash safely ({0})
 = batteria troppo scarica per flashare in sicurezza ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Sono collegati {0} lettori {1} e nulla li distingue via USB: scollega tutti tranne quello da installare. Non è stato scritto nulla
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= è collegato più di un lettore con Rockbox: scollega tutti tranne quello da installare, e il passo della scheda continua
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Sono collegati {0} lettori con Rockbox e nulla indica quale scheda sia di questo: scollega gli altri, poi SINCRONIZZA SCHEDA
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= il chip di alimentazione del lettore non ha preso l'impostazione di avvio (PMU{0} legge 0x{1}, non 0x{2}): spegnilo e riaccendilo per avviarlo
+this player is the {0}, not the {1} picked: installing for the {2}
+= questo lettore è il {0}, non il {1} scelto: installazione per il {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= i settori di impostazioni e calibrazione dell'immagine differiscono da quelli del lettore (altra unità, o impostazioni salvate da allora): restano quelli del lettore
 the player came back in download mode: the new firmware did not start
 = il lettore è tornato in modo download: il nuovo firmware non è partito
 this package is for {0}, not {1}

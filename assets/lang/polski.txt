@@ -251,6 +251,10 @@ NO USB DISK
 = BRAK DYSKU USB
 SET USB MODE TO MASS STORAGE
 = USTAW TRYB USB NA PAMIĘĆ MASOWA
+UNPLUG THE OTHER PLAYERS
+= ODŁĄCZ POZOSTAŁE ODTWARZACZE
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NIE WIE, KTÓRA KARTA JEST TEGO
 SD CARD
 = KARTA SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = razem {0} s
 {0} loaded, checksum OK
 = {0} wczytany, suma kontrolna OK
-backup is from another unit; its per-unit sectors are left alone
-= kopia pochodzi z innego egzemplarza; jego sektory indywidualne pozostają nietknięte
 waiting for Rockbox's USB disk
 = oczekiwanie na dysk USB Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 przechodzi w tryb pobierania ręcznie: przytrzymaj Dół przy podłączaniu USB
 battery too low to flash safely ({0})
 = bateria zbyt słaba do bezpiecznego flashowania ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Podłączono {0} odtwarzaczy {1} i po USB nic ich nie odróżnia: odłącz wszystkie poza tym do instalacji. Nic nie zapisano
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= podłączono więcej niż jeden odtwarzacz z Rockboksem: odłącz wszystkie poza instalowanym, krok z kartą trwa dalej
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Podłączono {0} odtwarzaczy z Rockboksem i nic nie wskazuje, która karta należy do tego: odłącz pozostałe, potem SYNCHRONIZUJ KARTĘ
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= układ zasilania odtwarzacza nie przyjął ustawienia startowego (PMU{0} odczytuje 0x{1}, a nie 0x{2}): wyłącz go i włącz, by wystartował
+this player is the {0}, not the {1} picked: installing for the {2}
+= ten odtwarzacz to {0}, a nie wybrany {1}: instalacja dla {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= sektory ustawień i kalibracji obrazu różnią się od tych w odtwarzaczu (inny egzemplarz albo ustawienia zapisane później): te w odtwarzaczu zostają
 the player came back in download mode: the new firmware did not start
 = odtwarzacz wrócił w tryb pobierania: nowy firmware się nie uruchomił
 this package is for {0}, not {1}

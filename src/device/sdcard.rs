@@ -54,6 +54,9 @@ pub enum Look {
     /// a volume that is not mounted
     Unmounted(String),
     Ready(Card),
+    /// more than one player's Rockbox disk: which card is which, nothing
+    /// tells
+    Several(usize),
 }
 
 /// Wait for the card to be mounted (by the desktop, or by us).
@@ -72,6 +75,7 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
             Look::NoMedia => "Rockbox disk with no card".to_string(),
             Look::Unmounted(v) => format!("{v} is not mounted"),
             Look::Ready(c) => format!("{} mounted at {}", c.volume, c.mount.display()),
+            Look::Several(n) => format!("{n} Rockbox disks"),
         };
         if now != said {
             crate::log::line("CARD", &now);
@@ -81,6 +85,7 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
             return Err(err!(E501, "cancelled"));
         }
         let no_card = matches!(look, Look::NoMedia);
+        let several = if let Look::Several(n) = look { Some(n) } else { None };
         match look {
             Look::Ready(c) => return Ok(c),
             Look::Unmounted(v) => {
@@ -106,6 +111,9 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
             _ => vol = None,
         }
         if t0.elapsed() > timeout {
+            if let Some(n) = several {
+                return Err(err!(E505, "{n} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD"));
+            }
             return Err(if no_card {
                 err!(E504, "no microSD card in the player: insert one, then press RESET")
             } else {
@@ -276,6 +284,9 @@ mod imp {
 
     pub fn look() -> Look {
         let disks = rockbox_disks();
+        if disks.len() > 1 {
+            return Look::Several(disks.len());
+        }
         let Some(disk) = disks.first() else { return Look::Absent };
         if read(format!("/sys/block/{disk}/size")).parse::<u64>().unwrap_or(0) == 0 {
             return Look::NoMedia;
@@ -427,11 +438,11 @@ mod imp {
     /// card's own name, so the disk is what says Rockbox.
     pub fn look() -> Look {
         let list = run("diskutil", &["list", "external", "physical"]).unwrap_or_default();
-        for (disk, parts) in disks(&list) {
-            let Some(i) = info(&disk) else { continue };
-            if !rockbox(&i) {
-                continue;
-            }
+        let ours: Vec<_> = disks(&list).into_iter().filter_map(|(d, p)| info(&d).filter(|i| rockbox(i)).map(|i| (d, p, i))).collect();
+        if ours.len() > 1 {
+            return Look::Several(ours.len());
+        }
+        for (disk, parts, i) in ours {
             if field(&i, "Disk Size:").map(|s| s.starts_with("0 B")).unwrap_or(false) {
                 return Look::NoMedia;
             }
@@ -586,6 +597,10 @@ mod imp {
 
     pub fn look() -> Look {
         let mask = unsafe { GetLogicalDrives() };
+        let n = (2..26u32).filter(|&i| mask & (1 << i) != 0 && is_rockbox((b'A' + i as u8) as char)).count();
+        if n > 1 {
+            return Look::Several(n);
+        }
         for i in 2..26u32 {
             if mask & (1 << i) == 0 {
                 continue;

@@ -251,6 +251,10 @@ NO USB DISK
 = لا قرص USB
 SET USB MODE TO MASS STORAGE
 = اضبط USB Mode على Mass Storage
+UNPLUG THE OTHER PLAYERS
+= افصل المشغلات الأخرى
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= روكسلوب لا يعرف أي بطاقة لهذا المشغل
 SD CARD
 = بطاقة SD
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = المجموع {0} ث
 {0} loaded, checksum OK
 = تم تحميل {0}، المجموع سليم
-backup is from another unit; its per-unit sectors are left alone
-= النسخة من وحدة أخرى؛ قطاعات الوحدة تُترك كما هي
 waiting for Rockbox's USB disk
 = بانتظار قرص USB لـ Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = يدخل YP3 وضع التنزيل يدويًا: اضغط Down أثناء توصيل USB
 battery too low to flash safely ({0})
 = البطارية ضعيفة جدًا للفلاش الآمن ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} من مشغلات {1} متصلة، ولا شيء يميّز بينها على USB: افصل كل المشغلات عدا المراد التثبيت عليه. لم يُكتب شيء
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= أكثر من مشغل يشغّل Rockbox متصل: افصل الكل عدا المراد تثبيته، وتتابع خطوة البطاقة
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= {0} مشغلات تشغّل Rockbox متصلة، ولا شيء يحدد بطاقة أيٍّ منها: افصل الباقي ثم زامن البطاقة
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= شريحة طاقة المشغل لم تقبل إعداد البدء (PMU{0} تقرأ 0x{1} لا 0x{2}): أطفئه وشغّله ليبدأ
+this player is the {0}, not the {1} picked: installing for the {2}
+= هذا المشغل هو {0} لا {1} المختار: التثبيت لـ {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= إعدادات ومعايرة الصورة تختلف عن إعدادات المشغل (وحدة أخرى، أو إعدادات حُفظت لاحقًا): تبقى إعدادات المشغل
 the player came back in download mode: the new firmware did not start
 = عاد المشغل في وضع التنزيل: لم يبدأ البرنامج الجديد
 this package is for {0}, not {1}

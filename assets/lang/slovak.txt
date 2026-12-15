@@ -251,6 +251,10 @@ NO USB DISK
 = ŽIADNY USB DISK
 SET USB MODE TO MASS STORAGE
 = NASTAV REŽIM USB NA ÚLOŽISKO
+UNPLUG THE OTHER PLAYERS
+= ODPOJ OSTATNÉ PREHRÁVAČE
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP NEVIE, KTORÁ KARTA JE TOHTO
 SD CARD
 = SD KARTA
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = spolu {0} s
 {0} loaded, checksum OK
 = načítané: {0}, kontrolný súčet OK
-backup is from another unit; its per-unit sectors are left alone
-= záloha je z inej jednotky; jej sektory špecifické pre zariadenie sa nechávajú
 waiting for Rockbox's USB disk
 = čakám na USB disk Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 vstúpi do režimu sťahovania ručne: podrž Dole pri pripájaní USB
 battery too low to flash safely ({0})
 = batéria je príliš slabá na bezpečný zápis ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Je pripojených {0} prehrávačov {1} a cez USB sa nedajú rozlíšiť: odpoj všetky okrem toho, na ktorý sa inštaluje. Nič sa nezapísalo
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= je pripojený viac ako jeden prehrávač s Rockboxom: odpoj všetky okrem inštalovaného, krok s kartou pokračuje
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Je pripojených {0} prehrávačov s Rockboxom a nedá sa poznať, ktorá karta patrí tomuto: odpoj ostatné, potom SYNCHRONIZOVAŤ KARTU
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= napájací čip prehrávača neprijal štartovacie nastavenie (PMU{0} číta 0x{1}, nie 0x{2}): vypni ho a zapni, aby sa spustil
+this player is the {0}, not the {1} picked: installing for the {2}
+= tento prehrávač je {0}, nie vybraný {1}: inštaluje sa pre {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= sektory nastavení a kalibrácie v obraze sa líšia od tých v prehrávači (iný kus, alebo neskôr uložené nastavenia): tie v prehrávači zostanú
 the player came back in download mode: the new firmware did not start
 = prehrávač sa vrátil do režimu sťahovania: nový firmware nenaštartoval
 this package is for {0}, not {1}

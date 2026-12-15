@@ -251,6 +251,10 @@ NO USB DISK
 = USB-KETAST POLE
 SET USB MODE TO MASS STORAGE
 = SEA USB MODE: MASS STORAGE
+UNPLUG THE OTHER PLAYERS
+= ÜHENDA TEISED MÄNGIJAD LAHTI
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP EI TEA, MILLINE KAART ON SELLE OMA
 SD CARD
 = SD-KAART
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = kokku {0} s
 {0} loaded, checksum OK
 = laaditud: {0}, kontrollsumma OK
-backup is from another unit; its per-unit sectors are left alone
-= varukoopia on teisest seadmest; selle seadmespetsiifilisi sektoreid ei puututa
 waiting for Rockbox's USB disk
 = ootan Rockboxi USB-ketast
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 siseneb laadimisrežiimi käsitsi: hoia USB ühendamisel all nuppu Alla
 battery too low to flash safely ({0})
 = aku on turvaliseks kirjutamiseks liiga tühi ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= Ühendatud on {0} mängijat {1} ja USB kaudu pole neid võimalik eristada: ühenda lahti kõik peale installitava. Midagi ei kirjutatud
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= ühendatud on rohkem kui üks Rockboxi mängija: ühenda lahti kõik peale installitava, kaardi samm jätkub
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Ühendatud on {0} Rockboxi mängijat ja pole teada, milline kaart on selle oma: ühenda teised lahti, siis SÜNKROONI KAART
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= mängija toitekiip ei võtnud käivitusseadet vastu (PMU{0} loeb 0x{1}, mitte 0x{2}): lülita välja ja sisse, et käivitada
+this player is the {0}, not the {1} picked: installing for the {2}
+= see mängija on {0}, mitte valitud {1}: paigaldan mudelile {2}
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= tõmmise seadete ja kalibreerimise sektorid erinevad mängija omadest (teine seade või hiljem salvestatud seaded): mängija omad jäävad
 the player came back in download mode: the new firmware did not start
 = mängija naasis laadimisrežiimi: uus firmware ei käivitunud
 this package is for {0}, not {1}

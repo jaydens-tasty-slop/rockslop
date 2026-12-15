@@ -251,6 +251,10 @@ NO USB DISK
 = USB DİSK YOK
 SET USB MODE TO MASS STORAGE
 = USB MODUNU YIĞIN BELLEK YAP
+UNPLUG THE OTHER PLAYERS
+= DİĞER ÇALARLARI ÇEK
+ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
+= ROCKSLOP HANGİ KARTIN BUNUNKİ OLDUĞUNU BİLEMİYOR
 SD CARD
 = SD KART
 NO CARD
@@ -399,8 +403,6 @@ total {0} s
 = toplam {0} s
 {0} loaded, checksum OK
 = {0} yüklendi, sağlama OK
-backup is from another unit; its per-unit sectors are left alone
-= yedek başka bir cihazdan; cihaza özel sektörlere dokunulmuyor
 waiting for Rockbox's USB disk
 = Rockbox'ın USB diski bekleniyor
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
@@ -461,6 +463,18 @@ the YP3 enters download mode by hand: hold Down while connecting USB
 = YP3 indirme moduna elle girer: USB bağlarken Down'a bas
 battery too low to flash safely ({0})
 = pil güvenli flash için çok zayıf ({0})
+{0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
+= {0} {1} çalar takılı ve USB üzerinde hiçbiri ayırt edilemiyor: kurulacak olan dışındakilerin hepsini çek. Hiçbir şey yazılmadı
+more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+= Rockbox çalıştıran birden fazla çalar takılı: kurulan dışındakilerin hepsini çek, kart adımı sürer
+{0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
+= Rockbox çalıştıran {0} çalar takılı ve hangi kartın bununki olduğu anlaşılmıyor: diğerlerini çek, sonra KARTI EŞİTLE
+the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+= çaların güç yongası başlangıç ayarını almadı (PMU{0} 0x{1} okuyor, 0x{2} değil): başlatmak için kapat ve aç
+this player is the {0}, not the {1} picked: installing for the {2}
+= bu çalar {0}, seçilen {1} değil: {2} için kuruluyor
+the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
+= imajın ayar ve kalibrasyon sektörleri çalarınkinden farklı (başka bir cihaz veya sonradan kaydedilen ayarlar): çalarınkiler kalır
 the player came back in download mode: the new firmware did not start
 = çalar indirme modunda geri geldi: yeni firmware başlamadı
 this package is for {0}, not {1}
