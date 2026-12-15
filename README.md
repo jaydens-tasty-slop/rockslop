@@ -169,10 +169,21 @@ power button about 7 seconds restarts the player.
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
-| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. Download mode keeps it charging and can't restart it: when rockslop is done, switch it off and unplug it. |
+| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, and its download mode ends and it starts by itself. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.
+
+Leaving download mode (after triage, say; an install restarts the player
+by itself, but for the YP4 family). The screen stays dark there, and the
+player doesn't switch itself off, so don't leave it like that:
+
+| player | how |
+|---|---|
+| YP3, YP3-T28M | unplug USB, then press the reset pinhole without holding any key: it stays off. Hold the centre key (T28M: **Power**) to switch it on. Plugged in, a reset can land it back in download mode. |
+| YP3-S, YP3-A | slide the switch off, unplug USB, then slide it on. |
+| YP4, M7, D30 | unplug USB: its download mode ends, and within a few seconds it starts its firmware by itself. |
+| TS17, TS28 | unplug USB, then press the reset pinhole, or hold the power key about 10 seconds: it restarts into its firmware. |
 
 A player that isn't listed, or doesn't work: press **TRIAGE** on the first
 screen and plug it in. If it's a chip rockslop knows, in its own firmware,

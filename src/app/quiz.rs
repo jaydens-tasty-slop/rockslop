@@ -636,6 +636,21 @@ impl App {
         self.kick = self.kick.max(0.5);
     }
 
+    /// How to leave download mode, for the device triage read, in amber
+    /// from `y` (not past `bottom`); where it ended.
+    fn way_out(&self, class: Option<Class>, x: f32, mut y: f32, w: f32, bottom: f32, a: f32) -> f32 {
+        let Some((how, stays)) = class.and_then(triage::way_out) else { return y };
+        let s = if stays { format!("{} {}", tr(how), tr(triage::WAY_OUT[4])) } else { tr(how).to_string() };
+        for l in ui::wrap(&self.g, Face::Mono, &s, 11.5, w).iter().take(7) {
+            if y > bottom {
+                break;
+            }
+            text::draw(&self.g, Face::Mono, l, vec2(x, y), 11.5, pal::alpha(pal::AMBER, a), Align::Left);
+            y += 15.0;
+        }
+        y
+    }
+
     /// The family whose chip turned up on the unknown path.
     pub(super) fn hunt_family(&self) -> Option<Kind> {
         let h = self.hunt.as_ref().filter(|_| self.screen == Screen::Unknown)?;
@@ -937,6 +952,15 @@ impl App {
                     miniquad::window::clipboard_set(&file);
                     self.copied = t;
                 }
+                // a chip rockslop installs on: its family's flow, where the
+                // warning and the second question still come
+                let family = self.hunt_family().and_then(|k| Board::ALL.into_iter().find(|b| b.kind() == k));
+                if let Some(b) = family {
+                    let aw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 34.0).min(tw - cw - 14.0);
+                    if ui::button(&mut self.ui, &self.g, Rect::new(x + tw - aw, y + 2.0, aw, 34.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
+                        act = Some(Some(b));
+                    }
+                }
                 y += 56.0;
                 let what = if self.opts.demo {
                     tr("Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.")
@@ -947,31 +971,23 @@ impl App {
                     text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                     y += 18.0;
                 }
+                let bottom = fb.y - 10.0;
+                // it's still in download mode: the way out
+                y = self.way_out(class, x, y + 6.0, tw, bottom, ap);
                 // its flash is the player's own: the owner may rather not
                 // post it
-                let family = self.hunt_family().and_then(|k| Board::ALL.into_iter().find(|b| b.kind() == k));
-                let bottom = fb.y - if family.is_some() { 60.0 } else { 10.0 };
                 if r.firmware {
                     y += 8.0;
                     let private = tf(
                         "The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.",
                         &[&triage::KIT_EMAIL],
                     );
-                    for l in ui::wrap(&self.g, Face::Mono, &private, 12.0, tw).iter().take(5) {
+                    for l in ui::wrap(&self.g, Face::Mono, &private, 11.5, tw).iter().take(5) {
                         if y > bottom {
                             break;
                         }
-                        text::draw(&self.g, Face::Mono, l, vec2(x, y), 12.0, pal::alpha(pal::scale(pal::ICE, 0.75), ap), Align::Left);
-                        y += 16.0;
-                    }
-                }
-                // a chip rockslop installs on: its family's flow, where the
-                // warning and the second question still come (above the
-                // issue, which comes first)
-                if let Some(b) = family {
-                    let aw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 40.0).min(fb.w);
-                    if ui::button(&mut self.ui, &self.g, Rect::new(fb.x + fb.w - aw, fb.y - 52.0, aw, 40.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
-                        act = Some(Some(b));
+                        text::draw(&self.g, Face::Mono, l, vec2(x, y), 11.5, pal::alpha(pal::scale(pal::ICE, 0.75), ap), Align::Left);
+                        y += 15.0;
                     }
                 }
                 if ui::button(&mut self.ui, &self.g, fb, &format!("{} \u{2197}", tr("OPEN THE ISSUE")), Tone::Primary, ba, true) {
@@ -985,6 +1001,7 @@ impl App {
                     text::draw(&self.g, Face::Mono, l, vec2(x, y), 12.0, pal::alpha(pal::scale(pal::RED, 0.9), ap), Align::Left);
                     y += 16.0;
                 }
+                self.way_out(class, x, y + 8.0, tw, fb.y - 10.0, ap);
                 let e = e.clone();
                 let bw = (tw - 14.0) / 2.0;
                 self.copy_button(Rect::new(fb.x, fb.y + 9.0, bw, fb.h - 18.0), &e, ba);

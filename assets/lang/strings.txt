@@ -133,7 +133,7 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 # a note on the payload panel
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 # done screen: this player cannot be restarted from download mode
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
 
 ## Card reader (a player whose Rockbox has no USB disk yet: its microSD
 ## card goes in the computer's card reader for the card files)
@@ -157,7 +157,7 @@ Put the card back in the player, then switch it on.
 download mode is back
 # {0} = the key held: M, POWER + VOL- or VOL- (stays as is)
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
-switch the player off, unplug it, then switch it on
+unplug the player: download mode ends, and it starts by itself
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 the player did not come back in download mode within 5 minutes; nothing was written
@@ -793,6 +793,15 @@ Attach this file to the new issue, with photos of the front, the back and every 
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
 # {0} = an email address
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
+# how to leave download mode, under TRIAGE SAVED / FAILED and in the CLI,
+# by chip: the YP3 family (reset pinhole, or a power slide switch), the
+# YP4 family, the TS17 family, and a chip rockslop doesn't know. The last
+# line follows the first, third and fourth.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+Don't leave it in download mode: it doesn't switch itself off.
 # the brands a player is sold under (proper nouns, as on the box): "sold as AGPTEK M7"
 sold as {0}
 # the first screen: every model in a list, by family ({0} = the family's

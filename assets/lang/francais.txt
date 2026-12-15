@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Joignez ce fichier à un nouveau ticket, avec des photos de la face, du dos et de chaque tranche : OUVRIR LE TICKET en crée un.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Le fichier contient une copie du micrologiciel du lecteur et de ses réglages, dont son adresse Bluetooth. Vous préférez ne pas le publier ? Envoyez-le plutôt par e-mail à {0}, avec le numéro du ticket dans l'objet.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Pour quitter le mode téléchargement : débranchez l'USB, puis appuyez dans le trou de reset sans maintenir aucune touche. Le lecteur reste éteint jusqu'à ce que vous mainteniez sa touche marche. Un lecteur avec un interrupteur coulissant d'alimentation à la place : mettez-le sur arrêt, puis sur marche.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Pour quitter le mode téléchargement : débranchez l'USB. En quelques secondes, le lecteur démarre son propre firmware tout seul.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Pour quitter le mode téléchargement : débranchez l'USB, puis appuyez dans le trou de reset, ou maintenez la touche marche environ 10 secondes. Le lecteur redémarre sur son firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Si le lecteur est dans un mode téléchargement, pour le quitter : débranchez l'USB, puis appuyez dans son trou de reset s'il en a un, ou maintenez sa touche marche 10 secondes ou plus. Un lecteur avec un interrupteur coulissant d'alimentation : mettez-le sur arrêt, puis sur marche.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ne le laissez pas en mode téléchargement : il ne s'éteint pas tout seul.
 sold as {0}
 = vendu sous le nom {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ÉTEINDRE, MAINTENIR M, USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompu ? Rien n'est perdu : éteignez, maintenez M, branchez l'USB et flashez à nouveau
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Éteignez le lecteur et débranchez-le : le mode téléchargement le laisse en charge. Puis rallumez-le.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Débranchez le lecteur : le mode téléchargement se termine alors et il démarre tout seul en quelques secondes.
 COPY THE CARD FILES
 = COPIER LES FICHIERS
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = le mode téléchargement est de retour
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = éteignez le lecteur, puis maintenez {0} en branchant l'USB, et continuez jusqu'à la liaison
-switch the player off, unplug it, then switch it on
-= éteignez le lecteur, débranchez-le, puis rallumez-le
+unplug the player: download mode ends, and it starts by itself
+= débranchez le lecteur : le mode téléchargement se termine et il démarre tout seul
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = le Rockbox de ce lecteur n'a pas encore de disque USB : ses fichiers de carte passent par un lecteur de cartes
 the player is not in download mode: switch it off, then hold {0} while connecting USB

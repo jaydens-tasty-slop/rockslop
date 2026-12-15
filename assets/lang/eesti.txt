@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast: AVA ISSUE loob selle.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fail sisaldab koopiat mängija püsivarast ja seadetest, sealhulgas selle Bluetoothi aadressi. Ei taha seda avalikult postitada? Saada see hoopis e-postiga aadressile {0}, teema reale probleemi number.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Laadimisrežiimist väljumiseks: ühenda USB lahti, siis vajuta lähtestusauku ilma ühtegi nuppu hoidmata. Mängija jääb välja lülitatuks, kuni hoiad selle toitenuppu all. Mängija, millel on hoopis toite liuglüliti: lükka see välja, siis sisse.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Laadimisrežiimist väljumiseks: ühenda USB lahti. Mõne sekundi jooksul käivitab mängija ise oma firmware'i.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Laadimisrežiimist väljumiseks: ühenda USB lahti, siis vajuta lähtestusauku või hoia toitenuppu all umbes 10 sekundit. Mängija taaskäivitub oma firmware'i.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Kui mängija on laadimisrežiimis, siis sellest väljumiseks: ühenda USB lahti, siis vajuta selle lähtestusauku, kui see on olemas, või hoia selle toitenuppu all 10 sekundit või kauem. Toite liuglülitiga mängija: lükka see välja, siis sisse.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ära jäta seda laadimisrežiimi: see ei lülitu ise välja.
 sold as {0}
 = müüakse kui {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = LÜLITA VÄLJA, HOIA M, ÜHENDA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Katkes? Midagi ei lähe kaduma: lülita välja, hoia M, ühenda USB ja flash uuesti
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Lülita mängija välja ja eemalda kaabel: laadimisrežiim hoiab seda laadimas. Siis lülita sisse.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Ühenda mängija lahti: siis laadimisrežiim lõpeb ja see käivitub mõne sekundi jooksul ise.
 COPY THE CARD FILES
 = KOPEERI KAARDI FAILID
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = laadimisrežiim on tagasi
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = lülita mängija välja, siis hoia {0} USB ühendamisel ja hoia edasi, kuni ühendus tekib
-switch the player off, unplug it, then switch it on
-= lülita mängija välja, eemalda kaabel, siis lülita sisse
+unplug the player: download mode ends, and it starts by itself
+= ühenda mängija lahti: laadimisrežiim lõpeb ja see käivitub ise
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = selle mängija Rockboxil pole veel USB-ketast: kaardi failid pannakse peale kaardilugejaga
 the player is not in download mode: switch it off, then hold {0} while connecting USB

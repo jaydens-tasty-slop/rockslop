@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Legg ved denne fila i ei ny sak, med bilde av framsida, baksida og kvar kant: OPNE SAKA startar ei.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fila inneheld ein kopi av fastvara til spelaren og innstillingane hans, også Bluetooth-adressa. Vil du helst ikkje leggje det ut offentleg? Send ho på e-post til {0} i staden, med nummeret på saka i emnet.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Slik går du ut av nedlastingsmodus: kopla frå USB, og trykk så i resetholet utan å halde inne nokon tast. Spelaren held seg av til du held inne straumtasten hans. Ein spelar med ein straumbrytar som skyvast i staden: skyv han til av, så til på.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Slik går du ut av nedlastingsmodus: kopla frå USB. Innan nokre sekund startar spelaren sin eigen firmware av seg sjølv.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Slik går du ut av nedlastingsmodus: kopla frå USB, og trykk så i resetholet, eller hald inne straumtasten i om lag 10 sekund. Spelaren startar på nytt i firmwaren sin.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Viss spelaren er i ein nedlastingsmodus, går du ut slik: kopla frå USB, og trykk så i resetholet hans viss han har eitt, eller hald inne straumtasten hans i 10 sekund eller meir. Ein spelar med ein straumbrytar som skyvast: skyv han til av, så til på.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ikkje la han stå i nedlastingsmodus: han slår seg ikkje av sjølv.
 sold as {0}
 = seld som {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SLÅ AV, HALD M, KOPLA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Avbrote? Ingenting går tapt: slå av, hald M, kopla til USB og flash igjen
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Slå av spelaren og kopla han frå: nedlastingsmodus held han i lading. Slå han så på.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Kopla frå spelaren: då sluttar nedlastingsmodus, og han startar av seg sjølv innan nokre sekund.
 COPY THE CARD FILES
 = KOPIER KORTFILENE
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = nedlastingsmodus er tilbake
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = slå av spelaren, hald så {0} inne medan du koplar til USB, og hald til han koplar til
-switch the player off, unplug it, then switch it on
-= slå av spelaren, kopla han frå og slå han på
+unplug the player: download mode ends, and it starts by itself
+= kopla frå spelaren: nedlastingsmodus sluttar, og han startar av seg sjølv
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox på denne spelaren har ingen USB-disk enno: kortfilene kjem på med ein kortlesar
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -5191,12 +5191,13 @@ impl App {
             );
         }
         let ba = window(st, 1.2, 0.5);
-        // the YP4 family stays in download mode, charging: that instead
+        // the YP4 family's download mode ends when it's unplugged: that
+        // instead
         let mut extra = 0.0;
         if self.job.reader {
             text::draw_fit(&self.g, Face::Mono, tr("Put the card back in the player, then switch it on."), vec2(x0, r.y + r.h + 40.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left, w);
         } else if o.replug {
-            let line = tr("Switch the player off and unplug it: download mode keeps it charging. Then switch it on.");
+            let line = tr("Unplug the player: download mode then ends, and it starts by itself within a few seconds.");
             let lines = ui::wrap(&self.g, Face::Mono, line, 12.0, w);
             for (k, l) in lines.iter().take(3).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(x0, r.y + r.h + 40.0 + k as f32 * 16.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left);

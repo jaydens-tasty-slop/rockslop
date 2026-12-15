@@ -20,6 +20,39 @@ use std::path::{Path, PathBuf};
 /// Where a kit goes that its owner would rather not post (the new-player
 /// form and the site's triage page say the same).
 pub const KIT_EMAIL: &str = "rockslop@jayd.ml";
+
+/// How to leave download mode, by chip: what triage leaves the player in
+/// (each `tr` key, for the GUI; the CLI prints them as they are). From the
+/// ports' notes (2026-12-15):
+/// - SL6801: unplugged, RESET leaves it off (on USB a reset can land in
+///   download mode again with the first YP3 release); a slide switch cuts
+///   the power, and slid on it starts normally.
+/// - SL6806: its ROM's own download mode ends when the host goes quiet,
+///   and starts the firmware (read from the ROM).
+/// - Lark: RESET, or on/off held about 7 s (the TS17's), restarts it into
+///   its firmware; held with USB in, it may come back in download mode.
+/// Nobody has seen a power key's long press switch one off in download
+/// mode, and left alone it doesn't end it, but on the SL6806.
+pub const WAY_OUT: [&str; 5] = [
+    "To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.",
+    "To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.",
+    "To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.",
+    "If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.",
+    "Don't leave it in download mode: it doesn't switch itself off.",
+];
+
+/// The way out of download mode for a device triage read (none for a
+/// player in its own firmware): the steps, and whether to add that it
+/// doesn't end by itself (`WAY_OUT[4]`).
+pub fn way_out(c: Class) -> Option<(&'static str, bool)> {
+    match c {
+        Class::Known { rom: false, .. } | Class::Rockbox(_) => None,
+        Class::Known { family: Family::Sl6801, .. } => Some((WAY_OUT[0], true)),
+        Class::Known { family: Family::Sl6806, .. } => Some((WAY_OUT[1], false)),
+        Class::Known { family: Family::Lark, .. } => Some((WAY_OUT[2], true)),
+        Class::Actions | Class::Unknown => Some((WAY_OUT[3], true)),
+    }
+}
 pub const KIT_PRIVATE: &str = "The kit holds a copy of your player's firmware and its settings, including its Bluetooth address.";
 
 pub const NO_FLASH: &str = "flash: not read (rockslop reads it in download mode, for a chip it knows)";

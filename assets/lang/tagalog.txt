@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid: sinisimulan ito ng BUKSAN ANG ISSUE.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Ang file ay may kopya ng firmware ng iyong player at ng mga setting nito, kasama ang Bluetooth address nito. Ayaw mo itong i-post sa publiko? I-email na lang ito sa {0}, kasama ang numero ng issue sa subject.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Para umalis sa download mode: i-unplug ang USB, tapos pindutin ang reset pinhole nang walang hinahawakang key. Mananatiling patay ang player hangga't hindi mo hinahawakan ang power key nito. Kung power slide switch naman ang mayroon ang player: i-slide ito sa off, tapos sa on.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Para umalis sa download mode: i-unplug ang USB. Sa loob ng ilang segundo, kusang sisimulan ng player ang sarili nitong firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Para umalis sa download mode: i-unplug ang USB, tapos pindutin ang reset pinhole, o hawakan ang power key nang mga 10 segundo. Magre-restart ang player papasok sa firmware nito.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Kung nasa download mode ang player, para umalis dito: i-unplug ang USB, tapos pindutin ang reset pinhole nito kung mayroon, o hawakan ang power key nito nang 10 segundo o higit pa. Player na may power slide switch: i-slide ito sa off, tapos sa on.
+Don't leave it in download mode: it doesn't switch itself off.
+= Huwag itong iwan sa download mode: hindi ito kusang namamatay.
 sold as {0}
 = ibinebenta bilang {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = PATAYIN, HAWAK ANG M, ISAKSAK USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Naputol? Walang nawala: patayin ito, hawakan ang M, isaksak ang USB at mag-flash ulit
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Patayin ang player at i-unplug: pinapa-charge ito ng download mode. Tapos buksan ito.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= I-unplug ang player: matatapos na ang download mode, at kusa itong magsisimula sa loob ng ilang segundo.
 COPY THE CARD FILES
 = KOPYAHIN ANG MGA FILE NG CARD
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = bumalik na ang download mode
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = patayin ang player, tapos hawakan ang {0} habang kinukonekta ang USB, at patuloy na hawakan hanggang kumonekta
-switch the player off, unplug it, then switch it on
-= patayin ang player, i-unplug ito, tapos buksan ito
+unplug the player: download mode ends, and it starts by itself
+= i-unplug ang player: matatapos ang download mode, at kusa itong magsisimula
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = wala pang USB disk ang Rockbox ng player na ito: ang mga file ng card ay inilalagay gamit ang card reader
 the player is not in download mode: switch it off, then hold {0} while connecting USB

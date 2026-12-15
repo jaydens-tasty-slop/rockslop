@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Hänge diese Datei an ein neues Issue, mit Fotos von Vorderseite, Rückseite und allen Kanten: ISSUE ÖFFNEN startet eines.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Die Datei enthält eine Kopie der Firmware des Players und seiner Einstellungen, auch seine Bluetooth-Adresse. Lieber nicht öffentlich posten? Schick sie stattdessen per E-Mail an {0}, mit der Nummer des Issues im Betreff.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Um den Download-Modus zu verlassen: Stecke USB ab und drücke dann das Reset-Loch, ohne eine Taste zu halten. Der Player bleibt aus, bis du seine Power-Taste hältst. Ein Player mit Power-Schiebeschalter stattdessen: Schiebe ihn auf Aus, dann auf Ein.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Um den Download-Modus zu verlassen: Stecke USB ab. Innerhalb weniger Sekunden startet der Player von selbst seine eigene Firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Um den Download-Modus zu verlassen: Stecke USB ab und drücke dann das Reset-Loch, oder halte die Power-Taste etwa 10 Sekunden. Der Player startet neu in seine Firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Falls der Player in einem Download-Modus ist, verlässt du ihn so: Stecke USB ab und drücke dann sein Reset-Loch, falls er eines hat, oder halte seine Power-Taste 10 Sekunden oder länger. Ein Player mit Power-Schiebeschalter: Schiebe ihn auf Aus, dann auf Ein.
+Don't leave it in download mode: it doesn't switch itself off.
+= Lass ihn nicht im Download-Modus: Er schaltet sich nicht von selbst aus.
 sold as {0}
 = verkauft als {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = AUSSCHALTEN, M HALTEN, USB ANSTECKEN
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Abgebrochen? Nichts geht verloren: ausschalten, M halten, USB anschließen und erneut flashen
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Player ausschalten und abziehen: Der Download-Modus lädt ihn weiter. Danach einschalten.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Stecke den Player ab: Dann endet der Download-Modus, und er startet innerhalb weniger Sekunden von selbst.
 COPY THE CARD FILES
 = KARTENDATEIEN KOPIEREN
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = Download-Modus ist wieder da
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = Player ausschalten, dann beim Anstecken von USB {0} halten und weiter halten, bis die Verbindung steht
-switch the player off, unplug it, then switch it on
-= Player ausschalten, abziehen, dann einschalten
+unplug the player: download mode ends, and it starts by itself
+= Player abstecken: der Download-Modus endet, und er startet von selbst
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = das Rockbox dieses Players hat noch keine USB-Platte: die Kartendateien kommen per Kartenleser drauf
 the player is not in download mode: switch it off, then hold {0} while connecting USB

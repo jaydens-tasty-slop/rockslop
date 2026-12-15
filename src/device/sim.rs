@@ -472,7 +472,7 @@ impl Sim {
         }
         ev.ok("flash checksum OK");
         if kind == Kind::Yp4 {
-            ev.warn("switch the player off, unplug it, then switch it on");
+            ev.warn("unplug the player: download mode ends, and it starts by itself");
             if !restoring {
                 ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
             }

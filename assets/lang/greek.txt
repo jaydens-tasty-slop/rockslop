@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Επισύναψε αυτό το αρχείο σε νέο issue, με φωτογραφίες μπροστά, πίσω και από κάθε άκρη: το ΑΝΟΙΓΜΑ ISSUE ξεκινά ένα.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Το αρχείο περιέχει αντίγραφο του υλικολογισμικού της συσκευής και των ρυθμίσεών της, μαζί με τη διεύθυνση Bluetooth της. Προτιμάτε να μην το δημοσιεύσετε; Στείλτε το με email στο {0}, με τον αριθμό του θέματος στο θέμα.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB, μετά πάτα την οπή reset χωρίς να κρατάς κανένα πλήκτρο. Η συσκευή μένει σβηστή μέχρι να κρατήσεις πατημένο το πλήκτρο τροφοδοσίας της. Συσκευή με συρόμενο διακόπτη τροφοδοσίας αντί γι' αυτό: γλίστρησέ τον στο off, μετά στο on.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB. Μέσα σε λίγα δευτερόλεπτα η συσκευή ξεκινά μόνη της το δικό της firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB, μετά πάτα την οπή reset ή κράτα πατημένο το πλήκτρο τροφοδοσίας περίπου 10 δευτερόλεπτα. Η συσκευή επανεκκινεί στο firmware της.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Αν η συσκευή είναι σε λειτουργία λήψης, για να τη βγάλεις: αποσύνδεσε το USB, μετά πάτα την οπή reset της αν έχει, ή κράτα πατημένο το πλήκτρο τροφοδοσίας της 10 δευτερόλεπτα ή περισσότερο. Συσκευή με συρόμενο διακόπτη τροφοδοσίας: γλίστρησέ τον στο off, μετά στο on.
+Don't leave it in download mode: it doesn't switch itself off.
+= Μην την αφήνεις σε λειτουργία λήψης: δεν σβήνει μόνη της.
 sold as {0}
 = πωλείται ως {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ΣΒΗΣΕ, ΚΡΑΤΑ M, ΣΥΝΔΕΣΕ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Διακόπηκε; Δεν χάθηκε τίποτα: σβήσε, κράτα M, σύνδεσε USB και κάνε ξανά flash
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Σβήσε τη συσκευή και βγάλ' την από την πρίζα: η λειτουργία λήψης την κρατά σε φόρτιση. Μετά άναψέ την.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Αποσύνδεσε τη συσκευή: τότε η λειτουργία λήψης τελειώνει, και ξεκινά μόνη της μέσα σε λίγα δευτερόλεπτα.
 COPY THE CARD FILES
 = ΑΝΤΙΓΡΑΦΗ ΑΡΧΕΙΩΝ
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = η λειτουργία λήψης επέστρεψε
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = σβήσε τη συσκευή, μετά κράτα το {0} όσο συνδέεις USB και συνέχισε μέχρι να συνδεθεί
-switch the player off, unplug it, then switch it on
-= σβήσε τη συσκευή, βγάλε το καλώδιο και άναψέ την
+unplug the player: download mode ends, and it starts by itself
+= αποσύνδεσε τη συσκευή: η λειτουργία λήψης τελειώνει, και ξεκινά μόνη της
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = το Rockbox αυτής της συσκευής δεν έχει ακόμη δίσκο USB: τα αρχεία κάρτας μπαίνουν με αναγνώστη καρτών
 the player is not in download mode: switch it off, then hold {0} while connecting USB

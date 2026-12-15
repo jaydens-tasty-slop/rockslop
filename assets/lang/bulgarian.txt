@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Прикачи този файл към нов issue, със снимки на предната част, гърба и всеки ръб: ОТВОРИ ISSUE започва един.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Файлът съдържа копие на фърмуера на плейъра и настройките му, включително Bluetooth адреса му. Не искате да го публикувате? Изпратете го по имейл на {0}, с номера на проблема в темата.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= За да излезеш от режима на изтегляне: извади USB кабела, после натисни дупката за рестарт, без да държиш бутон. Плеърът остава изключен, докато не задържиш бутона му за захранване. Плеър с плъзгащ превключвател за захранване вместо това: плъзни го на изкл., после на вкл.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= За да излезеш от режима на изтегляне: извади USB кабела. След няколко секунди плеърът сам стартира собствения си фърмуер.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= За да излезеш от режима на изтегляне: извади USB кабела, после натисни дупката за рестарт или задръж бутона за захранване около 10 секунди. Плеърът се рестартира в своя фърмуер.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Ако плеърът е в режим на изтегляне, за да излезеш от него: извади USB кабела, после натисни дупката му за рестарт, ако има такава, или задръж бутона му за захранване 10 секунди или повече. Плеър с плъзгащ превключвател за захранване: плъзни го на изкл., после на вкл.
+Don't leave it in download mode: it doesn't switch itself off.
+= Не го оставяй в режим на изтегляне: той не се изключва сам.
 sold as {0}
 = продава се като {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ИЗКЛЮЧИ, ДРЪЖ M, СВЪРЖИ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Прекъснато? Нищо не е загубено: изключи го, дръж M, свържи USB и запиши отново
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Изключи плеъра и извади кабела: режимът на изтегляне го държи на зареждане. После го включи.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Извади кабела на плеъра: тогава режимът на изтегляне приключва и той сам стартира след няколко секунди.
 COPY THE CARD FILES
 = КОПИРАЙ ФАЙЛОВЕТЕ НА КАРТАТА
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = режимът на изтегляне се върна
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = изключи плеъра, после дръж {0} при свързване на USB и продължавай да държиш, докато се свърже
-switch the player off, unplug it, then switch it on
-= изключи плеъра, извади кабела и го включи
+unplug the player: download mode ends, and it starts by itself
+= извади кабела на плеъра: режимът на изтегляне приключва и той сам стартира
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox на този плеър още няма USB диск: файловете на картата се качват с четец за карти
 the player is not in download mode: switch it off, then hold {0} while connecting USB

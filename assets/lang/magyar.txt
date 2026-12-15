@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Csatold ezt a fájlt egy új hibajelentéshez, az előlap, a hátlap és minden él fotójával: a HIBAJELENTÉS NYITÁSA elindít egyet.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = A fájl a lejátszó firmware-ének és beállításainak másolatát tartalmazza, a Bluetooth-címét is. Nem szeretné nyilvánosan közzétenni? Küldje el inkább e-mailben a(z) {0} címre, a tárgyban a hibajegy számával.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Így lépsz ki a letöltő módból: húzd ki az USB-t, majd nyomd meg a reset lyukat úgy, hogy közben egy gombot sem tartasz lenyomva. A lejátszó kikapcsolva marad, amíg nyomva nem tartod a bekapcsológombját. Ha a lejátszón helyette tolókapcsolós bekapcsoló van: told kikapcsolt állásba, majd bekapcsoltba.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Így lépsz ki a letöltő módból: húzd ki az USB-t. Néhány másodpercen belül a lejátszó magától elindítja a saját firmware-ét.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Így lépsz ki a letöltő módból: húzd ki az USB-t, majd nyomd meg a reset lyukat, vagy tartsd nyomva a bekapcsológombot kb. 10 másodpercig. A lejátszó újraindul a saját firmware-ébe.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Ha a lejátszó letöltő módban van, így lépsz ki belőle: húzd ki az USB-t, majd nyomd meg a reset lyukát, ha van neki, vagy tartsd nyomva a bekapcsológombját legalább 10 másodpercig. Tolókapcsolós bekapcsolóval rendelkező lejátszó: told kikapcsolt állásba, majd bekapcsoltba.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ne hagyd letöltő módban: magától nem kapcsol ki.
 sold as {0}
 = {0} néven árulják
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = KAPCSOLD KI, TARTSD AZ M-ET, USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Megszakadt? Semmi sem veszett el: kapcsold ki, tartsd az M-et, csatlakoztasd az USB-t, és flashelj újra
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Kapcsold ki a lejátszót és húzd ki: letöltő módban tovább töltődik. Utána kapcsold be.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Húzd ki a lejátszót: ekkor a letöltő mód véget ér, és néhány másodpercen belül magától elindul.
 COPY THE CARD FILES
 = KÁRTYAFÁJLOK MÁSOLÁSA
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = a letöltő mód újra elérhető
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = kapcsold ki a lejátszót, majd tartsd az {0}-et USB csatlakoztatása közben, és tartsd, amíg csatlakozik
-switch the player off, unplug it, then switch it on
-= kapcsold ki a lejátszót, húzd ki, majd kapcsold be
+unplug the player: download mode ends, and it starts by itself
+= húzd ki a lejátszót: a letöltő mód véget ér, és magától elindul
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = ennek a lejátszónak a Rockboxa még nem tud USB-lemezt: a kártyafájlok kártyaolvasóval kerülnek fel
 the player is not in download mode: switch it off, then hold {0} while connecting USB

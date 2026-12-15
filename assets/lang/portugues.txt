@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Anexe este ficheiro a uma nova issue, com fotos da frente, de trás e de cada aresta: ABRIR A ISSUE inicia uma.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = O ficheiro contém uma cópia do firmware do leitor e das definições dele, incluindo o endereço Bluetooth. Prefere não publicar isso? Envie-o por e-mail para {0}, com o número do problema no assunto.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Para sair do modo download: desligue o cabo USB e depois prima o orifício de reset sem premir nenhuma tecla. O leitor fica desligado até manter premida a sua tecla de energia. Um leitor com chave deslizante de energia, em vez disso: deslize-a para desligado e depois para ligado.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Para sair do modo download: desligue o cabo USB. Em poucos segundos o leitor arranca o seu próprio firmware sozinho.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Para sair do modo download: desligue o cabo USB e depois prima o orifício de reset, ou mantenha premida a tecla de energia cerca de 10 segundos. O leitor reinicia no seu firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Se o leitor estiver num modo download, para sair dele: desligue o cabo USB e depois prima o seu orifício de reset, se tiver um, ou mantenha premida a sua tecla de energia 10 segundos ou mais. Um leitor com chave deslizante de energia: deslize-a para desligado e depois para ligado.
+Don't leave it in download mode: it doesn't switch itself off.
+= Não o deixe em modo download: ele não se desliga sozinho.
 sold as {0}
 = vendido como {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = DESLIGUE, PRIMA M, LIGUE USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompido? Nada se perde: desligue, prima M, ligue o USB e grave de novo
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Desligue o leitor e desligue o cabo: o modo download mantém a carga. Depois ligue-o.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Retire o cabo do leitor: o modo download termina então e ele arranca sozinho em poucos segundos.
 COPY THE CARD FILES
 = COPIAR FICHEIROS DO CARTÃO
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = o modo download voltou
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = desligue o leitor, depois prima {0} ao ligar o USB e continue a premir até ligar
-switch the player off, unplug it, then switch it on
-= desligue o leitor, desligue o cabo e volte a ligá-lo
+unplug the player: download mode ends, and it starts by itself
+= retire o cabo do leitor: o modo download termina e ele arranca sozinho
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = o Rockbox deste leitor ainda não tem disco USB: os ficheiros do cartão vão com um leitor de cartões
 the player is not in download mode: switch it off, then hold {0} while connecting USB

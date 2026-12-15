@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください：ISSUE を開くで作成できます。
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = このファイルにはプレーヤーのファームウェアと設定のコピーが含まれ、Bluetooth アドレスも入っています。公開したくない場合は、代わりに {0} へメールで送ってください。件名に Issue の番号を入れてください。
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= ダウンロード モードを終了するには：USB を抜き、どのキーも押さずにリセット穴を押してください。電源キーを長押しするまで、プレーヤーは電源が切れたままです。代わりに電源スライドスイッチがあるプレーヤーは：スイッチをオフにしてから、オンにしてください。
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= ダウンロード モードを終了するには：USB を抜いてください。数秒以内にプレーヤーが自動的に自分のファームウェアを起動します。
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= ダウンロード モードを終了するには：USB を抜き、リセット穴を押すか、電源キーを約 10 秒長押ししてください。プレーヤーは自分のファームウェアで再起動します。
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= プレーヤーがダウンロード モードになっている場合、終了するには：USB を抜き、リセット穴があれば押すか、電源キーを 10 秒以上長押ししてください。電源スライドスイッチがあるプレーヤーは：スイッチをオフにしてから、オンにしてください。
+Don't leave it in download mode: it doesn't switch itself off.
+= ダウンロード モードのまま放置しないでください：自動では電源が切れません。
 sold as {0}
 = {0} として販売
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = 電源OFF、M長押し、USB接続
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中断しましたか？何も失われていません：電源を切り、Mキーを押しながらUSBを接続し、もう一度フラッシュしてください
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= プレーヤーの電源を切って取り外してください：ダウンロード モード中は充電が続きます。その後、電源を入れてください。
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= プレーヤーを取り外してください：するとダウンロード モードが終わり、数秒以内に自動的に起動します。
 COPY THE CARD FILES
 = カードのファイルをコピー
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = ダウンロード モードに戻りました
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = プレーヤーの電源を切り、USBを接続する間 {0} キーを押し、接続されるまで押し続けてください
-switch the player off, unplug it, then switch it on
-= プレーヤーの電源を切り、取り外してから、電源を入れてください
+unplug the player: download mode ends, and it starts by itself
+= プレーヤーを取り外してください：ダウンロード モードが終わり、自動的に起動します
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = このプレーヤーの Rockbox にはまだ USB ディスクがありません：カードのファイルはカードリーダーで入れます
 the player is not in download mode: switch it off, then hold {0} while connecting USB

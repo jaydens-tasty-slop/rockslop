@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = 把这个文件附到新 issue，并附上正面、背面和每个边缘的照片：点“打开 ISSUE”即可新建。
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = 该文件包含播放器固件及其设置的副本，其中有它的蓝牙地址。不想公开发布？请改为发送邮件到 {0}，并在主题中注明问题编号。
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= 退出下载模式：拔下 USB，然后在不按任何键的情况下按一下复位小孔。播放器会保持关机，直到您按住它的电源键。如果播放器用的是电源滑动开关：把它拨到关，再拨到开。
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= 退出下载模式：拔下 USB。几秒钟内播放器会自行启动自己的固件。
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= 退出下载模式：拔下 USB，然后按一下复位小孔，或按住电源键约 10 秒。播放器会重启进入自己的固件。
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= 如果播放器处于下载模式，要退出它：拔下 USB，然后按一下复位小孔（如果有），或按住电源键 10 秒以上。带电源滑动开关的播放器：把它拨到关，再拨到开。
+Don't leave it in download mode: it doesn't switch itself off.
+= 不要让它一直停在下载模式：它不会自行关机。
 sold as {0}
 = 销售名称：{0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = 关机，按住 M，连接 USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中途断了？不会丢失任何内容：关机，按住 M，连接 USB，再次刷写
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= 请关闭播放器并拔掉线：下载模式会让它保持充电。然后再开机。
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= 拔下播放器：下载模式随即结束，几秒钟内它会自行启动。
 COPY THE CARD FILES
 = 复制存储卡文件
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = 下载模式已恢复
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = 关闭播放器，然后在连接 USB 时按住 {0}，并一直按住直到连接成功
-switch the player off, unplug it, then switch it on
-= 关闭播放器，拔掉线，然后开机
+unplug the player: download mode ends, and it starts by itself
+= 拔下播放器：下载模式结束，它会自行启动
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = 此播放器的 Rockbox 还没有 USB 磁盘：存储卡文件需通过读卡器写入
 the player is not in download mode: switch it off, then hold {0} while connecting USB

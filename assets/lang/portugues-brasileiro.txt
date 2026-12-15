@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Anexe este arquivo a uma nova issue, com fotos da frente, de trás e de cada borda: ABRIR A ISSUE inicia uma.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = O arquivo contém uma cópia do firmware do player e das configurações dele, incluindo o endereço Bluetooth. Prefere não publicar isso? Mande por e-mail para {0}, com o número da issue no assunto.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Para sair do modo download: desconecte o USB e depois pressione o furo de reset sem segurar nenhuma tecla. O player fica desligado até você segurar a tecla de energia dele. Um player com chave deslizante de energia, em vez disso: deslize-a para desligado e depois para ligado.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Para sair do modo download: desconecte o USB. Em poucos segundos o player inicia o próprio firmware sozinho.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Para sair do modo download: desconecte o USB e depois pressione o furo de reset, ou segure a tecla de energia por cerca de 10 segundos. O player reinicia no próprio firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Se o player estiver em um modo download, para sair dele: desconecte o USB e depois pressione o furo de reset dele, se tiver um, ou segure a tecla de energia dele por 10 segundos ou mais. Um player com chave deslizante de energia: deslize-a para desligado e depois para ligado.
+Don't leave it in download mode: it doesn't switch itself off.
+= Não o deixe no modo download: ele não se desliga sozinho.
 sold as {0}
 = vendido como {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = DESLIGUE, SEGURE M, CONECTE USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompeu? Nada se perde: desligue, segure M, conecte o USB e grave de novo
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Desligue o player e desconecte: o modo download mantém a carga. Depois ligue-o.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Desconecte o player: o modo download então termina e ele liga sozinho em poucos segundos.
 COPY THE CARD FILES
 = COPIAR ARQUIVOS DO CARTÃO
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = o modo download voltou
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = desligue o player, depois segure {0} ao conectar o USB e continue segurando até conectar
-switch the player off, unplug it, then switch it on
-= desligue o player, desconecte-o e ligue-o
+unplug the player: download mode ends, and it starts by itself
+= desconecte o player: o modo download termina e ele liga sozinho
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = o Rockbox deste player ainda não tem disco USB: os arquivos do cartão vão com um leitor de cartão
 the player is not in download mode: switch it off, then hold {0} while connecting USB

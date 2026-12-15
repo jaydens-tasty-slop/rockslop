@@ -733,9 +733,10 @@ impl Real {
         match d {
             Dev::Yp3(mut y) => y.boot()?,
             Dev::Ts17(mut t) => t.boot()?,
-            // its ROM can't restart it: the user switches it off and on
+            // rockslop can't restart it: its ROM's download mode ends when
+            // the host goes quiet (unplugged), and starts the firmware
             Dev::Yp4(_) => {
-                ev.warn("switch the player off, unplug it, then switch it on");
+                ev.warn("unplug the player: download mode ends, and it starts by itself");
                 return Ok(false);
             }
         }

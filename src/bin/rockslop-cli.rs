@@ -399,7 +399,12 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     }
     confirm(o, "Triage it (it only reads)")?;
     h.send(Cmd::Triage { usb: p, answers });
-    run(&mut h, true, None)
+    let r = run(&mut h, true, None);
+    // done or not, it's still in download mode: the way out
+    if let Some((how, stays)) = triage::way_out(class) {
+        println!("{how}{}", if stays { format!(" {}", triage::WAY_OUT[4]) } else { String::new() });
+    }
+    r
 }
 
 /// Walk the user to a `family` player's download mode, watching the bus
@@ -1063,7 +1068,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                         println!("card     {} files, {} bytes, read back OK", out.files, out.bytes);
                     }
                     if out.replug {
-                        println!("download mode keeps the player charging: switch it off (hold POWER), unplug it, then switch it on");
+                        println!("Unplug the player: download mode then ends, and it starts by itself within a few seconds.");
                     }
                     println!("{}", if out.restored { "done: stock firmware restored" } else { "done: unplug the player" });
                     return Ok(());

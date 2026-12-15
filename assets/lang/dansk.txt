@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Vedhæft filen til en ny issue, med billeder af forsiden, bagsiden og alle kanter: ÅBN ISSUEN starter en.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Filen indeholder en kopi af afspillerens firmware og dens indstillinger, også dens Bluetooth-adresse. Vil du hellere ikke lægge det offentligt ud? Send den i stedet med e-mail til {0}, med sagens nummer i emnet.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Sådan forlader du downloadtilstand: frakobl USB, og tryk derefter på nulstillingshullet uden at holde nogen tast inde. Afspilleren forbliver slukket, indtil du holder dens tændtast inde. En afspiller med en tænd-skydekontakt i stedet: skub den til slukket og derefter til tændt.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Sådan forlader du downloadtilstand: frakobl USB. Inden for få sekunder starter afspilleren selv sin egen firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Sådan forlader du downloadtilstand: frakobl USB, og tryk derefter på nulstillingshullet, eller hold tændtasten inde i cirka 10 sekunder. Afspilleren genstarter i sin firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Hvis afspilleren er i en downloadtilstand, forlader du den sådan: frakobl USB, og tryk derefter på dens nulstillingshul, hvis den har et, eller hold dens tændtast inde i 10 sekunder eller mere. En afspiller med en tænd-skydekontakt: skub den til slukket og derefter til tændt.
+Don't leave it in download mode: it doesn't switch itself off.
+= Lad den ikke blive i downloadtilstand: den slukker ikke af sig selv.
 sold as {0}
 = solgt som {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SLUK, HOLD M, TILSLUT USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Afbrudt? Intet er tabt: sluk den, hold M, tilslut USB og flash igen
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Sluk afspilleren og tag stikket ud: downloadtilstand holder den i opladning. Tænd den derefter.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Tag stikket ud af afspilleren: så slutter downloadtilstand, og den starter af sig selv inden for få sekunder.
 COPY THE CARD FILES
 = KOPIÉR KORTETS FILER
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = downloadtilstand er tilbage
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = sluk afspilleren, hold derefter {0} under tilslutning af USB, og bliv ved med at holde, til den forbinder
-switch the player off, unplug it, then switch it on
-= sluk afspilleren, tag stikket ud, og tænd den
+unplug the player: download mode ends, and it starts by itself
+= tag stikket ud af afspilleren: downloadtilstand slutter, og den starter af sig selv
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = denne afspillers Rockbox har ingen USB-disk endnu: kortets filer lægges på med en kortlæser
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Đính kèm tệp này vào issue mới, kèm ảnh mặt trước, mặt sau và mọi cạnh: MỞ ISSUE sẽ tạo một cái.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Tệp chứa một bản sao firmware của máy nghe nhạc và các cài đặt của nó, gồm cả địa chỉ Bluetooth. Không muốn đăng công khai? Hãy gửi email tệp tới {0}, kèm số của issue trong tiêu đề.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Để thoát chế độ tải: rút cáp USB, rồi nhấn lỗ reset mà không giữ phím nào. Máy vẫn tắt cho đến khi bạn giữ phím nguồn. Nếu máy có công tắc gạt nguồn thay vào đó: gạt sang tắt, rồi sang bật.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Để thoát chế độ tải: rút cáp USB. Trong vài giây máy sẽ tự khởi động firmware của chính nó.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Để thoát chế độ tải: rút cáp USB, rồi nhấn lỗ reset, hoặc giữ phím nguồn khoảng 10 giây. Máy sẽ khởi động lại vào firmware của nó.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Nếu máy đang ở chế độ tải, để thoát: rút cáp USB, rồi nhấn lỗ reset nếu có, hoặc giữ phím nguồn từ 10 giây trở lên. Máy có công tắc gạt nguồn: gạt sang tắt, rồi sang bật.
+Don't leave it in download mode: it doesn't switch itself off.
+= Đừng để máy ở chế độ tải: máy không tự tắt.
 sold as {0}
 = bán với tên {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = TẮT MÁY, GIỮ M, CẮM USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Bị ngắt giữa chừng? Không mất gì: tắt máy, giữ M, cắm USB và flash lại
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Tắt máy và rút ra: chế độ tải xuống vẫn sạc máy. Sau đó bật máy.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Rút cáp khỏi máy: khi đó chế độ tải kết thúc, và máy tự khởi động trong vài giây.
 COPY THE CARD FILES
 = SAO CHÉP TỆP THẺ
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = chế độ tải xuống đã trở lại
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = tắt máy, rồi giữ {0} khi cắm USB và giữ cho đến khi kết nối
-switch the player off, unplug it, then switch it on
-= tắt máy, rút ra, rồi bật lại
+unplug the player: download mode ends, and it starts by itself
+= rút cáp khỏi máy: chế độ tải kết thúc, và máy tự khởi động
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox của máy này chưa có ổ USB: tệp thẻ được chép bằng đầu đọc thẻ
 the player is not in download mode: switch it off, then hold {0} while connecting USB

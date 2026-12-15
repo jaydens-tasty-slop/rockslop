@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Adjunta este archivo a una nueva incidencia, con fotos del frente, la parte trasera y cada borde: ABRIR LA INCIDENCIA crea una.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = El archivo contiene una copia del firmware del reproductor y de sus ajustes, incluida su dirección Bluetooth. ¿Prefieres no publicarlo? Envíalo por correo a {0}, con el número de la incidencia en el asunto.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Para salir del modo descarga: desconecta el USB y luego pulsa el orificio de reinicio sin mantener ninguna tecla. El reproductor sigue apagado hasta que mantengas pulsada su tecla de encendido. Si en cambio tiene un interruptor deslizante de encendido: pásalo a apagado y luego a encendido.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Para salir del modo descarga: desconecta el USB. En pocos segundos el reproductor arranca su propio firmware por sí solo.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Para salir del modo descarga: desconecta el USB y luego pulsa el orificio de reinicio, o mantén pulsada la tecla de encendido unos 10 segundos. El reproductor se reinicia en su firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Si el reproductor está en un modo descarga, para salir: desconecta el USB y luego pulsa su orificio de reinicio si lo tiene, o mantén pulsada su tecla de encendido 10 segundos o más. Un reproductor con interruptor deslizante de encendido: pásalo a apagado y luego a encendido.
+Don't leave it in download mode: it doesn't switch itself off.
+= No lo dejes en modo descarga: no se apaga solo.
 sold as {0}
 = se vende como {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = APÁGALO, MANTÉN M, CONECTA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = ¿Interrumpido? No se pierde nada: apágalo, mantén M, conecta USB y vuelve a flashear
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Apaga el reproductor y desconéctalo: el modo descarga lo mantiene cargando. Luego enciéndelo.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Desconecta el reproductor: entonces termina el modo descarga y arranca solo en pocos segundos.
 COPY THE CARD FILES
 = COPIAR ARCHIVOS DE LA TARJETA
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = el modo descarga ha vuelto
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = apaga el reproductor, luego mantén {0} al conectar USB y sigue manteniéndola hasta que enlace
-switch the player off, unplug it, then switch it on
-= apaga el reproductor, desconéctalo y enciéndelo
+unplug the player: download mode ends, and it starts by itself
+= desconecta el reproductor: el modo descarga termina y arranca solo
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = el Rockbox de este reproductor aún no tiene disco USB: sus archivos de tarjeta se ponen con un lector de tarjetas
 the player is not in download mode: switch it off, then hold {0} while connecting USB

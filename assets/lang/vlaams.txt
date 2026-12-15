@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Voeg dit bestand toe aan een nieuw issue, met foto's van de voorkant, de achterkant en elke rand: ISSUE OPENEN start er een.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Het bestand bevat een kopie van de firmware van de speler en zijn instellingen, ook zijn Bluetooth-adres. Liever niet openbaar plaatsen? Mail het dan naar {0}, met het nummer van de issue in het onderwerp.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Zo verlaat je de downloadmodus: steek USB uit en druk dan in het resetgaatje zonder een toets ingedrukt te houden. De speler blijft af tot je zijn aan/uit-toets ingedrukt houdt. Een speler met een aan/uit-schuifschakelaar in de plaats: schuif die op uit, dan op aan.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Zo verlaat je de downloadmodus: steek USB uit. Binnen enkele seconden start de speler vanzelf zijn eigen firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Zo verlaat je de downloadmodus: steek USB uit en druk dan in het resetgaatje, of houd de aan/uit-toets ongeveer 10 seconden ingedrukt. De speler herstart in zijn firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Staat de speler in een downloadmodus, dan verlaat je die zo: steek USB uit en druk dan in zijn resetgaatje als hij er een heeft, of houd zijn aan/uit-toets 10 seconden of langer ingedrukt. Een speler met een aan/uit-schuifschakelaar: schuif die op uit, dan op aan.
+Don't leave it in download mode: it doesn't switch itself off.
+= Laat hem niet in downloadmodus staan: hij zet zichzelf niet af.
 sold as {0}
 = verkocht als {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = STEEK UIT, HOUD M, SLUIT USB AAN
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Onderbroken? Er gaat niets verloren: steek hem uit, houd M, sluit USB aan en flash opnieuw
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Steek de speler uit en trek hem los: downloadmodus blijft hem opladen. Steek hem daarna aan.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Steek de speler uit: dan stopt de downloadmodus, en hij start binnen enkele seconden vanzelf op.
 COPY THE CARD FILES
 = KOPIEER DE KAARTBESTANDEN
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = downloadmodus is terug
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = steek de speler uit, houd dan {0} ingedrukt terwijl je USB aansluit, en blijf houden tot hij verbindt
-switch the player off, unplug it, then switch it on
-= steek de speler uit, trek hem los en steek hem dan aan
+unplug the player: download mode ends, and it starts by itself
+= steek de speler uit: de downloadmodus stopt, en hij start vanzelf op
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox van deze speler heeft nog geen USB-schijf: de kaartbestanden gaan erop met een kaartlezer
 the player is not in download mode: switch it off, then hold {0} while connecting USB

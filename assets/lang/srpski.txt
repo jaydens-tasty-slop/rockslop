@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Приложи овај фајл новој пријави, са фотографијама спреда, позади и свих ивица: ОТВОРИ ПРИЈАВУ је започиње.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Датотека садржи копију фирмвера плејера и његових подешавања, укључујући његову Bluetooth адресу. Радије то не бисте објавили јавно? Пошаљите је е-поштом на {0}, са бројем пријаве у наслову.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= За излазак из режима преузимања: ископчај USB, па притисни рупицу за ресет, а да не држиш ниједан тастер. Плејер остаје искључен док не задржиш његов тастер за напајање. Плејер који уместо тога има клизни прекидач за напајање: помери га на искључено, па на укључено.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= За излазак из режима преузимања: ископчај USB. За неколико секунди плејер сам покреће свој фирмвер.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= За излазак из режима преузимања: ископчај USB, па притисни рупицу за ресет или држи тастер за напајање око 10 секунди. Плејер се поново покреће у свој фирмвер.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Ако је плејер у режиму преузимања, за излазак из њега: ископчај USB, па притисни његову рупицу за ресет ако је има, или држи његов тастер за напајање 10 секунди или дуже. Плејер са клизним прекидачем за напајање: помери га на искључено, па на укључено.
+Don't leave it in download mode: it doesn't switch itself off.
+= Не остављај га у режиму преузимања: не искључује се сам.
 sold as {0}
 = продаје се као {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ИСКЉУЧИ, ДРЖИ M, ПОВЕЖИ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Прекинуто? Ништа није изгубљено: искључи га, држи M, повежи USB и поново упиши флеш
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Искључи плејер и откачи га: режим преузимања га и даље пуни. Затим га укључи.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Ископчај плејер: режим преузимања се тада завршава, а плејер се сам покреће за неколико секунди.
 COPY THE CARD FILES
 = КОПИРАЈ ДАТОТЕКЕ КАРТИЦЕ
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = режим преузимања је поново ту
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = искључи плејер, па држи {0} док повезујеш USB и држи док се не повеже
-switch the player off, unplug it, then switch it on
-= искључи плејер, откачи га, па га укључи
+unplug the player: download mode ends, and it starts by itself
+= ископчај плејер: режим преузимања се завршава, а плејер се сам покреће
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox овог плејера још нема USB диск: датотеке картице иду преко читача картица
 the player is not in download mode: switch it off, then hold {0} while connecting USB

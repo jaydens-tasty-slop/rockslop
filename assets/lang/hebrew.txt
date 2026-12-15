@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = צרפו קובץ זה לבעיה חדשה, עם תמונות של החזית, הגב וכל צד: פתיחת הבעיה פותחת אחת.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = הקובץ מכיל עותק של הקושחה של הנגן ושל ההגדרות שלו, כולל כתובת ה-Bluetooth שלו. מעדיפים לא לפרסם זאת בפומבי? שלחו אותו בדוא״ל אל {0}, עם מספר הדיווח בנושא.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= כדי לצאת ממצב הורדה: נתקו את ה-USB, ואז לחצו על חור האיפוס בלי להחזיק אף מקש. הנגן נשאר כבוי עד שתחזיקו את כפתור ההפעלה שלו. נגן עם מתג הפעלה נשלף במקום זאת: החליקו אותו לכבוי, ואז להדלקה.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= כדי לצאת ממצב הורדה: נתקו את ה-USB. תוך כמה שניות הנגן מפעיל את הקושחה שלו בעצמו.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= כדי לצאת ממצב הורדה: נתקו את ה-USB, ואז לחצו על חור האיפוס, או החזיקו את כפתור ההפעלה כ-10 שניות. הנגן מופעל מחדש לתוך הקושחה שלו.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= אם הנגן במצב הורדה, כדי לצאת ממנו: נתקו את ה-USB, ואז לחצו על חור האיפוס שלו אם יש לו, או החזיקו את כפתור ההפעלה שלו 10 שניות או יותר. נגן עם מתג הפעלה נשלף: החליקו אותו לכבוי, ואז להדלקה.
+Don't leave it in download mode: it doesn't switch itself off.
+= אל תשאירו אותו במצב הורדה: הוא לא נכבה מעצמו.
 sold as {0}
 = נמכר כ-{0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = כבה, החזק M, חבר USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = נקטע? שום דבר לא אבד: כבה, החזק M, חבר USB ובצע פלאש שוב
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= כבה את הנגן ונתק אותו: מצב הורדה משאיר אותו בטעינה. אחר כך הדלק אותו.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= נתקו את הנגן: מצב ההורדה מסתיים אז, והוא עולה מעצמו תוך כמה שניות.
 COPY THE CARD FILES
 = העתק את קובצי הכרטיס
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = מצב הורדה חזר
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = כבה את הנגן, ואז החזק {0} בזמן חיבור USB, והמשך להחזיק עד שהחיבור נוצר
-switch the player off, unplug it, then switch it on
-= כבה את הנגן, נתק אותו, ואז הדלק אותו
+unplug the player: download mode ends, and it starts by itself
+= נתקו את הנגן: מצב ההורדה מסתיים, והוא עולה מעצמו
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = ל-Rockbox של הנגן הזה עדיין אין דיסק USB: קובצי הכרטיס עוברים עם קורא כרטיסים
 the player is not in download mode: switch it off, then hold {0} while connecting USB

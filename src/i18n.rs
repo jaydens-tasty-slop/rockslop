@@ -548,6 +548,8 @@ mod tests {
             }
         }
         // the waiver's terms live in the library, for the CLI too
+        // and triage's ways out of download mode
+        missing.extend(rockslop::triage::WAY_OUT.into_iter().filter(|s| !keys.contains(s)).map(String::from));
         for (head, body) in rockslop::consent::CLAUSES {
             missing.extend([head, body].into_iter().filter(|s| !keys.contains(s)).map(String::from));
         }

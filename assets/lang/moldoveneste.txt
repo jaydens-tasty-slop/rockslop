@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Atașează acest fișier la un raport nou, cu poze din față, din spate și de pe toate marginile: DESCHIDE RAPORTUL pornește unul.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fișierul conține o copie a firmware-ului playerului și a setărilor lui, inclusiv adresa lui Bluetooth. Preferați să nu-l publicați? Trimiteți-l prin e-mail la {0}, cu numărul problemei în subiect.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Pentru a ieși din modul download: deconectează USB-ul, apoi apasă orificiul de reset fără să ții vreo tastă. Aparatul rămâne oprit până când ții apăsată tasta lui de pornire. Un aparat cu comutator glisant de pornire în loc: glisează-l pe oprit, apoi pe pornit.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Pentru a ieși din modul download: deconectează USB-ul. În câteva secunde aparatul își pornește singur propriul firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Pentru a ieși din modul download: deconectează USB-ul, apoi apasă orificiul de reset sau ține apăsată tasta de pornire cam 10 secunde. Aparatul repornește în firmware-ul lui.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Dacă aparatul e într-un mod download, pentru a ieși din el: deconectează USB-ul, apoi apasă orificiul lui de reset, dacă are unul, sau ține apăsată tasta lui de pornire 10 secunde sau mai mult. Un aparat cu comutator glisant de pornire: glisează-l pe oprit, apoi pe pornit.
+Don't leave it in download mode: it doesn't switch itself off.
+= Nu-l lăsa în modul download: nu se oprește singur.
 sold as {0}
 = vândut ca {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = OPREȘTE, ȚINE M, CONECTEAZĂ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Întrerupt? Nu se pierde nimic: oprește, ține M, conectează USB și rescrie din nou
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Oprește aparatul și deconectează-l: în modul download continuă să se încarce. Apoi pornește-l.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Deconectează aparatul: atunci modul download se încheie și pornește singur în câteva secunde.
 COPY THE CARD FILES
 = COPIAZĂ FIȘIERELE CARDULUI
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = modul download e înapoi
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = oprește aparatul, apoi ține {0} la conectarea USB și ține până se conectează
-switch the player off, unplug it, then switch it on
-= oprește aparatul, deconectează-l, apoi pornește-l
+unplug the player: download mode ends, and it starts by itself
+= deconectează aparatul: modul download se încheie și pornește singur
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox-ul acestui aparat nu are încă disc USB: fișierele cardului se pun cu un cititor de card
 the player is not in download mode: switch it off, then hold {0} while connecting USB

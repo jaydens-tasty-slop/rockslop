@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti: OPNA TILKYNNINGU býr til eina.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Skráin geymir afrit af fastbúnaði spilarans og stillingum hans, þar á meðal Bluetooth-vistfangi hans. Viltu ekki birta það opinberlega? Sendu hana frekar í tölvupósti á {0}, með númeri málsins í efnislínunni.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Til að fara úr niðurhalsham: taktu USB úr sambandi, ýttu svo á endurræsingargatið án þess að halda neinum hnapp inni. Spilarinn helst slökktur þar til þú heldur aflhnappnum hans inni. Spilari með rennirofa fyrir afl í staðinn: renndu honum á slökkt, svo á kveikt.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Til að fara úr niðurhalsham: taktu USB úr sambandi. Innan fárra sekúndna ræsir spilarinn sitt eigið firmware sjálfur.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Til að fara úr niðurhalsham: taktu USB úr sambandi, ýttu svo á endurræsingargatið, eða haltu aflhnappnum inni í um 10 sekúndur. Spilarinn endurræsist í sitt firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Ef spilarinn er í niðurhalsham ferðu úr honum svona: taktu USB úr sambandi, ýttu svo á endurræsingargatið ef það er til staðar, eða haltu aflhnappnum inni í 10 sekúndur eða lengur. Spilari með rennirofa fyrir afl: renndu honum á slökkt, svo á kveikt.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ekki skilja hann eftir í niðurhalsham: hann slekkur ekki á sér sjálfur.
 sold as {0}
 = seldur sem {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SLÖKKTU, HALDA M, TENGDU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Truflað? Ekkert tapast: slökktu, haltu M, tengdu USB og flassaðu aftur
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Slökktu á spilaranum og taktu hann úr sambandi: niðurhalshamur heldur honum í hleðslu. Kveiktu svo á honum.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Taktu spilarann úr sambandi: þá endar niðurhalshamurinn og hann ræsir sig sjálfur innan fárra sekúndna.
 COPY THE CARD FILES
 = AFRITA KORTSKRÁR
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = niðurhalshamur er kominn aftur
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = slökktu á spilaranum, haltu svo {0} meðan USB er tengt og haltu áfram þar til tenging næst
-switch the player off, unplug it, then switch it on
-= slökktu á spilaranum, taktu hann úr sambandi og kveiktu á honum
+unplug the player: download mode ends, and it starts by itself
+= taktu spilarann úr sambandi: niðurhalshamurinn endar og hann ræsir sig sjálfur
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox þessa spilara er ekki með USB-disk enn: kortaskrár fara á með kortalesara
 the player is not in download mode: switch it off, then hold {0} while connecting USB

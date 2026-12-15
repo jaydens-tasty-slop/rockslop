@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Dołącz ten plik do nowego zgłoszenia, ze zdjęciami przodu, tyłu i każdej krawędzi: OTWÓRZ ZGŁOSZENIE zaczyna je.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Plik zawiera kopię oprogramowania odtwarzacza i jego ustawień, w tym adres Bluetooth. Wolisz tego nie publikować? Wyślij go mailem na {0}, z numerem zgłoszenia w temacie.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Aby wyjść z trybu pobierania: odłącz USB, a potem naciśnij otwór reset, nie trzymając żadnego przycisku. Odtwarzacz pozostaje wyłączony, dopóki nie przytrzymasz jego przycisku zasilania. Odtwarzacz, który ma zamiast tego suwakowy przełącznik zasilania: przesuń go na wyłączony, potem na włączony.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Aby wyjść z trybu pobierania: odłącz USB. W ciągu kilku sekund odtwarzacz sam uruchomi własny firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Aby wyjść z trybu pobierania: odłącz USB, a potem naciśnij otwór reset albo przytrzymaj przycisk zasilania przez około 10 sekund. Odtwarzacz uruchomi się ponownie we własnym firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Jeśli odtwarzacz jest w trybie pobierania, wyjdź z niego tak: odłącz USB, a potem naciśnij jego otwór reset, jeśli go ma, albo przytrzymaj jego przycisk zasilania przez 10 sekund lub dłużej. Odtwarzacz z suwakowym przełącznikiem zasilania: przesuń go na wyłączony, potem na włączony.
+Don't leave it in download mode: it doesn't switch itself off.
+= Nie zostawiaj go w trybie pobierania: sam się nie wyłącza.
 sold as {0}
 = sprzedawany jako {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = WYŁĄCZ, TRZYMAJ M, PODŁĄCZ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Przerwano? Nic nie przepadło: wyłącz, trzymaj M, podłącz USB i wgraj ponownie
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Wyłącz odtwarzacz i odłącz go: w trybie pobierania nadal się ładuje. Potem go włącz.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Odłącz odtwarzacz: wtedy tryb pobierania się kończy, a odtwarzacz sam uruchomi się w ciągu kilku sekund.
 COPY THE CARD FILES
 = KOPIUJ PLIKI KARTY
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = tryb pobierania wrócił
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = wyłącz odtwarzacz, potem trzymaj {0}, podłączając USB, i trzymaj, aż się połączy
-switch the player off, unplug it, then switch it on
-= wyłącz odtwarzacz, odłącz go, potem włącz
+unplug the player: download mode ends, and it starts by itself
+= odłącz odtwarzacz: tryb pobierania się kończy, a odtwarzacz sam się uruchamia
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox w tym odtwarzaczu nie ma jeszcze dysku USB: pliki karty trafiają na nią czytnikiem kart
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Djondoz ci fitchî a on novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds: DROVI L' RAPOIRT end enonde on.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Li fitchî a ene copeye do firmware di vosse djouweu et di ses apontiaedjes, avou s' adresse Bluetooth. Vos n' voloz nén l' mete al vuwe di tertos? Evoyîz-l' pa emile a {0}, avou l' limero do raport dins l' sudjet.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB, puis clitchîz l' trô di rimete a zero sins tini nou bout. L' aparey dimeure distindou disqu' a tant ki vos tinoz si bout d' alumaedje. On aparey avou ene clé a rôler po l' alumaedje al plaece: poussez-l so distindu, puis so alumé.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB. E sacwantès segondes, l' aparey enonde si prôpe firmware tot seu.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB, puis clitchîz l' trô di rimete a zero, ou tinez l' bout d' alumaedje 10 segondes a pô près. L' aparey rienonde so s' firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Si l' aparey est e on mode tcherdjaedje, po l' cwiter: distchôkîz l' USB, puis clitchîz s' trô di rimete a zero s' il e a onk, ou tinez s' bout d' alumaedje 10 segondes ou pus. On aparey avou ene clé a rôler po l' alumaedje: poussez-l so distindu, puis so alumé.
+Don't leave it in download mode: it doesn't switch itself off.
+= Nel leyîz nén e mode tcherdjaedje: i n' si distind nén tot seu.
 sold as {0}
 = vindou come {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = DISTINDEZ, TINEZ M, CONECTEZ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Copé? Rén n' est piedou: distindez-l, tinez M, conectez USB et rflashîz
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Distindez l' aparey et distchôkîz-l: li môde download continouwe a tchedjî. Puis alumez-l.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Distchôkîz l' aparey: li mode tcherdjaedje finixh adon, et l' aparey s' enonde tot seu e sacwantès segondes.
 COPY THE CARD FILES
 = KOPIÎ LES FITCHÎS DI L' CARTE
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = li môde download est revenou
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = distindez l' aparey, puis tinez {0} tot conectant USB, et tinez disqu' i s' conecte
-switch the player off, unplug it, then switch it on
-= distindez l' aparey, distchôkîz-l, puis alumez-l
+unplug the player: download mode ends, and it starts by itself
+= distchôkîz l' aparey: li mode tcherdjaedje finixh, et l' aparey s' enonde tot seu
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = li Rockbox di cist aparey n' a co nou disk USB: les fitchîs di l' carte si mettèt avou on lijeu di cartes
 the player is not in download mode: switch it off, then hold {0} while connecting USB

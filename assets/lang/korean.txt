@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요: 이슈 열기로 시작합니다.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = 이 파일에는 플레이어 펌웨어와 설정의 사본이 들어 있으며, 블루투스 주소도 포함됩니다. 공개하고 싶지 않다면 대신 {0} 으로 이메일을 보내 주세요. 제목에 이슈 번호를 적어 주세요.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= 다운로드 모드에서 나가려면: USB를 분리한 다음, 아무 키도 누르지 않은 채 리셋 구멍을 누르세요. 전원 키를 길게 누를 때까지 플레이어는 꺼진 채로 있어요. 대신 전원 슬라이드 스위치가 있는 플레이어라면: 스위치를 끔으로 밀었다가 다시 켬으로 미세요.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= 다운로드 모드에서 나가려면: USB를 분리하세요. 몇 초 안에 플레이어가 스스로 자체 펌웨어를 시작해요.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= 다운로드 모드에서 나가려면: USB를 분리한 다음, 리셋 구멍을 누르거나 전원 키를 약 10초 동안 누르세요. 플레이어가 자체 펌웨어로 다시 시작해요.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= 플레이어가 다운로드 모드에 있다면 이렇게 나가세요: USB를 분리한 다음, 리셋 구멍이 있으면 누르거나 전원 키를 10초 이상 누르세요. 전원 슬라이드 스위치가 있는 플레이어: 스위치를 끔으로 밀었다가 다시 켬으로 미세요.
+Don't leave it in download mode: it doesn't switch itself off.
+= 다운로드 모드로 그대로 두지 마세요: 스스로 꺼지지 않아요.
 sold as {0}
 = {0}로 판매
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = 전원 끄기, M 길게, USB 연결
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 중단됐나요? 잃은 것은 없습니다: 전원을 끄고, M 키를 누른 채 USB를 연결하여 다시 플래시하세요
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= 플레이어를 끄고 분리하세요: 다운로드 모드에서는 계속 충전됩니다. 그런 다음 켜세요.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= 플레이어를 분리하세요: 그러면 다운로드 모드가 끝나고, 몇 초 안에 스스로 시작해요.
 COPY THE CARD FILES
 = 카드 파일 복사
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = 다운로드 모드로 돌아왔습니다
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = 플레이어를 끄고, USB를 연결하는 동안 {0} 키를 누른 채 연결될 때까지 계속 누르세요
-switch the player off, unplug it, then switch it on
-= 플레이어를 끄고 분리한 다음 켜세요
+unplug the player: download mode ends, and it starts by itself
+= 플레이어를 분리하세요: 다운로드 모드가 끝나고, 스스로 시작해요
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = 이 플레이어의 Rockbox에는 아직 USB 디스크가 없습니다: 카드 파일은 카드 리더로 넣습니다
 the player is not in download mode: switch it off, then hold {0} while connecting USB

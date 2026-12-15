@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Bu dosyayı yeni bir kayda ekle; ön, arka ve her kenarın fotoğraflarıyla: KAYDI AÇ bir tane başlatır.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Dosya, çalarınızın yazılımının ve ayarlarının bir kopyasını, Bluetooth adresi de dahil olmak üzere içerir. Herkese açık paylaşmak istemiyor musunuz? Bunun yerine {0} adresine e-postayla gönderin, konuya sorunun numarasını yazın.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= İndirme modundan çıkmak için: USB'yi çıkar, sonra hiçbir tuşu basılı tutmadan sıfırlama deliğine bas. Çalar, güç tuşunu basılı tutana kadar kapalı kalır. Bunun yerine güç kaydırma anahtarı olan çalar: anahtarı kapalıya, sonra açığa kaydır.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= İndirme modundan çıkmak için: USB'yi çıkar. Birkaç saniye içinde çalar kendi firmware'ini kendiliğinden başlatır.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= İndirme modundan çıkmak için: USB'yi çıkar, sonra sıfırlama deliğine bas ya da güç tuşunu yaklaşık 10 saniye basılı tut. Çalar kendi firmware'i ile yeniden başlar.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Çalar bir indirme modundaysa, çıkmak için: USB'yi çıkar, sonra varsa sıfırlama deliğine bas ya da güç tuşunu 10 saniye veya daha uzun basılı tut. Güç kaydırma anahtarı olan çalar: anahtarı kapalıya, sonra açığa kaydır.
+Don't leave it in download mode: it doesn't switch itself off.
+= İndirme modunda bırakma: kendi kendine kapanmaz.
 sold as {0}
 = {0} adıyla satılır
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = KAPAT, M'YE BAS, USB TAK
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Yarıda mı kesildi? Hiçbir şey kaybolmaz: kapat, M'ye basılı tut, USB'yi tak ve tekrar flash'la
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Çaları kapat ve çıkar: indirme modu şarj etmeye devam eder. Sonra aç.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Çaların kablosunu çıkar: indirme modu o zaman biter ve çalar birkaç saniye içinde kendiliğinden açılır.
 COPY THE CARD FILES
 = KART DOSYALARINI KOPYALA
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = indirme modu geri geldi
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = çaları kapat, sonra USB'yi takarken {0}'ye basılı tut ve bağlanana kadar tutmaya devam et
-switch the player off, unplug it, then switch it on
-= çaları kapat, çıkar, sonra aç
+unplug the player: download mode ends, and it starts by itself
+= çaların kablosunu çıkar: indirme modu biter ve çalar kendiliğinden açılır
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = bu çaların Rockbox'ında henüz USB disk yok: kart dosyaları kart okuyucuyla eklenir
 the player is not in download mode: switch it off, then hold {0} while connecting USB

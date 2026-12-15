@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Додай цей файл до нового звернення з фото спереду, ззаду й усіх країв: ВІДКРИТИ ЗВЕРНЕННЯ створює його.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Файл містить копію прошивки плеєра та його налаштувань, зокрема його адресу Bluetooth. Не хочете публікувати це відкрито? Надішліть його листом на {0}, вказавши номер звернення в темі.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Щоб вийти з режиму завантаження: відключи USB, потім натисни в отвір скидання, не тримаючи жодної кнопки. Плеєр лишається вимкненим, доки ти не затиснеш його кнопку живлення. Якщо в плеєра натомість повзунковий перемикач живлення: пересунь його в «вимк.», потім у «увімк.».
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Щоб вийти з режиму завантаження: відключи USB. За кілька секунд плеєр сам запустить свою прошивку.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Щоб вийти з режиму завантаження: відключи USB, потім натисни в отвір скидання або потримай кнопку живлення приблизно 10 секунд. Плеєр перезапуститься у свою прошивку.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Якщо плеєр у режимі завантаження, щоб вийти з нього: відключи USB, потім натисни в його отвір скидання, якщо він є, або потримай його кнопку живлення 10 секунд чи довше. Плеєр із повзунковим перемикачем живлення: пересунь його в «вимк.», потім у «увімк.».
+Don't leave it in download mode: it doesn't switch itself off.
+= Не залишай його в режимі завантаження: він сам не вимикається.
 sold as {0}
 = продається як {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ВИМКНИ, ТРИМАЙ M, ПІДКЛЮЧИ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Перервано? Нічого не втрачено: вимкни його, тримай M, підключи USB і запиши флеш знову
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Вимкни плеєр і відключи його: режим завантаження далі його заряджає. Потім увімкни.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Відключи плеєр: тоді режим завантаження завершиться, і за кілька секунд він сам запуститься.
 COPY THE CARD FILES
 = КОПІЮВАТИ ФАЙЛИ КАРТКИ
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = режим завантаження знову доступний
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = вимкни плеєр, потім тримай {0} під час підключення USB і тримай, доки не з'єднається
-switch the player off, unplug it, then switch it on
-= вимкни плеєр, відключи його, потім увімкни
+unplug the player: download mode ends, and it starts by itself
+= відключи плеєр: режим завантаження завершується, і він сам запускається
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = у Rockbox цього плеєра ще нема USB-диска: файли картки копіюються через кардридер
 the player is not in download mode: switch it off, then hold {0} while connecting USB

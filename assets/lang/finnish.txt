@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta: AVAA ISSUE aloittaa sen.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Tiedosto sisältää kopion soittimen laiteohjelmistosta ja asetuksista, myös sen Bluetooth-osoitteen. Etkö halua julkaista sitä? Lähetä se sähköpostilla osoitteeseen {0}, aiheeseen ilmoituksen numero.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Poistu lataustilasta näin: irrota USB ja paina sitten reset-reikää pitämättä mitään näppäintä painettuna. Soitin pysyy sammuksissa, kunnes pidät sen virtanäppäintä painettuna. Jos soittimessa on sen sijaan virran liukukytkin: liu'uta se pois päältä ja sitten päälle.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Poistu lataustilasta näin: irrota USB. Muutamassa sekunnissa soitin käynnistää oman firmwarensa itsestään.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Poistu lataustilasta näin: irrota USB ja paina sitten reset-reikää, tai pidä virtanäppäintä painettuna noin 10 sekuntia. Soitin käynnistyy uudelleen omaan firmwareensa.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Jos soitin on lataustilassa, poistu siitä näin: irrota USB ja paina sitten sen reset-reikää, jos sellainen on, tai pidä sen virtanäppäintä painettuna vähintään 10 sekuntia. Soitin, jossa on virran liukukytkin: liu'uta se pois päältä ja sitten päälle.
+Don't leave it in download mode: it doesn't switch itself off.
+= Älä jätä sitä lataustilaan: se ei sammu itsestään.
 sold as {0}
 = myydään nimellä {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SAMMUTA, PIDÄ M, KYTKE USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Keskeytyi? Mitään ei menetetty: sammuta, pidä M, kytke USB ja flashaa uudelleen
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Sammuta soitin ja irrota se: lataustila pitää sen latautumassa. Kytke sitten virta päälle.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Irrota soitin: lataustila päättyy silloin, ja soitin käynnistyy itsestään muutamassa sekunnissa.
 COPY THE CARD FILES
 = KOPIOI KORTIN TIEDOSTOT
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = lataustila on taas käytössä
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = sammuta soitin ja pidä {0} painettuna USB:n kytkennän ajan, kunnes yhteys muodostuu
-switch the player off, unplug it, then switch it on
-= sammuta soitin, irrota se ja kytke sitten virta päälle
+unplug the player: download mode ends, and it starts by itself
+= irrota soitin: lataustila päättyy, ja soitin käynnistyy itsestään
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = tämän soittimen Rockboxissa ei ole vielä USB-levyä: kortin tiedostot viedään kortinlukijalla
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Erantsi fitxategi hau issue berri bati, aurrealdearen, atzealdearen eta ertz guztien argazkiekin: IREKI ISSUE-A botoiak bat hasten du.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fitxategiak zure erreproduzigailuaren firmwarearen eta ezarpenen kopia bat dauka, Bluetooth helbidea barne. Ez duzu publikoki argitaratu nahi? Bidali {0} helbidera posta elektronikoz, gaian arazoaren zenbakiarekin.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Deskarga modutik irteteko: deskonektatu USBa, gero sakatu berrezartzeko zuloa inolako teklari eutsi gabe. Erreproduzitzailea itzalita geratzen da pizteko teklari eutsi arte. Horren ordez pizteko irristatze-etengailua duen erreproduzitzailea: irristatu itzalita, gero piztuta.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Deskarga modutik irteteko: deskonektatu USBa. Segundo gutxiren buruan erreproduzitzaileak bere firmwarea abiarazten du berez.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Deskarga modutik irteteko: deskonektatu USBa, gero sakatu berrezartzeko zuloa, edo eutsi pizteko teklari 10 segundo inguru. Erreproduzitzailea bere firmwarean berrabiarazten da.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Erreproduzitzailea deskarga modu batean badago, hartatik irteteko: deskonektatu USBa, gero sakatu bere berrezartzeko zuloa baldin badu, edo eutsi pizteko teklari 10 segundo edo gehiago. Pizteko irristatze-etengailua duen erreproduzitzailea: irristatu itzalita, gero piztuta.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ez utzi deskarga moduan: ez da bere kabuz itzaltzen.
 sold as {0}
 = {0} izenarekin saltzen da
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ITZALI, EUTSI M, KONEKTATU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Eten da? Ez da ezer galtzen: itzali, eutsi M, konektatu USB eta flashatu berriro
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Itzali erreproduzitzailea eta deskonektatu: deskarga moduak kargatzen mantentzen du. Gero piztu.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Deskonektatu erreproduzitzailea: orduan deskarga modua amaitzen da, eta segundo gutxiren buruan berez abiarazten da.
 COPY THE CARD FILES
 = KOPIATU TXARTELEKO FITXATEGIAK
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = deskarga modua itzuli da
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = itzali erreproduzitzailea, gero eutsi {0} USB konektatzean, eta jarraitu eusten lotu arte
-switch the player off, unplug it, then switch it on
-= itzali erreproduzitzailea, deskonektatu eta piztu
+unplug the player: download mode ends, and it starts by itself
+= deskonektatu erreproduzitzailea: deskarga modua amaitzen da, eta berez abiarazten da
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = erreproduzitzaile honen Rockbox-ek ez du USB diskorik oraindik: txartelaren fitxategiak txartel-irakurgailuarekin jartzen dira
 the player is not in download mode: switch it off, then hold {0} while connecting USB

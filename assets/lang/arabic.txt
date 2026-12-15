@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = أرفق هذا الملف ببلاغ جديد، مع صور للواجهة والخلف وكل حافة: يبدأ زر افتح البلاغ بلاغًا.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = يحتوي الملف على نسخة من برنامج مشغّلك الثابت وإعداداته، ومنها عنوان البلوتوث الخاص به. لا تريد نشر ذلك علناً؟ أرسله بالبريد إلى {0} بدلاً من ذلك، مع رقم البلاغ في الموضوع.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= للخروج من وضع التنزيل: افصل USB، ثم اضغط ثقب إعادة الضبط دون الضغط على أي مفتاح. يبقى المشغل مطفأً حتى تضغط مطولًا على مفتاح التشغيل. أما المشغل ذو مفتاح التشغيل المنزلق بدلًا من ذلك: حرّكه إلى الإيقاف، ثم إلى التشغيل.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= للخروج من وضع التنزيل: افصل USB. خلال بضع ثوانٍ يبدأ المشغل برنامجه الخاص من تلقاء نفسه.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= للخروج من وضع التنزيل: افصل USB، ثم اضغط ثقب إعادة الضبط، أو اضغط مطولًا على مفتاح التشغيل نحو 10 ثوانٍ. يعيد المشغل التشغيل إلى برنامجه الخاص.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= إذا كان المشغل في وضع تنزيل، فللخروج منه: افصل USB، ثم اضغط ثقب إعادة الضبط إن وُجد، أو اضغط مطولًا على مفتاح التشغيل 10 ثوانٍ أو أكثر. المشغل ذو مفتاح التشغيل المنزلق: حرّكه إلى الإيقاف، ثم إلى التشغيل.
+Don't leave it in download mode: it doesn't switch itself off.
+= لا تتركه في وضع التنزيل: فهو لا يُطفئ نفسه.
 sold as {0}
 = يُباع باسم {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = أطفئه، اضغط M، وصّل USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = انقطعت العملية؟ لم يضع شيء: أطفئه، اضغط M، وصّل USB وأعد الفلاش
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= أطفئ المشغل وافصله: وضع التنزيل يُبقيه قيد الشحن. ثم شغّله.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= افصل المشغل: عندها ينتهي وضع التنزيل، ويبدأ من تلقاء نفسه خلال بضع ثوانٍ.
 COPY THE CARD FILES
 = انسخ ملفات البطاقة
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = عاد وضع التنزيل
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = أطفئ المشغل، ثم اضغط {0} أثناء توصيل USB، واستمر حتى يتصل
-switch the player off, unplug it, then switch it on
-= أطفئ المشغل وافصله، ثم شغّله
+unplug the player: download mode ends, and it starts by itself
+= افصل المشغل: ينتهي وضع التنزيل، ويبدأ من تلقاء نفسه
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = لا يحتوي Rockbox في هذا المشغل على قرص USB بعد: تُنقل ملفات بطاقته بقارئ بطاقات
 the player is not in download mode: switch it off, then hold {0} while connecting USB

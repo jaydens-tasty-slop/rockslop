@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Pievieno šo failu jaunam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas: ATVĒRT PIETEIKUMU to sāk.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Failā ir atskaņotāja programmaparatūras un iestatījumu kopija, arī tā Bluetooth adrese. Negribat to publicēt? Nosūtiet to pa e-pastu uz {0}, tēmā norādot problēmas numuru.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Lai izietu no lejupielādes režīma: atvieno USB, tad nospied atiestatīšanas caurumiņu, neturot nevienu taustiņu. Atskaņotājs paliek izslēgts, līdz tu paturi nospiestu tā barošanas taustiņu. Atskaņotājs, kam tā vietā ir barošanas bīdslēdzis: pārbīdi to uz izslēgts, tad uz ieslēgts.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Lai izietu no lejupielādes režīma: atvieno USB. Dažu sekunžu laikā atskaņotājs pats palaiž savu firmware.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Lai izietu no lejupielādes režīma: atvieno USB, tad nospied atiestatīšanas caurumiņu vai turi barošanas taustiņu apmēram 10 sekundes. Atskaņotājs pārstartējas savā firmware.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Ja atskaņotājs ir lejupielādes režīmā, lai no tā izietu: atvieno USB, tad nospied tā atiestatīšanas caurumiņu, ja tāds ir, vai turi tā barošanas taustiņu 10 sekundes vai ilgāk. Atskaņotājs ar barošanas bīdslēdzi: pārbīdi to uz izslēgts, tad uz ieslēgts.
+Don't leave it in download mode: it doesn't switch itself off.
+= Neatstāj to lejupielādes režīmā: tas pats neizslēdzas.
 sold as {0}
 = pārdod kā {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = IZSLĒDZ, TURI M, PIEVIENO USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Pārtraukts? Nekas nav zaudēts: izslēdz, turi M, pievieno USB un flashē vēlreiz
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Izslēdz atskaņotāju un atvieno to: lejupielādes režīms to uztur uzlādē. Tad ieslēdz.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Atvieno atskaņotāju: tad lejupielādes režīms beidzas, un tas dažu sekunžu laikā pats ieslēdzas.
 COPY THE CARD FILES
 = KOPĒT KARTES FAILUS
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = lejupielādes režīms ir atpakaļ
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = izslēdz atskaņotāju, tad turi {0}, pievienojot USB, un turpini turēt, līdz izveidojas savienojums
-switch the player off, unplug it, then switch it on
-= izslēdz atskaņotāju, atvieno to, tad ieslēdz
+unplug the player: download mode ends, and it starts by itself
+= atvieno atskaņotāju: lejupielādes režīms beidzas, un tas pats ieslēdzas
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = šī atskaņotāja Rockbox vēl nav USB diska: kartes faili tiek ielikti ar karšu lasītāju
 the player is not in download mode: switch it off, then hold {0} while connecting USB

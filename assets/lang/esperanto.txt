@@ -853,6 +853,16 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Aldonu ĉi tiun dosieron al nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando: MALFERMI LA ISSUE komencas unu.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = La dosiero enhavas kopion de la mikroprogramo de via ludilo kaj ĝiaj agordoj, inkluzive de ĝia Bluetooth-adreso. Ĉu vi preferas ne publikigi tion? Retpoŝtu ĝin al {0}, kun la numero de la raporto en la temo.
+To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+= Por eliri el elŝuta modo: malkonektu USB, poste premu la restarigtruon sen teni ajnan klavon. La ludilo restas malŝaltita, ĝis vi tenos ĝian ŝaltoklavon. Ludilo kun gliŝaltilo anstataŭe: movu ĝin al malŝaltita, poste al ŝaltita.
+To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+= Por eliri el elŝuta modo: malkonektu USB. Post kelkaj sekundoj la ludilo mem startigas sian propran programaron.
+To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
+= Por eliri el elŝuta modo: malkonektu USB, poste premu la restarigtruon, aŭ tenu la ŝaltoklavon ĉirkaŭ 10 sekundojn. La ludilo restartas en sian programaron.
+If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
+= Se la ludilo estas en elŝuta modo, por eliri: malkonektu USB, poste premu ĝian restarigtruon, se ĝi havas tian, aŭ tenu ĝian ŝaltoklavon 10 sekundojn aŭ pli. Ludilo kun gliŝaltilo: movu ĝin al malŝaltita, poste al ŝaltita.
+Don't leave it in download mode: it doesn't switch itself off.
+= Ne lasu ĝin en elŝuta modo: ĝi ne malŝaltas sin mem.
 sold as {0}
 = vendata kiel {0}
 {0} FAMILY
@@ -966,8 +976,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = MALŜALTU, TENU M, KONEKTU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu M, konektu USB kaj flasu denove
-Switch the player off and unplug it: download mode keeps it charging. Then switch it on.
-= Malŝaltu la ludilon kaj malkonektu ĝin: elŝuta modo tenas ĝin ŝargata. Poste ŝaltu ĝin.
+Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+= Malkonektu la ludilon: tiam la elŝuta modo finiĝas, kaj ĝi mem startas post kelkaj sekundoj.
 COPY THE CARD FILES
 = KOPIU LA KARTODOSIEROJN
 CARD READER
@@ -994,8 +1004,8 @@ download mode is back
 = elŝuta modo revenis
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = malŝaltu la ludilon, poste tenu {0} dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
-switch the player off, unplug it, then switch it on
-= malŝaltu la ludilon, malkonektu ĝin, poste ŝaltu ĝin
+unplug the player: download mode ends, and it starts by itself
+= malkonektu la ludilon: la elŝuta modo finiĝas, kaj ĝi mem startas
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = la Rockbox de ĉi tiu ludilo ankoraŭ ne havas USB-diskon: ĝiaj kartodosieroj metiĝas per kartlegilo
 the player is not in download mode: switch it off, then hold {0} while connecting USB
