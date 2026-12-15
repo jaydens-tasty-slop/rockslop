@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = नीचे के किनारे पर ऑन/ऑफ़ बटन
 reset pinhole on the back
 = पीछे रीसेट छेद
-hard white plastic case
-= कठोर सफ़ेद प्लास्टिक केस
 M and Back keys beside the round pad
 = गोल पैड के पास M और Back बटन
 the centre of the pad is the power key

@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = тастер укљ/искљ на доњој ивици
 reset pinhole on the back
 = рупица за ресет позади
-hard white plastic case
-= тврдо бело пластично кућиште
 M and Back keys beside the round pad
 = тастери M и Назад поред округлог пада
 the centre of the pad is the power key

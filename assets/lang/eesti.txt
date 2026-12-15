@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = sisse/välja nupp alaservas
 reset pinhole on the back
 = lähtestusauk tagaküljel
-hard white plastic case
-= kõva valge plastkorpus
 M and Back keys beside the round pad
 = M- ja Tagasi-nupp ümmarguse padi kõrval
 the centre of the pad is the power key

@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = ŝalt/malŝalt-klavo sur la malsupra rando
 reset pinhole on the back
 = restarigtruo malantaŭe
-hard white plastic case
-= malmola blanka plasta kesto
 M and Back keys beside the round pad
 = M- kaj Reen-klavoj apud la ronda plato
 the centre of the pad is the power key

@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = 아래 가장자리에 온/오프 키
 reset pinhole on the back
 = 뒷면에 리셋 구멍
-hard white plastic case
-= 단단한 흰색 플라스틱 케이스
 M and Back keys beside the round pad
 = 둥근 패드 옆에 M과 Back 키
 the centre of the pad is the power key

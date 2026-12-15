@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = aan/uit-toets op de onderrand
 reset pinhole on the back
 = resetgaatje aan de achterkant
-hard white plastic case
-= harde witte plastic behuizing
 M and Back keys beside the round pad
 = M- en Terug-toetsen naast het ronde pad
 the centre of the pad is the power key

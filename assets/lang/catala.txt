@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tecla d'engegada/apagada a la vora inferior
 reset pinhole on the back
 = forat de reinici al darrere
-hard white plastic case
-= carcassa de plàstic blanc dur
 M and Back keys beside the round pad
 = tecles M i Enrere al costat del pad rodó
 the centre of the pad is the power key

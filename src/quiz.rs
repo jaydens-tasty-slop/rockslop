@@ -186,7 +186,7 @@ pub static YP4: Leaf = board(
     "yp4",
     "YP4",
     &[
-        "hard white plastic case",
+        "hard plastic case: white, black or another colour",
         "USB-C port",
         "M and Back keys beside the round pad",
         "the centre of the pad is the power key",

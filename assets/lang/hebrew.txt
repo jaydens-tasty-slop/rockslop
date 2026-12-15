@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = כפתור הפעלה/כיבוי בצד התחתון
 reset pinhole on the back
 = חור איפוס מאחור
-hard white plastic case
-= גוף פלסטיק לבן קשיח
 M and Back keys beside the round pad
 = כפתורי M וחזרה ליד הלוח העגול
 the centre of the pad is the power key

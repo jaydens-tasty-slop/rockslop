@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = ปุ่มเปิด/ปิดที่ขอบล่าง
 reset pinhole on the back
 = รูรีเซ็ตด้านหลัง
-hard white plastic case
-= ตัวเครื่องพลาสติกขาวแข็ง
 M and Back keys beside the round pad
 = ปุ่ม M และย้อนกลับข้างแผ่นกลม
 the centre of the pad is the power key

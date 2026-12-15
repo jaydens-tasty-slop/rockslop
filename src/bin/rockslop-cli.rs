@@ -365,6 +365,7 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     let mut h = hub(o);
     h.send(Cmd::Survey(true));
     println!("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
+    println!("Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.");
     let t0 = Instant::now();
     let (mut base, mut found, mut hinted) = (None, None, false);
     // a player plugged in already is taken only after a while with nothing
@@ -1109,10 +1110,10 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                         Some(KeyStep::Rest(s)) if s == KEYS_REST => println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)"),
                         Some(KeyStep::Ask(i, s)) if s == KEYS_ASK => {
                             let tap = if matches!(KEY_ASK[i], "CENTRE" | "POWER") { " (a tap: don't hold it)" } else { "" };
-                            println!("{bell}>>> press {} on the player, once, then let go{tap}.   Enter: pressed, nothing seen · n + Enter: not on this player", KEY_ASK[i]);
+                            println!("{bell}>>> press {} on the player, once, then let go{tap}.   Enter: I pressed it, nothing happened · n + Enter: not on this player", KEY_ASK[i]);
                         }
                         Some(KeyStep::Other(n, s)) if s == KEYS_ASK => {
-                            println!("{bell}>>> another key not listed ({}): press it once, then let go, and note which it was (the issue asks).   Enter: no more keys · p + Enter: pressed, nothing seen", n + 1);
+                            println!("{bell}>>> another key not listed ({}): press it once, then let go, and note which it was (the issue asks).   Enter: no more keys · p + Enter: I pressed it, nothing happened", n + 1);
                         }
                         None => println!("key test done"),
                         _ => {}

@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tasto on/off sul bordo inferiore
 reset pinhole on the back
 = foro di reset sul retro
-hard white plastic case
-= scocca rigida di plastica bianca
 M and Back keys beside the round pad
 = tasti M e Back accanto al pad tondo
 the centre of the pad is the power key

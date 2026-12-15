@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tlačidlo zap/vyp na dolnom okraji
 reset pinhole on the back
 = otvor na reset vzadu
-hard white plastic case
-= tvrdé biele plastové puzdro
 M and Back keys beside the round pad
 = tlačidlá M a Späť vedľa okrúhleho ovládača
 the centre of the pad is the power key

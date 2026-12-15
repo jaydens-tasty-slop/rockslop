@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tecla de encendido/apagado en el borde inferior
 reset pinhole on the back
 = orificio de reinicio atrás
-hard white plastic case
-= carcasa de plástico blanco duro
 M and Back keys beside the round pad
 = teclas M y Atrás junto al pad redondo
 the centre of the pad is the power key

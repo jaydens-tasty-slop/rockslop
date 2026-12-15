@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = phím bật/tắt ở cạnh dưới
 reset pinhole on the back
 = lỗ reset ở mặt sau
-hard white plastic case
-= vỏ nhựa trắng cứng
 M and Back keys beside the round pad
 = phím M và Quay lại cạnh vòng tròn
 the centre of the pad is the power key

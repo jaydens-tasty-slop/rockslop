@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tipka vklop/izklop na spodnjem robu
 reset pinhole on the back
 = odprtina za ponastavitev zadaj
-hard white plastic case
-= trdo belo plastično ohišje
 M and Back keys beside the round pad
 = tipki M in Nazaj ob okrogli ploščici
 the centre of the pad is the power key

@@ -796,6 +796,12 @@ impl App {
                 text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                 y += 18.0;
             }
+            y += 6.0;
+            let skip = tr("Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.");
+            for l in ui::wrap(&self.g, Face::Mono, skip, 13.0, tw).iter().take(3) {
+                text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::AMBER, ap), Align::Left);
+                y += 18.0;
+            }
             y += 8.0;
         }
         // the radar, and what's on it
@@ -980,16 +986,18 @@ impl App {
                     let buttons: Vec<(&str, KeyInput, Tone)> = match k {
                         KeyStep::Wait => vec![(tr("START"), KeyInput::Start, Tone::Primary)],
                         KeyStep::Rest(_) => vec![],
-                        KeyStep::Ask(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("NOT SEEN: NEXT"), KeyInput::NothingSeen, Tone::Secondary)],
-                        KeyStep::Other(..) => vec![(tr("NO MORE KEYS"), KeyInput::NoMore, Tone::Primary), (tr("NOT SEEN: NEXT"), KeyInput::NothingSeen, Tone::Secondary)],
+                        KeyStep::Ask(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary)],
+                        KeyStep::Other(..) => vec![(tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary), (tr("NO MORE KEYS"), KeyInput::NoMore, Tone::Primary)],
                     };
-                    let mut bx = fb.x;
-                    for (label, input, tone) in buttons {
-                        let bw = ui::button_width(&self.g, label, 40.0).clamp(150.0, (tw - 12.0) / 2.0);
-                        if ui::button(&mut self.ui, &self.g, Rect::new(bx, fb.y + 9.0, bw, fb.h - 18.0), label, tone, ba, true) {
+                    // one under the other, the last in the footer's row
+                    let bh = fb.h - 18.0;
+                    let n = buttons.len();
+                    for (j, (label, input, tone)) in buttons.into_iter().enumerate() {
+                        let by = fb.y + 9.0 - (n - 1 - j) as f32 * (bh + 10.0);
+                        let bw = ui::button_width(&self.g, label, 40.0).clamp(220.0, tw);
+                        if ui::button(&mut self.ui, &self.g, Rect::new(fb.x, by, bw, bh), label, tone, ba, true) {
                             key_act = Some(input);
                         }
-                        bx += bw + 12.0;
                     }
                 } else {
                     for l in self.link.lines.iter().take(5) {

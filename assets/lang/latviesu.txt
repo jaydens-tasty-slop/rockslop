@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = ieslēgšanas taustiņš apakšējā malā
 reset pinhole on the back
 = atiestatīšanas caurumiņš aizmugurē
-hard white plastic case
-= ciets baltas plastmasas korpuss
 M and Back keys beside the round pad
 = M un Back taustiņi blakus apaļajam padam
 the centre of the pad is the power key

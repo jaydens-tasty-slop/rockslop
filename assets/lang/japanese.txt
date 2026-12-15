@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = 下の側面にオン/オフキー
 reset pinhole on the back
 = 背面にリセット穴
-hard white plastic case
-= 硬い白のプラスチック筐体
 M and Back keys beside the round pad
 = 丸いパッドの横にMキーとBackキー
 the centre of the pad is the power key

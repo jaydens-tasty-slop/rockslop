@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tastă pornit/oprit pe marginea de jos
 reset pinhole on the back
 = orificiu de reset pe spate
-hard white plastic case
-= carcasă de plastic alb, dur
 M and Back keys beside the round pad
 = taste M și Back lângă padul rotund
 the centre of the pad is the power key

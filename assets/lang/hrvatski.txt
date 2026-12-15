@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = tipka on/off na donjem rubu
 reset pinhole on the back
 = rupica za reset straga
-hard white plastic case
-= tvrdo bijelo plastično kućište
 M and Back keys beside the round pad
 = tipke M i Back pokraj okruglog pada
 the centre of the pad is the power key

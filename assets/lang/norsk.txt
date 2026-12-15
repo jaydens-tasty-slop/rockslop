@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = av/på-tast på undersiden
 reset pinhole on the back
 = resethull på baksiden
-hard white plastic case
-= hardt hvitt plastkabinett
 M and Back keys beside the round pad
 = M- og Back-taster ved den runde knappen
 the centre of the pad is the power key

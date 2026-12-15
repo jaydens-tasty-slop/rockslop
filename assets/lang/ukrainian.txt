@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = кнопка вкл/викл на нижньому краї
 reset pinhole on the back
 = отвір скидання ззаду
-hard white plastic case
-= твердий білий пластиковий корпус
 M and Back keys beside the round pad
 = кнопки M і Назад біля круглого пада
 the centre of the pad is the power key

@@ -725,8 +725,6 @@ on/off key on the bottom edge
 = be/ki gomb az alsó élen
 reset pinhole on the back
 = reset lyuk a hátoldalon
-hard white plastic case
-= kemény fehér műanyag ház
 M and Back keys beside the round pad
 = M és Back gomb a kerek pad mellett
 the centre of the pad is the power key

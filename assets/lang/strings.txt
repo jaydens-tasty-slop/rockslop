@@ -716,7 +716,7 @@ a ring of keys: M, Back and the track keys, with play in the centre
 volume up and down on the right edge
 on/off key on the bottom edge
 reset pinhole on the back
-hard white plastic case
+hard plastic case: white, black or another colour
 M and Back keys beside the round pad
 the centre of the pad is the power key
 microSD slot on the left edge
@@ -740,6 +740,7 @@ power on the left edge, Vol+ and Vol- on the right
 3 keys on the edge
 plastic case with a clip
 # the unknown player: rockslop watches USB for it
+Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.
 Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
 waiting for a new USB device
 NOTHING NEW
@@ -789,10 +790,10 @@ CENTRE
 VOL+
 VOL-
 POWER
-# buttons: the player has no such key; the user pressed it, rockslop saw
-# nothing, and the next key comes
+# buttons: the player has no such key; the user pressed it and rockslop
+# saw nothing (the next key comes)
 NOT ON THIS PLAYER
-NOT SEEN: NEXT
+I PRESSED IT, NOTHING HAPPENED
 ANOTHER KEY NOT LISTED
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
 NO MORE KEYS
