@@ -813,18 +813,10 @@ TRIAGE SAVED
 = DIAGNOSTIKA SALVESTATUD
 TRIAGE FAILED
 = DIAGNOSTIKA EBAÕNNESTUS
-KEY TEST NEXT
-= JÄRGMISEKS NUPUTEST
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= võta käed mängijalt ära: rockslop loeb nuppe esmalt puhkeolekus ja palub siis vajutada igaüht · {0} s
 HANDS OFF THE KEYS
 = KÄED NUPPUDELT ÄRA
 rockslop reads the keys at rest first · {0} s
 = rockslop loeb kõigepealt nuppe puhkeolekus · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= VAJUTA IGAT NUPPU, ÜKSHAAVAL
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= igaüht umbes sekund, siis lase lahti; toitenuppu või keskmist nuppu vajuta lühidalt, ära hoia · jäänud {0} s
 DOWNLOAD MODE: NOT YET
 = LAADIMISREŽIIM: VEEL MITTE
 DOWNLOAD MODE: YES

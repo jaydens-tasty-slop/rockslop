@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE נשמר
 TRIAGE FAILED
 = TRIAGE נכשל
-KEY TEST NEXT
-= בדיקת המקשים בהמשך
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= הרימו את הידיים מהנגן: rockslop קורא קודם את המקשים במנוחה, ואז יבקש מכם ללחוץ על כל מקש · {0} שנ׳
 HANDS OFF THE KEYS
 = אל תיגעו במקשים
 rockslop reads the keys at rest first · {0} s
 = rockslop קורא קודם את המקשים במנוחה · {0} שנ׳
-PRESS EACH KEY, ONE AT A TIME
-= לחצו על כל מקש, אחד אחד
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= כשנייה כל אחד, ואז שחררו; על מקש ההפעלה או המקש האמצעי לחצו קצרות, אל תחזיקו · נותרו {0} שנ׳
 DOWNLOAD MODE: NOT YET
 = מצב הורדה: עוד לא
 DOWNLOAD MODE: YES

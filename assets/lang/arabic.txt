@@ -813,18 +813,10 @@ TRIAGE SAVED
 = تم حفظ الفحص
 TRIAGE FAILED
 = فشل الفحص
-KEY TEST NEXT
-= اختبار المفاتيح التالي
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= ارفع يديك عن المشغل: يقرأ rockslop مفاتيحه وهي ساكنة، ثم يطلب منك الضغط على كل مفتاح · {0} ث
 HANDS OFF THE KEYS
 = ارفع يديك عن المفاتيح
 rockslop reads the keys at rest first · {0} s
 = يقرأ rockslop المفاتيح وهي ساكنة أولاً · {0} ث
-PRESS EACH KEY, ONE AT A TIME
-= اضغط كل مفتاح مرة، واحداً تلو الآخر
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= نحو ثانية لكل مفتاح ثم اتركه؛ انقر مفتاح التشغيل أو المفتاح الأوسط ولا تضغط عليه مطولاً · بقي {0} ث
 DOWNLOAD MODE: NOT YET
 = وضع التنزيل: ليس بعد
 DOWNLOAD MODE: YES

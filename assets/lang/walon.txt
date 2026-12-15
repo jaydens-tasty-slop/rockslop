@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAJE SCHAPÉ
 TRIAGE FAILED
 = TRIAJE FALÎ
-KEY TEST NEXT
-= PU TARD, ASSAY DES BOUTS
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= distchôkîz vos mwins do l' aparey: rockslop lét d' abôrd les bouts å rpos, adon vos dimande di peskî so tchake bout · {0} s
 HANDS OFF THE KEYS
 = NE TOUCHÎZ PUS ÅS BOUTS
 rockslop reads the keys at rest first · {0} s
 = rockslop lét d' abôrd les bouts å rpos · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PESKIZ SO TCHAKE BOUT, YINK APRÉS L' ÔTE
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= ene segonde tchaskeun, pwis låchîz; tchôkîz å court so l' bout d' alumaedje ou do mitan, nel tinoz nén · co {0} s
 DOWNLOAD MODE: NOT YET
 = MODE TCHERDJ.: NÉN CO
 DOWNLOAD MODE: YES

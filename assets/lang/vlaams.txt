@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE BEWAARD
 TRIAGE FAILED
 = TRIAGE MISLUKT
-KEY TEST NEXT
-= TOETSENTEST VOLGT
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= haal je handen van de speler: rockslop leest eerst de toetsen in rust en vraagt je dan elke toets in te drukken · {0} s
 HANDS OFF THE KEYS
 = HANDEN VAN DE TOETSEN
 rockslop reads the keys at rest first · {0} s
 = rockslop leest eerst de toetsen in rust · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= DRUK ELKE TOETS IN, ÉÉN VOOR ÉÉN
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= elk ongeveer een seconde, dan loslaten; tik de aan/uit- of middelste toets alleen aan, niet vasthouden · nog {0} s
 DOWNLOAD MODE: NOT YET
 = DOWNLOADMODUS: NOG NIET
 DOWNLOAD MODE: YES

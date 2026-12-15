@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIÁŽ ULOŽENÁ
 TRIAGE FAILED
 = TRIÁŽ ZLYHALA
-KEY TEST NEXT
-= NASLEDUJE TEST TLAČIDIEL
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= dones ruky z prehrávača: rockslop najprv číta tlačidlá v pokoji, potom ťa požiada o stlačenie každého · {0} s
 HANDS OFF THE KEYS
 = NEDOTÝKAJTE SA TLAČIDIEL
 rockslop reads the keys at rest first · {0} s
 = rockslop najprv číta tlačidlá v pokoji · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= STLAČTE KAŽDÉ TLAČIDLO, JEDNO PO DRUHOM
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= každé asi na sekundu, potom pustite; tlačidlo napájania alebo stredné len krátko stlačte, nedržte ho · zostáva {0} s
 DOWNLOAD MODE: NOT YET
 = REŽIM SŤAHOVANIA: ZATIAĽ NIE
 DOWNLOAD MODE: YES

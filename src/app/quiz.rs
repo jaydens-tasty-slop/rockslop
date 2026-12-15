@@ -839,6 +839,7 @@ impl App {
         let fb = Rect::new(x, panel.y + panel.h - 82.0, tw, 58.0);
         let ba = window(st, 0.5, 0.4);
         let mut act = None;
+        let mut key_act = None;
         match (&h.triage, class) {
             // the walk to download mode: the steps, and a way on without it
             (Triage::Idle, _) if coach.is_some() => {
@@ -918,20 +919,77 @@ impl App {
                 y += 58.0;
                 // the key capture: the user's part, big
                 if let Some(k) = self.job.keys {
+                    let secs = |s: u32| s.to_string();
                     let (title, sub, col) = match k {
-                        KeyStep::Ready(s) => (tr("KEY TEST NEXT"), tf("take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s", &[&s.to_string()]), pal::AMBER),
-                        KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS"), tf("rockslop reads the keys at rest first · {0} s", &[&s.to_string()]), pal::AMBER),
-                        KeyStep::Press(s) => (
-                            tr("PRESS EACH KEY, ONE AT A TIME"),
-                            tf("about a second each, then let go; tap the power or centre key, don't hold it · {0} s left", &[&s.to_string()]),
+                        KeyStep::Wait => (tr("KEY TEST").to_string(), tr("Hands off the player. Press START, then press each key rockslop names, once, and let go.").to_string(), pal::AMBER),
+                        KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS").to_string(), tf("rockslop reads the keys at rest first · {0} s", &[&secs(s)]), pal::AMBER),
+                        // the centre and power keys: a long hold resets some players
+                        KeyStep::Ask(i, s) if KEY_ASK[i] == "CENTRE" || KEY_ASK[i] == "POWER" => {
+                            (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID)
+                        }
+                        KeyStep::Ask(i, s) => (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
+                        KeyStep::Other(_, s) => (
+                            tr("ANOTHER KEY NOT LISTED").to_string(),
+                            tf("press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s", &[&secs(s)]),
                             pal::ACID,
                         ),
                     };
-                    text::glitch_title(&self.g, title, vec2(x, y + 16.0), 22.0, col, Align::Left, 0.1, t, 5.0, tw);
+                    text::glitch_title(&self.g, &title, vec2(x, y + 16.0), 22.0, col, Align::Left, 0.1, t, 5.0, tw);
                     y += 40.0;
                     for l in ui::wrap(&self.g, Face::Mono, &sub, 13.0, tw).iter().take(4) {
                         text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                         y += 18.0;
+                    }
+                    // the keys so far: seen, not on it, nothing seen, now
+                    if !matches!(k, KeyStep::Wait | KeyStep::Rest(_)) {
+                        y += 8.0;
+                        let mut cx = x;
+                        let now = match k {
+                            KeyStep::Ask(i, _) => Some(i),
+                            _ => None,
+                        };
+                        let mut chips: Vec<(String, Color)> = KEY_ASK
+                            .iter()
+                            .enumerate()
+                            .map(|(i, name)| {
+                                let c = match self.job.keys_got.get(i) {
+                                    Some(KeyGot::Seen) => pal::ACID,
+                                    Some(KeyGot::NothingSeen) => pal::AMBER,
+                                    Some(KeyGot::NotOnPlayer) => pal::scale(pal::DIM, 0.7),
+                                    None if now == Some(i) => pal::WHITE,
+                                    None => pal::DIM,
+                                };
+                                (tr(name).to_string(), c)
+                            })
+                            .collect();
+                        let others = self.job.keys_got.len().saturating_sub(KEY_ASK.len());
+                        if others > 0 {
+                            chips.push((tf("+{0} OTHER", &[&others.to_string()]), pal::ACID));
+                        }
+                        for (label, c) in chips {
+                            let w = text::measure(&self.g, Face::Mono, &label, 12.0).x;
+                            if cx + w > x + tw {
+                                cx = x;
+                                y += 17.0;
+                            }
+                            text::draw(&self.g, Face::Mono, &label, vec2(cx, y), 12.0, pal::alpha(c, ap), Align::Left);
+                            cx += w + 14.0;
+                        }
+                    }
+                    // the user's answers
+                    let buttons: Vec<(&str, KeyInput, Tone)> = match k {
+                        KeyStep::Wait => vec![(tr("START"), KeyInput::Start, Tone::Primary)],
+                        KeyStep::Rest(_) => vec![],
+                        KeyStep::Ask(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("NOT SEEN: NEXT"), KeyInput::NothingSeen, Tone::Secondary)],
+                        KeyStep::Other(..) => vec![(tr("NO MORE KEYS"), KeyInput::NoMore, Tone::Primary), (tr("NOT SEEN: NEXT"), KeyInput::NothingSeen, Tone::Secondary)],
+                    };
+                    let mut bx = fb.x;
+                    for (label, input, tone) in buttons {
+                        let bw = ui::button_width(&self.g, label, 40.0).clamp(150.0, (tw - 12.0) / 2.0);
+                        if ui::button(&mut self.ui, &self.g, Rect::new(bx, fb.y + 9.0, bw, fb.h - 18.0), label, tone, ba, true) {
+                            key_act = Some(input);
+                        }
+                        bx += bw + 12.0;
                     }
                 } else {
                     for l in self.link.lines.iter().take(5) {
@@ -1016,6 +1074,9 @@ impl App {
                     act = Some(None);
                 }
             }
+        }
+        if let Some(k) = key_act {
+            self.hub.key_input(k);
         }
         match act {
             Some(Some(b)) => self.install(b),

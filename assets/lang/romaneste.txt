@@ -813,18 +813,10 @@ TRIAGE SAVED
 = DIAGNOSTIC SALVAT
 TRIAGE FAILED
 = DIAGNOSTIC EȘUAT
-KEY TEST NEXT
-= URMEAZĂ TESTUL TASTELOR
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= ia mâinile de pe player: rockslop citește mai întâi tastele în repaus, apoi îți cere să apeși fiecare · {0} s
 HANDS OFF THE KEYS
 = NU ATINGEȚI TASTELE
 rockslop reads the keys at rest first · {0} s
 = rockslop citește mai întâi tastele în repaus · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= APĂSAȚI FIECARE TASTĂ, PE RÂND
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= cam o secundă fiecare, apoi eliberați; atingeți scurt tasta de pornire sau cea din mijloc, nu o țineți apăsată · mai sunt {0} s
 DOWNLOAD MODE: NOT YET
 = MOD DOWNLOAD: ÎNCĂ NU
 DOWNLOAD MODE: YES

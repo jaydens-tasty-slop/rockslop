@@ -813,18 +813,10 @@ TRIAGE SAVED
 = 诊断已保存
 TRIAGE FAILED
 = 诊断失败
-KEY TEST NEXT
-= 接下来按键测试
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= 请把手拿开播放器：rockslop 先读取按键的静止状态，然后请您逐个按下按键 · {0} 秒
 HANDS OFF THE KEYS
 = 请勿触碰按键
 rockslop reads the keys at rest first · {0} s
 = rockslop 先读取按键的静止状态 · {0} 秒
-PRESS EACH KEY, ONE AT A TIME
-= 逐个按下每个按键
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= 每个约一秒，然后松开；电源键或中心键轻按即可，不要长按 · 剩余 {0} 秒
 DOWNLOAD MODE: NOT YET
 = 下载模式：尚未
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = NA-SAVE ANG TRIAGE
 TRIAGE FAILED
 = BIGO ANG TRIAGE
-KEY TEST NEXT
-= KEY TEST ANG SUSUNOD
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= alisin ang mga kamay mo sa player: binabasa muna ng rockslop ang mga key habang hindi pinipindot, saka ka nito hihilingang pindutin ang bawat isa · {0} s
 HANDS OFF THE KEYS
 = HUWAG HAWAKAN ANG MGA KEY
 rockslop reads the keys at rest first · {0} s
 = binabasa muna ng rockslop ang mga key habang hindi pinipindot · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PINDUTIN ANG BAWAT KEY, ISA-ISA
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= mga isang segundo bawat isa, saka bitawan; pindutin lang saglit ang power key o ang nasa gitna, huwag diinan nang matagal · {0} s pa
 DOWNLOAD MODE: NOT YET
 = DOWNLOAD MODE: HINDI PA
 DOWNLOAD MODE: YES

@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Lvl, Mode, Outcome, Phase, Sect};
+use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -375,6 +375,8 @@ struct Job {
     several: bool,
     /// triage's key capture: what the user does now
     keys: Option<KeyStep>,
+    /// how each key asked for went, in order (then the keys not listed)
+    keys_got: Vec<KeyGot>,
     /// the YP4 family's download mode closed: connect again, holding M
     need_rom: bool,
     /// a card sync to a card in a card reader (Cmd::SyncTo)
@@ -1186,22 +1188,34 @@ impl App {
                     self.board = Some(id);
                 }
                 Event::Keys(k) => {
-                    // each step's start: a kick; the warning and GO get a
-                    // flash and a sound
-                    if matches!((self.job.keys, k), (None, Some(_)) | (Some(KeyStep::Ready(_)), Some(KeyStep::Rest(_))) | (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
+                    // each step's start (a key asked for: a new one): a
+                    // kick; the key test's start, a sound and a flash
+                    let which = |s: Option<KeyStep>| match s {
+                        Some(KeyStep::Wait) => Some((0, 0)),
+                        Some(KeyStep::Rest(_)) => Some((1, 0)),
+                        Some(KeyStep::Ask(i, _)) => Some((2, i)),
+                        Some(KeyStep::Other(n, _)) => Some((3, n)),
+                        None => None,
+                    };
+                    if k.is_some() && which(k) != which(self.job.keys) {
                         self.kick = self.kick.max(0.5);
                     }
-                    if matches!((self.job.keys, k), (None, Some(KeyStep::Ready(_)))) {
+                    if k == Some(KeyStep::Wait) && self.job.keys.is_none() {
                         self.audio.sfx(Sfx::Link);
                         self.flash = 0.3;
                         self.flash_col = pal::AMBER;
                     }
-                    if matches!((self.job.keys, k), (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
-                        self.audio.sfx(Sfx::Confirm);
-                        self.flash = 0.3;
-                        self.flash_col = pal::ACID;
-                    }
                     self.job.keys = k;
+                }
+                Event::KeyGot(g) => {
+                    if g == KeyGot::Seen {
+                        self.audio.sfx(Sfx::Confirm);
+                        self.flash = 0.25;
+                        self.flash_col = pal::ACID;
+                    } else {
+                        self.audio.sfx(Sfx::Click);
+                    }
+                    self.job.keys_got.push(g);
                 }
                 Event::Several(b) => {
                     if b && !self.job.several {

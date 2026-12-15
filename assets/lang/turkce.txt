@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRİYAJ KAYDEDİLDİ
 TRIAGE FAILED
 = TRİYAJ BAŞARISIZ
-KEY TEST NEXT
-= SIRADA TUŞ TESTİ
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= ellerinizi çalardan çekin: rockslop önce tuşları boştayken okur, sonra her tuşa basmanızı ister · {0} sn
 HANDS OFF THE KEYS
 = TUŞLARA DOKUNMAYIN
 rockslop reads the keys at rest first · {0} s
 = rockslop önce tuşları boştayken okur · {0} sn
-PRESS EACH KEY, ONE AT A TIME
-= HER TUŞA TEK TEK BASIN
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= her birine yaklaşık bir saniye basıp bırakın; güç veya orta tuşa kısaca dokunun, basılı tutmayın · {0} sn kaldı
 DOWNLOAD MODE: NOT YET
 = İNDİRME MODU: HENÜZ DEĞİL
 DOWNLOAD MODE: YES

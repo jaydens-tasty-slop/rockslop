@@ -767,14 +767,37 @@ Triage reads what it can, writes nothing, and saves a file to attach to a bug re
 Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
 TRIAGE SAVED
 TRIAGE FAILED
-# triage's key test: a warning, then the keys at rest, then the user
-# presses each one. {0} = seconds left
-KEY TEST NEXT
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+# triage's key test: it waits for START, reads the keys at rest, then
+# asks for each key by name, one at a time, and goes on when it sees it;
+# then asks for keys not listed until NO MORE KEYS. {0} = seconds left
+KEY TEST
+Hands off the player. Press START, then press each key rockslop names, once, and let go.
+START
 HANDS OFF THE KEYS
 rockslop reads the keys at rest first · {0} s
-PRESS EACH KEY, ONE AT A TIME
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
+# {0} = a key's name, from the list below
+PRESS {0}
+on the player, once, then let go: rockslop goes on when it sees it · {0} s
+# for the centre and power keys: a long hold resets some players
+on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s
+# the keys triage asks for, as a player's case may label them
+UP
+DOWN
+LEFT
+RIGHT
+CENTRE
+VOL+
+VOL-
+POWER
+# buttons: the player has no such key; the user pressed it, rockslop saw
+# nothing, and the next key comes
+NOT ON THIS PLAYER
+NOT SEEN: NEXT
+ANOTHER KEY NOT LISTED
+press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
+NO MORE KEYS
+# {0} = how many keys not listed were pressed
++{0} OTHER
 # triage, a chip rockslop knows in its own firmware: the screen walks the
 # user to download mode, key by key, and its light says when it's there
 DOWNLOAD MODE: NOT YET

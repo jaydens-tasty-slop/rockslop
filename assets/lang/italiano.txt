@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE SALVATO
 TRIAGE FAILED
 = TRIAGE FALLITO
-KEY TEST NEXT
-= SEGUE IL TEST DEI TASTI
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= togli le mani dal lettore: rockslop legge prima i tasti a riposo, poi ti chiede di premere ciascuno · {0} s
 HANDS OFF THE KEYS
 = GIÙ LE MANI DAI TASTI
 rockslop reads the keys at rest first · {0} s
 = rockslop legge prima i tasti a riposo · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PREMI OGNI TASTO, UNO ALLA VOLTA
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= circa un secondo ciascuno, poi rilascia; premi brevemente il tasto di accensione o quello centrale, senza tenerlo premuto · ancora {0} s
 DOWNLOAD MODE: NOT YET
 = MODO DOWNLOAD: NON ANCORA
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE SPARAD
 TRIAGE FAILED
 = TRIAGE MISSLYCKADES
-KEY TEST NEXT
-= KNAPPTEST NÄSTA
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= släpp spelaren: rockslop läser först knapparna i vila och ber dig sedan trycka på varje knapp · {0} s
 HANDS OFF THE KEYS
 = SLÄPP KNAPPARNA
 rockslop reads the keys at rest first · {0} s
 = rockslop läser först knapparna i vila · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= TRYCK PÅ VARJE KNAPP, EN I TAGET
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= ungefär en sekund var, släpp sedan; tryck bara kort på ström- eller mittknappen, håll den inte · {0} s kvar
 DOWNLOAD MODE: NOT YET
 = NEDLADDNINGSLÄGE: INTE ÄN
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = ДИАГНОСТИКАТА Е ЗАПАЗЕНА
 TRIAGE FAILED
 = ДИАГНОСТИКАТА НЕУСПЕШНА
-KEY TEST NEXT
-= СЛЕДВА ТЕСТ НА БУТОНИТЕ
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= махни ръцете от плеъра: rockslop чете бутоните в покой, после ще поиска да натиснеш всеки · {0} с
 HANDS OFF THE KEYS
 = НЕ ПИПАЙТЕ БУТОНИТЕ
 rockslop reads the keys at rest first · {0} s
 = rockslop първо чете бутоните в покой · {0} с
-PRESS EACH KEY, ONE AT A TIME
-= НАТИСНЕТЕ ВСЕКИ БУТОН, ЕДИН ПО ЕДИН
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= около секунда всеки, после пуснете; натиснете кратко бутона за захранване или средния, не го задържайте · остават {0} с
 DOWNLOAD MODE: NOT YET
 = РЕЖИМ ИЗТЕГЛЯНЕ: ОЩЕ НЕ
 DOWNLOAD MODE: YES

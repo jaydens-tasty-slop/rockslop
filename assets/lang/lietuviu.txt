@@ -813,18 +813,10 @@ TRIAGE SAVED
 = DIAGNOZĖ IŠSAUGOTA
 TRIAGE FAILED
 = DIAGNOZĖ NEPAVYKO
-KEY TEST NEXT
-= TOLIAU KLAVIŠŲ TESTAS
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= nuimk rankas nuo grotuvo: rockslop pirmiausia nuskaito klavišus ramybės būsenoje, tada paprašys paspausti kiekvieną · {0} s
 HANDS OFF THE KEYS
 = NELIESKITE KLAVIŠŲ
 rockslop reads the keys at rest first · {0} s
 = rockslop pirmiausia nuskaito klavišus ramybės būsenoje · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PASPAUSKITE KIEKVIENĄ KLAVIŠĄ PO VIENĄ
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= kiekvieną maždaug sekundę, tada atleiskite; maitinimo ar vidurinį klavišą tik trumpai spustelėkite, nelaikykite · liko {0} s
 DOWNLOAD MODE: NOT YET
 = ATSIS. REŽIMAS: DAR NE
 DOWNLOAD MODE: YES

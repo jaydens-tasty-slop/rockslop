@@ -576,22 +576,43 @@ impl Sim {
                         self.nap(60);
                     }
                     a.add("bootrom.bin", self.firmware(lo, (hi - lo) as usize), "the SL6801's boot ROM");
-                    // the key capture, played: rest, then three presses
-                    for s in (1..=KEYS_READY).rev() {
-                        ev.send(Event::Keys(Some(KeyStep::Ready(s))));
-                        self.nap(1000);
+                    // the key capture, played: the user's START (or 3 s),
+                    // rest, each key (the YP3's five seen, the rest not on
+                    // it, unless the user answers first), one other key
+                    ev.send(Event::Keys(Some(KeyStep::Wait)));
+                    for _ in 0..30 {
+                        if key_input() == Some(KeyInput::Start) {
+                            break;
+                        }
+                        self.nap(100);
                     }
                     for s in (1..=KEYS_REST).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(1000);
                     }
-                    for s in (1..=KEYS_PRESS).rev() {
-                        ev.send(Event::Keys(Some(KeyStep::Press(s))));
-                        self.nap(1000);
+                    let wait = |step: KeyStep, def: KeyGot| -> KeyGot {
+                        ev.send(Event::Keys(Some(step)));
+                        for _ in 0..15 {
+                            match key_input() {
+                                Some(KeyInput::NotOnPlayer) => return KeyGot::NotOnPlayer,
+                                Some(KeyInput::NothingSeen | KeyInput::NoMore) => return KeyGot::NothingSeen,
+                                _ => self.nap(100),
+                            }
+                        }
+                        def
+                    };
+                    for k in 0..KEY_ASK.len() {
+                        let got = wait(KeyStep::Ask(k, KEYS_ASK), if k < 5 { KeyGot::Seen } else { KeyGot::NotOnPlayer });
+                        ev.send(Event::KeyGot(got));
                     }
+                    let got = wait(KeyStep::Other(0, KEYS_ASK), KeyGot::Seen);
+                    ev.send(Event::KeyGot(got));
+                    wait(KeyStep::Other(1, KEYS_ASK), KeyGot::Seen);
                     ev.send(Event::Keys(None));
-                    ev.probe("KEYS", "3 presses seen, 360 samples", None);
-                    a.fact("KEYS", "3 presses seen");
+                    let fact = "seen: up, down, left, right, centre; not on this player: vol+, vol-, power; 1 other key";
+                    ev.probe("KEYS", fact, None);
+                    a.fact("KEYS", fact);
+                    a.fact("OTHER KEYS", "1 = ? (write in each key's name, in the order you pressed them)");
                     a.todo(crate::triage::LATER_SL6801);
                 } else {
                     a.todo(crate::triage::NO_BOOT_ROM);

@@ -159,22 +159,66 @@ pub enum Lvl {
     Dim,
 }
 
-/// A step of triage's key capture, with its seconds left.
+/// A step of triage's key capture.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeyStep {
-    /// the warning before it: hands off the player (not sampled)
-    Ready(u32),
-    /// hands off: the keys at rest
+    /// waiting for the user to start it (`KeyInput::Start`), hands off
+    Wait,
+    /// hands off: the keys at rest, seconds left
     Rest(u32),
-    /// each key once, one at a time
-    Press(u32),
+    /// press `KEY_ASK[i]`; seconds left before it moves on
+    Ask(usize, u32),
+    /// press another key, not listed (the nth, from 0); seconds left
+    Other(usize, u32),
 }
 
-/// How long triage's key capture warns, rests, and then listens for
-/// presses (time for a player's every key, one at a time).
-pub const KEYS_READY: u32 = 5;
+/// The keys triage asks for, in turn (as the GUI names them).
+pub const KEY_ASK: [&str; 8] = ["UP", "DOWN", "LEFT", "RIGHT", "CENTRE", "VOL+", "VOL-", "POWER"];
+
+/// How one key of the capture went.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeyGot {
+    /// pressed and let go, and something changed
+    Seen,
+    /// the user says the player has no such key
+    NotOnPlayer,
+    /// the user says they pressed it, or it timed out: nothing changed
+    NothingSeen,
+}
+
+/// What the user says to the key capture (the GUI's buttons, the CLI's
+/// prompt), through `KEY_INPUT`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum KeyInput {
+    Start = 1,
+    NotOnPlayer = 2,
+    NothingSeen = 3,
+    NoMore = 4,
+}
+
+/// The user's last word to the key capture (`Hub::key_input`); the job
+/// takes it.
+pub static KEY_INPUT: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+/// Take the user's last word to the key capture, if any.
+pub fn key_input() -> Option<KeyInput> {
+    match KEY_INPUT.swap(0, std::sync::atomic::Ordering::Relaxed) {
+        1 => Some(KeyInput::Start),
+        2 => Some(KeyInput::NotOnPlayer),
+        3 => Some(KeyInput::NothingSeen),
+        4 => Some(KeyInput::NoMore),
+        _ => None,
+    }
+}
+
+/// How long the key capture rests; waits for each key before it moves on
+/// (nothing seen); waits for the user to start it, before it's left out.
 pub const KEYS_REST: u32 = 3;
-pub const KEYS_PRESS: u32 = 30;
+pub const KEYS_ASK: u32 = 20;
+pub const KEYS_WAIT: u32 = 600;
+/// At most this many keys not listed.
+pub const KEYS_OTHERS: usize = 16;
 
 #[derive(Clone, Debug)]
 pub enum Event {
@@ -218,6 +262,8 @@ pub enum Event {
     Triaged(crate::triage::Report),
     /// triage's key capture: what the user does now (None: it's over)
     Keys(Option<KeyStep>),
+    /// how the key just asked for went
+    KeyGot(KeyGot),
     /// a kick (stock -> download mode) or probe finished
     Ready,
     Done(Outcome),
@@ -420,10 +466,16 @@ impl Hub {
         CANCEL.store(true, std::sync::atomic::Ordering::Relaxed);
     }
 
+    /// The user's word to triage's key capture.
+    pub fn key_input(&self, k: KeyInput) {
+        KEY_INPUT.store(k as u8, std::sync::atomic::Ordering::Relaxed);
+    }
+
     pub fn send(&mut self, c: Cmd) {
         if c.is_job() {
             self.busy = true;
             CANCEL.store(false, std::sync::atomic::Ordering::Relaxed);
+            KEY_INPUT.store(0, std::sync::atomic::Ordering::Relaxed);
         }
         let _ = self.tx.send(c);
     }

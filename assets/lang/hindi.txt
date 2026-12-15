@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE सहेजा
 TRIAGE FAILED
 = TRIAGE विफल
-KEY TEST NEXT
-= आगे: कुंजी परीक्षण
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= प्लेयर से हाथ हटाएँ: rockslop पहले बिना दबाए बटन पढ़ता है, फिर आपसे हर बटन दबाने को कहेगा · {0} से.
 HANDS OFF THE KEYS
 = बटनों से हाथ हटाएँ
 rockslop reads the keys at rest first · {0} s
 = rockslop पहले बिना दबाए बटन पढ़ता है · {0} से.
-PRESS EACH KEY, ONE AT A TIME
-= हर बटन एक-एक करके दबाएँ
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= हर एक लगभग एक सेकंड, फिर छोड़ दें; पावर या बीच वाला बटन बस हल्का दबाएँ, दबाए न रखें · {0} से. बाकी
 DOWNLOAD MODE: NOT YET
 = डाउनलोड मोड: अभी नहीं
 DOWNLOAD MODE: YES

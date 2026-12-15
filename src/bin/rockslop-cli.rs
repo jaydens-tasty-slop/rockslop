@@ -72,7 +72,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Kind, Lvl, Mode, Phase, KEYS_PRESS, KEYS_READY, KEYS_REST};
+use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -1028,6 +1028,10 @@ fn log(l: Lvl, s: &str) {
 /// says how to finish just the card, with `package`.
 fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
     let mut bar = Bar::new();
+    // triage's key capture: the user's answers, a line at a time (read
+    // from the terminal once it starts), and the step they answer
+    let mut lines: Option<std::sync::mpsc::Receiver<String>> = None;
+    let mut keys: Option<KeyStep> = None;
     let mut phase = None;
     loop {
         for e in h.poll() {
@@ -1078,21 +1082,51 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 }
                 Event::Ready if !job => return Ok(()),
                 // the key capture: the user's part, loud
-                Event::Keys(Some(KeyStep::Ready(s))) if s == KEYS_READY => {
-                    bar.done();
+                Event::Keys(k) => {
                     let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!();
-                    println!("{bell}!!! KEY TEST NEXT: take your hands off the player. In {KEYS_READY} s rockslop reads its keys at rest, then asks you to press each one.");
+                    match k {
+                        Some(KeyStep::Wait) => {
+                            bar.done();
+                            println!();
+                            if std::io::stdin().is_terminal() {
+                                println!("{bell}!!! KEY TEST: hands off the player. Press Enter to start: rockslop then names each key to press, one at a time. (s + Enter: leave the key test out)");
+                                let (tx, rx) = std::sync::mpsc::channel();
+                                std::thread::spawn(move || {
+                                    let mut l = String::new();
+                                    while std::io::stdin().read_line(&mut l).map(|n| n > 0).unwrap_or(false) {
+                                        if tx.send(l.trim().to_lowercase()).is_err() {
+                                            return;
+                                        }
+                                        l.clear();
+                                    }
+                                });
+                                lines = Some(rx);
+                            } else {
+                                println!("!!! KEY TEST: starting (no terminal to answer from): rockslop names each key, and waits {KEYS_ASK} s for it");
+                                h.key_input(KeyInput::Start);
+                            }
+                        }
+                        Some(KeyStep::Rest(s)) if s == KEYS_REST => println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)"),
+                        Some(KeyStep::Ask(i, s)) if s == KEYS_ASK => {
+                            let tap = if matches!(KEY_ASK[i], "CENTRE" | "POWER") { " (a tap: don't hold it)" } else { "" };
+                            println!("{bell}>>> press {} on the player, once, then let go{tap}.   Enter: pressed, nothing seen · n + Enter: not on this player", KEY_ASK[i]);
+                        }
+                        Some(KeyStep::Other(n, s)) if s == KEYS_ASK => {
+                            println!("{bell}>>> another key not listed ({}): press it once, then let go, and note which it was (the issue asks).   Enter: no more keys · p + Enter: pressed, nothing seen", n + 1);
+                        }
+                        None => println!("key test done"),
+                        _ => {}
+                    }
+                    keys = k;
                 }
-                Event::Keys(Some(KeyStep::Rest(s))) if s == KEYS_REST => {
-                    println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)");
-                }
-                Event::Keys(Some(KeyStep::Press(s))) if s == KEYS_PRESS => {
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!("{bell}!!! NOW PRESS EACH KEY ONCE, one at a time, about a second each, then let go ({KEYS_PRESS} s).");
-                    println!("!!! Tap the power or centre key: don't hold it.");
-                }
-                Event::Keys(None) => println!("key test done"),
+                Event::KeyGot(g) => println!(
+                    "    {}",
+                    match g {
+                        KeyGot::Seen => "seen",
+                        KeyGot::NotOnPlayer => "not on this player",
+                        KeyGot::NothingSeen => "nothing seen",
+                    }
+                ),
                 Event::Triaged(r) => {
                     bar.done();
                     println!("archive  {}", r.path.display());
@@ -1126,6 +1160,21 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     });
                 }
                 _ => {}
+            }
+        }
+        // the user's answer, by the step it answers
+        while let Some(l) = lines.as_ref().and_then(|rx| rx.try_recv().ok()) {
+            let input = match (keys, l.as_str()) {
+                (Some(KeyStep::Wait), "s") => Some(KeyInput::NoMore),
+                (Some(KeyStep::Wait), _) => Some(KeyInput::Start),
+                (Some(KeyStep::Ask(..)), "n") => Some(KeyInput::NotOnPlayer),
+                (Some(KeyStep::Ask(..)), _) => Some(KeyInput::NothingSeen),
+                (Some(KeyStep::Other(..)), "p") => Some(KeyInput::NothingSeen),
+                (Some(KeyStep::Other(..)), _) => Some(KeyInput::NoMore),
+                _ => None,
+            };
+            if let Some(i) = input {
+                h.key_input(i);
             }
         }
         std::thread::sleep(Duration::from_millis(50));

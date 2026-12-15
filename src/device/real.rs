@@ -1137,40 +1137,118 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     let r = capture(y, ev, t0, ladder, &pulls);
     // the pulls as found, whatever happened
     let back = sl6801_triage::pulls_back(y, &pulls);
-    let (rest, press) = r?;
-    back?;
     ev.send(Event::Keys(None));
-    let (csv, sum, n) = sl6801_triage::report(&rest, &press, ladder, pulls.mask);
-    ev.probe("KEYS", format!("{n} presses seen, {} samples", rest.len() + press.len()), None);
-    a.fact("KEYS", format!("{n} presses seen"));
-    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each press and what it changed");
+    let Some((rest, steps)) = r? else {
+        back?;
+        ev.warn("key test: not started, so left out");
+        a.todo("keys: the key test wasn't started");
+        return Ok(());
+    };
+    back?;
+    let (csv, sum, fact, named) = sl6801_triage::report(&rest, &steps, ladder, pulls.mask);
+    ev.probe("KEYS", fact.clone(), None);
+    a.fact("KEYS", fact);
+    if let Some(n) = named {
+        a.fact("OTHER KEYS", n);
+    }
+    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each key rockslop asked for and what it changed");
     a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
     Ok(())
 }
 
-/// The warning, the keys at rest, then the presses.
 type Samples = Vec<sl6801_triage::Sample>;
-fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls) -> Result<(Samples, Samples), String> {
-    let mut take = |secs: u32, step: fn(u32) -> KeyStep| -> Result<Samples, String> {
-        let mut out = Vec::new();
-        let start = Instant::now();
-        let mut said = u32::MAX;
-        while start.elapsed() < Duration::from_secs(secs as u64) {
-            let left = secs - start.elapsed().as_secs() as u32;
-            if left != said {
-                said = left;
-                ev.send(Event::Keys(Some(step(left))));
-            }
-            out.push(sl6801_triage::sample(y, t0, ladder, pulls)?);
+
+/// The key capture: the user's START, the keys at rest, each of
+/// `KEY_ASK` in turn, then keys not listed until the user says there are
+/// no more. None: never started.
+fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls) -> Result<Option<(Samples, Vec<sl6801_triage::Step>)>, String> {
+    ev.send(Event::Keys(Some(KeyStep::Wait)));
+    let waiting = Instant::now();
+    loop {
+        match key_input() {
+            Some(KeyInput::Start) => break,
+            Some(KeyInput::NoMore) => return Ok(None),
+            _ => {}
         }
-        Ok(out)
-    };
-    // the warning: a hand still on the player (or a key still held from
-    // the way in) would read as a key at rest
-    take(KEYS_READY, KeyStep::Ready)?;
-    let rest = take(KEYS_REST, KeyStep::Rest)?;
-    let press = take(KEYS_PRESS, KeyStep::Press)?;
-    Ok((rest, press))
+        if waiting.elapsed() > Duration::from_secs(KEYS_WAIT as u64) {
+            return Ok(None);
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    let (mut rest, r0, mut said) = (Vec::new(), Instant::now(), u32::MAX);
+    while r0.elapsed() < Duration::from_secs(KEYS_REST as u64) {
+        let left = KEYS_REST - r0.elapsed().as_secs() as u32;
+        if left != said {
+            said = left;
+            ev.send(Event::Keys(Some(KeyStep::Rest(left))));
+        }
+        rest.push(sl6801_triage::sample(y, t0, ladder, pulls)?);
+    }
+    let idle = sl6801_triage::idle(&rest);
+    let mut steps = Vec::new();
+    for (k, name) in KEY_ASK.iter().enumerate() {
+        let (said, samples) = ask(y, ev, t0, ladder, pulls, &idle, &|s| KeyStep::Ask(k, s))?;
+        let got = match said {
+            Said::Got(g) => g,
+            Said::NoMore | Said::Timeout => KeyGot::NothingSeen,
+        };
+        ev.send(Event::KeyGot(got));
+        steps.push(sl6801_triage::Step { key: name.to_lowercase(), got, samples });
+    }
+    for n in 0..KEYS_OTHERS {
+        let (said, samples) = ask(y, ev, t0, ladder, pulls, &idle, &|s| KeyStep::Other(n, s))?;
+        let got = match said {
+            Said::Got(KeyGot::NotOnPlayer) | Said::NoMore | Said::Timeout => break,
+            Said::Got(g) => g,
+        };
+        ev.send(Event::KeyGot(got));
+        steps.push(sl6801_triage::Step { key: format!("other {}", n + 1), got, samples });
+    }
+    Ok(Some((rest, steps)))
+}
+
+/// How asking for one key ended.
+enum Said {
+    Got(KeyGot),
+    NoMore,
+    Timeout,
+}
+
+/// One key: samples until it's pressed and let go, the user answers, or
+/// `KEYS_ASK` passes with nothing held.
+fn ask(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls, idle: &sl6801_triage::Idle, step: &dyn Fn(u32) -> KeyStep) -> Result<(Said, Samples), String> {
+    let start = Instant::now();
+    let (mut out, mut said, mut on, mut off, mut held) = (Vec::new(), u32::MAX, 0, 0, false);
+    loop {
+        let gone = start.elapsed().as_secs() as u32;
+        if gone >= KEYS_ASK && !held {
+            return Ok((Said::Timeout, out));
+        }
+        let left = KEYS_ASK.saturating_sub(gone);
+        if left != said {
+            said = left;
+            ev.send(Event::Keys(Some(step(left))));
+        }
+        match key_input() {
+            Some(KeyInput::NotOnPlayer) => return Ok((Said::Got(KeyGot::NotOnPlayer), out)),
+            Some(KeyInput::NothingSeen) => return Ok((Said::Got(KeyGot::NothingSeen), out)),
+            Some(KeyInput::NoMore) => return Ok((Said::NoMore, out)),
+            _ => {}
+        }
+        let s = sl6801_triage::sample(y, t0, ladder, pulls)?;
+        let a = sl6801_triage::away(&s, idle);
+        out.push(s);
+        // pressed: two samples away from rest; let go: three back
+        if a {
+            (on, off) = (on + 1, 0);
+            held |= on >= 2;
+        } else {
+            (on, off) = (0, off + 1);
+            if held && off >= 3 {
+                return Ok((Said::Got(KeyGot::Seen), out));
+            }
+        }
+    }
 }
 
 /// Which board, from the whole flash. With Rockbox on it a YP3-S and a

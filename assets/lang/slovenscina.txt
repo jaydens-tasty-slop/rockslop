@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAŽA SHRANJENA
 TRIAGE FAILED
 = TRIAŽA NI USPELA
-KEY TEST NEXT
-= SLEDI TEST TIPK
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= odmakni roke od predvajalnika: rockslop najprej prebere tipke v mirovanju, nato te prosi, naj pritisneš vsako · {0} s
 HANDS OFF THE KEYS
 = NE DOTIKAJTE SE TIPK
 rockslop reads the keys at rest first · {0} s
 = rockslop najprej prebere tipke v mirovanju · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PRITISNITE VSAKO TIPKO, ENO ZA DRUGO
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= vsako približno sekundo, nato spustite; tipko za vklop ali sredinsko le na kratko pritisnite, ne držite je · še {0} s
 DOWNLOAD MODE: NOT YET
 = NAČIN PRENOSA: ŠE NE
 DOWNLOAD MODE: YES

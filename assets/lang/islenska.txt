@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE VISTAÐ
 TRIAGE FAILED
 = TRIAGE MISTÓKST
-KEY TEST NEXT
-= HNAPPAPRÓF NÆST
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= taktu hendurnar af spilaranum: rockslop les fyrst hnappana í hvíld og biður þig svo að ýta á hvern og einn · {0} s
 HANDS OFF THE KEYS
 = EKKI SNERTA HNAPPANA
 rockslop reads the keys at rest first · {0} s
 = rockslop les fyrst hnappana í hvíld · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= ÝTTU Á HVERN HNAPP, EINN Í EINU
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= um sekúndu hvern, slepptu svo; ýttu stutt á aflhnappinn eða miðhnappinn, ekki halda honum inni · {0} s eftir
 DOWNLOAD MODE: NOT YET
 = NIÐURHALSHAM: EKKI ENN
 DOWNLOAD MODE: YES

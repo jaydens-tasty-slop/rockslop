@@ -813,18 +813,10 @@ TRIAGE SAVED
 = ΤΟ TRIAGE ΑΠΟΘΗΚΕΥΤΗΚΕ
 TRIAGE FAILED
 = ΤΟ TRIAGE ΑΠΕΤΥΧΕ
-KEY TEST NEXT
-= ΕΠΟΜΕΝΩΣ ΔΟΚΙΜΗ ΠΛΗΚΤΡΩΝ
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= βγάλε τα χέρια σου από τη συσκευή: το rockslop διαβάζει πρώτα τα πλήκτρα σε ηρεμία και μετά σου ζητά να πατήσεις το καθένα · {0} δ
 HANDS OFF THE KEYS
 = ΜΗΝ ΑΓΓΙΖΕΤΕ ΤΑ ΠΛΗΚΤΡΑ
 rockslop reads the keys at rest first · {0} s
 = το rockslop διαβάζει πρώτα τα πλήκτρα σε ηρεμία · {0} δ
-PRESS EACH KEY, ONE AT A TIME
-= ΠΑΤΗΣΤΕ ΚΑΘΕ ΠΛΗΚΤΡΟ, ΕΝΑ-ΕΝΑ
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= περίπου ένα δευτερόλεπτο το καθένα, μετά αφήστε το. Το πλήκτρο τροφοδοσίας ή το κεντρικό πατήστε το σύντομα, μην το κρατάτε · απομένουν {0} δ
 DOWNLOAD MODE: NOT YET
 = ΛΕΙΤ. ΛΗΨΗΣ: ΟΧΙ ΑΚΟΜΑ
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = DIAGNOZO KONSERVITA
 TRIAGE FAILED
 = DIAGNOZO MALSUKCESIS
-KEY TEST NEXT
-= POSTE KLAVA TESTO
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= forprenu la manojn de la ludilo: rockslop unue legas la klavojn en ripozo, poste petas vin premi ĉiun · {0} s
 HANDS OFF THE KEYS
 = NE TUŜU LA KLAVOJN
 rockslop reads the keys at rest first · {0} s
 = rockslop unue legas la klavojn en ripozo · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PREMU ĈIUN KLAVON, UNU POST ALIA
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= ĉirkaŭ sekundon ĉiun, poste lasu; nur frapetu la ŝaltoklavon aŭ la mezan klavon, ne tenu ĝin · restas {0} s
 DOWNLOAD MODE: NOT YET
 = ELŜUTA MODO: ANKORAŬ NE
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = DIAGNÒSTIC DESAT
 TRIAGE FAILED
 = DIAGNÒSTIC FALLIT
-KEY TEST NEXT
-= SEGUEIX EL TEST DE TECLES
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= treu les mans del reproductor: rockslop llegeix les tecles en repòs i després et demana que premis cadascuna · {0} s
 HANDS OFF THE KEYS
 = NO TOQUEU LES TECLES
 rockslop reads the keys at rest first · {0} s
 = rockslop primer llegeix les tecles en repòs · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PREMEU CADA TECLA, D'UNA EN UNA
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= un segon cadascuna, i deixeu-la anar; premeu breument la tecla d'engegada o la central, no la mantingueu · queden {0} s
 DOWNLOAD MODE: NOT YET
 = MODE DESCÀRREGA: ENCARA NO
 DOWNLOAD MODE: YES

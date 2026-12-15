@@ -813,18 +813,10 @@ TRIAGE SAVED
 = บันทึกการคัดกรองแล้ว
 TRIAGE FAILED
 = การคัดกรองล้มเหลว
-KEY TEST NEXT
-= ต่อไปทดสอบปุ่ม
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= เอามือออกจากเครื่อง: rockslop จะอ่านสถานะปุ่มตอนไม่ได้กดก่อน แล้วจึงขอให้กดทีละปุ่ม · {0} วิ
 HANDS OFF THE KEYS
 = อย่าแตะปุ่ม
 rockslop reads the keys at rest first · {0} s
 = rockslop อ่านสถานะปุ่มตอนไม่ได้กดก่อน · {0} วิ
-PRESS EACH KEY, ONE AT A TIME
-= กดทีละปุ่ม
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= กดแต่ละปุ่มประมาณหนึ่งวินาทีแล้วปล่อย ปุ่มเปิดเครื่องหรือปุ่มกลางให้แตะสั้น ๆ อย่ากดค้าง · เหลือ {0} วิ
 DOWNLOAD MODE: NOT YET
 = โหมดดาวน์โหลด: ยังไม่เข้า
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = トリアージ保存
 TRIAGE FAILED
 = トリアージ失敗
-KEY TEST NEXT
-= 次はキーテスト
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= プレーヤーから手を離してください：rockslop はまず何も押していない状態を読み取り、そのあと各キーを押すよう案内します · {0} 秒
 HANDS OFF THE KEYS
 = キーから手を離して
 rockslop reads the keys at rest first · {0} s
 = rockslop はまず何も押していない状態を読み取ります · {0} 秒
-PRESS EACH KEY, ONE AT A TIME
-= キーを一つずつ押して
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= 各キー約1秒押して離す。電源キーや中央キーは軽く押すだけで、長押ししない · 残り {0} 秒
 DOWNLOAD MODE: NOT YET
 = ダウンロード モード：まだ
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE TALLENNETTU
 TRIAGE FAILED
 = TRIAGE EPÄONNISTUI
-KEY TEST NEXT
-= SEURAAVAKSI NÄPPÄINTESTI
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= ota kädet pois soittimesta: rockslop lukee ensin näppäimet levossa ja pyytää sitten painamaan jokaista · {0} s
 HANDS OFF THE KEYS
 = KÄDET IRTI NÄPPÄIMISTÄ
 rockslop reads the keys at rest first · {0} s
 = rockslop lukee ensin näppäimet levossa · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= PAINA JOKAISTA NÄPPÄINTÄ, YKSI KERRALLAAN
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= noin sekunti kutakin, sitten irti; napauta virta- tai keskinäppäintä, älä pidä pohjassa · {0} s jäljellä
 DOWNLOAD MODE: NOT YET
 = LATAUSTILA: EI VIELÄ
 DOWNLOAD MODE: YES

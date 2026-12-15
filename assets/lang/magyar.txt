@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIÁZS MENTVE
 TRIAGE FAILED
 = TRIÁZS SIKERTELEN
-KEY TEST NEXT
-= KÖVETKEZIK A GOMBTESZT
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= vedd le a kezed a lejátszóról: a rockslop először nyugalmi állapotban olvassa a gombokat, majd megkér, hogy nyomd meg mindegyiket · {0} mp
 HANDS OFF THE KEYS
 = NE ÉRJEN A GOMBOKHOZ
 rockslop reads the keys at rest first · {0} s
 = a rockslop először nyugalmi állapotban olvassa a gombokat · {0} mp
-PRESS EACH KEY, ONE AT A TIME
-= NYOMJA MEG EGYENKÉNT MINDEN GOMBOT
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= mindegyiket kb. egy másodpercig, aztán engedje el; a bekapcsoló- vagy középső gombot csak röviden nyomja meg, ne tartsa · még {0} mp
 DOWNLOAD MODE: NOT YET
 = LETÖLTŐ MÓD: MÉG NEM
 DOWNLOAD MODE: YES

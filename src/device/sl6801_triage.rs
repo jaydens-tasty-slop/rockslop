@@ -253,52 +253,94 @@ pub fn sample(y: &mut Yp3, t0: Instant, ladder: bool, p: &Pulls) -> Result<Sampl
 /// How far the ladder may wander at rest and still count as idle.
 const LADDER_JITTER: u32 = 0x40;
 
-fn differs(s: &Sample, idle: &Sample) -> bool {
-    s.pads != idle.pads || s.pads_dn != idle.pads_dn || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || s.pmu2a != idle.pmu2a || s.pmu31 != idle.pmu31
+/// The keys at rest: the commonest sample of the rest window, and the pad
+/// bits that changed during it (a floating pad: left out of what a press
+/// is, pulled up and pulled down).
+#[derive(Clone, Copy, Default)]
+pub struct Idle {
+    pub at: Sample,
+    pub noisy: [u32; 4],
+    pub noisy_dn: [u32; 4],
 }
 
-/// What changed from rest, in words: pads that went high or low, the
-/// ladder's value, the PMU's bits.
-fn change(s: &Sample, idle: &Sample) -> String {
-    let mut v = Vec::new();
-    for (now, was, pull) in [(&s.pads, &idle.pads, "pulled up"), (&s.pads_dn, &idle.pads_dn, "pulled down")] {
+pub fn idle(rest: &[Sample]) -> Idle {
+    let same = |a: &Sample, b: &Sample| a.pads == b.pads && a.pads_dn == b.pads_dn && a.ladder.abs_diff(b.ladder) <= LADDER_JITTER;
+    let at = rest.iter().max_by_key(|a| rest.iter().filter(|b| same(a, b)).count()).copied().unwrap_or_default();
+    let (mut noisy, mut noisy_dn) = ([0; 4], [0; 4]);
+    for s in rest {
         for b in 0..4 {
-            let x = now[b] ^ was[b];
+            noisy[b] |= s.pads[b] ^ at.pads[b];
+            noisy_dn[b] |= s.pads_dn[b] ^ at.pads_dn[b];
+        }
+    }
+    Idle { at, noisy, noisy_dn }
+}
+
+/// The pads that differ from rest, but for the noisy ones.
+fn moved(s: &Sample, i: &Idle) -> ([u32; 4], [u32; 4]) {
+    let (mut up, mut dn) = ([0; 4], [0; 4]);
+    for b in 0..4 {
+        up[b] = (s.pads[b] ^ i.at.pads[b]) & !i.noisy[b];
+        dn[b] = (s.pads_dn[b] ^ i.at.pads_dn[b]) & !i.noisy_dn[b];
+    }
+    (up, dn)
+}
+
+/// A key held: a pad (not a noisy one) or the ladder away from rest, or
+/// the centre key's level (PMU[0x2a] bit 1). The PMU's key events latch,
+/// so they don't end a press.
+pub fn away(s: &Sample, i: &Idle) -> bool {
+    let (up, dn) = moved(s, i);
+    up != [0; 4] || dn != [0; 4] || s.ladder.abs_diff(i.at.ladder) > LADDER_JITTER || (s.pmu2a ^ i.at.pmu2a) & 2 != 0
+}
+
+/// What changed from rest, in words: pads that went high or low (and
+/// under which pull), the ladder's value, the centre key's level.
+fn change(s: &Sample, i: &Idle) -> String {
+    let mut v = Vec::new();
+    let (up, dn) = moved(s, i);
+    for (x, now, pull) in [(up, &s.pads, "pulled up"), (dn, &s.pads_dn, "pulled down")] {
+        for b in 0..4 {
             for n in 0..32 {
-                if x & 1 << n != 0 {
+                if x[b] & 1 << n != 0 {
                     v.push(format!("GPIO{b}.{n} {} ({pull})", if now[b] & 1 << n != 0 { "high" } else { "low" }));
                 }
             }
         }
     }
-    if s.ladder.abs_diff(idle.ladder) > LADDER_JITTER {
+    if s.ladder.abs_diff(i.at.ladder) > LADDER_JITTER {
         v.push(format!("ladder 0x{:03x}", s.ladder));
     }
-    if s.pmu2a != idle.pmu2a {
+    if s.pmu2a != i.at.pmu2a {
         v.push(format!("PMU[0x2a] 0x{:02x}", s.pmu2a));
-    }
-    if s.pmu31 != idle.pmu31 {
-        v.push(format!("PMU[0x31] 0x{:02x} (latched)", s.pmu31));
     }
     v.join(", ")
 }
 
-/// The capture as CSV, and a summary: the state at rest (the commonest
-/// sample of the rest window), then each press, a run of samples away
-/// from rest. The PMU's key events latch, so after the centre key's first
-/// press they read as changed until the end: only the pads and the ladder
-/// end a press.
-pub fn report(rest: &[Sample], press: &[Sample], ladder: bool, probed: [u32; 4]) -> (String, String, usize) {
-    let mut csv = String::from("ms,phase,gpio0_up,gpio1_up,gpio2_up,gpio3_up,gpio0_down,gpio1_down,gpio2_down,gpio3_down,ladder,pmu2a,pmu31\n");
-    for (phase, ss) in [("rest", rest), ("press", press)] {
+/// One key of the capture: its name ("up", "other 1"), how it went, and
+/// the samples while it was asked for.
+pub struct Step {
+    pub key: String,
+    pub got: crate::device::KeyGot,
+    pub samples: Vec<Sample>,
+}
+
+/// The capture as CSV; a summary, key by key; the KEYS fact; and, if the
+/// user pressed keys not listed, the OTHER KEYS fact for them to name in
+/// the issue.
+pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -> (String, String, String, Option<String>) {
+    use crate::device::KeyGot;
+    let mut csv = String::from("ms,step,gpio0_up,gpio1_up,gpio2_up,gpio3_up,gpio0_down,gpio1_down,gpio2_down,gpio3_down,ladder,pmu2a,pmu31\n");
+    let all = std::iter::once(("rest", rest)).chain(steps.iter().map(|st| (st.key.as_str(), st.samples.as_slice())));
+    for (step, ss) in all {
         for s in ss {
             let (u, d) = (s.pads, s.pads_dn);
-            let _ = writeln!(csv, "{},{phase},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:03x},{:02x},{:02x}", s.ms, u[0], u[1], u[2], u[3], d[0], d[1], d[2], d[3], s.ladder, s.pmu2a, s.pmu31);
+            let _ = writeln!(csv, "{},{step},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:08x},{:03x},{:02x},{:02x}", s.ms, u[0], u[1], u[2], u[3], d[0], d[1], d[2], d[3], s.ladder, s.pmu2a, s.pmu31);
         }
     }
-    let same = |a: &Sample, b: &Sample| a.pads == b.pads && a.pads_dn == b.pads_dn && a.ladder.abs_diff(b.ladder) <= LADDER_JITTER;
-    let idle = rest.iter().max_by_key(|a| rest.iter().filter(|b| same(a, b)).count()).copied().unwrap_or_default();
-    let mut sum = String::from("# Key capture: the user pressed each key once, one at a time\n");
+    let i = idle(rest);
+    let at = i.at;
+    let mut sum = String::from("# Key capture: rockslop asked for each key in turn, then for keys not listed\n");
     let _ = writeln!(
         sum,
         "# pads probed with their pull-up, then pull-down (GPIO3.12 only, if plain): 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}; a key on another pad with no pull of its own doesn't show",
@@ -307,51 +349,59 @@ pub fn report(rest: &[Sample], press: &[Sample], ladder: bool, probed: [u32; 4])
     let _ = writeln!(
         sum,
         "rest: gpio pulled up 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}, pulled down 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}, ladder {}, PMU[0x2a] 0x{:02x}, PMU[0x31] 0x{:02x}",
-        idle.pads[0],
-        idle.pads[1],
-        idle.pads[2],
-        idle.pads[3],
-        idle.pads_dn[0],
-        idle.pads_dn[1],
-        idle.pads_dn[2],
-        idle.pads_dn[3],
-        if ladder { format!("0x{:03x}", idle.ladder) } else { "off (the ADC didn't start)".into() },
-        idle.pmu2a,
-        idle.pmu31
+        at.pads[0],
+        at.pads[1],
+        at.pads[2],
+        at.pads[3],
+        at.pads_dn[0],
+        at.pads_dn[1],
+        at.pads_dn[2],
+        at.pads_dn[3],
+        if ladder { format!("0x{:03x}", at.ladder) } else { "off (the ADC didn't start)".into() },
+        at.pmu2a,
+        at.pmu31
     );
-    let unsettled = rest.iter().filter(|s| differs(s, &idle)).count();
-    if unsettled > 0 {
-        let _ = writeln!(sum, "# {unsettled} of {} rest samples differ from it (a key held, or a noisy pad)", rest.len());
+    if i.noisy != [0; 4] || i.noisy_dn != [0; 4] {
+        let _ = writeln!(sum, "# pads that changed at rest, left out: pulled up {:08x?}, pulled down {:08x?}", i.noisy, i.noisy_dn);
     }
-    // a press: pads or ladder away from rest; the PMU's latch rides along
-    let away = |s: &Sample| s.pads != idle.pads || s.pads_dn != idle.pads_dn || s.ladder.abs_diff(idle.ladder) > LADDER_JITTER || (s.pmu2a ^ idle.pmu2a) & 2 != 0;
-    let mut n = 0;
-    let mut i = 0;
-    let mut latched = idle.pmu31;
-    while i < press.len() {
-        if press[i].pmu31 != latched {
-            let _ = writeln!(sum, "{:6.2} s  PMU[0x31] latched 0x{:02x}", press[i].ms as f32 / 1000.0, press[i].pmu31);
-            latched = press[i].pmu31;
+    let (mut seen, mut none, mut missed, mut others) = (Vec::new(), Vec::new(), Vec::new(), 0);
+    let mut latched = at.pmu31;
+    for st in steps {
+        let what = match st.got {
+            KeyGot::Seen => {
+                // the press: the commonest state of the run away from rest
+                let run: Vec<&Sample> = st.samples.iter().filter(|s| away(s, &i)).collect();
+                let mid = run.iter().max_by_key(|a| run.iter().filter(|b| change(b, &i) == change(a, &i)).count()).copied();
+                let (a, b) = (run.first().map_or(0, |s| s.ms), run.last().map_or(0, |s| s.ms));
+                format!("{} ({:.2} s held)", mid.map(|m| change(m, &i)).unwrap_or_default(), (b - a) as f32 / 1000.0)
+            }
+            KeyGot::NotOnPlayer => "not on this player".into(),
+            KeyGot::NothingSeen => "pressed, nothing seen".into(),
+        };
+        let mut line = format!("{:<8} {what}", st.key);
+        if let Some(s) = st.samples.iter().rev().find(|s| s.pmu31 != latched) {
+            let _ = write!(line, "; PMU[0x31] latched 0x{:02x}", s.pmu31);
+            latched = s.pmu31;
         }
-        if !away(&press[i]) {
-            i += 1;
-            continue;
+        let _ = writeln!(sum, "{line}");
+        let other = st.key.starts_with("other");
+        match st.got {
+            KeyGot::Seen if other => others += 1,
+            KeyGot::Seen => seen.push(st.key.as_str()),
+            KeyGot::NotOnPlayer => none.push(st.key.as_str()),
+            KeyGot::NothingSeen if other => others += 1,
+            KeyGot::NothingSeen => missed.push(st.key.as_str()),
         }
-        let start = i;
-        while i < press.len() && away(&press[i]) {
-            i += 1;
-        }
-        n += 1;
-        let run = &press[start..i];
-        // the run's commonest state names it
-        let mid = run.iter().max_by_key(|a| run.iter().filter(|b| same(a, b)).count()).unwrap();
-        let (a, b) = (run[0].ms as f32 / 1000.0, run[run.len() - 1].ms as f32 / 1000.0);
-        let _ = writeln!(sum, "{a:6.2} s  press {n}, {:.2} s: {}", b - a, change(mid, &Sample { pmu31: mid.pmu31, ..idle }));
     }
-    if n == 0 {
-        sum.push_str("no press seen\n");
+    let mut fact = Vec::new();
+    for (list, what) in [(&seen, "seen"), (&missed, "pressed, nothing seen"), (&none, "not on this player")] {
+        if !list.is_empty() {
+            fact.push(format!("{what}: {}", list.join(", ")));
+        }
     }
-    (csv, sum, n)
+    fact.push(format!("{others} other key{}", if others == 1 { "" } else { "s" }));
+    let named = (others > 0).then(|| (1..=others).map(|n| format!("{n} = ?")).collect::<Vec<_>>().join(", ") + " (write in each key's name, in the order you pressed them)");
+    (csv, sum, fact.join("; "), named)
 }
 
 #[cfg(test)]
@@ -359,31 +409,44 @@ mod tests {
     use super::*;
 
     #[test]
-    fn presses_from_samples() {
-        // GPIO3.12 idles high pulled up, low pulled down (no key on it)
+    fn keys_from_samples() {
+        use crate::device::KeyGot;
+        // GPIO3.12 idles high pulled up, low pulled down (no key on it);
+        // GPIO0.5 floats (noisy at rest)
         let at = |ms| Sample { ms, pads: [0, 0, 0, 1 | 1 << 12], pads_dn: [0, 0, 0, 1], ladder: 0xc96, pmu2a: 0x4c, pmu31: 0 };
-        let rest: Vec<Sample> = (0..20).map(|k| Sample { ladder: 0xc95 + k % 3, ..at(k * 50) }).collect();
-        let mut press = Vec::new();
-        for k in 0..80u32 {
-            let mut s = at(1000 + k * 50);
-            match k {
-                // Down on the ladder; Right (GPIO3.12 to ground: low
-                // pulled up); Left (to the supply: high pulled down); then
-                // the centre key (PMU level and latch)
-                5..=10 => s.ladder = 0x4a0,
-                20..=25 => s.pads[3] &= !(1 << 12),
-                35..=40 => s.pads_dn[3] |= 1 << 12,
-                55..=58 => (s.pmu2a, s.pmu31) = (0x4e, 0x40),
-                59.. => s.pmu31 = 0x40,
-                _ => {}
-            }
-            press.push(s);
+        let rest: Vec<Sample> = (0..20u32).map(|k| Sample { ladder: 0xc95 + k % 3, pads: [(k % 2) << 5, 0, 0, 1 | 1 << 12], ..at(k * 50) }).collect();
+        let i = idle(&rest);
+        assert!(!away(&Sample { pads: [1 << 5, 0, 0, 1 | 1 << 12], ..at(0) }, &i), "a noisy pad isn't a key");
+        let step = |key: &str, got, f: &dyn Fn(&mut Sample)| {
+            let samples = (0..20u32)
+                .map(|k| {
+                    let mut s = at(1000 + k * 50);
+                    if (5..=10).contains(&k) {
+                        f(&mut s);
+                    }
+                    s
+                })
+                .collect();
+            Step { key: key.into(), got, samples }
+        };
+        let steps = vec![
+            step("up", KeyGot::Seen, &|s| s.ladder = 0x78f),
+            // Right: GPIO3.12 to ground (low pulled up); Left: to the
+            // supply (high pulled down)
+            step("left", KeyGot::Seen, &|s| s.pads_dn[3] |= 1 << 12),
+            step("right", KeyGot::Seen, &|s| s.pads[3] &= !(1 << 12)),
+            step("centre", KeyGot::Seen, &|s| (s.pmu2a, s.pmu31) = (0x4e, 0x40)),
+            step("vol+", KeyGot::NotOnPlayer, &|_| {}),
+            step("power", KeyGot::NothingSeen, &|_| {}),
+            step("other 1", KeyGot::Seen, &|s| s.ladder = 0x300),
+        ];
+        assert!(away(&steps[3].samples[7], &i) && !away(&steps[3].samples[15], &i), "the latch doesn't hold a press");
+        let (csv, sum, fact, named) = report(&rest, &steps, true, [0, 0, 0, 1 << 12]);
+        for want in ["up       ladder 0x78f", "GPIO3.12 high (pulled down)", "GPIO3.12 low (pulled up)", "PMU[0x2a] 0x4e", "latched 0x40", "not on this player", "pressed, nothing seen", "other 1  ladder 0x300"] {
+            assert!(sum.contains(want), "{want}: {sum}");
         }
-        let (csv, sum, n) = report(&rest, &press, true, [0, 0, 0, 1 << 12]);
-        assert_eq!(n, 4, "{sum}");
-        assert!(sum.contains("ladder 0x4a0") && sum.contains("PMU[0x2a] 0x4e"), "{sum}");
-        assert!(sum.contains("GPIO3.12 low (pulled up)") && sum.contains("GPIO3.12 high (pulled down)"), "{sum}");
-        assert!(sum.contains("latched 0x40"), "{sum}");
-        assert_eq!(csv.lines().count(), 1 + 20 + 80);
+        assert_eq!(fact, "seen: up, left, right, centre; pressed, nothing seen: power; not on this player: vol+; 1 other key");
+        assert!(named.unwrap().starts_with("1 = ?"));
+        assert_eq!(csv.lines().count(), 1 + 20 + 7 * 20);
     }
 }

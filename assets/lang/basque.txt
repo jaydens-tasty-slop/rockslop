@@ -813,18 +813,10 @@ TRIAGE SAVED
 = AZTERKETA GORDETA
 TRIAGE FAILED
 = AZTERKETAK HUTS EGIN DU
-KEY TEST NEXT
-= TEKLEN PROBA HURRENGOA
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= kendu eskuak erreproduzitzailetik: rockslop-ek teklak geldi irakurtzen ditu, eta gero tekla bakoitza sakatzeko eskatuko dizu · {0} s
 HANDS OFF THE KEYS
 = ESKUAK TEKLETATIK KANPO
 rockslop reads the keys at rest first · {0} s
 = rockslop-ek teklak geldi irakurtzen ditu lehenik · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= SAKATU TEKLA BAKOITZA, BANAN-BANAN
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= segundo bat inguru bakoitza, gero askatu; sakatu laburki pizteko tekla edo erdikoa, ez eutsi · {0} s falta
 DOWNLOAD MODE: NOT YET
 = DESKARGA MODUA: ORAINDIK EZ
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = ĐÃ LƯU PHÂN TÍCH
 TRIAGE FAILED
 = PHÂN TÍCH LỖI
-KEY TEST NEXT
-= TIẾP THEO LÀ TEST PHÍM
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= bỏ tay khỏi máy: rockslop đọc các phím lúc không bấm trước, rồi sẽ nhờ bạn bấm từng phím · {0} giây
 HANDS OFF THE KEYS
 = BỎ TAY KHỎI PHÍM
 rockslop reads the keys at rest first · {0} s
 = rockslop đọc các phím lúc không bấm trước · {0} giây
-PRESS EACH KEY, ONE AT A TIME
-= BẤM TỪNG PHÍM MỘT
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= mỗi phím khoảng một giây rồi thả; phím nguồn hoặc phím giữa chỉ bấm nhẹ, đừng giữ · còn {0} giây
 DOWNLOAD MODE: NOT YET
 = CHẾ ĐỘ TẢI: CHƯA
 DOWNLOAD MODE: YES

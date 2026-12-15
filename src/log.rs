@@ -4,7 +4,7 @@
 //! 1 MiB is moved to `rockslop.log.1` when the next run starts. Off until a
 //! front end calls `open` (the simulator and the tests leave it off).
 
-use crate::device::{backup, Event, KeyStep, Lvl, KEYS_PRESS, KEYS_READY, KEYS_REST};
+use crate::device::{backup, Event, KeyGot, KeyStep, Lvl, KEYS_ASK, KEYS_REST, KEY_ASK};
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -86,9 +86,18 @@ pub fn event(e: &Event) {
         Event::Bus(all) => line("BUS", &all.iter().map(|p| p.id()).collect::<Vec<_>>().join(" ")),
         Event::Triaged(r) => line("TRIAGE", &format!("saved {}", r.path.display())),
         // the countdown: its start is enough
-        Event::Keys(Some(KeyStep::Ready(s))) if *s == KEYS_READY => line("KEYS", "key test next"),
+        Event::Keys(Some(KeyStep::Wait)) => line("KEYS", "waiting for START"),
         Event::Keys(Some(KeyStep::Rest(s))) if *s == KEYS_REST => line("KEYS", "hands off"),
-        Event::Keys(Some(KeyStep::Press(s))) if *s == KEYS_PRESS => line("KEYS", "press each key"),
+        Event::Keys(Some(KeyStep::Ask(k, s))) if *s == KEYS_ASK => line("KEYS", &format!("press {}", KEY_ASK[*k])),
+        Event::Keys(Some(KeyStep::Other(n, s))) if *s == KEYS_ASK => line("KEYS", &format!("another key not listed ({})", n + 1)),
+        Event::KeyGot(g) => line(
+            "KEYS",
+            match g {
+                KeyGot::Seen => "  seen",
+                KeyGot::NotOnPlayer => "  not on this player",
+                KeyGot::NothingSeen => "  nothing seen",
+            },
+        ),
         Event::Keys(_) => {}
         Event::Ready => line("READY", ""),
         Event::Done(o) => line("DONE", &format!("{o:?}")),

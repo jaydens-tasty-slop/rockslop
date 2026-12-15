@@ -813,18 +813,10 @@ TRIAGE SAVED
 = TRIAGE LAGRA
 TRIAGE FAILED
 = TRIAGE FEILA
-KEY TEST NEXT
-= TASTETEST NESTE
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= slepp spelaren: rockslop les først tastane i ro og ber deg så trykkje på kvar tast · {0} s
 HANDS OFF THE KEYS
 = SLEPP TASTANE
 rockslop reads the keys at rest first · {0} s
 = rockslop les først tastane i ro · {0} s
-PRESS EACH KEY, ONE AT A TIME
-= TRYKK PÅ KVAR TAST, ÉIN OM GONGEN
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= om lag eitt sekund kvar, så slepp; trykk kort på straum- eller midttasten, ikkje hald han inne · {0} s att
 DOWNLOAD MODE: NOT YET
 = NEDLASTINGSMODUS: IKKJE ENNO
 DOWNLOAD MODE: YES

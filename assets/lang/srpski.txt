@@ -813,18 +813,10 @@ TRIAGE SAVED
 = ТРИЈАЖА САЧУВАНА
 TRIAGE FAILED
 = ТРИЈАЖА НЕУСПЕЛА
-KEY TEST NEXT
-= СЛЕДИ ТЕСТ ТАСТЕРА
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= скини руке са плејера: rockslop прво чита тастере у мировању, па тражи да притиснеш сваки · {0} с
 HANDS OFF THE KEYS
 = НЕ ДИРАЈТЕ ТАСТЕРЕ
 rockslop reads the keys at rest first · {0} s
 = rockslop прво чита тастере у мировању · {0} с
-PRESS EACH KEY, ONE AT A TIME
-= ПРИТИСНИТЕ СВАКИ ТАСТЕР, ЈЕДАН ПО ЈЕДАН
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= сваки око секунду, па пустите; тастер за напајање или средњи само кратко притисните, не држите га · још {0} с
 DOWNLOAD MODE: NOT YET
 = РЕЖИМ ПРЕУЗИМАЊА: ЈОШ НЕ
 DOWNLOAD MODE: YES

@@ -813,18 +813,10 @@ TRIAGE SAVED
 = ТРІАЖ ЗБЕРЕЖЕНО
 TRIAGE FAILED
 = ТРІАЖ НЕ ВДАВСЯ
-KEY TEST NEXT
-= ДАЛІ ТЕСТ КНОПОК
-take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
-= прибери руки від плеєра: rockslop спершу зчитує кнопки в спокої, потім попросить натиснути кожну · {0} с
 HANDS OFF THE KEYS
 = НЕ ТОРКАЙТЕСЯ КНОПОК
 rockslop reads the keys at rest first · {0} s
 = rockslop спершу зчитує кнопки в спокої · {0} с
-PRESS EACH KEY, ONE AT A TIME
-= НАТИСНІТЬ КОЖНУ КНОПКУ ПО ЧЕРЗІ
-about a second each, then let go; tap the power or centre key, don't hold it · {0} s left
-= приблизно на секунду кожну, потім відпустіть; кнопку живлення чи центральну лише коротко натисніть, не утримуйте · лишилося {0} с
 DOWNLOAD MODE: NOT YET
 = РЕЖИМ ЗАВАНТАЖЕННЯ: ЩЕ НІ
 DOWNLOAD MODE: YES
