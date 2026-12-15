@@ -780,6 +780,11 @@ impl Real {
         }
         model_line(&id, ev);
         match board::fits(&pkg.boards(), &id) {
+            // the player plugged in isn't the one picked: say so plainly
+            // (with two plugged in, the user may think it's the other)
+            Ok(()) if model.is_some_and(|m| id.boards.len() == 1 && !id.boards.contains(&m)) => {
+                ev.warn(format!("this player is the {}, not the {} picked: installing for the {}", id.label(), model.map_or("", |m| m.name()), id.label()));
+            }
             Ok(()) => {}
             Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
             Err(None) => return Err(board::unknown(&id)),
@@ -944,7 +949,7 @@ impl Real {
             win
         };
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
-            ev.warn("backup is from another unit; its per-unit sectors are left alone");
+            ev.info("the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay");
         }
         // only the writable window comes from the backup
         let mut want = cur.clone();

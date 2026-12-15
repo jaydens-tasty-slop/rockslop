@@ -272,12 +272,12 @@ Each file is named `{player}-{unit}-{UTC time}-{stock|other}.bin` and has a
 `.sha256` beside it. `{unit}` is a CRC of the unit's own calibration
 sectors, so a backup is matched to the player it came from. A backup with
 no Rockbox in it is marked `stock`. Return to stock uses the newest stock
-backup of that unit. Another unit's backup goes on only if it is exactly
-this model's known stock firmware. Whichever it is, its boot loader and
-partition table must be the player's own: the same model and the same
-stock version. So another model's backup, or a card swapped in from
-another player, is refused (E427), or rockslop takes one here that fits
-and says so.
+backup of that unit. Whatever the image, its boot loader and partition
+table must be the player's own: the same model, and the stock version it
+came with. Of those, any stock firmware goes back on, and a backup with
+Rockbox in it only onto its own unit. So another model's backup, or a
+card swapped in from another player, is refused (E427), or rockslop
+takes one here that fits and says so.
 
 A flash also copies the stock backup and its `.sha256` onto the player's
 card, into `.rockbox/` (a hidden folder). On a computer without a stock

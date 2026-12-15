@@ -110,22 +110,31 @@ pub fn stock_for(kind: Kind, fingerprint: Option<u32>) -> Option<Backup> {
 }
 
 /// Whether an image may go back onto the player whose flash is `cur`
-/// (`boards`: what it was identified as): it must have the player's own
-/// boot region (the same model and stock version), and be either this
-/// unit's own backup or exactly this model's known stock. The reason if
-/// not.
+/// (`boards`: what it was identified as). It must have the player's own
+/// boot region: the same model, and the stock version it came with. Then
+/// it may be stock (this model's known stock, or any with no Rockbox in
+/// it: with that boot region, the same model's and version's), or this
+/// unit's own backup. The unit's sectors are no proof on their own: the
+/// YP3's settings sector changes as the player runs. The reason if not.
 pub fn fits(kind: Kind, img: &[u8], cur: &[u8], boards: &[Board]) -> Result<(), String> {
     if !boot_same(kind, img, cur) {
         return Err("its boot loader and partition table are another model's, or another stock version's".into());
     }
-    if fingerprint(kind, img) == fingerprint(kind, cur) {
+    match known(kind, img) {
+        Some((b, _)) if boards == [b] => return Ok(()),
+        Some((b, v)) => return Err(format!("it is the {}'s firmware ({v}), and this player is the {}", b.name(), label(boards))),
+        None => {}
+    }
+    if is_stock(kind, img) || fingerprint(kind, img) == fingerprint(kind, cur) {
         return Ok(());
     }
-    match known(kind, img) {
-        Some((b, _)) if boards == [b] => Ok(()),
-        Some((b, v)) if boards.len() == 1 => Err(format!("it is the {}'s firmware ({v}), from another unit", b.name())),
-        Some((_, v)) => Err(format!("it is {v} from another unit, and this player's model isn't known exactly")),
-        None => Err("it is from another unit, and its firmware isn't stock rockslop knows".into()),
+    Err("it has Rockbox in it, and it is another unit's".into())
+}
+
+fn label(boards: &[Board]) -> String {
+    match boards {
+        [] => "unknown".into(),
+        bs => bs.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or "),
     }
 }
 
@@ -462,11 +471,16 @@ mod tests {
         img[0xD018] ^= 1;
         assert!(!boot_same(Kind::Yp3, &img, &cur));
         assert!(fits(Kind::Yp3, &img, &cur, &[Board::Yp3]).is_err());
-        // this unit's own backup fits; another unit's unknown firmware not
-        let mut own = cur.clone();
-        own[0xE000] = 0;
-        assert_eq!(fits(Kind::Yp3, &own, &cur, &[Board::Yp3]), Ok(()));
+        // stock with the player's boot region fits, from any unit (the
+        // settings sector changes as a player runs)
         let (a, _) = g.unit;
+        let mut stock = cur.clone();
+        stock[a as usize] ^= 1;
+        assert_eq!(fits(Kind::Yp3, &stock, &cur, &[Board::Yp3]), Ok(()));
+        // Rockbox: this unit's own backup only
+        let mut own = cur.clone();
+        own[0xE000..0xE007].copy_from_slice(b"Rockbox");
+        assert_eq!(fits(Kind::Yp3, &own, &cur, &[Board::Yp3]), Ok(()));
         let mut other = own.clone();
         other[a as usize] ^= 1;
         assert!(fits(Kind::Yp3, &other, &cur, &[Board::Yp3]).is_err());
