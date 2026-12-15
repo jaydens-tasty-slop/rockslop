@@ -59,6 +59,17 @@ just say "this is a YP3-S: install") or build a new one remotely.
 - Next: the boot ROM on the Lark and SL6806 (no read path reaches it
   yet), and the helper payloads and active tests above: their hook is
   `helpers()` in device/real.rs.
+- Key test, two more steps (yp3-a's blind read of the YP3-S and YP3-A
+  kits, 2026-12-15; the kits were enough to start a port):
+  - A chord: hold two keys together (Up+Left). On the YP3-S it reads as
+    Left alone (ladder 0x02a), which forced another Home chord, found
+    only after the keymaps were done.
+  - The rest reading again with the card out: the YP3's ladder idle
+    moves with the card (0xe7x in, 0xfdx out).
+  Leave the panel (controller, colour order, offsets) and the TE line to
+  the stock RE: no panel reads from triage until a read-back path is
+  proven. Speaker and whether the slide switch cuts the battery are
+  questions for the quiz, not the key test.
 
 ## Next (2026-12-14)
 - YP4 family: rockslop's own RAM payload (yp4's svc from auto-rockbox
