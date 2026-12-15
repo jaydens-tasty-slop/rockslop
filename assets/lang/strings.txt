@@ -794,10 +794,10 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 # {0} = an email address
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 # how to leave download mode, under TRIAGE SAVED / FAILED and in the CLI,
-# by chip: the YP3 family (reset pinhole, or a power slide switch), the
+# by chip: the YP3 family (the centre key held, or the reset pinhole), the
 # YP4 family, the TS17 family, and a chip rockslop doesn't know. The last
 # line follows the first, third and fourth.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.

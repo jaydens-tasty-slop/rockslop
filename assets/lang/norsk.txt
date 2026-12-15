@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Legg ved denne filen i en ny sak, med bilder av forsiden, baksiden og hver kant: ÅPNE SAKEN starter en.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Filen inneholder en kopi av spillerens fastvare og innstillingene, også Bluetooth-adressen. Vil du helst ikke legge det ut offentlig? Send den på e-post til {0} i stedet, med nummeret på saken i emnet.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Slik går du ut av nedlastingsmodus: koble fra USB, og trykk så i resethullet uten å holde inne noen tast. Spilleren forblir av til du holder inne strømtasten dens. En spiller med en strømbryter som skyves i stedet: skyv den til av, så til på.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Slik går du ut av nedlastingsmodus: hold inne strømtasten (på de fleste midtknappen) i 10 sekunder eller mer, så starter spilleren på nytt i sin firmware. Eller koble fra USB og trykk i resethullet uten å holde inne noen tast: da forblir den av til du holder inne strømtasten. Å koble fra alene avslutter ikke nedlastingsmodus.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Slik går du ut av nedlastingsmodus: koble fra USB. I løpet av noen sekunder starter spilleren sin egen firmware av seg selv.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

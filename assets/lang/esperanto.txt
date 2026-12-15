@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Aldonu ĉi tiun dosieron al nova issue, kun fotoj de la antaŭo, la dorso kaj ĉiu rando: MALFERMI LA ISSUE komencas unu.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = La dosiero enhavas kopion de la mikroprogramo de via ludilo kaj ĝiaj agordoj, inkluzive de ĝia Bluetooth-adreso. Ĉu vi preferas ne publikigi tion? Retpoŝtu ĝin al {0}, kun la numero de la raporto en la temo.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Por eliri el elŝuta modo: malkonektu USB, poste premu la restarigtruon sen teni ajnan klavon. La ludilo restas malŝaltita, ĝis vi tenos ĝian ŝaltoklavon. Ludilo kun gliŝaltilo anstataŭe: movu ĝin al malŝaltita, poste al ŝaltita.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Por eliri el elŝuta modo: tenu ĝian ŝaltoklavon (ĉe plejmulto la mezan klavon) 10 sekundojn aŭ pli, kaj la ludilo restartas en sian programaron. Aŭ malkonektu USB kaj premu la restarigtruon sen teni ajnan klavon: ĝi restas malŝaltita, ĝis vi tenos la ŝaltoklavon. Nur malkonekti ne finas la elŝutan modon.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Por eliri el elŝuta modo: malkonektu USB. Post kelkaj sekundoj la ludilo mem startigas sian propran programaron.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

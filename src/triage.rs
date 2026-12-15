@@ -24,17 +24,17 @@ pub const KIT_EMAIL: &str = "rockslop@jayd.ml";
 /// How to leave download mode, by chip: what triage leaves the player in
 /// (each `tr` key, for the GUI; the CLI prints them as they are). From the
 /// ports' notes (2026-12-15):
-/// - SL6801: unplugged, RESET leaves it off (on USB a reset can land in
-///   download mode again with the first YP3 release); a slide switch cuts
-///   the power, and slid on it starts normally.
+/// - SL6801: the centre key held 10 s restarts it into its firmware (the
+///   YP3, YP3-S and YP3-A, unplugged, by hand, 2026-12-15); unplugged,
+///   RESET leaves it off (on USB a reset can land in download mode again
+///   with the first YP3 release); unplugging alone doesn't end it.
 /// - SL6806: its ROM's own download mode ends when the host goes quiet,
 ///   and starts the firmware (read from the ROM).
 /// - Lark: RESET, or on/off held about 7 s (the TS17's), restarts it into
 ///   its firmware; held with USB in, it may come back in download mode.
-/// Nobody has seen a power key's long press switch one off in download
-/// mode, and left alone it doesn't end it, but on the SL6806.
+/// Left alone, it doesn't end, but on the SL6806.
 pub const WAY_OUT: [&str; 5] = [
-    "To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.",
+    "To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.",
     "To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.",
     "To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.",
     "If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.",

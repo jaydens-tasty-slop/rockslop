@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Anexe este ficheiro a uma nova issue, com fotos da frente, de trás e de cada aresta: ABRIR A ISSUE inicia uma.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = O ficheiro contém uma cópia do firmware do leitor e das definições dele, incluindo o endereço Bluetooth. Prefere não publicar isso? Envie-o por e-mail para {0}, com o número do problema no assunto.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Para sair do modo download: desligue o cabo USB e depois prima o orifício de reset sem premir nenhuma tecla. O leitor fica desligado até manter premida a sua tecla de energia. Um leitor com chave deslizante de energia, em vez disso: deslize-a para desligado e depois para ligado.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Para sair do modo download: mantenha premida a sua tecla de energia (na maioria, a tecla central) 10 segundos ou mais, e o leitor reinicia no seu firmware. Ou desligue o cabo USB e prima o orifício de reset sem premir nenhuma tecla: o leitor fica desligado até manter premida a tecla de energia. Desligar só o cabo não termina o modo download.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Para sair do modo download: desligue o cabo USB. Em poucos segundos o leitor arranca o seu próprio firmware sozinho.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

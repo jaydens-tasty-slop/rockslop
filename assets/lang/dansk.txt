@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Vedhæft filen til en ny issue, med billeder af forsiden, bagsiden og alle kanter: ÅBN ISSUEN starter en.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Filen indeholder en kopi af afspillerens firmware og dens indstillinger, også dens Bluetooth-adresse. Vil du hellere ikke lægge det offentligt ud? Send den i stedet med e-mail til {0}, med sagens nummer i emnet.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Sådan forlader du downloadtilstand: frakobl USB, og tryk derefter på nulstillingshullet uden at holde nogen tast inde. Afspilleren forbliver slukket, indtil du holder dens tændtast inde. En afspiller med en tænd-skydekontakt i stedet: skub den til slukket og derefter til tændt.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Sådan forlader du downloadtilstand: hold tændtasten (på de fleste midtertasten) inde i 10 sekunder eller mere, så genstarter afspilleren i sin firmware. Eller frakobl USB, og tryk på nulstillingshullet uden at holde nogen tast inde: så forbliver den slukket, indtil du holder tændtasten inde. Frakobling alene afslutter ikke downloadtilstand.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Sådan forlader du downloadtilstand: frakobl USB. Inden for få sekunder starter afspilleren selv sin egen firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

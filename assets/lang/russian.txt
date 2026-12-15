@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Приложи этот файл к новому обращению, с фото лицевой стороны, задней и каждой грани: ОТКРЫТЬ ОБРАЩЕНИЕ создаёт его.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = В файле копия прошивки плеера и его настроек, включая его адрес Bluetooth. Не хотите публиковать это открыто? Отправьте его письмом на {0}, указав номер обращения в теме.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Чтобы выйти из режима загрузки: отключи USB, затем нажми в отверстие reset, не удерживая никаких кнопок. Плеер остаётся выключенным, пока ты не зажмёшь его кнопку питания. Если у плеера вместо этого ползунок питания: передвинь его в «выкл.», затем во «вкл.».
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Чтобы выйти из режима загрузки: подержи его кнопку питания (у большинства это центральная клавиша) 10 секунд или дольше, и плеер перезапустится в свою прошивку. Или отключи USB и нажми в отверстие reset, не удерживая никаких кнопок: тогда плеер остаётся выключенным, пока ты не зажмёшь кнопку питания. Само по себе отключение кабеля режим загрузки не завершает.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Чтобы выйти из режима загрузки: отключи USB. Через несколько секунд плеер сам запустит свою прошивку.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

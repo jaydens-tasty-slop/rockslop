@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Erantsi fitxategi hau issue berri bati, aurrealdearen, atzealdearen eta ertz guztien argazkiekin: IREKI ISSUE-A botoiak bat hasten du.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fitxategiak zure erreproduzigailuaren firmwarearen eta ezarpenen kopia bat dauka, Bluetooth helbidea barne. Ez duzu publikoki argitaratu nahi? Bidali {0} helbidera posta elektronikoz, gaian arazoaren zenbakiarekin.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Deskarga modutik irteteko: deskonektatu USBa, gero sakatu berrezartzeko zuloa inolako teklari eutsi gabe. Erreproduzitzailea itzalita geratzen da pizteko teklari eutsi arte. Horren ordez pizteko irristatze-etengailua duen erreproduzitzailea: irristatu itzalita, gero piztuta.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Deskarga modutik irteteko: eutsi pizteko teklari (gehienetan, erdiko tekla) 10 segundo edo gehiago, eta erreproduzitzailea bere firmwarean berrabiarazten da. Edo deskonektatu USBa eta sakatu berrezartzeko zuloa inolako teklari eutsi gabe: itzalita geratzen da pizteko teklari eutsi arte. Deskonektatzeak bakarrik ez du deskarga modua amaitzen.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Deskarga modutik irteteko: deskonektatu USBa. Segundo gutxiren buruan erreproduzitzaileak bere firmwarea abiarazten du berez.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

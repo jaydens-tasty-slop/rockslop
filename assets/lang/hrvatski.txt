@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Priložite ovu datoteku novoj prijavi, s fotografijama prednje strane, stražnje strane i svakog ruba: OTVORI PRIJAVU je pokreće.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Datoteka sadrži kopiju firmvera playera i njegovih postavki, uključujući njegovu Bluetooth adresu. Radije to ne biste objavili javno? Pošaljite je e-poštom na {0}, s brojem prijave u predmetu.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Za izlazak iz načina preuzimanja: odspoji USB, zatim pritisni rupicu za reset bez držanja ijedne tipke. Uređaj ostaje isključen dok ne zadržiš njegovu tipku za napajanje. Uređaj koji umjesto toga ima klizni prekidač napajanja: pomakni ga na isključeno, zatim na uključeno.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Za izlazak iz načina preuzimanja: drži njegovu tipku za napajanje (kod većine središnju tipku) 10 sekundi ili dulje i uređaj se ponovno pokreće u svoj firmware. Ili odspoji USB i pritisni rupicu za reset bez držanja ijedne tipke: uređaj tada ostaje isključen dok ne zadržiš tipku za napajanje. Samo odspajanje ne završava način preuzimanja.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Za izlazak iz načina preuzimanja: odspoji USB. Za nekoliko sekundi uređaj sam pokreće vlastiti firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

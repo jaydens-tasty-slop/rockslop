@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = 이 파일을 새 이슈에 앞면, 뒷면, 각 가장자리 사진과 함께 첨부하세요: 이슈 열기로 시작합니다.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = 이 파일에는 플레이어 펌웨어와 설정의 사본이 들어 있으며, 블루투스 주소도 포함됩니다. 공개하고 싶지 않다면 대신 {0} 으로 이메일을 보내 주세요. 제목에 이슈 번호를 적어 주세요.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= 다운로드 모드에서 나가려면: USB를 분리한 다음, 아무 키도 누르지 않은 채 리셋 구멍을 누르세요. 전원 키를 길게 누를 때까지 플레이어는 꺼진 채로 있어요. 대신 전원 슬라이드 스위치가 있는 플레이어라면: 스위치를 끔으로 밀었다가 다시 켬으로 미세요.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= 다운로드 모드에서 나가려면: 전원 키(대부분 가운데 키)를 10초 이상 누르세요. 그러면 플레이어가 자체 펌웨어로 다시 시작해요. 또는 USB를 분리하고 아무 키도 누르지 않은 채 리셋 구멍을 누르세요: 전원 키를 길게 누를 때까지 꺼진 채로 있어요. 분리만 해서는 다운로드 모드가 끝나지 않아요.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = 다운로드 모드에서 나가려면: USB를 분리하세요. 몇 초 안에 플레이어가 스스로 자체 펌웨어를 시작해요.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

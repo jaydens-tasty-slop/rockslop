@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = यह फ़ाइल नए इश्यू से जोड़ें, आगे, पीछे और हर किनारे की फ़ोटो के साथ: इश्यू खोलें से एक शुरू होता है।
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = इस फ़ाइल में आपके प्लेयर के फ़र्मवेयर और उसकी सेटिंग्स की कॉपी है, उसका ब्लूटूथ पता भी। इसे सार्वजनिक नहीं करना चाहते? इसकी जगह इसे {0} पर ईमेल करें, विषय में इश्यू का नंबर लिखें।
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= डाउनलोड मोड से बाहर निकलने के लिए: USB अनप्लग करें, फिर कोई भी बटन दबाए बिना रीसेट छेद दबाएँ। प्लेयर तब तक बंद रहता है जब तक आप उसका पावर बटन दबाकर न रखें। अगर प्लेयर में इसकी जगह पावर स्लाइड स्विच है: उसे बंद की ओर स्लाइड करें, फिर चालू की ओर।
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= डाउनलोड मोड से बाहर निकलने के लिए: उसका पावर बटन (ज़्यादातर में बीच की कुंजी) 10 सेकंड या उससे ज़्यादा दबाए रखें, और प्लेयर अपने फ़र्मवेयर में फिर से चालू हो जाता है। या USB अनप्लग करें और कोई भी बटन दबाए बिना रीसेट छेद दबाएँ: प्लेयर तब तक बंद रहता है जब तक आप पावर बटन दबाकर न रखें। सिर्फ़ अनप्लग करने से डाउनलोड मोड खत्म नहीं होता।
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = डाउनलोड मोड से बाहर निकलने के लिए: USB अनप्लग करें। कुछ ही सेकंड में प्लेयर अपने-आप अपना फ़र्मवेयर चालू कर लेता है।
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

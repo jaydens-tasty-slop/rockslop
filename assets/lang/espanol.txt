@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Adjunta este archivo a una nueva incidencia, con fotos del frente, la parte trasera y cada borde: ABRIR LA INCIDENCIA crea una.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = El archivo contiene una copia del firmware del reproductor y de sus ajustes, incluida su dirección Bluetooth. ¿Prefieres no publicarlo? Envíalo por correo a {0}, con el número de la incidencia en el asunto.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Para salir del modo descarga: desconecta el USB y luego pulsa el orificio de reinicio sin mantener ninguna tecla. El reproductor sigue apagado hasta que mantengas pulsada su tecla de encendido. Si en cambio tiene un interruptor deslizante de encendido: pásalo a apagado y luego a encendido.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Para salir del modo descarga: mantén pulsada su tecla de encendido (en la mayoría, la tecla central) 10 segundos o más, y el reproductor se reinicia en su firmware. O desconecta el USB y pulsa el orificio de reinicio sin mantener ninguna tecla: sigue apagado hasta que mantengas pulsada la tecla de encendido. Solo desconectarlo no pone fin al modo descarga.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Para salir del modo descarga: desconecta el USB. En pocos segundos el reproductor arranca su propio firmware por sí solo.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

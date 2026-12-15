@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Hengdu þessa skrá við nýja tilkynningu, með myndum af framhlið, bakhlið og hverjum kanti: OPNA TILKYNNINGU býr til eina.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Skráin geymir afrit af fastbúnaði spilarans og stillingum hans, þar á meðal Bluetooth-vistfangi hans. Viltu ekki birta það opinberlega? Sendu hana frekar í tölvupósti á {0}, með númeri málsins í efnislínunni.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Til að fara úr niðurhalsham: taktu USB úr sambandi, ýttu svo á endurræsingargatið án þess að halda neinum hnapp inni. Spilarinn helst slökktur þar til þú heldur aflhnappnum hans inni. Spilari með rennirofa fyrir afl í staðinn: renndu honum á slökkt, svo á kveikt.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Til að fara úr niðurhalsham: haltu aflhnappnum (á flestum miðjutakkanum) inni í 10 sekúndur eða lengur, og spilarinn endurræsist í sitt firmware. Eða taktu USB úr sambandi og ýttu á endurræsingargatið án þess að halda neinum hnapp inni: þá helst hann slökktur þar til þú heldur aflhnappnum inni. Að taka hann úr sambandi dugar ekki eitt og sér.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Til að fara úr niðurhalsham: taktu USB úr sambandi. Innan fárra sekúndna ræsir spilarinn sitt eigið firmware sjálfur.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

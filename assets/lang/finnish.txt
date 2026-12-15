@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Liitä tämä tiedosto uuteen issueen sekä kuvat edestä, takaa ja joka reunasta: AVAA ISSUE aloittaa sen.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Tiedosto sisältää kopion soittimen laiteohjelmistosta ja asetuksista, myös sen Bluetooth-osoitteen. Etkö halua julkaista sitä? Lähetä se sähköpostilla osoitteeseen {0}, aiheeseen ilmoituksen numero.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Poistu lataustilasta näin: irrota USB ja paina sitten reset-reikää pitämättä mitään näppäintä painettuna. Soitin pysyy sammuksissa, kunnes pidät sen virtanäppäintä painettuna. Jos soittimessa on sen sijaan virran liukukytkin: liu'uta se pois päältä ja sitten päälle.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Poistu lataustilasta näin: pidä sen virtanäppäintä (useimmissa keskipainiketta) painettuna vähintään 10 sekuntia, niin soitin käynnistyy uudelleen omaan firmwareensa. Tai irrota USB ja paina reset-reikää pitämättä mitään näppäintä painettuna: soitin pysyy silloin sammuksissa, kunnes pidät virtanäppäintä painettuna. Pelkkä irrottaminen ei lopeta lataustilaa.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Poistu lataustilasta näin: irrota USB. Muutamassa sekunnissa soitin käynnistää oman firmwarensa itsestään.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

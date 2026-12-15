@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Anexa este ficheiro a unha nova incidencia, con fotos do frontal, a parte traseira e todos os bordos: ABRIR A INCIDENCIA crea unha.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = O ficheiro contén unha copia do firmware do reprodutor e da súa configuración, incluído o seu enderezo Bluetooth. Prefires non publicalo? Envíao por correo a {0}, co número da incidencia no asunto.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Para saír do modo descarga: desconecta o USB e despois preme o burato de reset sen manter ningunha tecla. O reprodutor queda apagado ata que manteñas premida a súa tecla de acender. Se no seu lugar ten un interruptor corredizo de acender: ponno en apagado e despois en acendido.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Para saír do modo descarga: mantén premida a súa tecla de acender (na maioría, a tecla central) 10 segundos ou máis, e o reprodutor reiníciase no seu firmware. Ou desconecta o USB e preme o burato de reset sen manter ningunha tecla: queda apagado ata que manteñas premida a tecla de acender. Só desconectalo non remata o modo descarga.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Para saír do modo descarga: desconecta o USB. En poucos segundos o reprodutor arranca o seu propio firmware el só.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

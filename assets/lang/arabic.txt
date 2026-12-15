@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = أرفق هذا الملف ببلاغ جديد، مع صور للواجهة والخلف وكل حافة: يبدأ زر افتح البلاغ بلاغًا.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = يحتوي الملف على نسخة من برنامج مشغّلك الثابت وإعداداته، ومنها عنوان البلوتوث الخاص به. لا تريد نشر ذلك علناً؟ أرسله بالبريد إلى {0} بدلاً من ذلك، مع رقم البلاغ في الموضوع.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= للخروج من وضع التنزيل: افصل USB، ثم اضغط ثقب إعادة الضبط دون الضغط على أي مفتاح. يبقى المشغل مطفأً حتى تضغط مطولًا على مفتاح التشغيل. أما المشغل ذو مفتاح التشغيل المنزلق بدلًا من ذلك: حرّكه إلى الإيقاف، ثم إلى التشغيل.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= للخروج من وضع التنزيل: اضغط مطولًا على مفتاح التشغيل (وهو في أغلبها مفتاح الوسط) 10 ثوانٍ أو أكثر، فيعيد المشغل التشغيل إلى برنامجه الخاص. أو افصل USB واضغط ثقب إعادة الضبط دون الضغط على أي مفتاح: يبقى المشغل مطفأً حتى تضغط مطولًا على مفتاح التشغيل. الفصل وحده لا يُنهي وضع التنزيل.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = للخروج من وضع التنزيل: افصل USB. خلال بضع ثوانٍ يبدأ المشغل برنامجه الخاص من تلقاء نفسه.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = I-attach ang file na ito sa bagong issue, kasama ang mga larawan ng harap, likod at bawat gilid: sinisimulan ito ng BUKSAN ANG ISSUE.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Ang file ay may kopya ng firmware ng iyong player at ng mga setting nito, kasama ang Bluetooth address nito. Ayaw mo itong i-post sa publiko? I-email na lang ito sa {0}, kasama ang numero ng issue sa subject.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Para umalis sa download mode: i-unplug ang USB, tapos pindutin ang reset pinhole nang walang hinahawakang key. Mananatiling patay ang player hangga't hindi mo hinahawakan ang power key nito. Kung power slide switch naman ang mayroon ang player: i-slide ito sa off, tapos sa on.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Para umalis sa download mode: hawakan ang power key nito (sa karamihan, ang gitnang key) nang 10 segundo o higit pa, at magre-restart ang player papasok sa firmware nito. O i-unplug ang USB at pindutin ang reset pinhole nang walang hinahawakang key: mananatili itong patay hangga't hindi mo hinahawakan ang power key. Hindi natatapos ang download mode sa pag-unplug lang.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Para umalis sa download mode: i-unplug ang USB. Sa loob ng ilang segundo, kusang sisimulan ng player ang sarili nitong firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

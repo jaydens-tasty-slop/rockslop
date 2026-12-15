@@ -180,8 +180,9 @@ player doesn't switch itself off, so don't leave it like that:
 
 | player | how |
 |---|---|
-| YP3, YP3-T28M | unplug USB, then press the reset pinhole without holding any key: it stays off. Hold the centre key (T28M: **Power**) to switch it on. Plugged in, a reset can land it back in download mode. |
-| YP3-S, YP3-A | slide the switch off, unplug USB, then slide it on. |
+| YP3 | hold the centre key 10 seconds or more: it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the centre key. (Plugged in, a reset can land it back in download mode: unplug first.) Unplugging alone doesn't end download mode. |
+| YP3-S, YP3-A | hold the centre key 10 seconds or more: it restarts into its firmware. Or slide the switch off, unplug USB, then slide it on. Unplugging alone doesn't end download mode. |
+| YP3-T28M | unplug USB, then press the reset pinhole without holding any key: it stays off. Hold **Power** to switch it on. |
 | YP4, M7, D30 | unplug USB: its download mode ends, and within a few seconds it starts its firmware by itself. |
 | TS17, TS28 | unplug USB, then press the reset pinhole, or hold the power key about 10 seconds: it restarts into its firmware. |
 

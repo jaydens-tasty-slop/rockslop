@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Додай цей файл до нового звернення з фото спереду, ззаду й усіх країв: ВІДКРИТИ ЗВЕРНЕННЯ створює його.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Файл містить копію прошивки плеєра та його налаштувань, зокрема його адресу Bluetooth. Не хочете публікувати це відкрито? Надішліть його листом на {0}, вказавши номер звернення в темі.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Щоб вийти з режиму завантаження: відключи USB, потім натисни в отвір скидання, не тримаючи жодної кнопки. Плеєр лишається вимкненим, доки ти не затиснеш його кнопку живлення. Якщо в плеєра натомість повзунковий перемикач живлення: пересунь його в «вимк.», потім у «увімк.».
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Щоб вийти з режиму завантаження: потримай його кнопку живлення (у більшості це центральна клавіша) 10 секунд чи довше, і плеєр перезапуститься у свою прошивку. Або відключи USB і натисни в отвір скидання, не тримаючи жодної кнопки: тоді плеєр лишається вимкненим, доки ти не затиснеш кнопку живлення. Саме лише відключення кабелю режим завантаження не завершує.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Щоб вийти з режиму завантаження: відключи USB. За кілька секунд плеєр сам запустить свою прошивку.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

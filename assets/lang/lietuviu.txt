@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Pridėk šį failą prie naujo pranešimo su priekio, galo ir visų kraštų nuotraukomis: ATIDARYTI PRANEŠIMĄ pradeda naują.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Faile yra grotuvo programinės aparatinės įrangos ir jo nustatymų kopija, įskaitant jo Bluetooth adresą. Nenorite to skelbti viešai? Išsiųskite jį el. paštu adresu {0}, temoje nurodę pranešimo numerį.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Kaip išeiti iš atsisiuntimo režimo: atjunk USB, tada paspausk atstatymo skylutę nelaikydamas jokio klavišo. Grotuvas lieka išjungtas, kol palaikysi jo maitinimo klavišą. Grotuvas, kuris vietoj to turi maitinimo slankųjį jungiklį: perstumk jį į išjungta, tada į įjungta.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Kaip išeiti iš atsisiuntimo režimo: palaikyk jo maitinimo klavišą (daugumoje centrinį mygtuką) 10 sekundžių ar ilgiau, ir grotuvas pasileis iš naujo į savo firmware. Arba atjunk USB ir paspausk atstatymo skylutę nelaikydamas jokio klavišo: tada jis lieka išjungtas, kol palaikysi maitinimo klavišą. Vien atjungus atsisiuntimo režimas nesibaigia.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Kaip išeiti iš atsisiuntimo režimo: atjunk USB. Per kelias sekundes grotuvas pats paleidžia savo firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

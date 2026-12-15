@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = แนบไฟล์นี้กับ issue ใหม่ พร้อมรูปด้านหน้า ด้านหลัง และทุกขอบ: เปิด ISSUE จะเริ่มอันใหม่
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = ไฟล์นี้มีสำเนาเฟิร์มแวร์ของเครื่องเล่นและการตั้งค่า รวมถึงที่อยู่บลูทูธของมัน ไม่อยากโพสต์สาธารณะ? ส่งอีเมลไปที่ {0} แทน โดยใส่หมายเลขปัญหาในหัวเรื่อง
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= วิธีออกจากโหมดดาวน์โหลด: ถอดสาย USB แล้วกดรูรีเซ็ตโดยไม่กดปุ่มใดค้างไว้ เครื่องจะปิดอยู่จนกว่าคุณจะกดปุ่มเปิดเครื่องค้างไว้ ถ้าเครื่องมีสวิตช์เลื่อนเปิดเครื่องแทน: เลื่อนไปที่ปิด แล้วเลื่อนไปที่เปิด
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= วิธีออกจากโหมดดาวน์โหลด: กดปุ่มเปิดเครื่อง (ส่วนใหญ่คือปุ่มกลาง) ค้างไว้ 10 วินาทีขึ้นไป แล้วเครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง หรือถอดสาย USB แล้วกดรูรีเซ็ตโดยไม่กดปุ่มใดค้างไว้: เครื่องจะปิดอยู่จนกว่าคุณจะกดปุ่มเปิดเครื่องค้างไว้ การถอดสายอย่างเดียวไม่ได้ทำให้ออกจากโหมดดาวน์โหลด
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = วิธีออกจากโหมดดาวน์โหลด: ถอดสาย USB ภายในไม่กี่วินาที เครื่องจะเริ่มทำงานด้วยเฟิร์มแวร์ของตัวเองโดยอัตโนมัติ
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

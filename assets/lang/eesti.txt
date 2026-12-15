@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Lisa see fail uuele issue'le koos fotodega esi- ja tagaküljest ning igast servast: AVA ISSUE loob selle.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Fail sisaldab koopiat mängija püsivarast ja seadetest, sealhulgas selle Bluetoothi aadressi. Ei taha seda avalikult postitada? Saada see hoopis e-postiga aadressile {0}, teema reale probleemi number.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Laadimisrežiimist väljumiseks: ühenda USB lahti, siis vajuta lähtestusauku ilma ühtegi nuppu hoidmata. Mängija jääb välja lülitatuks, kuni hoiad selle toitenuppu all. Mängija, millel on hoopis toite liuglüliti: lükka see välja, siis sisse.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Laadimisrežiimist väljumiseks: hoia selle toitenuppu (enamikul keskmist nuppu) all 10 sekundit või kauem ja mängija taaskäivitub oma firmware'i. Või ühenda USB lahti ja vajuta lähtestusauku ilma ühtegi nuppu hoidmata: siis jääb mängija välja lülitatuks, kuni hoiad toitenuppu all. Ainult lahti ühendamine laadimisrežiimi ei lõpeta.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Laadimisrežiimist väljumiseks: ühenda USB lahti. Mõne sekundi jooksul käivitab mängija ise oma firmware'i.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Djondoz ci fitchî a on novea rapoirt, avou des fotos do dvant, do padrî et di tos les bwérds: DROVI L' RAPOIRT end enonde on.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Li fitchî a ene copeye do firmware di vosse djouweu et di ses apontiaedjes, avou s' adresse Bluetooth. Vos n' voloz nén l' mete al vuwe di tertos? Evoyîz-l' pa emile a {0}, avou l' limero do raport dins l' sudjet.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB, puis clitchîz l' trô di rimete a zero sins tini nou bout. L' aparey dimeure distindou disqu' a tant ki vos tinoz si bout d' alumaedje. On aparey avou ene clé a rôler po l' alumaedje al plaece: poussez-l so distindu, puis so alumé.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Po cwiter l' mode tcherdjaedje: tinez s' bout d' alumaedje (so l' pupårt, li boton do mitan) 10 segondes ou pus, et l' aparey rienonde so s' firmware. Ou bén distchôkîz l' USB et clitchîz l' trô di rimete a zero sins tini nou bout: l' aparey dimeure distindou disqu' a tant ki vos tinoz l' bout d' alumaedje. Distchôkî tot seu ni fwait nén cwiter l' mode tcherdjaedje.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Po cwiter l' mode tcherdjaedje: distchôkîz l' USB. E sacwantès segondes, l' aparey enonde si prôpe firmware tot seu.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

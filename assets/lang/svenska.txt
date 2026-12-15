@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Bifoga filen till ett nytt ärende, med bilder på fram, baksida och alla kanter: ÖPPNA ÄRENDET startar ett.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Filen innehåller en kopia av spelarens firmware och dess inställningar, även dess Bluetooth-adress. Vill du hellre inte lägga ut det offentligt? Mejla den till {0} i stället, med ärendets nummer i ämnesraden.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Så lämnar du nedladdningsläget: koppla ur USB och tryck sedan i återställningshålet utan att hålla in någon knapp. Spelaren förblir avstängd tills du håller in dess strömknapp. En spelare med skjutbrytare för ström i stället: skjut den till av, sedan till på.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Så lämnar du nedladdningsläget: håll in dess strömknapp (på de flesta mittknappen) i 10 sekunder eller mer, så startar spelaren om i sin firmware. Eller koppla ur USB och tryck i återställningshålet utan att hålla in någon knapp: då förblir den avstängd tills du håller in strömknappen. Att bara koppla ur avslutar inte nedladdningsläget.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Så lämnar du nedladdningsläget: koppla ur USB. Inom några sekunder startar spelaren sin egen firmware av sig själv.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

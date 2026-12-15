@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Pievieno šo failu jaunam pieteikumam ar fotogrāfijām no priekšas, aizmugures un katras malas: ATVĒRT PIETEIKUMU to sāk.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Failā ir atskaņotāja programmaparatūras un iestatījumu kopija, arī tā Bluetooth adrese. Negribat to publicēt? Nosūtiet to pa e-pastu uz {0}, tēmā norādot problēmas numuru.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Lai izietu no lejupielādes režīma: atvieno USB, tad nospied atiestatīšanas caurumiņu, neturot nevienu taustiņu. Atskaņotājs paliek izslēgts, līdz tu paturi nospiestu tā barošanas taustiņu. Atskaņotājs, kam tā vietā ir barošanas bīdslēdzis: pārbīdi to uz izslēgts, tad uz ieslēgts.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Lai izietu no lejupielādes režīma: turi tā barošanas taustiņu (vairumam centra taustiņu) 10 sekundes vai ilgāk, un atskaņotājs pārstartējas savā firmware. Vai atvieno USB un nospied atiestatīšanas caurumiņu, neturot nevienu taustiņu: tad tas paliek izslēgts, līdz tu paturi nospiestu barošanas taustiņu. Ar atvienošanu vien lejupielādes režīms nebeidzas.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Lai izietu no lejupielādes režīma: atvieno USB. Dažu sekunžu laikā atskaņotājs pats palaiž savu firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

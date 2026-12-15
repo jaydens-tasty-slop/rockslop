@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = 把这个文件附到新 issue，并附上正面、背面和每个边缘的照片：点“打开 ISSUE”即可新建。
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = 该文件包含播放器固件及其设置的副本，其中有它的蓝牙地址。不想公开发布？请改为发送邮件到 {0}，并在主题中注明问题编号。
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= 退出下载模式：拔下 USB，然后在不按任何键的情况下按一下复位小孔。播放器会保持关机，直到您按住它的电源键。如果播放器用的是电源滑动开关：把它拨到关，再拨到开。
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= 退出下载模式：按住电源键（大多数机型是中心键）10 秒以上，播放器会重启进入自己的固件。或者拔下 USB，在不按任何键的情况下按一下复位小孔：之后它会保持关机，直到您按住电源键。仅拔下 USB 不会结束下载模式。
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = 退出下载模式：拔下 USB。几秒钟内播放器会自行启动自己的固件。
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = Joignez ce fichier à un nouveau ticket, avec des photos de la face, du dos et de chaque tranche : OUVRIR LE TICKET en crée un.
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = Le fichier contient une copie du micrologiciel du lecteur et de ses réglages, dont son adresse Bluetooth. Vous préférez ne pas le publier ? Envoyez-le plutôt par e-mail à {0}, avec le numéro du ticket dans l'objet.
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= Pour quitter le mode téléchargement : débranchez l'USB, puis appuyez dans le trou de reset sans maintenir aucune touche. Le lecteur reste éteint jusqu'à ce que vous mainteniez sa touche marche. Un lecteur avec un interrupteur coulissant d'alimentation à la place : mettez-le sur arrêt, puis sur marche.
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= Pour quitter le mode téléchargement : maintenez sa touche marche (sur la plupart, la touche centrale) 10 secondes ou plus, et le lecteur redémarre sur son firmware. Ou débranchez l'USB et appuyez dans le trou de reset sans maintenir aucune touche : il reste alors éteint jusqu'à ce que vous mainteniez la touche marche. Le simple débranchement ne met pas fin au mode téléchargement.
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = Pour quitter le mode téléchargement : débranchez l'USB. En quelques secondes, le lecteur démarre son propre firmware tout seul.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.

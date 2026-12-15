@@ -853,8 +853,8 @@ Attach this file to a new issue, with photos of the front, the back and every ed
 = このファイルを新しい issue に、前面・背面・各側面の写真と一緒に添付してください：ISSUE を開くで作成できます。
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 = このファイルにはプレーヤーのファームウェアと設定のコピーが含まれ、Bluetooth アドレスも入っています。公開したくない場合は、代わりに {0} へメールで送ってください。件名に Issue の番号を入れてください。
-To leave download mode: unplug USB, then press the reset pinhole without holding any key. The player stays off until you hold its power key. A player with a power slide switch instead: slide it off, then on.
-= ダウンロード モードを終了するには：USB を抜き、どのキーも押さずにリセット穴を押してください。電源キーを長押しするまで、プレーヤーは電源が切れたままです。代わりに電源スライドスイッチがあるプレーヤーは：スイッチをオフにしてから、オンにしてください。
+To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
+= ダウンロード モードを終了するには：電源キー（ほとんどの機種では中央キー）を 10 秒以上長押ししてください。プレーヤーは自分のファームウェアで再起動します。または、USB を抜いて、どのキーも押さずにリセット穴を押してください：電源キーを長押しするまで、電源が切れたままになります。USB を抜くだけでは終了しません。
 To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
 = ダウンロード モードを終了するには：USB を抜いてください。数秒以内にプレーヤーが自動的に自分のファームウェアを起動します。
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
