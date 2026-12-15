@@ -168,6 +168,10 @@ async fn run(args: Vec<String>) {
         let (x, y) = s.split_once(',')?;
         Some(vec2(x.parse().ok()?, y.parse().ok()?))
     });
+    // every check a warning (the CLI's too): see device::NO_BRAKES_FLAG
+    if has(rockslop::device::NO_BRAKES_FLAG) {
+        rockslop::device::set_no_brakes(true);
+    }
     let opts = Opts {
         demo,
         auto: has("--auto"),

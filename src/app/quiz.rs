@@ -949,6 +949,8 @@ impl App {
                 }
                 // its flash is the player's own: the owner may rather not
                 // post it
+                let family = self.hunt_family().and_then(|k| Board::ALL.into_iter().find(|b| b.kind() == k));
+                let bottom = fb.y - if family.is_some() { 60.0 } else { 10.0 };
                 if r.firmware {
                     y += 8.0;
                     let private = tf(
@@ -956,11 +958,20 @@ impl App {
                         &[&triage::KIT_EMAIL],
                     );
                     for l in ui::wrap(&self.g, Face::Mono, &private, 12.0, tw).iter().take(5) {
-                        if y > fb.y - 10.0 {
+                        if y > bottom {
                             break;
                         }
                         text::draw(&self.g, Face::Mono, l, vec2(x, y), 12.0, pal::alpha(pal::scale(pal::ICE, 0.75), ap), Align::Left);
                         y += 16.0;
+                    }
+                }
+                // a chip rockslop installs on: its family's flow, where the
+                // warning and the second question still come (above the
+                // issue, which comes first)
+                if let Some(b) = family {
+                    let aw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 40.0).min(fb.w);
+                    if ui::button(&mut self.ui, &self.g, Rect::new(fb.x + fb.w - aw, fb.y - 52.0, aw, 40.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
+                        act = Some(Some(b));
                     }
                 }
                 if ui::button(&mut self.ui, &self.g, fb, &format!("{} \u{2197}", tr("OPEN THE ISSUE")), Tone::Primary, ba, true) {

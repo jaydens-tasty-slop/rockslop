@@ -425,7 +425,7 @@ impl Sim {
             ev.send(Event::Board(id.clone()));
             if !id.known() {
                 if !any_board {
-                    return Err(board::unknown(&id));
+                    ev.past(board::unknown(&id))?;
                 }
                 ev.warn(format!("{}: flashing anyway, as asked", id.label()));
             }

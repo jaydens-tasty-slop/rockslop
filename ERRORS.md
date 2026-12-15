@@ -3,6 +3,8 @@
 Every error starts with a number (`E270: battery too low ...`). The number does not change between languages or versions.
 1xx package, 2xx USB link, download mode, identity checks, battery, 3xx flash write and checksum, 4xx backup and restore, 5xx SD card, 6xx firmware download, 8xx command-line prompts, 9xx bugs. "CLI" marks errors only `rockslop-cli` gives.
 
+`--all-gas-no-brakes-brick-my-player` (GUI and CLI) turns the checks marked "no brakes" into warnings: rockslop says what it went past and goes on, which may brick the player. Never past another chip or family (E150, E260, E261, E262, E267), writes outside the firmware window (E153), two players at once (E219, E505), or the flash itself failing.
+
 To report one, press **REPORT A BUG** (on every screen, and on the error screen): it opens a new issue on [GitHub](https://github.com/jaydens-tasty-slop/rockbox/issues) filled in with the error and the end of the log, and puts the whole report on the clipboard too (**COPY REPORT** does only that). The log is `rockslop.log` in the data directory, beside `backups/` (see the README); `rockslop-cli` prints its path when a command fails.
 
 | Code | Meaning | What to do |
@@ -38,9 +40,9 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E153 | The package would write outside the safe window: over the bootloader, the TS17 rescue stub or the player's own settings. Refused; nothing was written. | Do not use this package. |
 | E154 | TS17: the package's image is an ELF file, not the `objcopy -O binary` image. | Build it again with mkpkg.py. |
 | E155 | TS17: the rescue stub would refuse to start this image: its stack pointer or reset vector is out of range. Refused; nothing was written. | Do not use this package. |
-| E156 | The package does not list this player's model (`boards=` in its MANIFEST, or its `target`). A YP3 package from before the YP3-S and YP3-A, or a TS17 package on a TS28, say. Refused after the backup; nothing was written. | Get a release that lists the model. |
+| E156 | The package does not list this player's model (`boards=` in its MANIFEST, or its `target`). A YP3 package from before the YP3-S and YP3-A, or a TS17 package on a TS28, say. Refused after the backup; nothing was written. | Get a release that lists the model. No brakes: a warning. |
 | E157 | TS17: the package has no Rockbox image for `0x15000`. | Build it again with mkpkg.py. |
-| E158 | rockslop doesn't know this player: it answers like a YP3 or a TS17, but neither its stock firmware nor its device record or model text is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. |
+| E158 | rockslop doesn't know this player: it answers like a YP3 or a TS17, but neither its stock firmware nor its device record or model text is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. No brakes: a warning. |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
 | E205 | Another tool has the player open. | Close the other tool. |
@@ -75,20 +77,22 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E260 | YP3: the USB device is not a SmartLink boot ROM. Nothing was written. | Check it is a YP3 in download mode. |
 | E261 | TS17: wrong chip ID. Nothing was written. | Check it is a TS17. |
 | E262 | Wrong CPU ID. Nothing was written. | Check it is the player you picked. |
-| E263 | YP3: unknown flash chip. Nothing was written. | Unsupported hardware. Report it. |
-| E264 | TS17: no partition table in flash. Nothing was written. | Unexpected flash layout. Report it. |
-| E265 | TS17: the partition table does not put the firmware partition (`fw0_sys`) where the flasher writes. Nothing was written. | Unexpected flash layout. Report it. |
+| E263 | YP3: unknown flash chip. Nothing was written. | Unsupported hardware. Report it. No brakes: a warning (the payload still checks every sector it writes). |
+| E264 | TS17: no partition table in flash. Nothing was written. | Unexpected flash layout. Report it. No brakes: a warning. |
+| E265 | TS17: the partition table does not put the firmware partition (`fw0_sys`) where the flasher writes. Nothing was written. | Unexpected flash layout. Report it. No brakes: a warning. |
 | E266 | (Older rockslop.) TS17: the flash's model name was not a TS17's. rockslop now knows the TS28, and gives other models E158. | Update rockslop. |
 | E267 | A YP4, M7 or D30 (SL6806) was picked as a YP3: it has the YP3's USB id. Nothing was written. | Pick the YP4 family. |
 | E268 | YP4 family: no boot header and partition table rockslop knows. Nothing was written. | Unexpected flash layout. Report it. |
 | E269 | The flash's partition table is not one rockslop knows, so it can't tell where Rockbox goes. Nothing was written. | Report it. |
-| E270 | Battery too low to flash. | Charge it, then retry. |
+| E270 | Battery too low to flash. | Charge it, then retry. No brakes: a warning. |
 | E280 | SL6806: the player in download mode is not an SL6806 (its USB serial says otherwise). Nothing was sent. | Check it is a YP4, M7 or D30 in download mode. |
 | E281 | SL6806: rockslop refused to write outside the player's Rockbox area (from its FIRM partition up to PSMP, its settings). An internal check: nothing was written there. | Report it. |
 | E282 | SL6806: a sector did not verify after writing. | Connect it again holding M and flash again: the download mode is in the chip's ROM, so the player always comes back. |
 | E283 | YP4 family: the player is not in download mode (or it closed before rockslop asked). | Switch it off, then hold M while connecting USB, and keep holding until it links. |
 | E284 | YP4 family: download mode did not come back within 5 minutes after rockslop asked for it. Nothing was written. | Switch it off, hold M while connecting USB, then RETRY. |
-| E301 | The player's bootloader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match. |
+| E301 | The player's boot loader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match (TRIAGE IT). No brakes: a warning. |
+| E302 | FLASH ANYWAY on a player whose partition table differs from the package's (E303), but the package would write past the player's own firmware partition (FIRM, as its table gives it), or rockslop can't read where that ends. Nothing was written. | Report it (TRIAGE IT). No brakes: a warning. |
+| E303 | The player's boot loader is a known one, but its partition table is not the one the package was built for: a model or stock version rockslop hasn't seen. It may well work. Nothing was written. | TRIAGE IT, so it can be supported. To flash it anyway: FLASH ANYWAY (or `--any-board`), which goes ahead only if every write lies inside the player's own firmware partition (else E302). The backup comes first. |
 | E310 | YP3: a write to a protected sector was refused. | Should not happen. Report it. |
 | E311 | TS17: a write to a protected sector was refused. | Should not happen. Report it. |
 | E315 | YP3: writing a sector failed (status follows). | Retry. Download mode still works and the backup is on disk. |
@@ -115,9 +119,9 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E424 | The image has no partition table where this player keeps one: it is not a flash backup of this player. | Use a backup of this player. |
 | E425 | The firmware part of the image is blank. | Use another backup. |
 | E426 | The image on the player's card has Rockbox in it, so it was not taken as the stock backup. | Pick the stock backup yourself. |
-| E427 | The image is not this player's, and this computer has no backup that is. A restore writes back only an image with the player's own boot loader and partition table (the same model, and the stock version it came with), and of those only stock firmware, or this unit's own backup. Another model's image (a YP3-S's for a YP3-A), another stock version, or another unit's backup with Rockbox in it is refused. Nothing was written. | Use this player's own backup: rockslop takes one before the first install, and the card of a player that ran Rockbox keeps a copy in `.rockbox/`. If you really mean to write that image, `rockslop-cli flash PLAYER IMAGE --effing-send-it` does, after a backup. |
+| E427 | The image is not this player's, and this computer has no backup that is. A restore writes back only an image with the player's own boot loader and partition table (the same model, and the stock version it came with), and of those only stock firmware, or this unit's own backup. Another model's image (a YP3-S's for a YP3-A), another stock version, or another unit's backup with Rockbox in it is refused. Nothing was written. | Use this player's own backup: rockslop takes one before the first install, and the card of a player that ran Rockbox keeps a copy in `.rockbox/`. If you really mean to write that image, `rockslop-cli flash PLAYER IMAGE --effing-send-it` does, after a backup. No brakes: as `--effing-send-it`. |
 | E428 | YP4 family: the image has no partition table rockslop knows. Nothing was written. | Use a backup of this player. |
-| E429 | YP4 family: the image's partition table differs from the player's: it is another model's backup. Nothing was written. | Use a backup of this player. |
+| E429 | YP4 family: the image's partition table differs from the player's: it is another model's backup. Nothing was written. | Use a backup of this player. No brakes: as `--effing-send-it`. |
 | E430 | The triage archive could not be saved: the disk is full, or the backups folder isn't writable. Nothing was written to the player. | Free some space, or check the folder's permissions (README, *Backups*). |
 | E431 | `--effing-send-it`: the player's own flash has no partition table rockslop knows, so there is no window to write into. Nothing was written. | Restore a backup of this player the normal way, or report it (triage). |
 | E501 | Waiting for the card was cancelled. | Flash again. |
@@ -126,7 +130,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Put a card in the player and press RESET. Then SYNC THE CARD (`rockslop-cli sync`). |
 | E505 | The firmware is in, but more than one player running Rockbox stayed plugged in through the card step (ten minutes), and nothing tells which card is this one's. Nothing was written to any card. | Unplug the others, then SYNC THE CARD (`rockslop-cli sync`). |
 | E510 | Not enough free space on the card. | Free some space. Flash again. |
-| E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. |
+| E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. No brakes: a warning. |
 | E512 | The wait for a card in a card reader was cancelled. | Nothing to do. |
 | E513 | The card in the card reader went away before the copy began. Nothing was written to it. | Put it back, then try again. |
 | E514 | No card turned up in a card reader within 15 minutes. | Put the player's card in a card reader, then try again. |

@@ -3242,6 +3242,13 @@ impl App {
             draw_circle(37.0 + fw + 12.0, 62.5, 2.5, pal::alpha(pal::AMBER, a * blink));
             text::draw_spaced(g, Face::Mono, "DEMO", vec2(37.0 + fw + 20.0, 66.0), 10.0, pal::alpha(pal::AMBER, a), Align::Left, 2.0);
         }
+        if rockslop::device::no_brakes() {
+            // --all-gas-no-brakes-brick-my-player: on every screen, in red
+            let x = 37.0 + fw + if self.opts.demo { 70.0 } else { 12.0 };
+            let blink = if (t * 3.0) as i32 % 2 == 0 { 1.0 } else { 0.5 };
+            draw_circle(x, 62.5, 2.5, pal::alpha(pal::RED, a * blink));
+            text::draw_spaced(g, Face::Mono, "NO BRAKES", vec2(x + 8.0, 66.0), 10.0, pal::alpha(pal::RED, a), Align::Left, 2.0);
+        }
         // steps
         let steps = [("01", tr("TARGET")), ("02", tr("LINK")), ("03", tr("PAYLOAD")), ("04", tr("EXECUTE"))];
         let cur = match self.screen {
@@ -4179,7 +4186,8 @@ impl App {
                         // package for it? An unknown one may go ahead, warned
                         let fit = self.board.as_ref().map(|id| (board_label(id), self.board_fit(p)));
                         flash_ok = !matches!(fit, Some((_, Err(_))));
-                        unknown_board = matches!(fit, Some((_, Err(None))));
+                        // with no brakes, another model's package too
+                        unknown_board = matches!(fit, Some((_, Err(None)))) || (rockslop::device::no_brakes() && !flash_ok);
                         let model = match &fit {
                             None => (tr("TARGET"), p.target.clone(), Some(true)),
                             Some((l, Ok(()))) => (tr("MODEL"), l.clone(), Some(true)),
@@ -5306,7 +5314,8 @@ impl App {
         let card_only = !self.job.restoring && self.pkg.is_some() && matches!(self.job.phase, Some(Phase::Sync | Phase::Eject));
         // a player rockslop doesn't know: nothing was written, it is still
         // in download mode, and the user may go ahead
-        let unknown = !self.job.restoring && self.pkg.is_some() && e.starts_with("E158");
+        // or one with a known boot loader and another table (E303)
+        let unknown = !self.job.restoring && self.pkg.is_some() && (e.starts_with("E158") || e.starts_with("E303"));
         let mut by = r.y + r.h + 30.0;
         if unknown {
             // triage first; flashing it anyway is asked again

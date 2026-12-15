@@ -46,7 +46,12 @@
 //! doesn't), --effing-send-it (`flash PLAYER IMAGE`: write a whole-flash
 //! image whatever it is, after a backup and only into the player's own
 //! window; on a package, --any-board), --any-board (flash a player rockslop doesn't know: one that
-//! looks like a supported model but whose stock firmware it hasn't seen).
+//! looks like a supported model but whose stock firmware it hasn't seen;
+//! or with a known boot loader and another partition table, while the
+//! package writes only inside its firmware partition),
+//! --all-gas-no-brakes-brick-my-player (every check a warning, but for
+//! another chip or family, the write window, two players at once, and the
+//! flash failing; implies --effing-send-it).
 //!
 //! Players of one family can be different models (the YP3, YP3-S and
 //! YP3-A share one download mode): the probe names the model, and a
@@ -99,7 +104,8 @@ fn usage() -> ExitCode {
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
          restore PLAYER [IMAGE] | backups [PLAYER] | card | quiz | triage\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --version\n\
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --version\n         \
+                  --all-gas-no-brakes-brick-my-player\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
         rockslop::ISSUES
@@ -157,6 +163,14 @@ fn main() -> ExitCode {
             }
             "--effing-send-it" => {
                 (o.send_it, o.any_board, o.yes) = (true, true, true);
+                args.remove(i);
+            }
+            rockslop::device::NO_BRAKES_FLAG => {
+                (o.send_it, o.any_board, o.yes) = (true, true, true);
+                rockslop::device::set_no_brakes(true);
+                eprintln!("\x07!!! NO BRAKES: rockslop's checks are warnings now; it goes on past them, and that may");
+                eprintln!("!!! brick the player. Still stopped: another chip or family, writes outside the firmware");
+                eprintln!("!!! window, two players at once, and the flash failing. The backup still comes first.");
                 args.remove(i);
             }
             "--vanilla" | "--enhanced" => {
@@ -798,7 +812,7 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
     }
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model });
     run(&mut h, true, Some(path)).map_err(|e| {
-        if e.starts_with("E158") {
+        if e.starts_with("E158") || e.starts_with("E303") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
         } else {
             e

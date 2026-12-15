@@ -17,6 +17,7 @@ pub mod usb;
 pub mod yp3;
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicBool;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::time::Duration;
 
@@ -328,6 +329,16 @@ impl Sink {
     pub fn ok(&self, s: impl Into<String>) {
         self.log(Lvl::Ok, s)
     }
+    /// A check that failed: its error, or with the brakes off
+    /// (`NO_BRAKES_FLAG`) a warning, and on.
+    pub fn past(&self, e: String) -> Result<(), String> {
+        if no_brakes() {
+            self.warn(format!("NO BRAKES, going on past: {e}"));
+            Ok(())
+        } else {
+            Err(e)
+        }
+    }
     pub fn warn(&self, s: impl Into<String>) {
         self.log(Lvl::Warn, s)
     }
@@ -439,6 +450,24 @@ pub fn hex_feed(ev: &Sink, addr: u32, data: &[u8], every: usize) {
             ev.send(Event::Hex(addr + (i * 16) as u32, chunk.to_vec()));
         }
     }
+}
+
+
+/// The switch that turns rockslop's checks into warnings, in the GUI and
+/// the CLI: whatever the player, the package or the battery, it goes on,
+/// saying what it went past. Not past what is plainly another chip or
+/// family (the wrong payload would run, or write blind), the write window
+/// (the boot loader, the partition table and the unit's calibration stay
+/// out of reach), which of two players or cards, or the flash failing.
+pub const NO_BRAKES_FLAG: &str = "--all-gas-no-brakes-brick-my-player";
+static NO_BRAKES: AtomicBool = AtomicBool::new(false);
+
+pub fn set_no_brakes(on: bool) {
+    NO_BRAKES.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn no_brakes() -> bool {
+    NO_BRAKES.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 #[cfg(test)]

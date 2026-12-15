@@ -16,7 +16,9 @@ stock:
   a release onto the models it lists. A player whose boot region or
   firmware rockslop has never seen is an unknown one, whatever it looks
   like: a big warning, triage first, and you can still go ahead
-  (`--any-board` in the CLI).
+  (FLASH ANYWAY; `--any-board` in the CLI). So too with a known boot
+  loader and a partition table rockslop hasn't seen, as long as every
+  write lies inside the player's own firmware partition (E303, E302).
 - **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR. The **TS28**
   (touchscreen, same chip and layout) is the same family with its own
   build: rockslop tells them apart by the model name in the flash
@@ -308,6 +310,16 @@ player as above. To write an image anyway, whatever it is, use
 `rockslop-cli flash PLAYER IMAGE --effing-send-it`: rockslop backs the
 player up first and writes only its firmware window, never the boot
 loader, partition table or settings.
+
+`--all-gas-no-brakes-brick-my-player` (on `rockslop` or `rockslop-cli`)
+turns rockslop's checks into warnings: an unknown or another model, a
+boot loader or partition table the package wasn't built for, another
+flash chip, a low battery, an exFAT card. It says what it went past and
+goes on, and that may brick the player; **NO BRAKES** shows in red on
+every screen. It never goes past another chip or family, writes outside
+the firmware window (the boot loader, the partition table and the
+unit's calibration), two players plugged in at once, or the flash
+itself failing. The backup still comes first.
 
 ## Platform setup
 

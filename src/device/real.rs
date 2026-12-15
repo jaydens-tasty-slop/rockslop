@@ -407,9 +407,10 @@ impl Real {
                 let j = y.jedec()?;
                 if j != yp3::JEDEC {
                     let v = format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]);
-                    return Err(err!(E263, "FLASH check failed: {}", fail("FLASH", v)));
+                    ev.past(err!(E263, "FLASH check failed: {}", fail("FLASH", v)))?;
+                } else {
+                    ev.probe("FLASH", format!("P25Q16H 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true));
                 }
-                ev.probe("FLASH", format!("P25Q16H 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true));
                 // which board: the settings sector's record (a hint; the
                 // backup's stock firmware decides, in flash)
                 let id = board::from_settings(Kind::Yp3, &y.read_sector(Kind::Yp3.geometry().unit.0)?);
@@ -424,7 +425,7 @@ impl Real {
                 };
                 ev.probe("CELL", format!("{}  {what}", mv_text(Some(mv))), Some(mv > 3300));
                 if mv < 3300 {
-                    return Err(low_battery(mv));
+                    ev.past(low_battery(mv))?;
                 }
             }
             Dev::Ts17(t) => {
@@ -444,7 +445,7 @@ impl Real {
                 t.nor_setup(false)?;
                 let head = t.read_chunk(0)?;
                 if &head[0x1000..0x1004] != b"ACPT" {
-                    return Err(err!(E264, "NOR check failed: {}", fail("NOR", "no ACPT partition table at 0x1000".into())));
+                    ev.past(err!(E264, "NOR check failed: {}", fail("NOR", "no ACPT partition table at 0x1000".into())))?;
                 }
                 // the TS28 has the same chip and layout: only its model name differs
                 // which model: the TS17, the TS28, or another (the flash
@@ -453,16 +454,15 @@ impl Real {
                 // the firmware goes in fw0_sys: refuse a player whose table
                 // puts it anywhere else (another model, another layout)
                 match ts17::partition(&head[0x1000..], "fw0_sys") {
-                    Some((off, size)) if (off, off + size) == ts17::WRITABLE => {}
+                    Some((off, size)) if (off, off + size) == ts17::WRITABLE => ev.probe("NOR", "4 MiB, fw0_sys @ 0x14000", Some(true)),
                     p => {
                         let v = match p {
                             Some((o, s)) => format!("fw0_sys at 0x{o:X} +0x{s:X}, not 0x{:X} +0x{:X}", ts17::SYS, ts17::WRITABLE.1 - ts17::SYS),
                             None => "no fw0_sys in the partition table".into(),
                         };
-                        return Err(err!(E265, "NOR check failed: {}", fail("NOR", v)));
+                        ev.past(err!(E265, "NOR check failed: {}", fail("NOR", v)))?;
                     }
                 }
-                ev.probe("NOR", "4 MiB, fw0_sys @ 0x14000", Some(true));
                 let (mv, charging, stopped) = t.charger_guard()?;
                 let what = if stopped {
                     "CHARGER STOPPED"
@@ -473,7 +473,7 @@ impl Real {
                 };
                 ev.probe("CELL", format!("{}  {what}", mv_text(mv)), Some(mv.map(|m| m > 3300).unwrap_or(true)));
                 if let Some(m) = mv.filter(|&m| m < 3300) {
-                    return Err(low_battery(m));
+                    ev.past(low_battery(m))?;
                 }
             }
             Dev::Yp4(r) => {
@@ -801,15 +801,13 @@ impl Real {
             }
             Ok(()) => {}
             Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
-            Err(None) => return Err(board::unknown(&id)),
-            Err(Some(b)) => {
-                return Err(err!(
-                    E156,
-                    "this package is not for the {} (it is for {}): get a newer release. Nothing was written",
-                    b.name(),
-                    pkg.boards().join(", ")
-                ))
-            }
+            Err(None) => ev.past(board::unknown(&id))?,
+            Err(Some(b)) => ev.past(err!(
+                E156,
+                "this package is not for the {} (it is for {}): get a newer release. Nothing was written",
+                b.name(),
+                pkg.boards().join(", ")
+            ))?,
         }
         // what goes on the card for the way back
         // (this unit's, or one with its exact boot region: never another
@@ -821,13 +819,30 @@ impl Real {
         };
 
         ev.phase(Phase::Verify);
+        // what the package expects of the player's flash: its boot loader,
+        // and the partition table's start
+        let mut table_differs = false;
         for e in &pkg.expect {
             let (a, b) = (e.offset as usize, e.offset as usize + e.size as usize);
-            if b > cur.len() || sha256(&cur[a..b]) != e.sha256 {
-                ev.probe("BOOTLOADER", format!("0x{a:06x}+{:x} UNKNOWN", e.size), Some(false));
-                return Err(err!(E301, "this player's flash at 0x{a:06x} is not what the package was built for; nothing was written"));
+            if b <= cur.len() && sha256(&cur[a..b]) == e.sha256 {
+                ev.probe("BOOTLOADER", format!("sha256 {}..{} KNOWN", &hex(&e.sha256)[..4], &hex(&e.sha256)[60..]), Some(true));
+                continue;
             }
-            ev.probe("BOOTLOADER", format!("sha256 {}..{} KNOWN", &hex(&e.sha256)[..4], &hex(&e.sha256)[60..]), Some(true));
+            ev.probe("BOOTLOADER", format!("0x{a:06x}+{:x} UNKNOWN", e.size), Some(false));
+            if table_pin(kind, e.offset) {
+                table_differs = true;
+            } else {
+                ev.past(err!(E301, "this player's boot loader (0x{a:06x}) is not the one the package was built for; nothing was written"))?;
+            }
+        }
+        // a known boot loader with another table: FLASH ANYWAY goes ahead
+        // if the package writes only inside the player's own firmware
+        // partition, as its table gives it
+        if table_differs && !any_board {
+            ev.past(err!(
+                E303,
+                "this player's partition table is not the one the package was built for (its boot loader is): it may well work. Nothing was written"
+            ))?;
         }
         if pkg.files.is_empty() {
             pkg.verify(|f, _| ev.progress(f))?;
@@ -840,6 +855,12 @@ impl Real {
             match segs.iter().find(|(s, _)| s.offset == ts17::APP) {
                 Some((_, data)) => ts17::check_app(data)?,
                 None => return Err(err!(E157, "this TS17 package has no Rockbox image for 0x{:06x}", ts17::APP)),
+            }
+        }
+        if table_differs && any_board {
+            match inside_firm(kind, &cur, &segs) {
+                Ok(firm) => ev.warn(format!("its partition table isn't the package's, but every write lies inside its own firmware partition ({firm}): flashing anyway, as asked")),
+                Err(e) => ev.past(e)?,
             }
         }
         let mut want = self.compose(kind, win, &cur, &segs)?;
@@ -939,9 +960,9 @@ impl Real {
         let cur = self.dump(&mut d, ev)?;
         let id = identify(kind, &cur);
         model_line(&id, ev);
-        let win = if force {
+        let win = if force || super::no_brakes() {
             // whatever the image is, only this player's own window
-            ev.warn("--effing-send-it: no model, unit or boot checks; writing it as asked");
+            ev.warn("no model, unit or boot checks (--effing-send-it, or no brakes): writing it as asked");
             // the way back from whatever this is
             self.keep_backup(kind, &cur, ev)?;
             backup::window(kind, &cur).ok_or_else(|| err!(E431, "this player has no partition table rockslop knows: nothing was written"))?
@@ -1160,6 +1181,39 @@ fn model_line(id: &board::Ident, ev: &Sink) {
     ev.send(Event::Board(id.clone()));
 }
 
+/// Whether a package's pin at `offset` is on the partition table (not the
+/// boot loader below it): the SL6801's table at 0xD000.
+fn table_pin(kind: Kind, offset: u32) -> bool {
+    kind == Kind::Yp3 && (yp3::TABLE..kind.geometry().writable.0).contains(&offset)
+}
+
+/// Every segment the package writes lies inside the player's own FIRM
+/// partition, as its partition table gives it (the SL6801's: 16-byte
+/// entries after a 16-byte header, each a name, an offset and a length).
+/// Its span, for the log; else why not (E302).
+fn inside_firm(kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> Result<String, String> {
+    let word = |a: usize| cur.get(a..a + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    let firm = (kind == Kind::Yp3)
+        .then(|| (0..8).map(|i| yp3::TABLE as usize + 16 + 16 * i).find(|&e| cur.get(e..e + 4) == Some(b"FIRM")))
+        .flatten()
+        .and_then(|e| Some((word(e + 4)?, word(e + 8)?)));
+    let why = match firm {
+        None => "rockslop can't tell where this player's firmware partition ends".to_string(),
+        Some((off, len)) => {
+            let end = off as u64 + len as u64;
+            match segs.iter().find(|(s, d)| (s.offset as u64) < off as u64 || s.offset as u64 + d.len() as u64 > end) {
+                None => return Ok(format!("FIRM 0x{off:06x}..0x{end:06x}")),
+                Some((s, d)) => format!(
+                    "the package writes 0x{:06x}..0x{:06x}, past this player's firmware partition (0x{off:06x}..0x{end:06x})",
+                    s.offset,
+                    s.offset as u64 + d.len() as u64
+                ),
+            }
+        }
+    };
+    Err(err!(E302, "{why}: FLASH ANYWAY doesn't go past that. Nothing was written"))
+}
+
 fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
     let pkg = Package::open(path)?;
     if board::Board::kind_of_target(pkg.get("target").unwrap_or("")) != Some(kind) {
@@ -1231,7 +1285,7 @@ fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard
     ev.ok(format!("card online: {}", card.mount.display()));
     // Rockbox reads FAT only; SDXC cards (64 GB and up) come exFAT
     if sdcard::is_fat(&card.fs) == Some(false) {
-        return Err(sdcard::not_fat(&card.fs));
+        ev.past(sdcard::not_fat(&card.fs))?;
     }
     let total = pkg.card_bytes();
     if let Some(free) = sdcard::free_space(&card) {
@@ -1603,6 +1657,29 @@ fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// FLASH ANYWAY past another partition table: only while every write
+    /// lies inside the player's own FIRM (rockslop#12's table: FIRM at
+    /// 0xE000, 0x178418 long).
+    #[test]
+    fn writes_inside_the_players_firm() {
+        let mut cur = vec![0xffu8; 0x200000];
+        let table = "03000000030000000000000000000000\
+                     4649524d00e000001884170014520000\
+                     544f4e45007018003820000077910000\
+                     5053504d00c01f000040000000000000";
+        let t: Vec<u8> = (0..table.len()).step_by(2).map(|i| u8::from_str_radix(&table[i..i + 2], 16).unwrap()).collect();
+        cur[0xd000..0xd000 + t.len()].copy_from_slice(&t);
+        let seg = |offset: u32, n: usize| (crate::pkg::Seg { offset, size: n as u32, sha256: [0; 32] }, vec![0u8; n]);
+        assert_eq!(inside_firm(Kind::Yp3, &cur, &[seg(0xe000, 0x142000)]), Ok("FIRM 0x00e000..0x186418".into()));
+        let past = inside_firm(Kind::Yp3, &cur, &[seg(0xe000, 0x180000)]).unwrap_err();
+        assert!(past.starts_with("E302") && past.contains("0x00e000..0x18e000"), "{past}");
+        assert!(inside_firm(Kind::Yp3, &cur, &[seg(0xd000, 0x1000)]).is_err(), "below FIRM");
+        cur[0xd010..0xd014].copy_from_slice(b"NOPE");
+        assert!(inside_firm(Kind::Yp3, &cur, &[seg(0xe000, 0x1000)]).unwrap_err().contains("can't tell"));
+        assert!(inside_firm(Kind::Ts17, &cur, &[seg(0x14000, 0x1000)]).is_err(), "only the SL6801's table is read");
+        assert!(table_pin(Kind::Yp3, 0xd000) && !table_pin(Kind::Yp3, 0) && !table_pin(Kind::Ts17, 0xd000));
+    }
 
     #[test]
     fn settings_reset() {

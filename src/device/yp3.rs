@@ -21,6 +21,8 @@ pub const SECTOR: u32 = 4096;
 /// The payload refuses writes outside this (bootloader + partition table
 /// below, settings/calibration above).
 pub const WRITABLE: (u32, u32) = (0xE000, 0x1FC000);
+/// The partition table (FIRM, TONE, PSMP), below the firmware.
+pub const TABLE: u32 = 0xD000;
 pub const CPUID: u32 = 0x410F_C241;
 /// P25Q16H (docs/hardware.md); RDID bytes 85 60 15
 pub const JEDEC: [u8; 3] = [0x85, 0x60, 0x15];
