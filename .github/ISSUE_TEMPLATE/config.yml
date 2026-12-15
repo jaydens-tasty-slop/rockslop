@@ -1,0 +1,12 @@
+# The new-issue page: this repository is the flasher's only. Rockbox, and
+# the ports to each player, have their own.
+blank_issues_enabled: true
+contact_links:
+  - name: Rockbox, or a player's port
+    url: https://github.com/jaydens-tasty-slop/rockbox/issues/new
+    about: >-
+      This repository is only for the flasher (rockslop and rockslop-cli):
+      finding the player, download mode, flashing, the card copy, return to
+      stock. Anything about Rockbox once it's on a player (playback, menus,
+      plugins, battery, a player that misbehaves or won't start after the
+      install) goes to jaydens-tasty-slop/rockbox.
