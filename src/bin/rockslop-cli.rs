@@ -29,7 +29,8 @@
 //!                                              A known chip in its own
 //!                                              firmware: it walks you to
 //!                                              download mode first, unless
-//!                                              --as-is
+//!                                              --as-is. --new: only a device
+//!                                              plugged in after the start
 //!
 //! PLAYER is yp3, ts17, ts28, yp4, m7 or d30; a model's name (yp3-s,
 //! yp3-a) works too. The YP4, M7 and D30 can't report their battery in
@@ -71,7 +72,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Kind, Lvl, Mode, Phase, KEYS_PRESS, KEYS_REST};
+use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyStep, Kind, Lvl, Mode, Phase, KEYS_PRESS, KEYS_READY, KEYS_REST};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -96,6 +97,9 @@ struct Opts {
     flavour: Option<Flavour>,
     /// triage a known chip in its own firmware without download mode
     as_is: bool,
+    /// triage only a device that turns up after the start (not one
+    /// plugged in already)
+    new: bool,
 }
 
 fn usage() -> ExitCode {
@@ -104,7 +108,7 @@ fn usage() -> ExitCode {
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
          restore PLAYER [IMAGE] | backups [PLAYER] | card | quiz | triage\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --version\n         \
+         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --new  --version\n         \
                   --all-gas-no-brakes-brick-my-player\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
@@ -137,7 +141,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false, new: false };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -155,6 +159,10 @@ fn main() -> ExitCode {
             }
             "--as-is" => {
                 o.as_is = true;
+                args.remove(i);
+            }
+            "--new" => {
+                o.new = true;
                 args.remove(i);
             }
             "--any-board" => {
@@ -359,12 +367,40 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     println!("Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
     let t0 = Instant::now();
     let (mut base, mut found, mut hinted) = (None, None, false);
+    // a player plugged in already is taken only after a while with nothing
+    // new (it may be another one, or another session's)
+    let mut waited = false;
     while found.is_none() {
         for e in h.poll() {
             if let Event::Bus(all) = e {
                 let b = base.get_or_insert_with(|| all.clone());
-                found = triage::pick(b, &all).cloned();
+                // one that left is forgotten: back on the same port (another
+                // player there, or this one in download mode), it's new
+                b.retain(|x| all.iter().any(|p| triage::same(x, p)));
+                found = if o.new { triage::pick_new(b, &all) } else { triage::pick(b, &all) }.cloned();
+                if let Some(p) = found.as_ref().filter(|p| triage::was_there(b, p) && t0.elapsed() < Duration::from_secs(10)) {
+                    if !waited {
+                        println!("plugged in already: {} (taken in 10 s unless a player turns up; --new waits for one)", p.describe());
+                        waited = true;
+                    }
+                    found = None;
+                }
+                // a player running our Rockbox: nothing to triage in it.
+                // Say so, and go on watching (it may be another one, or the
+                // one to triage on its way to download mode)
+                if let Some(p) = found.as_ref().filter(|p| matches!(Class::of(p), Class::Rockbox(_))) {
+                    if let Class::Rockbox(b) = Class::of(p) {
+                        println!("runs Rockbox already: {} ({}; rockslop-cli flash {} updates it). Still watching.", p.describe(), b.name(), b.id());
+                    }
+                    b.retain(|x| !triage::same(x, p));
+                    b.push(p.clone());
+                    found = None;
+                }
             }
+        }
+        // the bus doesn't change while nothing does: ask again
+        if waited && found.is_none() && t0.elapsed() >= Duration::from_secs(10) {
+            h.send(Cmd::Survey(true));
         }
         if !hinted && t0.elapsed() > Duration::from_secs(20) {
             println!("Nothing new yet. Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
@@ -388,6 +424,8 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
             println!("This player uses the same chip as the {}. We don't support it yet, but we can learn it.", family.kind().name());
             if !rom {
                 println!("In download mode, triage reads its flash too: the {}'s steps may work on it.", family.kind().name());
+            } else if family == triage::Family::Sl6801 {
+                println!("Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.");
             }
         }
         Class::Actions => println!("This player has an Actions chip, but not the TS17's. We don't support it yet, but we can learn it."),
@@ -1040,9 +1078,13 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 }
                 Event::Ready if !job => return Ok(()),
                 // the key capture: the user's part, loud
-                Event::Keys(Some(KeyStep::Rest(s))) if s == KEYS_REST => {
+                Event::Keys(Some(KeyStep::Ready(s))) if s == KEYS_READY => {
                     bar.done();
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
                     println!();
+                    println!("{bell}!!! KEY TEST NEXT: take your hands off the player. In {KEYS_READY} s rockslop reads its keys at rest, then asks you to press each one.");
+                }
+                Event::Keys(Some(KeyStep::Rest(s))) if s == KEYS_REST => {
                     println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)");
                 }
                 Event::Keys(Some(KeyStep::Press(s))) if s == KEYS_PRESS => {
@@ -1068,7 +1110,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                         println!("card     {} files, {} bytes, read back OK", out.files, out.bytes);
                     }
                     if out.replug {
-                        println!("Unplug the player: download mode then ends, and it starts by itself within a few seconds.");
+                        println!("Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.");
                     }
                     println!("{}", if out.restored { "done: stock firmware restored" } else { "done: unplug the player" });
                     return Ok(());

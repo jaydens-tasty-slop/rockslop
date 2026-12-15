@@ -1186,9 +1186,15 @@ impl App {
                     self.board = Some(id);
                 }
                 Event::Keys(k) => {
-                    // each step's start: a kick; GO gets a flash and a beep
-                    if matches!((self.job.keys, k), (None, Some(_)) | (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
+                    // each step's start: a kick; the warning and GO get a
+                    // flash and a sound
+                    if matches!((self.job.keys, k), (None, Some(_)) | (Some(KeyStep::Ready(_)), Some(KeyStep::Rest(_))) | (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
                         self.kick = self.kick.max(0.5);
+                    }
+                    if matches!((self.job.keys, k), (None, Some(KeyStep::Ready(_)))) {
+                        self.audio.sfx(Sfx::Link);
+                        self.flash = 0.3;
+                        self.flash_col = pal::AMBER;
                     }
                     if matches!((self.job.keys, k), (Some(KeyStep::Rest(_)), Some(KeyStep::Press(_)))) {
                         self.audio.sfx(Sfx::Confirm);
@@ -5191,13 +5197,12 @@ impl App {
             );
         }
         let ba = window(st, 1.2, 0.5);
-        // the YP4 family's download mode ends when it's unplugged: that
-        // instead
+        // rockslop can't restart the YP4 family: how instead
         let mut extra = 0.0;
         if self.job.reader {
             text::draw_fit(&self.g, Face::Mono, tr("Put the card back in the player, then switch it on."), vec2(x0, r.y + r.h + 40.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left, w);
         } else if o.replug {
-            let line = tr("Unplug the player: download mode then ends, and it starts by itself within a few seconds.");
+            let line = tr("Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.");
             let lines = ui::wrap(&self.g, Face::Mono, line, 12.0, w);
             for (k, l) in lines.iter().take(3).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(x0, r.y + r.h + 40.0 + k as f32 * 16.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left);

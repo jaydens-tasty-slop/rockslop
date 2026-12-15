@@ -807,10 +807,16 @@ CONTINUE
 = CONTINUA
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Il triage legge ciò che può, non scrive nulla e salva un file da allegare a una segnalazione di bug.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Poi il triage prova i tasti: non toccare il lettore finché rockslop non ti chiede di premerli.
 TRIAGE SAVED
 = TRIAGE SALVATO
 TRIAGE FAILED
 = TRIAGE FALLITO
+KEY TEST NEXT
+= SEGUE IL TEST DEI TASTI
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= togli le mani dal lettore: rockslop legge prima i tasti a riposo, poi ti chiede di premere ciascuno · {0} s
 HANDS OFF THE KEYS
 = GIÙ LE MANI DAI TASTI
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Il file contiene una copia del firmware del lettore e delle sue impostazioni, compreso il suo indirizzo Bluetooth. Preferisci non pubblicarlo? Invialo invece per email a {0}, con il numero della segnalazione nell'oggetto.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Per uscire dal modo download: tieni premuto il suo tasto di accensione (sulla maggior parte, il tasto centrale) per 10 secondi o più, e il lettore si riavvia nel suo firmware. Oppure scollega l'USB e premi il foro di reset senza tenere premuto alcun tasto: resta spento finché non tieni premuto il tasto di accensione. Scollegarlo soltanto non chiude il modo download.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Per uscire dal modo download: scollega l'USB. In pochi secondi il lettore avvia da solo il suo firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Per uscire dal modo download: scollega l'USB, poi tieni premuto il suo tasto di accensione (sul YP4, il centro della croce direzionale) per 10 secondi o più: il lettore si riavvia nel suo firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Per uscire dal modo download: scollega l'USB, poi premi il foro di reset, o tieni premuto il tasto di accensione per circa 10 secondi. Il lettore si riavvia nel suo firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SPEGNI, TIENI M, COLLEGA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrotto? Non si perde nulla: spegni, tieni M, collega USB e fai di nuovo il flash
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Scollega il lettore: il modo download allora termina e si avvia da solo in pochi secondi.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Scollega il lettore, poi tieni premuto il suo tasto di accensione (sul YP4, il centro della croce direzionale) per 10 secondi o più: si riavvia nel suo firmware.
 COPY THE CARD FILES
 = COPIA I FILE DELLA SCHEDA
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = il modo download è tornato
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = spegni il lettore, poi tieni {0} mentre colleghi USB e continua finché non si collega
-unplug the player: download mode ends, and it starts by itself
-= scollega il lettore: il modo download termina e si avvia da solo
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= scollega il lettore, poi tieni premuto il tasto di accensione (quello del YP4: il centro della croce direzionale) per 10 s: si riavvia nel suo firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = il Rockbox di questo lettore non ha ancora un disco USB: i file della scheda vanno con un lettore di schede
 the player is not in download mode: switch it off, then hold {0} while connecting USB

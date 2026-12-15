@@ -807,10 +807,16 @@ CONTINUE
 = JARRAITU
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Azterketak irakur dezakeena irakurtzen du, ezer idatzi gabe, eta akats-txosten batean erantsi beharreko fitxategi bat gordetzen du.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Ondoren, azterketak teklak probatzen ditu: ez ukitu erreproduzitzailea rockslop-ek tekla horiek sakatzeko eskatu arte.
 TRIAGE SAVED
 = AZTERKETA GORDETA
 TRIAGE FAILED
 = AZTERKETAK HUTS EGIN DU
+KEY TEST NEXT
+= TEKLEN PROBA HURRENGOA
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= kendu eskuak erreproduzitzailetik: rockslop-ek teklak geldi irakurtzen ditu, eta gero tekla bakoitza sakatzeko eskatuko dizu · {0} s
 HANDS OFF THE KEYS
 = ESKUAK TEKLETATIK KANPO
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Fitxategiak zure erreproduzigailuaren firmwarearen eta ezarpenen kopia bat dauka, Bluetooth helbidea barne. Ez duzu publikoki argitaratu nahi? Bidali {0} helbidera posta elektronikoz, gaian arazoaren zenbakiarekin.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Deskarga modutik irteteko: eutsi pizteko teklari (gehienetan, erdiko tekla) 10 segundo edo gehiago, eta erreproduzitzailea bere firmwarean berrabiarazten da. Edo deskonektatu USBa eta sakatu berrezartzeko zuloa inolako teklari eutsi gabe: itzalita geratzen da pizteko teklari eutsi arte. Deskonektatzeak bakarrik ez du deskarga modua amaitzen.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Deskarga modutik irteteko: deskonektatu USBa. Segundo gutxiren buruan erreproduzitzaileak bere firmwarea abiarazten du berez.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Deskarga modutik irteteko: deskonektatu USBa, eta gero eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago: erreproduzitzailea bere firmwarean berrabiarazten da.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Deskarga modutik irteteko: deskonektatu USBa, gero sakatu berrezartzeko zuloa, edo eutsi pizteko teklari 10 segundo inguru. Erreproduzitzailea bere firmwarean berrabiarazten da.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ITZALI, EUTSI M, KONEKTATU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Eten da? Ez da ezer galtzen: itzali, eutsi M, konektatu USB eta flashatu berriro
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Deskonektatu erreproduzitzailea: orduan deskarga modua amaitzen da, eta segundo gutxiren buruan berez abiarazten da.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago: bere firmwarean berrabiarazten da.
 COPY THE CARD FILES
 = KOPIATU TXARTELEKO FITXATEGIAK
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = deskarga modua itzuli da
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = itzali erreproduzitzailea, gero eutsi {0} USB konektatzean, eta jarraitu eusten lotu arte
-unplug the player: download mode ends, and it starts by itself
-= deskonektatu erreproduzitzailea: deskarga modua amaitzen da, eta berez abiarazten da
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4koa: norabide-teklaren erdikoa) 10 s: bere firmwarean berrabiarazten da
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = erreproduzitzaile honen Rockbox-ek ez du USB diskorik oraindik: txartelaren fitxategiak txartel-irakurgailuarekin jartzen dira
 the player is not in download mode: switch it off, then hold {0} while connecting USB

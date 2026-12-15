@@ -807,10 +807,16 @@ CONTINUE
 = ต่อไป
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = การคัดกรองอ่านเท่าที่ทำได้ ไม่เขียนอะไร และบันทึกไฟล์ไว้แนบรายงานบั๊ก
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= จากนั้นการคัดกรองจะทดสอบปุ่ม: อย่าแตะเครื่องจนกว่า rockslop จะขอให้คุณกดปุ่ม
 TRIAGE SAVED
 = บันทึกการคัดกรองแล้ว
 TRIAGE FAILED
 = การคัดกรองล้มเหลว
+KEY TEST NEXT
+= ต่อไปทดสอบปุ่ม
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= เอามือออกจากเครื่อง: rockslop จะอ่านสถานะปุ่มตอนไม่ได้กดก่อน แล้วจึงขอให้กดทีละปุ่ม · {0} วิ
 HANDS OFF THE KEYS
 = อย่าแตะปุ่ม
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = ไฟล์นี้มีสำเนาเฟิร์มแวร์ของเครื่องเล่นและการตั้งค่า รวมถึงที่อยู่บลูทูธของมัน ไม่อยากโพสต์สาธารณะ? ส่งอีเมลไปที่ {0} แทน โดยใส่หมายเลขปัญหาในหัวเรื่อง
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = วิธีออกจากโหมดดาวน์โหลด: กดปุ่มเปิดเครื่อง (ส่วนใหญ่คือปุ่มกลาง) ค้างไว้ 10 วินาทีขึ้นไป แล้วเครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง หรือถอดสาย USB แล้วกดรูรีเซ็ตโดยไม่กดปุ่มใดค้างไว้: เครื่องจะปิดอยู่จนกว่าคุณจะกดปุ่มเปิดเครื่องค้างไว้ การถอดสายอย่างเดียวไม่ได้ทำให้ออกจากโหมดดาวน์โหลด
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= วิธีออกจากโหมดดาวน์โหลด: ถอดสาย USB ภายในไม่กี่วินาที เครื่องจะเริ่มทำงานด้วยเฟิร์มแวร์ของตัวเองโดยอัตโนมัติ
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= วิธีออกจากโหมดดาวน์โหลด: ถอดสาย USB แล้วกดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป: เครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = วิธีออกจากโหมดดาวน์โหลด: ถอดสาย USB แล้วกดรูรีเซ็ต หรือกดปุ่มเปิดเครื่องค้างไว้ประมาณ 10 วินาที เครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ปิดเครื่อง กด M ค้าง เสียบ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = ถูกตัดกลางคัน? ไม่มีอะไรหาย: ปิดเครื่อง กด M ค้าง เสียบ USB แล้วแฟลชอีกครั้ง
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= ถอดสายเครื่อง: โหมดดาวน์โหลดจะจบลง และเครื่องจะเปิดเองภายในไม่กี่วินาที
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= ถอดสายเครื่อง แล้วกดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป: เครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง
 COPY THE CARD FILES
 = คัดลอกไฟล์การ์ด
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = โหมดดาวน์โหลดกลับมาแล้ว
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = ปิดเครื่อง แล้วกด {0} ค้างขณะเสียบ USB และกดค้างจนกว่าจะเชื่อมต่อ
-unplug the player: download mode ends, and it starts by itself
-= ถอดสายเครื่อง: โหมดดาวน์โหลดจบลง และเครื่องจะเปิดเอง
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= ถอดสายเครื่อง แล้วกดปุ่มเปิดเครื่อง (ของ YP4: ตรงกลางปุ่มทิศทาง) ค้างไว้ 10 s: เครื่องจะรีสตาร์ตเข้าเฟิร์มแวร์ของตัวเอง
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox ของเครื่องนี้ยังไม่มีดิสก์ USB: ไฟล์การ์ดต้องใส่ผ่านเครื่องอ่านการ์ด
 the player is not in download mode: switch it off, then hold {0} while connecting USB

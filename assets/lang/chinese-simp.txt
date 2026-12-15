@@ -807,10 +807,16 @@ CONTINUE
 = 继续
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = 诊断会读取能读的内容，不写入任何东西，并保存一个文件，可附在错误报告里。
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= 随后诊断会测试按键：在 rockslop 请您按键之前，请不要触碰播放器。
 TRIAGE SAVED
 = 诊断已保存
 TRIAGE FAILED
 = 诊断失败
+KEY TEST NEXT
+= 接下来按键测试
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= 请把手拿开播放器：rockslop 先读取按键的静止状态，然后请您逐个按下按键 · {0} 秒
 HANDS OFF THE KEYS
 = 请勿触碰按键
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = 该文件包含播放器固件及其设置的副本，其中有它的蓝牙地址。不想公开发布？请改为发送邮件到 {0}，并在主题中注明问题编号。
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = 退出下载模式：按住电源键（大多数机型是中心键）10 秒以上，播放器会重启进入自己的固件。或者拔下 USB，在不按任何键的情况下按一下复位小孔：之后它会保持关机，直到您按住电源键。仅拔下 USB 不会结束下载模式。
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= 退出下载模式：拔下 USB。几秒钟内播放器会自行启动自己的固件。
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= 退出下载模式：拔下 USB，然后按住电源键（YP4 上是方向键中央） 10 秒以上：播放器会重启进入自己的固件。
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = 退出下载模式：拔下 USB，然后按一下复位小孔，或按住电源键约 10 秒。播放器会重启进入自己的固件。
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = 关机，按住 M，连接 USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中途断了？不会丢失任何内容：关机，按住 M，连接 USB，再次刷写
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= 拔下播放器：下载模式随即结束，几秒钟内它会自行启动。
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= 拔下播放器，然后按住电源键（YP4 上是方向键中央） 10 秒以上：它会重启进入自己的固件。
 COPY THE CARD FILES
 = 复制存储卡文件
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = 下载模式已恢复
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = 关闭播放器，然后在连接 USB 时按住 {0}，并一直按住直到连接成功
-unplug the player: download mode ends, and it starts by itself
-= 拔下播放器：下载模式结束，它会自行启动
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= 拔下播放器，然后按住电源键（YP4 的电源键：方向键中央） 10 s：它会重启进入自己的固件
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = 此播放器的 Rockbox 还没有 USB 磁盘：存储卡文件需通过读卡器写入
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -807,10 +807,16 @@ CONTINUE
 = ÁFRAM
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triage les það sem hægt er, skrifar ekkert og vistar skrá til að hengja við villutilkynningu.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triage prófar svo hnappana: snertu ekki spilarann fyrr en rockslop biður þig að ýta á þá.
 TRIAGE SAVED
 = TRIAGE VISTAÐ
 TRIAGE FAILED
 = TRIAGE MISTÓKST
+KEY TEST NEXT
+= HNAPPAPRÓF NÆST
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= taktu hendurnar af spilaranum: rockslop les fyrst hnappana í hvíld og biður þig svo að ýta á hvern og einn · {0} s
 HANDS OFF THE KEYS
 = EKKI SNERTA HNAPPANA
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Skráin geymir afrit af fastbúnaði spilarans og stillingum hans, þar á meðal Bluetooth-vistfangi hans. Viltu ekki birta það opinberlega? Sendu hana frekar í tölvupósti á {0}, með númeri málsins í efnislínunni.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Til að fara úr niðurhalsham: haltu aflhnappnum (á flestum miðjutakkanum) inni í 10 sekúndur eða lengur, og spilarinn endurræsist í sitt firmware. Eða taktu USB úr sambandi og ýttu á endurræsingargatið án þess að halda neinum hnapp inni: þá helst hann slökktur þar til þú heldur aflhnappnum inni. Að taka hann úr sambandi dugar ekki eitt og sér.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Til að fara úr niðurhalsham: taktu USB úr sambandi. Innan fárra sekúndna ræsir spilarinn sitt eigið firmware sjálfur.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Til að fara úr niðurhalsham: taktu USB úr sambandi og haltu svo aflhnappnum (á YP4 miðja stefnuhnappsins) inni í 10 sekúndur eða lengur: spilarinn endurræsist í sitt firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Til að fara úr niðurhalsham: taktu USB úr sambandi, ýttu svo á endurræsingargatið, eða haltu aflhnappnum inni í um 10 sekúndur. Spilarinn endurræsist í sitt firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SLÖKKTU, HALDA M, TENGDU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Truflað? Ekkert tapast: slökktu, haltu M, tengdu USB og flassaðu aftur
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Taktu spilarann úr sambandi: þá endar niðurhalshamurinn og hann ræsir sig sjálfur innan fárra sekúndna.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Taktu spilarann úr sambandi og haltu svo aflhnappi (á YP4 miðja stefnuhnappsins) hans inni í 10 sekúndur eða lengur: hann endurræsist í sitt firmware.
 COPY THE CARD FILES
 = AFRITA KORTSKRÁR
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = niðurhalshamur er kominn aftur
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = slökktu á spilaranum, haltu svo {0} meðan USB er tengt og haltu áfram þar til tenging næst
-unplug the player: download mode ends, and it starts by itself
-= taktu spilarann úr sambandi: niðurhalshamurinn endar og hann ræsir sig sjálfur
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= taktu spilarann úr sambandi og haltu aflhnappnum (á YP4: miðja stefnuhnappsins) inni í 10 s: hann endurræsist í sitt firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox þessa spilara er ekki með USB-disk enn: kortaskrár fara á með kortalesara
 the player is not in download mode: switch it off, then hold {0} while connecting USB

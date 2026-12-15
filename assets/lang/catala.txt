@@ -807,10 +807,16 @@ CONTINUE
 = CONTINUA
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = El diagnòstic llegeix el que pot, no escriu res i desa un fitxer per adjuntar a un informe d'error.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Després el diagnòstic prova les tecles: no toquis el reproductor fins que rockslop et demani que les premis.
 TRIAGE SAVED
 = DIAGNÒSTIC DESAT
 TRIAGE FAILED
 = DIAGNÒSTIC FALLIT
+KEY TEST NEXT
+= SEGUEIX EL TEST DE TECLES
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= treu les mans del reproductor: rockslop llegeix les tecles en repòs i després et demana que premis cadascuna · {0} s
 HANDS OFF THE KEYS
 = NO TOQUEU LES TECLES
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = El fitxer conté una còpia del firmware del reproductor i de la seva configuració, inclosa l'adreça Bluetooth. Preferiu no publicar-ho? Envieu-lo per correu a {0}, amb el número de la incidència a l'assumpte.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Per sortir del mode descàrrega: mantén premuda la tecla d'engegada (en la majoria, la tecla central) 10 segons o més, i el reproductor es reinicia al seu firmware. O desconnecta l'USB i prem el forat de reinici sense mantenir cap tecla: queda apagat fins que mantinguis premuda la tecla d'engegada. Només desconnectar-lo no acaba el mode descàrrega.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Per sortir del mode descàrrega: desconnecta l'USB. En pocs segons el reproductor engega el seu propi firmware tot sol.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Per sortir del mode descàrrega: desconnecta l'USB i després mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més: el reproductor es reinicia al seu firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Per sortir del mode descàrrega: desconnecta l'USB i després prem el forat de reinici, o mantén premuda la tecla d'engegada uns 10 segons. El reproductor es reinicia al seu firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = APAGA'L, MANTÉN M, CONNECTA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = S'ha interromput? No es perd res: apaga'l, mantén M, connecta USB i torna a flaixar
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Desconnecta el reproductor: llavors el mode descàrrega s'acaba i s'engega tot sol en pocs segons.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Desconnecta el reproductor i després mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més: es reinicia al seu firmware.
 COPY THE CARD FILES
 = COPIA ELS FITXERS DE LA TARGETA
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = el mode descàrrega ha tornat
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = apaga el reproductor, després mantén {0} en connectar USB i continua mantenint-la fins que s'enllaci
-unplug the player: download mode ends, and it starts by itself
-= desconnecta el reproductor: el mode descàrrega s'acaba i s'engega tot sol
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= desconnecta el reproductor i després mantén premuda la tecla d'engegada (la del YP4: el centre de la creueta) 10 s: es reinicia al seu firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = el Rockbox d'aquest reproductor encara no té disc USB: els fitxers de la targeta s'hi posen amb un lector de targetes
 the player is not in download mode: switch it off, then hold {0} while connecting USB

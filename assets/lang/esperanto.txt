@@ -807,10 +807,16 @@ CONTINUE
 = DAŬRIGI
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Diagnozo legas kion ĝi povas, skribas nenion kaj konservas dosieron por aldoni al cimraporto.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Poste diagnozo testas la klavojn: ne tuŝu la ludilon ĝis rockslop petos vin premi ilin.
 TRIAGE SAVED
 = DIAGNOZO KONSERVITA
 TRIAGE FAILED
 = DIAGNOZO MALSUKCESIS
+KEY TEST NEXT
+= POSTE KLAVA TESTO
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= forprenu la manojn de la ludilo: rockslop unue legas la klavojn en ripozo, poste petas vin premi ĉiun · {0} s
 HANDS OFF THE KEYS
 = NE TUŜU LA KLAVOJN
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = La dosiero enhavas kopion de la mikroprogramo de via ludilo kaj ĝiaj agordoj, inkluzive de ĝia Bluetooth-adreso. Ĉu vi preferas ne publikigi tion? Retpoŝtu ĝin al {0}, kun la numero de la raporto en la temo.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Por eliri el elŝuta modo: tenu ĝian ŝaltoklavon (ĉe plejmulto la mezan klavon) 10 sekundojn aŭ pli, kaj la ludilo restartas en sian programaron. Aŭ malkonektu USB kaj premu la restarigtruon sen teni ajnan klavon: ĝi restas malŝaltita, ĝis vi tenos la ŝaltoklavon. Nur malkonekti ne finas la elŝutan modon.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Por eliri el elŝuta modo: malkonektu USB. Post kelkaj sekundoj la ludilo mem startigas sian propran programaron.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Por eliri el elŝuta modo: malkonektu USB, poste tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli: la ludilo restartas en sian programaron.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Por eliri el elŝuta modo: malkonektu USB, poste premu la restarigtruon, aŭ tenu la ŝaltoklavon ĉirkaŭ 10 sekundojn. La ludilo restartas en sian programaron.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = MALŜALTU, TENU M, KONEKTU USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu M, konektu USB kaj flasu denove
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Malkonektu la ludilon: tiam la elŝuta modo finiĝas, kaj ĝi mem startas post kelkaj sekundoj.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli: ĝi restartas en sian programaron.
 COPY THE CARD FILES
 = KOPIU LA KARTODOSIEROJN
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = elŝuta modo revenis
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = malŝaltu la ludilon, poste tenu {0} dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
-unplug the player: download mode ends, and it starts by itself
-= malkonektu la ludilon: la elŝuta modo finiĝas, kaj ĝi mem startas
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (tiu de YP4: la mezo de la direktilo) 10 s: ĝi restartas en sian programaron
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = la Rockbox de ĉi tiu ludilo ankoraŭ ne havas USB-diskon: ĝiaj kartodosieroj metiĝas per kartlegilo
 the player is not in download mode: switch it off, then hold {0} while connecting USB

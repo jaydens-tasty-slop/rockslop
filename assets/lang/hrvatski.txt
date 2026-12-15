@@ -807,10 +807,16 @@ CONTINUE
 = NASTAVI
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triage čita što može, ništa ne piše i sprema datoteku za prilog prijavi greške.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triage zatim testira tipke: ne diraj uređaj dok te rockslop ne zatraži da ih pritisneš.
 TRIAGE SAVED
 = TRIAGE SPREMLJEN
 TRIAGE FAILED
 = TRIAGE NIJE USPIO
+KEY TEST NEXT
+= SLIJEDI TEST TIPKI
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= skini ruke s uređaja: rockslop najprije čita tipke u mirovanju, a zatim traži da pritisneš svaku · {0} s
 HANDS OFF THE KEYS
 = NE DIRAJTE TIPKE
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Datoteka sadrži kopiju firmvera playera i njegovih postavki, uključujući njegovu Bluetooth adresu. Radije to ne biste objavili javno? Pošaljite je e-poštom na {0}, s brojem prijave u predmetu.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Za izlazak iz načina preuzimanja: drži njegovu tipku za napajanje (kod većine središnju tipku) 10 sekundi ili dulje i uređaj se ponovno pokreće u svoj firmware. Ili odspoji USB i pritisni rupicu za reset bez držanja ijedne tipke: uređaj tada ostaje isključen dok ne zadržiš tipku za napajanje. Samo odspajanje ne završava način preuzimanja.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Za izlazak iz načina preuzimanja: odspoji USB. Za nekoliko sekundi uređaj sam pokreće vlastiti firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Za izlazak iz načina preuzimanja: odspoji USB, zatim drži tipku za napajanje (na YP4 sredina križne tipke) 10 sekundi ili dulje: uređaj se ponovno pokreće u svoj firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Za izlazak iz načina preuzimanja: odspoji USB, zatim pritisni rupicu za reset ili drži tipku za napajanje oko 10 sekundi. Uređaj se ponovno pokreće u svoj firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ISKLJUČI, DRŽI M, SPOJI USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Prekinuto? Ništa nije izgubljeno: isključi, drži M, spoji USB i ponovno flashaj
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Odspoji uređaj: tada način preuzimanja završava, a uređaj se sam pokreće za nekoliko sekundi.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Odspoji uređaj, zatim drži njegovu tipku za napajanje (na YP4 sredina križne tipke) 10 sekundi ili dulje: ponovno se pokreće u svoj firmware.
 COPY THE CARD FILES
 = KOPIRAJ DATOTEKE KARTICE
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = način preuzimanja se vratio
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = isključi uređaj, zatim drži {0} dok spajaš USB i nastavi držati dok se ne poveže
-unplug the player: download mode ends, and it starts by itself
-= odspoji uređaj: način preuzimanja završava, a uređaj se sam pokreće
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= odspoji uređaj, zatim drži tipku za napajanje (na YP4: sredina križne tipke) 10 s: ponovno se pokreće u svoj firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox ovog uređaja još nema USB disk: datoteke kartice idu preko čitača kartica
 the player is not in download mode: switch it off, then hold {0} while connecting USB

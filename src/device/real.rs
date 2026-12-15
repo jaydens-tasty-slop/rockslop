@@ -733,10 +733,10 @@ impl Real {
         match d {
             Dev::Yp3(mut y) => y.boot()?,
             Dev::Ts17(mut t) => t.boot()?,
-            // rockslop can't restart it: its ROM's download mode ends when
-            // the host goes quiet (unplugged), and starts the firmware
+            // rockslop can't restart it: unplugged, it stays in download
+            // mode (the YP4, by hand) until its power key is held
             Dev::Yp4(_) => {
-                ev.warn("unplug the player: download mode ends, and it starts by itself");
+                ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
                 return Ok(false);
             }
         }
@@ -1147,6 +1147,9 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
         }
         Ok(out)
     };
+    // the warning: a hand still on the player (or a key still held from
+    // the way in) would read as a key at rest
+    take(KEYS_READY, KeyStep::Ready)?;
     let rest = take(KEYS_REST, KeyStep::Rest)?;
     let press = take(KEYS_PRESS, KeyStep::Press)?;
     ev.send(Event::Keys(None));

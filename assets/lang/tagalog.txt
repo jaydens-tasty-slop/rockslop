@@ -807,10 +807,16 @@ CONTINUE
 = TULOY
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Binabasa ng triage ang kaya nito, walang isinusulat, at nagsesave ng file na ia-attach sa bug report.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Ite-test pagkatapos ng triage ang mga key nito: huwag hawakan ang player hanggang hilingin ng rockslop na pindutin mo ang mga ito.
 TRIAGE SAVED
 = NA-SAVE ANG TRIAGE
 TRIAGE FAILED
 = BIGO ANG TRIAGE
+KEY TEST NEXT
+= KEY TEST ANG SUSUNOD
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= alisin ang mga kamay mo sa player: binabasa muna ng rockslop ang mga key habang hindi pinipindot, saka ka nito hihilingang pindutin ang bawat isa · {0} s
 HANDS OFF THE KEYS
 = HUWAG HAWAKAN ANG MGA KEY
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Ang file ay may kopya ng firmware ng iyong player at ng mga setting nito, kasama ang Bluetooth address nito. Ayaw mo itong i-post sa publiko? I-email na lang ito sa {0}, kasama ang numero ng issue sa subject.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Para umalis sa download mode: hawakan ang power key nito (sa karamihan, ang gitnang key) nang 10 segundo o higit pa, at magre-restart ang player papasok sa firmware nito. O i-unplug ang USB at pindutin ang reset pinhole nang walang hinahawakang key: mananatili itong patay hangga't hindi mo hinahawakan ang power key. Hindi natatapos ang download mode sa pag-unplug lang.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Para umalis sa download mode: i-unplug ang USB. Sa loob ng ilang segundo, kusang sisimulan ng player ang sarili nitong firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Para umalis sa download mode: i-unplug ang USB, pagkatapos hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa: magre-restart ang player papasok sa firmware nito.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Para umalis sa download mode: i-unplug ang USB, tapos pindutin ang reset pinhole, o hawakan ang power key nang mga 10 segundo. Magre-restart ang player papasok sa firmware nito.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = PATAYIN, HAWAK ANG M, ISAKSAK USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Naputol? Walang nawala: patayin ito, hawakan ang M, isaksak ang USB at mag-flash ulit
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= I-unplug ang player: matatapos na ang download mode, at kusa itong magsisimula sa loob ng ilang segundo.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= I-unplug ang player, pagkatapos hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa: magre-restart ito papasok sa firmware nito.
 COPY THE CARD FILES
 = KOPYAHIN ANG MGA FILE NG CARD
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = bumalik na ang download mode
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = patayin ang player, tapos hawakan ang {0} habang kinukonekta ang USB, at patuloy na hawakan hanggang kumonekta
-unplug the player: download mode ends, and it starts by itself
-= i-unplug ang player: matatapos ang download mode, at kusa itong magsisimula
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= i-unplug ang player, pagkatapos hawakan ang power key (sa YP4: ang gitna ng D-pad) nang 10 s: magre-restart ito papasok sa firmware nito
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = wala pang USB disk ang Rockbox ng player na ito: ang mga file ng card ay inilalagay gamit ang card reader
 the player is not in download mode: switch it off, then hold {0} while connecting USB

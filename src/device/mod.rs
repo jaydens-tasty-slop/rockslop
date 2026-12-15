@@ -162,15 +162,19 @@ pub enum Lvl {
 /// A step of triage's key capture, with its seconds left.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeyStep {
+    /// the warning before it: hands off the player (not sampled)
+    Ready(u32),
     /// hands off: the keys at rest
     Rest(u32),
     /// each key once, one at a time
     Press(u32),
 }
 
-/// How long triage's key capture rests, and then listens for presses.
+/// How long triage's key capture warns, rests, and then listens for
+/// presses (time for a player's every key, one at a time).
+pub const KEYS_READY: u32 = 5;
 pub const KEYS_REST: u32 = 3;
-pub const KEYS_PRESS: u32 = 15;
+pub const KEYS_PRESS: u32 = 30;
 
 #[derive(Clone, Debug)]
 pub enum Event {

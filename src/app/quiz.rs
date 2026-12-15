@@ -662,6 +662,9 @@ impl App {
     pub(super) fn bus(&mut self, all: Vec<Plugged>) {
         let Some(h) = &mut self.hunt else { return };
         let base = h.base.get_or_insert_with(|| all.clone());
+        // one that left is forgotten: back on the same port (another player
+        // there, or this one in download mode), it's new
+        base.retain(|b| all.iter().any(|p| triage::same(b, p)));
         let idle = matches!(h.triage, Triage::Idle);
         if idle && h.found.as_ref().is_some_and(|(f, _)| !all.iter().any(|p| (p.vid, p.pid) == (f.vid, f.pid))) {
             h.found = None;
@@ -872,11 +875,14 @@ impl App {
             (Triage::Idle, Some(c)) => {
                 let family = c.family().map(|f| f.kind().name());
                 let says = match c {
-                    Class::Known { rom, .. } => {
+                    Class::Known { rom, family: f } => {
                         let mut s = tf("This player uses the same chip as the {0}. We don't support it yet, but we can learn it.", &[&family.unwrap_or("")]);
                         if !rom {
                             s += "\n";
                             s += &tf("In download mode, triage reads its flash too: the {0}'s steps may work on it.", &[&family.unwrap_or("")]);
+                        } else if f == Family::Sl6801 {
+                            s += "\n";
+                            s += tr("Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.");
                         }
                         s
                     }
@@ -913,6 +919,7 @@ impl App {
                 // the key capture: the user's part, big
                 if let Some(k) = self.job.keys {
                     let (title, sub, col) = match k {
+                        KeyStep::Ready(s) => (tr("KEY TEST NEXT"), tf("take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s", &[&s.to_string()]), pal::AMBER),
                         KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS"), tf("rockslop reads the keys at rest first · {0} s", &[&s.to_string()]), pal::AMBER),
                         KeyStep::Press(s) => (
                             tr("PRESS EACH KEY, ONE AT A TIME"),

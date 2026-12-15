@@ -807,10 +807,16 @@ CONTINUE
 = POKRAČOVAŤ
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triáž prečíta, čo vie, nič nezapíše a uloží súbor na priloženie k hláseniu chyby.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triáž potom otestuje tlačidlá: nedotýkaj sa prehrávača, kým ťa rockslop nepožiada o ich stlačenie.
 TRIAGE SAVED
 = TRIÁŽ ULOŽENÁ
 TRIAGE FAILED
 = TRIÁŽ ZLYHALA
+KEY TEST NEXT
+= NASLEDUJE TEST TLAČIDIEL
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= dones ruky z prehrávača: rockslop najprv číta tlačidlá v pokoji, potom ťa požiada o stlačenie každého · {0} s
 HANDS OFF THE KEYS
 = NEDOTÝKAJTE SA TLAČIDIEL
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Súbor obsahuje kópiu firmvéru prehrávača a jeho nastavení vrátane adresy Bluetooth. Nechcete to zverejniť? Pošlite ho e-mailom na {0}, s číslom problému v predmete.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Ako opustiť režim sťahovania: podrž jeho tlačidlo napájania (pri väčšine stredné tlačidlo) 10 sekúnd či dlhšie a prehrávač sa reštartuje do svojho firmvéru. Alebo odpoj USB a stlač otvor na reset a nedrž pritom žiadne tlačidlo: prehrávač potom zostane vypnutý, kým nepodržíš tlačidlo napájania. Samotné odpojenie režim sťahovania neukončí.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Ako opustiť režim sťahovania: odpoj USB. Do niekoľkých sekúnd prehrávač sám spustí vlastný firmvér.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Ako opustiť režim sťahovania: odpoj USB a potom podrž tlačidlo napájania (pri YP4 stred smerového ovládača) 10 sekúnd či dlhšie: prehrávač sa reštartuje do svojho firmvéru.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Ako opustiť režim sťahovania: odpoj USB, potom stlač otvor na reset alebo podrž tlačidlo napájania asi 10 sekúnd. Prehrávač sa reštartuje do svojho firmvéru.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = VYPNI, PODRŽ M, PRIPOJ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Prerušené? Nič sa nestratí: vypni, podrž M, pripoj USB a flashuj znova
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Odpoj prehrávač: režim sťahovania sa tým skončí a prehrávač sa do niekoľkých sekúnd sám spustí.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Odpoj prehrávač a potom podrž jeho tlačidlo napájania (pri YP4 stred smerového ovládača) 10 sekúnd či dlhšie: reštartuje sa do svojho firmvéru.
 COPY THE CARD FILES
 = KOPÍROVAŤ SÚBORY KARTY
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = režim sťahovania je späť
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = vypni prehrávač, potom podrž {0} pri pripájaní USB a drž, kým sa nepripojí
-unplug the player: download mode ends, and it starts by itself
-= odpoj prehrávač: režim sťahovania sa skončí a prehrávač sa sám spustí
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= odpoj prehrávač a potom podrž tlačidlo napájania (pri YP4: stred smerového ovládača) 10 s: reštartuje sa do svojho firmvéru
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox tohto prehrávača zatiaľ nemá USB disk: súbory karty sa dostanú na kartu cez čítačku kariet
 the player is not in download mode: switch it off, then hold {0} while connecting USB

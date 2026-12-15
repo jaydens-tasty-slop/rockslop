@@ -807,10 +807,16 @@ CONTINUE
 = متابعة
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = يقرأ الفحص ما يستطيع، ولا يكتب شيئًا، ويحفظ ملفًا لإرفاقه ببلاغ خلل.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= يختبر الفحص بعد ذلك مفاتيحه: أبقِ يديك بعيدًا عن المشغل إلى أن يطلب منك rockslop الضغط عليها.
 TRIAGE SAVED
 = تم حفظ الفحص
 TRIAGE FAILED
 = فشل الفحص
+KEY TEST NEXT
+= اختبار المفاتيح التالي
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= ارفع يديك عن المشغل: يقرأ rockslop مفاتيحه وهي ساكنة، ثم يطلب منك الضغط على كل مفتاح · {0} ث
 HANDS OFF THE KEYS
 = ارفع يديك عن المفاتيح
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = يحتوي الملف على نسخة من برنامج مشغّلك الثابت وإعداداته، ومنها عنوان البلوتوث الخاص به. لا تريد نشر ذلك علناً؟ أرسله بالبريد إلى {0} بدلاً من ذلك، مع رقم البلاغ في الموضوع.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = للخروج من وضع التنزيل: اضغط مطولًا على مفتاح التشغيل (وهو في أغلبها مفتاح الوسط) 10 ثوانٍ أو أكثر، فيعيد المشغل التشغيل إلى برنامجه الخاص. أو افصل USB واضغط ثقب إعادة الضبط دون الضغط على أي مفتاح: يبقى المشغل مطفأً حتى تضغط مطولًا على مفتاح التشغيل. الفصل وحده لا يُنهي وضع التنزيل.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= للخروج من وضع التنزيل: افصل USB. خلال بضع ثوانٍ يبدأ المشغل برنامجه الخاص من تلقاء نفسه.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= للخروج من وضع التنزيل: افصل USB، ثم اضغط مطولًا على مفتاح التشغيل (في YP4 هو مركز لوحة الاتجاهات) 10 ثوانٍ أو أكثر: فيعيد المشغل التشغيل إلى برنامجه الخاص.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = للخروج من وضع التنزيل: افصل USB، ثم اضغط ثقب إعادة الضبط، أو اضغط مطولًا على مفتاح التشغيل نحو 10 ثوانٍ. يعيد المشغل التشغيل إلى برنامجه الخاص.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = أطفئه، اضغط M، وصّل USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = انقطعت العملية؟ لم يضع شيء: أطفئه، اضغط M، وصّل USB وأعد الفلاش
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= افصل المشغل: عندها ينتهي وضع التنزيل، ويبدأ من تلقاء نفسه خلال بضع ثوانٍ.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= افصل المشغل، ثم اضغط مطولًا على مفتاح التشغيل (في YP4 هو مركز لوحة الاتجاهات) 10 ثوانٍ أو أكثر: فيعيد المشغل التشغيل إلى برنامجه الخاص.
 COPY THE CARD FILES
 = انسخ ملفات البطاقة
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = عاد وضع التنزيل
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = أطفئ المشغل، ثم اضغط {0} أثناء توصيل USB، واستمر حتى يتصل
-unplug the player: download mode ends, and it starts by itself
-= افصل المشغل: ينتهي وضع التنزيل، ويبدأ من تلقاء نفسه
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= افصل المشغل، ثم اضغط مطولًا على مفتاح التشغيل (في YP4: مركز لوحة الاتجاهات) 10 s: يعيد التشغيل إلى برنامجه الخاص
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = لا يحتوي Rockbox في هذا المشغل على قرص USB بعد: تُنقل ملفات بطاقته بقارئ بطاقات
 the player is not in download mode: switch it off, then hold {0} while connecting USB

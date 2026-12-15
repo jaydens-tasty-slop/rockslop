@@ -133,7 +133,7 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 # a note on the payload panel
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 # done screen: this player cannot be restarted from download mode
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 
 ## Card reader (a player whose Rockbox has no USB disk yet: its microSD
 ## card goes in the computer's card reader for the card files)
@@ -157,7 +157,7 @@ Put the card back in the player, then switch it on.
 download mode is back
 # {0} = the key held: M, POWER + VOL- or VOL- (stays as is)
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
-unplug the player: download mode ends, and it starts by itself
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 the player did not come back in download mode within 5 minutes; nothing was written
@@ -763,10 +763,14 @@ TRIAGE IT
 REPORT IT
 CONTINUE
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
+# before triage starts on a YP3-family chip in download mode
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
 TRIAGE SAVED
 TRIAGE FAILED
-# triage's key test: first the keys at rest, then the user presses each
-# one. {0} = seconds left
+# triage's key test: a warning, then the keys at rest, then the user
+# presses each one. {0} = seconds left
+KEY TEST NEXT
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
 HANDS OFF THE KEYS
 rockslop reads the keys at rest first · {0} s
 PRESS EACH KEY, ONE AT A TIME
@@ -798,7 +802,7 @@ The file holds a copy of your player's firmware and its settings, including its 
 # YP4 family, the TS17 family, and a chip rockslop doesn't know. The last
 # line follows the first, third and fourth.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
 Don't leave it in download mode: it doesn't switch itself off.

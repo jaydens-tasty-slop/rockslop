@@ -807,10 +807,16 @@ CONTINUE
 = TĘSTI
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Diagnozė perskaito, ką gali, nieko neįrašo ir išsaugo failą, kurį pridėsi prie pranešimo apie klaidą.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Tada diagnozė išbando klavišus: nelieskite grotuvo, kol rockslop neprašys jų paspausti.
 TRIAGE SAVED
 = DIAGNOZĖ IŠSAUGOTA
 TRIAGE FAILED
 = DIAGNOZĖ NEPAVYKO
+KEY TEST NEXT
+= TOLIAU KLAVIŠŲ TESTAS
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= nuimk rankas nuo grotuvo: rockslop pirmiausia nuskaito klavišus ramybės būsenoje, tada paprašys paspausti kiekvieną · {0} s
 HANDS OFF THE KEYS
 = NELIESKITE KLAVIŠŲ
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Faile yra grotuvo programinės aparatinės įrangos ir jo nustatymų kopija, įskaitant jo Bluetooth adresą. Nenorite to skelbti viešai? Išsiųskite jį el. paštu adresu {0}, temoje nurodę pranešimo numerį.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Kaip išeiti iš atsisiuntimo režimo: palaikyk jo maitinimo klavišą (daugumoje centrinį mygtuką) 10 sekundžių ar ilgiau, ir grotuvas pasileis iš naujo į savo firmware. Arba atjunk USB ir paspausk atstatymo skylutę nelaikydamas jokio klavišo: tada jis lieka išjungtas, kol palaikysi maitinimo klavišą. Vien atjungus atsisiuntimo režimas nesibaigia.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Kaip išeiti iš atsisiuntimo režimo: atjunk USB. Per kelias sekundes grotuvas pats paleidžia savo firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Kaip išeiti iš atsisiuntimo režimo: atjunk USB, tada palaikyk maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau: grotuvas pasileis iš naujo į savo firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Kaip išeiti iš atsisiuntimo režimo: atjunk USB, tada paspausk atstatymo skylutę arba palaikyk maitinimo klavišą maždaug 10 sekundžių. Grotuvas pasileidžia iš naujo į savo firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = IŠJUNK, LAIKYK M, JUNK USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Nutrūko? Nieko nepraradai: išjunk, laikyk M, prijunk USB ir įrašyk iš naujo
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Atjunk grotuvą: tada atsisiuntimo režimas baigiasi, ir per kelias sekundes jis pats įsijungia.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Atjunk grotuvą, tada palaikyk jo maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau: jis pasileis iš naujo į savo firmware.
 COPY THE CARD FILES
 = KOPIJUOTI KORTELĖS FAILUS
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = atsisiuntimo režimas vėl veikia
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = išjunk grotuvą, tada laikyk {0} jungdamas USB ir laikyk, kol prisijungs
-unplug the player: download mode ends, and it starts by itself
-= atjunk grotuvą: atsisiuntimo režimas baigiasi, ir jis pats įsijungia
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= atjunk grotuvą, tada palaikyk maitinimo klavišą (YP4: krypčių mygtuko vidurys) 10 s: jis pasileis iš naujo į savo firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = šio grotuvo Rockbox dar neturi USB disko: kortelės failai įrašomi kortelių skaitytuvu
 the player is not in download mode: switch it off, then hold {0} while connecting USB

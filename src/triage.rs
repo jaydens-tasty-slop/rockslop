@@ -28,14 +28,15 @@ pub const KIT_EMAIL: &str = "rockslop@jayd.ml";
 ///   YP3, YP3-S and YP3-A, unplugged, by hand, 2026-12-15); unplugged,
 ///   RESET leaves it off (on USB a reset can land in download mode again
 ///   with the first YP3 release); unplugging alone doesn't end it.
-/// - SL6806: its ROM's own download mode ends when the host goes quiet,
-///   and starts the firmware (read from the ROM).
+/// - SL6806: unplugged, the YP4 stayed in it (by hand, 2026-12-15),
+///   though its ROM reads as if it ends when the host goes quiet; the
+///   power key held 10 s restarted it.
 /// - Lark: RESET, or on/off held about 7 s (the TS17's), restarts it into
 ///   its firmware; held with USB in, it may come back in download mode.
-/// Left alone, it doesn't end, but on the SL6806.
+/// Left alone, it doesn't end.
 pub const WAY_OUT: [&str; 5] = [
     "To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.",
-    "To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.",
+    "To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.",
     "To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.",
     "If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.",
     "Don't leave it in download mode: it doesn't switch itself off.",
@@ -48,7 +49,7 @@ pub fn way_out(c: Class) -> Option<(&'static str, bool)> {
     match c {
         Class::Known { rom: false, .. } | Class::Rockbox(_) => None,
         Class::Known { family: Family::Sl6801, .. } => Some((WAY_OUT[0], true)),
-        Class::Known { family: Family::Sl6806, .. } => Some((WAY_OUT[1], false)),
+        Class::Known { family: Family::Sl6806, .. } => Some((WAY_OUT[1], true)),
         Class::Known { family: Family::Lark, .. } => Some((WAY_OUT[2], true)),
         Class::Actions | Class::Unknown => Some((WAY_OUT[3], true)),
     }
@@ -169,13 +170,33 @@ pub fn same(a: &Plugged, b: &Plugged) -> bool {
 }
 
 /// The device the unknown path is about: one that turned up since `base`
-/// (a chip rockslop knows first), else a chip of ours already plugged in
-/// (not a player running Rockbox: there's nothing to triage in that).
+/// (a chip rockslop knows first), else the one chip of ours already
+/// plugged in, if there is just one (not a player running Rockbox:
+/// there's nothing to triage in that; and with two, which one is unknown).
 pub fn pick<'a>(base: &[Plugged], now: &'a [Plugged]) -> Option<&'a Plugged> {
+    pick_new(base, now).or_else(|| match plugged_in(now).as_slice() {
+        [one] => Some(*one),
+        _ => None,
+    })
+}
+
+/// Only a device that turned up since `base` (a chip rockslop knows first).
+pub fn pick_new<'a>(base: &[Plugged], now: &'a [Plugged]) -> Option<&'a Plugged> {
     let new = new(base, now);
     let ours = |p: &&Plugged| Class::of(p) != Class::Unknown;
-    let chip = |p: &&Plugged| usb::ours(p.vid) && matches!(Class::of(p), Class::Known { .. } | Class::Actions);
-    new.iter().copied().find(ours).or(new.first().copied()).or_else(|| now.iter().find(chip))
+    new.iter().copied().find(ours).or(new.first().copied())
+}
+
+/// The chips of ours on the bus that triage could read or walk to
+/// download mode.
+fn plugged_in(now: &[Plugged]) -> Vec<&Plugged> {
+    now.iter().filter(|p| usb::ours(p.vid) && matches!(Class::of(p), Class::Known { .. } | Class::Actions)).collect()
+}
+
+/// Whether `p` was on the bus at the start (`base`): taken only because
+/// nothing new turned up, so a device that does turn up wins.
+pub fn was_there(base: &[Plugged], p: &Plugged) -> bool {
+    base.iter().any(|b| same(b, p))
 }
 
 /// While the user looks for a `family`'s download mode: only a device of
@@ -434,6 +455,16 @@ mod tests {
         let rockbox = dev(0x1209, 0x0001, None);
         assert!(pick(&[rockbox.clone()], &[rockbox.clone()]).is_none(), "not a player running Rockbox already");
         assert_eq!(pick(&[rockbox.clone(), player.clone()], &[rockbox.clone(), player.clone()]), Some(&player));
+        // two of ours there already (another session's on a bench, say):
+        // neither, until one turns up
+        let rom = Plugged { at: (5, 9), ..dev(0x301a, 0x2800, Some("20201111000001")) };
+        let both = [player.clone(), rom.clone()];
+        assert!(pick(&both, &both).is_none(), "which one is unknown");
+        let yp4 = Plugged { at: (5, 11), ..dev(0x301a, 0x2800, Some("20220320000001")) };
+        let more = [player.clone(), rom.clone(), yp4.clone()];
+        assert_eq!(pick(&both, &more), Some(&yp4));
+        assert!(pick_new(&[rom.clone()], &[rom.clone()]).is_none(), "only what turned up");
+        assert!(was_there(&[rom.clone()], &rom) && !was_there(&[rom.clone()], &yp4));
     }
 
     #[test]

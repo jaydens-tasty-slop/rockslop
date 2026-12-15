@@ -472,7 +472,7 @@ impl Sim {
         }
         ev.ok("flash checksum OK");
         if kind == Kind::Yp4 {
-            ev.warn("unplug the player: download mode ends, and it starts by itself");
+            ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
             if !restoring {
                 ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
             }
@@ -577,6 +577,10 @@ impl Sim {
                     }
                     a.add("bootrom.bin", self.firmware(lo, (hi - lo) as usize), "the SL6801's boot ROM");
                     // the key capture, played: rest, then three presses
+                    for s in (1..=KEYS_READY).rev() {
+                        ev.send(Event::Keys(Some(KeyStep::Ready(s))));
+                        self.nap(1000);
+                    }
                     for s in (1..=KEYS_REST).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(1000);

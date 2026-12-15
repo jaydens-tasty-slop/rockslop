@@ -807,10 +807,16 @@ CONTINUE
 = CONTINUĂ
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Diagnosticul citește ce poate, nu scrie nimic și salvează un fișier de atașat la un raport de bug.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Apoi diagnosticul testează tastele: nu atinge playerul până când rockslop nu îți cere să le apeși.
 TRIAGE SAVED
 = DIAGNOSTIC SALVAT
 TRIAGE FAILED
 = DIAGNOSTIC EȘUAT
+KEY TEST NEXT
+= URMEAZĂ TESTUL TASTELOR
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= ia mâinile de pe player: rockslop citește mai întâi tastele în repaus, apoi îți cere să apeși fiecare · {0} s
 HANDS OFF THE KEYS
 = NU ATINGEȚI TASTELE
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Fișierul conține o copie a firmware-ului playerului și a setărilor lui, inclusiv adresa lui Bluetooth. Preferați să nu-l publicați? Trimiteți-l prin e-mail la {0}, cu numărul problemei în subiect.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Pentru a ieși din modul download: ține apăsată tasta lui de pornire (la cele mai multe, tasta centrală) 10 secunde sau mai mult și playerul repornește în firmware-ul lui. Sau deconectează USB-ul și apasă orificiul de reset fără să ții vreo tastă: playerul rămâne oprit până când ții apăsată tasta de pornire. Doar deconectarea nu încheie modul download.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Pentru a ieși din modul download: deconectează USB-ul. În câteva secunde playerul își pornește singur propriul firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Pentru a ieși din modul download: deconectează USB-ul, apoi ține apăsată tasta de pornire (la YP4, centrul padului direcțional) 10 secunde sau mai mult: playerul repornește în firmware-ul lui.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Pentru a ieși din modul download: deconectează USB-ul, apoi apasă orificiul de reset sau ține apăsată tasta de pornire cam 10 secunde. Playerul repornește în firmware-ul lui.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = OPREȘTE, ȚINE M, CONECTEAZĂ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Întrerupt? Nu se pierde nimic: oprește, ține M, conectează USB și rescrie din nou
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Deconectează playerul: atunci modul download se încheie și pornește singur în câteva secunde.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Deconectează playerul, apoi ține apăsată tasta lui de pornire (la YP4, centrul padului direcțional) 10 secunde sau mai mult: repornește în firmware-ul lui.
 COPY THE CARD FILES
 = COPIAZĂ FIȘIERELE CARDULUI
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = modul download e înapoi
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = oprește playerul, apoi ține {0} la conectarea USB și ține până se conectează
-unplug the player: download mode ends, and it starts by itself
-= deconectează playerul: modul download se încheie și pornește singur
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= deconectează playerul, apoi ține apăsată tasta de pornire (a lui YP4: centrul padului direcțional) 10 s: repornește în firmware-ul lui
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox-ul acestui player nu are încă disc USB: fișierele cardului se pun cu un cititor de card
 the player is not in download mode: switch it off, then hold {0} while connecting USB

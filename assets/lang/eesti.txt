@@ -807,10 +807,16 @@ CONTINUE
 = JÄTKA
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Diagnostika loeb, mis saab, ei kirjuta midagi ja salvestab faili, mille saab vea aruandele lisada.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Seejärel testib diagnostika nuppe: ära puuduta mängijat, kuni rockslop palub sul neid vajutada.
 TRIAGE SAVED
 = DIAGNOSTIKA SALVESTATUD
 TRIAGE FAILED
 = DIAGNOSTIKA EBAÕNNESTUS
+KEY TEST NEXT
+= JÄRGMISEKS NUPUTEST
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= võta käed mängijalt ära: rockslop loeb nuppe esmalt puhkeolekus ja palub siis vajutada igaüht · {0} s
 HANDS OFF THE KEYS
 = KÄED NUPPUDELT ÄRA
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Fail sisaldab koopiat mängija püsivarast ja seadetest, sealhulgas selle Bluetoothi aadressi. Ei taha seda avalikult postitada? Saada see hoopis e-postiga aadressile {0}, teema reale probleemi number.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Laadimisrežiimist väljumiseks: hoia selle toitenuppu (enamikul keskmist nuppu) all 10 sekundit või kauem ja mängija taaskäivitub oma firmware'i. Või ühenda USB lahti ja vajuta lähtestusauku ilma ühtegi nuppu hoidmata: siis jääb mängija välja lülitatuks, kuni hoiad toitenuppu all. Ainult lahti ühendamine laadimisrežiimi ei lõpeta.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Laadimisrežiimist väljumiseks: ühenda USB lahti. Mõne sekundi jooksul käivitab mängija ise oma firmware'i.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Laadimisrežiimist väljumiseks: ühenda USB lahti ja hoia siis toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem: mängija taaskäivitub oma firmware'i.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Laadimisrežiimist väljumiseks: ühenda USB lahti, siis vajuta lähtestusauku või hoia toitenuppu all umbes 10 sekundit. Mängija taaskäivitub oma firmware'i.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = LÜLITA VÄLJA, HOIA M, ÜHENDA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Katkes? Midagi ei lähe kaduma: lülita välja, hoia M, ühenda USB ja flash uuesti
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Ühenda mängija lahti: siis laadimisrežiim lõpeb ja see käivitub mõne sekundi jooksul ise.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Ühenda mängija lahti ja hoia siis selle toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem: see taaskäivitub oma firmware'i.
 COPY THE CARD FILES
 = KOPEERI KAARDI FAILID
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = laadimisrežiim on tagasi
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = lülita mängija välja, siis hoia {0} USB ühendamisel ja hoia edasi, kuni ühendus tekib
-unplug the player: download mode ends, and it starts by itself
-= ühenda mängija lahti: laadimisrežiim lõpeb ja see käivitub ise
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= ühenda mängija lahti ja hoia siis toitenuppu (YP4-l: juhtnupu keskmine) all 10 s: see taaskäivitub oma firmware'i
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = selle mängija Rockboxil pole veel USB-ketast: kaardi failid pannakse peale kaardilugejaga
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -807,10 +807,16 @@ CONTINUE
 = जारी रखें
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triage जो पढ़ सकता है पढ़ता है, कुछ नहीं लिखता, और बग रिपोर्ट के लिए एक फ़ाइल सहेजता है।
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= इसके बाद Triage बटनों की जाँच करता है: जब तक rockslop आपसे बटन दबाने को न कहे, प्लेयर को हाथ न लगाएँ।
 TRIAGE SAVED
 = TRIAGE सहेजा
 TRIAGE FAILED
 = TRIAGE विफल
+KEY TEST NEXT
+= आगे: कुंजी परीक्षण
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= प्लेयर से हाथ हटाएँ: rockslop पहले बिना दबाए बटन पढ़ता है, फिर आपसे हर बटन दबाने को कहेगा · {0} से.
 HANDS OFF THE KEYS
 = बटनों से हाथ हटाएँ
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = इस फ़ाइल में आपके प्लेयर के फ़र्मवेयर और उसकी सेटिंग्स की कॉपी है, उसका ब्लूटूथ पता भी। इसे सार्वजनिक नहीं करना चाहते? इसकी जगह इसे {0} पर ईमेल करें, विषय में इश्यू का नंबर लिखें।
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = डाउनलोड मोड से बाहर निकलने के लिए: उसका पावर बटन (ज़्यादातर में बीच की कुंजी) 10 सेकंड या उससे ज़्यादा दबाए रखें, और प्लेयर अपने फ़र्मवेयर में फिर से चालू हो जाता है। या USB अनप्लग करें और कोई भी बटन दबाए बिना रीसेट छेद दबाएँ: प्लेयर तब तक बंद रहता है जब तक आप पावर बटन दबाकर न रखें। सिर्फ़ अनप्लग करने से डाउनलोड मोड खत्म नहीं होता।
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= डाउनलोड मोड से बाहर निकलने के लिए: USB अनप्लग करें। कुछ ही सेकंड में प्लेयर अपने-आप अपना फ़र्मवेयर चालू कर लेता है।
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= डाउनलोड मोड से बाहर निकलने के लिए: USB अनप्लग करें, फिर पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें: प्लेयर अपने फ़र्मवेयर में फिर से चालू हो जाता है।
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = डाउनलोड मोड से बाहर निकलने के लिए: USB अनप्लग करें, फिर रीसेट छेद दबाएँ, या पावर बटन लगभग 10 सेकंड दबाए रखें। प्लेयर अपने फ़र्मवेयर में फिर से चालू हो जाता है।
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = बंद करें, M दबाएँ, USB लगाएँ
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = बीच में रुका? कुछ नहीं खोया: बंद करें, M दबाएँ, USB लगाएँ और फिर से फ़्लैश करें
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= प्लेयर अनप्लग करें: तब डाउनलोड मोड खत्म हो जाता है, और यह कुछ ही सेकंड में अपने-आप चालू हो जाता है।
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= प्लेयर अनप्लग करें, फिर उसका पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें: वह अपने फ़र्मवेयर में फिर से चालू हो जाता है।
 COPY THE CARD FILES
 = कार्ड की फ़ाइलें कॉपी करें
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = डाउनलोड मोड वापस आ गया
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = प्लेयर बंद करें, फिर USB जोड़ते समय {0} दबाएँ, और जुड़ने तक दबाए रखें
-unplug the player: download mode ends, and it starts by itself
-= प्लेयर अनप्लग करें: डाउनलोड मोड खत्म होता है, और यह अपने-आप चालू हो जाता है
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= प्लेयर अनप्लग करें, फिर पावर बटन (YP4 का: डी-पैड का बीच) 10 s दबाए रखें: वह अपने फ़र्मवेयर में फिर से चालू हो जाता है
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = इस प्लेयर के Rockbox में अभी USB डिस्क नहीं है: कार्ड की फ़ाइलें कार्ड रीडर से जाती हैं
 the player is not in download mode: switch it off, then hold {0} while connecting USB

@@ -807,10 +807,16 @@ CONTINUE
 = ΣΥΝΕΧΕΙΑ
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Το triage διαβάζει ό,τι μπορεί, δεν γράφει τίποτα και αποθηκεύει ένα αρχείο για συνημμένο σε αναφορά σφάλματος.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Στη συνέχεια το triage δοκιμάζει τα πλήκτρα: μην αγγίζεις τη συσκευή μέχρι να σου ζητήσει το rockslop να τα πατήσεις.
 TRIAGE SAVED
 = ΤΟ TRIAGE ΑΠΟΘΗΚΕΥΤΗΚΕ
 TRIAGE FAILED
 = ΤΟ TRIAGE ΑΠΕΤΥΧΕ
+KEY TEST NEXT
+= ΕΠΟΜΕΝΩΣ ΔΟΚΙΜΗ ΠΛΗΚΤΡΩΝ
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= βγάλε τα χέρια σου από τη συσκευή: το rockslop διαβάζει πρώτα τα πλήκτρα σε ηρεμία και μετά σου ζητά να πατήσεις το καθένα · {0} δ
 HANDS OFF THE KEYS
 = ΜΗΝ ΑΓΓΙΖΕΤΕ ΤΑ ΠΛΗΚΤΡΑ
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Το αρχείο περιέχει αντίγραφο του υλικολογισμικού της συσκευής και των ρυθμίσεών της, μαζί με τη διεύθυνση Bluetooth της. Προτιμάτε να μην το δημοσιεύσετε; Στείλτε το με email στο {0}, με τον αριθμό του θέματος στο θέμα.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Για έξοδο από τη λειτουργία λήψης: κράτα πατημένο το πλήκτρο τροφοδοσίας της (στις περισσότερες, το κεντρικό πλήκτρο) 10 δευτερόλεπτα ή περισσότερο, και η συσκευή επανεκκινεί στο firmware της. Ή αποσύνδεσε το USB και πάτα την οπή reset χωρίς να κρατάς κανένα πλήκτρο: μένει σβηστή μέχρι να κρατήσεις πατημένο το πλήκτρο τροφοδοσίας. Η αποσύνδεση μόνη της δεν τερματίζει τη λειτουργία λήψης.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB. Μέσα σε λίγα δευτερόλεπτα η συσκευή ξεκινά μόνη της το δικό της firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) 10 δευτερόλεπτα ή περισσότερο: η συσκευή επανεκκινεί στο firmware της.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Για έξοδο από τη λειτουργία λήψης: αποσύνδεσε το USB, μετά πάτα την οπή reset ή κράτα πατημένο το πλήκτρο τροφοδοσίας περίπου 10 δευτερόλεπτα. Η συσκευή επανεκκινεί στο firmware της.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ΣΒΗΣΕ, ΚΡΑΤΑ M, ΣΥΝΔΕΣΕ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Διακόπηκε; Δεν χάθηκε τίποτα: σβήσε, κράτα M, σύνδεσε USB και κάνε ξανά flash
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Αποσύνδεσε τη συσκευή: τότε η λειτουργία λήψης τελειώνει, και ξεκινά μόνη της μέσα σε λίγα δευτερόλεπτα.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) της 10 δευτερόλεπτα ή περισσότερο: επανεκκινεί στο firmware της.
 COPY THE CARD FILES
 = ΑΝΤΙΓΡΑΦΗ ΑΡΧΕΙΩΝ
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = η λειτουργία λήψης επέστρεψε
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = σβήσε τη συσκευή, μετά κράτα το {0} όσο συνδέεις USB και συνέχισε μέχρι να συνδεθεί
-unplug the player: download mode ends, and it starts by itself
-= αποσύνδεσε τη συσκευή: η λειτουργία λήψης τελειώνει, και ξεκινά μόνη της
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (του YP4: το κέντρο του σταυρού) 10 s: επανεκκινεί στο firmware της
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = το Rockbox αυτής της συσκευής δεν έχει ακόμη δίσκο USB: τα αρχεία κάρτας μπαίνουν με αναγνώστη καρτών
 the player is not in download mode: switch it off, then hold {0} while connecting USB

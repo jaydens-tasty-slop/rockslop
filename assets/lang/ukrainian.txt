@@ -807,10 +807,16 @@ CONTINUE
 = ДАЛІ
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Тріаж читає що може, нічого не пише й зберігає файл для додавання до звіту про помилку.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Потім тріаж перевірить кнопки: не торкайся плеєра, доки rockslop не попросить їх натиснути.
 TRIAGE SAVED
 = ТРІАЖ ЗБЕРЕЖЕНО
 TRIAGE FAILED
 = ТРІАЖ НЕ ВДАВСЯ
+KEY TEST NEXT
+= ДАЛІ ТЕСТ КНОПОК
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= прибери руки від плеєра: rockslop спершу зчитує кнопки в спокої, потім попросить натиснути кожну · {0} с
 HANDS OFF THE KEYS
 = НЕ ТОРКАЙТЕСЯ КНОПОК
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Файл містить копію прошивки плеєра та його налаштувань, зокрема його адресу Bluetooth. Не хочете публікувати це відкрито? Надішліть його листом на {0}, вказавши номер звернення в темі.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Щоб вийти з режиму завантаження: потримай його кнопку живлення (у більшості це центральна клавіша) 10 секунд чи довше, і плеєр перезапуститься у свою прошивку. Або відключи USB і натисни в отвір скидання, не тримаючи жодної кнопки: тоді плеєр лишається вимкненим, доки ти не затиснеш кнопку живлення. Саме лише відключення кабелю режим завантаження не завершує.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Щоб вийти з режиму завантаження: відключи USB. За кілька секунд плеєр сам запустить свою прошивку.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Щоб вийти з режиму завантаження: відключи USB, потім потримай кнопку живлення (у YP4 це центр хрестовини) 10 секунд чи довше: плеєр перезапуститься у свою прошивку.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Щоб вийти з режиму завантаження: відключи USB, потім натисни в отвір скидання або потримай кнопку живлення приблизно 10 секунд. Плеєр перезапуститься у свою прошивку.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = ВИМКНИ, ТРИМАЙ M, ПІДКЛЮЧИ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Перервано? Нічого не втрачено: вимкни його, тримай M, підключи USB і запиши флеш знову
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Відключи плеєр: тоді режим завантаження завершиться, і за кілька секунд він сам запуститься.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Відключи плеєр, потім потримай його кнопку живлення (у YP4 це центр хрестовини) 10 секунд чи довше: він перезапуститься у свою прошивку.
 COPY THE CARD FILES
 = КОПІЮВАТИ ФАЙЛИ КАРТКИ
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = режим завантаження знову доступний
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = вимкни плеєр, потім тримай {0} під час підключення USB і тримай, доки не з'єднається
-unplug the player: download mode ends, and it starts by itself
-= відключи плеєр: режим завантаження завершується, і він сам запускається
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= відключи плеєр, потім потримай кнопку живлення (у YP4: центр хрестовини) 10 s: він перезапуститься у свою прошивку
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = у Rockbox цього плеєра ще нема USB-диска: файли картки копіюються через кардридер
 the player is not in download mode: switch it off, then hold {0} while connecting USB

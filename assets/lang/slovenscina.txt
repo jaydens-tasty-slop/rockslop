@@ -807,10 +807,16 @@ CONTINUE
 = NADALJUJ
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triaža prebere, kar zmore, nič ne zapiše in shrani datoteko za prilogo k prijavi napake.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triaža nato preizkusi tipke: ne dotikaj se predvajalnika, dokler te rockslop ne prosi, naj jih pritisneš.
 TRIAGE SAVED
 = TRIAŽA SHRANJENA
 TRIAGE FAILED
 = TRIAŽA NI USPELA
+KEY TEST NEXT
+= SLEDI TEST TIPK
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= odmakni roke od predvajalnika: rockslop najprej prebere tipke v mirovanju, nato te prosi, naj pritisneš vsako · {0} s
 HANDS OFF THE KEYS
 = NE DOTIKAJTE SE TIPK
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Datoteka vsebuje kopijo vdelane programske opreme predvajalnika in njegovih nastavitev, tudi njegov naslov Bluetooth. Je raje ne bi objavili javno? Pošljite jo po e-pošti na {0}, s številko prijave v zadevi.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Za izhod iz načina prenosa: drži njegovo tipko za vklop (pri večini sredinsko tipko) 10 sekund ali dlje in predvajalnik se znova zažene v svoj firmware. Ali pa odklopi USB in pritisni odprtino za ponastavitev brez držanja katere koli tipke: predvajalnik nato ostane izklopljen, dokler ne zadržiš tipke za vklop. Samo odklop načina prenosa ne konča.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Za izhod iz načina prenosa: odklopi USB. V nekaj sekundah predvajalnik sam zažene lastni firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Za izhod iz načina prenosa: odklopi USB, nato drži tipko za vklop (pri YP4 sredina smernega gumba) 10 sekund ali dlje: predvajalnik se znova zažene v svoj firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Za izhod iz načina prenosa: odklopi USB, nato pritisni odprtino za ponastavitev ali drži tipko za vklop približno 10 sekund. Predvajalnik se znova zažene v svoj firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = IZKLOPI, DRŽI M, PRIKLOPI USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Prekinjeno? Nič ni izgubljeno: izklopi ga, drži M, priključi USB in znova zapiši flash
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Odklopi predvajalnik: način prenosa se takrat konča in predvajalnik se v nekaj sekundah sam zažene.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Odklopi predvajalnik, nato drži njegovo tipko za vklop (pri YP4 sredina smernega gumba) 10 sekund ali dlje: znova se zažene v svoj firmware.
 COPY THE CARD FILES
 = KOPIRAJ DATOTEKE KARTICE
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = način prenosa je spet na voljo
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = izklopi predvajalnik, nato drži {0} ob priklopu USB in drži, dokler se ne poveže
-unplug the player: download mode ends, and it starts by itself
-= odklopi predvajalnik: način prenosa se konča in predvajalnik se sam zažene
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= odklopi predvajalnik, nato drži tipko za vklop (pri YP4: sredina smernega gumba) 10 s: znova se zažene v svoj firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox tega predvajalnika še nima USB diska: datoteke kartice gredo na kartico prek čitalnika kartic
 the player is not in download mode: switch it off, then hold {0} while connecting USB

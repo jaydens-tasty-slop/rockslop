@@ -183,7 +183,7 @@ player doesn't switch itself off, so don't leave it like that:
 | YP3 | hold the centre key 10 seconds or more: it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the centre key. (Plugged in, a reset can land it back in download mode: unplug first.) Unplugging alone doesn't end download mode. |
 | YP3-S, YP3-A | hold the centre key 10 seconds or more: it restarts into its firmware. Or slide the switch off, unplug USB, then slide it on. Unplugging alone doesn't end download mode. |
 | YP3-T28M | unplug USB, then press the reset pinhole without holding any key: it stays off. Hold **Power** to switch it on. |
-| YP4, M7, D30 | unplug USB: its download mode ends, and within a few seconds it starts its firmware by itself. |
+| YP4, M7, D30 | unplug USB, then hold its power key 10 seconds or more (the YP4: the centre of the d-pad; the M7 and D30: **Power**): it restarts into its firmware. (Unplugging alone left the YP4 in download mode.) |
 | TS17, TS28 | unplug USB, then press the reset pinhole, or hold the power key about 10 seconds: it restarts into its firmware. |
 
 A player that isn't listed, or doesn't work: press **TRIAGE** on the first
@@ -215,8 +215,9 @@ rockslop-cli flash PLAYER IMAGE --effing-send-it  # write any whole-flash image:
 rockslop-cli backups [yp3|ts17|ts28]
 rockslop-cli card                # where Rockbox's USB disk is mounted
 rockslop-cli quiz                # which player is mine? a few questions about how it looks
-rockslop-cli triage [--as-is]    # a player rockslop doesn't know: read it (writing nothing) for a bug report;
-                                 # a known chip in its own firmware: walks you to download mode first (--as-is: don't)
+rockslop-cli triage [--as-is] [--new]  # a player rockslop doesn't know: read it (writing nothing) for a bug report;
+                                 # a known chip in its own firmware: walks you to download mode first (--as-is: don't);
+                                 # one plugged in already is taken after 10 s (--new: only one plugged in after the start)
     --yes  (don't ask)  --wait SECS  (default 300)  --demo
     --no-backsies  (sign the first flash's waiver without typing it)
 ```

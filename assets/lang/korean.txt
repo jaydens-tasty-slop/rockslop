@@ -807,10 +807,16 @@ CONTINUE
 = 계속
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = 트리아지는 읽을 수 있는 것을 읽고, 아무것도 쓰지 않으며, 버그 신고에 첨부할 파일을 저장합니다.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= 이어서 트리아지가 키를 테스트합니다: rockslop이 키를 누르라고 할 때까지 플레이어에 손대지 마세요.
 TRIAGE SAVED
 = 트리아지 저장됨
 TRIAGE FAILED
 = 트리아지 실패
+KEY TEST NEXT
+= 다음은 키 테스트
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= 플레이어에서 손을 떼세요: rockslop이 먼저 아무것도 누르지 않은 상태를 읽고, 이어서 각 키를 누르라고 안내합니다 · {0}초
 HANDS OFF THE KEYS
 = 키에서 손을 떼세요
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = 이 파일에는 플레이어 펌웨어와 설정의 사본이 들어 있으며, 블루투스 주소도 포함됩니다. 공개하고 싶지 않다면 대신 {0} 으로 이메일을 보내 주세요. 제목에 이슈 번호를 적어 주세요.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = 다운로드 모드에서 나가려면: 전원 키(대부분 가운데 키)를 10초 이상 누르세요. 그러면 플레이어가 자체 펌웨어로 다시 시작해요. 또는 USB를 분리하고 아무 키도 누르지 않은 채 리셋 구멍을 누르세요: 전원 키를 길게 누를 때까지 꺼진 채로 있어요. 분리만 해서는 다운로드 모드가 끝나지 않아요.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= 다운로드 모드에서 나가려면: USB를 분리하세요. 몇 초 안에 플레이어가 스스로 자체 펌웨어를 시작해요.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= 다운로드 모드에서 나가려면: USB를 분리한 다음 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누르세요: 플레이어가 자체 펌웨어로 다시 시작해요.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = 다운로드 모드에서 나가려면: USB를 분리한 다음, 리셋 구멍을 누르거나 전원 키를 약 10초 동안 누르세요. 플레이어가 자체 펌웨어로 다시 시작해요.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = 전원 끄기, M 길게, USB 연결
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 중단됐나요? 잃은 것은 없습니다: 전원을 끄고, M 키를 누른 채 USB를 연결하여 다시 플래시하세요
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= 플레이어를 분리하세요: 그러면 다운로드 모드가 끝나고, 몇 초 안에 스스로 시작해요.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= 플레이어를 분리한 다음 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누르세요: 자체 펌웨어로 다시 시작해요.
 COPY THE CARD FILES
 = 카드 파일 복사
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = 다운로드 모드로 돌아왔습니다
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = 플레이어를 끄고, USB를 연결하는 동안 {0} 키를 누른 채 연결될 때까지 계속 누르세요
-unplug the player: download mode ends, and it starts by itself
-= 플레이어를 분리하세요: 다운로드 모드가 끝나고, 스스로 시작해요
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= 플레이어를 분리한 다음 전원 키(YP4의 전원 키: 방향 패드 가운데)를 10 s 누르세요: 자체 펌웨어로 다시 시작해요
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = 이 플레이어의 Rockbox에는 아직 USB 디스크가 없습니다: 카드 파일은 카드 리더로 넣습니다
 the player is not in download mode: switch it off, then hold {0} while connecting USB

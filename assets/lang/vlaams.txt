@@ -807,10 +807,16 @@ CONTINUE
 = DOORGAAN
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triage leest wat het kan, schrijft niets en bewaart een bestand om bij een bugmelding te voegen.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triage test daarna de toetsen: blijf van de speler af tot rockslop je vraagt ze in te drukken.
 TRIAGE SAVED
 = TRIAGE BEWAARD
 TRIAGE FAILED
 = TRIAGE MISLUKT
+KEY TEST NEXT
+= TOETSENTEST VOLGT
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= haal je handen van de speler: rockslop leest eerst de toetsen in rust en vraagt je dan elke toets in te drukken · {0} s
 HANDS OFF THE KEYS
 = HANDEN VAN DE TOETSEN
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Het bestand bevat een kopie van de firmware van de speler en zijn instellingen, ook zijn Bluetooth-adres. Liever niet openbaar plaatsen? Mail het dan naar {0}, met het nummer van de issue in het onderwerp.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Zo verlaat je de downloadmodus: houd zijn aan/uit-toets (bij de meeste de middelste toets) 10 seconden of langer ingedrukt, en hij herstart in zijn firmware. Of steek USB uit en druk in het resetgaatje zonder een toets ingedrukt te houden: dan blijft hij af tot je de aan/uit-toets ingedrukt houdt. Enkel uitsteken beëindigt de downloadmodus niet.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Zo verlaat je de downloadmodus: steek USB uit. Binnen enkele seconden start de speler vanzelf zijn eigen firmware.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Zo verlaat je de downloadmodus: steek USB uit en houd daarna zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt: de speler herstart in zijn firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Zo verlaat je de downloadmodus: steek USB uit en druk dan in het resetgaatje, of houd de aan/uit-toets ongeveer 10 seconden ingedrukt. De speler herstart in zijn firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = STEEK UIT, HOUD M, SLUIT USB AAN
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Onderbroken? Er gaat niets verloren: steek hem uit, houd M, sluit USB aan en flash opnieuw
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Steek de speler uit: dan stopt de downloadmodus, en hij start binnen enkele seconden vanzelf op.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Steek de speler uit en houd daarna zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt: hij herstart in zijn firmware.
 COPY THE CARD FILES
 = KOPIEER DE KAARTBESTANDEN
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = downloadmodus is terug
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = steek de speler uit, houd dan {0} ingedrukt terwijl je USB aansluit, en blijf houden tot hij verbindt
-unplug the player: download mode ends, and it starts by itself
-= steek de speler uit: de downloadmodus stopt, en hij start vanzelf op
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= steek de speler uit en houd daarna de aan/uit-toets (die van de YP4: het midden van het richtingspad) 10 s ingedrukt: hij herstart in zijn firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox van deze speler heeft nog geen USB-schijf: de kaartbestanden gaan erop met een kaartlezer
 the player is not in download mode: switch it off, then hold {0} while connecting USB

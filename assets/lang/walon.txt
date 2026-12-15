@@ -807,10 +807,16 @@ CONTINUE
 = CONTINUER
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Li triaje lit çou k' i pout, n' scrît rén, et schape on fitchî a djonde a on rapoirt di bug.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Li triaje assaye adon les bouts: n' toucheloz nén l' aparey disqu' a tant ki rockslop vos dimande di les peskî.
 TRIAGE SAVED
 = TRIAJE SCHAPÉ
 TRIAGE FAILED
 = TRIAJE FALÎ
+KEY TEST NEXT
+= PU TARD, ASSAY DES BOUTS
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= distchôkîz vos mwins do l' aparey: rockslop lét d' abôrd les bouts å rpos, adon vos dimande di peskî so tchake bout · {0} s
 HANDS OFF THE KEYS
 = NE TOUCHÎZ PUS ÅS BOUTS
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Li fitchî a ene copeye do firmware di vosse djouweu et di ses apontiaedjes, avou s' adresse Bluetooth. Vos n' voloz nén l' mete al vuwe di tertos? Evoyîz-l' pa emile a {0}, avou l' limero do raport dins l' sudjet.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Po cwiter l' mode tcherdjaedje: tinez s' bout d' alumaedje (so l' pupårt, li boton do mitan) 10 segondes ou pus, et l' aparey rienonde so s' firmware. Ou bén distchôkîz l' USB et clitchîz l' trô di rimete a zero sins tini nou bout: l' aparey dimeure distindou disqu' a tant ki vos tinoz l' bout d' alumaedje. Distchôkî tot seu ni fwait nén cwiter l' mode tcherdjaedje.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB. E sacwantès segondes, l' aparey enonde si prôpe firmware tot seu.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Po cwiter l' mode tcherdjaedje: distchôkîz l' USB, adon tinez s' bout d' alumaedje (so l' YP4, li mitan do crou) 10 segondes ou pus: l' aparey rienonde so s' firmware.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Po cwiter l' mode tcherdjaedje: distchôkîz l' USB, puis clitchîz l' trô di rimete a zero, ou tinez l' bout d' alumaedje 10 segondes a pô près. L' aparey rienonde so s' firmware.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = DISTINDEZ, TINEZ M, CONECTEZ USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Copé? Rén n' est piedou: distindez-l, tinez M, conectez USB et rflashîz
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Distchôkîz l' aparey: li mode tcherdjaedje finixh adon, et l' aparey s' enonde tot seu e sacwantès segondes.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Distchôkîz l' aparey, adon tinez s' bout d' alumaedje (so l' YP4, li mitan do crou) 10 segondes ou pus: il rienonde so s' firmware.
 COPY THE CARD FILES
 = KOPIÎ LES FITCHÎS DI L' CARTE
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = li môde download est revenou
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = distindez l' aparey, puis tinez {0} tot conectant USB, et tinez disqu' i s' conecte
-unplug the player: download mode ends, and it starts by itself
-= distchôkîz l' aparey: li mode tcherdjaedje finixh, et l' aparey s' enonde tot seu
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= distchôkîz l' aparey, adon tinez s' bout d' alumaedje (do YP4: li mitan do crou) 10 s: il rienonde so s' firmware
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = li Rockbox di cist aparey n' a co nou disk USB: les fitchîs di l' carte si mettèt avou on lijeu di cartes
 the player is not in download mode: switch it off, then hold {0} while connecting USB

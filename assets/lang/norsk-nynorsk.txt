@@ -807,10 +807,16 @@ CONTINUE
 = FORTSETT
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Triage les det han kan, skriv ingenting og lagrar ei fil du kan leggje ved ei feilrapport.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Triage testar så tastane: ikkje rør spelaren før rockslop ber deg trykkje på dei.
 TRIAGE SAVED
 = TRIAGE LAGRA
 TRIAGE FAILED
 = TRIAGE FEILA
+KEY TEST NEXT
+= TASTETEST NESTE
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= slepp spelaren: rockslop les først tastane i ro og ber deg så trykkje på kvar tast · {0} s
 HANDS OFF THE KEYS
 = SLEPP TASTANE
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Fila inneheld ein kopi av fastvara til spelaren og innstillingane hans, også Bluetooth-adressa. Vil du helst ikkje leggje det ut offentleg? Send ho på e-post til {0} i staden, med nummeret på saka i emnet.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Slik går du ut av nedlastingsmodus: hald inne straumtasten hans (på dei fleste midtknappen) i 10 sekund eller meir, så startar spelaren på nytt i firmwaren sin. Eller kopla frå USB og trykk i resetholet utan å halde inne nokon tast: då held han seg av til du held inne straumtasten. Å kopla frå åleine avsluttar ikkje nedlastingsmodus.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Slik går du ut av nedlastingsmodus: kopla frå USB. Innan nokre sekund startar spelaren sin eigen firmware av seg sjølv.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Slik går du ut av nedlastingsmodus: kopla frå USB, og hald så inne straumtasten (på YP4 midten av styrekrossen) i 10 sekund eller meir: spelaren startar på nytt i firmwaren sin.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Slik går du ut av nedlastingsmodus: kopla frå USB, og trykk så i resetholet, eller hald inne straumtasten i om lag 10 sekund. Spelaren startar på nytt i firmwaren sin.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = SLÅ AV, HALD M, KOPLA USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Avbrote? Ingenting går tapt: slå av, hald M, kopla til USB og flash igjen
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Kopla frå spelaren: då sluttar nedlastingsmodus, og han startar av seg sjølv innan nokre sekund.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Kopla frå spelaren, og hald så inne straumtasten hans (på YP4 midten av styrekrossen) i 10 sekund eller meir: han startar på nytt i firmwaren sin.
 COPY THE CARD FILES
 = KOPIER KORTFILENE
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = nedlastingsmodus er tilbake
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = slå av spelaren, hald så {0} inne medan du koplar til USB, og hald til han koplar til
-unplug the player: download mode ends, and it starts by itself
-= kopla frå spelaren: nedlastingsmodus sluttar, og han startar av seg sjølv
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= kopla frå spelaren, og hald så inne straumtasten (YP4-ens: midten av styrekrossen) i 10 s: han startar på nytt i firmwaren sin
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox på denne spelaren har ingen USB-disk enno: kortfilene kjem på med ein kortlesar
 the player is not in download mode: switch it off, then hold {0} while connecting USB

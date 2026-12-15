@@ -807,10 +807,16 @@ CONTINUE
 = TIẾP TỤC
 Triage reads what it can, writes nothing, and saves a file to attach to a bug report.
 = Phân tích đọc những gì có thể, không ghi gì, và lưu một tệp để đính kèm báo cáo lỗi.
+Triage then tests its keys: keep your hands off the player until rockslop asks you to press them.
+= Sau đó Phân tích sẽ thử các phím: đừng chạm vào máy cho đến khi rockslop nhờ bạn bấm chúng.
 TRIAGE SAVED
 = ĐÃ LƯU PHÂN TÍCH
 TRIAGE FAILED
 = PHÂN TÍCH LỖI
+KEY TEST NEXT
+= TIẾP THEO LÀ TEST PHÍM
+take your hands off the player: rockslop reads its keys at rest, then asks you to press each one · {0} s
+= bỏ tay khỏi máy: rockslop đọc các phím lúc không bấm trước, rồi sẽ nhờ bạn bấm từng phím · {0} giây
 HANDS OFF THE KEYS
 = BỎ TAY KHỎI PHÍM
 rockslop reads the keys at rest first · {0} s
@@ -855,8 +861,8 @@ The file holds a copy of your player's firmware and its settings, including its 
 = Tệp chứa một bản sao firmware của máy nghe nhạc và các cài đặt của nó, gồm cả địa chỉ Bluetooth. Không muốn đăng công khai? Hãy gửi email tệp tới {0}, kèm số của issue trong tiêu đề.
 To leave download mode: hold its power key (on most, the centre key) 10 seconds or more, and it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the power key. Unplugging alone doesn't end it.
 = Để thoát chế độ tải: giữ phím nguồn (ở hầu hết các máy là phím giữa) từ 10 giây trở lên, máy sẽ khởi động lại vào firmware của nó. Hoặc rút cáp USB rồi nhấn lỗ reset mà không giữ phím nào: máy sẽ tắt cho đến khi bạn giữ phím nguồn. Chỉ rút cáp thì không thoát được chế độ tải.
-To leave download mode: unplug USB. Within a few seconds the player starts its own firmware by itself.
-= Để thoát chế độ tải: rút cáp USB. Trong vài giây máy sẽ tự khởi động firmware của chính nó.
+To leave download mode: unplug USB, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Để thoát chế độ tải: rút cáp USB, rồi giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) từ 10 giây trở lên: máy sẽ khởi động lại vào firmware của nó.
 To leave download mode: unplug USB, then press the reset pinhole, or hold the power key about 10 seconds. The player restarts into its firmware.
 = Để thoát chế độ tải: rút cáp USB, rồi nhấn lỗ reset, hoặc giữ phím nguồn khoảng 10 giây. Máy sẽ khởi động lại vào firmware của nó.
 If the player is in a download mode, to leave it: unplug USB, then press its reset pinhole if it has one, or hold its power key 10 seconds or more. A player with a power slide switch: slide it off, then on.
@@ -976,8 +982,8 @@ SWITCH IT OFF, HOLD M, CONNECT USB
 = TẮT MÁY, GIỮ M, CẮM USB
 Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Bị ngắt giữa chừng? Không mất gì: tắt máy, giữ M, cắm USB và flash lại
-Unplug the player: download mode then ends, and it starts by itself within a few seconds.
-= Rút cáp khỏi máy: khi đó chế độ tải kết thúc, và máy tự khởi động trong vài giây.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
+= Rút cáp khỏi máy, rồi giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên: máy sẽ khởi động lại vào firmware của nó.
 COPY THE CARD FILES
 = SAO CHÉP TỆP THẺ
 CARD READER
@@ -1004,8 +1010,8 @@ download mode is back
 = chế độ tải xuống đã trở lại
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 = tắt máy, rồi giữ {0} khi cắm USB và giữ cho đến khi kết nối
-unplug the player: download mode ends, and it starts by itself
-= rút cáp khỏi máy: chế độ tải kết thúc, và máy tự khởi động
+unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
+= rút cáp khỏi máy, rồi giữ phím nguồn (của YP4: phím giữa của phím điều hướng) 10 s: máy khởi động lại vào firmware của nó
 this player's Rockbox has no USB disk yet: its card files go on with a card reader
 = Rockbox của máy này chưa có ổ USB: tệp thẻ được chép bằng đầu đọc thẻ
 the player is not in download mode: switch it off, then hold {0} while connecting USB
