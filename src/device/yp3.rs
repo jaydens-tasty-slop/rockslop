@@ -276,6 +276,28 @@ impl Yp3 {
         Ok((2800.0 + 14.173 * raw as f32) as u32)
     }
 
+    /// A PMU that lost all power (the YP3-S's and YP3-A's download chord is
+    /// done with the slide switch off; a flat cell) reads PMU00/20 =
+    /// 0x48/0x3c, and the payload won't reset from that (on the YP3 a
+    /// reset from it once booted to a dark screen). Set the pair the
+    /// board set-up leaves, each write read back, first: from that the
+    /// reset starts Rockbox (yp3-a, on the YP3-A, 2026-12-14). Anything
+    /// else is left for the payload to judge.
+    fn warm_pmu(&mut self) -> Result<(), String> {
+        let (p00, p20) = (self.pmu_read(0)?, self.pmu_read(0x20)?);
+        if p00 & !0x80 != 0x48 || p20 != 0x3c {
+            return Ok(());
+        }
+        for (reg, v) in [(0x20, 0x2f), (0, 0x08)] {
+            self.pmu_write(reg, v)?;
+            let got = self.pmu_read(reg)?;
+            if got != v {
+                return Err(err!(E332, "the player's power chip didn't take the start-up setting (PMU{reg:02x} reads 0x{got:02x}, not 0x{v:02x}): switch it off and on to start it"));
+            }
+        }
+        Ok(())
+    }
+
     /// Stop charging regardless (before leaving the player in ROM USB).
     pub fn charge_off(&mut self) -> Result<(), String> {
         let charge = self.pmu_read(0x17)?;
@@ -326,6 +348,7 @@ impl Yp3 {
     /// player drops off USB, so no reply is expected.
     pub fn boot(&mut self) -> Result<(), String> {
         self.load_svc()?;
+        self.warm_pmu()?;
         let mut args = Vec::new();
         for w in [SVC_MAGIC, Op::Boot as u32, 0, 0, 0] {
             args.extend_from_slice(&w.to_le_bytes());
