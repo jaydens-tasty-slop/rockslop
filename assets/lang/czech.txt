@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tlačítka na hraně
 plastic case with a clip
 = plastové tělo s klipem
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Připoj zapnutý přehrávač jako obvykle. rockslop sleduje USB, zda se neobjeví nové zařízení, a jen se dívá: nic se do něj nezapisuje.
 waiting for a new USB device
 = čekám na nové zařízení USB
 NOTHING NEW
 = NIC NOVÉHO
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Je zapnutý? Některé přehrávače se objeví, jen když při připojení kabelu držíš tlačítko: zkus to znovu s M nebo prostředním tlačítkem.
 THE CHIPS ROCKSLOP KNOWS
 = ČIPY, KTERÉ ROCKSLOP ZNÁ
 SAME CHIP

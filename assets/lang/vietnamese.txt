@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 phím ở cạnh
 plastic case with a clip
 = vỏ nhựa có kẹp
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Cắm máy đang bật như bình thường. rockslop theo dõi USB tìm thiết bị chưa từng có, và chỉ nhìn: không ghi gì vào máy.
 waiting for a new USB device
 = đang chờ thiết bị USB mới
 NOTHING NEW
 = KHÔNG CÓ GÌ MỚI
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Máy đã bật chưa? Một số máy chỉ hiện khi giữ phím lúc cắm dây: thử lại, giữ M hoặc phím giữa.
 THE CHIPS ROCKSLOP KNOWS
 = CÁC CHIP ROCKSLOP BIẾT
 SAME CHIP

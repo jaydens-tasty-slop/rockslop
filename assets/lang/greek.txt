@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 πλήκτρα στην άκρη
 plastic case with a clip
 = πλαστική θήκη με κλιπ
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Σύνδεσε τη συσκευή, ανοιχτή, όπως συνήθως. Το rockslop παρακολουθεί το USB για νέα συσκευή και μόνο κοιτάζει: τίποτα δεν γράφεται σε αυτήν.
 waiting for a new USB device
 = αναμονή για νέα συσκευή USB
 NOTHING NEW
 = ΤΙΠΟΤΑ ΝΕΟ
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Είναι ανοιχτή; Μερικές συσκευές εμφανίζονται μόνο με πατημένο πλήκτρο καθώς μπαίνει το καλώδιο: δοκίμασε πατώντας M ή το κεντρικό πλήκτρο.
 THE CHIPS ROCKSLOP KNOWS
 = ΤΑ ΤΣΙΠ ΠΟΥ ΞΕΡΕΙ ΤΟ ROCKSLOP
 SAME CHIP

@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = किनारे पर 3 बटन
 plastic case with a clip
 = क्लिप वाला प्लास्टिक केस
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= प्लेयर को चालू करके हमेशा की तरह लगाएँ। rockslop USB पर नए डिवाइस पर नज़र रखता है और केवल देखता है: उसमें कुछ नहीं लिखा जाता।
 waiting for a new USB device
 = नए USB डिवाइस की प्रतीक्षा
 NOTHING NEW
 = कुछ नया नहीं
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= क्या यह चालू है? कुछ प्लेयर केबल लगाते समय कुंजी दबाए रखने पर ही दिखते हैं: M या बीच की कुंजी दबाकर फिर कोशिश करें।
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP की जानी चिपें
 SAME CHIP

@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 邊緣 3 個鍵
 plastic case with a clip
 = 塑膠外殼，帶夾子
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= 像平常一樣，開機後插入播放器。rockslop 會監看 USB 上是否出現之前沒有的裝置，而且只看不寫：不會向它寫入任何內容。
 waiting for a new USB device
 = 正在等待新的 USB 裝置
 NOTHING NEW
 = 沒有新裝置
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= 開機了嗎？有些播放器只有在插線時按住某個鍵才會出現：再試一次，按住 M 或中心鍵。
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP 認識的晶片
 SAME CHIP

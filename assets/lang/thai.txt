@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 ปุ่มที่ขอบ
 plastic case with a clip
 = ตัวเครื่องพลาสติกมีคลิป
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= เสียบเครื่องที่เปิดอยู่ตามปกติ rockslop เฝ้าดู USB หาอุปกรณ์ใหม่ที่ไม่เคยมี และแค่ดู: ไม่เขียนอะไรลงไป
 waiting for a new USB device
 = กำลังรออุปกรณ์ USB ใหม่
 NOTHING NEW
 = ไม่มีอะไรใหม่
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= เปิดเครื่องอยู่ไหม? บางเครื่องจะโผล่เมื่อกดปุ่มค้างตอนเสียบสาย: ลองใหม่โดยกด M หรือปุ่มกลางค้างไว้
 THE CHIPS ROCKSLOP KNOWS
 = ชิปที่ ROCKSLOP รู้จัก
 SAME CHIP

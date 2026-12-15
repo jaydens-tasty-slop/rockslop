@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 toetsen op de rand
 plastic case with a clip
 = plastic behuizing met een clip
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Steek de speler aan, ingeschakeld, zoals je gewoon bent. rockslop houdt USB in het oog voor een toestel dat er daarvoor niet was, en kijkt enkel: er wordt niets naar geschreven.
 waiting for a new USB device
 = wachten op een nieuw USB-toestel
 NOTHING NEW
 = NIETS NIEUWS
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Staat hij aan? Sommige spelers verschijnen enkel als je een toets ingedrukt houdt bij het insteken van de kabel: probeer opnieuw met M of de middentoets ingedrukt.
 THE CHIPS ROCKSLOP KNOWS
 = DE CHIPS DIE ROCKSLOP KENT
 SAME CHIP

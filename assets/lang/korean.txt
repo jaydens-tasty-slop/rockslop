@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 가장자리에 키 3개
 plastic case with a clip
 = 클립이 있는 플라스틱 케이스
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= 플레이어를 켠 채로 평소처럼 연결하세요. rockslop은 USB에서 새 기기를 찾기만 하고 아무것도 쓰지 않습니다.
 waiting for a new USB device
 = 새 USB 기기 대기 중
 NOTHING NEW
 = 새 기기 없음
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= 켜져 있나요? 일부 플레이어는 케이블을 꽂을 때 키를 누르고 있어야 나타납니다: M 또는 가운데 키를 누른 채 다시 시도하세요.
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP이 아는 칩
 SAME CHIP

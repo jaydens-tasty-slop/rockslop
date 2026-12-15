@@ -364,7 +364,7 @@ fn quiz(o: &Opts) -> Result<(), String> {
 fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     let mut h = hub(o);
     h.send(Cmd::Survey(true));
-    println!("Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
+    println!("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
     let t0 = Instant::now();
     let (mut base, mut found, mut hinted) = (None, None, false);
     // a player plugged in already is taken only after a while with nothing
@@ -403,7 +403,7 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
             h.send(Cmd::Survey(true));
         }
         if !hinted && t0.elapsed() > Duration::from_secs(20) {
-            println!("Nothing new yet. Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
+            println!("Nothing new yet. Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
             hinted = true;
         }
         if t0.elapsed() > o.wait {

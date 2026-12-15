@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 teclas no bordo
 plastic case with a clip
 = carcasa de plástico con clip
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Conecta o reprodutor, aceso, como farías normalmente. rockslop vixía o USB á procura dun dispositivo que non estaba antes, e só mira: non se lle escribe nada.
 waiting for a new USB device
 = agardando un novo dispositivo USB
 NOTHING NEW
 = NADA NOVO
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Está aceso? Algúns reprodutores só aparecen se se mantén unha tecla ao conectar o cable: tenta de novo mantendo M ou a tecla central.
 THE CHIPS ROCKSLOP KNOWS
 = OS CHIPS QUE ROCKSLOP COÑECE
 SAME CHIP

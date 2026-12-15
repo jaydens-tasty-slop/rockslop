@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 touches sur la tranche
 plastic case with a clip
 = boîtier plastique avec clip
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Branchez le lecteur, allumé, comme d'habitude. rockslop surveille l'USB à la recherche d'un appareil nouveau, et ne fait que regarder : rien n'y est écrit.
 waiting for a new USB device
 = attente d'un nouvel appareil USB
 NOTHING NEW
 = RIEN DE NEUF
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Est-il allumé ? Certains lecteurs n'apparaissent que si une touche est maintenue pendant le branchement : réessayez en tenant M, ou la touche centrale.
 THE CHIPS ROCKSLOP KNOWS
 = LES PUCES QUE ROCKSLOP CONNAÎT
 SAME CHIP

@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 כפתורים בצד
 plastic case with a clip
 = גוף פלסטיק עם קליפס
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= חברו את הנגן, דלוק, כרגיל. rockslop עוקב אחר USB אחר מכשיר חדש, ורק מסתכל: שום דבר לא נכתב אליו.
 waiting for a new USB device
 = ממתין למכשיר USB חדש
 NOTHING NEW
 = אין חדש
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= האם הוא דלוק? חלק מהנגנים מופיעים רק כשמחזיקים כפתור בעת חיבור הכבל: נסו שוב עם M או הכפתור המרכזי.
 THE CHIPS ROCKSLOP KNOWS
 = השבבים ש-ROCKSLOP מכיר
 SAME CHIP

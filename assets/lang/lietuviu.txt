@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 klavišai krašte
 plastic case with a clip
 = plastikinis korpusas su spaustuku
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Prijunk grotuvą įjungtą, kaip įprastai. rockslop stebi USB, ar nepasirodė naujas įrenginys, ir tik žiūri: į jį nieko neįrašoma.
 waiting for a new USB device
 = laukiama naujo USB įrenginio
 NOTHING NEW
 = NIEKO NAUJO
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Ar jis įjungtas? Kai kurie grotuvai atsiranda, tik jei kabelį jungiant laikomas klavišas: pabandyk dar kartą laikydamas M arba centrinį klavišą.
 THE CHIPS ROCKSLOP KNOWS
 = LUSTAI, KURIUOS ŽINO ROCKSLOP
 SAME CHIP

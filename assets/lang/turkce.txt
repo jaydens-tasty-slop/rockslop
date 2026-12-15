@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = kenarda 3 tuş
 plastic case with a clip
 = klipsli plastik kasa
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Çaları her zamanki gibi açıkken tak. rockslop USB'de daha önce olmayan bir cihaz arar ve sadece bakar: ona hiçbir şey yazılmaz.
 waiting for a new USB device
 = yeni bir USB cihazı bekleniyor
 NOTHING NEW
 = YENİ BİR ŞEY YOK
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Açık mı? Bazı çalarlar kablo takılırken bir tuşa basılı tutulunca görünür: M'yi veya orta tuşu basılı tutarak tekrar dene.
 THE CHIPS ROCKSLOP KNOWS
 = ROCKSLOP'UN TANIDIĞI ÇİPLER
 SAME CHIP

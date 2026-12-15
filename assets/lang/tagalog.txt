@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 key sa gilid
 plastic case with a clip
 = plastic na case na may clip
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Isaksak ang player na naka-on, gaya ng dati. Binabantayan ng rockslop ang USB para sa device na wala kanina, at tumitingin lang: walang isinusulat dito.
 waiting for a new USB device
 = naghihintay ng bagong USB device
 NOTHING NEW
 = WALANG BAGO
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Naka-on ba? May mga player na lumalabas lang kapag may hawak na key habang isinasaksak ang cable: subukan ulit habang hawak ang M o gitnang key.
 THE CHIPS ROCKSLOP KNOWS
 = MGA CHIP NA ALAM NG ROCKSLOP
 SAME CHIP

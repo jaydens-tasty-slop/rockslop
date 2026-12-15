@@ -5,9 +5,9 @@
 //! gpio/adc drivers; yp3-a, 2026-12-14). The snapshot only reads; the key
 //! capture also switches the key ladder's ADC on (clock gate, ADC block,
 //! the GPIO3.0 pad to analog), as Rockbox does at start-up, and probes
-//! GPIO3.12 with its pull-up and pull-down in turn (as the YP3's
-//! Left/Right scan does), putting its pulls back after: registers in the
-//! SoC, never flash or the PMU.
+//! GPIO3.12 as a plain input with its pull-up and pull-down in turn (as
+//! the YP3's Left/Right scan does), putting its mux, dir and pulls back
+//! after: registers in the SoC, never flash or the PMU.
 
 use super::yp3::Yp3;
 use std::fmt::Write;
@@ -161,6 +161,9 @@ pub struct Pulls {
     pub mask: [u32; 4],
     /// (address, as found, pull-up, pull-down) for each word that changes
     words: Vec<(u32, u32, u32, u32)>,
+    /// (address, as found, for the probe): the mux and dir words that make
+    /// the probed pads plain inputs, set once and put back after
+    setup: Vec<(u32, u32, u32)>,
 }
 
 /// Pull codes as fields A and B (the YP3 port's gpio driver: up A=2 B=2,
@@ -177,16 +180,28 @@ const PULL_DOWN: (u32, u32) = (1, 3);
 /// 2026-12-15, from the port's pin table).
 const PROBED: &[(u32, u32)] = &[(3, 12)];
 
-/// The probed pads that are plain now, and their pull words.
+/// Make the probed pads plain inputs, as the port's key scan has them
+/// (mux 0, dir 0): in download mode GPIO3.12 is at mux 0xf (analog, or
+/// off), where it reads nothing. Only a pad at mux 0 or 0xf: one serving
+/// another function is left alone. Returns the pads taken, with their pull
+/// words; `pulls_back` puts it all back.
 pub fn pulls(y: &mut Yp3) -> Result<Pulls, String> {
     let mut mask = [0u32; 4];
-    let mut words = Vec::new();
+    let (mut words, mut setup) = (Vec::new(), Vec::new());
     for b in 0..4u32 {
         for &(_, n) in PROBED.iter().filter(|&&(pb, _)| pb == b) {
-            let m = y.read32(bank(b) + 4 * (n / 8))?;
-            if (m >> (4 * (n % 8))) & 0xf == 0 {
-                mask[b as usize] |= 1 << n;
+            let mux = bank(b) + 4 * (n / 8);
+            let m = y.read32(mux)?;
+            let sh = 4 * (n % 8);
+            if !matches!((m >> sh) & 0xf, 0 | 0xf) {
+                continue;
             }
+            mask[b as usize] |= 1 << n;
+            let dir = bank(b) + 0x14 + 4 * (n / 16);
+            let d = y.read32(dir)?;
+            let dsh = 2 * (n % 16);
+            setup.push((mux, m, m & !(0xf << sh)));
+            setup.push((dir, d, d & !(3 << dsh)));
         }
         for half in 0..2u32 {
             let pads = (mask[b as usize] >> (16 * half)) & 0xffff;
@@ -204,12 +219,18 @@ pub fn pulls(y: &mut Yp3) -> Result<Pulls, String> {
             }
         }
     }
-    Ok(Pulls { mask, words })
+    for &(addr, _, probe) in &setup {
+        y.write32(addr, probe)?;
+    }
+    Ok(Pulls { mask, words, setup })
 }
 
-/// The pulls as found.
+/// The pulls, dir and mux as found (the reverse order of `pulls`).
 pub fn pulls_back(y: &mut Yp3, p: &Pulls) -> Result<(), String> {
     for &(addr, was, _, _) in &p.words {
+        y.write32(addr, was)?;
+    }
+    for &(addr, was, _) in p.setup.iter().rev() {
         y.write32(addr, was)?;
     }
     Ok(())
@@ -343,7 +364,7 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
     let mut sum = String::from("# Key capture: rockslop asked for each key in turn, then for keys not listed\n");
     let _ = writeln!(
         sum,
-        "# pads probed with their pull-up, then pull-down (GPIO3.12 only, if plain): 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}; a key on another pad with no pull of its own doesn't show",
+        "# pads probed as plain inputs, pulled up, then down (GPIO3.12 only, unless it serves another function): 0x{:08x} 0x{:08x} 0x{:08x} 0x{:08x}; a key on another pad with no pull of its own doesn't show",
         probed[0], probed[1], probed[2], probed[3]
     );
     let _ = writeln!(

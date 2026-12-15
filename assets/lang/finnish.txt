@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 näppäintä reunassa
 plastic case with a clip
 = muovikuori ja klipsi
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Kytke soitin, päälle käynnistettynä, kuten tavallisesti. rockslop tarkkailee USB:tä uuden laitteen varalta ja vain katsoo: mitään ei kirjoiteta.
 waiting for a new USB device
 = odotetaan uutta USB-laitetta
 NOTHING NEW
 = EI UUTTA
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Onko se päällä? Jotkin soittimet näkyvät vain, kun näppäintä pidetään pohjassa kaapelia kytkettäessä: yritä uudelleen pitäen M- tai keskinäppäintä.
 THE CHIPS ROCKSLOP KNOWS
 = PIIRIT, JOTKA ROCKSLOP TUNTEE
 SAME CHIP

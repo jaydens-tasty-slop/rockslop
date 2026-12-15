@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 кнопки на грани
 plastic case with a clip
 = пластиковый корпус с клипсой
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Подключи плеер включённым, как обычно. rockslop следит за USB в поисках устройства, которого раньше не было, и только смотрит: ничего на него не записывается.
 waiting for a new USB device
 = ожидание нового USB-устройства
 NOTHING NEW
 = НИЧЕГО НОВОГО
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Он включён? Некоторые плееры появляются, только пока зажата кнопка при подключении кабеля: попробуй снова, удерживая M или центральную кнопку.
 THE CHIPS ROCKSLOP KNOWS
 = ЧИПЫ, ИЗВЕСТНЫЕ ROCKSLOP
 SAME CHIP

@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 taster på kanten
 plastic case with a clip
 = plastikkabinet med clips
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Sæt afspilleren i, tændt, som du plejer. rockslop holder øje med USB for en enhed, der ikke var der før, og kigger kun: der skrives ikke noget til den.
 waiting for a new USB device
 = venter på en ny USB-enhed
 NOTHING NEW
 = INTET NYT
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Er den tændt? Nogle afspillere dukker kun op, mens en tast holdes nede, når kablet sættes i: prøv igen, mens du holder M eller midtertasten.
 THE CHIPS ROCKSLOP KNOWS
 = DE CHIPS, ROCKSLOP KENDER
 SAME CHIP

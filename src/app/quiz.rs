@@ -791,7 +791,7 @@ impl App {
         let mut y = panel.y + 62.0;
         // what to do: plug it in as usual (nothing is written to it)
         if found.is_none() && coach.is_none() {
-            let how = tr("Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.");
+            let how = tr("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.");
             for l in ui::wrap(&self.g, Face::Mono, how, 13.0, tw).iter().take(5) {
                 text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                 y += 18.0;
@@ -829,7 +829,7 @@ impl App {
                 };
                 format!("{}  {}", p.id(), what)
             }
-            _ if waited => tr("Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.").to_string(),
+            _ if waited => tr("Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.").to_string(),
             _ => tr("waiting for a new USB device").to_string(),
         };
         for (k, l) in ui::wrap(&self.g, Face::Mono, &sub, 12.0, tw - 104.0).iter().take(4).enumerate() {

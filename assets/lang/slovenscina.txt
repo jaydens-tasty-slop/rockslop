@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 tipke na robu
 plastic case with a clip
 = plastično ohišje s ščipalko
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Priključi predvajalnik, vklopljen, kot običajno. rockslop spremlja USB za napravo, ki je prej ni bilo, in samo gleda: nič se ne zapiše vanjo.
 waiting for a new USB device
 = čakam na novo napravo USB
 NOTHING NEW
 = NIČ NOVEGA
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Je vklopljen? Nekateri predvajalniki se pojavijo le, če držiš tipko ob priklopu kabla: poskusi znova z M ali osrednjo tipko.
 THE CHIPS ROCKSLOP KNOWS
 = ČIPI, KI JIH ROCKSLOP POZNA
 SAME CHIP

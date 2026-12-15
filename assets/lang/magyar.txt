@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 gomb az élen
 plastic case with a clip
 = műanyag ház csipesszel
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Dugd be a lejátszót bekapcsolva, ahogy szoktad. A rockslop figyeli az USB-t egy új eszközre, és csak néz: semmit nem ír rá.
 waiting for a new USB device
 = várakozás új USB-eszközre
 NOTHING NEW
 = NINCS ÚJ
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Be van kapcsolva? Egyes lejátszók csak akkor jelennek meg, ha a kábel behelyezésekor egy gombot nyomva tartasz: próbáld újra M vagy a középső gomb nyomva tartásával.
 THE CHIPS ROCKSLOP KNOWS
 = A ROCKSLOP ÁLTAL ISMERT LAPKÁK
 SAME CHIP

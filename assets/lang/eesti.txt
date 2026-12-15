@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 nuppu servas
 plastic case with a clip
 = plastkorpus klambriga
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Ühenda mängija sisselülitatuna, nagu tavaliselt. rockslop jälgib USB-d uue seadme suhtes, mida varem polnud, ja ainult vaatab: sinna ei kirjutata midagi.
 waiting for a new USB device
 = ootan uut USB-seadet
 NOTHING NEW
 = MIDAGI UUT EI OLE
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Kas see on sisse lülitatud? Mõned mängijad ilmuvad ainult siis, kui kaabli ühendamisel hoitakse nuppu all: proovi uuesti, hoides M-i või keskmist nuppu.
 THE CHIPS ROCKSLOP KNOWS
 = KIIBID, MIDA ROCKSLOP TUNNEB
 SAME CHIP

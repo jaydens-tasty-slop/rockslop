@@ -771,14 +771,10 @@ power on the left edge, Vol+ and Vol- on the right
 = 3 taustiņi malā
 plastic case with a clip
 = plastmasas korpuss ar skavu
-Plug the player in, switched on, as you normally would. rockslop watches USB for a device that wasn't there before, and only looks: nothing is written to it.
-= Pieslēdz atskaņotāju ieslēgtu, kā parasti. rockslop vēro USB, vai neparādās jauna ierīce, un tikai skatās: tajā nekas netiek rakstīts.
 waiting for a new USB device
 = gaida jaunu USB ierīci
 NOTHING NEW
 = NEKA JAUNA
-Is it switched on? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.
-= Vai tas ir ieslēgts? Daži atskaņotāji parādās tikai tad, ja kabeļa pieslēgšanas laikā tur taustiņu: mēģini vēlreiz, turot M vai centra taustiņu.
 THE CHIPS ROCKSLOP KNOWS
 = MIKROSHĒMAS, KO ROCKSLOP ZINA
 SAME CHIP
