@@ -176,6 +176,19 @@ const BACK: Strokes = &[
 ];
 /// the three bars of a menu key
 const MENU: Strokes = &[&[(-0.8, 0.6), (0.8, 0.6)], &[(-0.8, 0.0), (0.8, 0.0)], &[(-0.8, -0.6), (0.8, -0.6)]];
+/// power: a ring open at the top, and the bar through the gap
+const POWER: Strokes = &[
+    &[(0.45, 0.55), (0.7, 0.2), (0.7, -0.25), (0.45, -0.6), (0.0, -0.75), (-0.45, -0.6), (-0.7, -0.25), (-0.7, 0.2), (-0.45, 0.55)],
+    &[(0.0, 0.85), (0.0, 0.05)],
+];
+const PLUS: Strokes = &[&[(-0.7, 0.0), (0.7, 0.0)], &[(0.0, -0.7), (0.0, 0.7)]];
+const MINUS: Strokes = &[&[(-0.7, 0.0), (0.7, 0.0)]];
+/// a headphone: the band and the two cups
+const HEADPHONE: Strokes = &[
+    &[(-0.7, -0.2), (-0.7, 0.2), (-0.5, 0.6), (0.0, 0.8), (0.5, 0.6), (0.7, 0.2), (0.7, -0.2)],
+    &[(-0.75, -0.75), (-0.75, -0.15), (-0.45, -0.15), (-0.45, -0.75), (-0.75, -0.75)],
+    &[(0.45, -0.75), (0.45, -0.15), (0.75, -0.15), (0.75, -0.75), (0.45, -0.75)],
+];
 
 /// The capitals key labels and brands use, in a box 1 high: width and
 /// strokes.
@@ -197,6 +210,7 @@ fn letter(c: char) -> (f32, Strokes) {
         'O' => (0.8, &[O]),
         'P' => (0.6, &[&[(0.0, 0.0), (0.0, 1.0), (0.42, 1.0), (0.6, 0.86), (0.6, 0.62), (0.42, 0.48), (0.0, 0.48)]]),
         'Q' => (0.8, &[O, &[(0.5, 0.25), (0.85, -0.1)]]),
+        'R' => (0.6, &[&[(0.0, 0.0), (0.0, 1.0), (0.42, 1.0), (0.6, 0.86), (0.6, 0.62), (0.42, 0.48), (0.0, 0.48)], &[(0.3, 0.48), (0.62, 0.0)]]),
         'S' => (0.6, &[&[(0.6, 0.85), (0.45, 1.0), (0.15, 1.0), (0.0, 0.85), (0.0, 0.65), (0.6, 0.35), (0.6, 0.15), (0.45, 0.0), (0.15, 0.0), (0.0, 0.15)]]),
         'T' => (0.7, &[&[(0.0, 1.0), (0.7, 1.0)], &[(0.35, 1.0), (0.35, 0.0)]]),
         'U' => (0.7, &[&[(0.0, 1.0), (0.0, 0.25), (0.12, 0.05), (0.35, 0.0), (0.58, 0.05), (0.7, 0.25), (0.7, 1.0)]]),
@@ -625,6 +639,24 @@ impl Build {
         }
     }
 
+    /// A mark moulded on a side key (proud of the edge as the key is),
+    /// `k` cm a unit.
+    fn raised(&mut self, s: Spot, k: f32, st: Strokes) {
+        for l in st {
+            let line: Vec<Vec2> = l.iter().map(|&(x, y)| vec2(x, y) * k).collect();
+            self.trace(s, &line, 0.054, false, Part::Glyph);
+        }
+    }
+
+    /// Where a front shell meets a back lid: round the edge's flat band,
+    /// `from_back` up it.
+    fn seam(&mut self, from_back: f32) {
+        let Shape::Slab { corner, .. } = self.shape else { return };
+        let Vec3 { x: hw, y: hh, z: hd } = self.half;
+        let line = rrect(hw, hh, corner, 7).into_iter().map(|(p, _)| vec3(p.x, p.y, from_back - hd)).collect();
+        self.line(line, true, Part::Minor);
+    }
+
     /// A volume rocker `len` long: two keys end to end.
     fn rocker(&mut self, s: Spot, len: f32, thick: f32) {
         for k in [-1.0, 1.0] {
@@ -848,6 +880,50 @@ fn yp3() -> Build {
     b.usb_c(b.at(Side::Bottom, 0.85, 0.0));
     b.jack(b.at(Side::Bottom, -0.95, 0.0));
     b.grill(b.at(Side::Back, 0.0, b.down(0.147)), 8, 5, 0.196, true);
+    b
+}
+
+/// YP3-V (sold as MP3-01F; the owner's photos on rockbox#22): a black
+/// slab, a front shell and a shallow back lid; a ring of arrows round a
+/// play/pause centre key; power and a +/- rocker high on the right edge
+/// and a notch at the seam low on it; the reset pinhole and microSD on
+/// the left; the jack and USB-C on the bottom. On the back the speaker
+/// grill at the top, RESET by the pinhole, and the small print over the
+/// ports' icons. Scaled by its 1.8" panel.
+fn yp3_v() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(3.83, 8.74, 1.0),
+        shape: Shape::Slab { corner: 0.25, front: 0.22, back: 0.18 },
+        glass: (vec2(0.0, 2.07), vec2(1.74, 2.2), 0.19),
+        lcd: (vec2(0.0, 2.12), vec2(2.8, 3.5)),
+        split: None,
+    });
+    b.seam(0.23);
+    let c = vec2(0.0, b.down(0.761));
+    let at = b.pad(c, 1.345, 0.53, &[0.6]);
+    b.marks(c, at, [Mark::Arrow, Mark::Arrow, Mark::Arrow, Mark::Arrow, Mark::Sym(PLAY_PAUSE)]);
+    let p = b.at(Side::Right, b.down(0.229), 0.0);
+    b.key(p, 0.59, 0.3, Feature::Power);
+    b.raised(p, 0.09, POWER);
+    let (r, len) = (b.at(Side::Right, b.down(0.416), 0.0), 1.63);
+    b.rocker(r, len, 0.32);
+    b.raised(r.shift(len / 4.0, 0.0), 0.08, PLUS);
+    b.raised(r.shift(-len / 4.0, 0.0), 0.08, MINUS);
+    b.hole(b.at(Side::Right, b.down(0.899), -0.27), 0.27, 0.16);
+    b.pinhole(b.at(Side::Left, b.down(0.6), -0.06));
+    b.sd(b.at(Side::Left, b.down(0.745), -0.28), 1.22);
+    b.jack(b.at(Side::Bottom, -0.96, 0.0));
+    b.usb_c(b.at(Side::Bottom, 0.77, 0.0));
+    // the back: the grill, RESET along the left edge (as seen from the
+    // front) by the pinhole, the small print (faint lines), the jack's
+    // icon over it
+    b.grill(b.at(Side::Back, -0.11, b.down(0.09)), 9, 5, 0.185, true);
+    b.text(b.at(Side::Back, -1.53, b.down(0.58)).rotated(-FRAC_PI_2), 0.13, "RESET", Part::Glyph);
+    for (f, x0, x1) in [(0.766, 1.52, -0.11), (0.8, 1.52, -0.79), (0.835, 1.52, -1.47), (0.866, 0.68, -0.51)] {
+        let s = b.at(Side::Back, 0.0, b.down(f));
+        b.trace(s, &[vec2(-x0, 0.0), vec2(-x1, 0.0)], 0.004, false, Part::Minor);
+    }
+    b.strokes(b.at(Side::Back, -0.96, b.down(0.93)), 0.1, HEADPHONE, Part::Glyph);
     b
 }
 
@@ -1179,8 +1255,7 @@ fn build(board: Board) -> Build {
         Board::Yp3S => yp3_s(),
         Board::Yp3A => yp3_a(),
         Board::Yp3T28m => yp3_t28m(),
-        // TODO(cleanup): the YP3's shape until the YP3-V's own, from photos
-        Board::Yp3V => yp3(),
+        Board::Yp3V => yp3_v(),
         Board::Ts17 => ts17(),
         Board::Ts28 => ts28(),
         Board::Yp4 => yp4(),
@@ -1448,6 +1523,10 @@ mod tests {
         }
         assert_eq!(Player::new(Kind::Yp4).board, Some(Board::Yp4));
         use Feature::*;
+        // the YP3-V's own, from its photos: not the YP3's
+        let v = Board::Yp3V;
+        check(v.id(), &build(v), &Player::of(v), &[Power, Vol, Reset, Speaker, Select, Up, Down, Left, Right]);
+        assert!(Player::of(v).dims != Player::of(Board::Yp3).dims);
         for (id, needs) in [
             ("s5", &[Usb, Headphone, Sd, Screen, Vol, Power][..]),
             ("us212d", &[Usb, Headphone, Screen, Speaker, Slide, Menu, Back, Select]),
