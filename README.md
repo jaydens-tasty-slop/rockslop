@@ -191,8 +191,9 @@ screen and plug it in (if it asks how to connect, choose **Charge &
 Transfer**: in charge-only mode it doesn't show on USB). If it's a chip rockslop knows, in its own firmware,
 the screen walks you to download mode key by key, and says DOWNLOAD MODE:
 YES once it's there (the screen stays dark); triage then starts by itself,
-reads the player without writing anything, and saves an archive for a bug
-report. On a YP3-family chip it also tests the keys: press START, then each
+reads the player without writing anything, and saves an archive: for a
+new-player request, or a bug report when its flash says it's a model
+rockslop knows. On a YP3-family chip it also tests the keys: press START, then each
 key it names (NOT ON THIS PLAYER if there's none), then any others, noting
 which they were for the issue.
 

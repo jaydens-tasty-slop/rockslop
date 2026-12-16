@@ -827,6 +827,9 @@ Try the on/off key first, then the others.
 TRIAGE IT AS IT IS
 Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.
 Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.
+# {0} = the model triage found ("YP3", or "YP3-S or YP3-A"): one rockslop
+# knows, so the archive goes with a bug report, not a new-player request
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 # {0} = an email address
 The file holds a copy of your player's firmware and its settings, including its Bluetooth address. Rather not post that publicly? Email it to {0} instead, with the issue's number in the subject.
 # how to leave download mode, under TRIAGE SAVED / FAILED and in the CLI,

@@ -1041,7 +1041,7 @@ impl Real {
                 let img = self.dump(&mut d, ev)?;
                 let id = board::from_image(kind, &img);
                 ev.probe("MODEL", format!("{} ({})", id.label(), id.why), None);
-                a.fact("MODEL", format!("{} ({})", id.label(), id.why));
+                a.model(&id);
                 a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
                 boot_rom(&mut d, &mut a, ev)?;
                 helpers(&mut d, &mut a, ev)?;

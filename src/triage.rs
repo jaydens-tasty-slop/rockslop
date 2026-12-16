@@ -226,13 +226,20 @@ pub struct Report {
     /// it holds the player's flash: its firmware and settings (the owner
     /// may rather email it)
     pub firmware: bool,
+    /// the model its flash says it is, where rockslop knows it ("YP3", "YP3-S
+    /// or YP3-A"): no new player, so a bug report is what it's for
+    pub known: Option<String>,
 }
 
 impl Report {
     /// A new issue on GitHub, filled in: the rockbox repository's new-player form, rockslop's block in its
-    /// `rockslop` field (the rest of the form is the reporter's).
+    /// `rockslop` field (the rest of the form is the reporter's); for a
+    /// model rockslop knows, a bug report.
     pub fn url(&self) -> String {
-        crate::issue_form_url(Some("new-player.yml"), "rockslop", &self.title, &self.body)
+        match &self.known {
+            Some(m) => crate::issue_url(&format!("{m}: "), &self.body),
+            None => crate::issue_form_url(Some("new-player.yml"), "rockslop", &self.title, &self.body),
+        }
     }
 }
 
@@ -245,6 +252,7 @@ pub struct Archive {
     facts: Vec<(String, String)>,
     files: Vec<(String, Vec<u8>, String)>,
     todo: Vec<String>,
+    known: Option<String>,
 }
 
 impl Archive {
@@ -258,6 +266,7 @@ impl Archive {
             facts: Vec::new(),
             files: Vec::new(),
             todo: Vec::new(),
+            known: None,
         }
     }
 
@@ -268,6 +277,12 @@ impl Archive {
     /// Something read from the player ("CPU", "CORTEX-M4 ...").
     pub fn fact(&mut self, key: &str, val: impl Into<String>) {
         self.facts.push((key.to_string(), val.into()));
+    }
+
+    /// What the flash says the player is (MODEL), from `id`.
+    pub fn model(&mut self, id: &crate::device::board::Ident) {
+        self.fact("MODEL", format!("{} ({})", id.label(), id.why));
+        self.known = id.known().then(|| id.label());
     }
 
     /// A file for the archive; `what` says what it is.
@@ -325,7 +340,7 @@ impl Archive {
         std::fs::create_dir_all(dir)
             .and_then(|_| std::fs::write(&path, self.zip()))
             .map_err(|e| err!(E430, "could not save the triage archive {}: {e}", path.display()))?;
-        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path), firmware: !self.files.is_empty() })
+        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path), firmware: !self.files.is_empty(), known: self.known.clone() })
     }
 
     /// The form's own title starts "New player: ".
@@ -337,7 +352,12 @@ impl Archive {
     /// The issue's text: short, as a link carries it.
     fn body(&self, path: &Path) -> String {
         let u = &self.usb;
-        let mut s = format!("Triage from rockslop {} ({} {}, {} UTC)\n\n", crate::VERSION, std::env::consts::OS, std::env::consts::ARCH, self.stamp);
+        let mut s = String::new();
+        // a model rockslop knows: a bug report, which starts with the bug
+        if self.known.is_some() {
+            s += "What went wrong? (what you did, and what happened)\n\n";
+        }
+        s += &format!("Triage from rockslop {} ({} {}, {} UTC)\n\n", crate::VERSION, std::env::consts::OS, std::env::consts::ARCH, self.stamp);
         s += &format!("- USB: {}\n", u.describe());
         s += &format!("- What: {}\n", self.class.label(u));
         for (q, a) in &self.answers {
@@ -501,6 +521,14 @@ mod tests {
         let url = r.url();
         assert!(url.len() < 6500 && url.contains("attach"), "{}", url.len());
         assert!(!r.body.contains(&dir.display().to_string()), "no folder, so no account name, in a public issue");
+        assert!(url.contains("template=new-player.yml") && r.known.is_none());
+        // a model rockslop knows: a bug report, not a new player
+        let id = crate::device::board::Ident { kind: Kind::Yp3, boards: vec![Board::Yp3], why: "stock yp3_2.0.43".into() };
+        a.model(&id);
+        let r = a.save(&dir).unwrap();
+        assert_eq!(r.known.as_deref(), Some("YP3"));
+        let url = r.url();
+        assert!(!url.contains("template=") && url.contains("/issues/new?body=What%20went%20wrong") && url.ends_with("&title=YP3%3A%20"), "{url}");
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(dos_time("20261213-221530"), ((22 << 11) | (15 << 5) | 15, (46 << 9) | (12 << 5) | 13));
     }

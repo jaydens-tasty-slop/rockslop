@@ -711,8 +711,9 @@ impl App {
     pub(super) fn triaged(&mut self, r: Report) {
         let Some(h) = &mut self.hunt else { return };
         // the issue, filled in, for the archive to be attached to (not
-        // from the demo: its archive is made up)
-        if !self.opts.demo {
+        // from the demo: its archive is made up). A model rockslop knows
+        // isn't a new player, and may have no bug: the button offers one.
+        if !self.opts.demo && r.known.is_none() {
             credits::open_url(&r.url());
         }
         h.triage = Triage::Done(r);
@@ -1038,12 +1039,15 @@ impl App {
                     }
                 }
                 y += 56.0;
-                let what = if self.opts.demo {
-                    tr("Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.")
-                } else {
-                    tr("Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.")
+                let what = match &r.known {
+                    Some(m) => tf(
+                        "rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.",
+                        &[m],
+                    ),
+                    None if self.opts.demo => tr("Attach this file to a new issue, with photos of the front, the back and every edge: OPEN THE ISSUE starts one.").into(),
+                    None => tr("Attach this file to the new issue, with photos of the front, the back and every edge. rockslop opened the issue in your browser.").into(),
                 };
-                for l in ui::wrap(&self.g, Face::Mono, what, 13.0, tw).iter().take(5) {
+                for l in ui::wrap(&self.g, Face::Mono, &what, 13.0, tw).iter().take(5) {
                     text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, ap), Align::Left);
                     y += 18.0;
                 }
@@ -1066,7 +1070,8 @@ impl App {
                         y += 15.0;
                     }
                 }
-                if ui::button(&mut self.ui, &self.g, fb, &format!("{} \u{2197}", tr("OPEN THE ISSUE")), Tone::Primary, ba, true) {
+                let open = if r.known.is_some() { tr("REPORT A BUG") } else { tr("OPEN THE ISSUE") };
+                if ui::button(&mut self.ui, &self.g, fb, &format!("{open} \u{2197}"), Tone::Primary, ba, true) {
                     credits::open_url(&r.url());
                 }
             }

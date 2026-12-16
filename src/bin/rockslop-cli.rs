@@ -1131,7 +1131,11 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 Event::Triaged(r) => {
                     bar.done();
                     println!("archive  {}", r.path.display());
-                    println!("Open this link: it fills in a new-player issue. Attach the file there, with photos of the front, the back and every edge.");
+                    match &r.known {
+                        // not a new player
+                        Some(m) => println!("This is a {m}: a player rockslop knows (rockslop-cli releases shows whether Rockbox is out for it). Something not working? Open this link to report a bug, and attach the file there."),
+                        None => println!("Open this link: it fills in a new-player issue. Attach the file there, with photos of the front, the back and every edge."),
+                    }
                     println!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL);
                     println!("  {}", r.url());
                     return Ok(());

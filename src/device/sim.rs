@@ -572,9 +572,13 @@ impl Sim {
                     ev.sector(i, if (lo..hi).contains(&(i * g.sector)) { Sect::Same } else { Sect::Protected });
                     ev.progress((i + 1) as f32 / n as f32);
                 }
-                let model = format!("unknown {}-family player (unknown stock firmware, no device record)", kind.name());
-                ev.probe("MODEL", model.clone(), None);
-                a.fact("MODEL", model);
+                // --board names the model the flash says (a known one makes
+                // the issue a bug report); without it, one rockslop doesn't know
+                let boards = self.board.clone().unwrap_or_default().into_iter().filter(|b| b.kind() == kind).collect::<Vec<_>>();
+                let why = if boards.is_empty() { "unknown stock firmware, no device record" } else { "the demo's stock firmware" };
+                let id = board::Ident { kind, boards, why: why.into() };
+                ev.probe("MODEL", format!("{} ({})", id.label(), id.why), None);
+                a.model(&id);
                 a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
                 if kind == Kind::Yp3 {
                     let (lo, hi) = yp3::BOOT_ROM;
