@@ -296,6 +296,9 @@ const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
     (Board::Yp3S, "yp3_2.0.43 2308151638", "64f25714b2b9d9d51b90dfcf548d3d9fddfaa82152d22c2fd3b68ec917b6b1b0"),
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
+    // rockbox#24's unit (an A board in the black YP3-S's case), from its
+    // owner's stock backup
+    (Board::Yp3A, "yp3_2.0.0 2604221652", "0e27abc980d4229c09c8380eb1bb19de0cd30cf8c9a23e8370051023ab9e700f"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
