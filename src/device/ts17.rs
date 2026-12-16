@@ -133,7 +133,16 @@ pub const CPUID: u32 = 0x410F_C241;
 /// same chip, boot chain and fw0_sys place, so nothing else tells them apart
 /// (device::board).
 pub fn model(head: &[u8]) -> Option<String> {
-    let b = head.get(0x1338..0x1358)?;
+    text(head.get(0x1338..0x1358)?)
+}
+
+/// The same from a dump, which keeps the NOR's raw cells: the field's two
+/// XIP lines (0x1320..0x1360), descrambled as the probe's read sees them.
+pub fn model_in_cells(img: &[u8]) -> Option<String> {
+    text(&Rdm::new().decode(img.get(0x1320..0x1360)?, XIP_RUN)[0x18..0x38])
+}
+
+fn text(b: &[u8]) -> Option<String> {
     let b = &b[..b.iter().position(|&c| c == 0).unwrap_or(b.len())];
     std::str::from_utf8(b).ok().filter(|s| !s.is_empty()).map(str::to_string)
 }
@@ -518,6 +527,14 @@ mod tests {
         assert!(!is_ts17("xlx_TS170"));
         assert_eq!(model(&head(b"")), None);
         assert_eq!(model(&[0u8; 0x1000]), None);
+        // a dump keeps the cells the randomizer stored: the model reads the
+        // same from them as from the probe's descrambled head
+        let mut cells = head(b"xlx_58209_TS17_01");
+        let lines = Rdm::new().encode(&cells[0x1320..0x1360], XIP_RUN);
+        cells[0x1320..0x1360].copy_from_slice(&lines);
+        assert_eq!(model(&cells), None);
+        assert_eq!(model_in_cells(&cells).as_deref(), Some("xlx_58209_TS17_01"));
+        assert_eq!(model_in_cells(&[0u8; 0x1000]), None);
     }
 
     /// The stock TS17's partition table, as far as fw0_sys (header and the

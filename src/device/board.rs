@@ -261,7 +261,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
                 return Ident { kind, boards: vec![board], why: format!("stock {version}") };
             }
             // the model text names it, stock or not
-            let id = lark(ts17::model(img).as_deref());
+            let id = lark(ts17::model_in_cells(img).as_deref());
             Ident { why: format!("{what}, {}", id.why), ..id }
         }
     }
@@ -271,7 +271,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
 fn looks_like(kind: Kind, img: &[u8]) -> String {
     let hint = match kind {
         Kind::Yp4 => sl6806(img),
-        Kind::Ts17 => lark(ts17::model(img).as_deref()),
+        Kind::Ts17 => lark(ts17::model_in_cells(img).as_deref()),
         Kind::Yp3 => {
             let (a, b) = kind.geometry().unit;
             from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]))
@@ -294,7 +294,7 @@ pub fn of_image(kind: Kind, img: &[u8]) -> Option<Board> {
 /// The sectors that fingerprint the unit an image comes from.
 pub fn unit_of(kind: Kind, img: &[u8]) -> (u32, u32) {
     match kind {
-        Kind::Ts17 => lark(ts17::model(img).as_deref()).boards.first().map_or(kind.geometry().unit, |b| b.unit()),
+        Kind::Ts17 => lark(ts17::model_in_cells(img).as_deref()).boards.first().map_or(kind.geometry().unit, |b| b.unit()),
         Kind::Yp3 | Kind::Yp4 => kind.geometry().unit,
     }
 }
@@ -353,6 +353,20 @@ mod tests {
         assert!(!lark(Some("xlx_TS28_X")).known(), "the TS28's text is whole, or a suffix");
         assert!(!lark(Some("xlx_TS170")).known());
         assert!(!lark(None).known());
+        // from a dump (the NOR's raw cells, as backups keep them), with
+        // Rockbox in it: the model text still names it, and the TS28's
+        // per-unit sectors are its own
+        for (name, board) in [(&b"xlx_58209_TS17_01"[..], Board::Ts17), (b"xlx_TS28", Board::Ts28)] {
+            let mut img = vec![0xffu8; Kind::Ts17.geometry().size as usize];
+            let mut field = vec![0u8; 0x40];
+            field[0x18..0x18 + name.len()].copy_from_slice(name);
+            img[0x1320..0x1360].copy_from_slice(&crate::device::rdm::Rdm::new().encode(&field, crate::device::rdm::XIP_RUN));
+            img[0x20000..0x20007].copy_from_slice(b"Rockbox");
+            let id = from_image(Kind::Ts17, &img);
+            assert_eq!(id.boards, [board], "{}", id.why);
+            assert!(id.why.starts_with("Rockbox on it, model"), "{}", id.why);
+            assert_eq!(unit_of(Kind::Ts17, &img), board.unit());
+        }
         assert_eq!(Board::kind_of_target("ts28"), Some(Kind::Ts17));
         assert_eq!(Board::kind_of_target("yp3"), Some(Kind::Yp3));
         assert_eq!(Board::kind_of_target("yp3-s"), None, "not a target");
