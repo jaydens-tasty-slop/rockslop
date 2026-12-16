@@ -777,7 +777,10 @@ impl Real {
                 ev.ok(if into.is_none() && m == Mode::Rockbox { "Rockbox is up" } else if into.is_none() { "its stock firmware is up" } else { "firmware is up" });
                 Ok(true)
             }
-            None => Ok(false),
+            None => {
+                ev.warn("nothing came back within 45 s: if the player's screen stays dark, switch it on");
+                Ok(false)
+            }
         }
     }
 
@@ -927,13 +930,15 @@ impl Real {
             return Ok(());
         }
         let up = self.reboot(d, kind, Some(Mode::Rockbox), ev)?;
-        if pkg.files.is_empty() {
-            ev.phase(Phase::Done);
-            ev.send(Event::Done(out));
-            return Ok(());
-        }
         if !up {
-            ev.warn("Rockbox did not show up as a USB disk; the card was not updated");
+            // the flash is done: with the player switched back on, the
+            // card is what's left (SYNC THE CARD)
+            if !pkg.files.is_empty() {
+                ev.phase(Phase::Sync);
+            }
+            return Err(super::not_back(kind));
+        }
+        if pkg.files.is_empty() {
             ev.phase(Phase::Done);
             ev.send(Event::Done(out));
             return Ok(());

@@ -391,8 +391,6 @@ firmware is up
 = attēli: {0}, {1} KiB, sha256 pārbaudīts
 {0} sectors rewritten
 = pārrakstīti sektori: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox neparādījās kā USB disks; karte netika atjaunināta
 total {0} s
 = kopā {0} s
 {0} loaded, checksum OK

@@ -391,8 +391,6 @@ firmware is up
 = {0} immagine/i, {1} KiB, sha256 verificato
 {0} sectors rewritten
 = {0} settori riscritti
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox non è apparso come disco USB; la scheda non è stata aggiornata
 total {0} s
 = totale {0} s
 {0} loaded, checksum OK

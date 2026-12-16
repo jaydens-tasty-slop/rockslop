@@ -391,8 +391,6 @@ firmware is up
 = kuvia: {0}, {1} KiB, sha256 vahvistettu
 {0} sectors rewritten
 = sektoreita kirjoitettu uudelleen: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox ei näkynyt USB-levynä; korttia ei päivitetty
 total {0} s
 = yhteensä {0} s
 {0} loaded, checksum OK

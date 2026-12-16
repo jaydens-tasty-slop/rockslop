@@ -105,6 +105,8 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E330 | YP3: the player refused to reset. | Unplug and press RESET. |
 | E331 | The new firmware did not start; the player is back in download mode. From `rockslop-cli boot`: the firmware already in its flash did not start. | Retry, or return to stock. |
 | E332 | YP3 family, after the write: the player was powered off for download mode (the YP3-S's and YP3-A's chord, or a flat cell), and its power chip didn't take the start-up setting rockslop gives it before restarting. The firmware is written. | Unplug the player, switch it off and on, and plug it in again: Rockbox starts, and SYNC THE CARD (or `rockslop-cli sync`) fills the card. |
+| E333 | TS17 family, after an install: the player came back neither running Rockbox nor in download mode within 45 s. A release Rockbox that doesn't start switches the player off (never download mode). The firmware is written and checked. | Switch it on: if Rockbox starts, SYNC THE CARD (USB set to Mass Storage). If it switches off again: download mode (TS17 Down or POWER, TS28 VOL+, held while plugging in USB), then install again or return to stock. |
+| E334 | YP3 family, after an install: as E333. | As E333, with the YP3 family's download keys (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+). |
 | E401 | YP3: a sector read differently twice during the backup. Nothing was written. | Reconnect and retry. |
 | E402 | TS17: two reads of the flash disagree during the backup. Nothing was written. | Reconnect and retry. |
 | E403 | YP4 family: a sector read during the backup did not match the ROM's own CRC of it. Nothing was written. | Reconnect (hold M) and retry. |

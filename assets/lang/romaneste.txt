@@ -391,8 +391,6 @@ firmware is up
 = {0} imagine/imagini, {1} KiB, sha256 verificat
 {0} sectors rewritten
 = {0} sectoare rescrise
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox nu a apărut ca disc USB; cardul nu a fost actualizat
 total {0} s
 = total {0} s
 {0} loaded, checksum OK

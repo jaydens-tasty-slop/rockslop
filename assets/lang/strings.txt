@@ -505,7 +505,8 @@ rebooting into stock firmware
 firmware is up
 {0} image(s), {1} KiB, sha256 verified
 {0} sectors rewritten
-Rockbox did not show up as a USB disk; the card was not updated
+# after the reboot, when neither Rockbox nor download mode turned up
+nothing came back within 45 s: if the player's screen stays dark, switch it on
 total {0} s
 {0} loaded, checksum OK
 waiting for Rockbox's USB disk
@@ -569,6 +570,12 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 # after a good write; PMU{0} is a register (PMU20), 0x{1} and 0x{2} hex bytes
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
+# after an install the player came back neither in Rockbox nor in download
+# mode: a Rockbox that doesn't start switches the player off. SYNC THE CARD
+# and RETURN TO STOCK are buttons; Mass Storage and Charge Only are Rockbox's
+# own names for its USB setting; the key names are the players' own labels
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
 # {0} and {2}: the model plugged in (YP3-A); {1}: the model picked in the list (YP3-S)
 this player is the {0}, not the {1} picked: installing for the {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

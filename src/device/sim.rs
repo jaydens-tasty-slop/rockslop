@@ -25,6 +25,9 @@ pub struct Sim {
     pub fail: bool,
     /// fail partway through the card, the flash done (as rockbox#23)
     pub fail_card: bool,
+    /// after an install, the player doesn't come back: its Rockbox didn't
+    /// start and switched it off (the demo's `--dark`)
+    pub dark: bool,
     /// the player first turns up running Rockbox, is unplugged, and comes
     /// back in download mode
     pub rockbox: bool,
@@ -66,6 +69,7 @@ impl Sim {
             base: Instant::now(),
             fail: false,
             fail_card: false,
+            dark: false,
             rockbox: false,
             board: None,
             picked: None,
@@ -506,6 +510,12 @@ impl Sim {
             // stock's own fw0_sys back in place takes the stub with it
             self.rescue = !restoring;
         }
+        if !restoring && std::mem::take(&mut self.dark) {
+            self.nap(2000);
+            ev.warn("nothing came back within 45 s: if the player's screen stays dark, switch it on");
+            ev.phase(Phase::Sync);
+            return Err(super::not_back(kind));
+        }
         if !restoring {
             ev.phase(Phase::Sync);
             ev.info("waiting for Rockbox USB mass storage");
@@ -793,6 +803,28 @@ pub fn demo_card() -> Vec<(String, u64)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// An install whose player doesn't come back fails at the card, the
+    /// flash done (so SYNC THE CARD is the way on), with its family's
+    /// message; the next try goes through.
+    #[test]
+    fn an_install_that_never_comes_back_fails_at_the_card() {
+        for (kind, code) in [(Kind::Yp3, "E334"), (Kind::Ts17, "E333")] {
+            let (tx, rx) = std::sync::mpsc::channel();
+            let mut sim = Sim::new(40.0, None);
+            sim.dark = true;
+            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None };
+            let e = sim.run(flash(), &Sink(tx.clone())).unwrap_err();
+            assert!(e.starts_with(code), "{e}");
+            assert!(e.contains("SYNC THE CARD") && e.contains("RETURN TO STOCK"), "{e}");
+            let events: Vec<Event> = rx.try_iter().collect();
+            let last = events.iter().rev().find_map(|e| if let Event::Phase(p) = e { Some(*p) } else { None });
+            assert_eq!(last, Some(Phase::Sync));
+            assert!(events.iter().any(|e| matches!(e, Event::Phase(Phase::Write))));
+            assert!(!events.iter().any(|e| matches!(e, Event::Done(_))));
+            assert!(sim.run(Cmd::Sync { kind, package: PathBuf::from("demo.tar.xz") }, &Sink(tx)).is_ok());
+        }
+    }
 
     /// `boot` only resets: it ends Done, goes through Reboot, and never
     /// backs up, writes or touches a sector.

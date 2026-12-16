@@ -391,8 +391,6 @@ firmware is up
 = {0} irudi, {1} KiB, sha256 egiaztatuta
 {0} sectors rewritten
 = {0} sektore berridatzita
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox ez da USB disko gisa agertu; txartela ez da eguneratu
 total {0} s
 = guztira {0} s
 {0} loaded, checksum OK

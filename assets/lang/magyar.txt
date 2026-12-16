@@ -391,8 +391,6 @@ firmware is up
 = képfájlok: {0}, {1} KiB, sha256 ellenőrizve
 {0} sectors rewritten
 = újraírt szektorok: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= a Rockbox nem jelent meg USB lemezként; a kártya nem frissült
 total {0} s
 = összesen {0} s
 {0} loaded, checksum OK

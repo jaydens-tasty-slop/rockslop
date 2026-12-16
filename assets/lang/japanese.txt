@@ -391,8 +391,6 @@ firmware is up
 = {0} イメージ、{1} KiB、sha256 検証済み
 {0} sectors rewritten
 = {0} セクタを書き換え
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox が USB ディスクとして現れませんでした；カードは更新されていません
 total {0} s
 = 合計 {0} 秒
 {0} loaded, checksum OK

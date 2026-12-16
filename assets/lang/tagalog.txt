@@ -391,8 +391,6 @@ firmware is up
 = mga image: {0}, {1} KiB, na-verify ang sha256
 {0} sectors rewritten
 = mga sektor na muling isinulat: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= hindi lumabas ang Rockbox bilang USB disk; hindi na-update ang card
 total {0} s
 = kabuuang {0} s
 {0} loaded, checksum OK

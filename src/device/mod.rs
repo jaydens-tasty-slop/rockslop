@@ -521,6 +521,23 @@ pub fn hex_feed(ev: &Sink, addr: u32, data: &[u8], every: usize) {
 pub const NO_BRAKES_FLAG: &str = "--all-gas-no-brakes-brick-my-player";
 static NO_BRAKES: AtomicBool = AtomicBool::new(false);
 
+/// After an install, the player came back neither running Rockbox nor in
+/// download mode within the wait: a release Rockbox that doesn't start
+/// switches the player off (never download mode). The firmware is written
+/// and checked; what to do next, by family.
+pub fn not_back(kind: Kind) -> String {
+    match kind {
+        Kind::Ts17 => err!(
+            E333,
+            "the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK"
+        ),
+        _ => err!(
+            E334,
+            "the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK"
+        ),
+    }
+}
+
 pub fn set_no_brakes(on: bool) {
     NO_BRAKES.store(on, std::sync::atomic::Ordering::Relaxed);
 }

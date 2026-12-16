@@ -391,8 +391,6 @@ firmware is up
 = образів: {0}, {1} KiB, sha256 звірено
 {0} sectors rewritten
 = секторів перезаписано: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox не з'явився як USB-диск; картку не оновлено
 total {0} s
 = усього {0} с
 {0} loaded, checksum OK

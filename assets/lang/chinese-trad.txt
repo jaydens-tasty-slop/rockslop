@@ -391,8 +391,6 @@ firmware is up
 = {0} 個映像檔，{1} KiB，sha256 已驗證
 {0} sectors rewritten
 = 已重寫 {0} 個磁區
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox 未顯示為 USB 磁碟；記憶卡未更新
 total {0} s
 = 共 {0} 秒
 {0} loaded, checksum OK

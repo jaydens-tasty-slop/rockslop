@@ -391,8 +391,6 @@ firmware is up
 = slika: {0}, {1} KiB, sha256 provjeren
 {0} sectors rewritten
 = prepisanih sektora: {0}
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox se nije pojavio kao USB disk; kartica nije ažurirana
 total {0} s
 = ukupno {0} s
 {0} loaded, checksum OK

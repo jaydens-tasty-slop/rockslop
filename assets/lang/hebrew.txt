@@ -391,8 +391,6 @@ firmware is up
 = תמונות: {0}, {1} KiB, sha256 אומת
 {0} sectors rewritten
 = {0} סקטורים נכתבו מחדש
-Rockbox did not show up as a USB disk; the card was not updated
-= Rockbox לא הופיע כדיסק USB; הכרטיס לא עודכן
 total {0} s
 = סך הכול {0} שנ'
 {0} loaded, checksum OK
