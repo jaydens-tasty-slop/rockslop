@@ -232,6 +232,10 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // the black YP3-S's stock build (FIRM length 0x174270): rockslop#3,
     // #4, #11; the same board (new-targets/YP3-S.md, 2026-12-10)
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "11fe0efc6ad6c546f3e988fd9aff10c238176ad190e7cffb7c77b98692015751")]),
+    // an S board (Left for download mode, the ST7735S panel; the S's build
+    // runs it), stock yp3_2.0.43 2308151638: FIRM length 0x1713a8
+    // (rockslop#6, from the owner's posted table bytes and hashes)
+    (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "18a014b952364fa1731a034609ff250cc03befcd30ffa0e94089d036f1c8562c")]),
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
     // a YP3-A board (its key levels, Right for download mode, no device
     // record) in the black YP3-S's case, stock yp3_2.0.0 2604221652: FIRM
@@ -290,6 +294,7 @@ const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "179d8f0be1a4a44d1b5ee03bf4409055e8c156a03f9ab98d1bf6a5504693fd05"),
     (Board::Yp3S, "yp3_2.0.43", "c5a3e26f050372be223dbdbf9adbfacaf7d84e457d95b4cd1914ccbd4dded338"),
     (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
+    (Board::Yp3S, "yp3_2.0.43 2308151638", "64f25714b2b9d9d51b90dfcf548d3d9fddfaa82152d22c2fd3b68ec917b6b1b0"),
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),

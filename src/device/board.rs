@@ -363,6 +363,7 @@ mod tests {
             (0x192570, Board::Yp3), // the Genai GN-408
             (0x174190, Board::Yp3S),
             (0x174270, Board::Yp3S),
+            (0x1713A8, Board::Yp3S), // rockslop#6
             (0x1B9550, Board::Yp3A),
             (0x1B1A00, Board::Yp3A),
             (0x1C7450, Board::Yp3T28m),
