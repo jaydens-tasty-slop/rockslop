@@ -227,9 +227,10 @@ fn main() -> ExitCode {
         }
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
-            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p))
+            let named = Board::from_id(&args[1].to_ascii_lowercase());
+            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p, named))
         }
-        Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1])),
+        Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1]), None),
         Some("sync") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
             fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
@@ -851,7 +852,8 @@ fn target(pkg: &Package) -> Result<Kind, String> {
     }
 }
 
-fn flash(o: &Opts, path: &Path) -> Result<(), String> {
+/// `named`: the model named on the command line (`flash yp3-v TAG`), if any.
+fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let pkg = check(path)?;
     let kind = target(&pkg)?;
     waiver(o)?;
@@ -860,8 +862,10 @@ fn flash(o: &Opts, path: &Path) -> Result<(), String> {
     }
     let mut h = hub(o);
     // a YP4 and a D30 look the same in download mode: the package's
-    // target is the user's word for which this is
-    let model = Board::from_id(pkg.get("target").unwrap_or(""));
+    // target is the user's word for which this is. Elsewhere a target is a
+    // family's package (yp3: the YP3, S, A and V), so only a model named
+    // on the command line is one picked.
+    let model = named.or_else(|| Board::from_id(pkg.get("target").unwrap_or("")).filter(|_| kind == Kind::Yp4));
     if kind == Kind::Yp4 {
         let name = model.map_or(kind.name(), Board::name);
         arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", path.display()))?;

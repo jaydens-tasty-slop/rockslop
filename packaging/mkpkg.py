@@ -66,7 +66,7 @@ HERE = Path(__file__).resolve().parent
 # when a flasher that ignored a change would do the wrong thing.
 FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",),
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
@@ -86,8 +86,7 @@ YP3_BOOT = [
 # identifies as that model to these instead (a flasher that doesn't read
 # them holds it to YP3_BOOT, and refuses it). The YP3-V's boot loader is
 # the others' but for header word 0x1c (0x500) and its CRC16 (yp3-a,
-# clean-room facts; rockbox#22's kit); its table header is theirs. BOARDS
-# leaves yp3-v out until yp3-a's hardware proof on the YP3, S and A.
+# clean-room facts; rockbox#22's kit); its table header is theirs.
 BOOT_OF = {
     "yp3-v": [(0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"), YP3_BOOT[1]],
 }
