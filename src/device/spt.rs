@@ -157,16 +157,18 @@ fn fsctl(h: &H, code: u32) -> bool {
 /// plugged player's volume is being mounted and looked at (Explorer,
 /// AutoPlay, Defender), and a command of ours failed in the middle of that.
 /// Lock it (that fails while another program has it open, so try a few
-/// seconds) and dismount it; the lock goes with the handle.
-fn take(h: &H) {
+/// seconds) and dismount it; the lock goes with the handle. Whether it
+/// took: if not, another program's commands can come between ours.
+fn take(h: &H) -> bool {
     let t0 = Instant::now();
     while t0.elapsed() < Duration::from_secs(5) {
         if fsctl(h, FSCTL_LOCK_VOLUME) {
             fsctl(h, FSCTL_DISMOUNT_VOLUME);
-            return;
+            return true;
         }
         std::thread::sleep(Duration::from_millis(200));
     }
+    false
 }
 
 /// Whether (vid, pid) is a download mode on Windows' own disk driver, with
@@ -178,6 +180,8 @@ pub fn reachable(vid: u16, pid: u16) -> bool {
 pub struct Disk {
     h: H,
     pub serial: Option<String>,
+    /// the volume is rockslop's alone (`take`)
+    locked: bool,
 }
 
 impl Disk {
@@ -187,8 +191,8 @@ impl Disk {
             .ok_or_else(|| err!(E222, "Windows shows no disk for the player in download mode"))?;
         let h = open(&vol, GENERIC_READ | GENERIC_WRITE)
             .ok_or_else(|| err!(E223, "Windows refused to open the player's disk (error {})", unsafe { GetLastError() }))?;
-        take(&h);
-        Ok(Disk { h, serial })
+        let locked = take(&h);
+        Ok(Disk { h, serial, locked })
     }
 
     /// One command: (SCSI status, bytes not moved, IN data).
@@ -233,7 +237,14 @@ impl Disk {
             )
         };
         if ok == 0 {
-            return Err(err!(E224, "a command through Windows' disk driver failed (Windows error {})", unsafe { GetLastError() }));
+            let code = unsafe { GetLastError() };
+            // rockbox#18: error 31 with Disk Management and Rufus open
+            let why = if self.locked {
+                "If a program that looks at disks is open (Disk Management, Rufus, a disk or backup tool), close it"
+            } else {
+                "Another program had the player's disk open, so rockslop couldn't keep it to itself: close programs that look at disks (Disk Management, Rufus, a disk or backup tool)"
+            };
+            return Err(err!(E224, "a command through Windows' disk driver failed (Windows error {code}). {why}, then reconnect the player in download mode and try again"));
         }
         let r = unsafe { std::ptr::read_unaligned(b.as_ptr().cast::<SCSI_PASS_THROUGH>()) };
         let moved = (r.DataTransferLength as usize).min(len);

@@ -60,7 +60,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E221 | The boot ROM rejected a command. | Reconnect in download mode. Retry. |
 | E222 | Windows: the player's download mode has no disk to send commands through. | Reconnect it in download mode. If it repeats, install WinUSB with Zadig. |
 | E223 | Windows refused to open the player's disk (another program has it, or a policy blocks removable disks). | Close other tools. If it repeats, install WinUSB with Zadig. |
-| E224 | Windows: a command through Windows' disk driver failed (Windows error follows). | Reconnect in download mode. Retry. |
+| E224 | Windows: a command through Windows' disk driver failed (Windows error follows). Error 31 came with Disk Management and Rufus open: their commands to the disk come between rockslop's. The message says when another program had the disk open. | Close programs that look at disks (Disk Management, Rufus, disk or backup tools). Reconnect in download mode. Retry. |
 | E230 | YP3: the flasher's helper did not load into the player's RAM. | Reconnect and retry. |
 | E231 | YP3: the helper sent a garbled reply. | Reconnect and retry. |
 | E232 | YP3: the helper reported an error (operation and status follow). | Reconnect and retry. Report it if it repeats. |
