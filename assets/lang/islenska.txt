@@ -179,8 +179,6 @@ stock flash saved first
 = upprunalegt flash vistað fyrst
 CHANGE
 = BREYTA
-INSERT SD CARD
-= SETJA SD KORT Í
 RETURN TO STOCK
 = AFTUR Í UPPRUNA
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = SKRÁR
 BUS TAP
 = BUS HLERUN
-THEN PRESS RESET
-= SVO ÝTA Á RESET
 NO USB DISK
 = ENGINN USB DISKUR
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = bíð eftir USB diski Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = enginn USB diskur frá Rockbox enn: ef hann er stilltur á hleðslu eingöngu, taktu spilarann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur (eða stilltu Settings > Almennarstillingar > Kerfi > USB > USB Mode á Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= ekkert microSD kort í spilaranum: settu eitt í og ýttu svo á RESET
 card online: {0}
 = kort tengt: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Taktu snúruna fyrst úr sambandi: spilarinn hlustar bara í niðurhalsham. Skrefin segja hvernig.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Þú þarft Rockbox pakkann sem er gerður fyrir {0}: .tar.xz skrá. Smelltu á VELJA MYND, eða slepptu honum á spjaldið.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Ýttu microSD korti alla leið inn í raufina á spilaranum og ýttu svo á RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox hefur ekki enn sýnt USB diskinn sinn. Ef spilarinn hleðst bara, taktu hann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

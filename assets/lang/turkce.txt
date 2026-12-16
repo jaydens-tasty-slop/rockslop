@@ -179,8 +179,6 @@ stock flash saved first
 = orijinal flash önce kaydedildi
 CHANGE
 = DEĞİŞTİR
-INSERT SD CARD
-= SD KART TAK
 RETURN TO STOCK
 = ORİJİNALE DÖN
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = DOSYALAR
 BUS TAP
 = YOL İZLE
-THEN PRESS RESET
-= SONRA RESET'E BAS
 NO USB DISK
 = USB DİSK YOK
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = Rockbox'ın USB diski bekleniyor
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = Rockbox'tan henüz USB disk yok: yalnızca şarj olarak ayarlıysa çaları çıkar, herhangi bir tuşa basılı tutup yeniden tak (ya da Ayarlar > Genel Ayarlar > Sistem > USB > USB Modu ayarını Yığın Bellek yap)
-no microSD card in the player: insert one, then press RESET
-= çalarda microSD kart yok: tak ve RESET'e bas
 card online: {0}
 = kart çevrimiçi: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Önce kabloyu çıkar: çalar yalnızca indirme modunda dinler. Adımlar nasıl yapılacağını anlatıyor.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = {0} için derlenmiş Rockbox paketine ihtiyacın var: bir .tar.xz dosyası. İMAJ SEÇ'e tıkla ya da dosyayı panele bırak.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Bir microSD kartı çaların yuvasına sonuna kadar it, sonra RESET'e bas.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox henüz USB diskini göstermedi. Çalar yalnızca şarj oluyorsa çıkar, herhangi bir tuşa basılı tut ve yeniden tak.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

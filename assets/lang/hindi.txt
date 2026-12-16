@@ -179,8 +179,6 @@ stock flash saved first
 = स्टॉक फ़्लैश पहले सहेजा गया
 CHANGE
 = बदलें
-INSERT SD CARD
-= SD कार्ड डालें
 RETURN TO STOCK
 = स्टॉक पर लौटें
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = फ़ाइलें
 BUS TAP
 = बस टैप
-THEN PRESS RESET
-= फिर RESET दबाएँ
 NO USB DISK
 = USB डिस्क नहीं
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = Rockbox की USB डिस्क की प्रतीक्षा
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = Rockbox की USB डिस्क अभी नहीं: अगर यह सिर्फ़ चार्ज पर सेट है, तो प्लेयर अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ (या सेटिनगस > जनरल सेटिनगस > सिसटम > USB > USB Mode को Mass Storage पर सेट करें)
-no microSD card in the player: insert one, then press RESET
-= प्लेयर में microSD कार्ड नहीं: डालें, फिर RESET दबाएँ
 card online: {0}
 = कार्ड ऑनलाइन: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = पहले केबल निकालें: प्लेयर सिर्फ़ डाउनलोड मोड में सुनता है। चरण बताते हैं कैसे।
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = आपको {0} के लिए बना Rockbox पैकेज चाहिए: एक .tar.xz फ़ाइल। "इमेज चुनें" पर क्लिक करें, या उसे पैनल पर छोड़ें।
-Push a microSD card all the way into the player's slot, then press RESET.
-= microSD कार्ड को प्लेयर के स्लॉट में पूरा अंदर तक डालें, फिर RESET दबाएँ।
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ने अभी तक अपनी USB डिस्क नहीं दिखाई। अगर प्लेयर सिर्फ़ चार्ज होता है, तो उसे अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ।
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

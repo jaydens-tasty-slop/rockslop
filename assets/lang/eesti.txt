@@ -179,8 +179,6 @@ stock flash saved first
 = tehase flash salvestati esmalt
 CHANGE
 = VAHETA
-INSERT SD CARD
-= SISESTA SD-KAART
 RETURN TO STOCK
 = TAGASI TEHASESSE
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FAILID
 BUS TAP
 = KUULAN
-THEN PRESS RESET
-= SIIS VAJUTA RESET
 NO USB DISK
 = USB-KETAST POLE
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = ootan Rockboxi USB-ketast
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = Rockboxi USB-ketast veel pole: kui see on seatud ainult laadima, ühenda mängija lahti, hoia mõnda klahvi all ja ühenda uuesti (või sea Settings > Üldseaded > Süsteem > USB > USB Mode väärtuseks Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= mängijas pole microSD-kaarti: sisesta kaart ja vajuta RESET
 card online: {0}
 = kaart võrgus: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Ühenda kõigepealt kaabel lahti: mängija kuulab ainult laadimisrežiimis. Sammud näitavad, kuidas.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Sul on vaja {0} jaoks ehitatud Rockboxi paketti: .tar.xz-faili. Klõpsa VALI PILT või pillu see paneelile.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Lükka microSD-kaart lõpuni mängija pessa, siis vajuta RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox pole veel oma USB-ketast näidanud. Kui mängija ainult laeb, ühenda see lahti, hoia mõnda klahvi all ja ühenda uuesti.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

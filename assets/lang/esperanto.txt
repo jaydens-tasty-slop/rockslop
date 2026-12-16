@@ -179,8 +179,6 @@ stock flash saved first
 = fabrika flash antaŭe konservita
 CHANGE
 = ŜANĜOJ
-INSERT SD CARD
-= ENIGU SD-KARTON
 RETURN TO STOCK
 = REEN AL FABRIKA
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = DOSIEROJ
 BUS TAP
 = BUSA SPIO
-THEN PRESS RESET
-= POR TIO PREMU RESET
 NO USB DISK
 = NENIU USB-DISKO
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = atendante la USB-diskon de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = ankoraŭ neniu USB-disko de Rockbox: se ĝi estas agordita nur por ŝargi, malkonektu la ludilon, tenu iun ajn klavon kaj rekonektu ĝin (aŭ agordu Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB > USB Mode al Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= neniu microSD-karto en la ludilo: enmetu unu, poste premu RESET
 card online: {0}
 = karto enreta: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Unue malkonektu la kablon: la ludilo aŭskultas nur en elŝuta modo. La paŝoj diras kiel.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Vi bezonas la Rockbox-pakaĵon faritan por {0}: .tar.xz-dosieron. Klaku ELEKTI BILDON, aŭ demetu ĝin sur la panelon.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Enŝovu microSD-karton ĝisfunde en la fendon de la ludilo, poste premu RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ankoraŭ ne montris sian USB-diskon. Se la ludilo nur ŝargiĝas, malkonektu ĝin, tenu iun ajn klavon kaj rekonektu ĝin.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

@@ -179,8 +179,6 @@ stock flash saved first
 = 已先保存原厂闪存
 CHANGE
 = 更改
-INSERT SD CARD
-= 插入 SD 卡
 RETURN TO STOCK
 = 恢复原厂
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = 文件
 BUS TAP
 = 总线监听
-THEN PRESS RESET
-= 然后按 RESET
 NO USB DISK
 = 无 USB 磁盘
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = 等待 Rockbox 的 USB 磁盘
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = 尚未出现 Rockbox 的 USB 磁盘：若设为仅充电，请拔下播放器，按住任意键再重新插上（或将 设置 > 常规设置 > 系统 > USB > USB模式 设为 大容量存储）
-no microSD card in the player: insert one, then press RESET
-= 播放器中没有 microSD 卡：请插入一张，然后按 RESET
 card online: {0}
 = 存储卡在线：{0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = 请先拔下数据线：播放器只在下载模式下响应。上面的步骤会告诉您怎么做。
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = 您需要为 {0} 构建的 Rockbox 安装包：一个 .tar.xz 文件。点击“选择镜像”，或将其拖放到面板上。
-Push a microSD card all the way into the player's slot, then press RESET.
-= 把 microSD 卡完全插入播放器的卡槽，然后按 RESET。
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox 还没有出现 USB 磁盘。如果播放器只在充电，请拔下它，按住任意键再重新插上。
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

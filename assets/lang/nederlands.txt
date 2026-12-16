@@ -179,8 +179,6 @@ stock flash saved first
 = originele flash eerst bewaard
 CHANGE
 = WIJZIG
-INSERT SD CARD
-= SD-KAART PLAATSEN
 RETURN TO STOCK
 = TERUG NAAR ORIGINEEL
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = BESTANDEN
 BUS TAP
 = BUS TAP
-THEN PRESS RESET
-= DRUK DAN OP RESET
 NO USB DISK
 = GEEN USB-SCHIJF
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = wachten op de USB-schijf van Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = nog geen USB-schijf van Rockbox: staat hij op alleen opladen, ontkoppel dan de speler, houd een willekeurige toets ingedrukt en sluit hem weer aan (of zet Instellingen > Algemene instellingen > Systeem > USB > USB-modus op massaopslag)
-no microSD card in the player: insert one, then press RESET
-= geen microSD-kaart in de speler: plaats er een en druk dan op RESET
 card online: {0}
 = kaart online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Ontkoppel eerst de kabel: de speler luistert alleen in downloadmodus. De stappen leggen uit hoe.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Je hebt het Rockbox-pakket nodig dat voor de {0} is gebouwd: een .tar.xz-bestand. Klik op KIES IMAGE, of sleep het naar het paneel.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Duw een microSD-kaart helemaal in de sleuf van de speler en druk dan op RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox heeft zijn USB-schijf nog niet laten zien. Laadt de speler alleen op? Ontkoppel hem, houd een willekeurige toets ingedrukt en sluit hem weer aan.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

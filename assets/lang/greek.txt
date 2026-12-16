@@ -179,8 +179,6 @@ stock flash saved first
 = το εργοστασιακό flash αποθηκεύτηκε πρώτο
 CHANGE
 = ΑΛΛΑΓΗ
-INSERT SD CARD
-= ΒΑΛΕ ΚΑΡΤΑ SD
 RETURN TO STOCK
 = ΕΠΙΣΤΡΟΦΗ ΣΕ ΕΡΓΟΣΤ.
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = ΑΡΧΕΙΑ
 BUS TAP
 = ΔΙΑΥΛΟΣ ΖΩΝΤΑΝΑ
-THEN PRESS RESET
-= ΜΕΤΑ ΠΑΤΑ RESET
 NO USB DISK
 = ΧΩΡΙΣ ΔΙΣΚΟ USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = αναμονή για δίσκο USB του Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = κανένας δίσκος USB από το Rockbox ακόμα: αν είναι ρυθμισμένο μόνο για φόρτιση, αποσύνδεσε τη συσκευή, κράτα οποιοδήποτε πλήκτρο και ξανασύνδεσέ τη (ή όρισε Ρυθμίσεις > Γενικές επιλογές > Σύστημα > USB > Λειτουργία USB σε Εσωτερική μνήμη)
-no microSD card in the player: insert one, then press RESET
-= δεν υπάρχει κάρτα microSD στη συσκευή: βάλε μία και πάτα RESET
 card online: {0}
 = κάρτα ενεργή: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Αποσύνδεσε πρώτα το καλώδιο: η συσκευή ακούει μόνο σε λειτουργία λήψης. Τα βήματα λένε πώς.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Χρειάζεσαι το πακέτο Rockbox για το {0}: ένα αρχείο .tar.xz. Πάτα ΕΠΙΛΟΓΗ ΕΙΚΟΝΑΣ ή ρίξε το στο πάνελ.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Σπρώξε μια κάρτα microSD μέχρι μέσα στην υποδοχή της συσκευής και μετά πάτα RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Το Rockbox δεν έχει δείξει ακόμα τον δίσκο USB του. Αν η συσκευή μόνο φορτίζει, αποσύνδεσέ τη, κράτα οποιοδήποτε πλήκτρο και ξανασύνδεσέ τη.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

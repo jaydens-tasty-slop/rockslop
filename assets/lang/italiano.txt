@@ -179,8 +179,6 @@ stock flash saved first
 = flash originale salvata prima
 CHANGE
 = MODIFICHE
-INSERT SD CARD
-= INSERISCI SCHEDA SD
 RETURN TO STOCK
 = TORNA ALL'ORIGINALE
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FILE
 BUS TAP
 = SNIFF BUS
-THEN PRESS RESET
-= POI PREMI RESET
 NO USB DISK
 = NESSUN DISCO USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = in attesa del disco USB di Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = ancora nessun disco USB da Rockbox: se è impostato su solo ricarica, scollega il lettore, tieni premuto un tasto qualsiasi e ricollegalo (oppure imposta Impostazioni > Impostazioni generali > Sistema > USB > Modalità USB su Memoria di massa)
-no microSD card in the player: insert one, then press RESET
-= nessuna scheda microSD nel lettore: inseriscine una, poi premi RESET
 card online: {0}
 = scheda online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Prima scollega il cavo: il lettore ascolta solo in modo download. I passi spiegano come.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Ti serve il pacchetto Rockbox compilato per il {0}: un file .tar.xz. Clicca SCEGLI IMMAGINE, oppure trascinalo sul pannello.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Spingi una scheda microSD fino in fondo nello slot del lettore, poi premi RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox non ha ancora mostrato il suo disco USB. Se il lettore si limita a caricare, scollegalo, tieni premuto un tasto qualsiasi e ricollegalo.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

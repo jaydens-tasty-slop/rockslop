@@ -1060,7 +1060,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 }
                 Event::NeedCard(true) => {
                     bar.done();
-                    println!("! no microSD card in the player: insert one, then press RESET");
+                    println!("! the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)");
                 }
                 // easily missed among the progress lines: a banner, and the
                 // terminal's bell

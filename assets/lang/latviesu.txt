@@ -179,8 +179,6 @@ stock flash saved first
 = rūpnīcas flash vispirms saglabāts
 CHANGE
 = MAINĪT
-INSERT SD CARD
-= IEVIETO SD KARTI
 RETURN TO STOCK
 = ATGRIEZT RŪPN.
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FAILI
 BUS TAP
 = KOPNES PLŪSMA
-THEN PRESS RESET
-= TAD SPIED RESET
 NO USB DISK
 = NAV USB DISKA
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = gaida Rockbox USB disku
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = vēl nav Rockbox USB diska: ja iestatīta tikai uzlāde, atvieno atskaņotāju, turi jebkuru taustiņu un pievieno to vēlreiz (vai iestati Iestatījumi > Vispārīgi iestatījumi > Sistēma > USB > USB režīms uz Piekļuve krātuvei)
-no microSD card in the player: insert one, then press RESET
-= atskaņotājā nav microSD kartes: ievieto un spied RESET
 card online: {0}
 = karte tiešsaistē: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Vispirms atvieno kabeli: atskaņotājs klausās tikai lejupielādes režīmā. Soļos ir aprakstīts, kā.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Tev vajag Rockbox pakotni, kas būvēta {0} atskaņotājam: .tar.xz failu. Noklikšķini IZVĒLIES PAKOTNI vai nomet to uz paneļa.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Iebīdi microSD karti līdz galam atskaņotāja slotā, tad spied RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox vēl nav parādījis savu USB disku. Ja atskaņotājs tikai lādējas, atvieno to, turi jebkuru taustiņu un pievieno atkal.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

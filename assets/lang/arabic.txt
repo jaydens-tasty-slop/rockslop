@@ -179,8 +179,6 @@ stock flash saved first
 = حُفظ الفلاش الأصلي أولًا
 CHANGE
 = تغيير
-INSERT SD CARD
-= أدخل بطاقة SD
 RETURN TO STOCK
 = العودة للأصلي
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = الملفات
 BUS TAP
 = تنصت الناقل
-THEN PRESS RESET
-= ثم اضغط RESET
 NO USB DISK
 = لا قرص USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = بانتظار قرص USB لـ Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = لا قرص USB من Rockbox بعد: إن كان مضبوطًا على الشحن فقط، افصل المشغل، واضغط أي زر وأعد توصيله (أو اضبط الإعدادات > الإعدادات العامة > النظام > USB > USB Mode على Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= لا بطاقة microSD في المشغل: أدخل واحدة ثم اضغط RESET
 card online: {0}
 = البطاقة متصلة: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = افصل الكابل أولًا: المشغل لا يستجيب إلا في وضع التنزيل. الخطوات تشرح الطريقة.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = تحتاج إلى حزمة Rockbox المبنية لـ {0}: ملف بامتداد tar.xz. انقر «اختر الصورة»، أو أسقطه على اللوحة.
-Push a microSD card all the way into the player's slot, then press RESET.
-= أدخل بطاقة microSD حتى النهاية في فتحة المشغل، ثم اضغط RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = لم يُظهر Rockbox قرص USB الخاص به بعد. إن كان المشغل يشحن فقط، افصله، واضغط أي زر مطولًا ثم أعد توصيله.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

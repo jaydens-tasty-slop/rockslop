@@ -179,8 +179,6 @@ stock flash saved first
 = flash original guardada primeiro
 CHANGE
 = ALTERAR
-INSERT SD CARD
-= INSIRA CARTÃO SD
 RETURN TO STOCK
 = VOLTAR AO ORIGINAL
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FICHEIROS
 BUS TAP
 = ESCUTA BUS
-THEN PRESS RESET
-= DEPOIS PRIMA RESET
 NO USB DISK
 = SEM DISCO USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = a aguardar o disco USB do Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = ainda sem disco USB do Rockbox: se estiver só a carregar, desligue o cabo do leitor, mantenha premida qualquer tecla e volte a ligá-lo (ou defina Opções > Opções Gerais > Sistema > USB > Modo USB como Armazenamento em Massa)
-no microSD card in the player: insert one, then press RESET
-= sem cartão microSD no leitor: insira um e prima RESET
 card online: {0}
 = cartão online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Primeiro desligue o cabo: o leitor só escuta em modo download. Os passos explicam como.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Precisa do pacote Rockbox feito para o {0}: um ficheiro .tar.xz. Clique em ESCOLHER IMAGEM ou largue-o no painel.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Empurre um cartão microSD até ao fundo na ranhura do leitor e depois prima RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = O Rockbox ainda não mostrou o seu disco USB. Se o leitor só carrega, desligue-o, mantenha premida qualquer tecla e volte a ligá-lo.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

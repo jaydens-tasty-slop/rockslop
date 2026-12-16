@@ -179,8 +179,6 @@ stock flash saved first
 = tehdasflash tallennettu ensin
 CHANGE
 = VAIHDA
-INSERT SD CARD
-= LISÄÄ SD-KORTTI
 RETURN TO STOCK
 = PALAUTA TEHDAS
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = TIED.
 BUS TAP
 = VÄYLÄ
-THEN PRESS RESET
-= PAINA SITTEN RESET
 NO USB DISK
 = EI USB-LEVYÄ
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = odotetaan Rockboxin USB-levyä
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = Rockboxin USB-levyä ei vielä näy: jos se on asetettu vain lataamaan, irrota soitin, pidä mitä tahansa näppäintä painettuna ja liitä takaisin (tai aseta Asetukset > Yleiset > Järjestelmä > USB > USB Mode arvoon Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= soittimessa ei ole microSD-korttia: aseta kortti ja paina RESET
 card online: {0}
 = kortti verkossa: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Irrota kaapeli ensin: soitin kuuntelee vain lataustilassa. Vaiheet kertovat, miten.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Tarvitset {0}-soittimelle tehdyn Rockbox-paketin: .tar.xz-tiedoston. Klikkaa VALITSE KUVA tai pudota se paneeliin.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Työnnä microSD-kortti kokonaan soittimen korttipaikkaan ja paina sitten RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ei ole vielä näyttänyt USB-levyään. Jos soitin vain latautuu, irrota se, pidä mitä tahansa näppäintä painettuna ja liitä se takaisin.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

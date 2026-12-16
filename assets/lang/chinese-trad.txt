@@ -179,8 +179,6 @@ stock flash saved first
 = 已先儲存原廠快閃
 CHANGE
 = 變更
-INSERT SD CARD
-= 插入 SD 卡
 RETURN TO STOCK
 = 還原原廠
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = 檔案
 BUS TAP
 = 匯流排監聽
-THEN PRESS RESET
-= 然後按 RESET
 NO USB DISK
 = 無 USB 磁碟
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = 等待 Rockbox 的 USB 磁碟
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = 尚未出現 Rockbox 的 USB 磁碟：若設為僅充電，請拔除播放器，按住任意鍵再重新插上（或將 設置 > 一般設定 > 系統設定 > USB > USB Mode 設為 Mass Storage）
-no microSD card in the player: insert one, then press RESET
-= 播放器中沒有 microSD 卡：請插入一張，然後按 RESET
 card online: {0}
 = 記憶卡已上線：{0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = 請先拔除傳輸線：播放器只在下載模式下回應。上方的步驟會告訴您怎麼做。
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = 您需要為 {0} 建置的 Rockbox 安裝包：一個 .tar.xz 檔案。按一下「選擇映像檔」，或將它拖放到面板上。
-Push a microSD card all the way into the player's slot, then press RESET.
-= 將 microSD 卡完全插入播放器的卡槽，然後按 RESET。
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox 還沒有出現 USB 磁碟。如果播放器只在充電，請拔除它，按住任意鍵再重新插上。
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

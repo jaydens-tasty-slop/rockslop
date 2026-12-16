@@ -179,8 +179,6 @@ stock flash saved first
 = flash gốc đã được lưu trước
 CHANGE
 = ĐỔI
-INSERT SD CARD
-= CẮM THẺ SD
 RETURN TO STOCK
 = VỀ LẠI GỐC
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = TỆP
 BUS TAP
 = BUS TAP
-THEN PRESS RESET
-= RỒI NHẤN RESET
 NO USB DISK
 = KHÔNG CÓ Ổ USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = đang chờ ổ USB của Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = chưa có ổ USB từ Rockbox: nếu đang đặt chỉ sạc, rút máy ra, giữ một phím bất kỳ rồi cắm lại (hoặc đặt Cài đặt > Cài đặt Chung > Hệ thống > USB > Chế độ USB thành Ổ lưu trữ)
-no microSD card in the player: insert one, then press RESET
-= máy chưa có thẻ microSD: cắm vào rồi nhấn RESET
 card online: {0}
 = thẻ trực tuyến: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Rút cáp ra trước đã: máy chỉ nghe lệnh ở chế độ tải. Các bước bên trên chỉ cách làm.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Bạn cần gói Rockbox dựng cho {0}: một tệp .tar.xz. Nhấn CHỌN GÓI, hoặc thả tệp vào bảng này.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Đẩy thẻ microSD vào hết khe của máy, rồi nhấn RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox chưa hiện ổ USB. Nếu máy chỉ sạc, hãy rút ra, giữ một phím bất kỳ rồi cắm lại.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

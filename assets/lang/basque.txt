@@ -179,8 +179,6 @@ stock flash saved first
 = flash jatorrizkoa lehenik gordeta
 CHANGE
 = ALDATU
-INSERT SD CARD
-= SARTU SD TXARTELA
 RETURN TO STOCK
 = ITZULI JATORRIZKORA
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FITXATEGIAK
 BUS TAP
 = BUS ENTZUN
-THEN PRESS RESET
-= GERO SAKATU RESET
 NO USB DISK
 = USB DISKORIK EZ
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = Rockboxen USB diskoaren zain
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = oraindik ez dago Rockboxen USB diskorik: kargatu soilik moduan badago, deskonektatu erreproduzitzailea, eutsi edozein tekla eta konektatu berriro (edo jarri Aukerak > Aukera Orokorrak > Sistema > USB > USB Mode Mass Storage gisa)
-no microSD card in the player: insert one, then press RESET
-= ez dago microSD txartelik erreproduzitzailean: sartu bat, gero sakatu RESET
 card online: {0}
 = txartela martxan: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Deskonektatu kablea lehenik: erreproduzitzaileak deskarga moduan bakarrik entzuten du. Urratsek esaten dute nola.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = {0} erreproduzitzailerako egindako Rockbox paketea behar duzu: .tar.xz fitxategi bat. Egin klik AUKERATU IRUDIA botoian, edo jaregin panelean.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Sartu microSD txartel bat erreproduzitzailearen zirrikituan guztiz barruraino, gero sakatu RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockboxek ez du oraindik bere USB diskoa erakutsi. Erreproduzitzaileak kargatu besterik egiten ez badu, deskonektatu, eutsi edozein tekla eta konektatu berriro.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

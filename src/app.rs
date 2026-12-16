@@ -1765,13 +1765,15 @@ impl App {
                 tf("You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.", &[&self.player_name()]),
             ),
             Screen::Execute if self.job.need_card => {
-                say(Tip::Card, 6.0, tr("Push a microSD card all the way into the player's slot, then press RESET.").into())
+                say(Tip::Card, 6.0, tr("Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.").into())
             }
             Screen::Execute if self.job.need_disk => {
                 say(Tip::Disk, 3.0, tr("Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.").into())
             }
             // the rescue stub is on it now: what to do if it won't start
             Screen::Complete if self.kind() == Kind::Ts17 && !self.job.restoring => say(Tip::Rescue, 2.5, tr(ts17::help(self.target())).into()),
+            // only the card failed: SYNC THE CARD is the retry there
+            Screen::Fail if self.card_only() => say(Tip::Fail, 4.0, tr("SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.").into()),
             Screen::Fail => say(Tip::Fail, 4.0, tr("RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.").into()),
             _ => None,
         }
@@ -4787,13 +4789,17 @@ impl App {
         // need card
         if job.need_card {
             let na = ease_out_cubic(clamp01(st.min(9.0)));
-            let r = Rect::new(cx - 190.0, 150.0, 380.0, 92.0);
+            let r = Rect::new(cx - 220.0, 150.0, 440.0, 92.0);
             ui::panel(r, pal::AMBER, na);
-            text::glitch_title(&self.g, tr("INSERT SD CARD"), vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
+            // smaller, not cut, where it's long
+            let title = tr("NO SD CARD SEEN");
+            let n = title.chars().count().max(1) as f32;
+            let fit = ((r.w - 30.0) / (text::measure(&self.g, Face::Display, title, 26.0).x + 5.0 * (n - 1.0))).clamp(0.55, 1.0);
+            text::glitch_title(&self.g, title, vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0 * fit, pal::AMBER, Align::Center, 0.1, t, 5.0 * fit, r.w - 30.0);
             text::draw_spaced_fit(
                 &self.g,
                 Face::Semi,
-                tr("THEN PRESS RESET"),
+                tr("PUSH ONE IN, THEN RESTART THE PLAYER"),
                 vec2(r.x + r.w / 2.0, r.y + 72.0),
                 12.0,
                 pal::ICE,
@@ -5284,6 +5290,11 @@ impl App {
         }
     }
 
+    /// The flash is done and only the card failed: that alone again.
+    fn card_only(&self) -> bool {
+        !self.job.restoring && self.pkg.is_some() && matches!(self.job.phase, Some(Phase::Sync | Phase::Eject))
+    }
+
     fn hud_fail(&mut self) {
         let sz = self.g.size();
         let t = self.time;
@@ -5305,23 +5316,22 @@ impl App {
         );
         // what the failed job changed: the flash is checked before the
         // reboot, and the card is only reached after it
+        let card_only = self.card_only();
         let sub = match self.job.phase {
+            _ if card_only && !self.job.reader => {
+                tr("the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD")
+            }
             Some(Phase::Sync | Phase::Eject) => tr("the firmware is in flash and checked; the card was not fully updated"),
             _ if !self.job.touched => tr("nothing was written"),
             Some(Phase::Write) => tr("the flash was partly rewritten: a backup is safe on disk"),
             _ => tr("the flash was rewritten: a backup is safe on disk"),
         };
-        text::draw_fit(
-            &self.g,
-            Face::Mono,
-            &text::decode(sub, window(st, 0.3, 0.6), t, 9),
-            vec2(x0 + 2.0, 222.0),
-            14.0,
-            pal::AMBER,
-            Align::Left,
-            sz.x - x0 - 40.0,
-        );
-        let r = Rect::new(x0, 256.0, w, 220.0);
+        // wrapped, not shrunk: the card-only line says what to do
+        let lines = ui::wrap(&self.g, Face::Mono, sub, 14.0, sz.x - x0 - 40.0);
+        for (k, l) in lines.iter().enumerate() {
+            text::draw(&self.g, Face::Mono, &text::decode(l, window(st, 0.3, 0.6), t, 9), vec2(x0 + 2.0, 222.0 + k as f32 * 19.0), 14.0, pal::AMBER, Align::Left);
+        }
+        let r = Rect::new(x0, 256.0 + lines.len().saturating_sub(1) as f32 * 19.0, w, 220.0);
         let pa = window(st, 0.4, 0.5);
         let e = self.job.error.clone().unwrap_or_default();
         ui::panel(r, pal::RED, pa);
@@ -5330,8 +5340,6 @@ impl App {
             text::draw(&self.g, Face::Mono, l, vec2(r.x + 22.0, r.y + 62.0 + k as f32 * 18.0), 13.0, pal::alpha(pal::ICE, pa), Align::Left);
         }
         let ba = window(st, 0.8, 0.5);
-        // the flash is done when only the card failed: that alone again
-        let card_only = !self.job.restoring && self.pkg.is_some() && matches!(self.job.phase, Some(Phase::Sync | Phase::Eject));
         // a player rockslop doesn't know: nothing was written, it is still
         // in download mode, and the user may go ahead
         // or one with a known boot loader and another table (E303)
@@ -5374,13 +5382,16 @@ impl App {
             by += 64.0;
         }
         let rh = if card_only || unknown { 40.0 } else { 48.0 };
-        let tone = if card_only || unknown { Tone::Secondary } else { Tone::Primary };
-        if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, 180.0, rh), tr("RETRY"), tone, ba, true) {
+        let tone = if unknown { Tone::Secondary } else { Tone::Primary };
+        // with only the card to do, SYNC THE CARD is the retry: the whole
+        // job again would want download mode for a flash that's done
+        let back_x = if card_only { x0 } else { x0 + 200.0 };
+        if !card_only && ui::button(&mut self.ui, &self.g, Rect::new(x0, by, 180.0, rh), tr("RETRY"), tone, ba, true) {
             // the same job again: a failed restore restores
             self.to_stock = self.job.restoring;
             self.go(Screen::Link);
         }
-        if ui::button(&mut self.ui, &self.g, Rect::new(x0 + 200.0, by, 140.0, rh), tr("BACK"), Tone::Secondary, ba, true) {
+        if ui::button(&mut self.ui, &self.g, Rect::new(back_x, by, 140.0, rh), tr("BACK"), Tone::Secondary, ba, true) {
             self.go(Screen::Select);
         }
         self.copy_button(Rect::new(x0, by + rh + 16.0, 220.0, 38.0), &e, ba);

@@ -1369,7 +1369,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
             asked = none;
             ev.send(Event::NeedCard(none));
             if none {
-                ev.warn("no microSD card in the player: insert one, then press RESET");
+                ev.warn("the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)");
             }
         }
         true

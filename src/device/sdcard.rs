@@ -115,7 +115,7 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
                 return Err(err!(E505, "{n} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD"));
             }
             return Err(if no_card {
-                err!(E504, "no microSD card in the player: insert one, then press RESET")
+                err!(E504, "the player saw no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)")
             } else {
                 err!(
                     E503,

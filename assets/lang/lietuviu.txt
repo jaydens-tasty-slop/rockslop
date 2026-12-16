@@ -179,8 +179,6 @@ stock flash saved first
 = gamyklinis flash pirma išsaugotas
 CHANGE
 = KEISTI
-INSERT SD CARD
-= ĮDĖK SD KORTELĘ
 RETURN TO STOCK
 = GRĮŽTI Į GAMYKL.
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FAILAI
 BUS TAP
 = MAGISTR. SRAUTAS
-THEN PRESS RESET
-= TADA SPAUSK RESET
 NO USB DISK
 = NĖRA USB DISKO
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = laukiama Rockbox USB disko
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = Rockbox USB disko dar nėra: jei nustatytas tik įkrovimas, atjunk grotuvą, laikyk bet kurį klavišą ir vėl prijunk (arba nustatyk Nuostatos > Bendros nuostatos > Systema > USB > USB Mode į Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= grotuve nėra microSD kortelės: įdėk ir spausk RESET
 card online: {0}
 = kortelė prisijungusi: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Pirmiausia atjunk kabelį: grotuvas klauso tik atsisiuntimo režime. Žingsniai parodo, kaip.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Tau reikia {0} skirto Rockbox paketo: .tar.xz failo. Spausk PASIRINK PAKETĄ arba numesk jį ant skydelio.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Įstumk microSD kortelę iki galo į grotuvo lizdą, tada spausk RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox dar neparodė savo USB disko. Jei grotuvas tik kraunasi, atjunk jį, laikyk bet kurį klavišą ir vėl prijunk.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

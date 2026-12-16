@@ -142,6 +142,7 @@ async fn run(args: Vec<String>) {
     let hub = if demo {
         let mut sim = Sim::new(speed, clock.clone());
         sim.fail = has("--fail");
+        sim.fail_card = has("--fail-card");
         sim.rockbox = has("--rockbox");
         // --board yp3-s (a model); unknown (a device record rockslop doesn't
         // know), lookalike (none, and stock firmware it doesn't know)

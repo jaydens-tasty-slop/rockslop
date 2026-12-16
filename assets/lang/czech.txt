@@ -179,8 +179,6 @@ stock flash saved first
 = originální flash nejdřív zálohován
 CHANGE
 = ZMĚNIT
-INSERT SD CARD
-= VLOŽ SD KARTU
 RETURN TO STOCK
 = ZPĚT NA ORIGINÁL
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = SOUBORY
 BUS TAP
 = ODPOSLECH
-THEN PRESS RESET
-= PAK RESET
 NO USB DISK
 = ŽÁDNÝ USB DISK
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = čekání na USB disk Rockboxu
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = zatím žádný USB disk od Rockboxu: pokud je nastaven jen na nabíjení, odpoj přehrávač, drž libovolné tlačítko a znovu ho připoj (nebo nastav Nastavení > Hlavní nastavení > Systém > USB > USB Mode na Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= v přehrávači není microSD karta: vlož ji a stiskni RESET
 card online: {0}
 = karta online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Nejdřív odpoj kabel: přehrávač poslouchá jen v režimu stahování. Kroky ti ukážou jak.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Potřebuješ balíček Rockbox sestavený pro {0}: soubor .tar.xz. Klikni na VYBRAT OBRAZ, nebo ho pusť na panel.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Zasuň kartu microSD až na doraz do slotu přehrávače, pak stiskni RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox zatím neukázal svůj USB disk. Pokud se přehrávač jen nabíjí, odpoj ho, drž libovolné tlačítko a znovu ho připoj.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

@@ -179,8 +179,6 @@ stock flash saved first
 = flash original desat abans
 CHANGE
 = CANVIS
-INSERT SD CARD
-= INSEREIX TARGETA SD
 RETURN TO STOCK
 = TORNA A L'ORIGINAL
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FITXERS
 BUS TAP
 = ESPIA BUS
-THEN PRESS RESET
-= DESPRÉS PREM RESET
 NO USB DISK
 = SENSE DISC USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = esperant el disc USB de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = encara no hi ha disc USB de Rockbox: si està configurat només per carregar, desconnecta el reproductor, mantén qualsevol tecla i torna'l a connectar (o posa Preferències > Opcions Generals > Sistema > USB > USB Mode a Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= no hi ha cap targeta microSD al reproductor: insereix-ne una i prem RESET
 card online: {0}
 = targeta en línia: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Primer desconnecta el cable: el reproductor només escolta en mode descàrrega. Els passos t'expliquen com.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Necessites el paquet de Rockbox fet per al {0}: un fitxer .tar.xz. Fes clic a TRIA IMATGE, o deixa'l anar al tauler.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Introdueix una targeta microSD fins al fons de la ranura del reproductor i després prem RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox encara no ha mostrat el seu disc USB. Si el reproductor només carrega, desconnecta'l, mantén qualsevol tecla i torna'l a connectar.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

@@ -179,8 +179,6 @@ stock flash saved first
 = tvornički flash prvo spremljen
 CHANGE
 = PROMIJENI
-INSERT SD CARD
-= UMETNI SD KARTICU
 RETURN TO STOCK
 = VRATI NA TVORNIČKI
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = DATOTEKE
 BUS TAP
 = BUS TAP
-THEN PRESS RESET
-= ZATIM PRITISNI RESET
 NO USB DISK
 = NEMA USB DISKA
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = čekam USB disk Rockboxa
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = još nema USB diska od Rockboxa: ako je postavljen samo na punjenje, odspoji uređaj, drži bilo koju tipku i ponovno ga spoji (ili postavi Postavke > Opće postavke > Sustav > USB > USB Mode na Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= u uređaju nema microSD kartice: umetni je pa pritisni RESET
 card online: {0}
 = kartica online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Najprije odspoji kabel: uređaj sluša samo u načinu preuzimanja. Koraci objašnjavaju kako.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Treba ti Rockbox paket izrađen za {0}: datoteka .tar.xz. Klikni ODABERI SLIKU ili je ispusti na ploču.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Gurni microSD karticu do kraja u utor uređaja, zatim pritisni RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox još nije pokazao svoj USB disk. Ako se uređaj samo puni, odspoji ga, drži bilo koju tipku i ponovno ga spoji.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

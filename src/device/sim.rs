@@ -23,6 +23,8 @@ pub struct Sim {
     base: Instant,
     /// fail partway through writing (demo of the failure path)
     pub fail: bool,
+    /// fail partway through the card, the flash done (as rockbox#23)
+    pub fail_card: bool,
     /// the player first turns up running Rockbox, is unplugged, and comes
     /// back in download mode
     pub rockbox: bool,
@@ -63,6 +65,7 @@ impl Sim {
             clock,
             base: Instant::now(),
             fail: false,
+            fail_card: false,
             rockbox: false,
             board: None,
             picked: None,
@@ -502,6 +505,11 @@ impl Sim {
             self.nap(2600);
             ev.send(Event::NeedCard(false));
             self.card_check(ev)?;
+            if self.fail_card {
+                ev.ok("card online: /run/media/demo/SD_CARD");
+                self.nap(1200);
+                return Err("E523: card sync: Input/output error (os error 5)".into());
+            }
             (out.files, out.bytes) = self.sync(kind, pkg.as_ref(), (sectors * sector_size) as u64, ev);
             out.card = true;
             // the demo card had the other build: a switch to vanilla resets

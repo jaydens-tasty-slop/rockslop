@@ -124,20 +124,20 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E429 | YP4 family: the image's partition table differs from the player's: it is another model's backup. Nothing was written. | Use a backup of this player. No brakes: as `--effing-send-it`. |
 | E430 | The triage archive could not be saved: the disk is full, or the backups folder isn't writable. Nothing was written to the player. | Free some space, or check the folder's permissions (README, *Backups*). |
 | E431 | `--effing-send-it`: the player's own flash has no partition table rockslop knows, so there is no window to write into. Nothing was written. | Restore a backup of this player the normal way, or report it (triage). |
-| E501 | Waiting for the card was cancelled. | Flash again. |
-| E502 | The card could not be mounted (five tries). | Mount it yourself, then flash again. Unchanged sectors are skipped. |
+| E501 | Waiting for the card was cancelled. | The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
+| E502 | The card could not be mounted (five tries). | Mount it yourself. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
 | E503 | Rockbox never showed its USB disk (ten minutes). Its USB Mode is probably Charge Only. | On the player, set Settings > General Settings > System > USB > USB Mode to Mass Storage, or unplug it, hold any key and plug it back in. Then SYNC THE CARD (`rockslop-cli sync`): the firmware is in already, so no Down+RESET. |
-| E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Put a card in the player and press RESET. Then SYNC THE CARD (`rockslop-cli sync`). |
+| E504 | Rockbox's USB disk showed, but with no microSD card in it (ten minutes). | Push a card all the way in, then restart the player: unplug it, turn it off and on, plug it back in (a card already in that the player doesn't see wants the same). Then SYNC THE CARD (`rockslop-cli sync`). |
 | E505 | The firmware is in, but more than one player running Rockbox stayed plugged in through the card step (ten minutes), and nothing tells which card is this one's. Nothing was written to any card. | Unplug the others, then SYNC THE CARD (`rockslop-cli sync`). |
-| E510 | Not enough free space on the card. | Free some space. Flash again. |
+| E510 | Not enough free space on the card. | Free some space. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
 | E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. No brakes: a warning. |
 | E512 | The wait for a card in a card reader was cancelled. | Nothing to do. |
 | E513 | The card in the card reader went away before the copy began. Nothing was written to it. | Put it back, then try again. |
 | E514 | No card turned up in a card reader within 15 minutes. | Put the player's card in a card reader, then try again. |
-| E520 | A folder could not be created on the card. | Check the card is not full or locked. Flash again. |
-| E521 | A file could not be created on the card. | Check the card is not full or locked. Flash again. |
-| E522 | Writing to the card failed. | Flash again. Try another card if it repeats. |
-| E523 | Flushing a file to the card failed. | Flash again. Try another card if it repeats. |
+| E520 | A folder could not be created on the card. | Check the card is not full or locked. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
+| E521 | A file could not be created on the card. | Check the card is not full or locked. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
+| E522 | Writing to the card failed. "Input/output error": the player's USB disk stopped answering in the middle of a write (it reset, or went away). | The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. If it repeats: another USB port or cable, then another card. |
+| E523 | Flushing a file to the card failed. "Input/output error": as E522. | The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. If it repeats: another USB port or cable, then another card. |
 | E530 | macOS: remounting the card failed (diskutil's message follows). | Close anything using the card. Flash again. |
 | E531 | macOS: the card vanished after remounting. | Flash again. |
 | E532 | macOS: the card did not remount. | Flash again. |

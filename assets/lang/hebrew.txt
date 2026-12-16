@@ -179,8 +179,6 @@ stock flash saved first
 = הפלאש המקורי נשמר קודם
 CHANGE
 = שנה
-INSERT SD CARD
-= הכנס כרטיס SD
 RETURN TO STOCK
 = חזרה למקורי
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = קבצים
 BUS TAP
 = האזנה לפס
-THEN PRESS RESET
-= ואז לחץ RESET
 NO USB DISK
 = אין דיסק USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = ממתין לדיסק ה-USB של Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = עדיין אין דיסק USB מ-Rockbox: אם הוא מוגדר לטעינה בלבד, נתק את הנגן, החזק מקש כלשהו וחבר אותו שוב (או הגדר את הגדרות > הגדרות כלליות > מערכת > USB > USB Mode ל-Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= אין כרטיס microSD בנגן: הכנס כרטיס ולחץ RESET
 card online: {0}
 = הכרטיס מחובר: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = נתק קודם את הכבל: הנגן מקשיב רק במצב הורדה. השלבים מסבירים איך.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = אתה צריך את חבילת Rockbox שנבנתה עבור {0}: קובץ .tar.xz. לחץ על "בחר תמונה", או שחרר אותה על הלוח.
-Push a microSD card all the way into the player's slot, then press RESET.
-= דחוף כרטיס microSD עד הסוף לחריץ של הנגן, ואז לחץ RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox עדיין לא הציג את דיסק ה-USB שלו. אם הנגן רק נטען, נתק אותו, החזק מקש כלשהו וחבר אותו שוב.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

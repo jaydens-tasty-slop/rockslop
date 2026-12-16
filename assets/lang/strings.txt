@@ -230,7 +230,9 @@ CHANGE
 THE {0} PACKAGE
 # a reminder beside the player's card slot: the player must have a card in
 NEEDS A MICROSD CARD
-INSERT SD CARD
+# the card step: Rockbox's USB disk is there with no card in it (none in,
+# or one the player stopped seeing)
+NO SD CARD SEEN
 RETURN TO STOCK
 # {0}, {1} = player names, e.g. "built for TS17, not YP3"
 built for {0}, not {1}
@@ -348,7 +350,8 @@ BAD
 FILES
 # live view of data on the USB bus
 BUS TAP
-THEN PRESS RESET
+# under it: a card in, or the same one seen again, takes a restart
+PUSH ONE IN, THEN RESTART THE PLAYER
 # Rockbox runs but offers no USB disk (its USB Mode setting is Charge
 # Only): a big prompt, then the fix, made on the player. Use the player's
 # own menu words, as in the "no USB disk from Rockbox yet" log line.
@@ -393,6 +396,9 @@ nothing was written
 the flash was rewritten: a backup is safe on disk
 # the flash job got as far as the card: the player boots the new firmware
 the firmware is in flash and checked; the card was not fully updated
+# the same, where the player's own USB disk takes the card: SYNC THE CARD
+# is the button below, which copies the files again
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 # a button there: copies the card's files again, the firmware being in
 SYNC THE CARD
 FAULT
@@ -449,10 +455,12 @@ Your computer won't let rockslop use the player.
 Unplug the cable first: the player only listens in download mode. The steps say how.
 # {0} = a player name
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
-Push a microSD card all the way into the player's slot, then press RESET.
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 # "USB disk": the player showing up on the computer as a USB drive
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+# the same, when only the card failed (SYNC THE CARD is the button there)
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 # the TS17, after it has been flashed: how to reach download mode if it
 # ever won't start ("rockslop will find it": plugged in, the flasher sees it)
 If the player won't start: hold the D-pad's Down button (or the power button), plug in USB, and keep holding about 3 seconds. The screen stays dark; rockslop will find it. Holding the power button about 7 seconds restarts the player.
@@ -503,7 +511,7 @@ waiting for Rockbox's USB disk
 # the menu path is the player's: use Rockbox's own names for these menus
 # and for "Mass Storage" in this language
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
-no microSD card in the player: insert one, then press RESET
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 card online: {0}
 removed {0} stale plugin/codec files
 removed {0}: the firmware is in flash, not on the card

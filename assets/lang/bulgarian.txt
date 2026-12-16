@@ -179,8 +179,6 @@ stock flash saved first
 = заводският флаш е запазен първо
 CHANGE
 = СМЕНИ
-INSERT SD CARD
-= ВЪВЕДИ SD
 RETURN TO STOCK
 = КЪМ ЗАВОДСКИ
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = ФАЙЛОВЕ
 BUS TAP
 = ПОДСЛУШВАНЕ
-THEN PRESS RESET
-= СЛЕД ТОВА RESET
 NO USB DISK
 = НЯМА USB ДИСК
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = изчакване на USB диска на Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = още няма USB диск от Rockbox: ако е настроен само за зареждане, изключи плеъра от кабела, дръж някой бутон и го свържи пак (или задай Настройки > Общи настройки > Системни > USB > USB Режим на Масова памет)
-no microSD card in the player: insert one, then press RESET
-= няма microSD карта в плеъра: сложи една и натисни RESET
 card online: {0}
 = картата е на линия: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Първо извади кабела: плеърът слуша само в режим на изтегляне. Стъпките казват как.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Трябва ти пакетът на Rockbox за {0}: файл .tar.xz. Натисни ИЗБЕРИ ОБРАЗ или го пусни върху панела.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Пъхни microSD карта докрай в слота на плеъра, после натисни RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox още не е показал своя USB диск. Ако плеърът само се зарежда, изключи го от кабела, задръж някой бутон и го свържи пак.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

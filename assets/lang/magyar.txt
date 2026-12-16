@@ -179,8 +179,6 @@ stock flash saved first
 = a gyári flash előbb elmentve
 CHANGE
 = VÁLTÁS
-INSERT SD CARD
-= SD KÁRTYÁT BE
 RETURN TO STOCK
 = VISSZA A GYÁRIRA
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FÁJLOK
 BUS TAP
 = BUSZ-LESŐ
-THEN PRESS RESET
-= MAJD RESET
 NO USB DISK
 = NINCS USB LEMEZ
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = várakozás a Rockbox USB lemezére
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = még nincs USB lemez a Rockboxtól: ha csak töltésre van állítva, húzd ki a lejátszót, tarts lenyomva egy gombot, és csatlakoztasd újra (vagy állítsd a Beállítások > Általános beállítások > Rendszer > USB > USB mód értékét erre: Cserélhető lemez mód)
-no microSD card in the player: insert one, then press RESET
-= nincs microSD kártya a lejátszóban: tedd be, majd nyomd meg a RESET-et
 card online: {0}
 = kártya online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Előbb húzd ki a kábelt: a lejátszó csak letöltő módban figyel. A lépések megmutatják, hogyan.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Kell egy Rockbox csomag, amely a(z) {0} lejátszóhoz készült: egy .tar.xz fájl. Kattints a KÉPFÁJL KIV. gombra, vagy dobd rá a panelre.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Told be ütközésig a microSD kártyát a lejátszó nyílásába, majd nyomd meg a RESET-et.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = A Rockbox még nem mutatta meg az USB lemezét. Ha a lejátszó csak töltődik, húzd ki, tarts lenyomva egy gombot, és csatlakoztasd újra.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

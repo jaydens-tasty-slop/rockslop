@@ -179,8 +179,6 @@ stock flash saved first
 = 정품 플래시 먼저 저장됨
 CHANGE
 = 변경
-INSERT SD CARD
-= SD 카드 삽입
 RETURN TO STOCK
 = 정품 복원
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = 파일
 BUS TAP
 = 버스 탭
-THEN PRESS RESET
-= 그다음 RESET 누르기
 NO USB DISK
 = USB 디스크 없음
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = Rockbox의 USB 디스크 대기 중
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = 아직 Rockbox의 USB 디스크 없음: 충전만으로 설정된 경우 플레이어를 분리하고 아무 키나 누른 채 다시 연결하세요 (또는 설정 > 일반 설정 > 시스템 > USB > USB 모드를 대용량 저장 장치로 설정)
-no microSD card in the player: insert one, then press RESET
-= 플레이어에 microSD 카드 없음: 삽입한 뒤 RESET을 누르세요
 card online: {0}
 = 카드 온라인: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = 먼저 케이블을 뽑으세요: 플레이어는 다운로드 모드에서만 응답해요. 방법은 단계에 나와 있어요.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = {0}용으로 빌드된 Rockbox 패키지가 필요해요: .tar.xz 파일이에요. '이미지 선택'을 클릭하거나 패널에 놓으세요.
-Push a microSD card all the way into the player's slot, then press RESET.
-= microSD 카드를 플레이어 슬롯에 끝까지 밀어 넣은 다음 RESET을 누르세요.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox가 아직 USB 디스크를 보여 주지 않았어요. 플레이어가 충전만 된다면, 분리한 다음 아무 키나 누른 채 다시 연결하세요.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

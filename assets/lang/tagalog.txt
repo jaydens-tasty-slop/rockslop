@@ -179,8 +179,6 @@ stock flash saved first
 = naka-save muna ang stock flash
 CHANGE
 = PALITAN
-INSERT SD CARD
-= ILAGAY ANG SD CARD
 RETURN TO STOCK
 = BUMALIK SA STOCK
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = MGA FILE
 BUS TAP
 = BUS TAP
-THEN PRESS RESET
-= TAPOS PINDUTIN ANG RESET
 NO USB DISK
 = WALANG USB DISK
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = naghihintay sa USB disk ng Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = wala pang USB disk mula sa Rockbox: kung naka-set ito sa charge lang, tanggalin ang player, hawakan ang kahit anong key at ikonek muli (o itakda ang Ilagay > Heneral Tagpuan > Sistema > USB > USB Mode sa Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= walang microSD card sa player: maglagay, tapos pindutin ang RESET
 card online: {0}
 = online ang card: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Tanggalin muna ang cable: sa download mode lang nakikinig ang player. Sinasabi ng mga hakbang kung paano.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Kailangan mo ang Rockbox package na ginawa para sa {0}: isang .tar.xz file. I-click ang PUMILI NG IMAGE, o ihulog ito sa panel.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Itulak ang microSD card hanggang sa dulo ng slot ng player, tapos pindutin ang RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Hindi pa ipinapakita ng Rockbox ang USB disk nito. Kung nagcha-charge lang ang player, tanggalin ito, hawakan ang kahit anong key at ikabit muli.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

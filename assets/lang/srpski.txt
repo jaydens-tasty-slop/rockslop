@@ -179,8 +179,6 @@ stock flash saved first
 = фабрички флеш је прво сачуван
 CHANGE
 = ПРОМЕНИ
-INSERT SD CARD
-= УМЕТНИ SD
 RETURN TO STOCK
 = НАЗАД НА ФАБРИЧКО
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = ФАЈЛОВИ
 BUS TAP
 = ПРИСЛУШКА
-THEN PRESS RESET
-= ПА ПРИТИСНИ RESET
 NO USB DISK
 = НЕМА USB ДИСКА
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = чекање на Rockbox USB диск
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = још нема Rockbox USB диска: ако је подешено само пуњење, искључи плејер, држи било који тастер и поново га повежи (или подеси Подешавања > Општа подешавања > Систем > USB > USB режим на Масовно Складиште)
-no microSD card in the player: insert one, then press RESET
-= нема microSD картице у плејеру: уметни је и притисни RESET
 card online: {0}
 = картица на вези: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Прво ископчај кабл: плејер слуша само у режиму преузимања. Кораци показују како.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Треба ти Rockbox пакет направљен за {0}: .tar.xz фајл. Кликни ИЗАБЕРИ ИМИЏ или га спусти на панел.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Гурни microSD картицу до краја у отвор плејера, па притисни RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox још није показао свој USB диск. Ако се плејер само пуни, ископчај га, држи било који тастер и поново га повежи.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

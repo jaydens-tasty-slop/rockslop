@@ -179,8 +179,6 @@ stock flash saved first
 = flash d' oridjine schapé d' abord
 CHANGE
 = CANDJMINTS
-INSERT SD CARD
-= METEZ CARTE SD
 RETURN TO STOCK
 = RIVENU A L' ORIDJINE
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FITCHÎS
 BUS TAP
 = ESPION BUS
-THEN PRESS RESET
-= PUIS CLITCHÎ RESET
 NO USB DISK
 = NOU DISK USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = ratindant l' disk USB di Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = co nou disk USB di Rockbox: s' il est apontyî po tchedjî seulmint, distchaedjîz l' aparey, tinez on boton et l' rconectez (ou metez Tchuzes > Apontiaedjes djenerås > Sistinme > USB > USB Mode so Mass Storage)
-no microSD card in the player: insert one, then press RESET
-= nole carte microSD dins l' aparey: metez ene, puis clitchîz RESET
 card online: {0}
 = carte e lingne: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Distchaedjîz l' cåbe d' abord: l' aparey n' acoute k' e mode tcherdjaedje. Les hopes vs dijhèt kimint.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = I vs fåt l' pakèt Rockbox fwait po l' {0}: on fitchî .tar.xz. Clitchîz TCHOEZI IMÅDJE, ou lachîz l' sol panea.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Boutez ene carte microSD disk' å fond dins l' fente di l' aparey, puis clitchîz RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox n' a nén co mostré s' disk USB. Si l' aparey ni fwait k' tcherdjî, distchaedjîz l' aparey, tinez on boton et l' rconectez.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

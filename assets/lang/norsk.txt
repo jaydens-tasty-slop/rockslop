@@ -179,8 +179,6 @@ stock flash saved first
 = original flash lagret først
 CHANGE
 = ENDRE
-INSERT SD CARD
-= SETT INN SD-KORT
 RETURN TO STOCK
 = TILBAKE TIL ORIGINAL
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FILER
 BUS TAP
 = BUSS TAP
-THEN PRESS RESET
-= TRYKK DERETTER RESET
 NO USB DISK
 = INGEN USB-DISK
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = venter på Rockboxs USB-disk
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = ingen USB-disk fra Rockbox ennå: hvis den er satt til kun lading, koble fra spilleren, hold inne en tast og koble den til igjen (eller sett Innstillinger > Hovedinnstillinger > System > USB > USB-modus til Masselagring)
-no microSD card in the player: insert one, then press RESET
-= ikke noe microSD-kort i spilleren: sett inn ett, og trykk deretter RESET
 card online: {0}
 = kort online: {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Koble fra kabelen først: spilleren lytter bare i nedlastingsmodus. Stegene viser hvordan.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Du trenger Rockbox-pakken som er bygd for {0}: en .tar.xz-fil. Klikk VELG IMAGE, eller slipp den på panelet.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Skyv et microSD-kort helt inn i sporet på spilleren, og trykk deretter RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox har ikke vist USB-disken sin ennå. Hvis spilleren bare lader, kobler du den fra, holder inne en tast og kobler den til igjen.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.

@@ -179,8 +179,6 @@ stock flash saved first
 = flash d'origine sauvegardé d'abord
 CHANGE
 = MODIF.
-INSERT SD CARD
-= INSÉRER CARTE SD
 RETURN TO STOCK
 = RETOUR À L'ORIGINE
 built for {0}, not {1}
@@ -245,8 +243,6 @@ FILES
 = FICHIERS
 BUS TAP
 = ÉCOUTE BUS
-THEN PRESS RESET
-= PUIS APPUYER RESET
 NO USB DISK
 = PAS DE DISQUE USB
 SET USB MODE TO MASS STORAGE
@@ -407,8 +403,6 @@ waiting for Rockbox's USB disk
 = attente du disque USB de Rockbox
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 = pas encore de disque USB de Rockbox : s'il est réglé sur charge seule, débranchez le lecteur, maintenez une touche et rebranchez-le (ou réglez Réglages > Réglages généraux > Système > USB > Mode USB sur Stockage de masse)
-no microSD card in the player: insert one, then press RESET
-= pas de carte microSD dans le lecteur : insérez-en une, puis appuyez sur RESET
 card online: {0}
 = carte en ligne : {0}
 removed {0} stale plugin/codec files
@@ -1086,8 +1080,6 @@ Unplug the cable first: the player only listens in download mode. The steps say 
 = Débranchez d'abord le câble : le lecteur n'écoute qu'en mode téléchargement. Les étapes expliquent comment.
 You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMAGE, or drop it on the panel.
 = Il vous faut le paquet Rockbox compilé pour le {0} : un fichier .tar.xz. Cliquez sur CHOISIR IMAGE, ou déposez-le sur le panneau.
-Push a microSD card all the way into the player's slot, then press RESET.
-= Enfoncez une carte microSD à fond dans la fente du lecteur, puis appuyez sur RESET.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox n'a pas encore montré son disque USB. Si le lecteur ne fait que charger, débranchez-le, maintenez une touche et rebranchez-le.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
