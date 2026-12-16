@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = lahti ühendatud: hoia keskmist nuppu all
 HOLD DOWN
 = HOIA ALL
-bottom of the wheel
-= ratta alumine osa
 CONNECT USB
 = ÜHENDA USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Hoia üht nuppu all ja ühenda kaabel tagasi. Hoia umbes 3 sekundit, siis lase lahti.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Laadimisrežiimis jääb ekraan tumedaks ja rockslop näitab seda siin. Kui ekraan süttib, ühenda see lahti ja proovi järgmist nuppu.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Proovi esmalt Alla (VOL rattal), siis Vasak (eelmine), siis Parem (järgmine), siis teisi.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Proovi esmalt M, siis Power + Vol-, siis Vol-, siis teisi.
 Try the on/off key first, then the others.

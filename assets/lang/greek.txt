@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = αποσυνδεδεμένο: κράτα το κεντρικό πλήκτρο
 HOLD DOWN
 = ΚΡΑΤΑ DOWN
-bottom of the wheel
-= κάτω μέρος του τροχού
 CONNECT USB
 = ΣΥΝΔΕΣΕ USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Κράτα ένα πλήκτρο και ξανασύνδεσε το καλώδιο. Κράτα περίπου 3 δευτερόλεπτα, μετά άφησε.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Σε λειτουργία λήψης η οθόνη μένει σκοτεινή, και το rockslop το δείχνει εδώ. Αν η οθόνη ανάψει, αποσύνδεσέ τη και δοκίμασε το επόμενο πλήκτρο.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Δοκίμασε πρώτα Κάτω (VOL σε τροχό), μετά Αριστερά (προηγούμενο), μετά Δεξιά (επόμενο), μετά τα υπόλοιπα.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Δοκίμασε πρώτα M, μετά Power + Vol-, μετά Vol-, μετά τα υπόλοιπα.
 Try the on/off key first, then the others.

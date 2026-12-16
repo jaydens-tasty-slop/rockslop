@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = atjungta: laikyk centrinį mygtuką
 HOLD DOWN
 = LAIKYK DOWN
-bottom of the wheel
-= ratuko apačia
 CONNECT USB
 = JUNK USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Laikyk vieną klavišą ir vėl prijunk kabelį. Laikyk apie 3 sekundes, tada atleisk.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Atsisiuntimo režimu ekranas lieka tamsus, ir rockslop tai rodo čia. Jei ekranas užsidega, atjunk jį ir bandyk kitą klavišą.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Pirma bandyk Žemyn (VOL ant ratuko), tada Kairėn (ankstesnis), tada Dešinėn (kitas), tada likusius.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Pirma bandyk M, tada Power + Vol-, tada Vol-, tada likusius.
 Try the on/off key first, then the others.

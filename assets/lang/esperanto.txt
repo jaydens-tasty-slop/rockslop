@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = malkonektita: tenu la mezan klavon
 HOLD DOWN
 = TENU DOWN
-bottom of the wheel
-= malsupro de la rado
 CONNECT USB
 = KONEKTI USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Tenu unu klavon kaj rekonektu la kablon. Daŭre tenu ĉirkaŭ 3 sekundojn, poste lasu.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. En elŝuta modo la ekrano restas malhela, kaj rockslop montras tion ĉi tie. Se la ekrano ekbrilas, malkonektu ĝin kaj provu la sekvan klavon.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Provu unue Malsupren (VOL sur rado), poste Maldekstren (antaŭa), poste Dekstren (sekva), poste la aliajn.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Provu unue M, poste Power + Vol-, poste Vol-, poste la aliajn.
 Try the on/off key first, then the others.

@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = úr sambandi: haltu miðjutakkanum inni
 HOLD DOWN
 = HALDA DOWN
-bottom of the wheel
-= neðst á hjólinu
 CONNECT USB
 = TENGJA USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Haltu einum hnapp inni og tengdu snúruna aftur. Haltu áfram í um 3 sekúndur, slepptu svo.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Í niðurhalsham helst skjárinn dimmur og rockslop sýnir það hér. Ef skjárinn kviknar, taktu hann úr sambandi og prófaðu næsta hnapp.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Prófaðu fyrst Niður (VOL á hjóli), svo Vinstri (fyrra), svo Hægri (næsta), svo hina.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Prófaðu fyrst M, svo Power + Vol-, svo Vol-, svo hina.
 Try the on/off key first, then the others.

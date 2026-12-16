@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = ถอดสาย: กดปุ่มกลางค้างไว้
 HOLD DOWN
 = กด DOWN ค้าง
-bottom of the wheel
-= ด้านล่างของวงล้อ
 CONNECT USB
 = เสียบ USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. กดปุ่มหนึ่งค้างไว้แล้วเสียบสายกลับ กดค้างต่อประมาณ 3 วินาที แล้วปล่อย
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. ในโหมดดาวน์โหลด หน้าจอจะมืดอยู่ และ rockslop จะแสดงที่นี่ ถ้าหน้าจอติด ให้ถอดสายแล้วลองปุ่มถัดไป
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= ลองปุ่มลงก่อน (VOL บนวงล้อ) แล้วปุ่มซ้าย (ก่อนหน้า) แล้วปุ่มขวา (ถัดไป) แล้วปุ่มอื่น ๆ
 Try M first, then Power + Vol-, then Vol-, then the others.
 = ลอง M ก่อน แล้ว Power + Vol- แล้ว Vol- แล้วปุ่มอื่น ๆ
 Try the on/off key first, then the others.

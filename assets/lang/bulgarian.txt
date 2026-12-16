@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = изключен от USB: дръж средния бутон
 HOLD DOWN
 = ДРЪЖ НАДОЛУ
-bottom of the wheel
-= долу на колелото
 CONNECT USB
 = СВЪРЖИ USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Задръж един бутон и включи кабела отново. Дръж около 3 секунди, после пусни.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. В режим на изтегляне екранът остава тъмен и rockslop го показва тук. Ако екранът светне, извади кабела и опитай следващия бутон.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Първо опитай „надолу“ (VOL на колелото), после „наляво“ (предишен), после „надясно“ (следващ), после останалите.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Първо опитай M, после Power + Vol-, после Vol-, после останалите.
 Try the on/off key first, then the others.

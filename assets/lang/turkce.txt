@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = bağlı değil: orta tuşa basılı tut
 HOLD DOWN
 = DOWN'A BAS
-bottom of the wheel
-= tekerleğin altı
 CONNECT USB
 = USB TAK
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Bir tuşa basılı tut ve kabloyu geri tak. Yaklaşık 3 saniye tut, sonra bırak.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. İndirme modunda ekran karanlık kalır ve rockslop bunu burada gösterir. Ekran yanarsa kabloyu çıkar ve sonraki tuşu dene.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Önce Aşağı'yı dene (tekerlekte VOL), sonra Sol'u (önceki), sonra Sağ'ı (sonraki), sonra diğerlerini.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Önce M'yi dene, sonra Power + Vol-, sonra Vol-, sonra diğerlerini.
 Try the on/off key first, then the others.

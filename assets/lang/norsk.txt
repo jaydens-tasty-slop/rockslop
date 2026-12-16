@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = frakoblet: hold midtknappen inne
 HOLD DOWN
 = HOLD DOWN
-bottom of the wheel
-= nederst på hjulet
 CONNECT USB
 = KOBLE TIL USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Hold inne én tast og koble til kabelen igjen. Hold i omtrent 3 sekunder, og slipp så.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. I nedlastingsmodus forblir skjermen mørk, og rockslop viser det her. Hvis skjermen lyser opp, koble den fra og prøv neste tast.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Prøv Ned først (VOL på et hjul), så Venstre (forrige), så Høyre (neste), så de andre.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Prøv M først, så Power + Vol-, så Vol-, så de andre.
 Try the on/off key first, then the others.

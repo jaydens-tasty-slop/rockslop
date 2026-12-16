@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = distchaedjî: tinez li boton do mitan
 HOLD DOWN
 = TINEZ DOWN
-bottom of the wheel
-= dizo del roye
 CONNECT USB
 = CONECTEZ USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Tinez on bout et rconectez l' cåbe. Continouwez a tinre 3 segondes a pô près, pwis lâchîz.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. E mode tcherdjaedje, li waitroûle dimeure noere, et rockslop l' mostere chal. Si l' waitroûle s' alume, distchaedjîz-le et sayîz l' bout shuvant.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Sayîz d' abord Dizo (VOL so ene roye), pwis Hintche (di dvant), pwis Droete (shuvant), pwis les ôtes.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Sayîz d' abord M, pwis Power + Vol-, pwis Vol-, pwis les ôtes.
 Try the on/off key first, then the others.

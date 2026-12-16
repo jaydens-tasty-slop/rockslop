@@ -155,7 +155,7 @@ pub(super) struct Hunt {
 /// as the site lists them).
 fn download_keys(f: Family) -> &'static str {
     match f {
-        Family::Sl6801 => tr("Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others."),
+        Family::Sl6801 => tr("Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others."),
         Family::Sl6806 => tr("Try M first, then Power + Vol-, then Vol-, then the others."),
         Family::Lark => tr("Try the on/off key first, then the others."),
     }

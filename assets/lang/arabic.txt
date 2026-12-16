@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = بلا كابل: اضغط مفتاح الوسط مطولًا
 HOLD DOWN
 = اضغط DOWN
-bottom of the wheel
-= أسفل العجلة
 CONNECT USB
 = وصّل USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. اضغط مفتاحًا واحدًا مطولًا وأعد توصيل الكابل. استمر نحو 3 ثوانٍ، ثم اترك.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. في وضع التنزيل تبقى الشاشة مظلمة، ويُظهر rockslop ذلك هنا. إذا أضاءت الشاشة، افصله وجرّب المفتاح التالي.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= جرّب الأسفل أولًا (VOL على العجلة)، ثم اليسار (السابق)، ثم اليمين (التالي)، ثم البقية.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = جرّب M أولًا، ثم Power + Vol-، ثم Vol-، ثم البقية.
 Try the on/off key first, then the others.

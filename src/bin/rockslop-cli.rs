@@ -683,7 +683,7 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
                     return Err(err!(E202, "{} is connected but this user may not open it: {}", kind.name(), permission_hint()))
                 }
                 (Kind::Yp3, None) => println!(
-                    "waiting for the YP3: unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel) while connecting USB; release once it is found.\n  (Or hold Down and tap RESET.)"
+                    "waiting for the YP3: unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel; Vol+ on a look-alike with volume keys on the side) while\n  connecting USB; release once it is found. (Or hold Down and tap RESET.)"
                 ),
                 (Kind::Yp3, Some((m, _))) => {
                     println!("the YP3 is running {}: unplug it, power it off (hold the centre key), hold Down, and reconnect", mode_name(m))

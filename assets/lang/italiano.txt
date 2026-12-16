@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = scollegato: tieni premuto il tasto centrale
 HOLD DOWN
 = TIENI DOWN
-bottom of the wheel
-= parte bassa della rotella
 CONNECT USB
 = COLLEGA USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Tieni premuto un tasto e ricollega il cavo. Continua per circa 3 secondi, poi rilascia.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. In modo download lo schermo resta scuro, e rockslop lo mostra qui. Se lo schermo si accende, scollegalo e prova il tasto successivo.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Prova prima Giù (VOL su una rotella), poi Sinistra (precedente), poi Destra (successivo), poi gli altri.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Prova prima M, poi Power + Vol-, poi Vol-, poi gli altri.
 Try the on/off key first, then the others.

@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = अनप्लग: बीच की कुंजी दबाए रखें
 HOLD DOWN
 = DOWN दबाएँ
-bottom of the wheel
-= व्हील का निचला भाग
 CONNECT USB
 = USB जोड़ें
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. एक बटन दबाए रखें और केबल फिर से लगाएँ। लगभग 3 सेकंड दबाए रखें, फिर छोड़ दें।
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. डाउनलोड मोड में स्क्रीन अंधेरी रहती है, और rockslop इसे यहाँ दिखाता है। अगर स्क्रीन जल उठे, तो अनप्लग करें और अगला बटन आज़माएँ।
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= पहले नीचे (व्हील पर VOL), फिर बायाँ (पिछला), फिर दायाँ (अगला), फिर बाकी आज़माएँ।
 Try M first, then Power + Vol-, then Vol-, then the others.
 = पहले M, फिर Power + Vol-, फिर Vol-, फिर बाकी आज़माएँ।
 Try the on/off key first, then the others.

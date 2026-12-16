@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = débranché : maintenir la touche centrale
 HOLD DOWN
 = MAINTENIR DOWN
-bottom of the wheel
-= bas de la molette
 CONNECT USB
 = BRANCHER USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Maintenez une touche et rebranchez le câble. Continuez environ 3 secondes, puis relâchez.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. En mode téléchargement l'écran reste noir, et rockslop l'affiche ici. Si l'écran s'allume, débranchez-le et essayez la touche suivante.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Essayez d'abord Bas (VOL sur une molette), puis Gauche (précédent), puis Droite (suivant), puis les autres.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Essayez d'abord M, puis Power + Vol-, puis Vol-, puis les autres.
 Try the on/off key first, then the others.

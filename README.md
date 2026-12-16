@@ -165,11 +165,11 @@ power button about 7 seconds restarts the player.
 
 | player | how |
 |---|---|
-| YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
+| YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. A look-alike with volume keys on the side (the YP3-V) takes **Vol+** instead. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
-| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, and its download mode ends and it starts by itself. |
+| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.

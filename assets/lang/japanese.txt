@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = 未接続：中央キーを長押し
 HOLD DOWN
 = 下キーを長押し
-bottom of the wheel
-= ホイール下部
 CONNECT USB
 = USB 接続
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. キーを一つ押したままケーブルを挿し直す。約3秒押し続けてから離す。
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. ダウンロード モードでは画面は暗いままで、rockslop がここに表示します。画面が点いたら、抜いて次のキーを試す。
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= まず下（ホイールでは VOL）、次に左（前へ）、次に右（次へ）、その後ほかのキーを試す。
 Try M first, then Power + Vol-, then Vol-, then the others.
 = まず M、次に Power + Vol-、次に Vol-、その後ほかのキーを試す。
 Try the on/off key first, then the others.

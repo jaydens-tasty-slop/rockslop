@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = deskonektatuta: eutsi erdiko tekla
 HOLD DOWN
 = EUTSI DOWN
-bottom of the wheel
-= gurpilaren behealdea
 CONNECT USB
 = KONEKTATU USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Eutsi tekla bati eta konektatu kablea berriro. Jarraitu 3 segundo inguru, gero askatu.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Deskarga moduan pantaila ilun geratzen da, eta rockslop-ek hemen erakusten du. Pantaila pizten bada, deskonektatu eta probatu hurrengo tekla.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Probatu lehenik Behera (VOL gurpilean), gero Ezkerra (aurrekoa), gero Eskuina (hurrengoa), gero besteak.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Probatu lehenik M, gero Power + Vol-, gero Vol-, gero besteak.
 Try the on/off key first, then the others.

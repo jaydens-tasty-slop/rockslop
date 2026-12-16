@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = nakatanggal: hawakan ang gitnang key
 HOLD DOWN
 = HAWAKAN ANG DOWN
-bottom of the wheel
-= ibaba ng wheel
 CONNECT USB
 = IKABIT ANG USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Hawakan ang isang key at isaksak ulit ang cable. Patuloy na hawakan nang mga 3 segundo, saka bitawan.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Sa download mode, nananatiling madilim ang screen, at ipinapakita ito ng rockslop dito. Kung umilaw ang screen, tanggalin ito at subukan ang susunod na key.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Subukan muna ang Down (VOL sa wheel), tapos Left (nakaraan), tapos Right (susunod), tapos ang iba.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Subukan muna ang M, tapos Power + Vol-, tapos Vol-, tapos ang iba.
 Try the on/off key first, then the others.

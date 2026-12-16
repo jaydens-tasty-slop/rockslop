@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = deconectat: ține apăsată tasta centrală
 HOLD DOWN
 = ȚINE DOWN
-bottom of the wheel
-= baza rotiței
 CONNECT USB
 = CONECTEAZĂ USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Ține apăsată o tastă și conectează cablul la loc. Ține cam 3 secunde, apoi eliberează.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. În modul download ecranul rămâne întunecat, iar rockslop arată asta aici. Dacă ecranul se aprinde, deconectează-l și încearcă tasta următoare.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Încearcă întâi Jos (VOL pe rotiță), apoi Stânga (anterioară), apoi Dreapta (următoare), apoi celelalte.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Încearcă întâi M, apoi Power + Vol-, apoi Vol-, apoi celelalte.
 Try the on/off key first, then the others.

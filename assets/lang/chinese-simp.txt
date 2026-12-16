@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = 未接 USB：按住中心键
 HOLD DOWN
 = 按住 下键
-bottom of the wheel
-= 滚轮底部
 CONNECT USB
 = 连接 USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. 按住一个键，重新插上数据线。继续按住约 3 秒，然后松开。
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. 在下载模式下屏幕保持黑屏，rockslop 会在这里显示。如果屏幕亮了，拔下它，试下一个键。
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= 先试下键（滚轮上的 VOL），再试左键（上一首），再试右键（下一首），然后试其他键。
 Try M first, then Power + Vol-, then Vol-, then the others.
 = 先试 M，再试 Power + Vol-，再试 Vol-，然后试其他键。
 Try the on/off key first, then the others.

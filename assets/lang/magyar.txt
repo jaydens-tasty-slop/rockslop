@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = leválasztva: tartsd a középső gombot
 HOLD DOWN
 = TARTSD LENT
-bottom of the wheel
-= a kerék alja
 CONNECT USB
 = USB CSATL.
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. Tarts nyomva egy gombot, és dugd vissza a kábelt. Tartsd még kb. 3 másodpercig, aztán engedd el.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. Letöltő módban a képernyő sötét marad, és a rockslop itt jelzi. Ha a képernyő világítani kezd, húzd ki, és próbáld a következő gombot.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= Próbáld először: Le (keréken VOL), aztán Bal (előző), aztán Jobb (következő), aztán a többit.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = Próbáld először: M, aztán Power + Vol-, aztán Vol-, aztán a többit.
 Try the on/off key first, then the others.

@@ -74,7 +74,8 @@ POWER OFF
 unplugged: hold the centre key
 # hold the Down key of the wheel
 HOLD DOWN
-bottom of the wheel
+# a look-alike with volume keys on the side (the YP3-V) holds VOL+ instead
+bottom of the wheel (volume keys on the side? hold VOL+)
 CONNECT USB
 keep holding
 RELEASE
@@ -820,7 +821,7 @@ Triage reads the most in download mode. To get there:
 2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 # the keys to try first, by chip: VOL, previous and next as on a click wheel
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 Try M first, then Power + Vol-, then Vol-, then the others.
 Try the on/off key first, then the others.
 # in its own firmware, triage reads only what USB tells

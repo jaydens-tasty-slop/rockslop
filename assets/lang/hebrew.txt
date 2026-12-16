@@ -61,8 +61,6 @@ unplugged: hold the centre key
 = מנותק: החזק את מקש האמצע
 HOLD DOWN
 = החזק DOWN
-bottom of the wheel
-= בתחתית הגלגל
 CONNECT USB
 = חבר USB
 keep holding
@@ -873,8 +871,6 @@ Triage reads the most in download mode. To get there:
 = 2. החזיקו מקש אחד וחברו שוב את הכבל. המשיכו להחזיק כ-3 שניות, ואז שחררו.
 3. In download mode the screen stays dark, and rockslop shows it here. If the screen lights up, unplug it and try the next key.
 = 3. במצב הורדה המסך נשאר כהה, ו-rockslop מראה את זה כאן. אם המסך נדלק, נתקו אותו ונסו את המקש הבא.
-Try Down first (VOL on a wheel), then Left (previous), then Right (next), then the others.
-= נסו קודם למטה (VOL בגלגל), אחר כך שמאלה (הקודם), אחר כך ימינה (הבא), ואז את השאר.
 Try M first, then Power + Vol-, then Vol-, then the others.
 = נסו קודם M, אחר כך Power + Vol-, אחר כך Vol-, ואז את השאר.
 Try the on/off key first, then the others.
