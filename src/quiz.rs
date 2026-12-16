@@ -162,6 +162,17 @@ pub static YP3_T28M: Leaf = board(
         "microSD slot on the left edge",
     ],
 );
+pub static YP3_V: Leaf = board(
+    Board::Yp3V,
+    "yp3-v",
+    "YP3-V",
+    &[
+        "plastic case, white or black",
+        "a round pad with a centre key on the front",
+        "power and volume keys on the side",
+        "calls itself MP3-01F",
+    ],
+);
 pub static TS17: Leaf = board(
     Board::Ts17,
     "ts17",
@@ -251,7 +262,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 12] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
+pub static LEAVES: [&Leaf; 13] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -269,7 +280,7 @@ const USB_ASK: &str = "Which USB port does it have?";
 const USB_HINT: &str = "look at the end of the cable that goes in the player";
 
 /// The tree: the first question is the start.
-pub static QUESTIONS: [Question; 10] = [
+pub static QUESTIONS: [Question; 11] = [
     // 0
     Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
     // 1
@@ -310,13 +321,21 @@ pub static QUESTIONS: [Question; 10] = [
     // 7
     Question { ask: USB_ASK, hint: USB_HINT, part: Part::Usb, answers: &usb(Next::Is(&YP3_S), Next::Is(&YP3_A), Next::Is(&YP3_A_LOOKALIKE)) },
     // 8
-    Question { ask: "Are there volume keys on the side?", hint: "keys you press on an edge", part: Part::Edge, answers: &yes_no(Next::Is(&TS17), Next::Ask(9)) },
+    Question { ask: "Are there volume keys on the side?", hint: "keys you press on an edge", part: Part::Edge, answers: &yes_no(Next::Ask(10), Next::Ask(9)) },
     // 9
     Question {
         ask: "Are there separate M and Back keys next to the round pad?",
         hint: "two keys of their own, above the pad",
         part: Part::Menu,
         answers: &yes_no(Next::Is(&YP4), Next::Is(&YP3)),
+    },
+    // 10: the TS17's on/off key is on its bottom edge, the YP3-V's beside
+    // its volume keys
+    Question {
+        ask: "Is the power key on the side too, with the volume keys?",
+        hint: "not on the bottom edge",
+        part: Part::Edge,
+        answers: &yes_no(Next::Is(&YP3_V), Next::Is(&TS17)),
     },
 ];
 

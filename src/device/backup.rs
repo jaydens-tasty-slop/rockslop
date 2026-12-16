@@ -212,8 +212,8 @@ pub enum Boot {
     Unchecked,
 }
 
-/// The SL6801's boot loader, the same on all four boards (yp3-a, from each
-/// board's flash).
+/// The SL6801's boot loader, the same on the YP3, YP3-S, YP3-A and
+/// YP3-T28M (yp3-a, from each board's flash); the YP3-V's differs.
 const SL6801_BOOT: (u32, u32, &str) = (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af");
 
 /// Each board's boot region, the bytes below the firmware that nobody
@@ -230,6 +230,13 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "11fe0efc6ad6c546f3e988fd9aff10c238176ad190e7cffb7c77b98692015751")]),
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
     (Board::Yp3T28m, &[SL6801_BOOT, (0xD000, 0xD01C, "17e88783fc0261f5bff665adc5dd5d466b1fe14939247d851fcb08e8f5e1b110")]),
+    // the YP3-V's boot loader is the others' but for its header word 0x1c
+    // (0x500, not 0x400) and that header's CRC16 (yp3-a, clean-room facts;
+    // rockbox#22's triage kit); FIRM 0xe000 + 0x17b6f8
+    (Board::Yp3V, &[
+        (0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"),
+        (0xD000, 0xD01C, "84fd79ab5ff2aa6fcb9d0aeea3f3dac8fa383f8644c0c7d43ff71c6480e3f42c"),
+    ]),
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
@@ -265,6 +272,7 @@ const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
+    (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
     // SL6806: FIRM up to the staging sector (`known_window`)
     (Board::Yp4, "YP4 1.3.3", "0d1f283f36f949fb5ce42e6ceda2820703b30920885ae62acb20dca9d4a5a4d1"),

@@ -43,6 +43,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E156 | The package does not list this player's model (`boards=` in its MANIFEST, or its `target`). A YP3 package from before the YP3-S and YP3-A, or a TS17 package on a TS28, say. Refused after the backup; nothing was written. | Get a release that lists the model. No brakes: a warning. |
 | E157 | TS17: the package has no Rockbox image for `0x15000`. | Build it again with mkpkg.py. |
 | E158 | rockslop doesn't know this player: it answers like a YP3 or a TS17, but neither its stock firmware nor its device record or model text is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. No brakes: a warning. |
+| E159 | A model rockslop knows, with no Rockbox build yet (the YP3-V): no package is for it. Refused after the backup; nothing was written. | Nothing to do yet: its port is followed in the Rockbox issue the message names (the YP3-V: rockbox#16). |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
 | E205 | Another tool has the player open. | Close the other tool. |

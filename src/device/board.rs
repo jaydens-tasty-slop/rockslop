@@ -27,6 +27,9 @@ pub enum Board {
     Yp3S,
     Yp3A,
     Yp3T28m,
+    /// a YP3 look-alike with power and volume keys on the side (sold as the
+    /// MP3-01F): known, not supported yet (rockbox#16)
+    Yp3V,
     Ts17,
     Ts28,
     Yp4,
@@ -52,7 +55,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 9] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
+    pub const ALL: [Board; 10] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -61,6 +64,7 @@ impl Board {
             Board::Yp3S => "yp3-s",
             Board::Yp3A => "yp3-a",
             Board::Yp3T28m => "yp3-t28m",
+            Board::Yp3V => "yp3-v",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -73,7 +77,7 @@ impl Board {
     /// Rockbox comes under: the YP3 family shares one.
     pub fn target(self) -> &'static str {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => "yp3",
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -97,6 +101,7 @@ impl Board {
             Board::Yp3S => "YP3-S",
             Board::Yp3A => "YP3-A",
             Board::Yp3T28m => "YP3-T28M",
+            Board::Yp3V => "YP3-V",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -114,13 +119,13 @@ impl Board {
             Board::M7 => Some("AGPTEK M7"),
             Board::D30 => Some("NVPONE A30"),
             Board::Yp3A => Some("ZYZY"),
-            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp4 => None,
+            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp4 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 => Kind::Yp4,
         }
@@ -132,9 +137,20 @@ impl Board {
     }
 
     /// Offered to the user (on the select screen, by name): the YP3-T28M
-    /// waits for its own build. TODO(cleanup): drop once it has one.
+    /// and YP3-V wait for their own builds. TODO(cleanup): drop once they
+    /// have them.
     pub fn shown(self) -> bool {
-        self != Board::Yp3T28m
+        !matches!(self, Board::Yp3T28m | Board::Yp3V)
+    }
+
+    /// The Rockbox issue a model's port is followed in, while there is no
+    /// build for it: a flash says so, where it would say "get a newer
+    /// release".
+    pub fn port_issue(self) -> Option<u32> {
+        match self {
+            Board::Yp3V => Some(16),
+            _ => None,
+        }
     }
 
     pub fn from_id(id: &str) -> Option<Board> {

@@ -803,6 +803,14 @@ impl Real {
             Ok(()) => {}
             Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
             Err(None) => ev.past(board::unknown(&id))?,
+            // a model with no build yet: no release will do
+            Err(Some(b)) if b.port_issue().is_some() => ev.past(err!(
+                E159,
+                "the {} isn't supported yet: no Rockbox package is for it. Its port is followed in {}/{}. Nothing was written",
+                b.name(),
+                crate::ISSUES,
+                b.port_issue().unwrap_or_default()
+            ))?,
             Err(Some(b)) => ev.past(err!(
                 E156,
                 "this package is not for the {} (it is for {}): get a newer release. Nothing was written",

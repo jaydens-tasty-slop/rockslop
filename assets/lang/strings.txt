@@ -676,6 +676,10 @@ Are there volume keys on the side?
 keys you press on an edge
 Are there separate M and Back keys next to the round pad?
 two keys of their own, above the pad
+# after YES to volume keys on the side: the YP3-V's power key is beside them,
+# the TS17's on its bottom edge
+Is the power key on the side too, with the volume keys?
+not on the bottom edge
 # the player the quiz named. {0} = its name (YP3-A, TS28, ...)
 IDENTIFIED
 Rockbox runs on the {0}: rockslop can install it.
@@ -720,6 +724,11 @@ aluminum case, just like the YP3-A
 mini-USB port, not micro-USB
 star-shaped speaker grill on the back
 power slide switch, and a pad ring marked MENU and VOL
+# the YP3-V's checklist; MP3-01F is the name it gives itself
+plastic case, white or black
+a round pad with a centre key on the front
+power and volume keys on the side
+calls itself MP3-01F
 plastic case, often in two colours
 a ring of keys: M, Back and the track keys, with play in the centre
 volume up and down on the right edge

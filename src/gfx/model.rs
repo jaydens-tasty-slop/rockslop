@@ -1179,6 +1179,8 @@ fn build(board: Board) -> Build {
         Board::Yp3S => yp3_s(),
         Board::Yp3A => yp3_a(),
         Board::Yp3T28m => yp3_t28m(),
+        // TODO(cleanup): the YP3's shape until the YP3-V's own, from photos
+        Board::Yp3V => yp3(),
         Board::Ts17 => ts17(),
         Board::Ts28 => ts28(),
         Board::Yp4 => yp4(),
