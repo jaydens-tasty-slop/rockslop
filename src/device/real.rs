@@ -258,20 +258,10 @@ impl Backend for Real {
             Cmd::Boot(kind) => {
                 let _l = dev_lock(kind)?;
                 ev.phase(Phase::Connect);
-                let mut d = self.connect(kind, false, ev)?;
+                let d = self.connect(kind, false, ev)?;
                 self.guarded.insert(kind, Instant::now());
-                ev.phase(Phase::Reboot);
-                match &mut d {
-                    Dev::Yp3(y) => y.boot()?,
-                    Dev::Ts17(t) => t.boot()?,
-                    Dev::Yp4(_) => {
-                        ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
-                        ev.send(Event::Done(Outcome::default()));
-                        return Ok(());
-                    }
-                }
-                ev.ok("reset sent: the player starts what its flash holds");
-                ev.send(Event::Done(Outcome::default()));
+                self.reboot(d, kind, None, ev)?;
+                ev.send(Event::Done(Outcome { replug: kind == Kind::Yp4, ..Default::default() }));
                 Ok(())
             }
             Cmd::Restore { kind, image, force } => {
@@ -754,7 +744,9 @@ impl Real {
         Ok(todo.len())
     }
 
-    fn reboot(&mut self, d: Dev, kind: Kind, into: Mode, ev: &Sink) -> Result<bool, String> {
+    /// Restart the player out of download mode and wait for it on USB:
+    /// into `into`, or whatever its flash holds (None). True once it's up.
+    fn reboot(&mut self, d: Dev, kind: Kind, into: Option<Mode>, ev: &Sink) -> Result<bool, String> {
         ev.phase(Phase::Reboot);
         match d {
             Dev::Yp3(mut y) => y.boot()?,
@@ -766,13 +758,23 @@ impl Real {
                 return Ok(false);
             }
         }
-        ev.warn(if into == Mode::Rockbox { "rebooting into Rockbox" } else { "rebooting into stock firmware" });
+        ev.warn(match into {
+            Some(Mode::Rockbox) => "rebooting into Rockbox",
+            Some(_) => "rebooting into stock firmware",
+            None => "rebooting into what its flash holds",
+        });
         std::thread::sleep(Duration::from_millis(800));
-        let got = wait_mode(kind, &[into, Mode::Rom], Duration::from_secs(45), |_| {});
-        match got {
-            Some(Mode::Rom) => Err(err!(E331, "the player came back in download mode: the new firmware did not start")),
-            Some(_) => {
-                ev.ok("firmware is up");
+        let up: &[Mode] = match into {
+            Some(m) => &[m, Mode::Rom],
+            None => &[Mode::Stock, Mode::Rockbox, Mode::Rom],
+        };
+        match wait_mode(kind, up, Duration::from_secs(45), |_| {}) {
+            Some(Mode::Rom) => {
+                let what = if into.is_some() { "the new firmware" } else { "the firmware in its flash" };
+                Err(err!(E331, "the player came back in download mode: {what} did not start"))
+            }
+            Some(m) => {
+                ev.ok(if into.is_none() && m == Mode::Rockbox { "Rockbox is up" } else if into.is_none() { "its stock firmware is up" } else { "firmware is up" });
                 Ok(true)
             }
             None => Ok(false),
@@ -924,7 +926,7 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
-        let up = self.reboot(d, kind, Mode::Rockbox, ev)?;
+        let up = self.reboot(d, kind, Some(Mode::Rockbox), ev)?;
         if pkg.files.is_empty() {
             ev.phase(Phase::Done);
             ev.send(Event::Done(out));
@@ -1049,7 +1051,7 @@ impl Real {
         let (a, b) = (win.0 as usize, win.1 as usize);
         want[a..b].copy_from_slice(&img[a..b]);
         self.program(&mut d, kind, win, &cur, &want, ev)?;
-        self.reboot(d, kind, Mode::Stock, ev)?;
+        self.reboot(d, kind, Some(Mode::Stock), ev)?;
         ev.phase(Phase::Done);
         ev.send(Event::Done(Outcome { restored: true, replug: kind == Kind::Yp4, ..Default::default() }));
         Ok(())

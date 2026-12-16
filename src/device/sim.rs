@@ -344,9 +344,11 @@ impl Backend for Sim {
             }
             Cmd::Boot(kind) => {
                 ev.phase(Phase::Reboot);
+                ev.warn("rebooting into what its flash holds");
                 self.nap(400);
-                self.state = Some((kind, if kind == Kind::Yp3 { Mode::Rockbox } else { Mode::Stock }));
-                ev.ok("reset sent: the player starts what its flash holds");
+                let m = if kind == Kind::Yp3 { Mode::Rockbox } else { Mode::Stock };
+                self.state = Some((kind, m));
+                ev.ok(if m == Mode::Rockbox { "Rockbox is up" } else { "its stock firmware is up" });
                 ev.send(Event::Done(Outcome::default()));
                 Ok(())
             }
