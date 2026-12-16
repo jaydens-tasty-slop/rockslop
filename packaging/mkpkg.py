@@ -81,6 +81,16 @@ YP3_BOOT = [
     (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af"),
     (0xD000, 0x18, "c106fce0e65242ca4575591da7165a53b0c451258008ec453c972af80c6dd486"),
 ]
+# A model whose boot loader isn't YP3_BOOT's: its own pins, written as
+# expect.<model>= lines when --boards lists it; rockslop holds a player it
+# identifies as that model to these instead (a flasher that doesn't read
+# them holds it to YP3_BOOT, and refuses it). The YP3-V's boot loader is
+# the others' but for header word 0x1c (0x500) and its CRC16 (yp3-a,
+# clean-room facts; rockbox#22's kit); its table header is theirs. BOARDS
+# leaves yp3-v out until yp3-a's hardware proof on the YP3, S and A.
+BOOT_OF = {
+    "yp3-v": [(0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"), YP3_BOOT[1]],
+}
 YP3_FIRM_HEADER = 0x30              # the FIRM header's first word: its size
 TS17_SYS = 0x14000                  # fw0_sys: the rescue stub, then Rockbox
 TS17_SYS_MAX = 0x1A7000
@@ -261,6 +271,7 @@ def main():
     manifest = [f"format={FORMAT}", f"target={target}", f"version={a.version}", f"built={built}"]
     if a.title:
         manifest.append(f"title={a.title}")
+    boards = []
     if a.boards:
         boards = [b.strip() for b in a.boards.split(",") if b.strip()]
         if not boards or any(b not in BOARDS.get(target, ()) for b in boards):
@@ -277,6 +288,8 @@ def main():
     if a.usb_reload:
         manifest.append("usb-reload=yes")
     manifest += [f"expect=0x{off:x} 0x{n:x} {h}" for off, n, h in expect]
+    for b in boards:
+        manifest += [f"expect.{b}=0x{off:x} 0x{n:x} {h}" for off, n, h in BOOT_OF.get(b, [])]
     sums = [f"{sha(data)}  flash/0x{off:08x}.bin" for off, data in segs]
     for rel, full in card:
         if full.is_file():

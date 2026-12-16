@@ -11,7 +11,11 @@
 //! board alone: device::board), free-form metadata shown
 //! in the UI (`title`, `version`, `built`, ...), and any number of
 //! `expect=OFFSET SIZE SHA256` lines: the player's own flash must match
-//! these before anything is written (bootloader/partition checks).
+//! these before anything is written (bootloader/partition checks). A model
+//! whose boot loader is another's has `expect.<model>=` lines of its own
+//! (`expect.yp3-v=...`): a player identified as that one model is held to
+//! those instead. A flasher that doesn't read them holds it to the plain
+//! ones, and refuses it: no format bump.
 //!
 //! `format` is the package layout's version. This flasher reads
 //! `OLDEST_FORMAT..=FORMAT`; a newer package says to update the flasher,
@@ -59,6 +63,8 @@ pub struct Package {
     pub path: PathBuf,
     pub meta: Vec<(String, String)>,
     pub expect: Vec<Seg>,
+    /// a model's own `expect.<model>=` pins, by its id
+    pub own: Vec<(String, Seg)>,
     sums: HashMap<String, [u8; 32]>,
     /// filled in by verify()
     pub flash: Vec<Seg>,
@@ -184,10 +190,13 @@ fn get<'a>(meta: &'a [(String, String)], key: &str) -> Option<&'a str> {
     meta.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
 }
 
-/// MANIFEST's metadata and `expect` lines; its format must be one this
-/// flasher reads, and it must name a target.
-fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>), String> {
-    let (mut meta, mut expect) = (Vec::new(), Vec::new());
+/// A model's own pins, by its id (`expect.<model>=` lines).
+type Own = Vec<(String, Seg)>;
+
+/// MANIFEST's metadata, `expect` lines and models' own; its format must be
+/// one this flasher reads, and it must name a target.
+fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>, Own), String> {
+    let (mut meta, mut expect, mut own) = (Vec::new(), Vec::new(), Vec::new());
     for (n, line) in text.lines().enumerate() {
         let line = line.trim();
         if line.is_empty() || line.starts_with('#') {
@@ -196,16 +205,21 @@ fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>), Strin
         let bad = || err!(E112, "MANIFEST line {}: {line:?}", n + 1);
         let (k, v) = line.split_once('=').ok_or_else(bad)?;
         let (k, v) = (k.trim(), v.trim());
-        if k == "expect" {
+        let model = k.strip_prefix("expect.").filter(|m| !m.is_empty());
+        if k == "expect" || model.is_some() {
             let f: Vec<&str> = v.split_whitespace().collect();
             if f.len() != 3 {
                 return Err(bad());
             }
-            expect.push(Seg {
+            let seg = Seg {
                 offset: num(f[0]).ok_or_else(bad)? as u32,
                 size: num(f[1]).ok_or_else(bad)? as u32,
                 sha256: unhex32(f[2]).ok_or_else(bad)?,
-            });
+            };
+            match model {
+                Some(m) => own.push((m.to_string(), seg)),
+                None => expect.push(seg),
+            }
         } else {
             meta.push((k.to_string(), v.to_string()));
         }
@@ -225,10 +239,22 @@ fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>), Strin
         }
         _ => {}
     }
-    Ok((meta, expect))
+    Ok((meta, expect, own))
 }
 
 impl Package {
+    /// What the player's flash must match before anything is written: the
+    /// model's own pins where the player is that one model (`board`) and
+    /// the package has them, else the plain ones.
+    pub fn expect_for(&self, board: Option<&str>) -> Vec<Seg> {
+        let own: Vec<Seg> = self.own.iter().filter(|(m, _)| Some(m.as_str()) == board).map(|(_, s)| s.clone()).collect();
+        if own.is_empty() {
+            self.expect.clone()
+        } else {
+            own
+        }
+    }
+
     /// Read MANIFEST and SHA256SUMS (the first two members): cheap.
     pub fn open(path: &Path) -> Result<Package, String> {
         let r = Self::open_head(path);
@@ -266,6 +292,7 @@ impl Package {
             path: path.to_path_buf(),
             meta: Vec::new(),
             expect: Vec::new(),
+            own: Vec::new(),
             sums: HashMap::new(),
             flash: Vec::new(),
             files: Vec::new(),
@@ -273,7 +300,7 @@ impl Package {
             total,
         };
         let text = String::from_utf8(manifest).map_err(|_| err!(E111, "MANIFEST is not UTF-8"))?;
-        (p.meta, p.expect) = parse_manifest(&text)?;
+        (p.meta, p.expect, p.own) = parse_manifest(&text)?;
         let sums = String::from_utf8(sums_text).map_err(|_| err!(E121, "SHA256SUMS is not UTF-8"))?;
         for line in sums.lines().filter(|l| !l.trim().is_empty()) {
             let (h, name) = line.split_once(' ').ok_or_else(|| err!(E122, "bad SHA256SUMS line"))?;
@@ -489,6 +516,19 @@ mod tests {
         assert!(parse_manifest("format=1\ntarget=ts17").unwrap_err().starts_with("E117"));
         assert!(parse_manifest("format=1\ntarget=ts28").unwrap_err().starts_with("E117"), "the TS28 has the TS17's rules");
         assert!(parse_manifest("format=2\ntarget=ts28").is_ok());
+    }
+
+    #[test]
+    fn a_models_own_pins() {
+        let (a, b) = ("aa".repeat(32), "bb".repeat(32));
+        let (_, expect, own) = parse_manifest(&format!("format=2\ntarget=yp3\nexpect=0x0 0xd000 {a}\nexpect=0xd000 0x18 {a}\nexpect.yp3-v=0x0 0xd000 {b}\n")).unwrap();
+        let p = Package { path: PathBuf::new(), meta: Vec::new(), expect, own, sums: HashMap::new(), flash: Vec::new(), files: Vec::new(), dirs: Vec::new(), total: 0 };
+        // that model: its own, alone; any other, or none told: the plain ones
+        let v = p.expect_for(Some("yp3-v"));
+        assert_eq!((v.len(), v[0].sha256), (1, [0xbb; 32]));
+        assert_eq!(p.expect_for(Some("yp3")).len(), 2);
+        assert_eq!(p.expect_for(None)[0].sha256, [0xaa; 32]);
+        assert!(parse_manifest("format=2\ntarget=yp3\nexpect.yp3-v=0x0 0xd000").unwrap_err().starts_with("E112"));
     }
 
     #[test]
