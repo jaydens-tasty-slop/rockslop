@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = codul de salvare e la locul lui: neatins
 a rescue stub that isn't rockslop's is in place: left alone
 = există un cod de salvare care nu e al rockslop: neatins
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= baza rotiței (taste de volum pe lateral? ține VOL+)
+NO SD CARD SEEN
+= NICIUN CARD SD DETECTAT
+PUSH ONE IN, THEN RESTART THE PLAYER
+= INTRODU UN CARD, APOI REPORNEȘTE APARATUL
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware-ul e în flash și verificat; cardul nu a fost actualizat complet. Lasă aparatul conectat, apoi SINCRONIZEAZĂ CARDUL
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Împinge un card microSD până la capăt în slotul aparatului. E deja acolo? Repornește oricum aparatul: deconectează-l, oprește-l și pornește-l, apoi conectează-l la loc. rockslop îl așteaptă.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINCRONIZEAZĂ CARDUL rezolvă de obicei problema. Tot nu merge? COPIAZĂ RAPORT pune detaliile în clipboard pentru un raport de eroare.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= aparatul nu vede niciun card microSD: împinge unul până la capăt, apoi repornește aparatul (deconectează-l, oprește-l și pornește-l, conectează-l la loc)
+Is the power key on the side too, with the volume keys?
+= Tasta de pornire e tot pe lateral, lângă tastele de volum?
+not on the bottom edge
+= nu pe marginea de jos
+plastic case, white or black
+= carcasă de plastic, albă sau neagră
+a round pad with a centre key on the front
+= un pad rotund cu o tastă centrală, pe față
+power and volume keys on the side
+= taste de pornire și de volum pe lateral
+calls itself MP3-01F
+= se prezintă ca MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Încearcă întâi Jos (VOL pe rotiță), apoi Stânga (anterioară), apoi Dreapta (următoare), apoi VOL+ dacă are taste de volum pe lateral, apoi celelalte.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop cunoaște acest aparat: este un {0}, iar lista arată dacă Rockbox e gata pentru el. Ceva nu merge? RAPORTEAZĂ O EROARE pornește un raport de eroare: atașează-i acest fișier.

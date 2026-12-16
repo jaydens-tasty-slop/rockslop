@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = björgunarkóðinn er á sínum stað: ósnertur
 a rescue stub that isn't rockslop's is in place: left alone
 = björgunarkóði sem er ekki frá rockslop er á sínum stað: ósnertur
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= neðst á hjólinu (hljóðstyrkstakkar á hliðinni? haltu VOL+ inni)
+NO SD CARD SEEN
+= EKKERT SD KORT FINNST
+PUSH ONE IN, THEN RESTART THE PLAYER
+= SETTU KORT Í, ENDURRÆSTU SVO SPILARANN
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware er í flash-minni og yfirfarið; kortið var ekki uppfært að fullu. Hafðu spilarann áfram tengdan og smelltu svo á SAMSTILLA KORTIÐ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Ýttu microSD korti alla leið inn í raufina á spilaranum. Er kort þegar í honum? Endurræstu spilarann samt: taktu hann úr sambandi, slökktu og kveiktu á honum og tengdu hann svo aftur. rockslop bíður eftir honum.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SAMSTILLA KORTIÐ leysir þetta yfirleitt. Enn fastur? AFRITA SKÝRSLU setur upplýsingarnar á klippiborðið fyrir villuskýrslu.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= spilarinn sér ekkert microSD kort: ýttu einu alla leið inn og endurræstu svo spilarann (taktu hann úr sambandi, slökktu og kveiktu á honum, tengdu hann aftur)
+Is the power key on the side too, with the volume keys?
+= Er aflhnappurinn líka á hliðinni, hjá hljóðstyrkstökkunum?
+not on the bottom edge
+= ekki á neðri kanti
+plastic case, white or black
+= plasthulstur, hvítt eða svart
+a round pad with a centre key on the front
+= kringlóttur flötur með miðjutakka að framan
+power and volume keys on the side
+= afl- og hljóðstyrkstakkar á hliðinni
+calls itself MP3-01F
+= kallar sig MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Prófaðu fyrst Niður (VOL á hjóli), svo Vinstri (fyrra), svo Hægri (næsta), svo VOL+ ef hann er með hljóðstyrkstakka á hliðinni, svo hina.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop þekkir þennan spilara: þetta er {0}, og listinn sýnir hvort Rockbox sé tilbúið fyrir hann. Virkar eitthvað ekki? TILKYNNA VILLU býr til villuskýrslu: hengdu þessa skrá við hana.

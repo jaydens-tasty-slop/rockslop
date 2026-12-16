@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = erreskate-kodea bere lekuan: ukitu gabe
 a rescue stub that isn't rockslop's is in place: left alone
 = rockslop-ena ez den erreskate-kode bat dago: ukitu gabe
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= gurpilaren behealdea (bolumen-teklak alboan? eutsi VOL+)
+NO SD CARD SEEN
+= EZ DA SD TXARTELIK HAUTEMAN
+PUSH ONE IN, THEN RESTART THE PLAYER
+= SARTU BAT, GERO BERRABIARAZI ERREPRODUZITZAILEA
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmwarea flashean dago, egiaztatuta; txartela ez da osorik eguneratu. Utzi erreproduzitzailea konektatuta, gero SINKRONIZATU TXARTELA
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Sartu microSD txartel bat erreproduzitzailearen zirrikituan guztiz barruraino. Sartuta dago jada? Berrabiarazi erreproduzitzailea hala ere: deskonektatu, itzali eta piztu, eta konektatu berriro. rockslop zain egongo da.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINKRONIZATU TXARTELA botoiak normalean konpontzen du. Oraindik trabatuta? KOPIATU TXOSTENA botoiak xehetasunak arbelean jartzen ditu akats-txosten baterako.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= erreproduzitzaileak ez du microSD txartelik ikusten: sartu bat guztiz barruraino, gero berrabiarazi erreproduzitzailea (deskonektatu, itzali eta piztu, konektatu berriro)
+Is the power key on the side too, with the volume keys?
+= Pizteko tekla ere alboan dago, bolumen-teklekin batera?
+not on the bottom edge
+= ez beheko ertzean
+plastic case, white or black
+= plastikozko kaxa, zuria edo beltza
+a round pad with a centre key on the front
+= pad borobil bat aurrealdean, erdiko tekla batekin
+power and volume keys on the side
+= pizteko eta bolumen-teklak alboan
+calls itself MP3-01F
+= MP3-01F gisa identifikatzen da
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Probatu lehenik Behera (VOL gurpilean), gero Ezkerra (aurrekoa), gero Eskuina (hurrengoa), gero VOL+ alboan bolumen-teklak baditu, gero besteak.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop-ek ezagutzen du erreproduzitzaile hau: {0} bat da, eta zerrendak erakusten du Rockbox harentzat prest dagoen ala ez. Zerbait ez dabil? JAKINARAZI AKATSA botoiak akats-txosten bat hasten du: erantsi fitxategi hau bertan.

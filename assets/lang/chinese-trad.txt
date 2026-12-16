@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = 救援程式已存在：保持不動
 a rescue stub that isn't rockslop's is in place: left alone
 = 已有一個不是 rockslop 的救援程式：保持不動
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= 滾輪底部（側面有音量鍵？按住 VOL+）
+NO SD CARD SEEN
+= 未偵測到 SD 卡
+PUSH ONE IN, THEN RESTART THE PLAYER
+= 插入記憶卡，然後重新啟動播放器
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= 韌體已在快閃記憶體中並通過校驗；記憶卡未完全更新。請保持播放器連接，然後按「同步記憶卡」
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= 將 microSD 卡完全插入播放器的卡槽。已經插著了？也請重新啟動播放器一次：拔除它，關機再開機，然後重新插上。rockslop 會一直等待。
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= 按「同步記憶卡」通常就能解決。還是不行？「複製報告」會把詳細資訊放到剪貼簿，方便回報錯誤。
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= 播放器偵測不到 microSD 卡：請把卡完全插入，然後重新啟動播放器（拔除它，關機再開機，再重新插上）
+Is the power key on the side too, with the volume keys?
+= 電源鍵也在側面，和音量鍵在一起嗎？
+not on the bottom edge
+= 不在底部邊緣
+plastic case, white or black
+= 塑膠外殼，白色或黑色
+a round pad with a centre key on the front
+= 正面是帶中心鍵的圓形按鍵盤
+power and volume keys on the side
+= 側面有電源鍵和音量鍵
+calls itself MP3-01F
+= 自稱 MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= 先試下鍵（滾輪上的 VOL），再試左鍵（上一首），再試右鍵（下一首），如果側面有音量鍵再試 VOL+，然後試其他鍵。
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop 認得這台播放器：它是 {0}，清單上能看到 Rockbox 是否已經可用。有什麼不正常？按「回報錯誤」新建一份錯誤回報，並把這個檔案附上。

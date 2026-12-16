@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = קוד ההצלה במקומו: לא נגענו בו
 a rescue stub that isn't rockslop's is in place: left alone
 = קיים קוד הצלה שאינו של rockslop: לא נגענו בו
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= תחתית הגלגל (כפתורי עוצמה בצד? החזק VOL+)
+NO SD CARD SEEN
+= לא זוהה כרטיס SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= הכנס כרטיס, ואז הפעל מחדש את הנגן
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= הקושחה נמצאת בפלאש ונבדקה; הכרטיס לא עודכן במלואו. השאר את הנגן מחובר, ואז סנכרן כרטיס
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= דחוף כרטיס microSD עד הסוף לתוך החריץ של הנגן. הוא כבר בפנים? הפעל את הנגן מחדש בכל זאת: נתק אותו, כבה והדלק אותו, ואז חבר אותו שוב. rockslop ממתין לו.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= לחיצה על "סנכרן כרטיס" בדרך כלל פותרת את זה. עדיין תקוע? "העתק דוח" מעתיק את הפרטים ללוח לדיווח על באג.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= הנגן לא רואה כרטיס microSD: דחוף אחד עד הסוף, ואז הפעל את הנגן מחדש (נתק אותו, כבה והדלק, חבר שוב)
+Is the power key on the side too, with the volume keys?
+= האם גם כפתור ההפעלה בצד, יחד עם כפתורי העוצמה?
+not on the bottom edge
+= לא בצד התחתון
+plastic case, white or black
+= גוף פלסטיק, לבן או שחור
+a round pad with a centre key on the front
+= לוח עגול עם לחצן מרכזי בחזית
+power and volume keys on the side
+= כפתורי הפעלה ועוצמה בצד
+calls itself MP3-01F
+= מציג את עצמו כ-MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= נסו קודם את מקש למטה (VOL בגלגל), אחר כך שמאל (הקודם), אחר כך ימין (הבא), אחר כך VOL+ אם יש לו כפתורי עוצמה בצד, ואז את השאר.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop מכיר את הנגן הזה: זה {0}, והרשימה מראה אם Rockbox מוכן בשבילו. משהו לא עובד? "דווח על באג" פותח דיווח על באג: צרפו אליו את הקובץ הזה.

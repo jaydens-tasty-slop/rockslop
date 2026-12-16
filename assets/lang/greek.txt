@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = ο κώδικας διάσωσης είναι στη θέση του: δεν αγγίχτηκε
 a rescue stub that isn't rockslop's is in place: left alone
 = υπάρχει κώδικας διάσωσης που δεν είναι του rockslop: δεν αγγίχτηκε
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= κάτω μέρος του τροχού (πλήκτρα έντασης στο πλάι; κράτα VOL+)
+NO SD CARD SEEN
+= ΔΕΝ ΦΑΙΝΕΤΑΙ ΚΑΡΤΑ SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ΒΑΛΕ ΜΙΑ ΚΑΙ ΕΠΑΝΕΚΚΙΝΗΣΕ ΤΗ ΣΥΣΚΕΥΗ
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= το firmware είναι στη flash και ελεγμένο· η κάρτα δεν ενημερώθηκε πλήρως. Άφησε τη συσκευή συνδεδεμένη και μετά πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Σπρώξε μια κάρτα microSD μέχρι τέρμα στην υποδοχή της συσκευής. Είναι ήδη μέσα; Κάνε επανεκκίνηση στη συσκευή έτσι κι αλλιώς: αποσύνδεσέ τη, σβήσε την και άναψέ την, και μετά ξανασύνδεσέ τη. Το rockslop την περιμένει.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= Το ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ συνήθως το λύνει. Ακόμα κολλημένος; Το ΑΝΤΙΓΡΑΦΗ ΑΝΑΦΟΡΑΣ βάζει τις λεπτομέρειες στο πρόχειρο για αναφορά σφάλματος.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= η συσκευή δεν βλέπει κάρτα microSD: σπρώξε μία μέχρι τέρμα και μετά κάνε επανεκκίνηση στη συσκευή (αποσύνδεσέ τη, σβήσε την και άναψέ την, ξανασύνδεσέ τη)
+Is the power key on the side too, with the volume keys?
+= Είναι και το πλήκτρο τροφοδοσίας στο πλάι, μαζί με τα πλήκτρα έντασης;
+not on the bottom edge
+= όχι στην κάτω άκρη
+plastic case, white or black
+= πλαστική θήκη, λευκή ή μαύρη
+a round pad with a centre key on the front
+= στρογγυλό pad με κεντρικό πλήκτρο μπροστά
+power and volume keys on the side
+= πλήκτρα τροφοδοσίας και έντασης στο πλάι
+calls itself MP3-01F
+= αυτοαποκαλείται MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Δοκίμασε πρώτα Κάτω (VOL σε τροχό), μετά Αριστερά (προηγούμενο), μετά Δεξιά (επόμενο), μετά VOL+ αν έχει πλήκτρα έντασης στο πλάι, μετά τα υπόλοιπα.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= Το rockslop ξέρει αυτή τη συσκευή: είναι {0}, και η λίστα δείχνει αν το Rockbox είναι έτοιμο γι' αυτήν. Κάτι δεν δουλεύει; Το ΑΝΑΦΟΡΑ ΣΦΑΛΜΑΤΟΣ ξεκινά μια αναφορά σφάλματος: επισύναψε αυτό το αρχείο σε αυτήν.

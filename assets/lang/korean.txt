@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = 구조 코드가 이미 있음: 건드리지 않음
 a rescue stub that isn't rockslop's is in place: left alone
 = rockslop의 것이 아닌 구조 코드가 있음: 건드리지 않음
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= 휠 아래쪽 (옆면에 볼륨 키가 있으면 VOL+ 길게)
+NO SD CARD SEEN
+= SD 카드 인식 안 됨
+PUSH ONE IN, THEN RESTART THE PLAYER
+= 카드를 넣고 플레이어를 다시 시작
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= 펌웨어는 플래시에 있고 확인됨; 카드는 완전히 업데이트되지 않음. 플레이어를 연결한 채로 두고 '카드 동기화'를 누르세요
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= microSD 카드를 플레이어 슬롯에 끝까지 밀어 넣으세요. 이미 들어 있나요? 그래도 플레이어를 다시 시작하세요: 분리하고, 껐다 켠 다음, 다시 연결하세요. rockslop이 기다리고 있어요.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= 보통 '카드 동기화'로 해결돼요. 그래도 안 되나요? '보고서 복사'를 누르면 버그 보고용 세부 정보가 클립보드에 복사돼요.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= 플레이어가 microSD 카드를 인식하지 못함: 끝까지 밀어 넣은 다음 플레이어를 다시 시작하세요 (분리하고, 껐다 켠 다음, 다시 연결)
+Is the power key on the side too, with the volume keys?
+= 전원 키도 볼륨 키와 함께 옆면에 있나요?
+not on the bottom edge
+= 아래쪽 가장자리가 아님
+plastic case, white or black
+= 플라스틱 케이스, 흰색 또는 검은색
+a round pad with a centre key on the front
+= 앞면에 가운데 키가 있는 둥근 패드
+power and volume keys on the side
+= 옆면에 전원 키와 볼륨 키
+calls itself MP3-01F
+= 자신을 MP3-01F로 표시
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= 먼저 아래(휠은 VOL), 그다음 왼쪽(이전), 그다음 오른쪽(다음), 옆면에 볼륨 키가 있으면 VOL+, 이후 나머지 키를 시도하세요.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop이 아는 플레이어예요: {0}. Rockbox가 준비됐는지는 목록에서 확인할 수 있어요. 문제가 있나요? '버그 보고'를 누르면 버그 신고를 시작할 수 있어요: 이 파일을 첨부하세요.

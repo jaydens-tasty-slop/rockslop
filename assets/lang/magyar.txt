@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = a mentőkód a helyén: érintetlen
 a rescue stub that isn't rockslop's is in place: left alone
 = nem a rockslop mentőkódja van a helyén: érintetlen
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= a kerék alja (oldalt hangerőgombok? tartsd a VOL+ gombot)
+NO SD CARD SEEN
+= NEM LÁTSZIK SD KÁRTYA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= TOLJ BE EGYET, MAJD INDÍTSD ÚJRA A LEJÁTSZÓT
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= a firmware a flashben van és ellenőrizve; a kártya nem frissült teljesen. Hagyd csatlakoztatva a lejátszót, majd KÁRTYA SZINKRONIZÁLÁSA
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Told be ütközésig a microSD kártyát a lejátszó nyílásába. Már benne van? Akkor is indítsd újra a lejátszót: húzd ki, kapcsold ki és be, majd csatlakoztasd újra. A rockslop megvárja.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= A KÁRTYA SZINKRONIZÁLÁSA általában megoldja. Még mindig elakadtál? A JELENTÉS MÁSOLÁSA a vágólapra teszi a részleteket egy hibajelentéshez.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= a lejátszó nem lát microSD kártyát: tolj be egyet ütközésig, majd indítsd újra a lejátszót (húzd ki, kapcsold ki és be, csatlakoztasd újra)
+Is the power key on the side too, with the volume keys?
+= A bekapcsológomb is oldalt van, a hangerőgombok mellett?
+not on the bottom edge
+= nem az alsó élen
+plastic case, white or black
+= műanyag ház, fehér vagy fekete
+a round pad with a centre key on the front
+= kerek pad középső gombbal az előlapon
+power and volume keys on the side
+= bekapcsoló- és hangerőgombok oldalt
+calls itself MP3-01F
+= MP3-01F-nek nevezi magát
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Próbáld először: Le (keréken VOL), aztán Bal (előző), aztán Jobb (következő), aztán VOL+, ha oldalt vannak hangerőgombjai, aztán a többit.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= A rockslop ismeri ezt a lejátszót: ez egy {0}, és a listán látszik, hogy kész-e már hozzá a Rockbox. Valami nem működik? A HIBA BEJELENTÉSE elindít egy hibajelentést: csatold hozzá ezt a fájlt.

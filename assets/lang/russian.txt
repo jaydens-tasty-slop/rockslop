@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = спасательный код на месте: не трогаем
 a rescue stub that isn't rockslop's is in place: left alone
 = на месте спасательный код не от rockslop: не трогаем
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= низ колеса (кнопки громкости сбоку? держи VOL+)
+NO SD CARD SEEN
+= SD-КАРТА НЕ ВИДНА
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ВСТАВЬ КАРТУ И ПЕРЕЗАПУСТИ ПЛЕЕР
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= прошивка во флеш-памяти и проверена; карта обновлена не полностью. Оставь плеер подключённым и нажми СИНХРОНИЗИРОВАТЬ КАРТУ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Вставь карту microSD в слот плеера до конца. Уже вставлена? Всё равно перезапусти плеер: отключи его, выключи и включи, затем подключи снова. rockslop его дождётся.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= Обычно помогает СИНХРОНИЗИРОВАТЬ КАРТУ. Всё ещё не выходит? КОПИРОВАТЬ ОТЧЁТ скопирует подробности в буфер обмена для отчёта об ошибке.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= плеер не видит карту microSD: вставь её до конца, затем перезапусти плеер (отключи его, выключи и включи, подключи снова)
+Is the power key on the side too, with the volume keys?
+= Кнопка питания тоже сбоку, рядом с кнопками громкости?
+not on the bottom edge
+= не на нижней грани
+plastic case, white or black
+= пластиковый корпус, белый или чёрный
+a round pad with a centre key on the front
+= круглая панель с центральной кнопкой спереди
+power and volume keys on the side
+= кнопки питания и громкости сбоку
+calls itself MP3-01F
+= называет себя MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Сначала попробуй «вниз» (VOL на колесе), потом «влево» (назад), потом «вправо» (вперёд), потом VOL+, если сбоку есть кнопки громкости, потом остальные.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop знает этот плеер: это {0}, и в списке видно, готов ли для него Rockbox. Что-то не работает? СООБЩИТЬ ОБ ОШИБКЕ создаёт отчёт об ошибке: приложи к нему этот файл.

@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = redningskoden er på plass: ikke rørt
 a rescue stub that isn't rockslop's is in place: left alone
 = det ligger en redningskode som ikke er rockslops: ikke rørt
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= nederst på hjulet (volumtaster på siden? hold inne VOL+)
+NO SD CARD SEEN
+= INGEN SD-KORT FUNNET
+PUSH ONE IN, THEN RESTART THE PLAYER
+= SKYV INN ETT, START SÅ SPILLEREN PÅ NYTT
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmwaren ligger i flash og er kontrollert; kortet ble ikke helt oppdatert. La spilleren være tilkoblet, og klikk så SYNKRONISER KORTET
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Skyv et microSD-kort helt inn i sporet på spilleren. Står det allerede et der? Start spilleren på nytt likevel: koble den fra, slå den av og på, og koble den så til igjen. rockslop venter på den.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SYNKRONISER KORTET løser det som regel. Står du fortsatt fast? KOPIER RAPPORT legger detaljene på utklippstavlen til en feilrapport.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= spilleren ser ikke noe microSD-kort: skyv ett helt inn, og start spilleren på nytt (koble den fra, slå den av og på, koble den til igjen)
+Is the power key on the side too, with the volume keys?
+= Sitter strømtasten også på siden, ved volumtastene?
+not on the bottom edge
+= ikke på nederkanten
+plastic case, white or black
+= plastkabinett, hvitt eller svart
+a round pad with a centre key on the front
+= en rund knapp med midttast på forsiden
+power and volume keys on the side
+= strøm- og volumtaster på siden
+calls itself MP3-01F
+= kaller seg MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Prøv Ned først (VOL på et hjul), så Venstre (forrige), så Høyre (neste), så VOL+ hvis den har volumtaster på siden, så de andre.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop kjenner denne spilleren: det er en {0}, og listen viser om Rockbox er klar for den. Virker noe ikke? RAPPORTER FEIL starter en feilrapport: legg ved denne filen.

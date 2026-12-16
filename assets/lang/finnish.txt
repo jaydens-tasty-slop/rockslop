@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = pelastuskoodi paikallaan: ei kosketa
 a rescue stub that isn't rockslop's is in place: left alone
 = paikalla on pelastuskoodi, joka ei ole rockslopin: ei kosketa
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= pyörän alareuna (äänenvoimakkuusnäppäimet sivulla? pidä VOL+ painettuna)
+NO SD CARD SEEN
+= SD-KORTTIA EI LÖYDY
+PUSH ONE IN, THEN RESTART THE PLAYER
+= TYÖNNÄ KORTTI SISÄÄN JA KÄYNNISTÄ SOITIN UUDELLEEN
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware on flashissa ja tarkistettu; korttia ei päivitetty loppuun. Jätä soitin kiinni koneeseen ja klikkaa sitten SYNKRONOI KORTTI
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Työnnä microSD-kortti kokonaan soittimen korttipaikkaan. Onko kortti jo paikallaan? Käynnistä soitin silti uudelleen: irrota se, sammuta ja käynnistä se, ja liitä se sitten takaisin. rockslop odottaa sitä.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SYNKRONOI KORTTI yleensä auttaa. Vieläkin jumissa? KOPIOI RAPORTTI vie tiedot leikepöydälle vikailmoitusta varten.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= soitin ei näe microSD-korttia: työnnä kortti kokonaan sisään ja käynnistä soitin uudelleen (irrota se, sammuta ja käynnistä se, liitä se takaisin)
+Is the power key on the side too, with the volume keys?
+= Onko virtanäppäinkin sivulla, äänenvoimakkuusnäppäinten vieressä?
+not on the bottom edge
+= ei alareunassa
+plastic case, white or black
+= muovikuori, valkoinen tai musta
+a round pad with a centre key on the front
+= edessä pyöreä alusta ja keskinäppäin
+power and volume keys on the side
+= virta- ja äänenvoimakkuusnäppäimet sivulla
+calls itself MP3-01F
+= kutsuu itseään nimellä MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Kokeile ensin Alas (VOL pyörässä), sitten Vasen (edellinen), sitten Oikea (seuraava), sitten VOL+, jos sivulla on äänenvoimakkuusnäppäimet, sitten muita.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop tuntee tämän soittimen: se on {0}, ja listasta näkee, onko Rockbox valmis sille. Eikö jokin toimi? ILMOITA VIASTA aloittaa vikailmoituksen: liitä tämä tiedosto siihen.

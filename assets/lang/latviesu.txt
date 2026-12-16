@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = glābšanas kods vietā: neaiztikts
 a rescue stub that isn't rockslop's is in place: left alone
 = vietā ir glābšanas kods, kas nav no rockslop: neaiztikts
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= riteņa apakša (sānos skaļuma taustiņi? turi VOL+)
+NO SD CARD SEEN
+= SD KARTE NAV REDZAMA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= IEVIETO KARTI, TAD PĀRSTARTĒ ATSKAŅOTĀJU
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware ir zibatmiņā un pārbaudīts; karte nav pilnībā atjaunināta. Atstāj atskaņotāju pievienotu, tad SINHRONIZĒT KARTI
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Iebīdi microSD karti līdz galam atskaņotāja slotā. Jau ievietota? Tik un tā pārstartē atskaņotāju: atvieno to, izslēdz un ieslēdz, tad pievieno atkal. rockslop to sagaidīs.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINHRONIZĒT KARTI parasti to atrisina. Joprojām iestrēdzis? KOPĒT ATSKAITI ieliek sīkāku informāciju starpliktuvē kļūdas ziņojumam.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= atskaņotājs neredz microSD karti: iebīdi karti līdz galam, tad pārstartē atskaņotāju (atvieno to, izslēdz un ieslēdz, pievieno atkal)
+Is the power key on the side too, with the volume keys?
+= Vai arī barošanas taustiņš ir sānos, pie skaļuma taustiņiem?
+not on the bottom edge
+= nav apakšējā malā
+plastic case, white or black
+= plastmasas korpuss, balts vai melns
+a round pad with a centre key on the front
+= apaļš pads ar centra taustiņu priekšpusē
+power and volume keys on the side
+= barošanas un skaļuma taustiņi sānos
+calls itself MP3-01F
+= sevi sauc par MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Vispirms mēģini Lejup (VOL uz riteņa), tad Pa kreisi (iepriekšējais), tad Pa labi (nākamais), tad VOL+, ja tam sānos ir skaļuma taustiņi, tad pārējos.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop pazīst šo atskaņotāju: tas ir {0}, un sarakstā redzams, vai Rockbox tam ir gatavs. Kaut kas nedarbojas? ZIŅOT PAR KĻŪDU sāk kļūdas ziņojumu: pievieno tam šo failu.

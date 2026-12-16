@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = kurtarma kodu yerinde: dokunulmadı
 a rescue stub that isn't rockslop's is in place: left alone
 = rockslop'a ait olmayan bir kurtarma kodu yerinde: dokunulmadı
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= çarkın altı (yanda ses tuşları mı var? VOL+ tuşuna basılı tut)
+NO SD CARD SEEN
+= SD KART GÖRÜNMÜYOR
+PUSH ONE IN, THEN RESTART THE PLAYER
+= KART TAK, SONRA ÇALARI YENİDEN BAŞLAT
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware flash bellekte ve denetlendi; kart tamamen güncellenmedi. Çaları takılı bırak, sonra KARTI EŞİTLE
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Bir microSD kartı çaların yuvasına sonuna kadar it. Zaten takılı mı? Yine de çaları yeniden başlat: kablosunu çıkar, kapatıp aç, sonra yeniden tak. rockslop onu bekler.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= KARTI EŞİTLE genelde işe yarar. Hâlâ takıldın mı? RAPORU KOPYALA, hata bildirimi için ayrıntıları panoya koyar.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= çalar microSD kart görmüyor: bir kartı sonuna kadar it, sonra çaları yeniden başlat (kablosunu çıkar, kapatıp aç, yeniden tak)
+Is the power key on the side too, with the volume keys?
+= Güç tuşu da ses tuşlarıyla birlikte yanda mı?
+not on the bottom edge
+= alt kenarda değil
+plastic case, white or black
+= plastik kasa, beyaz veya siyah
+a round pad with a centre key on the front
+= önde orta tuşlu yuvarlak ped
+power and volume keys on the side
+= yanda güç ve ses tuşları
+calls itself MP3-01F
+= kendini MP3-01F olarak tanıtır
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Önce Aşağı'yı dene (çarkta VOL), sonra Sol'u (önceki), sonra Sağ'ı (sonraki), yanda ses tuşları varsa sonra VOL+ tuşunu, sonra da diğerlerini.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop bu çaları tanıyor: bu bir {0}; listede Rockbox'ın onun için hazır olup olmadığı görünür. Bir şey çalışmıyor mu? HATA BİLDİR bir hata bildirimi başlatır: bu dosyayı ona ekle.

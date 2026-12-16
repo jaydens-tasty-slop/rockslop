@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = código de rescate no seu sitio: sen tocar
 a rescue stub that isn't rockslop's is in place: left alone
 = hai un código de rescate que non é de rockslop: sen tocar
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= parte baixa da roda (teclas de volume no lateral? mantén VOL+)
+NO SD CARD SEEN
+= NON SE DETECTA TARXETA SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= INSIRE UNHA E REINICIA O REPRODUTOR
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= o firmware está na flash e comprobado; a tarxeta non se actualizou de todo. Deixa o reprodutor conectado e despois SINCRONIZAR TARXETA
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Mete unha tarxeta microSD ata o fondo na rañura do reprodutor. Xa está dentro? Reinicia o reprodutor igualmente: desconéctao, apágao e acéndeo, e despois volve conectalo. rockslop agárdao.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINCRONIZAR TARXETA adoita arranxalo. Segues atascado? COPIAR INFORME pon os detalles no portapapeis para un informe de erro.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= o reprodutor non ve ningunha tarxeta microSD: mete unha ata o fondo e despois reinicia o reprodutor (desconéctao, apágao e acéndeo, volve conectalo)
+Is the power key on the side too, with the volume keys?
+= A tecla de acender tamén está no lateral, coas teclas de volume?
+not on the bottom edge
+= non no bordo de abaixo
+plastic case, white or black
+= carcasa de plástico, branca ou negra
+a round pad with a centre key on the front
+= un pad redondo cunha tecla central no frontal
+power and volume keys on the side
+= teclas de acender e de volume no lateral
+calls itself MP3-01F
+= identifícase como MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Proba primeiro Abaixo (VOL nunha roda), despois Esquerda (anterior), despois Dereita (seguinte), despois VOL+ se ten teclas de volume no lateral, despois as outras.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop coñece este reprodutor: é un {0}, e a lista mostra se Rockbox está listo para el. Algo non funciona? INFORMAR DUN ERRO abre un informe de erro: anéxalle este ficheiro.

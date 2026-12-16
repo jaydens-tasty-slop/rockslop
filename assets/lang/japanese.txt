@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = レスキューコードあり：変更しない
 a rescue stub that isn't rockslop's is in place: left alone
 = rockslop のものではないレスキューコードあり：変更しない
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= ホイール下部（側面に音量キーがあれば VOL+ を長押し）
+NO SD CARD SEEN
+= SD カード未検出
+PUSH ONE IN, THEN RESTART THE PLAYER
+= カードを挿してプレーヤーを再起動
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= ファームウェアはフラッシュにあり確認済み；カードの更新は完了していません。プレーヤーを接続したまま「カードを同期」を押してください
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= microSD カードをプレーヤーのスロットに奥まで差し込んでください。すでに入っていても、念のためプレーヤーを再起動してください：取り外し、電源を切って入れ直してから、もう一度接続します。rockslop はそのまま待ちます。
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= たいていは「カードを同期」で解決します。それでもダメなら、「レポートをコピー」でバグ報告用の詳細をクリップボードにコピーできます。
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= プレーヤーが microSD カードを認識していません：奥まで差し込んでから、プレーヤーを再起動してください（取り外し、電源を切って入れ直し、再接続）
+Is the power key on the side too, with the volume keys?
+= 電源キーも側面に、音量キーと並んでありますか？
+not on the bottom edge
+= 下端ではない
+plastic case, white or black
+= プラスチック筐体、白か黒
+a round pad with a centre key on the front
+= 前面に中央キー付きの丸いパッド
+power and volume keys on the side
+= 側面に電源キーと音量キー
+calls itself MP3-01F
+= MP3-01F と名乗る
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= まず下（ホイールでは VOL）、次に左（前へ）、次に右（次へ）、側面に音量キーがあれば VOL+、その後ほかのキーを試す。
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop はこのプレーヤーを知っています：{0} です。Rockbox が使えるかどうかはリストで確認できます。うまく動かない？「バグを報告」でバグ報告を始め、このファイルを添付してください。

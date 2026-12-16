@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = nandiyan na ang rescue code: hindi ginalaw
 a rescue stub that isn't rockslop's is in place: left alone
 = may rescue code na hindi galing sa rockslop: hindi ginalaw
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= ibaba ng wheel (may volume key sa gilid? hawakan ang VOL+)
+NO SD CARD SEEN
+= WALANG NAKITANG SD CARD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= MAGLAGAY NG ISA, SAKA I-RESTART ANG PLAYER
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= nasa flash ang firmware at nasuri na; hindi lubusang na-update ang card. Iwanang nakakabit ang player, saka I-SYNC ANG CARD
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Itulak nang buo ang isang microSD card sa slot ng player. Nakalagay na? I-restart pa rin ang player: i-unplug ito, patayin at buksan, saka ikabit muli. Hihintayin ito ng rockslop.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= Kadalasang naaayos ito ng I-SYNC ANG CARD. Stuck pa rin? Inilalagay ng KOPYAHIN ULAT ang mga detalye sa clipboard para sa bug report.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= walang nakikitang microSD card ang player: itulak nang buo ang isa, saka i-restart ang player (i-unplug, patayin at buksan, ikabit muli)
+Is the power key on the side too, with the volume keys?
+= Nasa gilid din ba ang power key, kasama ng mga volume key?
+not on the bottom edge
+= wala sa ibabang gilid
+plastic case, white or black
+= plastic na case, puti o itim
+a round pad with a centre key on the front
+= bilog na pad na may gitnang key sa harap
+power and volume keys on the side
+= power at volume key sa gilid
+calls itself MP3-01F
+= MP3-01F ang tawag nito sa sarili
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Subukan muna ang Pababa (VOL sa wheel), tapos Kaliwa (nakaraan), tapos Kanan (susunod), tapos VOL+ kung may volume key sa gilid, tapos ang iba.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= Kilala ng rockslop ang player na ito: isa itong {0}, at makikita sa listahan kung handa na ang Rockbox para dito. May hindi gumagana? Sinisimulan ng IULAT ANG BUG ang isang bug report: i-attach dito ang file na ito.

@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = रेस्क्यू कोड मौजूद है: छुआ नहीं गया
 a rescue stub that isn't rockslop's is in place: left alone
 = ऐसा रेस्क्यू कोड मौजूद है जो rockslop का नहीं है: छुआ नहीं गया
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= व्हील का निचला हिस्सा (बगल में वॉल्यूम बटन हैं? VOL+ दबाए रखें)
+NO SD CARD SEEN
+= SD कार्ड नहीं दिखा
+PUSH ONE IN, THEN RESTART THE PLAYER
+= कार्ड डालें, फिर प्लेयर रीस्टार्ट करें
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= फ़र्मवेयर फ़्लैश में है और जाँचा गया; कार्ड पूरी तरह अपडेट नहीं हुआ। प्लेयर को लगा रहने दें, फिर कार्ड सिंक करें
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= microSD कार्ड को प्लेयर के स्लॉट में पूरा अंदर तक धकेलें। पहले से लगा है? फिर भी प्लेयर रीस्टार्ट करें: उसे अनप्लग करें, बंद करके चालू करें, फिर वापस प्लग इन करें। rockslop उसका इंतज़ार करता है।
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= "कार्ड सिंक करें" से आम तौर पर बात बन जाती है। अब भी अटके हैं? "रिपोर्ट कॉपी करें" बग रिपोर्ट के लिए विवरण क्लिपबोर्ड पर रख देता है।
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= प्लेयर को कोई microSD कार्ड नहीं दिख रहा: एक कार्ड पूरा अंदर तक डालें, फिर प्लेयर रीस्टार्ट करें (अनप्लग करें, बंद करके चालू करें, वापस प्लग इन करें)
+Is the power key on the side too, with the volume keys?
+= क्या पावर बटन भी बगल में, वॉल्यूम बटनों के साथ है?
+not on the bottom edge
+= नीचे के किनारे पर नहीं
+plastic case, white or black
+= प्लास्टिक केस, सफ़ेद या काला
+a round pad with a centre key on the front
+= सामने बीच की कुंजी वाला गोल पैड
+power and volume keys on the side
+= बगल में पावर और वॉल्यूम बटन
+calls itself MP3-01F
+= खुद को MP3-01F बताता है
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= पहले नीचे (व्हील पर VOL), फिर बाएँ (पिछला), फिर दाएँ (अगला), फिर VOL+ (अगर बगल में वॉल्यूम बटन हों), फिर बाकी आज़माएँ।
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop इस प्लेयर को जानता है: यह {0} है, और सूची दिखाती है कि Rockbox इसके लिए तैयार है या नहीं। कुछ काम नहीं कर रहा? "बग रिपोर्ट करें" से बग रिपोर्ट शुरू होती है: यह फ़ाइल उसमें जोड़ें।

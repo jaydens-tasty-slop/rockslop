@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = päästekood on paigas: puutumata
 a rescue stub that isn't rockslop's is in place: left alone
 = paigas on päästekood, mis pole rockslopi oma: puutumata
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= ratta alumine osa (helitugevusnupud küljel? hoia VOL+ all)
+NO SD CARD SEEN
+= SD-KAARTI EI LEITUD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= LÜKKA KAART SISSE, SIIS TAASKÄIVITA MÄNGIJA
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware on välkmälus ja kontrollitud; kaarti ei uuendatud lõpuni. Jäta mängija ühendatuks, siis klõpsa SÜNKROONI KAART
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Lükka microSD-kaart lõpuni mängija pessa. Kas kaart on juba sees? Taaskäivita mängija ikkagi: ühenda see lahti, lülita välja ja uuesti sisse, siis ühenda tagasi. rockslop ootab seda.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SÜNKROONI KAART aitab tavaliselt. Ikka ummikus? KOPEERI RAPORT paneb üksikasjad lõikelauale veateate jaoks.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= mängija ei näe microSD-kaarti: lükka kaart lõpuni sisse, siis taaskäivita mängija (ühenda lahti, lülita välja ja sisse, ühenda tagasi)
+Is the power key on the side too, with the volume keys?
+= Kas ka toitenupp on küljel, helitugevusnuppude juures?
+not on the bottom edge
+= mitte alaservas
+plastic case, white or black
+= plastkorpus, valge või must
+a round pad with a centre key on the front
+= ees ümmargune padi keskmise nupuga
+power and volume keys on the side
+= toite- ja helitugevusnupud küljel
+calls itself MP3-01F
+= kutsub end nimega MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Proovi esmalt Alla (VOL rattal), siis Vasak (eelmine), siis Parem (järgmine), siis VOL+, kui küljel on helitugevusnupud, siis teisi.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop tunneb seda mängijat: see on {0} ja nimekirjast näed, kas Rockbox on selle jaoks valmis. Midagi ei tööta? TEATA VEAST alustab veateadet: lisa see fail sellele.

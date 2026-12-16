@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = มีโค้ดกู้ระบบอยู่แล้ว: ไม่แตะต้อง
 a rescue stub that isn't rockslop's is in place: left alone
 = มีโค้ดกู้ระบบที่ไม่ใช่ของ rockslop อยู่: ไม่แตะต้อง
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= ด้านล่างของวีล (ถ้ามีปุ่มเสียงด้านข้าง ให้กด VOL+ ค้าง)
+NO SD CARD SEEN
+= ไม่พบการ์ด SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ใส่การ์ด แล้วรีสตาร์ตเครื่อง
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= เฟิร์มแวร์อยู่ในแฟลชและตรวจแล้ว; การ์ดยังอัปเดตไม่ครบ ปล่อยเครื่องเสียบสายไว้ แล้วกด "ซิงก์การ์ด"
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= ดันการ์ด microSD เข้าไปในช่องของเครื่องให้สุด ใส่อยู่แล้วเหรอ ก็รีสตาร์ตเครื่องอยู่ดี: ถอดสาย ปิดแล้วเปิดเครื่องใหม่ แล้วเสียบสายกลับ rockslop จะรอเครื่อง
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= ปุ่ม "ซิงก์การ์ด" มักช่วยได้ ยังติดอยู่อีกเหรอ ปุ่ม "คัดลอกรายงาน" จะคัดลอกรายละเอียดไปไว้ในคลิปบอร์ดสำหรับแจ้งบั๊ก
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= เครื่องไม่เห็นการ์ด microSD: ดันการ์ดเข้าไปให้สุด แล้วรีสตาร์ตเครื่อง (ถอดสาย ปิดแล้วเปิดเครื่องใหม่ เสียบสายกลับ)
+Is the power key on the side too, with the volume keys?
+= ปุ่มเปิดเครื่องก็อยู่ด้านข้างพร้อมกับปุ่มเสียงด้วยไหม?
+not on the bottom edge
+= ไม่ได้อยู่ที่ขอบล่าง
+plastic case, white or black
+= ตัวเครื่องพลาสติก สีขาวหรือสีดำ
+a round pad with a centre key on the front
+= แผ่นกลมที่มีปุ่มกลางอยู่ด้านหน้า
+power and volume keys on the side
+= ปุ่มเปิดเครื่องและปุ่มเสียงที่ด้านข้าง
+calls itself MP3-01F
+= เรียกตัวเองว่า MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= ลองปุ่มลงก่อน (VOL บนวีล) แล้วปุ่มซ้าย (ก่อนหน้า) แล้วปุ่มขวา (ถัดไป) แล้ว VOL+ ถ้ามีปุ่มเสียงด้านข้าง แล้วปุ่มอื่น ๆ
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop รู้จักเครื่องนี้: คือ {0} และรายการจะบอกว่า Rockbox พร้อมสำหรับเครื่องนี้หรือยัง มีอะไรไม่ทำงานเหรอ ปุ่ม "รายงานบั๊ก" จะเริ่มรายงานบั๊ก: แนบไฟล์นี้ไปด้วย

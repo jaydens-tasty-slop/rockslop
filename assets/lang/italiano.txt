@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = codice di soccorso al suo posto: non toccato
 a rescue stub that isn't rockslop's is in place: left alone
 = c'è un codice di soccorso che non è di rockslop: non toccato
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= parte bassa della rotella (tasti volume sul lato? tieni premuto VOL+)
+NO SD CARD SEEN
+= NESSUNA SCHEDA SD RILEVATA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= INSERISCINE UNA, POI RIAVVIA IL LETTORE
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= il firmware è nella flash e verificato; la scheda non è stata aggiornata del tutto. Lascia il lettore collegato, poi SINCRONIZZA SCHEDA
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Spingi una scheda microSD fino in fondo nello slot del lettore. È già dentro? Riavvia comunque il lettore: scollegalo, spegnilo e riaccendilo, poi ricollegalo. rockslop lo aspetta.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= Di solito SINCRONIZZA SCHEDA risolve. Ancora bloccato? COPIA RAPPORTO mette i dettagli negli appunti per una segnalazione di bug.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= il lettore non vede nessuna scheda microSD: spingine una fino in fondo, poi riavvia il lettore (scollegalo, spegnilo e riaccendilo, ricollegalo)
+Is the power key on the side too, with the volume keys?
+= Anche il tasto di accensione è sul lato, insieme ai tasti volume?
+not on the bottom edge
+= non sul bordo inferiore
+plastic case, white or black
+= scocca di plastica, bianca o nera
+a round pad with a centre key on the front
+= un pad tondo con un tasto centrale sul davanti
+power and volume keys on the side
+= tasti di accensione e volume sul lato
+calls itself MP3-01F
+= si presenta come MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Prova prima Giù (VOL su una rotella), poi Sinistra (precedente), poi Destra (successivo), poi VOL+ se ha i tasti volume sul lato, poi gli altri.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop conosce questo lettore: è un {0}, e la lista mostra se Rockbox è pronto per lui. Qualcosa non funziona? SEGNALA UN BUG avvia una segnalazione di bug: allegaci questo file.

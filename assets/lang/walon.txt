@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = côde di rsauvaedje en plaece: nén toûtchî
 a rescue stub that isn't rockslop's is in place: left alone
 = on côde di rsauvaedje ki n' est nén d' rockslop est en plaece: nén toûtchî
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= dizo del roye (bouts di sonoré so l' costé? tinez VOL+)
+NO SD CARD SEEN
+= NOLE CARTE SD VEYOWE
+PUSH ONE IN, THEN RESTART THE PLAYER
+= METEZ ENE CARTE, PUIS RLANCEZ L' APAREY
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= li firmware est dins l' flash et verifyî; li carte n' a nén stî mettowe a djoû tot a fwait. Leyîz l' aparey branchî, adon SINCRONIZER LI CARTE
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Boutez ene carte microSD disk' å fond dins l' fente di l' aparey. Ele est dedja dvins? Rlancez l' aparey tot l' minme: distchôkîz-l, distindez-l et ralumez-l, pwis rconectez-l. rockslop l' ratind.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINCRONIZER LI CARTE arindje sovint l' afwaire. Todi bloké ? COPYÎ RAPOIRT mete les detays dins l' presse-papî po on rapoirt d' aroke.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= l' aparey ni voet nole carte microSD: boutez-ent ene disk' å fond, pwis rlancez l' aparey (distchôkîz-l, distindez-l et ralumez-l, rconectez-l)
+Is the power key on the side too, with the volume keys?
+= Li bout d' alumaedje est-i ossu so l' costé, avou les bouts di sonoré?
+not on the bottom edge
+= nén so l' bwérd d' dizo
+plastic case, white or black
+= boesse di plastike, blanke ou noere
+a round pad with a centre key on the front
+= on rond avou on bout do mitan so l' dvant
+power and volume keys on the side
+= bouts d' alumaedje et di sonoré so l' costé
+calls itself MP3-01F
+= si lome MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Sayîz d' abord Bas (VOL so ene roye), pwis Gåche (di dvant), pwis Drwat (shuvant), pwis VOL+ s' il a des bouts di sonoré so l' costé, pwis les ôtes.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop cnoxhe cist aparey ci: c' est on {0}, et l' djivêye mostere si Rockbox est presse por lu. Ene sacwè ni va nén? RAPOIRTER ENE AROKE enonde on rapoirt d' aroke: djondoz-lyi ci fitchî.

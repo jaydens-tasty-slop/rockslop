@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = reddingscode aanwezig: niet aangeraakt
 a rescue stub that isn't rockslop's is in place: left alone
 = er staat een reddingscode die niet van rockslop is: niet aangeraakt
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= onderkant van het wiel (volumetoetsen aan de zijkant? houd VOL+ ingedrukt)
+NO SD CARD SEEN
+= GEEN SD-KAART GEVONDEN
+PUSH ONE IN, THEN RESTART THE PLAYER
+= DUW ER EEN IN, HERSTART DAN DE SPELER
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= de firmware staat in flash en is gecontroleerd; de kaart is niet volledig bijgewerkt. Laat de speler aangesloten en klik dan op KAART SYNCHRONISEREN
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Duw een microSD-kaart helemaal in de sleuf van de speler. Zit er al een in? Herstart de speler toch: ontkoppel hem, zet hem uit en weer aan, en sluit hem dan opnieuw aan. rockslop wacht erop.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= KAART SYNCHRONISEREN lost het meestal op. Kom je er nog steeds niet uit? KOPIEER RAPPORT zet de details op het klembord voor een bugrapport.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= de speler ziet geen microSD-kaart: duw er een helemaal in en herstart dan de speler (ontkoppel hem, zet hem uit en weer aan, sluit hem opnieuw aan)
+Is the power key on the side too, with the volume keys?
+= Zit de aan/uit-toets ook aan de zijkant, bij de volumetoetsen?
+not on the bottom edge
+= niet op de onderrand
+plastic case, white or black
+= kunststof behuizing, wit of zwart
+a round pad with a centre key on the front
+= een rond pad met een middentoets op de voorkant
+power and volume keys on the side
+= aan/uit- en volumetoetsen aan de zijkant
+calls itself MP3-01F
+= noemt zichzelf MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Probeer eerst Omlaag (VOL op een wiel), dan Links (vorige), dan Rechts (volgende), dan VOL+ als hij volumetoetsen aan de zijkant heeft, dan de rest.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop kent deze speler: het is een {0}, en de lijst laat zien of Rockbox er klaar voor is. Werkt er iets niet? MELD EEN BUG start een bugrapport: voeg dit bestand eraan toe.

@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = mã cứu hộ đã có sẵn: không động vào
 a rescue stub that isn't rockslop's is in place: left alone
 = có mã cứu hộ không phải của rockslop: không động vào
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= phía dưới bánh xe (có phím âm lượng bên hông? giữ VOL+)
+NO SD CARD SEEN
+= KHÔNG THẤY THẺ SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= CẮM MỘT THẺ VÀO, RỒI KHỞI ĐỘNG LẠI MÁY
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware đã nằm trong flash và được kiểm tra; thẻ chưa được cập nhật hết. Cứ để máy cắm cáp, rồi bấm ĐỒNG BỘ THẺ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Đẩy thẻ microSD vào hết khe của máy. Thẻ đã ở trong rồi? Vẫn cứ khởi động lại máy: rút cáp, tắt rồi bật máy, rồi cắm lại. rockslop sẽ chờ máy.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= ĐỒNG BỘ THẺ thường giải quyết được. Vẫn kẹt? CHÉP BÁO CÁO sẽ chép chi tiết vào bộ nhớ tạm để báo lỗi.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= máy không thấy thẻ microSD: đẩy một thẻ vào hết, rồi khởi động lại máy (rút cáp, tắt rồi bật máy, cắm lại)
+Is the power key on the side too, with the volume keys?
+= Phím nguồn có nằm bên hông cùng với phím âm lượng không?
+not on the bottom edge
+= không ở cạnh dưới
+plastic case, white or black
+= vỏ nhựa, trắng hoặc đen
+a round pad with a centre key on the front
+= vòng tròn có phím giữa ở mặt trước
+power and volume keys on the side
+= phím nguồn và âm lượng ở bên hông
+calls itself MP3-01F
+= tự xưng là MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Thử Xuống trước (VOL trên bánh xe), rồi Trái (bài trước), rồi Phải (bài sau), rồi VOL+ nếu máy có phím âm lượng bên hông, rồi các phím khác.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop biết máy này: là một {0}, và danh sách cho biết Rockbox đã sẵn sàng cho nó chưa. Có gì không chạy? BÁO LỖI sẽ tạo một báo cáo lỗi: hãy đính kèm tệp này vào đó.

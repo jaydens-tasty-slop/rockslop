@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = záchranný kód je na místě: beze změny
 a rescue stub that isn't rockslop's is in place: left alone
 = na místě je záchranný kód, který není od rockslopu: beze změny
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= dole na kolečku (tlačítka hlasitosti na boku? drž VOL+)
+NO SD CARD SEEN
+= SD KARTA NENALEZENA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ZASUŇ KARTU, PAK RESTARTUJ PŘEHRÁVAČ
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware je ve flash paměti a zkontrolován; karta nebyla plně aktualizována. Nech přehrávač připojený, pak SYNCHRONIZOVAT KARTU
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Zasuň kartu microSD až na doraz do slotu přehrávače. Už tam je? Přesto přehrávač restartuj: odpoj ho, vypni a zapni, pak ho znovu připoj. rockslop na něj počká.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SYNCHRONIZOVAT KARTU to obvykle vyřeší. Pořád se nedaří? KOPÍROVAT HLÁŠENÍ dá podrobnosti do schránky pro hlášení chyby.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= přehrávač nevidí kartu microSD: zasuň kartu až na doraz, pak přehrávač restartuj (odpoj ho, vypni a zapni, znovu ho připoj)
+Is the power key on the side too, with the volume keys?
+= Je tlačítko napájení také na boku, u tlačítek hlasitosti?
+not on the bottom edge
+= ne na spodní hraně
+plastic case, white or black
+= plastové tělo, bílé nebo černé
+a round pad with a centre key on the front
+= kulatý pad s prostředním tlačítkem vpředu
+power and volume keys on the side
+= tlačítka napájení a hlasitosti na boku
+calls itself MP3-01F
+= říká si MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Zkus nejdřív Dolů (VOL na kolečku), pak Vlevo (předchozí), pak Vpravo (další), pak VOL+, pokud má na boku tlačítka hlasitosti, pak ostatní.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop tento přehrávač zná: je to {0} a seznam ukazuje, jestli je pro něj Rockbox připravený. Něco nefunguje? NAHLÁSIT CHYBU založí hlášení chyby: přilož k němu tento soubor.

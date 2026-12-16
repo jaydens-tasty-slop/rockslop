@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = code de secours en place : laissé tel quel
 a rescue stub that isn't rockslop's is in place: left alone
 = un code de secours qui n'est pas celui de rockslop est en place : laissé tel quel
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= bas de la molette (touches de volume sur le côté ? maintenir VOL+)
+NO SD CARD SEEN
+= AUCUNE CARTE SD DÉTECTÉE
+PUSH ONE IN, THEN RESTART THE PLAYER
+= INSÉRER UNE CARTE, PUIS REDÉMARRER LE LECTEUR
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= le firmware est dans la flash et vérifié ; la carte n'a pas été entièrement mise à jour. Laissez le lecteur branché, puis SYNCHRONISER CARTE
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Enfoncez une carte microSD à fond dans la fente du lecteur. Elle y est déjà ? Redémarrez quand même le lecteur : débranchez-le, éteignez-le et rallumez-le, puis rebranchez-le. rockslop l'attend.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SYNCHRONISER CARTE règle généralement le problème. Toujours bloqué ? COPIER RAPPORT met les détails dans le presse-papiers pour un rapport de bug.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= le lecteur ne voit aucune carte microSD : enfoncez-en une à fond, puis redémarrez le lecteur (débranchez-le, éteignez-le et rallumez-le, rebranchez-le)
+Is the power key on the side too, with the volume keys?
+= La touche marche est-elle aussi sur le côté, avec les touches de volume ?
+not on the bottom edge
+= pas sur la tranche du bas
+plastic case, white or black
+= boîtier plastique, blanc ou noir
+a round pad with a centre key on the front
+= un pavé rond avec une touche centrale en façade
+power and volume keys on the side
+= touches marche et volume sur le côté
+calls itself MP3-01F
+= se présente comme MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Essayez d'abord Bas (VOL sur une molette), puis Gauche (précédent), puis Droite (suivant), puis VOL+ s'il a des touches de volume sur le côté, puis les autres.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop connaît ce lecteur : c'est un {0}, et la liste indique si Rockbox est prêt pour lui. Quelque chose ne fonctionne pas ? SIGNALER UN BUG ouvre un rapport de bug : joignez-y ce fichier.

@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = رمز الإنقاذ موجود: لم يُمس
 a rescue stub that isn't rockslop's is in place: left alone
 = رمز إنقاذ ليس من rockslop موجود: لم يُمس
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= أسفل العجلة (مفاتيح صوت على الجانب؟ اضغط VOL+ مطولًا)
+NO SD CARD SEEN
+= لم تظهر بطاقة SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= أدخل بطاقة، ثم أعد تشغيل المشغل
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= البرنامج في ذاكرة الفلاش وتم التحقق منه؛ لم تُحدَّث البطاقة بالكامل. اترك المشغل موصولًا، ثم اضغط «زامن البطاقة»
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= ادفع بطاقة microSD إلى آخرها في فتحة المشغل. هل هي في مكانها أصلًا؟ أعد تشغيل المشغل على أي حال: افصله، وأطفئه ثم شغّله، ثم أعد توصيله. سينتظره rockslop.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= زر «زامن البطاقة» يحل المشكلة عادةً. ما زلت عالقًا؟ زر «انسخ التقرير» يضع التفاصيل في الحافظة لتقرير الخطأ.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= لا يرى المشغل أي بطاقة microSD: ادفع واحدة إلى آخرها، ثم أعد تشغيل المشغل (افصله، وأطفئه ثم شغّله، وأعد توصيله)
+Is the power key on the side too, with the volume keys?
+= هل مفتاح التشغيل على الجانب أيضًا، مع مفاتيح الصوت؟
+not on the bottom edge
+= ليس على الحافة السفلية
+plastic case, white or black
+= هيكل بلاستيكي، أبيض أو أسود
+a round pad with a centre key on the front
+= لوحة مستديرة بمفتاح أوسط في الواجهة
+power and volume keys on the side
+= مفتاح التشغيل ومفاتيح الصوت على الجانب
+calls itself MP3-01F
+= يسمّي نفسه MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= جرّب أسفل أولًا (VOL في العجلة)، ثم يسار (السابق)، ثم يمين (التالي)، ثم VOL+ إن كانت له مفاتيح صوت على الجانب، ثم البقية.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= يعرف rockslop هذا المشغل: إنه {0}، والقائمة تبيّن إن كان Rockbox جاهزًا له. هل هناك ما لا يعمل؟ زر «أبلغ عن خطأ» يبدأ تقرير خطأ: أرفق به هذا الملف.

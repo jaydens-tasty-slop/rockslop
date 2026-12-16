@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = codi de rescat al seu lloc: no s'ha tocat
 a rescue stub that isn't rockslop's is in place: left alone
 = hi ha un codi de rescat que no és de rockslop: no s'ha tocat
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= part baixa de la roda (tecles de volum al lateral? mantén VOL+)
+NO SD CARD SEEN
+= NO ES DETECTA CAP TARGETA SD
+PUSH ONE IN, THEN RESTART THE PLAYER
+= INSEREIX-NE UNA I REINICIA EL REPRODUCTOR
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= el firmware és a la flash i comprovat; la targeta no s'ha actualitzat del tot. Deixa el reproductor connectat i després SINCRONITZA TARGETA
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Introdueix una targeta microSD fins al fons de la ranura del reproductor. Ja hi és? Reinicia el reproductor igualment: desconnecta'l, apaga'l i torna'l a engegar, i després torna'l a connectar. rockslop l'espera.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINCRONITZA TARGETA sol arreglar-ho. Encara no va? COPIA INFORME posa els detalls al porta-retalls per a un informe d'error.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= el reproductor no veu cap targeta microSD: introdueix-ne una fins al fons i després reinicia el reproductor (desconnecta'l, apaga'l i torna'l a engegar, torna'l a connectar)
+Is the power key on the side too, with the volume keys?
+= La tecla d'engegada també és al lateral, amb les tecles de volum?
+not on the bottom edge
+= no a la vora inferior
+plastic case, white or black
+= carcassa de plàstic, blanca o negra
+a round pad with a centre key on the front
+= un pad rodó amb una tecla central al davant
+power and volume keys on the side
+= tecles d'engegada i de volum al lateral
+calls itself MP3-01F
+= s'identifica com a MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Prova primer Avall (VOL en una roda), després Esquerra (anterior), després Dreta (següent), després VOL+ si té tecles de volum al lateral, després les altres.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop coneix aquest reproductor: és un {0}, i la llista mostra si Rockbox hi està preparat. Alguna cosa no va? INFORMA D'UN ERROR obre un informe d'error: adjunta-hi aquest fitxer.

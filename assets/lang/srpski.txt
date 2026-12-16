@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = код за спасавање је на месту: нетакнут
 a rescue stub that isn't rockslop's is in place: left alone
 = на месту је код за спасавање који није од rockslop-а: нетакнут
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= доле на точкићу (тастери за јачину са стране? држи VOL+)
+NO SD CARD SEEN
+= SD КАРТИЦА СЕ НЕ ВИДИ
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ГУРНИ КАРТИЦУ, ПА ПОНОВО ПОКРЕНИ ПЛЕЈЕР
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= фирмвер је у флешу и проверен; картица није потпуно ажурирана. Остави плејер прикључен, па СИНХРОНИЗУЈ КАРТИЦУ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Гурни microSD картицу до краја у отвор плејера. Већ је унутра? Ипак поново покрени плејер: ископчај га, искључи и укључи, а затим га поново прикључи. rockslop ће га сачекати.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= СИНХРОНИЗУЈ КАРТИЦУ обично среди ствар. И даље не иде? КОПИРАЈ ИЗВЕШТАЈ ставља детаље у клипборд за пријаву грешке.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= плејер не види microSD картицу: гурни је до краја, па поново покрени плејер (ископчај га, искључи и укључи, поново га прикључи)
+Is the power key on the side too, with the volume keys?
+= Да ли је и тастер за напајање са стране, уз тастере за јачину звука?
+not on the bottom edge
+= није на доњој ивици
+plastic case, white or black
+= пластично кућиште, бело или црно
+a round pad with a centre key on the front
+= округли пад са средишњим тастером спреда
+power and volume keys on the side
+= тастери за напајање и јачину звука са стране
+calls itself MP3-01F
+= представља се као MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Прво пробај Доле (VOL на точкићу), па Лево (претходни), па Десно (следећи), па VOL+ ако има тастере за јачину са стране, па остале.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop познаје овај плејер: то је {0}, а на списку пише да ли је Rockbox спреман за њега. Нешто не ради? ПРИЈАВИ ГРЕШКУ започиње пријаву грешке: приложи јој овај фајл.

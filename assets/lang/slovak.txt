@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = záchranný kód je na mieste: bez zmeny
 a rescue stub that isn't rockslop's is in place: left alone
 = na mieste je záchranný kód, ktorý nie je od rockslopu: bez zmeny
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= spodok kolieska (tlačidlá hlasitosti na boku? podrž VOL+)
+NO SD CARD SEEN
+= SD KARTA NENÁJDENÁ
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ZASUŇ KARTU, POTOM REŠTARTUJ PREHRÁVAČ
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware je vo flash pamäti a skontrolovaný; karta nebola úplne aktualizovaná. Nechaj prehrávač pripojený, potom SYNCHRONIZOVAŤ KARTU
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Zasuň kartu microSD úplne do slotu prehrávača. Už tam je? Aj tak prehrávač reštartuj: odpoj ho, vypni a zapni, potom ho znova pripoj. rockslop naň počká.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SYNCHRONIZOVAŤ KARTU to zvyčajne vyrieši. Stále to nejde? KOPÍROVAŤ HLÁSENIE vloží podrobnosti do schránky na nahlásenie chyby.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= prehrávač nevidí kartu microSD: zasuň kartu úplne dnu, potom prehrávač reštartuj (odpoj ho, vypni a zapni, znova ho pripoj)
+Is the power key on the side too, with the volume keys?
+= Je tlačidlo napájania tiež na boku, pri tlačidlách hlasitosti?
+not on the bottom edge
+= nie na dolnom okraji
+plastic case, white or black
+= plastové puzdro, biele alebo čierne
+a round pad with a centre key on the front
+= okrúhly ovládač so stredným tlačidlom spredu
+power and volume keys on the side
+= tlačidlá napájania a hlasitosti na boku
+calls itself MP3-01F
+= hlási sa ako MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Skús najprv Dole (VOL na koliesku), potom Vľavo (predchádzajúci), potom Vpravo (ďalší), potom VOL+, ak má na boku tlačidlá hlasitosti, potom ostatné.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop tento prehrávač pozná: je to {0} a zoznam ukazuje, či je preň Rockbox pripravený. Niečo nefunguje? NAHLÁSIŤ CHYBU začne hlásenie chyby: prilož k nemu tento súbor.

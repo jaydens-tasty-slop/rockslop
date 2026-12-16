@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = savkodo jam en loko: netuŝita
 a rescue stub that isn't rockslop's is in place: left alone
 = estas savkodo, kiu ne estas de rockslop: netuŝita
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= malsupro de la rado (laŭtecaj klavoj sur la flanko? tenu VOL+)
+NO SD CARD SEEN
+= NENIU SD-KARTO VIDEBLA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ENMETU UNU, POSTE RESTARTIGU LA LUDILON
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= la programaro estas en la fulmmemoro kaj kontrolita; la karto ne estis plene ĝisdatigita. Lasu la ludilon konektita, poste premu SINKRONIGI LA KARTON
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Puŝu microSD-karton ĝisfunde en la fendon de la ludilo. Ĉu ĝi jam enestas? Restartigu la ludilon tamen: malkonektu ĝin, malŝaltu kaj reŝaltu ĝin, poste rekonektu ĝin. rockslop atendas ĝin.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINKRONIGI LA KARTON kutime solvas tion. Ĉu ankoraŭ blokita? KOPII RAPORTON metas la detalojn en la tondujon por erarraporto.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= la ludilo vidas neniun microSD-karton: puŝu unu ĝisfunde, poste restartigu la ludilon (malkonektu ĝin, malŝaltu kaj reŝaltu ĝin, rekonektu ĝin)
+Is the power key on the side too, with the volume keys?
+= Ĉu ankaŭ la ŝaltoklavo estas sur la flanko, kun la laŭtecaj klavoj?
+not on the bottom edge
+= ne sur la malsupra rando
+plastic case, white or black
+= plasta skatolo, blanka aŭ nigra
+a round pad with a centre key on the front
+= ronda plato kun meza klavo antaŭe
+power and volume keys on the side
+= ŝaltoklavo kaj laŭtecaj klavoj sur la flanko
+calls itself MP3-01F
+= nomas sin MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Provu unue Suben (VOL sur rado), poste Maldekstren (antaŭa), poste Dekstren (sekva), poste VOL+ se ĝi havas laŭtecajn klavojn sur la flanko, poste la aliajn.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop konas ĉi tiun ludilon: ĝi estas {0}, kaj la listo montras ĉu Rockbox estas preta por ĝi. Ĉu io ne funkcias? RAPORTI ERARON komencas erarraporton: aldonu ĉi tiun dosieron al ĝi.

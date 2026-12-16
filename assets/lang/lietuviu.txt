@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = gelbėjimo kodas vietoje: nepaliestas
 a rescue stub that isn't rockslop's is in place: left alone
 = vietoje yra ne rockslop gelbėjimo kodas: nepaliestas
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= ratuko apačia (šone garsumo klavišai? laikyk VOL+)
+NO SD CARD SEEN
+= SD KORTELĖ NEMATOMA
+PUSH ONE IN, THEN RESTART THE PLAYER
+= ĮDĖK KORTELĘ, TADA PALEISK GROTUVĄ IŠ NAUJO
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= firmware yra flash atmintyje ir patikrinta; kortelė atnaujinta ne iki galo. Palik grotuvą prijungtą, tada SINCHRONIZUOTI KORTELĘ
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Įstumk microSD kortelę iki galo į grotuvo lizdą. Jau įdėta? Vis tiek paleisk grotuvą iš naujo: atjunk jį, išjunk ir įjunk, tada vėl prijunk. rockslop jo palauks.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= SINCHRONIZUOTI KORTELĘ dažniausiai padeda. Vis dar nesiseka? KOPIJUOTI ATASKAITĄ nukopijuoja detales į iškarpinę klaidos pranešimui.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= grotuvas nemato microSD kortelės: įstumk kortelę iki galo, tada paleisk grotuvą iš naujo (atjunk jį, išjunk ir įjunk, vėl prijunk)
+Is the power key on the side too, with the volume keys?
+= Ar maitinimo klavišas irgi šone, kartu su garsumo klavišais?
+not on the bottom edge
+= ne apatiniame krašte
+plastic case, white or black
+= plastikinis korpusas, baltas arba juodas
+a round pad with a centre key on the front
+= apvalus kilimėlis su centriniu klavišu priekyje
+power and volume keys on the side
+= maitinimo ir garsumo klavišai šone
+calls itself MP3-01F
+= vadina save MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Pirma bandyk Žemyn (VOL ant ratuko), tada Kairė (ankstesnis), tada Dešinė (kitas), tada VOL+, jei šone yra garsumo klavišai, tada likusius.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop pažįsta šį grotuvą: tai {0}, o sąraše matyti, ar Rockbox jam paruoštas. Kažkas neveikia? PRANEŠTI APIE KLAIDĄ pradeda pranešimą apie klaidą: pridėk prie jo šį failą.

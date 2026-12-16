@@ -1198,3 +1198,34 @@ rescue stub in place: left alone
 = Rettungscode vorhanden: unangetastet
 a rescue stub that isn't rockslop's is in place: left alone
 = ein Rettungscode, der nicht von rockslop stammt, ist vorhanden: unangetastet
+# the card step, the YP3-V, triage's known-model note
+bottom of the wheel (volume keys on the side? hold VOL+)
+= unten am Rad (seitliche Lautstärketasten? VOL+ halten)
+NO SD CARD SEEN
+= KEINE SD-KARTE ERKANNT
+PUSH ONE IN, THEN RESTART THE PLAYER
+= KARTE EINSCHIEBEN, DANN PLAYER NEU STARTEN
+the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+= die Firmware liegt im Flash und ist geprüft; die Karte wurde nicht vollständig aktualisiert. Den Player angesteckt lassen, dann auf KARTE SYNCHRONISIEREN klicken
+Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
+= Schieben Sie eine microSD-Karte ganz in den Kartenschlitz des Players. Steckt schon eine drin? Starten Sie den Player trotzdem neu: abstecken, aus- und wieder einschalten, dann wieder anstecken. rockslop wartet auf ihn.
+SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
+= KARTE SYNCHRONISIEREN hilft meistens. Hängen Sie immer noch fest? BERICHT KOPIEREN legt die Details für einen Fehlerbericht in die Zwischenablage.
+the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+= der Player sieht keine microSD-Karte: eine ganz einschieben, dann den Player neu starten (abstecken, aus- und wieder einschalten, wieder anstecken)
+Is the power key on the side too, with the volume keys?
+= Sitzt die Power-Taste auch an der Seite, bei den Lautstärketasten?
+not on the bottom edge
+= nicht an der unteren Kante
+plastic case, white or black
+= Kunststoffgehäuse, weiß oder schwarz
+a round pad with a centre key on the front
+= ein rundes Pad mit Mitteltaste vorne
+power and volume keys on the side
+= Power- und Lautstärketasten an der Seite
+calls itself MP3-01F
+= nennt sich MP3-01F
+Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
+= Probiere zuerst Runter (VOL am Rad), dann Links (zurück), dann Rechts (vor), dann VOL+, falls er seitliche Lautstärketasten hat, dann die übrigen.
+rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
+= rockslop kennt diesen Player: Es ist ein {0}, und die Liste zeigt, ob Rockbox für ihn bereit ist. Funktioniert etwas nicht? FEHLER MELDEN startet einen Fehlerbericht: Hänge diese Datei daran an.
