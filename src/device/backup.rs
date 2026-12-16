@@ -229,6 +229,10 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // #4, #11; the same board (new-targets/YP3-S.md, 2026-12-10)
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "11fe0efc6ad6c546f3e988fd9aff10c238176ad190e7cffb7c77b98692015751")]),
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
+    // a YP3-A board (its key levels, Right for download mode, no device
+    // record) in the black YP3-S's case, stock yp3_2.0.0 2604221652: FIRM
+    // length 0x1b1a00, TONE at 0x1c0000 (rockbox#24's triage kit)
+    (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "bbcf0cf97d87ac887815dfe574896ac6f2ff5731676bd13cb7d0ee9d61a4140d")]),
     (Board::Yp3T28m, &[SL6801_BOOT, (0xD000, 0xD01C, "17e88783fc0261f5bff665adc5dd5d466b1fe14939247d851fcb08e8f5e1b110")]),
     // the YP3-V's boot loader is the others' but for its header word 0x1c
     // (0x500, not 0x400) and that header's CRC16 (yp3-a, clean-room facts;
