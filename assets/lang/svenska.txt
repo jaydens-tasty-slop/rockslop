@@ -391,6 +391,8 @@ firmware is up
 = {0} image(s), {1} KiB, sha256 verifierad
 {0} sectors rewritten
 = {0} sektorer omskrivna
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= inget kom tillbaka inom 45 s: om spelarens skärm förblir mörk, slå på den
 total {0} s
 = totalt {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} spelare med Rockbox är anslutna och inget visar vilket kort som hör till den här: koppla ur de andra, och SYNKRONISERA KORTET
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = spelarens strömkrets tog inte emot startinställningen (PMU{0} läser 0x{1}, inte 0x{2}): stäng av och starta den för att starta
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= spelaren kom inte tillbaka inom 45 s: Rockbox startade kanske inte och stängde då av spelaren. Slå på den: om Rockbox startar, klicka på SYNKRONISERA KORTET (med dess USB inställt på Masslagring, inte endast laddning). Om den stänger av sig själv igen, håll dess nedladdningsknapp medan du ansluter USB (TS17 DOWN eller POWER, TS28 VOL+), installera sedan igen eller klicka på TILLBAKA TILL ORIGINAL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= spelaren kom inte tillbaka inom 45 s: Rockbox startade kanske inte och stängde då av spelaren. Slå på den: om Rockbox startar, klicka på SYNKRONISERA KORTET (med dess USB inställt på Masslagring, inte endast laddning). Om den stänger av sig själv igen, håll dess nedladdningsknapp medan du ansluter USB (YP3 DOWN, YP3-S LEFT, YP3-A RIGHT, YP3-V VOL+), installera sedan igen eller klicka på TILLBAKA TILL ORIGINAL
 this player is the {0}, not the {1} picked: installing for the {2}
 = den här spelaren är {0}, inte den valda {1}: installerar för {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

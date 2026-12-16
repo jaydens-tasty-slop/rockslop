@@ -391,6 +391,8 @@ firmware is up
 = {0} imagine/imagini, {1} KiB, sha256 verificat
 {0} sectors rewritten
 = {0} sectoare rescrise
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nimic nu a revenit în 45 s: dacă ecranul aparatului rămâne negru, pornește-l
 total {0} s
 = total {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Sunt conectate {0} playere cu Rockbox și nimic nu arată ce card e al acestuia: deconectează-le pe celelalte, apoi SINCRONIZEAZĂ CARDUL
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = cipul de alimentare al playerului nu a luat setarea de pornire (PMU{0} citește 0x{1}, nu 0x{2}): oprește-l și pornește-l ca să pornească
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= aparatul nu a revenit în 45 s: poate că Rockbox nu a pornit și a oprit aparatul. Pornește-l: dacă Rockbox pornește, SINCRONIZEAZĂ CARDUL (cu Mod USB setat pe Stocare în masă în loc de doar încărcare). Dacă se oprește singur din nou, ține tasta de download la conectarea USB (TS17 Down sau POWER, TS28 VOL+), apoi instalează din nou sau ÎNAPOI LA ORIGINAL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= aparatul nu a revenit în 45 s: poate că Rockbox nu a pornit și a oprit aparatul. Pornește-l: dacă Rockbox pornește, SINCRONIZEAZĂ CARDUL (cu Mod USB setat pe Stocare în masă în loc de doar încărcare). Dacă se oprește singur din nou, ține tasta de download la conectarea USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), apoi instalează din nou sau ÎNAPOI LA ORIGINAL
 this player is the {0}, not the {1} picked: installing for the {2}
 = acest player este {0}, nu {1} ales: se instalează pentru {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

@@ -391,6 +391,8 @@ firmware is up
 = {0} image(r), {1} KiB, sha256 bekreftet
 {0} sectors rewritten
 = {0} sektorer skrevet på nytt
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ingenting kom tilbake innen 45 s: hvis skjermen på spilleren forblir mørk, slå den på
 total {0} s
 = totalt {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} spillere med Rockbox er koblet til og ingenting viser hvilket kort som hører til denne: koble fra de andre, og SYNKRONISER KORTET
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = strømbrikken i spilleren tok ikke imot oppstartsinnstillingen (PMU{0} leser 0x{1}, ikke 0x{2}): slå den av og på for å starte den
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= spilleren kom ikke tilbake innen 45 s: Rockbox startet kanskje ikke, og slo av spilleren. Slå den på: hvis Rockbox starter, klikk SYNKRONISER KORTET (med USB-modus satt til Masselagring i stedet for kun lading). Hvis den slår seg av igjen, hold inne nedlastingstasten mens du kobler til USB (TS17 DOWN eller POWER, TS28 VOL+), og installer så på nytt, eller klikk TILBAKE TIL ORIGINAL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= spilleren kom ikke tilbake innen 45 s: Rockbox startet kanskje ikke, og slo av spilleren. Slå den på: hvis Rockbox starter, klikk SYNKRONISER KORTET (med USB-modus satt til Masselagring i stedet for kun lading). Hvis den slår seg av igjen, hold inne nedlastingstasten mens du kobler til USB (YP3 DOWN, YP3-S LEFT, YP3-A RIGHT, YP3-V VOL+), og installer så på nytt, eller klikk TILBAKE TIL ORIGINAL
 this player is the {0}, not the {1} picked: installing for the {2}
 = denne spilleren er {0}, ikke den valgte {1}: installerer for {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

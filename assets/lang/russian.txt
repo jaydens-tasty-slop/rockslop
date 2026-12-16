@@ -391,6 +391,8 @@ firmware is up
 = образов: {0}, {1} KiB, sha256 сверен
 {0} sectors rewritten
 = секторов перезаписано: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= за 45 s ничего не появилось: если экран плеера остаётся тёмным, включи его
 total {0} s
 = всего {0} с
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Подключено {0} плееров с Rockbox, и непонятно, какая карта принадлежит этому: отключи остальные, затем СИНХРОНИЗИРОВАТЬ КАРТУ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = чип питания плеера не принял настройку запуска (PMU{0} читает 0x{1}, а не 0x{2}): выключи и включи его, чтобы запустить
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= плеер не появился снова за 45 s: возможно, Rockbox не запустился и выключил плеер. Включи его: если Rockbox запустится, нажми СИНХРОНИЗИРОВАТЬ КАРТУ (в Режим USB должен быть выбран пункт Устройство хранения информации, а не режим только зарядки). Если он снова сам выключится, держи кнопку загрузки плеера при подключении USB (TS17 Вниз или ПИТАНИЕ, TS28 VOL+), затем установи заново или нажми ВЕРНУТЬ ШТАТНУЮ
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= плеер не появился снова за 45 s: возможно, Rockbox не запустился и выключил плеер. Включи его: если Rockbox запустится, нажми СИНХРОНИЗИРОВАТЬ КАРТУ (в Режим USB должен быть выбран пункт Устройство хранения информации, а не режим только зарядки). Если он снова сам выключится, держи кнопку загрузки плеера при подключении USB (YP3 Вниз, YP3-S Влево, YP3-A Вправо, YP3-V VOL+), затем установи заново или нажми ВЕРНУТЬ ШТАТНУЮ
 this player is the {0}, not the {1} picked: installing for the {2}
 = этот плеер — {0}, а не выбранный {1}: установка для {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

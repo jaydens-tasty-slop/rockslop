@@ -391,6 +391,8 @@ firmware is up
 = mga image: {0}, {1} KiB, na-verify ang sha256
 {0} sectors rewritten
 = mga sektor na muling isinulat: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= walang bumalik sa loob ng 45 s: kung mananatiling madilim ang screen ng player, buksan ito
 total {0} s
 = kabuuang {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} player na may Rockbox ang naka-plug in at walang nagsasabi kung aling card ang sa player na ito: tanggalin ang iba, saka I-SYNC ANG CARD
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = hindi tinanggap ng power chip ng player ang start-up setting (PMU{0} ay 0x{1}, hindi 0x{2}): patayin at buksan ulit ito para mag-start
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= hindi bumalik ang player sa loob ng 45 s: maaaring hindi nagsimula ang Rockbox, at pinatay nito ang player. Buksan ito: kung magsimula ang Rockbox, I-SYNC ANG CARD (na naka-set ang USB nito sa Mass Storage, hindi charge lang). Kung kusa itong mamatay ulit, hawakan ang download key nito habang ikinokonekta ang USB (TS17 Down o POWER, TS28 VOL+), saka mag-install muli, o BUMALIK SA STOCK
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= hindi bumalik ang player sa loob ng 45 s: maaaring hindi nagsimula ang Rockbox, at pinatay nito ang player. Buksan ito: kung magsimula ang Rockbox, I-SYNC ANG CARD (na naka-set ang USB nito sa Mass Storage, hindi charge lang). Kung kusa itong mamatay ulit, hawakan ang download key nito habang ikinokonekta ang USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), saka mag-install muli, o BUMALIK SA STOCK
 this player is the {0}, not the {1} picked: installing for the {2}
 = ang player na ito ay ang {0}, hindi ang napiling {1}: ini-install para sa {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

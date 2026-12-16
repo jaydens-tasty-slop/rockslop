@@ -391,6 +391,8 @@ firmware is up
 = {0} 个镜像，{1} KiB，sha256 已验证
 {0} sectors rewritten
 = 已重写 {0} 个扇区
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s 内没有设备重新出现：如果播放器屏幕一直不亮，请开机
 total {0} s
 = 共 {0} 秒
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = 已连接 {0} 台运行 Rockbox 的播放器，无法判断哪张存储卡属于这台：请拔下其他播放器，然后同步存储卡
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = 播放器的电源芯片未接受启动设置（PMU{0} 读数为 0x{1}，而非 0x{2}）：关机再开机以启动
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= 播放器未在 45 s 内重新出现：Rockbox 可能未能启动，并已将播放器关机。请开机：如果 Rockbox 启动了，请点“同步存储卡”（其 USB 需设为 大容量存储，而不是 仅充电）。如果它再次自行关机，请在插入 USB 时按住其下载键（TS17 下键 或 电源键，TS28 VOL+），然后重新安装，或点“恢复原厂”
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= 播放器未在 45 s 内重新出现：Rockbox 可能未能启动，并已将播放器关机。请开机：如果 Rockbox 启动了，请点“同步存储卡”（其 USB 需设为 大容量存储，而不是 仅充电）。如果它再次自行关机，请在插入 USB 时按住其下载键（YP3 下键，YP3-S 左键，YP3-A 右键，YP3-V VOL+），然后重新安装，或点“恢复原厂”
 this player is the {0}, not the {1} picked: installing for the {2}
 = 这台播放器是 {0}，而非所选的 {1}：按 {2} 安装
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

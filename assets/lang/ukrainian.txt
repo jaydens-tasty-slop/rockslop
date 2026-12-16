@@ -391,6 +391,8 @@ firmware is up
 = образів: {0}, {1} KiB, sha256 звірено
 {0} sectors rewritten
 = секторів перезаписано: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= за 45 s нічого не повернулося: якщо екран плеєра лишається темним, увімкни його
 total {0} s
 = усього {0} с
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Підключено {0} плеєрів з Rockbox, і незрозуміло, яка картка належить цьому: відключи інші, потім СИНХРОНІЗУВАТИ КАРТУ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = чип живлення плеєра не прийняв налаштування запуску (PMU{0} читає 0x{1}, а не 0x{2}): вимкни й увімкни його, щоб запустити
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= плеєр не повернувся за 45 s: можливо, Rockbox не запустився й вимкнув плеєр. Увімкни його: якщо Rockbox запуститься, натисни СИНХРОНІЗУВАТИ КАРТУ (з USB у режимі Накопичувач, а не лише заряджання). Якщо він знову сам вимкнеться, тримай його кнопку режиму завантаження під час підключення USB (TS17 Вниз або ЖИВЛЕННЯ, TS28 VOL+), потім установи знову або натисни ПОВЕРНУТИ ШТАТНУ
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= плеєр не повернувся за 45 s: можливо, Rockbox не запустився й вимкнув плеєр. Увімкни його: якщо Rockbox запуститься, натисни СИНХРОНІЗУВАТИ КАРТУ (з USB у режимі Накопичувач, а не лише заряджання). Якщо він знову сам вимкнеться, тримай його кнопку режиму завантаження під час підключення USB (YP3 Вниз, YP3-S Вліво, YP3-A Вправо, YP3-V VOL+), потім установи знову або натисни ПОВЕРНУТИ ШТАТНУ
 this player is the {0}, not the {1} picked: installing for the {2}
 = цей плеєр — {0}, а не обраний {1}: встановлення для {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

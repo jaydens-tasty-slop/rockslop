@@ -391,6 +391,8 @@ firmware is up
 = {0} imådje(s), {1} KiB, sha256 verifié
 {0} sectors rewritten
 = {0} sectôrs rescrits
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= rén n' est rivnou dins les 45 s: si l' waitroûle di l' aparey dimeure noere, alumez-l
 total {0} s
 = total {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} aparès avou Rockbox sont branchîs et rin ni mostere cwate carte est di cist-ci: distchôkîz les ôtes, adon SINCRONIZER LI CARTE
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = li puce d' alimintåcion di l' aparey n' a nén priyis l' apontiaedje di dispårt (PMU{0} lét 0x{1}, nén 0x{2}): distindez-l, adon alumez-l po l' dispårti
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= l' aparey n' est nén rivnou dins les 45 s: Rockbox n' a motoit nén enondé, et a distindou l' aparey. Alumez-l: si Rockbox enonde, SINCRONIZER LI CARTE (avou s' USB metou so Mass Storage, nén po tchedjî seulmint). S' i s' distind co tot seu, tinez s' boton di tcherdjaedje tot conectant l' USB (TS17 Down ou POWER, TS28 VOL+), adon rinstalez, ou RIVENU A L' ORIDJINE
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= l' aparey n' est nén rivnou dins les 45 s: Rockbox n' a motoit nén enondé, et a distindou l' aparey. Alumez-l: si Rockbox enonde, SINCRONIZER LI CARTE (avou s' USB metou so Mass Storage, nén po tchedjî seulmint). S' i s' distind co tot seu, tinez s' boton di tcherdjaedje tot conectant l' USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), adon rinstalez, ou RIVENU A L' ORIDJINE
 this player is the {0}, not the {1} picked: installing for the {2}
 = cist aparey est li {0}, nén l' {1} tchoezi: astalaedje po l' {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

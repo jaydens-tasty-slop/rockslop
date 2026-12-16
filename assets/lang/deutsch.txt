@@ -391,6 +391,8 @@ firmware is up
 = {0} Image(s), {1} KiB, sha256 geprüft
 {0} sectors rewritten
 = {0} Sektoren neu geschrieben
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= innerhalb von 45 s kam nichts zurück: bleibt der Bildschirm des Players dunkel, den Player einschalten
 total {0} s
 = gesamt {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} Player mit Rockbox sind angesteckt, und nichts zeigt, welche Karte zu diesem gehört: die anderen abstecken, dann KARTE SYNCHRONISIEREN
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = der Power-Chip des Players hat die Starteinstellung nicht übernommen (PMU{0} liest 0x{1}, nicht 0x{2}): aus- und wieder einschalten zum Starten
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= der Player kam nicht innerhalb von 45 s zurück: Rockbox ist womöglich nicht gestartet und hat den Player ausgeschaltet. Den Player einschalten: startet Rockbox, auf KARTE SYNCHRONISIEREN klicken (USB auf Massenspeicher gestellt, nicht auf nur Laden). Schaltet er sich wieder selbst aus, seine Download-Taste halten und dabei USB anstecken (TS17 DOWN oder POWER, TS28 VOL+), dann erneut installieren oder auf ZURÜCK ZUM ORIGINAL klicken
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= der Player kam nicht innerhalb von 45 s zurück: Rockbox ist womöglich nicht gestartet und hat den Player ausgeschaltet. Den Player einschalten: startet Rockbox, auf KARTE SYNCHRONISIEREN klicken (USB auf Massenspeicher gestellt, nicht auf nur Laden). Schaltet er sich wieder selbst aus, seine Download-Taste halten und dabei USB anstecken (YP3 DOWN, YP3-S LEFT, YP3-A RIGHT, YP3-V VOL+), dann erneut installieren oder auf ZURÜCK ZUM ORIGINAL klicken
 this player is the {0}, not the {1} picked: installing for the {2}
 = dieser Player ist der {0}, nicht der gewählte {1}: Installation für den {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

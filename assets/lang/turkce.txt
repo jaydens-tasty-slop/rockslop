@@ -391,6 +391,8 @@ firmware is up
 = imaj: {0}, {1} KiB, sha256 doğrulandı
 {0} sectors rewritten
 = yeniden yazılan sektör: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s içinde hiçbir şey geri gelmedi: çaların ekranı karanlık kalırsa onu aç
 total {0} s
 = toplam {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Rockbox çalıştıran {0} çalar takılı ve hangi kartın bununki olduğu anlaşılmıyor: diğerlerini çek, sonra KARTI EŞİTLE
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = çaların güç yongası başlangıç ayarını almadı (PMU{0} 0x{1} okuyor, 0x{2} değil): başlatmak için kapat ve aç
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= çalar 45 s içinde geri gelmedi: Rockbox başlamamış ve çaları kapatmış olabilir. Çaları aç: Rockbox başlarsa KARTI EŞİTLE (USB'si yalnızca şarj değil, Yığın Bellek olarak ayarlıyken). Yine kendiliğinden kapanırsa USB'yi takarken indirme tuşunu basılı tut (TS17 Down ya da POWER, TS28 VOL+), sonra yeniden kur ya da ORİJİNALE DÖN
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= çalar 45 s içinde geri gelmedi: Rockbox başlamamış ve çaları kapatmış olabilir. Çaları aç: Rockbox başlarsa KARTI EŞİTLE (USB'si yalnızca şarj değil, Yığın Bellek olarak ayarlıyken). Yine kendiliğinden kapanırsa USB'yi takarken indirme tuşunu basılı tut (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), sonra yeniden kur ya da ORİJİNALE DÖN
 this player is the {0}, not the {1} picked: installing for the {2}
 = bu çalar {0}, seçilen {1} değil: {2} için kuruluyor
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

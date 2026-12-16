@@ -391,6 +391,8 @@ firmware is up
 = имиџа: {0}, {1} KiB, sha256 проверен
 {0} sectors rewritten
 = преписано сектора: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ништа се није вратило за 45 s: ако екран плејера остане таман, укључи га
 total {0} s
 = укупно {0} с
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Прикључено је {0} плејера са Rockbox-ом и ништа не показује која је картица овог: ископчај остале, па СИНХРОНИЗУЈ КАРТИЦУ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = напојни чип плејера није прихватио подешавање покретања (PMU{0} чита 0x{1}, а не 0x{2}): искључи га и укључи да се покрене
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= плејер се није вратио за 45 s: Rockbox се можда није покренуо и угасио је плејер. Укључи га: ако се Rockbox покрене, СИНХРОНИЗУЈ КАРТИЦУ (са USB-ом подешеним на Масовно Складиште, не на само пуњење). Ако се поново сам угаси, држи његов тастер за режим преузимања при повезивању USB-а (TS17 Доле или НАПАЈАЊЕ, TS28 VOL+), па инсталирај поново или НАЗАД НА ФАБРИЧКО
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= плејер се није вратио за 45 s: Rockbox се можда није покренуо и угасио је плејер. Укључи га: ако се Rockbox покрене, СИНХРОНИЗУЈ КАРТИЦУ (са USB-ом подешеним на Масовно Складиште, не на само пуњење). Ако се поново сам угаси, држи његов тастер за режим преузимања при повезивању USB-а (YP3 Доле, YP3-S Лево, YP3-A Десно, YP3-V VOL+), па инсталирај поново или НАЗАД НА ФАБРИЧКО
 this player is the {0}, not the {1} picked: installing for the {2}
 = овај плејер је {0}, а не изабрани {1}: инсталира се за {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

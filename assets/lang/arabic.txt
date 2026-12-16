@@ -391,6 +391,8 @@ firmware is up
 = صور: {0}، {1} KiB، تم فحص sha256
 {0} sectors rewritten
 = أُعيدت كتابة {0} قطاعًا
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= لم يظهر شيء مجددًا خلال 45 s: إن بقيت شاشة المشغل مظلمة، فشغّله
 total {0} s
 = المجموع {0} ث
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} مشغلات تشغّل Rockbox متصلة، ولا شيء يحدد بطاقة أيٍّ منها: افصل الباقي ثم زامن البطاقة
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = شريحة طاقة المشغل لم تقبل إعداد البدء (PMU{0} تقرأ 0x{1} لا 0x{2}): أطفئه وشغّله ليبدأ
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= لم يعد المشغل للظهور خلال 45 s: ربما لم يبدأ Rockbox، فأطفأ المشغل. شغّله: إن بدأ Rockbox، فاضغط «زامن البطاقة» (مع ضبط USB فيه على Mass Storage، لا على الشحن فقط). إن أطفأ نفسه مجددًا، فاضغط زر التنزيل فيه مطولًا أثناء توصيل USB (TS17 Down أو POWER، TS28 VOL+)، ثم أعد التثبيت، أو اضغط «العودة للأصلي»
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= لم يعد المشغل للظهور خلال 45 s: ربما لم يبدأ Rockbox، فأطفأ المشغل. شغّله: إن بدأ Rockbox، فاضغط «زامن البطاقة» (مع ضبط USB فيه على Mass Storage، لا على الشحن فقط). إن أطفأ نفسه مجددًا، فاضغط زر التنزيل فيه مطولًا أثناء توصيل USB (YP3 Down، YP3-S Left، YP3-A Right، YP3-V VOL+)، ثم أعد التثبيت، أو اضغط «العودة للأصلي»
 this player is the {0}, not the {1} picked: installing for the {2}
 = هذا المشغل هو {0} لا {1} المختار: التثبيت لـ {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

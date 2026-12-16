@@ -391,6 +391,8 @@ firmware is up
 = {0} イメージ、{1} KiB、sha256 検証済み
 {0} sectors rewritten
 = {0} セクタを書き換え
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s 以内に何も戻ってきませんでした：プレーヤーの画面が暗いままなら、電源を入れてください
 total {0} s
 = 合計 {0} 秒
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Rockbox が動作中のプレーヤーが {0} 台接続されており、どのカードがこのプレーヤーのものか判別できません：他を取り外してから、カードを同期してください
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = プレーヤーの電源チップが起動設定を受け付けませんでした（PMU{0} は 0x{2} ではなく 0x{1}）：電源を切って入れ直すと起動します
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= プレーヤーが 45 s 以内に戻ってきませんでした：Rockbox が起動せず、プレーヤーの電源を切った可能性があります。電源を入れてください：Rockbox が起動したら、USB を 充電のみ ではなく マス・ストレージ に設定した状態で「カードを同期」を押してください。再び自動で電源が切れる場合は、USB 接続中にダウンロード キー (TS17 下キー または 電源キー、TS28 VOL+) を長押しし、もう一度インストールするか「標準に戻す」を押してください
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= プレーヤーが 45 s 以内に戻ってきませんでした：Rockbox が起動せず、プレーヤーの電源を切った可能性があります。電源を入れてください：Rockbox が起動したら、USB を 充電のみ ではなく マス・ストレージ に設定した状態で「カードを同期」を押してください。再び自動で電源が切れる場合は、USB 接続中にダウンロード キー (YP3 下キー、YP3-S 左キー、YP3-A 右キー、YP3-V VOL+) を長押しし、もう一度インストールするか「標準に戻す」を押してください
 this player is the {0}, not the {1} picked: installing for the {2}
 = このプレーヤーは {0} で、選択された {1} ではありません：{2} 用にインストールします
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

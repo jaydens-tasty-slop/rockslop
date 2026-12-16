@@ -391,6 +391,8 @@ firmware is up
 = {0} image(s), {1} KiB, sha256 geverifieerd
 {0} sectors rewritten
 = {0} sectoren herschreven
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= binnen 45 s kwam er niets terug: blijft het scherm van de speler donker, schakel hem dan in
 total {0} s
 = totaal {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} spelers met Rockbox zijn aangesloten en niets toont welke kaart bij deze hoort: ontkoppel de andere, daarna KAART SYNCHRONISEREN
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = de voedingschip van de speler nam de opstartinstelling niet over (PMU{0} leest 0x{1}, niet 0x{2}): zet hem uit en weer aan om te starten
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= de speler kwam niet terug binnen 45 s: Rockbox is mogelijk niet gestart en heeft de speler uitgeschakeld. Schakel hem in: start Rockbox, klik dan op KAART SYNCHRONISEREN (met de USB-modus op massaopslag in plaats van alleen opladen). Schakelt hij zichzelf weer uit, houd dan zijn downloadtoets ingedrukt tijdens het aansluiten van USB (TS17 DOWN of POWER, TS28 VOL+), installeer daarna opnieuw, of klik op TERUG NAAR ORIGINEEL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= de speler kwam niet terug binnen 45 s: Rockbox is mogelijk niet gestart en heeft de speler uitgeschakeld. Schakel hem in: start Rockbox, klik dan op KAART SYNCHRONISEREN (met de USB-modus op massaopslag in plaats van alleen opladen). Schakelt hij zichzelf weer uit, houd dan zijn downloadtoets ingedrukt tijdens het aansluiten van USB (YP3 DOWN, YP3-S LEFT, YP3-A RIGHT, YP3-V VOL+), installeer daarna opnieuw, of klik op TERUG NAAR ORIGINEEL
 this player is the {0}, not the {1} picked: installing for the {2}
 = deze speler is de {0}, niet de gekozen {1}: installeren voor de {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

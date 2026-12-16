@@ -391,6 +391,8 @@ firmware is up
 = {0} immagine/i, {1} KiB, sha256 verificato
 {0} sectors rewritten
 = {0} settori riscritti
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nulla è tornato entro 45 s: se lo schermo del lettore resta scuro, accendilo
 total {0} s
 = totale {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Sono collegati {0} lettori con Rockbox e nulla indica quale scheda sia di questo: scollega gli altri, poi SINCRONIZZA SCHEDA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = il chip di alimentazione del lettore non ha preso l'impostazione di avvio (PMU{0} legge 0x{1}, non 0x{2}): spegnilo e riaccendilo per avviarlo
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= il lettore non è tornato entro 45 s: Rockbox potrebbe non essersi avviato e aver spento il lettore. Accendilo: se Rockbox si avvia, SINCRONIZZA SCHEDA (con il suo USB impostato su Memoria di massa, non su solo ricarica). Se si spegne di nuovo da solo, tieni premuto il suo tasto di download collegando l'USB (TS17 Down o POWER, TS28 VOL+), poi installa di nuovo, oppure TORNA ALL'ORIGINALE
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= il lettore non è tornato entro 45 s: Rockbox potrebbe non essersi avviato e aver spento il lettore. Accendilo: se Rockbox si avvia, SINCRONIZZA SCHEDA (con il suo USB impostato su Memoria di massa, non su solo ricarica). Se si spegne di nuovo da solo, tieni premuto il suo tasto di download collegando l'USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), poi installa di nuovo, oppure TORNA ALL'ORIGINALE
 this player is the {0}, not the {1} picked: installing for the {2}
 = questo lettore è il {0}, non il {1} scelto: installazione per il {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

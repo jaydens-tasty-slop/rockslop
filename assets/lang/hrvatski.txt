@@ -391,6 +391,8 @@ firmware is up
 = slika: {0}, {1} KiB, sha256 provjeren
 {0} sectors rewritten
 = prepisanih sektora: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ništa se nije vratilo unutar 45 s: ako zaslon uređaja ostane taman, uključi ga
 total {0} s
 = ukupno {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Spojeno je {0} uređaja s Rockboxom i ništa ne pokazuje koja je kartica ovog: odspoji ostale, zatim SINKRONIZIRAJ KARTICU
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = napajački čip uređaja nije prihvatio postavku pokretanja (PMU{0} čita 0x{1}, a ne 0x{2}): isključi ga i uključi da se pokrene
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= uređaj se nije vratio unutar 45 s: Rockbox se možda nije pokrenuo i isključio je uređaj. Uključi ga: ako se Rockbox pokrene, SINKRONIZIRAJ KARTICU (s njegovim USB-om postavljenim na Mass Storage, a ne samo na punjenje). Ako se opet sam isključi, drži njegovu tipku za preuzimanje dok spajaš USB (TS17 Dolje ili POWER, TS28 VOL+), zatim ponovno instaliraj ili VRATI NA TVORNIČKI
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= uređaj se nije vratio unutar 45 s: Rockbox se možda nije pokrenuo i isključio je uređaj. Uključi ga: ako se Rockbox pokrene, SINKRONIZIRAJ KARTICU (s njegovim USB-om postavljenim na Mass Storage, a ne samo na punjenje). Ako se opet sam isključi, drži njegovu tipku za preuzimanje dok spajaš USB (YP3 Dolje, YP3-S Lijevo, YP3-A Desno, YP3-V VOL+), zatim ponovno instaliraj ili VRATI NA TVORNIČKI
 this player is the {0}, not the {1} picked: installing for the {2}
 = ovaj uređaj je {0}, a ne odabrani {1}: instalira se za {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

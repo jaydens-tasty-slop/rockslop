@@ -391,6 +391,8 @@ firmware is up
 = תמונות: {0}, {1} KiB, sha256 אומת
 {0} sectors rewritten
 = {0} סקטורים נכתבו מחדש
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= דבר לא חזר תוך 45 s: אם מסך הנגן נשאר כהה, הדלק אותו
 total {0} s
 = סך הכול {0} שנ'
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} נגנים עם Rockbox מחוברים ושום דבר לא מראה איזה כרטיס שייך לזה: נתק את האחרים, ואז סנכרן כרטיס
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = שבב ההספק של הנגן לא קיבל את הגדרת ההפעלה (PMU{0} קורא 0x{1}, לא 0x{2}): כבה והדלק אותו כדי להפעילו
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= הנגן לא חזר תוך 45 s: ייתכן ש-Rockbox לא עלה וכיבה את הנגן. הדלק אותו: אם Rockbox עולה, סנכרן כרטיס (כשה-USB שלו מוגדר ל-Mass Storage, ולא לטעינה בלבד). אם הוא נכבה שוב מעצמו, החזק את מקש ההורדה שלו בזמן חיבור USB (TS17 Down או POWER, TS28 VOL+), ואז התקן שוב, או לחץ על חזרה למקורי
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= הנגן לא חזר תוך 45 s: ייתכן ש-Rockbox לא עלה וכיבה את הנגן. הדלק אותו: אם Rockbox עולה, סנכרן כרטיס (כשה-USB שלו מוגדר ל-Mass Storage, ולא לטעינה בלבד). אם הוא נכבה שוב מעצמו, החזק את מקש ההורדה שלו בזמן חיבור USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), ואז התקן שוב, או לחץ על חזרה למקורי
 this player is the {0}, not the {1} picked: installing for the {2}
 = הנגן הזה הוא {0}, לא {1} שנבחר: מתקין עבור {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

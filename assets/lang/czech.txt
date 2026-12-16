@@ -391,6 +391,8 @@ firmware is up
 = obrazů: {0}, {1} KiB, sha256 ověřeno
 {0} sectors rewritten
 = přepsáno sektorů: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nic se do 45 s nevrátilo: pokud obrazovka přehrávače zůstane tmavá, zapni ho
 total {0} s
 = celkem {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Je připojeno {0} přehrávačů s Rockboxem a nelze poznat, která karta patří tomuto: odpoj ostatní, pak SYNCHRONIZOVAT KARTU
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = napájecí čip přehrávače nepřijal startovní nastavení (PMU{0} čte 0x{1}, ne 0x{2}): vypni ho a zapni, aby nastartoval
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= přehrávač se do 45 s nevrátil: Rockbox se možná nespustil a přehrávač vypnul. Zapni ho: pokud se Rockbox spustí, SYNCHRONIZOVAT KARTU (s USB nastaveným na Mass Storage, ne jen na nabíjení). Pokud se znovu sám vypne, drž jeho tlačítko pro režim stahování při připojování USB (TS17 Dolů nebo NAPÁJENÍ, TS28 VOL+), pak nainstaluj znovu, nebo ZPĚT NA ORIGINÁL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= přehrávač se do 45 s nevrátil: Rockbox se možná nespustil a přehrávač vypnul. Zapni ho: pokud se Rockbox spustí, SYNCHRONIZOVAT KARTU (s USB nastaveným na Mass Storage, ne jen na nabíjení). Pokud se znovu sám vypne, drž jeho tlačítko pro režim stahování při připojování USB (YP3 Dolů, YP3-S Doleva, YP3-A Doprava, YP3-V VOL+), pak nainstaluj znovu, nebo ZPĚT NA ORIGINÁL
 this player is the {0}, not the {1} picked: installing for the {2}
 = tento přehrávač je {0}, ne vybraný {1}: instaluje se pro {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

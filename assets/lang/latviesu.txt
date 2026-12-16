@@ -391,6 +391,8 @@ firmware is up
 = attēli: {0}, {1} KiB, sha256 pārbaudīts
 {0} sectors rewritten
 = pārrakstīti sektori: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nekas neatgriezās 45 s laikā: ja atskaņotāja ekrāns paliek tumšs, ieslēdz to
 total {0} s
 = kopā {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Pievienoti {0} atskaņotāji ar Rockbox, un nekas neliecina, kura karte pieder šim: atvieno pārējos, tad SINHRONIZĒT KARTI
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = atskaņotāja barošanas mikroshēma nepieņēma starta iestatījumu (PMU{0} nolasa 0x{1}, nevis 0x{2}): izslēdz un ieslēdz to, lai startētu
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= atskaņotājs neatgriezās 45 s laikā: Rockbox, iespējams, nepalaidās un izslēdza atskaņotāju. Ieslēdz to: ja Rockbox palaižas, SINHRONIZĒT KARTI (kad tā USB režīms ir Piekļuve krātuvei, nevis tikai uzlāde). Ja tas atkal pats izslēdzas, turi tā lejupielādes taustiņu, pievienojot USB (TS17 Down vai POWER, TS28 VOL+), tad instalē vēlreiz vai ATGRIEZT RŪPN.
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= atskaņotājs neatgriezās 45 s laikā: Rockbox, iespējams, nepalaidās un izslēdza atskaņotāju. Ieslēdz to: ja Rockbox palaižas, SINHRONIZĒT KARTI (kad tā USB režīms ir Piekļuve krātuvei, nevis tikai uzlāde). Ja tas atkal pats izslēdzas, turi tā lejupielādes taustiņu, pievienojot USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), tad instalē vēlreiz vai ATGRIEZT RŪPN.
 this player is the {0}, not the {1} picked: installing for the {2}
 = šis atskaņotājs ir {0}, nevis izvēlētais {1}: instalē priekš {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

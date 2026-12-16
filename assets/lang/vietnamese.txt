@@ -391,6 +391,8 @@ firmware is up
 = số ảnh: {0}, {1} KiB, sha256 đã xác minh
 {0} sectors rewritten
 = đã ghi lại số sector: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= không có gì quay lại trong 45 s: nếu màn hình máy vẫn tối, hãy bật máy lên
 total {0} s
 = tổng {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Đang cắm {0} máy chạy Rockbox và không biết thẻ nào là của máy này: hãy rút các máy khác, rồi ĐỒNG BỘ THẺ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = chip nguồn của máy không nhận cài đặt khởi động (PMU{0} đọc 0x{1}, không phải 0x{2}): tắt rồi bật lại để khởi động
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= máy không quay lại trong 45 s: có thể Rockbox đã không khởi động được và đã tắt máy. Hãy bật máy: nếu Rockbox khởi động, bấm ĐỒNG BỘ THẺ (với USB của máy đặt thành Ổ lưu trữ, không phải chỉ sạc). Nếu máy lại tự tắt, giữ phím vào chế độ tải của máy khi cắm USB (TS17 Down hoặc POWER, TS28 VOL+), rồi cài lại, hoặc bấm VỀ LẠI GỐC
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= máy không quay lại trong 45 s: có thể Rockbox đã không khởi động được và đã tắt máy. Hãy bật máy: nếu Rockbox khởi động, bấm ĐỒNG BỘ THẺ (với USB của máy đặt thành Ổ lưu trữ, không phải chỉ sạc). Nếu máy lại tự tắt, giữ phím vào chế độ tải của máy khi cắm USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), rồi cài lại, hoặc bấm VỀ LẠI GỐC
 this player is the {0}, not the {1} picked: installing for the {2}
 = máy này là {0}, không phải {1} đã chọn: đang cài cho {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

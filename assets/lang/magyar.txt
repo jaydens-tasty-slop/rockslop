@@ -391,6 +391,8 @@ firmware is up
 = képfájlok: {0}, {1} KiB, sha256 ellenőrizve
 {0} sectors rewritten
 = újraírt szektorok: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s alatt semmi sem jelentkezett újra: ha a lejátszó képernyője sötét marad, kapcsold be
 total {0} s
 = összesen {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} Rockboxot futtató lejátszó csatlakozik, és semmi sem mutatja, melyik kártya ennek a lejátszóé: húzd ki a többit, majd KÁRTYA SZINKRONIZÁLÁSA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = a lejátszó tápchipje nem fogadta el az indítási beállítást (a PMU{0} 0x{1}, nem 0x{2}): kapcsold ki és be az induláshoz
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= a lejátszó 45 s alatt nem jelentkezett újra: lehet, hogy a Rockbox nem indult el, és kikapcsolta a lejátszót. Kapcsold be: ha a Rockbox elindul, KÁRTYA SZINKRONIZÁLÁSA (az USB mód Cserélhető lemez módra legyen állítva, ne a csak töltésre). Ha magától újra kikapcsol, tartsd lenyomva a letöltőgombját USB csatlakoztatáskor (TS17 Le vagy POWER, TS28 VOL+), majd telepítsd újra, vagy VISSZA A GYÁRIRA
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= a lejátszó 45 s alatt nem jelentkezett újra: lehet, hogy a Rockbox nem indult el, és kikapcsolta a lejátszót. Kapcsold be: ha a Rockbox elindul, KÁRTYA SZINKRONIZÁLÁSA (az USB mód Cserélhető lemez módra legyen állítva, ne a csak töltésre). Ha magától újra kikapcsol, tartsd lenyomva a letöltőgombját USB csatlakoztatáskor (YP3 Le, YP3-S Bal, YP3-A Jobb, YP3-V VOL+), majd telepítsd újra, vagy VISSZA A GYÁRIRA
 this player is the {0}, not the {1} picked: installing for the {2}
 = ez a lejátszó a(z) {0}, nem a kiválasztott {1}: telepítés a(z) {2} számára
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

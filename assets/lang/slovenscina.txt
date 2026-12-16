@@ -391,6 +391,8 @@ firmware is up
 = slik: {0}, {1} KiB, sha256 preverjen
 {0} sectors rewritten
 = prepisanih sektorjev: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= v 45 s se ni nič vrnilo: če zaslon predvajalnika ostane temen, ga vklopi
 total {0} s
 = skupaj {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Priključenih je {0} predvajalnikov z Rockboxom in nič ne kaže, katera kartica je od tega: odklopi druge, nato SINHRONIZIRAJ KARTICO
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = napajalni čip predvajalnika ni sprejel zagonske nastavitve (PMU{0} bere 0x{1}, ne 0x{2}): izklopi in vklopi ga, da se zažene
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= predvajalnik se v 45 s ni vrnil: Rockbox se morda ni zagnal in je predvajalnik izklopil. Vklopi ga: če se Rockbox zažene, SINHRONIZIRAJ KARTICO (z USB nastavljenim na Mass Storage, ne samo na polnjenje). Če se spet sam izklopi, drži njegovo tipko za način prenosa med priklopom USB (TS17 Dol ali POWER, TS28 VOL+), nato namesti znova ali NAZAJ NA TOVARNIŠKO
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= predvajalnik se v 45 s ni vrnil: Rockbox se morda ni zagnal in je predvajalnik izklopil. Vklopi ga: če se Rockbox zažene, SINHRONIZIRAJ KARTICO (z USB nastavljenim na Mass Storage, ne samo na polnjenje). Če se spet sam izklopi, drži njegovo tipko za način prenosa med priklopom USB (YP3 Dol, YP3-S Levo, YP3-A Desno, YP3-V VOL+), nato namesti znova ali NAZAJ NA TOVARNIŠKO
 this player is the {0}, not the {1} picked: installing for the {2}
 = ta predvajalnik je {0}, ne izbrani {1}: nameščanje za {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

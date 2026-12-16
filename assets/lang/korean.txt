@@ -391,6 +391,8 @@ firmware is up
 = 이미지 {0}개, {1} KiB, sha256 검증됨
 {0} sectors rewritten
 = 섹터 {0}개 다시 씀
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s 안에 아무것도 돌아오지 않았어요: 플레이어 화면이 계속 어두우면 전원을 켜세요
 total {0} s
 = 총 {0}초
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Rockbox가 실행 중인 플레이어 {0}대가 연결되어 있고 어느 카드가 이 플레이어 것인지 알 수 없음: 나머지를 분리한 다음 카드 동기화
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = 플레이어의 전원 칩이 시작 설정을 받아들이지 않음 (PMU{0} 값 0x{1}, 0x{2} 아님): 껐다 켜서 시작하세요
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= 플레이어가 45 s 안에 돌아오지 않았어요: Rockbox가 시작되지 않고 플레이어를 껐을 수 있어요. 전원을 켜세요: Rockbox가 시작되면 USB를 충전만이 아닌 대용량 저장 장치로 설정한 상태에서 '카드 동기화'를 누르세요. 다시 저절로 꺼지면 다운로드 키 (TS17 아래 키 또는 전원 키, TS28 VOL+)를 길게 누른 채 USB를 연결한 다음, 다시 설치하거나 '정품 복원'을 누르세요
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= 플레이어가 45 s 안에 돌아오지 않았어요: Rockbox가 시작되지 않고 플레이어를 껐을 수 있어요. 전원을 켜세요: Rockbox가 시작되면 USB를 충전만이 아닌 대용량 저장 장치로 설정한 상태에서 '카드 동기화'를 누르세요. 다시 저절로 꺼지면 다운로드 키 (YP3 아래 키, YP3-S 왼쪽 키, YP3-A 오른쪽 키, YP3-V VOL+)를 길게 누른 채 USB를 연결한 다음, 다시 설치하거나 '정품 복원'을 누르세요
 this player is the {0}, not the {1} picked: installing for the {2}
 = 이 플레이어는 {0}이며 선택한 {1}이 아님: {2}용으로 설치 중
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

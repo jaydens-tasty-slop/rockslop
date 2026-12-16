@@ -391,6 +391,8 @@ firmware is up
 = vaizdai: {0}, {1} KiB, sha256 patikrintas
 {0} sectors rewritten
 = perrašyti sektoriai: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= per 45 s niekas vėl neatsirado: jei grotuvo ekranas lieka tamsus, įjunk jį
 total {0} s
 = iš viso {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Prijungti {0} grotuvai su Rockbox, ir niekas nerodo, kuri kortelė šio: atjunk kitus, tada SINCHRONIZUOTI KORTELĘ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = grotuvo maitinimo lustas nepriėmė paleidimo nustatymo (PMU{0} rodo 0x{1}, o ne 0x{2}): išjunk ir įjunk, kad pasileistų
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= grotuvas per 45 s vėl neatsirado: galbūt Rockbox nepasileido ir išjungė grotuvą. Įjunk jį: jei Rockbox pasileidžia, SINCHRONIZUOTI KORTELĘ (jo USB Mode turi būti Mass Storage, vietoj tik įkrovimo). Jei jis vėl pats išsijungia, laikyk jo atsisiuntimo klavišą jungdamas USB (TS17 Down arba POWER, TS28 VOL+), tada įdiek iš naujo arba GRĮŽTI Į GAMYKL.
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= grotuvas per 45 s vėl neatsirado: galbūt Rockbox nepasileido ir išjungė grotuvą. Įjunk jį: jei Rockbox pasileidžia, SINCHRONIZUOTI KORTELĘ (jo USB Mode turi būti Mass Storage, vietoj tik įkrovimo). Jei jis vėl pats išsijungia, laikyk jo atsisiuntimo klavišą jungdamas USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), tada įdiek iš naujo arba GRĮŽTI Į GAMYKL.
 this player is the {0}, not the {1} picked: installing for the {2}
 = šis grotuvas yra {0}, o ne pasirinktas {1}: diegiama {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

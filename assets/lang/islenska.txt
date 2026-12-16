@@ -391,6 +391,8 @@ firmware is up
 = {0} mynd(ir), {1} KiB, sha256 staðfest
 {0} sectors rewritten
 = {0} geirar endurskrifaðir
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ekkert kom aftur innan 45 s: ef skjár spilarans er áfram dimmur, kveiktu á honum
 total {0} s
 = alls {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} spilarar með Rockbox eru tengdir og ekkert sýnir hvaða kort tilheyrir þessum: taktu hina úr sambandi, svo SAMSTILLA KORTIÐ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = orkukubbur spilarans tók ekki við ræsistillingunni (PMU{0} les 0x{1}, ekki 0x{2}): slökktu og kveiktu á honum til að ræsa hann
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= spilarinn kom ekki aftur innan 45 s: Rockbox ræstist hugsanlega ekki og slökkti á spilaranum. Kveiktu á honum: ef Rockbox ræsist, smelltu á SAMSTILLA KORTIÐ (með USB stillt á Mass Storage, ekki á hleðslu eingöngu). Ef hann slekkur aftur á sér sjálfur, haltu niðurhalstakkanum hans inni við USB tengingu (TS17 Down eða POWER, TS28 VOL+), keyrðu svo uppsetninguna aftur, eða smelltu á AFTUR Í UPPRUNA
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= spilarinn kom ekki aftur innan 45 s: Rockbox ræstist hugsanlega ekki og slökkti á spilaranum. Kveiktu á honum: ef Rockbox ræsist, smelltu á SAMSTILLA KORTIÐ (með USB stillt á Mass Storage, ekki á hleðslu eingöngu). Ef hann slekkur aftur á sér sjálfur, haltu niðurhalstakkanum hans inni við USB tengingu (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), keyrðu svo uppsetninguna aftur, eða smelltu á AFTUR Í UPPRUNA
 this player is the {0}, not the {1} picked: installing for the {2}
 = þessi spilari er {0}, ekki {1} sem var valinn: set upp fyrir {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

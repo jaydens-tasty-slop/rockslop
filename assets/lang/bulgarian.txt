@@ -391,6 +391,8 @@ firmware is up
 = образи: {0}, {1} KiB, sha256 сверен
 {0} sectors rewritten
 = презаписани сектори: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= нищо не се появи отново в рамките на 45 s: ако екранът на плеъра остане тъмен, включи го
 total {0} s
 = общо {0} с
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Включени са {0} плеъра с Rockbox и не личи коя е картата на този: извади другите, после СИНХРОНИЗИРАЙ КАРТАТА
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = захранващият чип на плеъра не прие настройката за старт (PMU{0} чете 0x{1}, не 0x{2}): изключи го и го включи, за да стартира
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= плеърът не се появи отново в рамките на 45 s: Rockbox може да не е стартирал и да е изключил плеъра. Включи го: ако Rockbox стартира, СИНХРОНИЗИРАЙ КАРТАТА (с USB, настроен на Масова памет, а не само за зареждане). Ако пак се изключи сам, дръж бутона му за изтегляне при свързване на USB (TS17 Надолу или ЗАХРАНВАНЕ, TS28 VOL+), после инсталирай отново или КЪМ ЗАВОДСКИ
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= плеърът не се появи отново в рамките на 45 s: Rockbox може да не е стартирал и да е изключил плеъра. Включи го: ако Rockbox стартира, СИНХРОНИЗИРАЙ КАРТАТА (с USB, настроен на Масова памет, а не само за зареждане). Ако пак се изключи сам, дръж бутона му за изтегляне при свързване на USB (YP3 Надолу, YP3-S Наляво, YP3-A Надясно, YP3-V VOL+), после инсталирай отново или КЪМ ЗАВОДСКИ
 this player is the {0}, not the {1} picked: installing for the {2}
 = този плеър е {0}, не избраният {1}: инсталира се за {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

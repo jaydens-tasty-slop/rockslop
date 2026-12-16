@@ -391,6 +391,8 @@ firmware is up
 = อิมเมจ {0}, {1} KiB, ตรวจ sha256 แล้ว
 {0} sectors rewritten
 = เขียนใหม่ {0} เซกเตอร์
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ไม่มีอะไรกลับมาภายใน 45 s: ถ้าหน้าจอเครื่องยังมืดอยู่ ให้เปิดเครื่อง
 total {0} s
 = รวม {0} วินาที
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = เสียบเครื่องที่รัน Rockbox อยู่ {0} เครื่อง และไม่รู้ว่าการ์ดใบไหนเป็นของเครื่องนี้: ถอดสายเครื่องอื่น แล้วซิงก์การ์ด
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = ชิปจ่ายไฟของเครื่องไม่รับค่าเริ่มต้น (PMU{0} อ่านได้ 0x{1} ไม่ใช่ 0x{2}): ปิดแล้วเปิดเครื่องใหม่เพื่อเริ่มทำงาน
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= เครื่องไม่กลับมาภายใน 45 s: Rockbox อาจเริ่มทำงานไม่ได้และปิดเครื่องไปแล้ว ให้เปิดเครื่อง: ถ้า Rockbox เริ่มทำงาน ให้กด "ซิงก์การ์ด" (โดยตั้ง USB ของเครื่องเป็น Mass Storage ไม่ใช่ชาร์จอย่างเดียว) ถ้าเครื่องปิดตัวเองอีก ให้กดปุ่มเข้าโหมดดาวน์โหลดของเครื่องค้างไว้ขณะเสียบ USB (TS17 Down หรือ POWER, TS28 VOL+) แล้วติดตั้งใหม่ หรือกด "กลับเป็นต้นฉบับ"
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= เครื่องไม่กลับมาภายใน 45 s: Rockbox อาจเริ่มทำงานไม่ได้และปิดเครื่องไปแล้ว ให้เปิดเครื่อง: ถ้า Rockbox เริ่มทำงาน ให้กด "ซิงก์การ์ด" (โดยตั้ง USB ของเครื่องเป็น Mass Storage ไม่ใช่ชาร์จอย่างเดียว) ถ้าเครื่องปิดตัวเองอีก ให้กดปุ่มเข้าโหมดดาวน์โหลดของเครื่องค้างไว้ขณะเสียบ USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+) แล้วติดตั้งใหม่ หรือกด "กลับเป็นต้นฉบับ"
 this player is the {0}, not the {1} picked: installing for the {2}
 = เครื่องนี้คือ {0} ไม่ใช่ {1} ที่เลือก: กำลังติดตั้งสำหรับ {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

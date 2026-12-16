@@ -391,6 +391,8 @@ firmware is up
 = pilte: {0}, {1} KiB, sha256 kontrollitud
 {0} sectors rewritten
 = ümberkirjutatud sektoreid: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s jooksul ei tulnud midagi tagasi: kui mängija ekraan jääb pimedaks, lülita see sisse
 total {0} s
 = kokku {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Ühendatud on {0} Rockboxi mängijat ja pole teada, milline kaart on selle oma: ühenda teised lahti, siis SÜNKROONI KAART
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = mängija toitekiip ei võtnud käivitusseadet vastu (PMU{0} loeb 0x{1}, mitte 0x{2}): lülita välja ja sisse, et käivitada
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= mängija ei tulnud 45 s jooksul tagasi: võib-olla Rockbox ei käivitunud ja lülitas mängija välja. Lülita see sisse: kui Rockbox käivitub, klõpsa SÜNKROONI KAART (USB seatud väärtusele Mass Storage, mitte ainult laadima). Kui see lülitub jälle ise välja, hoia USB ühendamisel all selle laadimisrežiimi nuppu (TS17 Alla või TOIDE, TS28 VOL+), siis paigalda uuesti või klõpsa TAGASI TEHASESSE
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= mängija ei tulnud 45 s jooksul tagasi: võib-olla Rockbox ei käivitunud ja lülitas mängija välja. Lülita see sisse: kui Rockbox käivitub, klõpsa SÜNKROONI KAART (USB seatud väärtusele Mass Storage, mitte ainult laadima). Kui see lülitub jälle ise välja, hoia USB ühendamisel all selle laadimisrežiimi nuppu (YP3 Alla, YP3-S Vasakule, YP3-A Paremale, YP3-V VOL+), siis paigalda uuesti või klõpsa TAGASI TEHASESSE
 this player is the {0}, not the {1} picked: installing for the {2}
 = see mängija on {0}, mitte valitud {1}: paigaldan mudelile {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

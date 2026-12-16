@@ -391,6 +391,8 @@ firmware is up
 = {0} irudi, {1} KiB, sha256 egiaztatuta
 {0} sectors rewritten
 = {0} sektore berridatzita
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= ez da ezer berriro agertu 45 s barru: erreproduzitzailearen pantailak ilun jarraitzen badu, piztu ezazu
 total {0} s
 = guztira {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Rockbox exekutatzen duten {0} erreproduzitzaile konektatuta daude eta ezin da jakin zein txartel den honena: deskonektatu besteak, gero SINKRONIZATU TXARTELA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = erreproduzitzailearen energia-txipak ez du abioko ezarpena onartu (PMU{0}-k 0x{1} irakurtzen du, ez 0x{2}): itzali eta piztu abiarazteko
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= erreproduzitzailea ez da berriro agertu 45 s barru: agian Rockbox ez da abiatu, eta erreproduzitzailea itzali du. Piztu ezazu: Rockbox abiatzen bada, SINKRONIZATU TXARTELA (USBa Mass Storage gisa jarrita, ez kargatu soilik). Berriro bere kabuz itzaltzen bada, eutsi bere deskarga-tekla USBa konektatzean (TS17 Down edo POWER, TS28 VOL+), gero instalatu berriro, edo ITZULI JATORRIZKORA
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= erreproduzitzailea ez da berriro agertu 45 s barru: agian Rockbox ez da abiatu, eta erreproduzitzailea itzali du. Piztu ezazu: Rockbox abiatzen bada, SINKRONIZATU TXARTELA (USBa Mass Storage gisa jarrita, ez kargatu soilik). Berriro bere kabuz itzaltzen bada, eutsi bere deskarga-tekla USBa konektatzean (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), gero instalatu berriro, edo ITZULI JATORRIZKORA
 this player is the {0}, not the {1} picked: installing for the {2}
 = erreproduzitzaile hau {0} da, ez aukeratutako {1}: {2}rentzat instalatzen
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

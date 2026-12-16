@@ -391,6 +391,8 @@ firmware is up
 = {0} imagem(ns), {1} KiB, sha256 verificado
 {0} sectors rewritten
 = {0} setores regravados
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nada voltou a aparecer em 45 s: se a tela do player continuar apagada, ligue-o
 total {0} s
 = total {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} players com Rockbox estão conectados e nada indica qual cartão é deste: desconecte os outros e depois SINCRONIZAR CARTÃO
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = o chip de energia do player não aceitou a configuração de partida (PMU{0} lê 0x{1}, não 0x{2}): desligue e ligue de novo para iniciar
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= o player não voltou a aparecer em 45 s: talvez o Rockbox não tenha iniciado e tenha desligado o player. Ligue-o: se o Rockbox iniciar, SINCRONIZAR CARTÃO (com o Modo USB em Armazenamento em vez de somente carga). Se ele desligar sozinho de novo, segure a tecla de download ao conectar o USB (TS17 Down ou POWER, TS28 VOL+), depois instale de novo ou VOLTAR AO ORIGINAL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= o player não voltou a aparecer em 45 s: talvez o Rockbox não tenha iniciado e tenha desligado o player. Ligue-o: se o Rockbox iniciar, SINCRONIZAR CARTÃO (com o Modo USB em Armazenamento em vez de somente carga). Se ele desligar sozinho de novo, segure a tecla de download ao conectar o USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), depois instale de novo ou VOLTAR AO ORIGINAL
 this player is the {0}, not the {1} picked: installing for the {2}
 = este player é o {0}, não o {1} escolhido: instalando para o {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

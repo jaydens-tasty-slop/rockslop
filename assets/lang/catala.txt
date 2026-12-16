@@ -391,6 +391,8 @@ firmware is up
 = {0} imatge(s), {1} KiB, sha256 verificat
 {0} sectors rewritten
 = {0} sectors reescrits
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= no ha tornat res en 45 s: si la pantalla del reproductor continua fosca, encén-lo
 total {0} s
 = total {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Hi ha {0} reproductors amb Rockbox connectats i res indica quina targeta és la d'aquest: desconnecta els altres i després SINCRONITZA TARGETA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = el xip d'energia del reproductor no ha pres l'ajust d'arrencada (PMU{0} llegeix 0x{1}, no 0x{2}): apaga'l i engega'l per arrencar-lo
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= el reproductor no ha tornat en 45 s: pot ser que Rockbox no s'hagi iniciat i hagi apagat el reproductor. Encén-lo: si Rockbox s'inicia, SINCRONITZA TARGETA (amb el seu USB posat a Mass Storage, no només per carregar). Si es torna a apagar sol, mantén la seva tecla de descàrrega en connectar l'USB (TS17 Down o POWER, TS28 VOL+), després instal·la de nou, o TORNA A L'ORIGINAL
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= el reproductor no ha tornat en 45 s: pot ser que Rockbox no s'hagi iniciat i hagi apagat el reproductor. Encén-lo: si Rockbox s'inicia, SINCRONITZA TARGETA (amb el seu USB posat a Mass Storage, no només per carregar). Si es torna a apagar sol, mantén la seva tecla de descàrrega en connectar l'USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), després instal·la de nou, o TORNA A L'ORIGINAL
 this player is the {0}, not the {1} picked: installing for the {2}
 = aquest reproductor és el {0}, no el {1} triat: s'instal·la per al {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

@@ -391,6 +391,8 @@ firmware is up
 = εικόνες: {0}, {1} KiB, sha256 επαληθεύτηκε
 {0} sectors rewritten
 = τομείς που ξαναγράφτηκαν: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= τίποτα δεν επέστρεψε μέσα σε 45 s: αν η οθόνη της συσκευής μένει σκοτεινή, άναψέ τη
 total {0} s
 = σύνολο {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Είναι συνδεδεμένες {0} συσκευές με Rockbox και τίποτα δεν δείχνει ποια κάρτα είναι αυτής. αποσύνδεσε τις άλλες και μετά ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = το τσιπ ισχύος της συσκευής δεν δέχτηκε τη ρύθμιση εκκίνησης (το PMU{0} διαβάζει 0x{1}, όχι 0x{2}). σβήσε την και άναψέ την για εκκίνηση
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= η συσκευή δεν επέστρεψε μέσα σε 45 s: το Rockbox ίσως δεν ξεκίνησε και έσβησε τη συσκευή. Άναψέ τη: αν το Rockbox ξεκινήσει, πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ (με το USB του ρυθμισμένο σε Εσωτερική μνήμη, όχι μόνο για φόρτιση). Αν σβήσει ξανά μόνη της, κράτα το πλήκτρο λήψης της κατά τη σύνδεση USB (TS17 Down ή POWER, TS28 VOL+), μετά κάνε ξανά εγκατάσταση ή πάτα ΕΠΙΣΤΡΟΦΗ ΣΕ ΕΡΓΟΣΤ.
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= η συσκευή δεν επέστρεψε μέσα σε 45 s: το Rockbox ίσως δεν ξεκίνησε και έσβησε τη συσκευή. Άναψέ τη: αν το Rockbox ξεκινήσει, πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ (με το USB του ρυθμισμένο σε Εσωτερική μνήμη, όχι μόνο για φόρτιση). Αν σβήσει ξανά μόνη της, κράτα το πλήκτρο λήψης της κατά τη σύνδεση USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), μετά κάνε ξανά εγκατάσταση ή πάτα ΕΠΙΣΤΡΟΦΗ ΣΕ ΕΡΓΟΣΤ.
 this player is the {0}, not the {1} picked: installing for the {2}
 = αυτή η συσκευή είναι η {0}, όχι η {1} που επιλέχθηκε. εγκατάσταση για την {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

@@ -391,6 +391,8 @@ firmware is up
 = obrazów: {0}, {1} KiB, sha256 zgodny
 {0} sectors rewritten
 = sektorów przepisanych: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= w ciągu 45 s nic się nie pojawiło: jeśli ekran odtwarzacza pozostaje ciemny, włącz go
 total {0} s
 = razem {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Podłączono {0} odtwarzaczy z Rockboksem i nic nie wskazuje, która karta należy do tego: odłącz pozostałe, potem SYNCHRONIZUJ KARTĘ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = układ zasilania odtwarzacza nie przyjął ustawienia startowego (PMU{0} odczytuje 0x{1}, a nie 0x{2}): wyłącz go i włącz, by wystartował
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= odtwarzacz nie pojawił się ponownie w ciągu 45 s: możliwe, że Rockbox się nie uruchomił i wyłączył odtwarzacz. Włącz go: jeśli Rockbox się uruchomi, SYNCHRONIZUJ KARTĘ (z Trybem USB ustawionym na Pamięć masowa zamiast tylko ładowania). Jeśli znów sam się wyłączy, przytrzymaj klawisz pobierania odtwarzacza przy podłączaniu USB (TS17 Dół lub ZASIL, TS28 VOL+), potem zainstaluj ponownie albo PRZYWRÓĆ FABRYCZNY
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= odtwarzacz nie pojawił się ponownie w ciągu 45 s: możliwe, że Rockbox się nie uruchomił i wyłączył odtwarzacz. Włącz go: jeśli Rockbox się uruchomi, SYNCHRONIZUJ KARTĘ (z Trybem USB ustawionym na Pamięć masowa zamiast tylko ładowania). Jeśli znów sam się wyłączy, przytrzymaj klawisz pobierania odtwarzacza przy podłączaniu USB (YP3 Dół, YP3-S Lewo, YP3-A Prawo, YP3-V VOL+), potem zainstaluj ponownie albo PRZYWRÓĆ FABRYCZNY
 this player is the {0}, not the {1} picked: installing for the {2}
 = ten odtwarzacz to {0}, a nie wybrany {1}: instalacja dla {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

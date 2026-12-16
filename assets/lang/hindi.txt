@@ -391,6 +391,8 @@ firmware is up
 = इमेज {0}, {1} KiB, sha256 सत्यापित
 {0} sectors rewritten
 = {0} सेक्टर दोबारा लिखे
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= 45 s में कुछ वापस नहीं आया: अगर प्लेयर की स्क्रीन अंधेरी रहे, तो उसे चालू करें
 total {0} s
 = कुल {0} सेकंड
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = Rockbox चलाने वाले {0} प्लेयर प्लग इन हैं और पता नहीं चलता कि कौन-सा कार्ड इसका है: बाकी अनप्लग करें, फिर कार्ड सिंक करें
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = प्लेयर की पावर चिप ने स्टार्ट-अप सेटिंग नहीं ली (PMU{0} में 0x{1} है, 0x{2} नहीं): चालू करने के लिए बंद करके फिर चालू करें
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= प्लेयर 45 s में वापस नहीं आया: हो सकता है Rockbox शुरू नहीं हुआ और उसने प्लेयर बंद कर दिया। उसे चालू करें: अगर Rockbox शुरू हो जाए, तो कार्ड सिंक करें (जब उसका USB Mass Storage पर सेट हो, सिर्फ़ चार्ज पर नहीं)। अगर वह फिर से अपने-आप बंद हो जाए, तो USB जोड़ते समय उसका डाउनलोड बटन दबाए रखें (TS17 Down या POWER, TS28 VOL+), फिर दोबारा इंस्टॉल करें, या स्टॉक पर लौटें
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= प्लेयर 45 s में वापस नहीं आया: हो सकता है Rockbox शुरू नहीं हुआ और उसने प्लेयर बंद कर दिया। उसे चालू करें: अगर Rockbox शुरू हो जाए, तो कार्ड सिंक करें (जब उसका USB Mass Storage पर सेट हो, सिर्फ़ चार्ज पर नहीं)। अगर वह फिर से अपने-आप बंद हो जाए, तो USB जोड़ते समय उसका डाउनलोड बटन दबाए रखें (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), फिर दोबारा इंस्टॉल करें, या स्टॉक पर लौटें
 this player is the {0}, not the {1} picked: installing for the {2}
 = यह प्लेयर {0} है, चुना हुआ {1} नहीं: {2} के लिए इंस्टॉल हो रहा है
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

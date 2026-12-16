@@ -391,6 +391,8 @@ firmware is up
 = {0} bildo(j), {1} KiB, sha256 kontrolita
 {0} sectors rewritten
 = {0} sektoroj reskribitaj
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= nenio revenis ene de 45 s: se la ekrano de la ludilo restas malhela, ŝaltu ĝin
 total {0} s
 = sume {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} ludiloj kun Rockbox estas konektitaj kaj nenio montras kiu karto apartenas al ĉi tiu: malkonektu la aliajn, poste SINKRONIGI LA KARTON
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = la energi-peceto de la ludilo ne akceptis la startan agordon (PMU{0} legas 0x{1}, ne 0x{2}): malŝaltu kaj reŝaltu ĝin por starti
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= la ludilo ne revenis ene de 45 s: eble Rockbox ne startis kaj malŝaltis la ludilon. Ŝaltu ĝin: se Rockbox startas, premu SINKRONIGI LA KARTON (kun ĝia USB agordita al Mass Storage, ne nur por ŝargi). Se ĝi denove malŝaltiĝas, tenu ĝian elŝutan klavon dum konekto de USB (TS17 Down aŭ POWER, TS28 VOL+), poste instalu denove, aŭ premu REEN AL FABRIKA
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= la ludilo ne revenis ene de 45 s: eble Rockbox ne startis kaj malŝaltis la ludilon. Ŝaltu ĝin: se Rockbox startas, premu SINKRONIGI LA KARTON (kun ĝia USB agordita al Mass Storage, ne nur por ŝargi). Se ĝi denove malŝaltiĝas, tenu ĝian elŝutan klavon dum konekto de USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), poste instalu denove, aŭ premu REEN AL FABRIKA
 this player is the {0}, not the {1} picked: installing for the {2}
 = ĉi tiu ludilo estas la {0}, ne la elektita {1}: instalado por la {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay

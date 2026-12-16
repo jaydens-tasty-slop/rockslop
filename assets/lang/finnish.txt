@@ -391,6 +391,8 @@ firmware is up
 = kuvia: {0}, {1} KiB, sha256 vahvistettu
 {0} sectors rewritten
 = sektoreita kirjoitettu uudelleen: {0}
+nothing came back within 45 s: if the player's screen stays dark, switch it on
+= mikään ei palannut 45 s kuluessa: jos soittimen näyttö pysyy pimeänä, kytke se päälle
 total {0} s
 = yhteensä {0} s
 {0} loaded, checksum OK
@@ -461,6 +463,10 @@ more than one player running Rockbox is plugged in: unplug all but the one being
 = {0} Rockboxia ajavaa soitinta on kytketty, eikä mikään kerro, mikä kortti kuuluu tälle: irrota muut, sitten SYNKRONOI KORTTI
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
 = soittimen virtapiiri ei ottanut käynnistysasetusta käyttöön (PMU{0} lukee 0x{1}, ei 0x{2}): sammuta ja käynnistä se uudelleen
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (TS17 Down or POWER, TS28 VOL+), then install again, or RETURN TO STOCK
+= soitin ei palannut 45 s kuluessa: Rockbox ei ehkä käynnistynyt ja sammutti soittimen. Kytke se päälle: jos Rockbox käynnistyy, klikkaa SYNKRONOI KORTTI (kun sen USB on asetettu arvoon Mass Storage eikä vain lataamaan). Jos se sammuu taas itsestään, pidä sen lataustilan näppäintä painettuna USB:tä liittäessä (TS17 Alas tai VIRTA, TS28 VOL+), asenna sitten uudelleen tai klikkaa PALAUTA TEHDAS
+the player didn't come back within 45 s: Rockbox may not have started, and switched the player off. Switch it on: if Rockbox starts, SYNC THE CARD (with its USB set to Mass Storage, not Charge Only). If it switches itself off again, hold its download key while plugging in USB (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+), then install again, or RETURN TO STOCK
+= soitin ei palannut 45 s kuluessa: Rockbox ei ehkä käynnistynyt ja sammutti soittimen. Kytke se päälle: jos Rockbox käynnistyy, klikkaa SYNKRONOI KORTTI (kun sen USB on asetettu arvoon Mass Storage eikä vain lataamaan). Jos se sammuu taas itsestään, pidä sen lataustilan näppäintä painettuna USB:tä liittäessä (YP3 Alas, YP3-S Vasen, YP3-A Oikea, YP3-V VOL+), asenna sitten uudelleen tai klikkaa PALAUTA TEHDAS
 this player is the {0}, not the {1} picked: installing for the {2}
 = tämä soitin on {0}, ei valittu {1}: asennetaan mallille {2}
 the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay
