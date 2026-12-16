@@ -179,8 +179,8 @@ impl Sim {
         }
     }
 
-    /// What the probe (a hint, from the device record) or the backup (the
-    /// stock firmware) says it is.
+    /// What the probe (a hint, from the table or the device record) or the
+    /// backup (the stock firmware) says it is.
     fn ident(&self, kind: Kind, dumped: bool) -> board::Ident {
         if kind == Kind::Yp4 {
             let boards = self.boards(kind).unwrap_or(vec![board::Board::Yp4]);
@@ -202,6 +202,11 @@ impl Sim {
             return board::lark(model);
         }
         let boards = self.boards(kind).unwrap_or(vec![board::Board::Yp3]);
+        // at the probe, a stock build rockslop knows names its board by its
+        // table; an unknown one leaves the device record to hint
+        if let ([b], false, false) = (&boards[..], dumped, self.odd_record) {
+            return board::Ident { kind, boards: vec![*b], why: format!("the {}'s partition table", b.name()) };
+        }
         let why = match (kind, boards.as_slice()) {
             (_, [board::Board::Yp3]) => "device record T90026",
             (_, [board::Board::Yp3T28m]) => "device record T90008",

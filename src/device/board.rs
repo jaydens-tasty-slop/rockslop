@@ -220,6 +220,17 @@ pub fn sl6806(img: &[u8]) -> Ident {
     Ident { kind, boards, why }
 }
 
+/// At probe time on the YP3 family, from two sectors: the table's (0xD000)
+/// names the board of a stock build rockslop knows, with Rockbox on it or
+/// not; else the settings sector's device record hints. The whole flash
+/// decides after the backup (`from_image`).
+pub fn from_probe(kind: Kind, table: &[u8], settings: &[u8]) -> Ident {
+    match backup::board_of_table(kind, table) {
+        Some(b) => Ident { kind, boards: vec![b], why: format!("the {}'s partition table", b.name()) },
+        None => from_settings(kind, settings),
+    }
+}
+
 /// From the settings sector alone (a quick look at the YP3 at probe time).
 pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
     match kind {
@@ -330,6 +341,41 @@ mod tests {
         let mut s = vec![0xffu8; 0x4000];
         s[0x2e..0x2e + rec.len()].copy_from_slice(rec);
         s
+    }
+
+    /// The probe's two sectors: the table's header names a known stock
+    /// build's board (its FIRM length), whatever the device record says;
+    /// an unknown one leaves the record to hint.
+    #[test]
+    fn probe_reads_the_table_first() {
+        let table = |len: u32| {
+            let mut t = vec![0xffu8; 0x1000];
+            t[..0x10].copy_from_slice(&[3, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+            t[0x10..0x14].copy_from_slice(b"FIRM");
+            t[0x14..0x18].copy_from_slice(&0xE000u32.to_le_bytes());
+            t[0x18..0x1C].copy_from_slice(&len.to_le_bytes());
+            t
+        };
+        let none = settings(b"");
+        let yp3 = settings(b"CBKJ01MP3---MP3-------T90026----------D5B2C10030CF644520--------U");
+        for (len, b) in [
+            (0x192B18, Board::Yp3),
+            (0x192570, Board::Yp3), // the Genai GN-408
+            (0x174190, Board::Yp3S),
+            (0x174270, Board::Yp3S),
+            (0x1B9550, Board::Yp3A),
+            (0x1B1A00, Board::Yp3A),
+            (0x1C7450, Board::Yp3T28m),
+            (0x17B6F8, Board::Yp3V),
+        ] {
+            let id = from_probe(Kind::Yp3, &table(len), &none);
+            assert_eq!(id.boards, [b], "FIRM length 0x{len:x}");
+            assert_eq!(id.why, format!("the {}'s partition table", b.name()));
+        }
+        // an unknown build: the record, or no record
+        assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &yp3).boards, [Board::Yp3]);
+        assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &none).boards, [Board::Yp3S, Board::Yp3A]);
+        assert_eq!(from_probe(Kind::Yp3, &[], &none).boards, [Board::Yp3S, Board::Yp3A]);
     }
 
     #[test]

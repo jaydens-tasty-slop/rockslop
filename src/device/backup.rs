@@ -259,6 +259,17 @@ pub fn boot(kind: Kind, img: &[u8]) -> Boot {
     BOOTS.iter().find(|(b, r)| b.kind() == kind && hit(r)).map_or(Boot::Unknown, |(b, _)| Boot::Is(*b))
 }
 
+/// The board whose stock build has this table header (the SL6801's sector
+/// at 0xD000): its FIRM entry gives stock's own length, which nothing
+/// rewrites, so it holds with Rockbox on the unit too. A hint for the
+/// probe: the boot loader is checked once the whole flash is read.
+pub fn board_of_table(kind: Kind, sector: &[u8]) -> Option<Board> {
+    let h = hex(&sha256(sector.get(..0x1C)?));
+    let mut hit = BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h));
+    let (b, _) = hit.next()?;
+    hit.all(|(o, _)| o == b).then_some(*b)
+}
+
 /// The bytes of an image's boot region that must be the player's own for
 /// it to be written back: the ranges `BOOTS` hashes (for the TS17 family,
 /// nothing yet).

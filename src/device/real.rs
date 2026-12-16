@@ -427,9 +427,11 @@ impl Real {
                 } else {
                     ev.probe("FLASH", format!("P25Q16H 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true));
                 }
-                // which board: the settings sector's record (a hint; the
-                // backup's stock firmware decides, in flash)
-                let id = board::from_settings(Kind::Yp3, &y.read_sector(Kind::Yp3.geometry().unit.0)?);
+                // which board: the table's header, else the settings
+                // sector's record (a hint; the whole flash decides after
+                // the backup)
+                let table = y.read_sector(0xD000)?;
+                let id = board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?);
                 model_line(&id, ev);
                 let (mv, charging, stopped) = y.battery_guard()?;
                 let what = if stopped {
