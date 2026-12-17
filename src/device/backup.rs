@@ -242,6 +242,10 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // keys) with the brand's logo, in its own build of yp3_2.0.43: FIRM
     // length 0x192570, TONE at 0x1a1000 (rockslop#2's triage kit)
     (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "ca23eb0ca75fbaa89fd8fbabe086e5a4d1ad8e6750e9f273d96eae092b9e9983")]),
+    // a YP3 (device record T90026, the YP3's keys, with its own ladder
+    // levels) in another stock build: FIRM length 0x178418, TONE at
+    // 0x187000 (a triage kit emailed 2026-12-17)
+    (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "7f5e4a43c8e1d59e2a1c01dd9da47e06db30d482e467acecd8e621f5ed53bf65")]),
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "8fcf7b63b576031a34b279cb81cfefd8ddf13f0423a168ef53c6296a6c35b7ad")]),
     // the black YP3-S's stock build (FIRM length 0x174270): rockslop#3,
     // #4, #11; the same board (new-targets/YP3-S.md, 2026-12-10)
@@ -306,6 +310,7 @@ pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
 const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43", "72c3484c208998740a8f7e5e69856947b81dce7a57ade8bc55a4b6f5ac9a9d44"),
     (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "179d8f0be1a4a44d1b5ee03bf4409055e8c156a03f9ab98d1bf6a5504693fd05"),
+    (Board::Yp3, "FIRM 0x178418 build", "15732a19b54767621ff4276610bc26531c16a9a778142247240c49ce234e5310"),
     (Board::Yp3S, "yp3_2.0.43", "c5a3e26f050372be223dbdbf9adbfacaf7d84e457d95b4cd1914ccbd4dded338"),
     (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
     (Board::Yp3S, "yp3_2.0.43 2308151638", "64f25714b2b9d9d51b90dfcf548d3d9fddfaa82152d22c2fd3b68ec917b6b1b0"),
@@ -348,6 +353,7 @@ fn known_window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
 const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43", "739c75d5cfca0edf0ed232818deac41f9a1a0ca18c08d1fea6cdd397521de2d8"),
     (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "867fd0fc668296fce7c675eff36081cf3156b6897b5ef1b59731581e844141ff"),
+    (Board::Yp3, "FIRM 0x178418 build", "aaaadcfbae55b8b5471d5f550471ca18edb053417f362e32c8dc8e6baf289313"),
     (Board::Yp3S, "yp3_2.0.43", "24dbe877648aba80a58014d632fa297baa01a6ed75fbb88cd5c448fa491336b3"),
     (Board::Yp3A, "yp3_2.0.0", "c9a34ac2105e99fc6385ced571e3b5c75a1346a2e1f7e4a3a14ebf7740ccdc38"),
     (Board::Yp3A, "yp3_2.0.0 2604221652", "2e0471690219ae50622925a0db56473037d87a8eaa6495a04757eef4b46e661c"),
