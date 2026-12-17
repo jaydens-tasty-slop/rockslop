@@ -286,6 +286,8 @@ struct LinkState {
     saw_os: bool,
     /// Rockbox's card has been searched for a stock backup
     card_looked: bool,
+    /// the model the player's USB id told last (its Rockbox's)
+    told: Option<Board>,
 }
 
 enum PkgState {
@@ -1486,6 +1488,16 @@ impl App {
                 }
                 if let Some(s) = seen {
                     let busy = self.hub.busy;
+                    // a model its Rockbox's USB id tells (the M7's, the
+                    // TS28's): its steps and keys, as if picked (once: a
+                    // pick after that stands)
+                    if s.board != self.link.told {
+                        self.link.told = s.board;
+                        if let Some(b) = s.board.filter(|&b| b != self.link_board && b.kind() == self.kind()) {
+                            self.link_board = b;
+                            self.hub.send(Cmd::Pick(b));
+                        }
+                    }
                     if s.mode == Mode::Rom
                         && s.access
                         && !busy

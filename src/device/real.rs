@@ -35,7 +35,7 @@ fn ident(kind: Kind) -> (u16, u16, u16, &'static [u16]) {
         Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, &[yp3::PID_ROCKBOX]),
         Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28]),
         // stock's USB disk has the download mode's id: the serial tells
-        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, yp3::PID_ROM, &[]),
+        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, yp3::PID_ROM, &[sl6806::PID_ROCKBOX_YP4, sl6806::PID_ROCKBOX_M7]),
     }
 }
 
@@ -106,7 +106,7 @@ impl Real {
 
 /// One player of a family at a time: two look the same on USB (the
 /// SL6801's and SL6806's download modes give one id and one serial on
-/// every unit, and Rockbox one id per family), so nothing tells which one
+/// every unit, and Rockbox one id per build), so nothing tells which one
 /// a job would reach, or whose card it would fill.
 fn one_player(kind: Kind) -> Result<(), String> {
     let n = players(&usb::list(), kind);
@@ -165,6 +165,9 @@ fn seen_in(list: &[usb::Attached]) -> Vec<Seen> {
             let board = match (mode, p) {
                 (Mode::Rockbox, ts17::PID_ROCKBOX) if kind == Kind::Ts17 => Some(board::Board::Ts17),
                 (Mode::Rockbox, ts17::PID_ROCKBOX_TS28) if kind == Kind::Ts17 => Some(board::Board::Ts28),
+                // (the D30 has no Rockbox build yet)
+                (Mode::Rockbox, sl6806::PID_ROCKBOX_YP4) if kind == Kind::Yp4 => Some(board::Board::Yp4),
+                (Mode::Rockbox, sl6806::PID_ROCKBOX_M7) if kind == Kind::Yp4 => Some(board::Board::M7),
                 _ => None,
             };
             out.push(Seen { kind, mode, access: ok || !opened, board });
@@ -1947,6 +1950,15 @@ mod tests {
         assert_eq!(players(&[rockbox.clone(), rockbox.clone()], Kind::Yp3), 2);
         assert_eq!(players(&[rom.clone(), rockbox], Kind::Yp3), 2);
         assert_eq!(players(&[rom.clone(), rom], Kind::Ts17), 0);
+        // the YP4's and the M7's Rockbox are the YP4 family's, not the YP3's
+        let yp4 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0004, ok: true, serial: None };
+        let m7 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0005, ok: true, serial: None };
+        let yp3 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0001, ok: true, serial: None };
+        assert_eq!(players(&[yp3.clone(), yp4.clone(), m7.clone()], Kind::Yp3), 1);
+        assert_eq!(players(&[yp3, yp4.clone(), m7.clone()], Kind::Yp4), 2);
+        let seen = seen_in(&[yp4, m7]);
+        assert!(seen.iter().all(|s| s.kind == Kind::Yp4 && s.mode == Mode::Rockbox));
+        assert_eq!(seen.iter().map(|s| s.board).collect::<Vec<_>>(), [Some(board::Board::Yp4), Some(board::Board::M7)]);
     }
 
     /// One rule for the CELL line and for refusing: 3.3 V or more passes,

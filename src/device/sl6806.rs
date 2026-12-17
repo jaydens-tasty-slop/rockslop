@@ -16,6 +16,12 @@ use super::yp3::{PID_ROM, SERIAL_SL6806, VID};
 use crate::err;
 use std::time::Duration;
 
+/// Rockbox's USB ids (VID 0x1209, pid.codes), one per build: the YP4's
+/// and the M7's (from 2026-12-18; builds before then answered as the
+/// YP3's 0x0001).
+pub const PID_ROCKBOX_YP4: u16 = 0x0004;
+pub const PID_ROCKBOX_M7: u16 = 0x0005;
+
 pub const FLASH_SIZE: u32 = 4 << 20;
 pub const SECTOR: u32 = 4096;
 /// The YP4's window: Rockbox's image goes from FIRM (0x10000); the loader

@@ -170,11 +170,15 @@ impl Sim {
         self.board.clone().or_else(|| self.picked.filter(|b| b.kind() == kind).map(|b| vec![b]))
     }
 
-    /// The model Rockbox's USB id tells (the TS17 family's builds differ).
+    /// The model Rockbox's USB id tells (one id per build; the D30 has
+    /// no build yet).
     fn bus_board(&self, kind: Kind) -> Option<board::Board> {
         match (kind, self.boards(kind).as_deref()) {
             (Kind::Ts17, Some([board::Board::Ts28])) => Some(board::Board::Ts28),
             (Kind::Ts17, _) => Some(board::Board::Ts17),
+            (Kind::Yp4, Some([board::Board::M7])) => Some(board::Board::M7),
+            (Kind::Yp4, Some([board::Board::D30])) => None,
+            (Kind::Yp4, _) => Some(board::Board::Yp4),
             _ => None,
         }
     }

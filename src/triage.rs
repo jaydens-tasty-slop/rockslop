@@ -10,7 +10,7 @@
 
 use crate::device::board::Board;
 use crate::device::usb::{self, Plugged};
-use crate::device::{backup, ts17, yp3, Kind};
+use crate::device::{backup, sl6806, ts17, yp3, Kind};
 use crate::err;
 use crate::pkg::{hex, sha256};
 use serde_json::{json, Value};
@@ -123,6 +123,8 @@ impl Class {
             (0x1209, yp3::PID_ROCKBOX, _) => Class::Rockbox(Board::Yp3),
             (0x1209, ts17::PID_ROCKBOX, _) => Class::Rockbox(Board::Ts17),
             (0x1209, ts17::PID_ROCKBOX_TS28, _) => Class::Rockbox(Board::Ts28),
+            (0x1209, sl6806::PID_ROCKBOX_YP4, _) => Class::Rockbox(Board::Yp4),
+            (0x1209, sl6806::PID_ROCKBOX_M7, _) => Class::Rockbox(Board::M7),
             _ => Class::Unknown,
         }
     }
@@ -457,6 +459,8 @@ mod tests {
         assert_eq!(Class::of(&adfu), k(Family::Lark, true));
         assert_eq!(Class::of(&adfu).readable(), Some(Kind::Ts17));
         assert_eq!(Class::of(&dev(0x1209, 0x0003, None)), Class::Rockbox(Board::Ts28));
+        assert_eq!(Class::of(&dev(0x1209, 0x0004, None)), Class::Rockbox(Board::Yp4));
+        assert_eq!(Class::of(&dev(0x1209, 0x0005, None)), Class::Rockbox(Board::M7));
         assert_eq!(Class::of(&dev(0x046d, 0xc52b, None)), Class::Unknown);
         for kind in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
             assert_eq!(Class::of(&in_download_mode(kind)), Class::Known { family: Family::of(kind), rom: true });

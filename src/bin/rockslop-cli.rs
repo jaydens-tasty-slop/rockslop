@@ -697,6 +697,8 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
             continue;
         }
         let s = h.find(kind).map(|s| (s.mode, s.access));
+        // a model its Rockbox's USB id tells (the M7's)
+        let told = h.find(kind).and_then(|s| s.board).or(model);
         // asked, and still running Rockbox: the keys after all
         if kind == Kind::Yp3 && kicked && !by_hand && s.is_some_and(|x| x.0 == Mode::Rockbox) {
             by_hand = true;
@@ -724,7 +726,7 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
                     )
                 }
                 (Kind::Yp4, None) => println!("{}", m_usb(None)),
-                (Kind::Yp4, Some((m, _))) => println!("the player is running {}: unplug it. {}", mode_name(m), m_usb(None)),
+                (Kind::Yp4, Some((m, _))) => println!("the {} is running {}: unplug it. {}", told.map_or("player", Board::name), mode_name(m), m_usb(told)),
             }
         }
         let asks = match kind {
