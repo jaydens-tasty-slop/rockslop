@@ -528,7 +528,7 @@ waiting for Rockbox's USB disk
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 card online: {0}
-card: {0} MiB free of {1} MiB, {2} KiB clusters
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
 removed {0} stale plugin/codec files
 removed {0}: the firmware is in flash, not on the card
 {0} files written

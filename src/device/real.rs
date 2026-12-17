@@ -1506,7 +1506,9 @@ fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard
     let boot = format!(".rockbox/rockbox.{}", pkg.get("target").unwrap_or(kind.id()));
     let old_boot = (!keep.contains(boot.as_str())).then(|| card.mount.join(&boot));
     if let Some(sp) = sdcard::space(&card) {
-        ev.dim(format!("card: {} MiB free of {} MiB, {} KiB clusters", sp.free >> 20, sp.total >> 20, sp.cluster >> 10));
+        // (the filesystem too: what a log has to show when a sync fails)
+        let fs = if card.fs.is_empty() { "filesystem unknown" } else { card.fs.as_str() };
+        ev.dim(format!("card: {fs}, {} MiB free of {} MiB, {} KiB clusters", sp.free >> 20, sp.total >> 20, sp.cluster >> 10));
         let gone: Vec<&Path> = stale.iter().map(|p| p.as_path()).chain(old_boot.as_deref()).collect();
         let (need, old) = room(&card.mount, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &gone, &sp);
         if sp.free + old < need + (1 << 20) {
