@@ -13,6 +13,63 @@ pub struct Link {
     ep_out: u8,
     mps: usize,
     pending: Vec<u8>,
+    /// the port's courtesy lock, if it has one: let go after the handle
+    _port: Option<std::sync::Arc<port_lock::Held>>,
+}
+
+/// Per-port courtesy locks: other tools on a test bench (auto-rockbox)
+/// keep `/tmp/auto-rockbox-usb-<bus>-<ports>.lock` for each port they
+/// drive. A link to a port holds that file's lock exclusively while it is
+/// open, if the file exists (rockslop never makes one). A link opened
+/// again while an older one lives shares the hold: one per port per
+/// process.
+#[cfg(unix)]
+mod port_lock {
+    use std::collections::BTreeMap;
+    use std::os::unix::io::AsRawFd;
+    use std::sync::{Arc, Mutex, Weak};
+
+    #[derive(Debug)]
+    pub struct Held(#[allow(dead_code)] std::fs::File);
+
+    static HELD: Mutex<BTreeMap<String, Weak<Held>>> = Mutex::new(BTreeMap::new());
+
+    /// Ok(None): the port has no lock file. Err: another tool holds it.
+    pub fn take(port: &str) -> Result<Option<Arc<Held>>, String> {
+        let p = format!("/tmp/auto-rockbox-usb-{port}.lock");
+        let mut held = HELD.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(h) = held.get(&p).and_then(Weak::upgrade) {
+            return Ok(Some(h));
+        }
+        let Ok(f) = std::fs::File::open(&p) else { return Ok(None) };
+        if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+            return Err(super::held(&p));
+        }
+        let h = Arc::new(Held(f));
+        held.retain(|_, w| w.strong_count() > 0);
+        held.insert(p, Arc::downgrade(&h));
+        Ok(Some(h))
+    }
+}
+
+#[cfg(not(unix))]
+mod port_lock {
+    pub struct Held;
+
+    pub fn take(_port: &str) -> Result<Option<std::sync::Arc<Held>>, String> {
+        Ok(None)
+    }
+}
+
+/// Another tool holds the player: `lock` is the lock file it holds.
+pub fn held(lock: &str) -> String {
+    err!(E205, "another tool holds the player ({lock})")
+}
+
+/// A device's port, as Linux names it in sysfs: "5-3.1.4".
+fn port_name(d: &rusb::Device<Context>) -> Option<String> {
+    let ports = d.port_numbers().ok().filter(|p| !p.is_empty())?;
+    Some(format!("{}-{}", d.bus_number(), ports.iter().map(u8::to_string).collect::<Vec<_>>().join(".")))
 }
 
 thread_local! {
@@ -252,6 +309,29 @@ mod tests {
         assert_eq!(super::device_ids(r"USB\ROOT_HUB30\4&1"), None);
         assert_eq!(super::device_ids(""), None);
     }
+
+    #[cfg(unix)]
+    #[test]
+    fn port_locks() {
+        use super::port_lock::take;
+        use std::os::unix::io::AsRawFd;
+        let port = format!("test-{}", std::process::id());
+        let p = format!("/tmp/auto-rockbox-usb-{port}.lock");
+        let ex = |f: &std::fs::File| unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0;
+        assert!(take(&port).unwrap().is_none(), "no file, no lock (and none made)");
+        assert!(!std::path::Path::new(&p).exists());
+        std::fs::write(&p, b"").unwrap();
+        let a = take(&port).unwrap().expect("held");
+        let b = take(&port).unwrap().expect("held again");
+        assert!(std::sync::Arc::ptr_eq(&a, &b), "a link opened again shares the hold");
+        let other = std::fs::File::open(&p).unwrap();
+        assert!(!ex(&other), "another tool can't have it meanwhile");
+        drop((a, b));
+        assert!(ex(&other), "let go with the last link");
+        assert!(take(&port).unwrap_err().starts_with("E205"), "held by another tool");
+        drop(other);
+        std::fs::remove_file(&p).unwrap();
+    }
 }
 
 /// Wait until (vid, pid) shows up (and stays up for ~0.3 s).
@@ -303,14 +383,26 @@ impl Link {
         Link::open_with(vid, pid, |_| true)
     }
 
-    /// The same, for the first (vid, pid) whose serial `want` takes.
+    /// The same, for the first (vid, pid) whose serial `want` takes, on a
+    /// port no other tool holds (`port_lock`).
     pub fn open_with(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Link, String> {
-        let dev = ctx()
-            .devices()
-            .map_err(|e| usb_err("usb", e))?
-            .iter()
-            .find(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref())))
-            .ok_or_else(|| err!(E210, "{vid:04x}:{pid:04x} not connected"))?;
+        let devs = ctx().devices().map_err(|e| usb_err("usb", e))?;
+        let mut held = None;
+        let mut pick = None;
+        for d in devs.iter().filter(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref()))) {
+            match port_name(&d).map_or(Ok(None), |p| port_lock::take(&p)) {
+                Ok(lock) => {
+                    pick = Some((d, lock));
+                    break;
+                }
+                Err(e) => held = Some(e),
+            }
+        }
+        let (dev, port) = match (pick, held) {
+            (Some(p), _) => p,
+            (None, Some(e)) => return Err(e),
+            (None, None) => return Err(err!(E210, "{vid:04x}:{pid:04x} not connected")),
+        };
         let cfg = dev.active_config_descriptor().or_else(|_| dev.config_descriptor(0)).map_err(|e| usb_err("descriptor", e))?;
         let mut found = None;
         for intf in cfg.interfaces() {
@@ -346,7 +438,7 @@ impl Link {
             }
         }
         h.claim_interface(iface).map_err(|e| usb_err("claim", e))?;
-        Ok(Link { h, iface, ep_in, ep_out, mps: mps.max(64), pending: Vec::new() })
+        Ok(Link { h, iface, ep_in, ep_out, mps: mps.max(64), pending: Vec::new(), _port: port })
     }
 
     pub fn serial(&self) -> Option<String> {

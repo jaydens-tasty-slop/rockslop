@@ -56,7 +56,7 @@ fn dev_lock(kind: Kind) -> Result<DevLock, String> {
     let p = format!("/tmp/{}dev.lock", kind.id());
     let Ok(f) = std::fs::OpenOptions::new().write(true).open(&p) else { return Ok(DevLock(None)) };
     if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err(err!(E205, "another tool holds the player ({p})"));
+        return Err(usb::held(&p));
     }
     Ok(DevLock(Some(f)))
 }
