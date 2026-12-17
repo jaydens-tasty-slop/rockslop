@@ -421,11 +421,12 @@ impl Real {
                 }
                 ev.probe("CPU", format!("CORTEX-M4 r0p1 (0x{:08X})", info[8]), Some(true));
                 let j = y.jedec()?;
-                if j != yp3::JEDEC {
-                    let v = format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]);
-                    ev.past(err!(E263, "FLASH check failed: {}", fail("FLASH", v)))?;
-                } else {
-                    ev.probe("FLASH", format!("P25Q16H 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true));
+                match yp3::chip(j) {
+                    Some((name, _)) => ev.probe("FLASH", format!("{name} 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true)),
+                    None => {
+                        let v = format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]);
+                        ev.past(err!(E263, "FLASH check failed: {}", fail("FLASH", v)))?;
+                    }
                 }
                 // which board: the table's header, else the settings
                 // sector's record (a hint; the whole flash decides after

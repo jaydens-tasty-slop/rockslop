@@ -38,8 +38,16 @@ pub fn entries(img: &[u8]) -> Vec<([u8; 4], u32, u32)> {
         .collect()
 }
 pub const CPUID: u32 = 0x410F_C241;
-/// P25Q16H (docs/hardware.md); RDID bytes 85 60 15
-pub const JEDEC: [u8; 3] = [0x85, 0x60, 0x15];
+/// The NOR chips rockslop writes, by their RDID bytes: the P25Q16H most
+/// units carry (docs/hardware.md), and the GigaDevice GD25Q16 on some
+/// (rockslop issue 9). The number tells the payload which idle state to
+/// insist on before an erase or a program (svc.c, flash_idle_ok).
+pub const CHIPS: &[([u8; 3], &str, u32)] = &[([0x85, 0x60, 0x15], "P25Q16H", 0), ([0xc8, 0x40, 0x15], "GD25Q16", 1)];
+
+/// A chip rockslop writes: its name and the payload's number for it.
+pub fn chip(jedec: [u8; 3]) -> Option<(&'static str, u32)> {
+    CHIPS.iter().find(|c| c.0 == jedec).map(|c| (c.1, c.2))
+}
 pub const CHARGE_LIMIT_MV: u32 = 4180;
 /// The SL6801's boot ROM in download mode answers with this serial.
 pub const SERIAL_SL6801: &str = "20201111000001";
@@ -110,6 +118,9 @@ pub struct Yp3 {
     tiny_loaded: bool,
     svc_loaded: bool,
     pub serial: Option<String>,
+    /// the payload's number for the NOR chip, once read (`jedec`); an
+    /// unknown chip gets the P25Q16H's checks, which refuse anything else
+    chip: Option<u32>,
 }
 
 fn cdb(cmd: u8, len: u32, addr: u32) -> [u8; 16] {
@@ -146,7 +157,7 @@ impl Yp3 {
         if is_sl6806(serial.as_deref()) {
             return Err(err!(E267, "this is a YP4-family player (YP4, M7 or D30), not a YP3: pick the YP4 family. Nothing was written"));
         }
-        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial })
+        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None })
     }
 
     /// SCSI INQUIRY: vendor/product string ("SMTLINK DEVICE 2.00").
@@ -254,7 +265,9 @@ impl Yp3 {
     pub fn jedec(&mut self) -> Result<[u8; 3], String> {
         let w = self.ok(Op::Jedec, [0; 3])?;
         let b = w[3].to_le_bytes();
-        Ok([b[0], b[1], b[2]])
+        let j = [b[0], b[1], b[2]];
+        self.chip = Some(chip(j).map_or(0, |c| c.1));
+        Ok(j)
     }
 
     pub fn pmu_read(&mut self, idx: u32) -> Result<u32, String> {
@@ -363,7 +376,11 @@ impl Yp3 {
         if addr < WRITABLE.0 || addr >= WRITABLE.1 {
             return Err(err!(E310, "refusing to write protected sector 0x{addr:06x}"));
         }
-        let (st, _) = self.call(Op::FlashSector, [addr, crc32(data), 0], Some(data), Duration::from_secs(8))?;
+        let chip = match self.chip {
+            Some(c) => c,
+            None => self.jedec().map(|j| chip(j).map_or(0, |c| c.1))?,
+        };
+        let (st, _) = self.call(Op::FlashSector, [addr, crc32(data), chip], Some(data), Duration::from_secs(8))?;
         match st {
             "ok" => Ok(true),
             "unchanged" => Ok(false),

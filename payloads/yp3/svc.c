@@ -1,7 +1,11 @@
 /* YP3 ROM-recovery service payload.
  *
  * Adapted for rockslop-flasher from rockbox-yp3 yp3dev/payload/svc.c
- * (unchanged except OP_JEDEC, a read-only JEDEC ID read).
+ * (unchanged except OP_JEDEC, a read-only JEDEC ID read, and the GD25Q16's
+ * idle check, not yet run on hardware: flash_idle_ok).
+ *
+ * The code fills its window (0x806000..0x806a00) to the byte: build with
+ * payloads/build.sh, and ld.lld refuses anything bigger.
  *
  * Runs inside the boot ROM's USB RUNRAM handler (exec_ret), on a private
  * stack, in the 0x806000..0x808000 window that ROM leaves unused in both the
@@ -187,13 +191,19 @@ static int flash_read(uint32_t addr, uint32_t buf)
     return transfer(0x00401503u, addr, READ_CHUNK, buf);
 }
 
-/* Validated idle state: SR1 == 0, SR2 == 2 (QE), no protection bits. */
+/* Validated idle state: SR1 == 0, SR2 == 2 (QE), no protection bits.
+ * OP_FLASH_SECTOR's a2 says which chip: 0 the Puya P25Q16H (as validated),
+ * 1 a GigaDevice GD25Q16 (C or E), which has no 15h register and whose SR2
+ * also holds bits that don't touch erase or program: the security
+ * registers' OTP locks, its dummy setting, HPF. Its SUS, CMP, QE and SRP1
+ * are checked as the Puya's are. */
 static int flash_idle_ok(void)
 {
-    uint8_t sr1, sr2, cfg;
-    int r;
-    if ((r = RDSR1(&sr1)) || (r = RDSR2(&sr2)) || (r = RDCFG(&cfg)))
+    uint8_t sr1, sr2, cfg = 0;
+    int gd = R32(ARGS + 16) == 1u, r;
+    if ((r = RDSR1(&sr1)) || (r = RDSR2(&sr2)) || (!gd && (r = RDCFG(&cfg))))
         return r;
+    if (gd) sr2 &= 0xc3u;
     return (sr1 || sr2 != 2u || (cfg & 0x9cu)) ? ST_FLASH_STATE : ST_OK;
 }
 
