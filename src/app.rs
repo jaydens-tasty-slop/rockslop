@@ -72,6 +72,9 @@ pub struct Opts {
     /// the demo's auto pilot goes for FLASH ANYWAY on a player rockslop
     /// doesn't know (and stops at the second question)
     pub anyway: bool,
+    /// `--pre-release`: every model rockslop knows is offered, released or
+    /// not, hidden or not; one with no release installs from a package file
+    pub pre_release: bool,
 }
 
 struct Actor {
@@ -684,7 +687,7 @@ fn mib(b: u64) -> String {
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
         let flavours = Board::ALL.iter().map(|b| (b.target(), opts.flavour.unwrap_or_else(|| releases::chosen_flavour(b.target())))).collect();
-        let link_board = opts.board.filter(|b| b.kind() == opts.kind && b.shown()).unwrap_or(match opts.kind {
+        let link_board = opts.board.filter(|b| b.kind() == opts.kind && (b.shown() || opts.pre_release)).unwrap_or(match opts.kind {
             Kind::Yp4 => Board::Yp4,
             _ => Board::Yp3,
         });
@@ -3759,7 +3762,7 @@ impl App {
                 2.0,
             );
             let mut x = panel.x + text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
-            for b in Board::of(kind).filter(|b| b.shown()) {
+            for b in Board::of(kind).filter(|b| b.shown() || self.opts.pre_release) {
                 let w = ui::button_width(&self.g, b.name(), 28.0).max(72.0);
                 let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
                 if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {

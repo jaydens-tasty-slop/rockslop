@@ -205,6 +205,8 @@ rockslop --demo                  # a simulated player; nothing touches USB
 rockslop --mute                  # no sound (M toggles it; muting in the app is remembered)
 rockslop --lang deutsch          # interface language (below)
 rockslop --render-scale 0.5      # render at half the screen's resolution
+rockslop --pre-release           # offer every player, released or not: testers install
+                                 # one with no release from a package file
 
 rockslop-cli status              # players on USB, and their mode
 rockslop-cli check  rockbox-yp3-4.0.tar.xz

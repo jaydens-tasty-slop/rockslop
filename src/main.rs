@@ -187,6 +187,7 @@ async fn run(args: Vec<String>) {
         // itself (and goes on to the player it names)
         quiz: arg(&args, "--quiz").map(|q| q.split(',').map(str::to_string).collect()),
         anyway: has("--anyway"),
+        pre_release: has("--pre-release"),
         update_check: shot.is_none(),
         newer: arg(&args, "--newer"),
     };

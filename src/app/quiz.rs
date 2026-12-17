@@ -464,6 +464,7 @@ impl App {
     /// offers is taken as released, and the payload screen says.
     pub(super) fn verdict(&self, l: &Leaf) -> Verdict {
         let released = match l.what {
+            What::Board(b) if self.opts.pre_release => return Verdict::Install(b),
             What::Board(b) => self.released(b),
             _ => None,
         };
