@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中途斷了？不會遺失任何內容：關機，按住 M，連接 USB，再次寫入
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = 拔下播放器，然後按住電源鍵（YP4 上是方向鍵中央） 10 秒以上：它會重新啟動進入自己的韌體。
-COPY THE CARD FILES
-= 複製記憶卡檔案
 CARD READER
 = 讀卡機
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = 關閉播放器，然後在連接 USB 時按住 {0}，並一直按住直到連接成功
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = 拔下播放器，然後按住電源鍵（YP4 的電源鍵：方向鍵中央） 10 s：它會重新啟動進入自己的韌體
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= 此播放器的 Rockbox 還沒有 USB 磁碟：記憶卡檔案需透過讀卡機寫入
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = 播放器不在下載模式：請關機，然後在連接 USB 時按住 {0}
 the player did not come back in download mode within 5 minutes; nothing was written

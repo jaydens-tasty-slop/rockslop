@@ -1,6 +1,6 @@
 //! The player's microSD card, as Rockbox's USB mass storage exposes it
 //! (inquiry vendor "Rockbox", product "Internal Storage"), or in a card
-//! reader (`readers`: a player whose Rockbox has no USB disk yet): find its
+//! reader (`readers`: past Rockbox's USB disk): find its
 //! volume, mount it if the desktop has not, read files back past the
 //! host's cache, and eject it.
 
@@ -76,8 +76,17 @@ pub enum Look {
     Several(usize),
 }
 
+/// What a wait for the card does with what it sees.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Tick {
+    Go,
+    /// another player's disk: as if there were none
+    NotThis,
+    Cancel,
+}
+
 /// Wait for the card to be mounted (by the desktop, or by us).
-pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) -> Result<Card, String> {
+pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) -> Result<Card, String> {
     let t0 = Instant::now();
     // the unmounted volume: which, since when, failed mounts, next attempt
     let mut vol: Option<(String, Instant)> = None;
@@ -98,9 +107,11 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> bool) ->
             crate::log::line("CARD", &now);
             said = now;
         }
-        if !tick(&look, el) {
-            return Err(err!(E501, "cancelled"));
-        }
+        let look = match tick(&look, el) {
+            Tick::Cancel => return Err(err!(E501, "cancelled")),
+            Tick::NotThis => Look::Absent,
+            Tick::Go => look,
+        };
         let no_card = matches!(look, Look::NoMedia);
         let several = if let Look::Several(n) = look { Some(n) } else { None };
         match look {

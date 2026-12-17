@@ -976,12 +976,20 @@ impl Real {
         ev.dim(format!("{written} sectors rewritten"));
 
         let mut out = Outcome { backup: Some(bk.path.clone()), ..Default::default() };
-        if kind == Kind::Yp4 {
-            // no Rockbox USB disk on it yet: the card goes in a card reader
+        // rockslop can't restart the YP4 family: the user does, and its
+        // Rockbox then shows its card over USB
+        if kind == Kind::Yp4 && pkg.files.is_empty() {
             out.replug = true;
-            if !pkg.files.is_empty() {
-                ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
-            }
+            ev.phase(Phase::Done);
+            ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
+            ev.send(Event::Done(out));
+            return Ok(());
+        }
+        if kind == Kind::Yp4 {
+            drop(d);
+            (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), true, ev)?;
+            out.restart = out.reset > 0 && !pkg.usb_reload();
+            out.card = true;
             ev.phase(Phase::Done);
             ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
             ev.send(Event::Done(out));
@@ -1001,7 +1009,7 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
-        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
+        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, ev)?;
         out.restart = out.reset > 0 && !pkg.usb_reload();
         out.card = true;
         ev.phase(Phase::Done);
@@ -1018,7 +1026,10 @@ impl Real {
         // the stock backup a flash here chose for this player, if any: with
         // no flash to read, nothing tells which other one is its
         let stock = self.stock.get(&kind).cloned();
-        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), ev)?;
+        // a YP4 left in download mode (the flash's card step ran out of
+        // time): the user restarts it first
+        let by_hand = kind == Kind::Yp4 && seen_now().iter().any(|s| s.kind == kind && s.mode == Mode::Rom);
+        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), by_hand, ev)?;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
         let restart = reset > 0 && !pkg.usb_reload();
@@ -1435,18 +1446,57 @@ fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
 /// then put the stock backup there too, or take it from there when this
 /// computer has none.
 /// Returns the files and bytes on the card, and the settings reset.
-fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Result<(usize, u64, usize), String> {
+/// `by_hand`: the player is in download mode, and only the user can
+/// restart it into Rockbox (the YP4 family: unplug it, hold its power key,
+/// plug it back in). Until it leaves download mode, a Rockbox disk on this
+/// computer is another player's, and stays not this one's.
+fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, ev: &Sink) -> Result<(usize, u64, usize), String> {
     ev.phase(Phase::Sync);
+    if by_hand {
+        ev.warn("unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next");
+        ev.send(Event::NeedRestart(true));
+    }
     ev.info("waiting for Rockbox's USB disk");
     let mut asked = false;
     let mut no_disk = false;
     let mut hinted = 0.0;
     let mut several = false;
-    let card = sdcard::wait_card(Duration::from_secs(600), |look, el| {
+    let mut restart = by_hand;
+    // still in download mode (looked at about once a second); when its
+    // Rockbox was first seen on USB
+    let mut here = by_hand;
+    let mut looked = -1.0;
+    let mut up: Option<f32> = (!by_hand).then_some(0.0);
+    let mut others: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let r = sdcard::wait_card(Duration::from_secs(600), |look, el| {
+        if by_hand && el - looked >= 1.0 {
+            looked = el;
+            let seen = seen_now();
+            here = seen.iter().any(|s| s.kind == kind && s.mode == Mode::Rom);
+            if up.is_none() && seen.iter().any(|s| s.kind == kind && s.mode == Mode::Rockbox) {
+                up = Some(el);
+            }
+        }
+        let vol = match look {
+            Look::Ready(c) => Some(&c.volume),
+            Look::Unmounted(v) => Some(v),
+            _ => None,
+        };
+        if here {
+            others.extend(vol.cloned());
+        }
+        let other = vol.is_some_and(|v| others.contains(v));
+        // in download mode still, nothing on the disk side is this one's
+        let none_here = here || other || matches!(look, Look::Absent);
+        // restarted: its Rockbox on USB, or a disk that may be its
+        if restart && (up.is_some() || !none_here) {
+            restart = false;
+            ev.send(Event::NeedRestart(false));
+        }
         // Rockbox is up but offers no disk: the card's settings can keep
         // it to charging (USB Mode, on both players), or it missed the
         // connect. Said again every two minutes: one line is easily missed.
-        let absent = matches!(look, Look::Absent) && el > 25.0;
+        let absent = none_here && up.is_some_and(|t| el - t > 25.0);
         if absent != no_disk {
             no_disk = absent;
             ev.send(Event::NeedDisk(absent));
@@ -1456,7 +1506,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
             ev.warn("no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)");
         }
         // two players' disks: which card is this one's, nothing tells
-        let many = matches!(look, Look::Several(_));
+        let many = matches!(look, Look::Several(_)) && !here;
         if many != several {
             several = many;
             ev.send(Event::Several(many));
@@ -1464,7 +1514,7 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
                 ev.warn("more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on");
             }
         }
-        let none = matches!(look, Look::NoMedia);
+        let none = matches!(look, Look::NoMedia) && !here;
         if none != asked {
             asked = none;
             ev.send(Event::NeedCard(none));
@@ -1472,7 +1522,23 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, ev: &Sink) -> Re
                 ev.warn("the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)");
             }
         }
-        true
+        if other {
+            sdcard::Tick::NotThis
+        } else {
+            sdcard::Tick::Go
+        }
+    });
+    if restart {
+        ev.send(Event::NeedRestart(false));
+    }
+    // never restarted (as far as USB tells: builds before 2026-12-18 had
+    // the YP3's id)
+    let card = r.map_err(|e| match e.starts_with("E503") && by_hand && up.is_none() {
+        true => err!(
+            E506,
+            "the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)"
+        ),
+        false => e,
     })?;
     if asked {
         ev.send(Event::NeedCard(false));

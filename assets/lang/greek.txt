@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Διακόπηκε; Δεν χάθηκε τίποτα: σβήσε, κράτα M, σύνδεσε USB και κάνε ξανά flash
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) της 10 δευτερόλεπτα ή περισσότερο: επανεκκινεί στο firmware της.
-COPY THE CARD FILES
-= ΑΝΤΙΓΡΑΦΗ ΑΡΧΕΙΩΝ
 CARD READER
 = ΑΝΑΓΝΩΣΤΗΣ ΚΑΡΤΩΝ
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = σβήσε τη συσκευή, μετά κράτα το {0} όσο συνδέεις USB και συνέχισε μέχρι να συνδεθεί
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (του YP4: το κέντρο του σταυρού) 10 s: επανεκκινεί στο firmware της
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= το Rockbox αυτής της συσκευής δεν έχει ακόμη δίσκο USB: τα αρχεία κάρτας μπαίνουν με αναγνώστη καρτών
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = η συσκευή δεν είναι σε λειτουργία λήψης: σβήσε την και κράτα το {0} όσο συνδέεις USB
 the player did not come back in download mode within 5 minutes; nothing was written

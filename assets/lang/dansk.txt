@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Afbrudt? Intet er tabt: sluk den, hold M, tilslut USB og flash igen
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Tag stikket ud af afspilleren, og hold derefter dens tændtast (på YP4 midten af D-pad'en) inde i 10 sekunder eller mere: den genstarter i sin firmware.
-COPY THE CARD FILES
-= KOPIÉR KORTETS FILER
 CARD READER
 = KORTLÆSER
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = sluk afspilleren, hold derefter {0} under tilslutning af USB, og bliv ved med at holde, til den forbinder
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = tag stikket ud af afspilleren, og hold derefter tændtasten (YP4's: midten af D-pad'en) inde i 10 s: den genstarter i sin firmware
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= denne afspillers Rockbox har ingen USB-disk endnu: kortets filer lægges på med en kortlæser
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = afspilleren er ikke i downloadtilstand: sluk den, hold derefter {0} under tilslutning af USB
 the player did not come back in download mode within 5 minutes; nothing was written

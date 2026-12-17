@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Bị ngắt giữa chừng? Không mất gì: tắt máy, giữ M, cắm USB và flash lại
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Rút cáp khỏi máy, rồi giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên: máy sẽ khởi động lại vào firmware của nó.
-COPY THE CARD FILES
-= SAO CHÉP TỆP THẺ
 CARD READER
 = ĐẦU ĐỌC THẺ
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = tắt máy, rồi giữ {0} khi cắm USB và giữ cho đến khi kết nối
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = rút cáp khỏi máy, rồi giữ phím nguồn (của YP4: phím giữa của phím điều hướng) 10 s: máy khởi động lại vào firmware của nó
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= Rockbox của máy này chưa có ổ USB: tệp thẻ được chép bằng đầu đọc thẻ
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = máy không ở chế độ tải xuống: tắt máy, rồi giữ {0} khi cắm USB
 the player did not come back in download mode within 5 minutes; nothing was written

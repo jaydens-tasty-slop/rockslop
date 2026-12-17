@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 中断しましたか？何も失われていません：電源を切り、Mキーを押しながらUSBを接続し、もう一度フラッシュしてください
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = プレーヤーを取り外し、そのあと電源キー（YP4 では十字キーの中央）を 10 秒以上長押ししてください：プレーヤーは自分のファームウェアで再起動します。
-COPY THE CARD FILES
-= カードのファイルをコピー
 CARD READER
 = カードリーダー
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = プレーヤーの電源を切り、USBを接続する間 {0} キーを押し、接続されるまで押し続けてください
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = プレーヤーを取り外し、電源キー（YP4 の電源キー：十字キーの中央）を 10 s 長押し：自分のファームウェアで再起動します
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= このプレーヤーの Rockbox にはまだ USB ディスクがありません：カードのファイルはカードリーダーで入れます
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = プレーヤーはダウンロード モードではありません：電源を切り、USBを接続する間 {0} キーを押してください
 the player did not come back in download mode within 5 minutes; nothing was written

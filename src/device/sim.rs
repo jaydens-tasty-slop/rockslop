@@ -508,24 +508,32 @@ impl Sim {
             }
         }
         ev.ok("flash checksum OK");
-        if kind == Kind::Yp4 {
+        if kind == Kind::Yp4 && restoring {
             ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
-            if !restoring {
-                ev.warn("this player's Rockbox has no USB disk yet: its card files go on with a card reader");
-            }
             self.state = None;
             self.watch = None;
-            let backup = (!restoring).then(|| PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));
             ev.phase(Phase::Done);
-            ev.send(Event::Done(Outcome { restored: restoring, replug: true, backup, ..Default::default() }));
+            ev.send(Event::Done(Outcome { restored: true, replug: true, ..Default::default() }));
             return Ok(());
         }
-        ev.phase(Phase::Reboot);
-        ev.warn(if restoring { "rebooting into stock firmware" } else { "rebooting into Rockbox" });
-        self.state = None;
-        self.watch = None;
-        self.nap(1500);
         let mut out = Outcome { restored: restoring, ..Default::default() };
+        if kind == Kind::Yp4 {
+            // rockslop can't restart it: the user does, then its card
+            out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));
+            ev.phase(Phase::Sync);
+            ev.warn("unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next");
+            ev.send(Event::NeedRestart(true));
+            self.state = None;
+            self.watch = None;
+            self.nap(5000);
+            ev.send(Event::NeedRestart(false));
+        } else {
+            ev.phase(Phase::Reboot);
+            ev.warn(if restoring { "rebooting into stock firmware" } else { "rebooting into Rockbox" });
+            self.state = None;
+            self.watch = None;
+            self.nap(1500);
+        }
         if kind == Kind::Ts17 {
             // stock's own fw0_sys back in place takes the stub with it
             self.rescue = !restoring;
@@ -565,7 +573,7 @@ impl Sim {
                     ev.ok("the player loads the reset theme when USB lets go");
                 }
             }
-            out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin"));
+            out.backup = out.backup.or_else(|| Some(PathBuf::from("~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin")));
         }
         ev.phase(Phase::Done);
         ev.send(Event::Done(out));

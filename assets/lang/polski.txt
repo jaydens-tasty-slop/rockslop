@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Przerwano? Nic nie przepadło: wyłącz, trzymaj M, podłącz USB i wgraj ponownie
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Odłącz odtwarzacz, a potem przytrzymaj jego przycisk zasilania (w YP4 środek krzyżaka) przez 10 sekund lub dłużej: uruchomi się ponownie we własnym firmware.
-COPY THE CARD FILES
-= KOPIUJ PLIKI KARTY
 CARD READER
 = CZYTNIK KART
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = wyłącz odtwarzacz, potem trzymaj {0}, podłączając USB, i trzymaj, aż się połączy
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = odłącz odtwarzacz, a potem przytrzymaj przycisk zasilania (w YP4: środek krzyżaka) przez 10 s: uruchomi się ponownie we własnym firmware
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= Rockbox w tym odtwarzaczu nie ma jeszcze dysku USB: pliki karty trafiają na nią czytnikiem kart
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = odtwarzacz nie jest w trybie pobierania: wyłącz go, potem trzymaj {0}, podłączając USB
 the player did not come back in download mode within 5 minutes; nothing was written

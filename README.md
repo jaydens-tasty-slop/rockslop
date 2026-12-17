@@ -35,8 +35,11 @@ stock:
   commands, and writes only from each unit's firmware partition (FIRM)
   up to its settings (PSMP), as its own partition table gives them. The
   ROM can't read the battery, so rockslop asks you whether it's charged
-  first, and refuses if it isn't. Their Rockbox has no USB disk yet: the
-  card files go on with a card reader.
+  first, and refuses if it isn't. rockslop can't restart them: after the
+  flash you unplug the player and hold its power key, and once you plug
+  it back in, Rockbox shows its card over USB and the card files go on.
+  (`rockslop-cli reader`, or USE A CARD READER after a failed card step,
+  does the card in a card reader instead.)
 
 Touch players (the TS28 and the D30) ship two builds in each release:
 **enhanced** (our gestures and themes; the default) and **vanilla**

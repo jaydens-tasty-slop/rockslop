@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Megszakadt? Semmi sem veszett el: kapcsold ki, tartsd az M-et, csatlakoztasd az USB-t, és flashelj újra
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Húzd ki a lejátszót, majd tartsd nyomva a bekapcsológombját (a YP4-en az irányítógomb közepe) legalább 10 másodpercig: újraindul a saját firmware-ébe.
-COPY THE CARD FILES
-= KÁRTYAFÁJLOK MÁSOLÁSA
 CARD READER
 = KÁRTYAOLVASÓ
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = kapcsold ki a lejátszót, majd tartsd az {0}-et USB csatlakoztatása közben, és tartsd, amíg csatlakozik
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = húzd ki a lejátszót, majd tartsd nyomva a bekapcsológombot (a YP4-é: az irányítógomb közepe) 10 s-ig: újraindul a saját firmware-ébe
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= ennek a lejátszónak a Rockboxa még nem tud USB-lemezt: a kártyafájlok kártyaolvasóval kerülnek fel
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = a lejátszó nincs letöltő módban: kapcsold ki, majd tartsd az {0}-et USB csatlakoztatása közben
 the player did not come back in download mode within 5 minutes; nothing was written

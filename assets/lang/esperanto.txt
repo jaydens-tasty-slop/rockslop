@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Interrompita? Nenio perdiĝas: malŝaltu ĝin, tenu M, konektu USB kaj flasu denove
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli: ĝi restartas en sian programaron.
-COPY THE CARD FILES
-= KOPIU LA KARTODOSIEROJN
 CARD READER
 = KARTLEGILO
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = malŝaltu la ludilon, poste tenu {0} dum konekto de USB kaj daŭre tenu ĝis ĝi ligiĝos
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (tiu de YP4: la mezo de la direktilo) 10 s: ĝi restartas en sian programaron
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= la Rockbox de ĉi tiu ludilo ankoraŭ ne havas USB-diskon: ĝiaj kartodosieroj metiĝas per kartlegilo
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = la ludilo ne estas en elŝuta modo: malŝaltu ĝin, poste tenu {0} dum konekto de USB
 the player did not come back in download mode within 5 minutes; nothing was written

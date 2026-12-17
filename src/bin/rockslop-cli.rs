@@ -14,8 +14,7 @@
 //!                                              (a flash whose card step failed):
 //!                                              Rockbox running, no Down+RESET
 //!   rockslop-cli reader PACKAGE                the same, the card in a card reader
-//!   rockslop-cli reader PLAYER [VERSION]       (a YP4, M7 or D30: their Rockbox
-//!                                              has no USB disk yet)
+//!   rockslop-cli reader PLAYER [VERSION]       (past Rockbox's USB disk)
 //!   rockslop-cli restore PLAYER [IMAGE]        return to stock (a stock backup
 //!                                              here, else on Rockbox's card)
 //!   rockslop-cli boot PLAYER                   leave download mode: reset into
@@ -939,8 +938,8 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     Ok(())
 }
 
-/// Only the card, in a card reader: for a player whose Rockbox has no USB
-/// disk (the YP4 family, for now), or any player's card.
+/// Only the card, in a card reader, past Rockbox's USB disk: any player's
+/// card.
 fn reader(o: &Opts, path: &Path) -> Result<(), String> {
     let pkg = check(path)?;
     let kind = target(&pkg)?;
@@ -1140,6 +1139,15 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     println!("!!! is this one's. Unplug all but the one being installed; the card step then goes on.");
                     println!();
                 }
+                // the user's part: loud
+                Event::NeedRestart(true) => {
+                    bar.done();
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
+                    println!("{bell}");
+                    println!("!!! RESTART IT INTO ROCKBOX: unplug the player, then hold its power key (on the YP4,");
+                    println!("!!! the centre of the d-pad) 10 seconds or more. Plug it back in: its card is next.");
+                    println!();
+                }
                 Event::NeedDisk(true) => {
                     bar.done();
                     let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
@@ -1226,7 +1234,8 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     bar.done();
                     return Err(match package {
                         Some(p) if matches!(phase, Some(Phase::Sync | Phase::Eject)) => format!(
-                            "{e}\nthe firmware is in flash and checked: only the card is left. Once Rockbox shows its USB disk:\n  rockslop-cli sync {}",
+                            "{e}\nthe firmware is in flash and checked: only the card is left. Once Rockbox shows its USB disk:\n  rockslop-cli sync {}\nor with the card in a card reader:\n  rockslop-cli reader {}",
+                            p.display(),
                             p.display()
                         ),
                         _ => e,

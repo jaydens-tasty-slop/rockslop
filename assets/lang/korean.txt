@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = 중단됐나요? 잃은 것은 없습니다: 전원을 끄고, M 키를 누른 채 USB를 연결하여 다시 플래시하세요
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = 플레이어를 분리한 다음 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누르세요: 자체 펌웨어로 다시 시작해요.
-COPY THE CARD FILES
-= 카드 파일 복사
 CARD READER
 = 카드 리더
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = 플레이어를 끄고, USB를 연결하는 동안 {0} 키를 누른 채 연결될 때까지 계속 누르세요
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = 플레이어를 분리한 다음 전원 키(YP4의 전원 키: 방향 패드 가운데)를 10 s 누르세요: 자체 펌웨어로 다시 시작해요
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= 이 플레이어의 Rockbox에는 아직 USB 디스크가 없습니다: 카드 파일은 카드 리더로 넣습니다
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = 플레이어가 다운로드 모드가 아닙니다: 끈 다음 USB를 연결하는 동안 {0} 키를 누르세요
 the player did not come back in download mode within 5 minutes; nothing was written

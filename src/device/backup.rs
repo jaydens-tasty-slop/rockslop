@@ -432,7 +432,7 @@ pub fn from_card(kind: Kind) -> Result<Option<Backup>, String> {
         return Ok(None);
     }
     // unplugged meanwhile, or not mountable: nothing found
-    let card = match sdcard::wait_card(Duration::from_secs(15), |look, _| !matches!(look, Look::Absent)) {
+    let card = match sdcard::wait_card(Duration::from_secs(15), |look, _| if matches!(look, Look::Absent) { sdcard::Tick::Cancel } else { sdcard::Tick::Go }) {
         Ok(c) => c,
         Err(e) => {
             crate::log::line("CARD", &format!("no search for a stock backup: {e}"));

@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Eten da? Ez da ezer galtzen: itzali, eutsi M, konektatu USB eta flashatu berriro
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago: bere firmwarean berrabiarazten da.
-COPY THE CARD FILES
-= KOPIATU TXARTELEKO FITXATEGIAK
 CARD READER
 = TXARTEL-IRAKURGAILUA
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = itzali erreproduzitzailea, gero eutsi {0} USB konektatzean, eta jarraitu eusten lotu arte
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4koa: norabide-teklaren erdikoa) 10 s: bere firmwarean berrabiarazten da
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= erreproduzitzaile honen Rockbox-ek ez du USB diskorik oraindik: txartelaren fitxategiak txartel-irakurgailuarekin jartzen dira
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = erreproduzitzailea ez dago deskarga moduan: itzali, gero eutsi {0} USB konektatzean
 the player did not come back in download mode within 5 minutes; nothing was written

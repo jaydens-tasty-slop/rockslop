@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Truflað? Ekkert tapast: slökktu, haltu M, tengdu USB og flassaðu aftur
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Taktu spilarann úr sambandi og haltu svo aflhnappi (á YP4 miðja stefnuhnappsins) hans inni í 10 sekúndur eða lengur: hann endurræsist í sitt firmware.
-COPY THE CARD FILES
-= AFRITA KORTSKRÁR
 CARD READER
 = KORTALESARI
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = slökktu á spilaranum, haltu svo {0} meðan USB er tengt og haltu áfram þar til tenging næst
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = taktu spilarann úr sambandi og haltu aflhnappnum (á YP4: miðja stefnuhnappsins) inni í 10 s: hann endurræsist í sitt firmware
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= Rockbox þessa spilara er ekki með USB-disk enn: kortaskrár fara á með kortalesara
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = spilarinn er ekki í niðurhalsham: slökktu á honum og haltu svo {0} meðan USB er tengt
 the player did not come back in download mode within 5 minutes; nothing was written

@@ -384,6 +384,9 @@ struct Job {
     keys_got: Vec<KeyGot>,
     /// the YP4 family's download mode closed: connect again, holding M
     need_rom: bool,
+    /// the YP4 family, flashed: the user restarts it into Rockbox, and
+    /// its card goes on over USB
+    need_restart: bool,
     /// a card sync to a card in a card reader (Cmd::SyncTo)
     reader: bool,
     outcome: Option<Outcome>,
@@ -401,7 +404,7 @@ struct Job {
 impl Job {
     /// waiting on the user (a card, the disk, or the ROM): amber
     fn waiting(&self) -> bool {
-        self.need_card || self.need_disk || self.need_rom || self.several
+        self.need_card || self.need_disk || self.need_rom || self.several || self.need_restart
     }
 }
 
@@ -894,7 +897,7 @@ impl App {
                 self.flash = 0.9;
                 self.flash_col = pal::ACID;
                 self.world.speed = 22.0;
-                self.credits_due = !self.reader_due();
+                self.credits_due = true;
             }
             Screen::Credits => {
                 // he's been: he's back
@@ -1246,6 +1249,14 @@ impl App {
                     }
                     self.job.need_rom = b;
                 }
+                Event::NeedRestart(b) => {
+                    if b && !self.job.need_restart {
+                        self.kick = 0.7;
+                        self.flash = 0.4;
+                        self.flash_col = pal::AMBER;
+                    }
+                    self.job.need_restart = b;
+                }
                 Event::Ready => {
                     if self.link.probing {
                         self.link.probing = false;
@@ -1262,6 +1273,7 @@ impl App {
                     self.job.need_card = false;
                     self.job.need_disk = false;
                     self.job.need_rom = false;
+                    self.job.need_restart = false;
                     self.job.several = false;
                 }
                 Event::CardOffer(o) => {
@@ -1293,6 +1305,7 @@ impl App {
                         self.job.need_card = false;
                         self.job.need_disk = false;
                         self.job.need_rom = false;
+                        self.job.need_restart = false;
                         self.job.several = false;
                     } else {
                         self.link.probing = false;
@@ -1586,9 +1599,6 @@ impl App {
                 }
             }
             Screen::Complete => {
-                if self.opts.demo && self.opts.auto && self.reader_due() && self.screen_t > 3.0 {
-                    self.open_reader();
-                }
                 if is_key_pressed(KeyCode::Escape) {
                     self.go(Screen::Select);
                 } else if self.credits_due && self.screen_t > CREDITS_AFTER && !self.ui.captured {
@@ -1798,6 +1808,11 @@ impl App {
             Screen::Execute if self.job.need_card => {
                 say(Tip::Card, 6.0, tr("Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.").into())
             }
+            Screen::Execute if self.job.need_restart => say(
+                Tip::Restart,
+                4.0,
+                tr("Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.").into(),
+            ),
             Screen::Execute if self.job.need_disk => {
                 say(Tip::Disk, 3.0, tr("Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.").into())
             }
@@ -2472,13 +2487,6 @@ impl App {
 
     fn restore_from(&mut self, image: PathBuf) {
         self.send_restore(image);
-    }
-
-    /// The flash is in, and the card isn't: the player's Rockbox has no
-    /// USB disk (the YP4 family), so its card goes in a card reader.
-    fn reader_due(&self) -> bool {
-        let o = self.job.outcome.as_ref();
-        !self.job.restoring && o.is_some_and(|o| o.replug && !o.card) && self.pkg.as_ref().is_some_and(|p| p.files > 0)
     }
 
     fn open_reader(&mut self) {
@@ -4850,6 +4858,29 @@ impl App {
             if let Some(p) = self.anchor_px(self.sel, Feature::Reset) {
                 trace(p, vec2(r.x + r.w - 40.0, r.y + r.h), pal::AMBER, 1.0, t);
             }
+        } else if job.need_restart {
+            // the flash is in, and only the user can start Rockbox
+            let na = ease_out_cubic(clamp01(st.min(9.0)));
+            let r = Rect::new(cx - 250.0, 150.0, 500.0, 92.0);
+            ui::panel(r, pal::AMBER, na);
+            text::glitch_title(&self.g, tr("RESTART IT INTO ROCKBOX"), vec2(r.x + r.w / 2.0, r.y + 44.0), 26.0, pal::AMBER, Align::Center, 0.1, t, 5.0, r.w - 30.0);
+            text::draw_spaced_fit(
+                &self.g,
+                Face::Semi,
+                tr("UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN"),
+                vec2(r.x + r.w / 2.0, r.y + 72.0),
+                12.0,
+                pal::ICE,
+                Align::Center,
+                3.0,
+                r.w - 30.0,
+            );
+            if let Some(p) = self.anchor_px(self.sel, Feature::Usb) {
+                trace(p, vec2(r.x + 40.0, r.y + r.h), pal::AMBER, 1.0, t);
+            }
+            if let Some(p) = self.anchor_px(self.sel, Feature::Power) {
+                trace(p, vec2(r.x + r.w - 40.0, r.y + r.h), pal::AMBER, 1.0, t);
+            }
         } else if job.need_rom {
             // the download mode closed (the YP4 family's does): connect again
             let na = ease_out_cubic(clamp01(st.min(9.0)));
@@ -5278,14 +5309,6 @@ impl App {
                 w,
             );
         }
-        // the card is still to do: that first, in a card reader
-        if self.reader_due() {
-            let cw = ui::button_width(&self.g, tr("COPY THE CARD FILES"), 52.0).clamp(300.0, w);
-            if ui::button(&mut self.ui, &self.g, Rect::new(x0, r.y + r.h + 62.0 + extra, cw, 52.0), tr("COPY THE CARD FILES"), Tone::Primary, ba, true) {
-                self.open_reader();
-            }
-            extra += 70.0;
-        }
         // the credits: the big one, rainbow-rimmed, with a fuse burning down
         // to when they roll by themselves
         let cr = Rect::new(x0, r.y + r.h + 62.0 + extra, w.min(450.0), 52.0);
@@ -5408,19 +5431,28 @@ impl App {
                     self.start_sync();
                 }
             }
-            // a card Rockbox can't read (exFAT), or one to format before
-            // another go: how to format one FAT32
-            if e.starts_with("E511") || suspect {
-                let label = format!("{} \u{2197}", tr("FAT32 GUIDE"));
-                let gw = ui::button_width(&self.g, &label, 48.0).max(200.0);
-                // beside SYNC THE CARD if it fits, else under it
-                let (gx, gy) = if sw + 16.0 + gw <= w { (x0 + sw + 16.0, by) } else { (x0, by + 64.0) };
-                if gy > by {
+            // beside it, flowing onto the next row when the row is full:
+            // the card in a card reader instead, past Rockbox's USB disk
+            // (rockbox issues 27 and 28's card errors came through it); and
+            // for a card Rockbox can't read (exFAT), or one to format before
+            // another go, how to format one FAT32
+            let mut x = x0 + sw + 16.0;
+            let reader = (!self.job.reader).then(|| tr("USE A CARD READER").to_string());
+            let guide = (e.starts_with("E511") || suspect).then(|| format!("{} \u{2197}", tr("FAT32 GUIDE")));
+            for (k, label) in [reader, guide].into_iter().enumerate() {
+                let Some(label) = label else { continue };
+                let bw = ui::button_width(&self.g, &label, 48.0).max(200.0);
+                if x + bw > x0 + w {
                     by += 64.0;
+                    x = x0;
                 }
-                if ui::button(&mut self.ui, &self.g, Rect::new(gx, gy, gw, 48.0), &label, Tone::Secondary, ba, true) {
-                    credits::open_url(rockslop::device::sdcard::FAT32_GUIDE);
+                if ui::button(&mut self.ui, &self.g, Rect::new(x, by, bw, 48.0), &label, Tone::Secondary, ba, true) {
+                    match k {
+                        0 => self.open_reader(),
+                        _ => credits::open_url(rockslop::device::sdcard::FAT32_GUIDE),
+                    }
                 }
+                x += bw + 16.0;
             }
             by += 64.0;
         }

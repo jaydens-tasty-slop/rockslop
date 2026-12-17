@@ -28,6 +28,8 @@ pub enum Tip {
     Stock,
     Card,
     Disk,
+    /// the YP4 family, flashed: the user restarts it into Rockbox
+    Restart,
     Fail,
     /// a TS17 flashed with the rescue stub: how to use it
     Rescue,

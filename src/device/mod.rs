@@ -244,6 +244,9 @@ pub enum Event {
     NeedCard(bool),
     /// Rockbox is up but shows no USB disk: its USB Mode may be Charge Only
     NeedDisk(bool),
+    /// the flash is in, and only the user can start Rockbox (the YP4
+    /// family): unplug the player, hold its power key, plug it back in
+    NeedRestart(bool),
     /// more than one player's Rockbox disk is plugged in: the card step
     /// waits until only one is
     Several(bool),

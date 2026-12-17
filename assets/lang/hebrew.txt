@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = נקטע? שום דבר לא אבד: כבה, החזק M, חבר USB ובצע פלאש שוב
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = נתקו את הנגן, ואז החזיקו את כפתור ההפעלה (ב-YP4 זה מרכז לוח הכיוונים) שלו 10 שניות או יותר: הוא מופעל מחדש לתוך הקושחה שלו.
-COPY THE CARD FILES
-= העתק את קובצי הכרטיס
 CARD READER
 = קורא כרטיסים
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = כבה את הנגן, ואז החזק {0} בזמן חיבור USB, והמשך להחזיק עד שהחיבור נוצר
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = נתקו את הנגן, ואז החזיקו את כפתור ההפעלה (של ה-YP4: מרכז לוח הכיוונים) 10 s: הוא מופעל מחדש לתוך הקושחה שלו
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= ל-Rockbox של הנגן הזה עדיין אין דיסק USB: קובצי הכרטיס עוברים עם קורא כרטיסים
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = הנגן לא במצב הורדה: כבה אותו, ואז החזק {0} בזמן חיבור USB
 the player did not come back in download mode within 5 minutes; nothing was written

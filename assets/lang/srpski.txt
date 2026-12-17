@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Прекинуто? Ништа није изгубљено: искључи га, држи M, повежи USB и поново упиши флеш
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Ископчај плејер, затим држи његов тастер за напајање (на YP4 средина крстастог тастера) 10 секунди или дуже: поново се покреће у свој фирмвер.
-COPY THE CARD FILES
-= КОПИРАЈ ДАТОТЕКЕ КАРТИЦЕ
 CARD READER
 = ЧИТАЧ КАРТИЦА
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = искључи плејер, па држи {0} док повезујеш USB и држи док се не повеже
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = ископчај плејер, затим држи тастер за напајање (на YP4: средина крстастог тастера) 10 s: поново се покреће у свој фирмвер
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= Rockbox овог плејера још нема USB диск: датотеке картице иду преко читача картица
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = плејер није у режиму преузимања: искључи га, па држи {0} док повезујеш USB
 the player did not come back in download mode within 5 minutes; nothing was written

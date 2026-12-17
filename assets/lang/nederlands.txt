@@ -1012,8 +1012,6 @@ Cut short? Nothing is lost: switch it off, hold M, connect USB and flash again
 = Onderbroken? Er gaat niets verloren: zet hem uit, houd M ingedrukt, sluit USB aan en flash opnieuw
 Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.
 = Koppel de speler los en houd daarna zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt: hij herstart in zijn firmware.
-COPY THE CARD FILES
-= KAARTBESTANDEN KOPIËREN
 CARD READER
 = KAARTLEZER
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -1040,8 +1038,6 @@ switch the player off, then hold {0} while connecting USB, and keep holding unti
 = zet de speler uit, houd {0} ingedrukt terwijl je USB aansluit, en blijf houden tot hij verbindt
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
 = koppel de speler los en houd daarna de aan/uit-toets (die van de YP4: het midden van het richtingspad) 10 s ingedrukt: hij herstart in zijn firmware
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
-= de Rockbox van deze speler heeft nog geen USB-schijf: de kaartbestanden gaan erop met een kaartlezer
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 = de speler staat niet in downloadmodus: zet hem uit en houd {0} ingedrukt terwijl je USB aansluit
 the player did not come back in download mode within 5 minutes; nothing was written

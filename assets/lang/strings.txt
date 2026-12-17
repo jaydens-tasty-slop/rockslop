@@ -139,7 +139,6 @@ Unplug the player, then hold its power key (on the YP4, the centre of the d-pad)
 ## Card reader (a player whose Rockbox has no USB disk yet: its microSD
 ## card goes in the computer's card reader for the card files)
 # a button on the finished screen
-COPY THE CARD FILES
 # the dialog's title
 CARD READER
 Switch the player off, take its microSD card out and put it in a card reader on this computer.
@@ -159,7 +158,6 @@ download mode is back
 # {0} = the key held: M, POWER + VOL- or VOL- (stays as is)
 switch the player off, then hold {0} while connecting USB, and keep holding until it links
 unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware
-this player's Rockbox has no USB disk yet: its card files go on with a card reader
 the player is not in download mode: switch it off, then hold {0} while connecting USB
 the player did not come back in download mode within 5 minutes; nothing was written
 waiting for the player's card in a card reader
@@ -359,6 +357,8 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 # own menu words, as in the "no USB disk from Rockbox yet" log line.
 NO USB DISK
 SET USB MODE TO MASS STORAGE
+RESTART IT INTO ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
 # more than one player running Rockbox is plugged in: which card is this one's?
 UNPLUG THE OTHER PLAYERS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -406,6 +406,7 @@ format this card FAT32 (copy off its files first) or try another one
 If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
 # a button there: copies the card's files again, the firmware being in
 SYNC THE CARD
+USE A CARD READER
 FAULT
 # a button: puts a bug report (the error and the log) on the clipboard
 COPY REPORT
@@ -463,6 +464,7 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 # "USB disk": the player showing up on the computer as a USB drive
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 # the same, when only the card failed (SYNC THE CARD is the button there)
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
@@ -527,6 +529,7 @@ waiting for Rockbox's USB disk
 # and for "Mass Storage" in this language
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
 card online: {0}
 card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
 removed {0} stale plugin/codec files
@@ -603,6 +606,7 @@ the card is full: free some space on it, or format it
 {0} of {1} files did not read back correctly from the card (the first: {2})
 could not mount the player's card: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 the card is in use by another program
 cancelled
 checksum mismatch at 0x{0}
