@@ -462,6 +462,8 @@ CI (`.github/workflows/build.yml`) runs the tests and the same container
 builds for Linux, Windows and the flatpak, and publishes the release. It
 can't build for macOS (Apple's SDK can't go there): run `make macos` and
 `gh release upload TAG dist/Rockslop-macos.zip dist/rockslop-cli-macos`.
+The checklist for a release, hardware smoke included, is
+[docs/releasing.md](docs/releasing.md).
 
 ## Layout
 
