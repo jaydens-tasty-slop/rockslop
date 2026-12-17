@@ -5327,9 +5327,9 @@ impl App {
         let suspect = self.job.error.as_deref().is_some_and(sdcard::card_fault);
         let sub = match self.job.phase {
             _ if suspect && card_only && !self.job.reader => {
-                tr("the firmware is in flash and checked, but this card may be fake or worn out: put in another one, then SYNC THE CARD")
+                tr("the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD")
             }
-            _ if suspect => tr("this card may be fake or worn out: try another one"),
+            _ if suspect => tr("format this card FAT32 (copy off its files first) or try another one"),
             _ if card_only && !self.job.reader => {
                 tr("the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD")
             }
@@ -5378,8 +5378,9 @@ impl App {
                     self.start_sync();
                 }
             }
-            // a card Rockbox can't read (exFAT): how to format one FAT32
-            if e.starts_with("E511") {
+            // a card Rockbox can't read (exFAT), or one to format before
+            // another go: how to format one FAT32
+            if e.starts_with("E511") || suspect {
                 let label = format!("{} \u{2197}", tr("FAT32 GUIDE"));
                 let gw = ui::button_width(&self.g, &label, 48.0).max(200.0);
                 // beside SYNC THE CARD if it fits, else under it

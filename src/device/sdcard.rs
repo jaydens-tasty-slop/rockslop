@@ -18,14 +18,17 @@ pub struct Card {
     pub fs: String,
 }
 
-/// The card errors a fake card (sold as bigger than it is: past its real
-/// size it loses what it is given) or a worn-out one makes: mounting it,
-/// making folders and files, writing, flushing, reading back. Not a full
-/// card, the wrong filesystem, or waits.
+/// The card errors a damaged filesystem, a fake card (sold as bigger than
+/// it is: past its real size it loses what it is given) or a worn-out one
+/// makes: mounting it, making folders and files, writing, flushing,
+/// reading back. Not a full card (E510, E524), the wrong filesystem, or
+/// waits.
 pub const CARD_FAULTS: [&str; 7] = ["E502", "E520", "E521", "E522", "E523", "E540", "E541"];
 
 /// Said beside a card fault (the CLI, and the GUI's tip, translated).
-pub const SUSPECT: &str = "Cards that fail like this are often fake (sold as bigger than they really are) or worn out, and syncing again rarely helps: put in another card. To test this one, use a card reader and f3 (H2testw on Windows).";
+/// Formatting first: a SanDisk card still holding music failed every
+/// read-back (rockbox issue 27), then took the install once formatted.
+pub const SUSPECT: &str = "If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).";
 
 /// An error a fake or worn-out card makes (`CARD_FAULTS`).
 pub fn card_fault(e: &str) -> bool {
@@ -195,9 +198,42 @@ pub fn automount() -> Duration {
     imp::AUTOMOUNT
 }
 
+/// A card's room: bytes free, its size, and its allocation unit (on FAT
+/// a cluster: every file takes whole ones, so 1800 small files want far
+/// more than their bytes).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Space {
+    pub free: u64,
+    pub total: u64,
+    pub cluster: u64,
+}
+
+impl Space {
+    /// What `size` bytes take on the card.
+    pub fn alloc(&self, size: u64) -> u64 {
+        size.div_ceil(self.cluster) * self.cluster
+    }
+}
+
+pub fn space(card: &Card) -> Option<Space> {
+    imp::space(&card.mount)
+}
+
 /// Bytes free on the card.
 pub fn free_space(card: &Card) -> Option<u64> {
-    imp::free_space(&card.mount)
+    space(card).map(|s| s.free)
+}
+
+/// statvfs: on FAT, Linux and macOS give the cluster as the block size.
+#[cfg(unix)]
+fn statvfs_space(p: &Path) -> Option<Space> {
+    let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok()?;
+    let mut s: libc::statvfs = unsafe { std::mem::zeroed() };
+    if unsafe { libc::statvfs(c.as_ptr(), &mut s) } != 0 {
+        return None;
+    }
+    let unit = s.f_frsize as u64;
+    Some(Space { free: s.f_bavail as u64 * unit, total: s.f_blocks as u64 * unit, cluster: unit.clamp(512, 1 << 20) })
 }
 
 /// Flush a written file to the card.
@@ -365,13 +401,8 @@ mod imp {
         (ready, idle)
     }
 
-    pub fn free_space(p: &Path) -> Option<u64> {
-        let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok()?;
-        let mut s: libc::statvfs = unsafe { std::mem::zeroed() };
-        if unsafe { libc::statvfs(c.as_ptr(), &mut s) } != 0 {
-            return None;
-        }
-        Some(s.f_bavail as u64 * s.f_frsize as u64)
+    pub fn space(p: &Path) -> Option<Space> {
+        statvfs_space(p)
     }
 
     pub fn drop_cache(_card: &mut Card) -> Result<(), String> {
@@ -509,13 +540,8 @@ mod imp {
         (ready, idle)
     }
 
-    pub fn free_space(p: &Path) -> Option<u64> {
-        let c = std::ffi::CString::new(p.as_os_str().as_encoded_bytes()).ok()?;
-        let mut s: libc::statvfs = unsafe { std::mem::zeroed() };
-        if unsafe { libc::statvfs(c.as_ptr(), &mut s) } != 0 {
-            return None;
-        }
-        Some(s.f_bavail as u64 * s.f_frsize as u64)
+    pub fn space(p: &Path) -> Option<Space> {
+        statvfs_space(p)
     }
 
     /// Unmount and mount again: the only sure way past the unified cache.
@@ -546,7 +572,7 @@ mod imp {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE, INVALID_HANDLE_VALUE};
     use windows_sys::Win32::Storage::FileSystem::{
-        CreateFileW, GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW, FILE_SHARE_READ, FILE_SHARE_WRITE,
+        CreateFileW, GetDiskFreeSpaceExW, GetDiskFreeSpaceW, GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW, FILE_SHARE_READ, FILE_SHARE_WRITE,
         OPEN_EXISTING,
     };
     use windows_sys::Win32::System::Ioctl::{
@@ -695,11 +721,17 @@ mod imp {
         (ready, Vec::new())
     }
 
-    pub fn free_space(p: &Path) -> Option<u64> {
+    pub fn space(p: &Path) -> Option<Space> {
         let w = wide(&p.to_string_lossy());
-        let mut free = 0u64;
-        let ok = unsafe { GetDiskFreeSpaceExW(w.as_ptr(), &mut free, std::ptr::null_mut(), std::ptr::null_mut()) };
-        (ok != 0).then_some(free)
+        let (mut free, mut total) = (0u64, 0u64);
+        if unsafe { GetDiskFreeSpaceExW(w.as_ptr(), &mut free, &mut total, std::ptr::null_mut()) } == 0 {
+            return None;
+        }
+        // the cluster wants the root ("E:\\"), which the mount is
+        let (mut spc, mut bps, mut nfree, mut ntotal) = (0u32, 0u32, 0u32, 0u32);
+        let ok = unsafe { GetDiskFreeSpaceW(w.as_ptr(), &mut spc, &mut bps, &mut nfree, &mut ntotal) } != 0;
+        let cluster = if ok { spc as u64 * bps as u64 } else { 32 << 10 };
+        Some(Space { free, total, cluster: cluster.clamp(512, 1 << 20) })
     }
 
     fn letter(card: &Card) -> char {

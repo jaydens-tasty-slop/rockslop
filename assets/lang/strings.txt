@@ -400,9 +400,9 @@ the firmware is in flash and checked; the card was not fully updated
 # the same, where the player's own USB disk takes the card: SYNC THE CARD
 # is the button below, which copies the files again
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
-the firmware is in flash and checked, but this card may be fake or worn out: put in another one, then SYNC THE CARD
-this card may be fake or worn out: try another one
-Cards that fail like this are often fake (sold as bigger than they really are) or worn out, and syncing again rarely helps: put in another card. To test this one, use a card reader and f3 (H2testw on Windows).
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+format this card FAT32 (copy off its files first) or try another one
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
 # a button there: copies the card's files again, the firmware being in
 SYNC THE CARD
 FAULT
@@ -518,6 +518,7 @@ waiting for Rockbox's USB disk
 no USB disk from Rockbox yet: if it is set to charge only, unplug the player, hold any key and plug it back in (or set Settings > General Settings > System > USB > USB Mode to Mass Storage)
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 card online: {0}
+card: {0} MiB free of {1} MiB, {2} KiB clusters
 removed {0} stale plugin/codec files
 removed {0}: the firmware is in flash, not on the card
 {0} files written
@@ -587,6 +588,7 @@ this package is for {0}, not {1}
 this player's flash at 0x{0} is not what the package was built for; nothing was written
 the package has no firmware image
 the card needs {0} MiB free; it has {1} MiB
+the card is full: free some space on it, or format it
 {0} did not read back correctly from the card
 {0} of {1} files did not read back correctly from the card (the first: {2})
 could not mount the player's card: {0}

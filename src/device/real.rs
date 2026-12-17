@@ -1456,25 +1456,29 @@ fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard
         ev.past(sdcard::not_fat(&card.fs))?;
     }
     let total = pkg.card_bytes();
-    if let Some(free) = sdcard::free_space(&card) {
-        let old = dir_size(&card.mount.join(".rockbox"));
-        if free + old < total + (1 << 20) {
-            return Err(err!(E510, "the card needs {} MiB free; it has {} MiB", total >> 20, (free + old) >> 20));
-        }
-    }
     // Plugins and codecs are tied to the core's exact build: stale ones
-    // left from an older build would refuse to load, so remove them.
+    // left from an older build would refuse to load, so they go.
     let keep: std::collections::HashSet<&str> = pkg.files.iter().map(|f| f.path.as_str()).collect();
+    let stale = stale_binaries(&card.mount, &keep);
     // The firmware is in flash. A copy on the card (Rockbox's own packaging
     // puts one there) makes Rockbox offer, once USB lets go, to reboot into
     // it from the card, which these players can't do ("ROLO error").
     let boot = format!(".rockbox/rockbox.{}", pkg.get("target").unwrap_or(kind.id()));
-    if !keep.contains(boot.as_str()) && std::fs::remove_file(card.mount.join(&boot)).is_ok() {
+    let old_boot = (!keep.contains(boot.as_str())).then(|| card.mount.join(&boot));
+    if let Some(sp) = sdcard::space(&card) {
+        ev.dim(format!("card: {} MiB free of {} MiB, {} KiB clusters", sp.free >> 20, sp.total >> 20, sp.cluster >> 10));
+        let gone: Vec<&Path> = stale.iter().map(|p| p.as_path()).chain(old_boot.as_deref()).collect();
+        let (need, old) = room(&card.mount, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &gone, &sp);
+        if sp.free + old < need + (1 << 20) {
+            return Err(err!(E510, "the card needs {} MiB free; it has {} MiB", need >> 20, (sp.free + old) >> 20));
+        }
+    }
+    if old_boot.as_ref().is_some_and(|p| std::fs::remove_file(p).is_ok()) {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }
-    let stale = prune(&card.mount, &keep);
-    if stale > 0 {
-        ev.dim(format!("removed {stale} stale plugin/codec files"));
+    let removed = stale.iter().filter(|p| std::fs::remove_file(p).is_ok()).count();
+    if removed > 0 {
+        ev.dim(format!("removed {removed} stale plugin/codec files"));
     }
     // a switch to another build: what it can't use goes back to its default
     let reset = match reset_settings(&card.mount, &pkg.reset(), pkg.get("flavour")) {
@@ -1715,7 +1719,7 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
     fn open_at(p: &Path, at: u64) -> Result<BufWriter<std::fs::File>, String> {
         if at == 0 {
             if let Some(parent) = p.parent() {
-                std::fs::create_dir_all(parent).map_err(|e| err!(E520, "{}: {e}", parent.display()))?;
+                std::fs::create_dir_all(parent).map_err(|e| full(&e).unwrap_or_else(|| err!(E520, "{}: {e}", parent.display())))?;
             }
         }
         let f = if at == 0 {
@@ -1723,7 +1727,7 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
         } else {
             std::fs::OpenOptions::new().write(true).open(p).and_then(|mut f| f.seek(SeekFrom::Start(at)).map(|_| f))
         };
-        Ok(BufWriter::with_capacity(256 << 10, f.map_err(|e| err!(E521, "{}: {e}", p.display()))?))
+        Ok(BufWriter::with_capacity(256 << 10, f.map_err(|e| full(&e).unwrap_or_else(|| err!(E521, "{}: {e}", p.display())))?))
     }
     enum To {
         /// the card's copy, how far it matches, a buffer for its bytes
@@ -1753,12 +1757,12 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
             }
         }
         if let To::Write(w) = &mut to {
-            let write_err = |e: std::io::Error| err!(E522, "card write: {e}");
+            let write_err = |e: std::io::Error| full(&e).unwrap_or_else(|| err!(E522, "card write: {e}"));
             w.write_all(chunk).map_err(write_err)?;
             left = left.saturating_sub(chunk.len() as u64);
             if left == 0 {
                 w.flush().map_err(write_err)?;
-                sdcard::sync_file(w.get_ref()).map_err(|e| err!(E523, "card sync: {e}"))?;
+                sdcard::sync_file(w.get_ref()).map_err(|e| full(&e).unwrap_or_else(|| err!(E523, "card sync: {e}")))?;
             }
         }
         Ok(())
@@ -1793,15 +1797,26 @@ fn stock_to_card(card: &sdcard::Card, b: &Backup, ev: &Sink) -> Result<Option<(S
     Ok(Some((rel, img)))
 }
 
-fn dir_size(p: &Path) -> u64 {
-    let Ok(rd) = std::fs::read_dir(p) else { return 0 };
-    rd.flatten()
-        .map(|e| match e.file_type() {
-            Ok(t) if t.is_dir() => dir_size(&e.path()),
-            Ok(_) => e.metadata().map(|m| m.len()).unwrap_or(0),
-            Err(_) => 0,
-        })
-        .sum()
+/// What the package takes on the card, and what the card gives back as
+/// the sync goes: the package's files already there (written over in
+/// place) and the files removed first (`gone`). Whole clusters each, and
+/// one for each folder still to make: 1800 files on 32 KiB clusters take
+/// half again their bytes.
+fn room<'a>(mount: &Path, files: impl Iterator<Item = (&'a str, u64)>, dirs: &[String], gone: &[&Path], sp: &sdcard::Space) -> (u64, u64) {
+    let on_card = |p: &Path| std::fs::metadata(p).ok().filter(|m| m.is_file()).map_or(0, |m| sp.alloc(m.len()));
+    let (mut need, mut old) = (0, 0);
+    for (rel, size) in files {
+        need += sp.alloc(size);
+        old += on_card(&mount.join(rel));
+    }
+    need += dirs.iter().filter(|d| !mount.join(d).is_dir()).count() as u64 * sp.cluster;
+    old += gone.iter().map(|p| on_card(p)).sum::<u64>();
+    (need, old)
+}
+
+/// E524: the card filled up during the sync. Not a card fault.
+fn full(e: &std::io::Error) -> Option<String> {
+    (e.kind() == std::io::ErrorKind::StorageFull).then(|| err!(E524, "the card is full: free some space on it, or format it"))
 }
 
 /// E541: files read back from the card as other than what was written,
@@ -1814,28 +1829,29 @@ fn misread(bad: &[&str], of: usize, first: &str) -> String {
     err!(E541, "{what}")
 }
 
-fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
-    fn walk(root: &Path, dir: &Path, keep: &std::collections::HashSet<&str>, n: &mut usize) {
+/// The plugins and codecs on the card that aren't the package's.
+fn stale_binaries(mount: &Path, keep: &std::collections::HashSet<&str>) -> Vec<PathBuf> {
+    fn walk(root: &Path, dir: &Path, keep: &std::collections::HashSet<&str>, out: &mut Vec<PathBuf>) {
         let Ok(rd) = std::fs::read_dir(dir) else { return };
         for e in rd.flatten() {
             let p = e.path();
             if p.is_dir() {
-                walk(root, &p, keep, n);
+                walk(root, &p, keep, out);
                 continue;
             }
             let Ok(rel) = p.strip_prefix(root) else { continue };
             let rel = rel.to_string_lossy().replace('\\', "/");
             let binary = rel.ends_with(".rock") || rel.ends_with(".codec") || rel.ends_with(".ovl");
-            if binary && !keep.contains(rel.as_str()) && std::fs::remove_file(&p).is_ok() {
-                *n += 1;
+            if binary && !keep.contains(rel.as_str()) {
+                out.push(p);
             }
         }
     }
-    let mut n = 0;
+    let mut out = Vec::new();
     for sub in [".rockbox/rocks", ".rockbox/codecs"] {
-        walk(mount, &mount.join(sub), keep, &mut n);
+        walk(mount, &mount.join(sub), keep, &mut out);
     }
-    n
+    out
 }
 
 #[cfg(test)]
@@ -1850,6 +1866,36 @@ mod tests {
         assert_eq!(many, "E541: 3 of 10 files did not read back correctly from the card (the first: a)");
         assert!(sdcard::card_fault(&many) && sdcard::card_fault("E522: card write: Input/output error"));
         assert!(!sdcard::card_fault("E510: the card needs 9 MiB free; it has 1 MiB") && !sdcard::card_fault("E219: two"));
+    }
+
+    /// A card that fills up mid-sync says so (E524), not that it may be
+    /// fake: /dev/full answers every write with ENOSPC, as a full card does.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn full_card_says_full() {
+        let mut sink = card_file(PathBuf::from("/dev/full"), 4, Rc::new(Cell::new(false)), || {}).unwrap();
+        let e = sink(b"abcd").unwrap_err();
+        assert!(e.starts_with("E524: the card is full"), "{e}");
+        assert!(!sdcard::card_fault(&e));
+    }
+
+    /// The space check counts whole clusters, a cluster for each folder
+    /// still to make, and gives back what the sync writes over or removes.
+    #[test]
+    fn room_counts_clusters() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-room-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join(".rockbox/rocks")).unwrap();
+        std::fs::write(dir.join(".rockbox/a.bmp"), vec![0u8; 40000]).unwrap();
+        std::fs::write(dir.join(".rockbox/rocks/old.rock"), b"stale").unwrap();
+        let sp = sdcard::Space { free: 0, total: 0, cluster: 32 << 10 };
+        assert_eq!((sp.alloc(0), sp.alloc(1), sp.alloc(32 << 10), sp.alloc((32 << 10) + 1)), (0, 32 << 10, 32 << 10, 64 << 10));
+        let files = [(".rockbox/a.bmp", 40000), (".rockbox/b.txt", 1)];
+        let dirs = [".rockbox".to_string(), ".rockbox/rocks".to_string(), ".rockbox/codecs".to_string()];
+        let gone = [dir.join(".rockbox/rocks/old.rock")];
+        let gone: Vec<&Path> = gone.iter().map(|p| p.as_path()).collect();
+        // a.bmp 64 KiB, b.txt 32 KiB, codecs/ 32 KiB; a.bmp and old.rock back
+        assert_eq!(room(&dir, files.into_iter(), &dirs, &gone, &sp), (128 << 10, 96 << 10));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// E219's count: two players alike in download mode (one id, one
