@@ -5396,12 +5396,16 @@ impl App {
         for (k, l) in lines.iter().enumerate() {
             text::draw(&self.g, Face::Mono, &text::decode(l, window(st, 0.3, 0.6), t, 9), vec2(x0 + 2.0, 222.0 + k as f32 * 19.0), 14.0, pal::AMBER, Align::Left);
         }
-        let r = Rect::new(x0, 256.0 + lines.len().saturating_sub(1) as f32 * 19.0, w, 220.0);
-        let pa = window(st, 0.4, 0.5);
         let e = self.job.error.clone().unwrap_or_default();
+        let el = ui::wrap(&self.g, Face::Mono, &e, 13.0, w - 44.0);
+        // with only the card to do, as tall as the error needs: the card's
+        // buttons below may take four rows in a long language
+        let eh = if card_only { (88.0 + el.len().min(8) as f32 * 18.0).clamp(140.0, 220.0) } else { 220.0 };
+        let r = Rect::new(x0, 256.0 + lines.len().saturating_sub(1) as f32 * 19.0, w, eh);
+        let pa = window(st, 0.4, 0.5);
         ui::panel(r, pal::RED, pa);
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 28.0), r.w - 44.0, &fault_title(&e), pal::RED, pa, t);
-        for (k, l) in ui::wrap(&self.g, Face::Mono, &e, 13.0, r.w - 44.0).iter().take(8).enumerate() {
+        for (k, l) in el.iter().take(8).enumerate() {
             text::draw(&self.g, Face::Mono, l, vec2(r.x + 22.0, r.y + 62.0 + k as f32 * 18.0), 13.0, pal::alpha(pal::ICE, pa), Align::Left);
         }
         let ba = window(st, 0.8, 0.5);
@@ -5410,6 +5414,8 @@ impl App {
         // or one with a known boot loader and another table (E303)
         let unknown = !self.job.restoring && self.pkg.is_some() && (e.starts_with("E158") || e.starts_with("E303"));
         let mut by = r.y + r.h + 30.0;
+        // BACK's x and y, and the next row's y, when the card buttons place it
+        let mut back = None;
         if unknown {
             // triage first; flashing it anyway is asked again
             let sw = ui::button_width(&self.g, tr("TRIAGE IT"), 48.0).clamp(240.0, w);
@@ -5454,24 +5460,26 @@ impl App {
                 }
                 x += bw + 16.0;
             }
-            by += 64.0;
+            // BACK flows on after them: where long labels take a row each,
+            // a row of its own would push the last row off the screen
+            back = Some(if x + 140.0 > x0 + w { (x0, by + 64.0, by + 120.0) } else { (x, by + 4.0, by + 64.0) });
         }
         let rh = if card_only || unknown { 40.0 } else { 48.0 };
         let tone = if unknown { Tone::Secondary } else { Tone::Primary };
         // with only the card to do, SYNC THE CARD is the retry: the whole
         // job again would want download mode for a flash that's done
-        let back_x = if card_only { x0 } else { x0 + 200.0 };
+        let (back_x, back_y, next_y) = back.unwrap_or((x0 + 200.0, by, by + rh + 16.0));
         if !card_only && ui::button(&mut self.ui, &self.g, Rect::new(x0, by, 180.0, rh), tr("RETRY"), tone, ba, true) {
             // the same job again: a failed restore restores
             self.to_stock = self.job.restoring;
             self.go(Screen::Link);
         }
-        if ui::button(&mut self.ui, &self.g, Rect::new(back_x, by, 140.0, rh), tr("BACK"), Tone::Secondary, ba, true) {
+        if ui::button(&mut self.ui, &self.g, Rect::new(back_x, back_y, 140.0, rh), tr("BACK"), Tone::Secondary, ba, true) {
             self.go(Screen::Select);
         }
-        self.copy_button(Rect::new(x0, by + rh + 16.0, 220.0, 38.0), &e, ba);
+        self.copy_button(Rect::new(x0, next_y, 220.0, 38.0), &e, ba);
         let bw = ui::button_width(&self.g, tr("REPORT A BUG"), 38.0).clamp(180.0, (w - 240.0).max(180.0));
-        if ui::button(&mut self.ui, &self.g, Rect::new(x0 + 240.0, by + rh + 16.0, bw, 38.0), tr("REPORT A BUG"), Tone::Bright, ba, true) {
+        if ui::button(&mut self.ui, &self.g, Rect::new(x0 + 240.0, next_y, bw, 38.0), tr("REPORT A BUG"), Tone::Bright, ba, true) {
             self.report_bug();
         }
     }
