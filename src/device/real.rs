@@ -1804,15 +1804,12 @@ fn dir_size(p: &Path) -> u64 {
         .sum()
 }
 
-/// E541: files read back from the card as other than what was written.
-/// More than one is a card that loses what it is given (a fake one, its
-/// size made up, or a worn one), and writing again does not help.
+/// E541: files read back from the card as other than what was written,
+/// and how many (what to do is the front ends' card-fault warning).
 fn misread(bad: &[&str], of: usize, first: &str) -> String {
     let what = match bad.len() {
-        1 => format!("{first} did not read back correctly from the card: try SYNC THE CARD again, and if it fails again, use another card"),
-        n => format!(
-            "{n} of {of} files did not read back correctly from the card (the first: {first}): the card is losing what is written to it, as a fake or worn-out card does, and writing again won't help. Use another card, or test this one in a card reader (f3, or H2testw on Windows)"
-        ),
+        1 => format!("{first} did not read back correctly from the card"),
+        n => format!("{n} of {of} files did not read back correctly from the card (the first: {first})"),
     };
     err!(E541, "{what}")
 }
@@ -1848,10 +1845,11 @@ mod tests {
     /// E541 says how much of the card was bad, and what to do about it.
     #[test]
     fn misread_counts() {
-        let one = misread(&["a"], 10, "a");
-        assert!(one.starts_with("E541") && one.contains("a did not read back") && one.contains("try SYNC THE CARD again"));
+        assert_eq!(misread(&["a"], 10, "a"), "E541: a did not read back correctly from the card");
         let many = misread(&["a", "b", "c"], 10, "a");
-        assert!(many.starts_with("E541") && many.contains("3 of 10 files") && many.contains("(the first: a)") && many.contains("won't help"));
+        assert_eq!(many, "E541: 3 of 10 files did not read back correctly from the card (the first: a)");
+        assert!(sdcard::card_fault(&many) && sdcard::card_fault("E522: card write: Input/output error"));
+        assert!(!sdcard::card_fault("E510: the card needs 9 MiB free; it has 1 MiB") && !sdcard::card_fault("E219: two"));
     }
 
     /// E219's count: two players alike in download mode (one id, one

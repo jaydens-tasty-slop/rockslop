@@ -278,6 +278,9 @@ fn main() -> ExitCode {
         Err(e) => {
             // the error's number leads, as in the GUI
             eprintln!("{e}");
+            if rockslop::device::sdcard::card_fault(&e) {
+                eprintln!("{}", rockslop::device::sdcard::SUSPECT);
+            }
             if rockslop::log::enabled() {
                 rockslop::log::line("FAIL", &e);
                 eprintln!("log: {}", rockslop::log::path().display());

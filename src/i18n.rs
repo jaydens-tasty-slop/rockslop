@@ -553,6 +553,8 @@ mod tests {
         // the waiver's terms live in the library, for the CLI too
         // and triage's ways out of download mode
         missing.extend(rockslop::triage::WAY_OUT.into_iter().filter(|s| !keys.contains(s)).map(String::from));
+        // and the card-fault warning (the CLI says it too)
+        missing.extend([rockslop::device::sdcard::SUSPECT].into_iter().filter(|s| !keys.contains(s)).map(String::from));
         // and the keys triage asks for
         missing.extend(rockslop::device::KEY_ASK.into_iter().filter(|s| !keys.contains(s)).map(String::from));
         for (head, body) in rockslop::consent::CLAUSES {

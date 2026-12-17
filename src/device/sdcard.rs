@@ -18,6 +18,20 @@ pub struct Card {
     pub fs: String,
 }
 
+/// The card errors a fake card (sold as bigger than it is: past its real
+/// size it loses what it is given) or a worn-out one makes: mounting it,
+/// making folders and files, writing, flushing, reading back. Not a full
+/// card, the wrong filesystem, or waits.
+pub const CARD_FAULTS: [&str; 7] = ["E502", "E520", "E521", "E522", "E523", "E540", "E541"];
+
+/// Said beside a card fault (the CLI, and the GUI's tip, translated).
+pub const SUSPECT: &str = "Cards that fail like this are often fake (sold as bigger than they really are) or worn out, and syncing again rarely helps: put in another card. To test this one, use a card reader and f3 (H2testw on Windows).";
+
+/// An error a fake or worn-out card makes (`CARD_FAULTS`).
+pub fn card_fault(e: &str) -> bool {
+    CARD_FAULTS.iter().any(|c| e.strip_prefix(c).is_some_and(|rest| rest.starts_with(": ")))
+}
+
 /// How to format a card FAT32 (README), for a card Rockbox can't read.
 pub const FAT32_GUIDE: &str = "https://github.com/jaydens-tasty-slop/rockslop#format-a-card-fat32";
 

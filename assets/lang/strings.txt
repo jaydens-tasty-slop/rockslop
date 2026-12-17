@@ -400,6 +400,9 @@ the firmware is in flash and checked; the card was not fully updated
 # the same, where the player's own USB disk takes the card: SYNC THE CARD
 # is the button below, which copies the files again
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
+the firmware is in flash and checked, but this card may be fake or worn out: put in another one, then SYNC THE CARD
+this card may be fake or worn out: try another one
+Cards that fail like this are often fake (sold as bigger than they really are) or worn out, and syncing again rarely helps: put in another card. To test this one, use a card reader and f3 (H2testw on Windows).
 # a button there: copies the card's files again, the firmware being in
 SYNC THE CARD
 FAULT
@@ -585,6 +588,7 @@ this player's flash at 0x{0} is not what the package was built for; nothing was 
 the package has no firmware image
 the card needs {0} MiB free; it has {1} MiB
 {0} did not read back correctly from the card
+{0} of {1} files did not read back correctly from the card (the first: {2})
 could not mount the player's card: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 the card is in use by another program

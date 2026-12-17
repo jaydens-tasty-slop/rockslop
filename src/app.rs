@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{real::Real, sdcard::Offer, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::device::{real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -1777,6 +1777,8 @@ impl App {
             }
             // the rescue stub is on it now: what to do if it won't start
             Screen::Complete if self.kind() == Kind::Ts17 && !self.job.restoring => say(Tip::Rescue, 2.5, tr(ts17::help(self.target())).into()),
+            // the card itself failed: another card, not another try
+            Screen::Fail if self.job.error.as_deref().is_some_and(sdcard::card_fault) => say(Tip::Fail, 2.0, tr(sdcard::SUSPECT).into()),
             // only the card failed: SYNC THE CARD is the retry there
             Screen::Fail if self.card_only() => say(Tip::Fail, 4.0, tr("SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.").into()),
             Screen::Fail => say(Tip::Fail, 4.0, tr("RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.").into()),
@@ -5322,7 +5324,12 @@ impl App {
         // what the failed job changed: the flash is checked before the
         // reboot, and the card is only reached after it
         let card_only = self.card_only();
+        let suspect = self.job.error.as_deref().is_some_and(sdcard::card_fault);
         let sub = match self.job.phase {
+            _ if suspect && card_only && !self.job.reader => {
+                tr("the firmware is in flash and checked, but this card may be fake or worn out: put in another one, then SYNC THE CARD")
+            }
+            _ if suspect => tr("this card may be fake or worn out: try another one"),
             _ if card_only && !self.job.reader => {
                 tr("the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD")
             }
