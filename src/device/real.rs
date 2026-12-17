@@ -1537,18 +1537,24 @@ fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard
     if !sums.is_empty() {
         ev.info("reading the written files back from the card");
     }
-    // the files left as they were are checked already
+    // the files left as they were are checked already. All the rest are
+    // read, a bad one or not: how many are bad tells a card that lost one
+    // file from one that keeps little of what it is given.
     let mut checked = same_bytes;
+    let mut bad: Vec<&str> = Vec::new();
     for (k, (rel, sum)) in sums.iter().enumerate() {
         let data = sdcard::read_back(&card.mount.join(rel)).map_err(|e| err!(E540, "{rel}: {e}"))?;
         if sha256(&data) != *sum {
-            return Err(err!(E541, "{rel} did not read back correctly from the card"));
+            bad.push(rel);
         }
         checked += data.len() as u64;
         if k % 4 == 0 {
             ev.send(Event::ReadBack(rel.clone(), data.len() as u64));
         }
         ev.progress(0.7 + 0.3 * checked as f32 / total.max(1) as f32);
+    }
+    if let Some(first) = bad.first() {
+        return Err(misread(&bad, sums.len(), first));
     }
     if !sums.is_empty() {
         ev.ok(format!("{} files read back: sha256 OK", sums.len()));
@@ -1798,6 +1804,19 @@ fn dir_size(p: &Path) -> u64 {
         .sum()
 }
 
+/// E541: files read back from the card as other than what was written.
+/// More than one is a card that loses what it is given (a fake one, its
+/// size made up, or a worn one), and writing again does not help.
+fn misread(bad: &[&str], of: usize, first: &str) -> String {
+    let what = match bad.len() {
+        1 => format!("{first} did not read back correctly from the card: try SYNC THE CARD again, and if it fails again, use another card"),
+        n => format!(
+            "{n} of {of} files did not read back correctly from the card (the first: {first}): the card is losing what is written to it, as a fake or worn-out card does, and writing again won't help. Use another card, or test this one in a card reader (f3, or H2testw on Windows)"
+        ),
+    };
+    err!(E541, "{what}")
+}
+
 fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
     fn walk(root: &Path, dir: &Path, keep: &std::collections::HashSet<&str>, n: &mut usize) {
         let Ok(rd) = std::fs::read_dir(dir) else { return };
@@ -1825,6 +1844,15 @@ fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// E541 says how much of the card was bad, and what to do about it.
+    #[test]
+    fn misread_counts() {
+        let one = misread(&["a"], 10, "a");
+        assert!(one.starts_with("E541") && one.contains("a did not read back") && one.contains("try SYNC THE CARD again"));
+        let many = misread(&["a", "b", "c"], 10, "a");
+        assert!(many.starts_with("E541") && many.contains("3 of 10 files") && many.contains("(the first: a)") && many.contains("won't help"));
+    }
 
     /// E219's count: two players alike in download mode (one id, one
     /// serial) are two, and so are two running Rockbox; one is one.

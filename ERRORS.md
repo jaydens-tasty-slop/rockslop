@@ -147,7 +147,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E533 | Windows: the card's volume could not be opened. | Close anything using the card. Flash again. |
 | E534 | Windows: another program has the card open. | Close it. Flash again. |
 | E540 | A file could not be read back from the card. | Try another card. |
-| E541 | A file read back from the card is not what was written. | The card is failing or fake. Use another. |
+| E541 | Files read back from the card are not what was written (it says how many). | One file: sync again. More: the card is failing or fake (its size made up), and syncing again won't help. Use another, or test it in a card reader (f3, H2testw). |
 | E601 | GitHub could not be reached: no network, a proxy or firewall in the way, or GitHub is down. The reason follows. | Check the connection, then RETRY. Or download the package from the releases page and use **USE A FILE**. |
 | E602 | GitHub answered, but not with the list or the file. `403` or `429` means this address has used up its 60 requests an hour. | Wait an hour, or use **USE A FILE** with a package downloaded in a browser. |
 | E603 | GitHub's list of releases could not be read. | Try again later. Report it if it stays. |
