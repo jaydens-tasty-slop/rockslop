@@ -333,6 +333,17 @@ impl Backend for Sim {
                 self.picked = Some(b);
                 Ok(())
             }
+            Cmd::Kick(Kind::Yp3) => {
+                ev.info("asking Rockbox to restart in download mode");
+                self.nap(300);
+                self.rockbox = false;
+                self.kicked = Some(self.now());
+                self.state = Some((Kind::Yp3, Mode::Rockbox));
+                self.nap(1500);
+                ev.ok("Rockbox restarted in download mode");
+                ev.send(Event::Ready);
+                Ok(())
+            }
             Cmd::Kick(kind) => {
                 ev.info("stock firmware detected: ACTIONSUSBD");
                 self.nap(300);

@@ -339,14 +339,51 @@ fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
             ev.send(Event::Ready);
             Ok(())
         }
-        Kind::Yp3 => Err(err!(
-            E252,
-            "the YP3 enters download mode by hand: hold its boot key while connecting USB (YP3 Down, YP3-S Left, YP3-A Right)"
-        )),
+        // Rockbox running: it restarts in download mode when asked. If it
+        // can't be asked, the wait for the keys goes on as before.
+        Kind::Yp3 => {
+            match recovery_request(yp3::PID_ROCKBOX, ev) {
+                Ok(()) if wait_mode(kind, &[Mode::Rom], Duration::from_secs(20), |_| {}).is_some() => {
+                    ev.ok("Rockbox restarted in download mode")
+                }
+                Ok(()) => ev.warn("the player did not come back in download mode: enter it by hand"),
+                Err(e) => ev.warn(format!("{e}: enter download mode by hand")),
+            }
+            // the job is over either way
+            ev.send(Event::Ready);
+            Ok(())
+        }
         Kind::Yp4 => Err(err!(
             E253,
             "the YP4, M7 and D30 enter download mode by hand: switch it off, then hold its key while connecting USB (YP4 M, M7 Power + Vol-, D30 Vol-)"
         )),
+    }
+}
+
+/// Rockbox's recovery request (usb_core.c, in builds with
+/// HAVE_REBOOT_RECOVERY: the YP3 family's releases): a vendor request to
+/// the device that restarts the player in its download mode, no keys.
+/// Rockbox is showing its card, so the computer lets go of it first. The
+/// error is a plain reason.
+fn recovery_request(pid: u16, ev: &Sink) -> Result<(), String> {
+    let c = usb::Control::open(ROCKBOX_VID, pid)?;
+    match sdcard::look() {
+        Look::Ready(card) => {
+            sdcard::unmount(&card).map_err(|e| format!("could not unmount the player's card ({e})"))?;
+            ev.dim(format!("unmounted the player's card ({})", card.mount.display()));
+        }
+        Look::Several(_) => return Err("more than one player's card is on this computer".into()),
+        _ => {}
+    }
+    ev.info("asking Rockbox to restart in download mode");
+    match c.vendor_out(0x52, 0x5242, 0x5243, Duration::from_secs(2)) {
+        usb::Sent::Done => Ok(()),
+        usb::Sent::Refused => Err("this Rockbox build doesn't take the request".into()),
+        // a player that restarts at once can drop the status stage
+        usb::Sent::Unsure(e) => {
+            ev.dim(format!("the request: {e}"));
+            Ok(())
+        }
     }
 }
 

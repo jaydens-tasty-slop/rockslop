@@ -73,7 +73,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E245 | TS17: the helper crashed. | Unplug, enter download mode again, retry. Report it if it repeats. |
 | E250 | TS17: the stock firmware gave an unexpected identity. Left alone. | Enter download mode by hand: hold POWER about 4 s while connecting. |
 | E251 | The player did not come back in download mode. | Enter download mode by hand. |
-| E252 | The YP3 cannot be switched to download mode by software. | Unplug, power off, hold the boot key while connecting USB: Down on the YP3, Left on the YP3-S, Right on the YP3-A. |
+| E252 | Older versions: the YP3 could not be switched to download mode by software. (Now one running Rockbox is asked to restart in it.) | Unplug it. YP3: power off (hold the centre key), then hold Down. YP3-S: slide the power switch off, then hold Left. YP3-A: slide the power switch off, then hold Right. Keep holding while connecting USB. |
 | E253 | The YP4, M7 and D30 cannot be switched to download mode by software. | Switch it off, then hold M while connecting USB, and keep holding until it links. |
 | E260 | YP3: the USB device is not a SmartLink boot ROM. Nothing was written. | Check it is a YP3 in download mode. |
 | E261 | TS17: wrong chip ID. Nothing was written. | Check it is a TS17. |

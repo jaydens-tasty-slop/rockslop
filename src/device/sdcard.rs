@@ -265,6 +265,12 @@ pub fn eject(card: &Card) -> Result<(), String> {
     imp::eject(card)
 }
 
+/// Let go of the card's volume but leave the disk (and the player) on
+/// the bus. A plain reason on error, as eject's.
+pub fn unmount(card: &Card) -> Result<(), String> {
+    imp::unmount(card)
+}
+
 /// Run a helper tool (udisksctl, diskutil); stdout, or stderr as the error
 /// (a plain reason: callers that fail with it give it a number).
 #[cfg(unix)]
@@ -418,6 +424,10 @@ mod imp {
         Ok(f)
     }
 
+    pub fn unmount(card: &Card) -> Result<(), String> {
+        udisks(&["unmount", "--no-user-interaction", "-b", &card.volume]).map(|_| ())
+    }
+
     pub fn eject(card: &Card) -> Result<(), String> {
         udisks(&["unmount", "--no-user-interaction", "-b", &card.volume])?;
         // power-off also tells the player the host is done with the disk
@@ -556,6 +566,10 @@ mod imp {
 
     pub fn open_uncached(path: &Path) -> std::io::Result<std::fs::File> {
         std::fs::File::open(path)
+    }
+
+    pub fn unmount(card: &Card) -> Result<(), String> {
+        run("diskutil", &["unmount", &card.volume]).map(|_| ())
     }
 
     pub fn eject(card: &Card) -> Result<(), String> {
@@ -765,6 +779,15 @@ mod imp {
 
     pub fn open_uncached(path: &Path) -> std::io::Result<std::fs::File> {
         std::fs::File::open(path)
+    }
+
+    pub fn unmount(card: &Card) -> Result<(), String> {
+        let h = open_volume(letter(card), GENERIC_READ | GENERIC_WRITE).ok_or("cannot open the card's volume")?;
+        if !lock(&h) {
+            return Err("the card is in use by another program".into());
+        }
+        ioctl(&h, FSCTL_DISMOUNT_VOLUME, &[], &mut []);
+        Ok(())
     }
 
     pub fn eject(card: &Card) -> Result<(), String> {

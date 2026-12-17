@@ -182,6 +182,7 @@ identity verified
 PROBING
 boot ROM online
 forcing download mode
+asking it to restart in download mode
 ROCKBOX RUNNING
 # the download-mode steps are listed above this status
 follow the steps above
@@ -489,6 +490,15 @@ AUTOMATIC
 ## {0}, {1}, ... are numbers, hex values, paths or names.
 stock firmware on the bus: asking it for download mode
 {0} acknowledged 0xCB: rebooting into ADFU
+asking Rockbox to restart in download mode
+Rockbox restarted in download mode
+the player did not come back in download mode: enter it by hand
+{0}: enter download mode by hand
+unmounted the player's card ({0})
+could not unmount the player's card ({0})
+more than one player's card is on this computer
+this Rockbox build doesn't take the request
+the request: {0}
 attaching to {0}
 sector CRC32 scan on the player
 dumping {0} KiB

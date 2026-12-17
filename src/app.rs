@@ -1501,6 +1501,20 @@ impl App {
                         self.link.kicked = true;
                         self.hub.send(Cmd::Kick(Kind::Ts17));
                     }
+                    // a YP3 running Rockbox restarts in download mode when
+                    // asked (else the keys on screen): once it has had time
+                    // to show its card, and the look there for a stock
+                    // backup is over (asking unmounts the card)
+                    if s.mode == Mode::Rockbox
+                        && self.kind() == Kind::Yp3
+                        && !self.link.kicked
+                        && !busy
+                        && self.stock_rx.is_none()
+                        && self.link.seen_at.is_some_and(|t| self.time - t > 5.0)
+                    {
+                        self.link.kicked = true;
+                        self.hub.send(Cmd::Kick(Kind::Yp3));
+                    }
                 } else if !self.link.probing && self.kind() != Kind::Yp4 {
                     // (the YP4 family's download mode may close by itself)
                     self.link.probed_at = None;
@@ -3925,6 +3939,10 @@ impl App {
                     (Mode::Rom, _) => (tr("PROBING"), tr("boot ROM online").to_string()),
                     (Mode::Stock, Kind::Ts17) => (tr("STOCK FIRMWARE"), tr("forcing download mode").to_string()),
                     (Mode::Stock, Kind::Yp3 | Kind::Yp4) => (tr("STOCK FIRMWARE"), tr("follow the steps above").to_string()),
+                    // a YP3 is asked to restart in download mode first
+                    (Mode::Rockbox, Kind::Yp3) if !self.link.kicked || self.hub.busy => {
+                        (tr("ROCKBOX RUNNING"), tr("asking it to restart in download mode").to_string())
+                    }
                     (Mode::Rockbox, _) => (tr("ROCKBOX RUNNING"), tr("follow the steps above").to_string()),
                 },
             }

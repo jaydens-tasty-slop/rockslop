@@ -666,22 +666,42 @@ fn waiver(o: &Opts) -> Result<(), String> {
     Ok(())
 }
 
-/// Wait for `kind` in download mode, explaining how to get it there and
-/// nudging a TS17 out of stock firmware.
-fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
+/// Wait for `kind` (the `model`, if named) in download mode, explaining
+/// how to get it there and asking a TS17 on stock firmware, or a YP3
+/// running Rockbox, to go there itself.
+fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(), String> {
     h.send(Cmd::Watch(Some(kind)));
     let t0 = Instant::now();
     let mut said: Option<Option<(Mode, bool)>> = None;
     let mut kicked = false;
+    let mut by_hand = false;
+    // The bus is judged only from a fresh look: one that came in since the
+    // start (or after a second: nothing changed), and again since any
+    // asking. The hub doesn't look while it asks, so until its next look
+    // a player already back in download mode still shows as it was.
+    let mut fresh = false;
     loop {
         for e in h.poll() {
             match e {
                 Event::Log(l, s) => log(l, &s),
                 Event::Failed(e) => return Err(e),
+                Event::Presence(_) => fresh = !h.busy,
                 _ => {}
             }
         }
+        if !kicked && t0.elapsed() > Duration::from_secs(1) {
+            fresh = true;
+        }
+        if !fresh {
+            std::thread::sleep(Duration::from_millis(100));
+            continue;
+        }
         let s = h.find(kind).map(|s| (s.mode, s.access));
+        // asked, and still running Rockbox: the keys after all
+        if kind == Kind::Yp3 && kicked && !by_hand && s.is_some_and(|x| x.0 == Mode::Rockbox) {
+            by_hand = true;
+            println!("so by hand: {}", yp3_by_hand(model));
+        }
         if said != Some(s) {
             said = Some(s);
             match (kind, s) {
@@ -692,12 +712,9 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
                 (_, Some((_, false))) => {
                     return Err(err!(E202, "{} is connected but this user may not open it: {}", kind.name(), permission_hint()))
                 }
-                (Kind::Yp3, None) => println!(
-                    "waiting for the YP3: unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel; Vol+ on a look-alike with volume keys on the side) while\n  connecting USB; release once it is found. (Or hold Down and tap RESET.)"
-                ),
-                (Kind::Yp3, Some((m, _))) => {
-                    println!("the YP3 is running {}: unplug it, power it off (hold the centre key), hold Down, and reconnect", mode_name(m))
-                }
+                (Kind::Yp3, None) => println!("waiting for the {}: {}", model.map_or("YP3", Board::name), yp3_by_hand(model)),
+                (Kind::Yp3, Some((Mode::Rockbox, _))) if !kicked => println!("the {} is running Rockbox: asking it to restart in download mode", model.map_or("YP3", Board::name)),
+                (Kind::Yp3, Some((m, _))) => println!("the {} is running {}: {}", model.map_or("YP3", Board::name), mode_name(m), yp3_by_hand(model)),
                 (Kind::Ts17, None) => println!("waiting for the TS17: connect it over USB, switched on"),
                 (Kind::Ts17, Some((Mode::Stock, _))) => println!("stock firmware: asking it to reboot into download mode"),
                 (Kind::Ts17, Some((m, _))) => {
@@ -710,14 +727,41 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind) -> Result<(), String> {
                 (Kind::Yp4, Some((m, _))) => println!("the player is running {}: unplug it. {}", mode_name(m), m_usb(None)),
             }
         }
-        if kind == Kind::Ts17 && s.map(|x| x.0) == Some(Mode::Stock) && !kicked && !h.busy {
+        let asks = match kind {
+            Kind::Ts17 => Some(Mode::Stock),
+            Kind::Yp3 => Some(Mode::Rockbox),
+            Kind::Yp4 => None,
+        };
+        if asks.is_some() && s.map(|x| x.0) == asks && !kicked && !h.busy {
             kicked = true;
+            fresh = false;
             h.send(Cmd::Kick(kind));
         }
         if t0.elapsed() > o.wait {
             return Err(err!(E201, "timed out waiting for the player"));
         }
         std::thread::sleep(Duration::from_millis(100));
+    }
+}
+
+/// How a YP3-family player gets to download mode by hand: each board
+/// reads its own boot key, and the S and A switch off with a slide
+/// switch; all three when the model isn't known.
+fn yp3_by_hand(model: Option<Board>) -> String {
+    let tail = "while connecting USB; release once it is found";
+    match model {
+        Some(Board::Yp3S) => format!("unplug it and slide its power switch off, then hold Left\n  (left of the round pad) {tail}"),
+        Some(Board::Yp3A) => format!("unplug it and slide its power switch off, then hold Right\n  (right of the round pad) {tail}"),
+        Some(_) => format!(
+            "unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel; Vol+ on a look-alike with volume keys on the side)\n  {tail}. (Or hold Down and tap RESET.)"
+        ),
+        None => format!(
+            "unplug it and switch it off, then hold its boot key\n  {tail}.\n  \
+             YP3:   power off holding the centre key; hold Down (bottom of the wheel;\n         \
+             Vol+ on a look-alike with volume keys on the side), or hold Down and tap RESET\n  \
+             YP3-S: slide the power switch off; hold Left (left of the round pad)\n  \
+             YP3-A: slide the power switch off; hold Right (right of the round pad)"
+        ),
     }
 }
 
@@ -759,7 +803,7 @@ fn permission_hint() -> &'static str {
 
 fn probe(o: &Opts, kind: Kind) -> Result<(), String> {
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind)?;
+    wait_rom(o, &mut h, kind, None)?;
     h.send(Cmd::Probe(kind));
     run(&mut h, false, None)
 }
@@ -768,7 +812,7 @@ fn probe(o: &Opts, kind: Kind) -> Result<(), String> {
 /// Nothing is read back and nothing is written.
 fn boot(o: &Opts, kind: Kind) -> Result<(), String> {
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind)?;
+    wait_rom(o, &mut h, kind, None)?;
     h.send(Cmd::Boot(kind));
     run(&mut h, false, None)
 }
@@ -873,7 +917,7 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
         let name = model.map_or(kind.name(), Board::name);
         arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", path.display()))?;
     } else {
-        wait_rom(o, &mut h, kind)?;
+        wait_rom(o, &mut h, kind, model)?;
         confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
     }
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model });
@@ -998,7 +1042,7 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
         let name = model.map_or(kind.name(), Board::name);
         arm_yp4(o, &mut h, model, &format!("Restore the {name} from this image"))?;
     } else {
-        wait_rom(o, &mut h, kind)?;
+        wait_rom(o, &mut h, kind, model)?;
         confirm(o, &format!("Restore {} from this image", kind.name()))?;
     }
     h.send(Cmd::Restore { kind, image, force: o.send_it });

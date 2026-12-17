@@ -386,23 +386,7 @@ impl Link {
     /// The same, for the first (vid, pid) whose serial `want` takes, on a
     /// port no other tool holds (`port_lock`).
     pub fn open_with(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Link, String> {
-        let devs = ctx().devices().map_err(|e| usb_err("usb", e))?;
-        let mut held = None;
-        let mut pick = None;
-        for d in devs.iter().filter(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref()))) {
-            match port_name(&d).map_or(Ok(None), |p| port_lock::take(&p)) {
-                Ok(lock) => {
-                    pick = Some((d, lock));
-                    break;
-                }
-                Err(e) => held = Some(e),
-            }
-        }
-        let (dev, port) = match (pick, held) {
-            (Some(p), _) => p,
-            (None, Some(e)) => return Err(e),
-            (None, None) => return Err(err!(E210, "{vid:04x}:{pid:04x} not connected")),
-        };
+        let (dev, port) = pick(vid, pid, want)?;
         let cfg = dev.active_config_descriptor().or_else(|_| dev.config_descriptor(0)).map_err(|e| usb_err("descriptor", e))?;
         let mut found = None;
         for intf in cfg.interfaces() {
@@ -481,6 +465,56 @@ impl Link {
             if k == 0 {
                 break;
             }
+        }
+    }
+}
+
+/// The first (vid, pid) whose serial `want` takes, on a port no other tool
+/// holds, with that port's courtesy lock.
+fn pick(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<(rusb::Device<Context>, Option<std::sync::Arc<port_lock::Held>>), String> {
+    let devs = ctx().devices().map_err(|e| usb_err("usb", e))?;
+    let mut held = None;
+    for d in devs.iter().filter(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref()))) {
+        match port_name(&d).map_or(Ok(None), |p| port_lock::take(&p)) {
+            Ok(lock) => return Ok((d, lock)),
+            Err(e) => held = Some(e),
+        }
+    }
+    Err(held.unwrap_or_else(|| err!(E210, "{vid:04x}:{pid:04x} not connected")))
+}
+
+/// A device's control pipe alone: no interface is claimed, so a kernel
+/// driver (usb-storage under Rockbox's disk) keeps the rest. Only a
+/// request to the device itself goes through this way.
+pub struct Control {
+    h: DeviceHandle<Context>,
+    _port: Option<std::sync::Arc<port_lock::Held>>,
+}
+
+/// How a control request went.
+pub enum Sent {
+    Done,
+    /// stalled: the device doesn't take it
+    Refused,
+    /// failed some other way; it may have been taken all the same (a
+    /// device that resets on it can drop the status stage)
+    Unsure(String),
+}
+
+impl Control {
+    pub fn open(vid: u16, pid: u16) -> Result<Control, String> {
+        let (dev, port) = pick(vid, pid, |_| true)?;
+        let h = dev.open().map_err(|e| usb_err("open", e))?;
+        Ok(Control { h, _port: port })
+    }
+
+    /// A vendor request with no data, host to device.
+    pub fn vendor_out(&self, request: u8, value: u16, index: u16, timeout: Duration) -> Sent {
+        let rt = rusb::request_type(Direction::Out, rusb::RequestType::Vendor, rusb::Recipient::Device);
+        match self.h.write_control(rt, request, value, index, &[], timeout) {
+            Ok(_) => Sent::Done,
+            Err(rusb::Error::Pipe) => Sent::Refused,
+            Err(e) => Sent::Unsure(e.to_string()),
         }
     }
 }
