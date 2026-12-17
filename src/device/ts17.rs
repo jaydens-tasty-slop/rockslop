@@ -142,6 +142,27 @@ pub fn model_in_cells(img: &[u8]) -> Option<String> {
     text(&Rdm::new().decode(img.get(0x1320..0x1360)?, XIP_RUN)[0x18..0x38])
 }
 
+/// The unit's Bluetooth address, from its factory settings (`unit`: the
+/// per-unit range, raw cells, which are plain there): an ASCII-hex record
+/// under the key "BT_MAC", wherever the store appended it (Lark facts).
+/// Stock and Rockbox both use it as the BD_ADDR. Lowercase, 12 digits.
+pub fn bt_address(unit: &[u8]) -> Option<String> {
+    const KEY: &[u8] = b"BT_MAC";
+    let mut from = 0;
+    while let Some(k) = unit.get(from..)?.windows(KEY.len()).position(|w| w == KEY) {
+        let at = from + k + KEY.len();
+        // the value follows its key's field: skip the padding to it
+        let rest = &unit[at..unit.len().min(at + 32 + 12)];
+        if let Some(v) = rest.iter().position(u8::is_ascii_hexdigit).and_then(|s| rest.get(s..s + 12)) {
+            if v.iter().all(u8::is_ascii_hexdigit) && v.iter().any(|&c| c != b'0') {
+                return Some(String::from_utf8_lossy(v).to_ascii_lowercase());
+            }
+        }
+        from = at;
+    }
+    None
+}
+
 fn text(b: &[u8]) -> Option<String> {
     let b = &b[..b.iter().position(|&c| c == 0).unwrap_or(b.len())];
     std::str::from_utf8(b).ok().filter(|s| !s.is_empty()).map(str::to_string)
@@ -512,6 +533,21 @@ impl Ts17 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bluetooth_address() {
+        // a made-up address; padding to the value as on the units seen
+        let mut unit = vec![0xffu8; 0x5000];
+        assert_eq!(bt_address(&unit), None, "no record");
+        unit[0x14f8..0x14fe].copy_from_slice(b"BT_MAC");
+        unit[0x14fe..0x1508].fill(0);
+        assert_eq!(bt_address(&unit), None, "a key with no value");
+        unit[0x1508..0x1514].copy_from_slice(b"0123456789AB");
+        assert_eq!(bt_address(&unit).as_deref(), Some("0123456789ab"));
+        // an earlier key with no usable value doesn't hide it
+        unit[0x100..0x106].copy_from_slice(b"BT_MAC");
+        assert_eq!(bt_address(&unit).as_deref(), Some("0123456789ab"));
+    }
 
     #[test]
     fn model_names() {

@@ -172,10 +172,24 @@ pub fn find_same(kind: Kind, fingerprint: u32, image: &[u8]) -> Option<Backup> {
     list(kind).into_iter().filter(|b| b.fingerprint == fingerprint).find(|b| read_sum(&b.path) == Some(want))
 }
 
-/// Which unit an image is from: its per-unit sectors' CRC32.
+/// Which unit an image is from: its per-unit sectors' CRC32. The TS17
+/// family's settings store there changes whenever stock saves its
+/// settings, so it is told by its Bluetooth address instead, hashed
+/// (the first 4 bytes of its SHA-256): backup names and triage kits leave
+/// the machine, and the address itself would say more than which unit.
 pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
     let (a, b) = super::board::unit_of(kind, img);
-    crc32(&img[a as usize..b as usize])
+    let unit = &img[a as usize..b as usize];
+    match kind {
+        Kind::Ts17 => match super::ts17::bt_address(unit) {
+            Some(mac) => {
+                let h = sha256(mac.as_bytes());
+                u32::from_be_bytes([h[0], h[1], h[2], h[3]])
+            }
+            None => crc32(unit),
+        },
+        Kind::Yp3 | Kind::Yp4 => crc32(unit),
+    }
 }
 
 /// No Rockbox anywhere in it: raw, or (TS17) the firmware window as XIP
@@ -460,6 +474,23 @@ pub fn has_rockbox(plain: &[u8]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A TS17 is the same unit after stock saves its settings: its
+    /// Bluetooth address names it, hashed; without one, the range's CRC.
+    #[test]
+    fn ts17_unit_ids() {
+        let mut img = vec![0xffu8; 4 << 20];
+        let crc = fingerprint(Kind::Ts17, &img);
+        img[0x3334f8..0x3334fe].copy_from_slice(b"BT_MAC");
+        img[0x333508..0x333514].copy_from_slice(b"0123456789ab");
+        let id = fingerprint(Kind::Ts17, &img);
+        assert_ne!(id, crc);
+        assert_eq!(format!("{id:08x}"), hex(&sha256(b"0123456789ab"))[..8], "the address's hash, not the address");
+        img[0x335000..0x335010].fill(0x5a);
+        assert_eq!(fingerprint(Kind::Ts17, &img), id, "settings saved since");
+        img[0x333508] = b'f';
+        assert_ne!(fingerprint(Kind::Ts17, &img), id, "another unit");
+    }
 
     /// What a picked image goes through before RETURN TO STOCK takes it.
     #[test]
