@@ -109,16 +109,34 @@ impl Real {
 /// every unit, and Rockbox one id per family), so nothing tells which one
 /// a job would reach, or whose card it would fill.
 fn one_player(kind: Kind) -> Result<(), String> {
-    let n = seen_now().iter().filter(|s| s.kind == kind).count();
+    let n = players(&usb::list(), kind);
     if n > 1 {
         return Err(err!(E219, "{n} {} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written", kind.name()));
     }
     Ok(())
 }
 
+/// How many of a family's players are on the bus, in any mode: two alike
+/// (the same ids, the same serial) are still two.
+fn players(list: &[usb::Attached], kind: Kind) -> usize {
+    seen_in(list).iter().filter(|s| s.kind == kind).count()
+}
+
+/// What is on the bus, each family in each mode once.
 fn seen_now() -> Vec<Seen> {
     let mut out = Vec::new();
-    for a in usb::list() {
+    for s in seen_in(&usb::list()) {
+        if !out.contains(&s) {
+            out.push(s);
+        }
+    }
+    out
+}
+
+/// Each device as each family it can be: one entry per device and family.
+fn seen_in(list: &[usb::Attached]) -> Vec<Seen> {
+    let mut out = Vec::new();
+    for a in list {
         let (v, p, ok) = (a.vid, a.pid, a.ok);
         // 301a:2800 is the YP3's download mode, and the YP4 family's
         // download mode and stock: only the serial tells them apart
@@ -149,10 +167,7 @@ fn seen_now() -> Vec<Seen> {
                 (Mode::Rockbox, ts17::PID_ROCKBOX_TS28) if kind == Kind::Ts17 => Some(board::Board::Ts28),
                 _ => None,
             };
-            let s = Seen { kind, mode, access: ok || !opened, board };
-            if !out.contains(&s) {
-                out.push(s);
-            }
+            out.push(Seen { kind, mode, access: ok || !opened, board });
         }
     }
     out
@@ -1810,6 +1825,20 @@ fn prune(mount: &Path, keep: &std::collections::HashSet<&str>) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// E219's count: two players alike in download mode (one id, one
+    /// serial) are two, and so are two running Rockbox; one is one.
+    #[test]
+    fn players_alike_are_counted() {
+        let rom = usb::Attached { vid: yp3::VID, pid: yp3::PID_ROM, ok: true, serial: Some("20201111000001".into()) };
+        let (_, _, _, rb) = ident(Kind::Yp3);
+        let rockbox = usb::Attached { vid: ROCKBOX_VID, pid: rb[0], ok: true, serial: None };
+        assert_eq!(players(&[rom.clone()], Kind::Yp3), 1);
+        assert_eq!(players(&[rom.clone(), rom.clone()], Kind::Yp3), 2);
+        assert_eq!(players(&[rockbox.clone(), rockbox.clone()], Kind::Yp3), 2);
+        assert_eq!(players(&[rom.clone(), rockbox], Kind::Yp3), 2);
+        assert_eq!(players(&[rom.clone(), rom], Kind::Ts17), 0);
+    }
 
     /// One rule for the CELL line and for refusing: 3.3 V or more passes,
     /// below fails, and no reading at all passes (nothing says it's low).
