@@ -125,6 +125,8 @@ boot ROM online
 = boot-ROM online
 forcing download mode
 = tvingar nedlastingsmodus
+asking it to restart in download mode
+= bed han om å starte på nytt i nedlastingsmodus
 ROCKBOX RUNNING
 = ROCKBOX KØYRER
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = INGEN USB-DISK
 SET USB MODE TO MASS STORAGE
 = SET USB-MODUS TIL MASSELAGRING
+RESTART IT INTO ROCKBOX
+= START PÅ NYTT I ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= KOPLA FRÅ, HALD POWER 10 S, KOPLA TIL IGJEN
 UNPLUG THE OTHER PLAYERS
 = KOPLA FRÅ DEI ANDRE SPELARANE
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmwaren ligg i flash og er kontrollert; kortet vart ikkje heilt oppdatert
 SYNC THE CARD
 = SYNKRONISER KORTET
+USE A CARD READER
+= BRUK EIN KORTLESAR
 FAULT
 = FEIL
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = original firmware på bussen: bed om nedlastingsmodus
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} kvitterte 0xCB: startar på nytt i ADFU
+asking Rockbox to restart in download mode
+= bed Rockbox om å starte på nytt i nedlastingsmodus
+Rockbox restarted in download mode
+= Rockbox starta på nytt i nedlastingsmodus
+the player did not come back in download mode: enter it by hand
+= spelaren kom ikkje tilbake i nedlastingsmodus: set han i nedlastingsmodus for hand
+{0}: enter download mode by hand
+= {0}: set spelaren i nedlastingsmodus for hand
+unmounted the player's card ({0})
+= avmonterte kortet til spelaren ({0})
+could not unmount the player's card ({0})
+= kunne ikkje avmontere kortet til spelaren ({0})
+more than one player's card is on this computer
+= meir enn eitt spelarkort er kopla til denne datamaskina
+this Rockbox build doesn't take the request
+= dette Rockbox-bygget tek ikkje imot førespurnaden
+the request: {0}
+= førespurnaden: {0}
 attaching to {0}
 = koplar til {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ingen USB-disk frå Rockbox enno: viss han er sett til berre lading, kopla frå spelaren, hald inne ein tast og kopla han til igjen (eller set Innstillingar > Generelt oppsett > System > USB > USB-modus til Masselagring)
 card online: {0}
 = kort online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kort: {0}, {1} MiB ledig av {2} MiB, klynger på {3} KiB
 removed {0} stale plugin/codec files
 = fjerna {0} utdaterte plugin-/codec-filer
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pakken har ingen firmware-image
 the card needs {0} MiB free; it has {1} MiB
 = kortet treng {0} MiB ledig; det har {1} MiB
+the card is full: free some space on it, or format it
+= kortet er fullt: gjer litt plass ledig på det, eller formater det
 {0} did not read back correctly from the card
 = {0} vart ikkje lese riktig tilbake frå kortet
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} av {1} filer vart ikkje lesne riktig tilbake frå kortet (den første: {2})
 could not mount the player's card: {0}
 = kunne ikkje montere kortet til spelaren: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox viste aldri USB-disken sin. Viss USB-modus er sett til berre lading, set han til Masselagring (Innstillingar > Generelt oppsett > System > USB), eller kopla frå spelaren, hald inne ein tast og kopla han til igjen
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= spelaren kom ikkje tilbake med Rockbox køyrande. Kopla han frå, hald inne straumtasten (på YP4 midten av styrekrossen) i 10 sekund eller meir, kopla han til igjen, og klikk så SYNKRONISER KORTET. Viss Rockbox køyrer, set USB-modus til Masselagring (Innstillingar > Generelt oppsett > System > USB)
 the card is in use by another program
 = kortet er i bruk av eit anna program
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Du treng Rockbox-pakken som er bygd for {0}: ei .tar.xz-fil. Klikk VELJ IMAGE, eller slepp han på panelet.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox har ikkje vist USB-disken sin enno. Viss spelaren berre ladar, kopla han frå, hald inne ein tast og kopla han til igjen.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Kopla frå spelaren, og hald så inne straumtasten hans (på YP4 midten av styrekrossen) i 10 sekund eller meir: han startar Rockbox. Kopla han til igjen, så blir kortfilene overførte via USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = PRØV IGJEN løyser det som regel. Står du framleis fast? KOPIER RAPPORT legg detaljane på utklippstavla til ein feilrapport.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = SKUV INN EITT, START SÅ SPELAREN PÅ NYTT
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmwaren ligg i flash og er kontrollert; kortet vart ikkje heilt oppdatert. La spelaren vere tilkopla, og klikk så SYNKRONISER KORTET
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmwaren ligg i flash og er kontrollert. Formater kortet til FAT32 (ta først ein kopi av filene på det) eller set inn eit anna, og klikk så SYNKRONISER KORTET
+format this card FAT32 (copy off its files first) or try another one
+= formater dette kortet til FAT32 (ta først ein kopi av filene på det) eller prøv eit anna
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Låg det alt filer på kortet, ta ein kopi av det du vil halde på, formater det til FAT32 og prøv igjen: det har løyst dette før. Feilar det framleis, kan kortet vere falskt (selt som større enn det eigentleg er) eller utslite: set inn eit anna kort. For å teste det, bruk ein kortlesar og f3 (H2testw på Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Skuv eit microSD-kort heilt inn i sporet på spelaren. Står det alt eit der? Start spelaren på nytt likevel: kopla han frå, slå han av og på, og kopla han så til igjen. rockslop ventar på han.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SYNKRONISER KORTET løyser det som regel. Står du framleis fast? KOPIER RAPPORT legg detaljane på utklippstavla til ein feilrapport.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = spelaren ser ikkje noko microSD-kort: skuv eitt heilt inn, og start spelaren på nytt (kopla han frå, slå han av og på, kopla han til igjen)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= kopla frå spelaren, og hald så inne straumtasten (på YP4 midten av styrekrossen) i 10 sekund eller meir: han startar Rockbox. Kopla han så til igjen: deretter står kortet for tur
 Is the power key on the side too, with the volume keys?
 = Sit straumtasten òg på sida, ved volumtastane?
 not on the bottom edge

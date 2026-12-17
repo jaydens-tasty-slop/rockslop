@@ -125,6 +125,8 @@ boot ROM online
 = boot-ROM online
 forcing download mode
 = tvingar nedladdningsläge
+asking it to restart in download mode
+= ber den starta om i nedladdningsläge
 ROCKBOX RUNNING
 = ROCKBOX KÖRS
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = INGEN USB-DISK
 SET USB MODE TO MASS STORAGE
 = SÄTT USB-LÄGE TILL MASSLAGRING
+RESTART IT INTO ROCKBOX
+= STARTA OM I ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= KOPPLA UR, HÅLL POWER 10 S, ANSLUT IGEN
 UNPLUG THE OTHER PLAYERS
 = KOPPLA UR DE ANDRA SPELARNA
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmwaren ligger i flash och är kontrollerad; kortet uppdaterades inte helt
 SYNC THE CARD
 = SYNKRONISERA KORTET
+USE A CARD READER
+= ANVÄND KORTLÄSARE
 FAULT
 = FEL
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = originalfirmware på bussen: ber om nedladdningsläge
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} kvitterade 0xCB: startar om till ADFU
+asking Rockbox to restart in download mode
+= ber Rockbox starta om i nedladdningsläge
+Rockbox restarted in download mode
+= Rockbox startade om i nedladdningsläge
+the player did not come back in download mode: enter it by hand
+= spelaren kom inte tillbaka i nedladdningsläge: sätt den i nedladdningsläge för hand
+{0}: enter download mode by hand
+= {0}: sätt spelaren i nedladdningsläge för hand
+unmounted the player's card ({0})
+= avmonterade spelarens kort ({0})
+could not unmount the player's card ({0})
+= kunde inte avmontera spelarens kort ({0})
+more than one player's card is on this computer
+= fler än ett spelarkort finns på den här datorn
+this Rockbox build doesn't take the request
+= den här Rockbox-versionen tar inte emot begäran
+the request: {0}
+= begäran: {0}
 attaching to {0}
 = ansluter till {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ingen USB-disk från Rockbox ännu: om den är inställd på endast laddning, koppla ur spelaren, håll valfri knapp och anslut den igen (eller sätt Inställningar > Generella > System > USB > USB-läge till Masslagring)
 card online: {0}
 = kort online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kort: {0}, {1} MiB ledigt av {2} MiB, kluster på {3} KiB
 removed {0} stale plugin/codec files
 = tog bort {0} föråldrade plugin-/codec-filer
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = paketet saknar firmware-image
 the card needs {0} MiB free; it has {1} MiB
 = kortet behöver {0} MiB ledigt; det har {1} MiB
+the card is full: free some space on it, or format it
+= kortet är fullt: frigör lite utrymme på det, eller formatera det
 {0} did not read back correctly from the card
 = {0} lästes inte tillbaka korrekt från kortet
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} av {1} filer lästes inte tillbaka korrekt från kortet (den första: {2})
 could not mount the player's card: {0}
 = kunde inte montera spelarens kort: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox visade aldrig sin USB-disk. Om USB-läge är inställt på endast laddning, sätt det till Masslagring (Inställningar > Generella > System > USB), eller koppla ur spelaren, håll valfri knapp och anslut den igen
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= spelaren kom inte tillbaka med Rockbox igång. Koppla ur den, håll in dess strömknapp (på YP4 mitten av styrkorset) i 10 sekunder eller mer, anslut den igen och klicka sedan på SYNKRONISERA KORTET. Om Rockbox körs, sätt dess USB-läge till Masslagring (Inställningar > Generella > System > USB)
 the card is in use by another program
 = kortet används av ett annat program
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Du behöver Rockbox-paketet byggt för {0}: en .tar.xz-fil. Klicka på VÄLJ IMAGE, eller släpp den på panelen.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox har inte visat sin USB-disk än. Om spelaren bara laddar: koppla ur den, håll valfri knapp och anslut den igen.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Koppla ur spelaren och håll sedan in dess strömknapp (på YP4 mitten av styrkorset) i 10 sekunder eller mer: den startar Rockbox. Anslut den igen, så kopieras kortets filer över via USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = FÖRSÖK IGEN brukar lösa det. Fortfarande fast? KOPIERA RAPPORT lägger detaljerna i urklipp för en felrapport.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = TRYCK IN ETT, STARTA SEDAN OM SPELAREN
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmwaren ligger i flash och är kontrollerad; kortet uppdaterades inte helt. Låt spelaren vara ansluten och klicka sedan på SYNKRONISERA KORTET
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmwaren ligger i flash och är kontrollerad. Formatera kortet till FAT32 (kopiera först undan dess filer) eller sätt i ett annat, och klicka sedan på SYNKRONISERA KORTET
+format this card FAT32 (copy off its files first) or try another one
+= formatera det här kortet till FAT32 (kopiera först undan dess filer) eller prova ett annat
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Om det redan låg filer på kortet, kopiera undan det du vill behålla, formatera det till FAT32 och försök sedan igen: det har hjälpt förut. Om det fortfarande misslyckas kan kortet vara falskt (sålt som större än det egentligen är) eller utslitet: sätt i ett annat kort. Testa det med en kortläsare och f3 (H2testw i Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Tryck in ett microSD-kort hela vägen i spelarens kortplats. Sitter det redan ett där? Starta om spelaren ändå: koppla ur den, stäng av den och slå på den, och anslut den sedan igen. rockslop väntar på den.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SYNKRONISERA KORTET brukar lösa det. Fortfarande fast? KOPIERA RAPPORT lägger detaljerna i urklipp för en felrapport.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = spelaren ser inget microSD-kort: tryck in ett hela vägen och starta sedan om spelaren (koppla ur den, stäng av den och slå på den, anslut den igen)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= koppla ur spelaren och håll sedan in strömknappen (på YP4 mitten av styrkorset) i 10 sekunder eller mer: den startar Rockbox. Anslut den sedan igen: därefter står kortet på tur
 Is the power key on the side too, with the volume keys?
 = Sitter strömknappen också på sidan, vid volymknapparna?
 not on the bottom edge

@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM на зв'язку
 forcing download mode
 = примусовий режим завантаження
+asking it to restart in download mode
+= запит перезапуску в режим завантаження
 ROCKBOX RUNNING
 = ROCKBOX ПРАЦЮЄ
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = НЕМА USB-ДИСКА
 SET USB MODE TO MASS STORAGE
 = ВИБЕРИ USB РЕЖИМ: НАКОПИЧУВАЧ
+RESTART IT INTO ROCKBOX
+= ПЕРЕЗАПУСТИ ЙОГО В ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ВІДКЛЮЧИ, ТРИМАЙ ЖИВЛЕННЯ 10 С, ПІДКЛЮЧИ ЗНОВУ
 UNPLUG THE OTHER PLAYERS
 = ВІДКЛЮЧИ ІНШІ ПЛЕЄРИ
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = прошивка у флеш-пам'яті й перевірена; картку оновлено не повністю
 SYNC THE CARD
 = СИНХРОНІЗУВАТИ КАРТУ
+USE A CARD READER
+= ВИКОРИСТАТИ КАРДРИДЕР
 FAULT
 = ЗБІЙ
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = штатна прошивка на шині: запит режиму завантаження
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} підтвердив 0xCB: перезавантаження в ADFU
+asking Rockbox to restart in download mode
+= запит до Rockbox на перезапуск у режим завантаження
+Rockbox restarted in download mode
+= Rockbox перезапустився в режим завантаження
+the player did not come back in download mode: enter it by hand
+= плеєр не повернувся в режим завантаження: переведи його туди вручну
+{0}: enter download mode by hand
+= {0}: переведи плеєр у режим завантаження вручну
+unmounted the player's card ({0})
+= картку плеєра відмонтовано ({0})
+could not unmount the player's card ({0})
+= не вдалося відмонтувати картку плеєра ({0})
+more than one player's card is on this computer
+= до цього комп'ютера підключено картки кількох плеєрів
+this Rockbox build doesn't take the request
+= ця збірка Rockbox не підтримує цей запит
+the request: {0}
+= запит: {0}
 attaching to {0}
 = підключення до {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = USB-диска від Rockbox ще нема: якщо вибрано лише заряджання, відключи плеєр, затисни будь-яку кнопку й підключи знову (або вибери в Налаштування > Головнi Налаштування > Система > USB > USB Режим пункт Накопичувач)
 card online: {0}
 = картка на зв'язку: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= картка: {0}, вільно {1} MiB з {2} MiB, кластери по {3} KiB
 removed {0} stale plugin/codec files
 = видалено застарілих файлів плагінів/кодеків: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = у пакеті нема образу прошивки
 the card needs {0} MiB free; it has {1} MiB
 = на картці потрібно {0} MiB вільно; є {1} MiB
+the card is full: free some space on it, or format it
+= картка заповнена: звільни на ній місце або відформатуй її
 {0} did not read back correctly from the card
 = {0} невірно прочитано з картки
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= файлів невірно прочитано з картки: {0} з {1} (перший: {2})
 could not mount the player's card: {0}
 = не вдалося змонтувати картку плеєра: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox так і не показав свій USB-диск. Якщо вибрано лише заряджання, вибери в USB Режим пункт Накопичувач (Налаштування > Головнi Налаштування > Система > USB) або відключи плеєр, затисни будь-яку кнопку й підключи знову
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= плеєр не повернувся із запущеним Rockbox. Відключи його, потримай його кнопку живлення (у YP4 це центр хрестовини) 10 секунд чи довше, підключи знову, потім натисни СИНХРОНІЗУВАТИ КАРТУ. Якщо Rockbox працює, вибери в USB Режим пункт Накопичувач (Налаштування > Головнi Налаштування > Система > USB)
 the card is in use by another program
 = картку використовує інша програма
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Тобі потрібен пакет Rockbox, зібраний для {0}: файл .tar.xz. Натисни ОБРАТИ ОБРАЗ або кинь його на панель.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ще не показав свій USB-диск. Якщо плеєр лише заряджається, відключи його, затисни будь-яку кнопку й підключи знову.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Відключи плеєр, потім потримай його кнопку живлення (у YP4 це центр хрестовини) 10 секунд чи довше: запуститься Rockbox. Підключи його знову, і файли для картки запишуться через USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ПОВТОР зазвичай допомагає. Досі не виходить? КОПІЮВАТИ ЗВІТ кладе подробиці в буфер обміну для звіту про помилку.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ВСТАВ КАРТКУ Й ПЕРЕЗАПУСТИ ПЛЕЄР
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = прошивка у флеш-пам'яті й перевірена; картку оновлено не повністю. Залиш плеєр підключеним і натисни СИНХРОНІЗУВАТИ КАРТУ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= прошивка у флеш-пам'яті й перевірена. Відформатуй картку в FAT32 (спершу скопіюй з неї файли) або встав іншу, потім натисни СИНХРОНІЗУВАТИ КАРТУ
+format this card FAT32 (copy off its files first) or try another one
+= відформатуй цю картку в FAT32 (спершу скопіюй з неї файли) або спробуй іншу
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Якщо на картці вже були файли, скопіюй те, що хочеш зберегти, відформатуй її в FAT32 і спробуй знову: раніше це допомагало. Якщо й далі не виходить, картка може бути підробленою (продана як більша, ніж є насправді) або зношеною: встав іншу картку. Щоб її перевірити, скористайся кардридером і f3 (H2testw у Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Встав картку microSD у слот плеєра до кінця. Вже вставлена? Все одно перезапусти плеєр: відключи його, вимкни й увімкни, потім підключи знову. rockslop на нього зачекає.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = СИНХРОНІЗУВАТИ КАРТУ зазвичай допомагає. Досі не виходить? КОПІЮВАТИ ЗВІТ кладе подробиці в буфер обміну для звіту про помилку.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = плеєр не бачить картки microSD: встав її до кінця, потім перезапусти плеєр (відключи його, вимкни й увімкни, підключи знову)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= відключи плеєр, потім потримай його кнопку живлення (у YP4 це центр хрестовини) 10 секунд чи довше: запуститься Rockbox. Потім підключи його знову: далі черга картки
 Is the power key on the side too, with the volume keys?
 = Кнопка живлення теж збоку, поруч із кнопками гучності?
 not on the bottom edge

@@ -125,6 +125,8 @@ boot ROM online
 = ROM d'arrencada en línia
 forcing download mode
 = forçant el mode descàrrega
+asking it to restart in download mode
+= demanant-li que es reiniciï en mode descàrrega
 ROCKBOX RUNNING
 = ROCKBOX ACTIU
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = SENSE DISC USB
 SET USB MODE TO MASS STORAGE
 = POSA USB MODE A MASS STORAGE
+RESTART IT INTO ROCKBOX
+= REINICIA'L A ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= DESCONNECTA, MANTÉN POWER 10 S, RECONNECTA
 UNPLUG THE OTHER PLAYERS
 = DESCONNECTA ELS ALTRES REPRODUCTORS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = el firmware és a la flash i comprovat; la targeta no s'ha actualitzat del tot
 SYNC THE CARD
 = SINCRONITZA TARGETA
+USE A CARD READER
+= USA UN LECTOR DE TARGETES
 FAULT
 = ERROR
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware original al bus: demanant-li el mode descàrrega
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} ha confirmat 0xCB: reiniciant a ADFU
+asking Rockbox to restart in download mode
+= demanant a Rockbox que es reiniciï en mode descàrrega
+Rockbox restarted in download mode
+= Rockbox s'ha reiniciat en mode descàrrega
+the player did not come back in download mode: enter it by hand
+= el reproductor no ha tornat en mode descàrrega: posa'l en mode descàrrega a mà
+{0}: enter download mode by hand
+= {0}: posa'l en mode descàrrega a mà
+unmounted the player's card ({0})
+= targeta del reproductor desmuntada ({0})
+could not unmount the player's card ({0})
+= no s'ha pogut desmuntar la targeta del reproductor ({0})
+more than one player's card is on this computer
+= hi ha més d'una targeta de reproductor en aquest ordinador
+this Rockbox build doesn't take the request
+= aquesta versió de Rockbox no accepta la petició
+the request: {0}
+= la petició: {0}
 attaching to {0}
 = connectant a {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = encara no hi ha disc USB de Rockbox: si està configurat només per carregar, desconnecta el reproductor, mantén qualsevol tecla i torna'l a connectar (o posa Preferències > Opcions Generals > Sistema > USB > USB Mode a Mass Storage)
 card online: {0}
 = targeta en línia: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= targeta: {0}, {1} MiB lliures de {2} MiB, clústers de {3} KiB
 removed {0} stale plugin/codec files
 = eliminats {0} fitxers obsolets de connectors/còdecs
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = el paquet no té cap imatge de firmware
 the card needs {0} MiB free; it has {1} MiB
 = la targeta necessita {0} MiB lliures; en té {1} MiB
+the card is full: free some space on it, or format it
+= la targeta és plena: allibera-hi espai o formata-la
 {0} did not read back correctly from the card
 = {0} no s'ha rellegit correctament des de la targeta
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} de {1} fitxers no s'han rellegit correctament des de la targeta (el primer: {2})
 could not mount the player's card: {0}
 = no s'ha pogut muntar la targeta del reproductor: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox no ha mostrat mai el seu disc USB. Si el seu USB Mode està configurat només per carregar, posa'l a Mass Storage (Preferències > Opcions Generals > Sistema > USB), o desconnecta el reproductor, mantén qualsevol tecla i torna'l a connectar
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= el reproductor no ha tornat amb Rockbox en marxa. Desconnecta'l, mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més, torna'l a connectar i després SINCRONITZA TARGETA. Si Rockbox està en marxa, posa el seu USB Mode a Mass Storage (Preferències > Opcions Generals > Sistema > USB)
 the card is in use by another program
 = la targeta està en ús per un altre programa
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Necessites el paquet de Rockbox fet per al {0}: un fitxer .tar.xz. Fes clic a TRIA IMATGE, o deixa'l anar al tauler.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox encara no ha mostrat el seu disc USB. Si el reproductor només carrega, desconnecta'l, mantén qualsevol tecla i torna'l a connectar.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Desconnecta el reproductor i després mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més: s'engega amb Rockbox. Torna'l a connectar, i els fitxers de la targeta es copiaran per USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = REINTENTA sol arreglar-ho. Encara no va? COPIA INFORME posa els detalls al porta-retalls per a un informe d'error.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = INSEREIX-NE UNA I REINICIA EL REPRODUCTOR
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = el firmware és a la flash i comprovat; la targeta no s'ha actualitzat del tot. Deixa el reproductor connectat i després SINCRONITZA TARGETA
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= el firmware és a la flash i comprovat. Formata la targeta en FAT32 (copia'n abans els fitxers a un altre lloc) o posa-n'hi una altra, i després SINCRONITZA TARGETA
+format this card FAT32 (copy off its files first) or try another one
+= formata aquesta targeta en FAT32 (copia'n abans els fitxers a un altre lloc) o prova'n una altra
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Si la targeta ja tenia fitxers, copia a un altre lloc el que vulguis conservar, formata-la en FAT32 i torna-ho a provar: això ja ho ha resolt altres vegades. Si continua fallant, pot ser que la targeta sigui falsa (venuda com a més gran del que és en realitat) o estigui gastada: posa-hi una altra targeta. Per provar-la, fes servir un lector de targetes i f3 (H2testw a Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Introdueix una targeta microSD fins al fons de la ranura del reproductor. Ja hi és? Reinicia el reproductor igualment: desconnecta'l, apaga'l i torna'l a engegar, i després torna'l a connectar. rockslop l'espera.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINCRONITZA TARGETA sol arreglar-ho. Encara no va? COPIA INFORME posa els detalls al porta-retalls per a un informe d'error.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = el reproductor no veu cap targeta microSD: introdueix-ne una fins al fons i després reinicia el reproductor (desconnecta'l, apaga'l i torna'l a engegar, torna'l a connectar)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= desconnecta el reproductor i després mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més: s'engega amb Rockbox. Després torna'l a connectar: el pas següent és la targeta
 Is the power key on the side too, with the volume keys?
 = La tecla d'engegada també és al lateral, amb les tecles de volum?
 not on the bottom edge

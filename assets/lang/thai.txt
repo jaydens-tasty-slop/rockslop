@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM ออนไลน์
 forcing download mode
 = บังคับเข้าโหมดดาวน์โหลด
+asking it to restart in download mode
+= กำลังขอให้รีสตาร์ตเข้าโหมดดาวน์โหลด
 ROCKBOX RUNNING
 = ROCKBOX ทำงานอยู่
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = ไม่มีดิสก์ USB
 SET USB MODE TO MASS STORAGE
 = ตั้ง USB Mode เป็น Mass Storage
+RESTART IT INTO ROCKBOX
+= รีสตาร์ตเข้า ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ถอดสาย กด POWER ค้าง 10 วินาที เสียบกลับ
 UNPLUG THE OTHER PLAYERS
 = ถอดสายเครื่องอื่น
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = เฟิร์มแวร์อยู่ในแฟลชและตรวจแล้ว; การ์ดยังอัปเดตไม่ครบ
 SYNC THE CARD
 = ซิงก์การ์ด
+USE A CARD READER
+= ใช้เครื่องอ่านการ์ด
 FAULT
 = ข้อผิดพลาด
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = พบเฟิร์มแวร์ต้นฉบับบนบัส: ขอให้เข้าโหมดดาวน์โหลด
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} รับคำสั่ง 0xCB: รีบูตเข้า ADFU
+asking Rockbox to restart in download mode
+= กำลังขอให้ Rockbox รีสตาร์ตเข้าโหมดดาวน์โหลด
+Rockbox restarted in download mode
+= Rockbox รีสตาร์ตเข้าโหมดดาวน์โหลดแล้ว
+the player did not come back in download mode: enter it by hand
+= เครื่องไม่กลับมาในโหมดดาวน์โหลด: ให้เข้าเองด้วยมือ
+{0}: enter download mode by hand
+= {0}: ให้เข้าโหมดดาวน์โหลดด้วยมือ
+unmounted the player's card ({0})
+= ยกเลิกการเมานต์การ์ดของเครื่องแล้ว ({0})
+could not unmount the player's card ({0})
+= ยกเลิกการเมานต์การ์ดของเครื่องไม่ได้ ({0})
+more than one player's card is on this computer
+= คอมพิวเตอร์เครื่องนี้มีการ์ดของเครื่องมากกว่าหนึ่งเครื่อง
+this Rockbox build doesn't take the request
+= Rockbox บิลด์นี้ไม่รับคำขอ
+the request: {0}
+= คำขอ: {0}
 attaching to {0}
 = กำลังเชื่อมต่อ {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ยังไม่มีดิสก์ USB จาก Rockbox: หากตั้งไว้เป็นชาร์จอย่างเดียว ให้ถอดสายเครื่อง กดปุ่มใดก็ได้ค้างไว้แล้วเสียบกลับ (หรือตั้ง ตั้งค่า > ตั้งค่าทั่วไป > ระบบ > USB > USB Mode เป็น Mass Storage)
 card online: {0}
 = การ์ดออนไลน์: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= การ์ด: {0}, ว่าง {1} MiB จาก {2} MiB, คลัสเตอร์ {3} KiB
 removed {0} stale plugin/codec files
 = ลบไฟล์ plugin/codec เก่า {0} ไฟล์
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = แพ็กเกจไม่มีอิมเมจเฟิร์มแวร์
 the card needs {0} MiB free; it has {1} MiB
 = การ์ดต้องว่าง {0} MiB; มีเพียง {1} MiB
+the card is full: free some space on it, or format it
+= การ์ดเต็ม: ลบไฟล์ออกให้มีที่ว่าง หรือฟอร์แมตการ์ด
 {0} did not read back correctly from the card
 = อ่าน {0} กลับจากการ์ดไม่ถูกต้อง
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= อ่านกลับจากการ์ดไม่ถูกต้อง {0} จาก {1} ไฟล์ (ไฟล์แรก: {2})
 could not mount the player's card: {0}
 = เมานต์การ์ดของเครื่องไม่ได้: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox ไม่เคยแสดงดิสก์ USB เลย หาก USB Mode ตั้งไว้เป็นชาร์จอย่างเดียว ให้ตั้งเป็น Mass Storage (ตั้งค่า > ตั้งค่าทั่วไป > ระบบ > USB) หรือถอดสายเครื่อง กดปุ่มใดก็ได้ค้างไว้แล้วเสียบกลับ
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= เครื่องไม่กลับมาในสภาพที่รัน Rockbox ถอดสาย กดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป เสียบสายกลับ แล้วกด "ซิงก์การ์ด" ถ้า Rockbox ทำงานอยู่ ให้ตั้ง USB Mode เป็น Mass Storage (ตั้งค่า > ตั้งค่าทั่วไป > ระบบ > USB)
 the card is in use by another program
 = โปรแกรมอื่นกำลังใช้การ์ดอยู่
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = คุณต้องใช้แพ็กเกจ Rockbox ที่สร้างสำหรับ {0}: ไฟล์ .tar.xz คลิก "เลือกอิมเมจ" หรือลากไฟล์มาวางบนแผงนี้
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ยังไม่แสดงดิสก์ USB ถ้าเครื่องแค่ชาร์จไฟ ให้ถอดสาย กดปุ่มใดก็ได้ค้างไว้แล้วเสียบกลับ
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= ถอดสายเครื่อง แล้วกดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป: เครื่องจะเริ่ม Rockbox เสียบสายกลับ แล้วไฟล์การ์ดจะถูกคัดลอกผ่าน USB
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ปุ่ม "ลองใหม่" มักช่วยได้ ยังติดอยู่อีกเหรอ ปุ่ม "คัดลอกรายงาน" จะคัดลอกรายละเอียดไปไว้ในคลิปบอร์ดสำหรับแจ้งบั๊ก
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ใส่การ์ด แล้วรีสตาร์ตเครื่อง
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = เฟิร์มแวร์อยู่ในแฟลชและตรวจแล้ว; การ์ดยังอัปเดตไม่ครบ ปล่อยเครื่องเสียบสายไว้ แล้วกด "ซิงก์การ์ด"
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= เฟิร์มแวร์อยู่ในแฟลชและตรวจแล้ว ฟอร์แมตการ์ดเป็น FAT32 (คัดลอกไฟล์ออกก่อน) หรือใส่การ์ดใบอื่น แล้วกด "ซิงก์การ์ด"
+format this card FAT32 (copy off its files first) or try another one
+= ฟอร์แมตการ์ดใบนี้เป็น FAT32 (คัดลอกไฟล์ออกก่อน) หรือลองการ์ดใบอื่น
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= ถ้าการ์ดมีไฟล์อยู่แล้ว ให้คัดลอกไฟล์ที่ต้องการเก็บออกมาก่อน ฟอร์แมตเป็น FAT32 แล้วลองใหม่: วิธีนี้เคยแก้ปัญหานี้ได้ ถ้ายังล้มเหลว การ์ดอาจเป็นของปลอม (ขายโดยอ้างความจุมากกว่าจริง) หรือเสื่อมสภาพแล้ว: ให้ใส่การ์ดใบอื่น หากต้องการทดสอบการ์ด ให้ใช้เครื่องอ่านการ์ดกับ f3 (บน Windows ใช้ H2testw)
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = ดันการ์ด microSD เข้าไปในช่องของเครื่องให้สุด ใส่อยู่แล้วเหรอ ก็รีสตาร์ตเครื่องอยู่ดี: ถอดสาย ปิดแล้วเปิดเครื่องใหม่ แล้วเสียบสายกลับ rockslop จะรอเครื่อง
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ปุ่ม "ซิงก์การ์ด" มักช่วยได้ ยังติดอยู่อีกเหรอ ปุ่ม "คัดลอกรายงาน" จะคัดลอกรายละเอียดไปไว้ในคลิปบอร์ดสำหรับแจ้งบั๊ก
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = เครื่องไม่เห็นการ์ด microSD: ดันการ์ดเข้าไปให้สุด แล้วรีสตาร์ตเครื่อง (ถอดสาย ปิดแล้วเปิดเครื่องใหม่ เสียบสายกลับ)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= ถอดสายเครื่อง แล้วกดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป: เครื่องจะเริ่ม Rockbox จากนั้นเสียบสายกลับ: ขั้นต่อไปคือการ์ด
 Is the power key on the side too, with the volume keys?
 = ปุ่มเปิดเครื่องก็อยู่ด้านข้างพร้อมกับปุ่มเสียงด้วยไหม?
 not on the bottom edge

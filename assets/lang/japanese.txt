@@ -125,6 +125,8 @@ boot ROM online
 = ブート ROM オンライン
 forcing download mode
 = ダウンロード モードを強制中
+asking it to restart in download mode
+= ダウンロード モードでの再起動を要求中
 ROCKBOX RUNNING
 = ROCKBOX 動作中
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB ディスクなし
 SET USB MODE TO MASS STORAGE
 = USBモードをマス・ストレージに設定
+RESTART IT INTO ROCKBOX
+= ROCKBOX で再起動
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= 取り外し、電源キー10秒長押し、再接続
 UNPLUG THE OTHER PLAYERS
 = 他のプレーヤーを取り外す
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = ファームウェアはフラッシュにあり確認済み；カードの更新は完了していません
 SYNC THE CARD
 = カードを同期
+USE A CARD READER
+= カードリーダーを使う
 FAULT
 = 障害
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = 標準ファームウェアがバス上に：ダウンロード モードを要求中
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} が 0xCB を受理：ADFU で再起動中
+asking Rockbox to restart in download mode
+= Rockbox にダウンロード モードでの再起動を要求中
+Rockbox restarted in download mode
+= Rockbox がダウンロード モードで再起動しました
+the player did not come back in download mode: enter it by hand
+= プレーヤーがダウンロード モードで戻りませんでした：手動で切り替えてください
+{0}: enter download mode by hand
+= {0}：手動でダウンロード モードに切り替えてください
+unmounted the player's card ({0})
+= プレーヤーのカードをアンマウントしました（{0}）
+could not unmount the player's card ({0})
+= プレーヤーのカードをアンマウントできません（{0}）
+more than one player's card is on this computer
+= このコンピューターに複数のプレーヤーのカードが接続されています
+this Rockbox build doesn't take the request
+= この Rockbox ビルドは要求を受け付けません
+the request: {0}
+= 要求：{0}
 attaching to {0}
 = {0} に接続中
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockbox の USB ディスクがまだありません：充電のみに設定されている場合は、プレーヤーを取り外し、いずれかのキーを押したまま再接続してください（または 設定 > 一般設定 > システム設定 > USB > USBモード を マス・ストレージ に設定）
 card online: {0}
 = カード オンライン：{0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= カード：{0}、空き {1} MiB / {2} MiB、クラスタ {3} KiB
 removed {0} stale plugin/codec files
 = 古いプラグイン/コーデック {0} ファイルを削除
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = パッケージにファームウェア イメージがありません
 the card needs {0} MiB free; it has {1} MiB
 = カードには {0} MiB の空きが必要です；現在 {1} MiB
+the card is full: free some space on it, or format it
+= カードがいっぱいです：空き容量を作るか、フォーマットしてください
 {0} did not read back correctly from the card
 = {0} をカードから正しく読み戻せませんでした
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} ファイル中 {0} ファイルをカードから正しく読み戻せませんでした（最初：{2}）
 could not mount the player's card: {0}
 = プレーヤーのカードをマウントできません：{0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox は USB ディスクを一度も表示しませんでした。USBモード が 充電のみ になっている場合は、マス・ストレージ に設定する（設定 > 一般設定 > システム設定 > USB）か、プレーヤーを取り外し、いずれかのキーを押したまま再接続してください
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= プレーヤーが Rockbox 動作中の状態で戻ってきませんでした。取り外し、電源キー（YP4 では十字キーの中央）を 10 秒以上長押ししてから再接続し、「カードを同期」を押してください。Rockbox が動作中なら、USBモード を マス・ストレージ に設定してください（設定 > 一般設定 > システム設定 > USB）
 the card is in use by another program
 = カードは別のプログラムが使用中です
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = {0} 用にビルドされた Rockbox パッケージが必要です：.tar.xz ファイルです。「イメージ選択」をクリックするか、パネルにドロップしてください。
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox がまだ USB ディスクを表示していません。プレーヤーが充電しかしない場合は、取り外して、いずれかのキーを押したまま再接続してください。
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= プレーヤーを取り外し、そのあと電源キー（YP4 では十字キーの中央）を 10 秒以上長押ししてください：Rockbox が起動します。もう一度接続すると、カードのファイルが USB 経由でコピーされます。
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = たいていは「再試行」で解決します。それでもダメなら、「レポートをコピー」でバグ報告用の詳細をクリップボードにコピーできます。
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = カードを挿してプレーヤーを再起動
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = ファームウェアはフラッシュにあり確認済み；カードの更新は完了していません。プレーヤーを接続したまま「カードを同期」を押してください
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= ファームウェアはフラッシュにあり確認済み。カードを FAT32 でフォーマットする（先にファイルを退避）か、別のカードを入れてから「カードを同期」を押してください
+format this card FAT32 (copy off its files first) or try another one
+= このカードを FAT32 でフォーマットする（先にファイルを退避）か、別のカードをお試しください
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= カードに既にファイルがあった場合は、残したいものを別の場所にコピーし、FAT32 でフォーマットしてから、もう一度お試しください：以前はこれで直りました。それでも失敗する場合、カードが偽物（実際より大容量と偽って販売されたもの）か、寿命を迎えている可能性があります：別のカードを入れてください。テストするには、カードリーダーと f3（Windows では H2testw）を使います。
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = microSD カードをプレーヤーのスロットに奥まで差し込んでください。すでに入っていても、念のためプレーヤーを再起動してください：取り外し、電源を切って入れ直してから、もう一度接続します。rockslop はそのまま待ちます。
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = たいていは「カードを同期」で解決します。それでもダメなら、「レポートをコピー」でバグ報告用の詳細をクリップボードにコピーできます。
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = プレーヤーが microSD カードを認識していません：奥まで差し込んでから、プレーヤーを再起動してください（取り外し、電源を切って入れ直し、再接続）
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= プレーヤーを取り外し、電源キー（YP4 では十字キーの中央）を 10 秒以上長押し：Rockbox が起動します。その後再接続：次はカードの手順です
 Is the power key on the side too, with the volume keys?
 = 電源キーも側面に、音量キーと並んでありますか？
 not on the bottom edge

@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM võrgus
 forcing download mode
 = sunnin laadimisrežiimi
+asking it to restart in download mode
+= küsin taaskäivitust laadimisrežiimi
 ROCKBOX RUNNING
 = ROCKBOX TÖÖTAB
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB-KETAST POLE
 SET USB MODE TO MASS STORAGE
 = SEA USB MODE: MASS STORAGE
+RESTART IT INTO ROCKBOX
+= TAASKÄIVITA ROCKBOXI
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ÜHENDA LAHTI, HOIA TOIDE 10 S, ÜHENDA TAGASI
 UNPLUG THE OTHER PLAYERS
 = ÜHENDA TEISED MÄNGIJAD LAHTI
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware on välkmälus ja kontrollitud; kaarti ei uuendatud lõpuni
 SYNC THE CARD
 = SÜNKROONI KAART
+USE A CARD READER
+= KASUTA KAARDILUGEJAT
 FAULT
 = RIKE
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = tehase firmware siinil: küsin laadimisrežiimi
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} kinnitas 0xCB: taaskäivitus ADFU-sse
+asking Rockbox to restart in download mode
+= küsin Rockboxilt taaskäivitust laadimisrežiimi
+Rockbox restarted in download mode
+= Rockbox taaskäivitus laadimisrežiimi
+the player did not come back in download mode: enter it by hand
+= mängija ei naasnud laadimisrežiimi: vii see sinna käsitsi
+{0}: enter download mode by hand
+= {0}: vii mängija laadimisrežiimi käsitsi
+unmounted the player's card ({0})
+= mängija kaart lahti ühendatud ({0})
+could not unmount the player's card ({0})
+= mängija kaarti ei saanud lahti ühendada ({0})
+more than one player's card is on this computer
+= selles arvutis on rohkem kui ühe mängija kaart
+this Rockbox build doesn't take the request
+= see Rockboxi versioon ei võta päringut vastu
+the request: {0}
+= päring: {0}
 attaching to {0}
 = ühendun: {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockboxi USB-ketast veel pole: kui see on seatud ainult laadima, ühenda mängija lahti, hoia mõnda klahvi all ja ühenda uuesti (või sea Settings > Üldseaded > Süsteem > USB > USB Mode väärtuseks Mass Storage)
 card online: {0}
 = kaart võrgus: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kaart: {0}, {1} MiB vaba {2} MiB-st, klastrid {3} KiB
 removed {0} stale plugin/codec files
 = eemaldatud aegunud pluginate/koodekite faile: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = paketis pole firmware'i pilti
 the card needs {0} MiB free; it has {1} MiB
 = kaardil peab olema {0} MiB vaba; on {1} MiB
+the card is full: free some space on it, or format it
+= kaart on täis: vabasta sellel ruumi või vorminda see
 {0} did not read back correctly from the card
 = {0} ei lugenud kaardilt õigesti tagasi
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} failist {0} ei lugenud kaardilt õigesti tagasi (esimene: {2})
 could not mount the player's card: {0}
 = mängija kaarti ei saanud ühendada: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox ei näidanud oma USB-ketast kordagi. Kui USB Mode on seatud ainult laadima, sea selle väärtuseks Mass Storage (Settings > Üldseaded > Süsteem > USB) või ühenda mängija lahti, hoia mõnda klahvi all ja ühenda uuesti
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= mängija ei tulnud tagasi töötava Rockboxiga. Ühenda see lahti, hoia selle toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem, ühenda tagasi, siis klõpsa SÜNKROONI KAART. Kui Rockbox töötab, sea selle USB Mode väärtuseks Mass Storage (Settings > Üldseaded > Süsteem > USB)
 the card is in use by another program
 = kaarti kasutab teine programm
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Sul on vaja {0} jaoks ehitatud Rockboxi paketti: .tar.xz-faili. Klõpsa VALI PILT või pillu see paneelile.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox pole veel oma USB-ketast näidanud. Kui mängija ainult laeb, ühenda see lahti, hoia mõnda klahvi all ja ühenda uuesti.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Ühenda mängija lahti ja hoia siis selle toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem: käivitub Rockbox. Ühenda see tagasi ja kaardi failid kopeeritakse USB kaudu.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = PROOVI aitab tavaliselt. Ikka ummikus? KOPEERI RAPORT paneb üksikasjad lõikelauale veateate jaoks.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = LÜKKA KAART SISSE, SIIS TAASKÄIVITA MÄNGIJA
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware on välkmälus ja kontrollitud; kaarti ei uuendatud lõpuni. Jäta mängija ühendatuks, siis klõpsa SÜNKROONI KAART
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware on välkmälus ja kontrollitud. Vorminda kaart FAT32-ks (kopeeri enne selle failid ära) või pane sisse teine, siis klõpsa SÜNKROONI KAART
+format this card FAT32 (copy off its files first) or try another one
+= vorminda see kaart FAT32-ks (kopeeri enne selle failid ära) või proovi teist
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Kui kaardil oli juba faile, kopeeri ära, mida tahad alles hoida, vorminda kaart FAT32-ks ja proovi uuesti: see on varem aidanud. Kui see ikka ei õnnestu, võib kaart olla võlts (müüdud tegelikust suuremana) või kulunud: pane sisse teine kaart. Testimiseks kasuta kaardilugejat ja programmi f3 (Windowsis H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Lükka microSD-kaart lõpuni mängija pessa. Kas kaart on juba sees? Taaskäivita mängija ikkagi: ühenda see lahti, lülita välja ja uuesti sisse, siis ühenda tagasi. rockslop ootab seda.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SÜNKROONI KAART aitab tavaliselt. Ikka ummikus? KOPEERI RAPORT paneb üksikasjad lõikelauale veateate jaoks.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = mängija ei näe microSD-kaarti: lükka kaart lõpuni sisse, siis taaskäivita mängija (ühenda lahti, lülita välja ja sisse, ühenda tagasi)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= ühenda mängija lahti ja hoia siis selle toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem: käivitub Rockbox. Siis ühenda see tagasi: järgmisena tuleb selle kaart
 Is the power key on the side too, with the volume keys?
 = Kas ka toitenupp on küljel, helitugevusnuppude juures?
 not on the bottom edge

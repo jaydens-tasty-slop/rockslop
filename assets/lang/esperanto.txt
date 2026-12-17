@@ -125,6 +125,8 @@ boot ROM online
 = startaj ROM enreta
 forcing download mode
 = devigante elŝutan modon
+asking it to restart in download mode
+= petas ĝin relanĉiĝi en elŝuta modo
 ROCKBOX RUNNING
 = ROCKBOX FUNKCIAS
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = NENIU USB-DISKO
 SET USB MODE TO MASS STORAGE
 = AGORDU USB MODE AL MASS STORAGE
+RESTART IT INTO ROCKBOX
+= RESTARTIGU EN ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= MALKONEKTU, TENU POWER 10 S, REKONEKTU
 UNPLUG THE OTHER PLAYERS
 = MALKONEKTU LA ALIAJN LUDILOJN
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = la programaro estas en la fulmmemoro kaj kontrolita; la karto ne estis plene ĝisdatigita
 SYNC THE CARD
 = SINKRONIGI LA KARTON
+USE A CARD READER
+= UZI KARTLEGILON
 FAULT
 = ERARO
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = fabrika programaro sur la buso: petas ĝin pri elŝuta modo
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} konfirmis 0xCB: relanĉo en ADFU
+asking Rockbox to restart in download mode
+= petas Rockbox relanĉiĝi en elŝuta modo
+Rockbox restarted in download mode
+= Rockbox relanĉiĝis en elŝuta modo
+the player did not come back in download mode: enter it by hand
+= la ludilo ne revenis en elŝuta modo: metu ĝin tien permane
+{0}: enter download mode by hand
+= {0}: metu la ludilon en elŝutan modon permane
+unmounted the player's card ({0})
+= malsurmetis la karton de la ludilo ({0})
+could not unmount the player's card ({0})
+= ne eblis malsurmeti la karton de la ludilo ({0})
+more than one player's card is on this computer
+= ĉi tiu komputilo havas kartojn de pli ol unu ludilo
+this Rockbox build doesn't take the request
+= ĉi tiu kompilaĵo de Rockbox ne akceptas la peton
+the request: {0}
+= la peto: {0}
 attaching to {0}
 = konektiĝo al {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ankoraŭ neniu USB-disko de Rockbox: se ĝi estas agordita nur por ŝargi, malkonektu la ludilon, tenu iun ajn klavon kaj rekonektu ĝin (aŭ agordu Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB > USB Mode al Mass Storage)
 card online: {0}
 = karto enreta: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= karto: {0}, {1} MiB liberaj el {2} MiB, aretoj de {3} KiB
 removed {0} stale plugin/codec files
 = forigitaj {0} malfreŝaj kromprogramoj/kodekoj
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = la pakaĵo ne havas programaran bildon
 the card needs {0} MiB free; it has {1} MiB
 = la karto bezonas {0} MiB da libera spaco; ĝi havas {1} MiB
+the card is full: free some space on it, or format it
+= la karto estas plena: liberigu iom da spaco sur ĝi, aŭ formatu ĝin
 {0} did not read back correctly from the card
 = {0} ne relegiĝis ĝuste el la karto
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} el {1} dosieroj ne relegiĝis ĝuste el la karto (la unua: {2})
 could not mount the player's card: {0}
 = ne eblis surmeti la karton de la ludilo: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox neniam montris sian USB-diskon. Se ĝia USB Mode estas agordita nur por ŝargi, agordu ĝin al Mass Storage (Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB), aŭ malkonektu la ludilon, tenu iun ajn klavon kaj rekonektu ĝin
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= la ludilo ne revenis kun funkcianta Rockbox. Malkonektu ĝin, tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli, rekonektu ĝin, poste premu SINKRONIGI LA KARTON. Se Rockbox funkcias, agordu ĝian USB Mode al Mass Storage (Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB)
 the card is in use by another program
 = la karton uzas alia programo
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Vi bezonas la Rockbox-pakaĵon faritan por {0}: .tar.xz-dosieron. Klaku ELEKTI BILDON, aŭ demetu ĝin sur la panelon.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ankoraŭ ne montris sian USB-diskon. Se la ludilo nur ŝargiĝas, malkonektu ĝin, tenu iun ajn klavon kaj rekonektu ĝin.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli: Rockbox startas. Rekonektu ĝin, kaj la dosieroj por ĝia karto transiros per USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = REPROVI kutime solvas tion. Ĉu ankoraŭ blokita? KOPII RAPORTON metas la detalojn en la tondujon por erarraporto.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ENMETU UNU, POSTE RESTARTIGU LA LUDILON
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = la programaro estas en la fulmmemoro kaj kontrolita; la karto ne estis plene ĝisdatigita. Lasu la ludilon konektita, poste premu SINKRONIGI LA KARTON
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= la programaro estas en la fulmmemoro kaj kontrolita. Formatu la karton kiel FAT32 (unue savu ĝiajn dosierojn) aŭ enmetu alian, poste premu SINKRONIGI LA KARTON
+format this card FAT32 (copy off its files first) or try another one
+= formatu ĉi tiun karton kiel FAT32 (unue savu ĝiajn dosierojn) aŭ provu alian
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Se la karto jam enhavis dosierojn, savu tion, kion vi volas konservi, formatu ĝin kiel FAT32, poste reprovu: tio jam antaŭe helpis. Se ĝi ankoraŭ malsukcesas, la karto eble estas falsa (vendita kiel pli granda ol ĝi vere estas) aŭ eluzita: enmetu alian karton. Por testi ĝin, uzu kartlegilon kaj f3 (H2testw en Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Puŝu microSD-karton ĝisfunde en la fendon de la ludilo. Ĉu ĝi jam enestas? Restartigu la ludilon tamen: malkonektu ĝin, malŝaltu kaj reŝaltu ĝin, poste rekonektu ĝin. rockslop atendas ĝin.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINKRONIGI LA KARTON kutime solvas tion. Ĉu ankoraŭ blokita? KOPII RAPORTON metas la detalojn en la tondujon por erarraporto.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = la ludilo vidas neniun microSD-karton: puŝu unu ĝisfunde, poste restartigu la ludilon (malkonektu ĝin, malŝaltu kaj reŝaltu ĝin, rekonektu ĝin)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= malkonektu la ludilon, poste tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli: Rockbox startas. Poste rekonektu ĝin: sekvas ĝia karto
 Is the power key on the side too, with the volume keys?
 = Ĉu ankaŭ la ŝaltoklavo estas sur la flanko, kun la laŭtecaj klavoj?
 not on the bottom edge

@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM online
 forcing download mode
 = letöltő mód kényszerítése
+asking it to restart in download mode
+= újraindítást kérek letöltő módba
 ROCKBOX RUNNING
 = ROCKBOX FUT
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = NINCS USB LEMEZ
 SET USB MODE TO MASS STORAGE
 = USB MÓDOT CSERÉLHETŐ LEMEZ MÓDRA
+RESTART IT INTO ROCKBOX
+= INDÍTSD ÚJRA A ROCKBOXBA
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= HÚZD KI, TARTSD A POWER-T 10 S-IG, DUGD VISSZA
 UNPLUG THE OTHER PLAYERS
 = HÚZD KI A TÖBBI LEJÁTSZÓT
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = a firmware a flashben van és ellenőrizve; a kártya nem frissült teljesen
 SYNC THE CARD
 = KÁRTYA SZINKRONIZÁLÁSA
+USE A CARD READER
+= KÁRTYAOLVASÓ HASZNÁLATA
 FAULT
 = HIBA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = gyári firmware a buszon: letöltő módot kérek
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} nyugtázta a 0xCB-t: újraindítás ADFU-ba
+asking Rockbox to restart in download mode
+= újraindítást kérek a Rockboxtól letöltő módba
+Rockbox restarted in download mode
+= a Rockbox letöltő módba indult újra
+the player did not come back in download mode: enter it by hand
+= a lejátszó nem tért vissza letöltő módba: léptesd be kézzel
+{0}: enter download mode by hand
+= {0}: léptesd a lejátszót letöltő módba kézzel
+unmounted the player's card ({0})
+= a lejátszó kártyája leválasztva ({0})
+could not unmount the player's card ({0})
+= a lejátszó kártyája nem választható le ({0})
+more than one player's card is on this computer
+= több lejátszó kártyája is ezen a számítógépen van
+this Rockbox build doesn't take the request
+= ez a Rockbox-build nem fogadja el a kérést
+the request: {0}
+= kérés: {0}
 attaching to {0}
 = csatlakozás: {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = még nincs USB lemez a Rockboxtól: ha csak töltésre van állítva, húzd ki a lejátszót, tarts lenyomva egy gombot, és csatlakoztasd újra (vagy állítsd a Beállítások > Általános beállítások > Rendszer > USB > USB mód értékét erre: Cserélhető lemez mód)
 card online: {0}
 = kártya online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kártya: {0}, {1} MiB szabad a {2} MiB-ból, {3} KiB-os klaszterek
 removed {0} stale plugin/codec files
 = elavult bővítmény/kodek fájlok törölve: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = a csomagban nincs firmware képfájl
 the card needs {0} MiB free; it has {1} MiB
 = a kártyán {0} MiB szabad hely kell; van {1} MiB
+the card is full: free some space on it, or format it
+= a kártya megtelt: szabadíts fel rajta helyet, vagy formázd meg
 {0} did not read back correctly from the card
 = {0} nem olvasódott vissza helyesen a kártyáról
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} fájlból {0} nem olvasódott vissza helyesen a kártyáról (az első: {2})
 could not mount the player's card: {0}
 = a lejátszó kártyája nem csatolható: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = A Rockbox egyszer sem mutatta meg az USB lemezét. Ha az USB mód csak töltésre van állítva, állítsd erre: Cserélhető lemez mód (Beállítások > Általános beállítások > Rendszer > USB), vagy húzd ki a lejátszót, tarts lenyomva egy gombot, és csatlakoztasd újra
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= a lejátszó nem jelentkezett újra futó Rockboxszal. Húzd ki, tartsd nyomva a bekapcsológombját (a YP4-en az irányítógomb közepe) legalább 10 másodpercig, csatlakoztasd újra, majd KÁRTYA SZINKRONIZÁLÁSA. Ha a Rockbox fut, állítsd az USB módját erre: Cserélhető lemez mód (Beállítások > Általános beállítások > Rendszer > USB)
 the card is in use by another program
 = a kártyát másik program használja
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Kell egy Rockbox csomag, amely a(z) {0} lejátszóhoz készült: egy .tar.xz fájl. Kattints a KÉPFÁJL KIV. gombra, vagy dobd rá a panelre.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = A Rockbox még nem mutatta meg az USB lemezét. Ha a lejátszó csak töltődik, húzd ki, tarts lenyomva egy gombot, és csatlakoztasd újra.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Húzd ki a lejátszót, majd tartsd nyomva a bekapcsológombját (a YP4-en az irányítógomb közepe) legalább 10 másodpercig: elindul a Rockbox. Csatlakoztasd újra, és a kártyára szánt fájlok USB-n keresztül felkerülnek.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Az ISMÉT általában megoldja. Még mindig elakadtál? A JELENTÉS MÁSOLÁSA a vágólapra teszi a részleteket egy hibajelentéshez.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = TOLJ BE EGYET, MAJD INDÍTSD ÚJRA A LEJÁTSZÓT
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = a firmware a flashben van és ellenőrizve; a kártya nem frissült teljesen. Hagyd csatlakoztatva a lejátszót, majd KÁRTYA SZINKRONIZÁLÁSA
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= a firmware a flashben van és ellenőrizve. Formázd a kártyát FAT32-re (előbb másold le róla a fájlokat), vagy tegyél be egy másikat, majd KÁRTYA SZINKRONIZÁLÁSA
+format this card FAT32 (copy off its files first) or try another one
+= formázd ezt a kártyát FAT32-re (előbb másold le róla a fájlokat), vagy próbálj egy másikat
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Ha a kártyán már voltak fájlok, másold le, amit meg akarsz tartani, formázd FAT32-re, majd próbáld újra: ez korábban már segített. Ha így is hibát ad, a kártya lehet hamis (nagyobbnak árulták, mint amekkora valójában) vagy elhasznált: tegyél be egy másik kártyát. A teszteléshez használj kártyaolvasót és f3-at (Windowson H2testw-t).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Told be ütközésig a microSD kártyát a lejátszó nyílásába. Már benne van? Akkor is indítsd újra a lejátszót: húzd ki, kapcsold ki és be, majd csatlakoztasd újra. A rockslop megvárja.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = A KÁRTYA SZINKRONIZÁLÁSA általában megoldja. Még mindig elakadtál? A JELENTÉS MÁSOLÁSA a vágólapra teszi a részleteket egy hibajelentéshez.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = a lejátszó nem lát microSD kártyát: tolj be egyet ütközésig, majd indítsd újra a lejátszót (húzd ki, kapcsold ki és be, csatlakoztasd újra)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= húzd ki a lejátszót, majd tartsd nyomva a bekapcsológombját (a YP4-en az irányítógomb közepe) legalább 10 másodpercig: elindul a Rockbox. Aztán csatlakoztasd újra: a kártyája következik
 Is the power key on the side too, with the volume keys?
 = A bekapcsológomb is oldalt van, a hangerőgombok mellett?
 not on the bottom edge

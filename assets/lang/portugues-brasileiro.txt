@@ -125,6 +125,8 @@ boot ROM online
 = ROM de boot online
 forcing download mode
 = forçando modo download
+asking it to restart in download mode
+= pedindo que ele reinicie em modo download
 ROCKBOX RUNNING
 = ROCKBOX ATIVO
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = SEM DISCO USB
 SET USB MODE TO MASS STORAGE
 = AJUSTE MODO USB PARA ARMAZENAMENTO
+RESTART IT INTO ROCKBOX
+= REINICIE NO ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= DESCONECTE, SEGURE POWER 10 S, RECONECTE
 UNPLUG THE OTHER PLAYERS
 = DESCONECTE OS OUTROS PLAYERS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = o firmware está na flash e conferido; o cartão não foi totalmente atualizado
 SYNC THE CARD
 = SINCRONIZAR CARTÃO
+USE A CARD READER
+= USAR UM LEITOR DE CARTÃO
 FAULT
 = FALHA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware original no bus: pedindo modo download
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} confirmou 0xCB: reiniciando em ADFU
+asking Rockbox to restart in download mode
+= pedindo ao Rockbox para reiniciar em modo download
+Rockbox restarted in download mode
+= o Rockbox reiniciou em modo download
+the player did not come back in download mode: enter it by hand
+= o player não voltou em modo download: coloque-o em modo download manualmente
+{0}: enter download mode by hand
+= {0}: coloque-o em modo download manualmente
+unmounted the player's card ({0})
+= cartão do player desmontado ({0})
+could not unmount the player's card ({0})
+= não foi possível desmontar o cartão do player ({0})
+more than one player's card is on this computer
+= há mais de um cartão de player neste computador
+this Rockbox build doesn't take the request
+= esta versão do Rockbox não aceita a solicitação
+the request: {0}
+= a solicitação: {0}
 attaching to {0}
 = conectando a {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ainda sem disco USB do Rockbox: se estiver em somente carga, desconecte o player, segure qualquer tecla e conecte de novo (ou ajuste Opções > Opções Gerais > Sistema > USB > Modo USB para Armazenamento)
 card online: {0}
 = cartão online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= cartão: {0}, {1} MiB livres de {2} MiB, clusters de {3} KiB
 removed {0} stale plugin/codec files
 = removidos {0} arquivos de plugin/codec obsoletos
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = o pacote não tem imagem de firmware
 the card needs {0} MiB free; it has {1} MiB
 = o cartão precisa de {0} MiB livres; tem {1} MiB
+the card is full: free some space on it, or format it
+= o cartão está cheio: libere espaço nele ou formate-o
 {0} did not read back correctly from the card
 = {0} não foi relido corretamente do cartão
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} de {1} arquivos não foram relidos corretamente do cartão (o primeiro: {2})
 could not mount the player's card: {0}
 = não foi possível montar o cartão do player: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = O Rockbox nunca mostrou seu disco USB. Se o Modo USB estiver em somente carga, ajuste-o para Armazenamento (Opções > Opções Gerais > Sistema > USB) ou desconecte o player, segure qualquer tecla e conecte de novo
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= o player não voltou com o Rockbox rodando. Desconecte-o, segure a tecla de energia (no YP4, o centro do direcional) dele por 10 segundos ou mais, conecte de novo e depois SINCRONIZAR CARTÃO. Se o Rockbox estiver rodando, ajuste o Modo USB dele para Armazenamento (Opções > Opções Gerais > Sistema > USB)
 the card is in use by another program
 = o cartão está em uso por outro programa
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Você precisa do pacote Rockbox feito para o {0}: um arquivo .tar.xz. Clique em ESCOLHER IMAGEM ou solte-o no painel.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = O Rockbox ainda não mostrou seu disco USB. Se o player só carrega, desconecte-o, segure qualquer tecla e conecte de novo.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Desconecte o player e depois segure a tecla de energia (no YP4, o centro do direcional) dele por 10 segundos ou mais: ele inicia o Rockbox. Conecte de novo, e os arquivos do cartão são copiados por USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = TENTAR DE NOVO costuma resolver. Ainda não deu certo? COPIAR RELATÓRIO coloca os detalhes na área de transferência para um relatório de bug.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = INSIRA UM E REINICIE O PLAYER
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = o firmware está na flash e conferido; o cartão não foi totalmente atualizado. Deixe o player conectado e depois SINCRONIZAR CARTÃO
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= o firmware está na flash e conferido. Formate o cartão em FAT32 (antes copie os arquivos dele para outro lugar) ou coloque outro, e depois SINCRONIZAR CARTÃO
+format this card FAT32 (copy off its files first) or try another one
+= formate este cartão em FAT32 (antes copie os arquivos dele para outro lugar) ou tente outro
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Se o cartão já tinha arquivos, copie para outro lugar o que quiser manter, formate-o em FAT32 e tente de novo: isso já resolveu antes. Se ainda falhar, o cartão pode ser falso (vendido como maior do que realmente é) ou estar gasto: coloque outro cartão. Para testá-lo, use um leitor de cartão e o f3 (H2testw no Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Empurre um cartão microSD até o fim no slot do player. Já está dentro? Reinicie o player mesmo assim: desconecte-o, desligue e ligue de novo, e depois conecte de novo. O rockslop espera por ele.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINCRONIZAR CARTÃO costuma resolver. Ainda não deu certo? COPIAR RELATÓRIO coloca os detalhes na área de transferência para um relatório de bug.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = o player não vê nenhum cartão microSD: empurre um até o fim e depois reinicie o player (desconecte-o, desligue e ligue de novo, conecte de novo)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= desconecte o player e depois segure a tecla de energia (no YP4, o centro do direcional) dele por 10 segundos ou mais: ele inicia o Rockbox. Depois conecte de novo: em seguida vem o cartão
 Is the power key on the side too, with the volume keys?
 = A tecla de energia também fica na lateral, junto com as teclas de volume?
 not on the bottom edge

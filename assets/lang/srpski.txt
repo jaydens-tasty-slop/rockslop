@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM на вези
 forcing download mode
 = форсирање режима преузимања
+asking it to restart in download mode
+= тражим рестарт у режим преузимања
 ROCKBOX RUNNING
 = ROCKBOX РАДИ
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = НЕМА USB ДИСКА
 SET USB MODE TO MASS STORAGE
 = ПОДЕСИ USB РЕЖИМ НА МАСОВНО СКЛАДИШТЕ
+RESTART IT INTO ROCKBOX
+= ПОКРЕНИ ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ИСКОПЧАЈ, ДРЖИ НАПАЈАЊЕ 10 С, ПРИКЉУЧИ ПОНОВО
 UNPLUG THE OTHER PLAYERS
 = ИСКОПЧАЈ ОСТАЛЕ ПЛЕЈЕРЕ
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = фирмвер је у флешу и проверен; картица није потпуно ажурирана
 SYNC THE CARD
 = СИНХРОНИЗУЈ КАРТИЦУ
+USE A CARD READER
+= КОРИСТИ ЧИТАЧ КАРТИЦА
 FAULT
 = ГРЕШКА
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = фабрички фирмвер на бусу: тражим режим преузимања
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} потврдио 0xCB: рестарт у ADFU
+asking Rockbox to restart in download mode
+= тражим од Rockbox-а рестарт у режим преузимања
+Rockbox restarted in download mode
+= Rockbox се рестартовао у режим преузимања
+the player did not come back in download mode: enter it by hand
+= плејер се није вратио у режим преузимања: пребаци га ручно
+{0}: enter download mode by hand
+= {0}: ручно пребаци плејер у режим преузимања
+unmounted the player's card ({0})
+= картица плејера је демонтирана ({0})
+could not unmount the player's card ({0})
+= картица плејера се не може демонтирати ({0})
+more than one player's card is on this computer
+= на овај рачунар су прикључене картице више плејера
+this Rockbox build doesn't take the request
+= ова верзија Rockbox-а не прихвата захтев
+the request: {0}
+= захтев: {0}
 attaching to {0}
 = повезивање са {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = још нема Rockbox USB диска: ако је подешено само пуњење, искључи плејер, држи било који тастер и поново га повежи (или подеси Подешавања > Општа подешавања > Систем > USB > USB режим на Масовно Складиште)
 card online: {0}
 = картица на вези: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= картица: {0}, слободно {1} MiB од {2} MiB, кластери од {3} KiB
 removed {0} stale plugin/codec files
 = уклоњено застарелих плагин/кодек фајлова: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = пакет нема имиџ фирмвера
 the card needs {0} MiB free; it has {1} MiB
 = картици треба {0} MiB слободно; има {1} MiB
+the card is full: free some space on it, or format it
+= картица је пуна: ослободи простор на њој или је форматирај
 {0} did not read back correctly from the card
 = {0} није исправно прочитан са картице
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= фајлова није исправно прочитано са картице: {0} од {1} (први: {2})
 could not mount the player's card: {0}
 = картица плејера се не може монтирати: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox никад није показао свој USB диск. Ако је USB режим подешен на само пуњење, подеси га на Масовно Складиште (Подешавања > Општа подешавања > Систем > USB) или искључи плејер, држи било који тастер и поново га повежи
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= плејер се није вратио са покренутим Rockbox-ом. Ископчај га, држи његов тастер за напајање (на YP4 средина крстастог тастера) 10 секунди или дуже, поново га прикључи, па СИНХРОНИЗУЈ КАРТИЦУ. Ако Rockbox ради, подеси USB режим на Масовно Складиште (Подешавања > Општа подешавања > Систем > USB)
 the card is in use by another program
 = картицу користи други програм
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Треба ти Rockbox пакет направљен за {0}: .tar.xz фајл. Кликни ИЗАБЕРИ ИМИЏ или га спусти на панел.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox још није показао свој USB диск. Ако се плејер само пуни, ископчај га, држи било који тастер и поново га повежи.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Ископчај плејер, затим држи његов тастер за напајање (на YP4 средина крстастог тастера) 10 секунди или дуже: покреће се Rockbox. Поново га прикључи и фајлови за картицу ће прећи преко USB-а.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ПОНОВО обично среди ствар. И даље не иде? КОПИРАЈ ИЗВЕШТАЈ ставља детаље у клипборд за пријаву грешке.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ГУРНИ КАРТИЦУ, ПА ПОНОВО ПОКРЕНИ ПЛЕЈЕР
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = фирмвер је у флешу и проверен; картица није потпуно ажурирана. Остави плејер прикључен, па СИНХРОНИЗУЈ КАРТИЦУ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= фирмвер је у флешу и проверен. Форматирај картицу у FAT32 (прво копирај фајлове са ње) или стави другу, па СИНХРОНИЗУЈ КАРТИЦУ
+format this card FAT32 (copy off its files first) or try another one
+= форматирај ову картицу у FAT32 (прво копирај фајлове са ње) или пробај другу
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Ако је на картици већ било фајлова, копирај оно што желиш да задржиш, форматирај је у FAT32, па покушај поново: то је већ помогло. Ако и даље не успева, картица је можда лажна (продата као већа него што заиста јесте) или истрошена: стави другу картицу. Да би је проверио, користи читач картица и f3 (H2testw на Windows-у).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Гурни microSD картицу до краја у отвор плејера. Већ је унутра? Ипак поново покрени плејер: ископчај га, искључи и укључи, а затим га поново прикључи. rockslop ће га сачекати.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = СИНХРОНИЗУЈ КАРТИЦУ обично среди ствар. И даље не иде? КОПИРАЈ ИЗВЕШТАЈ ставља детаље у клипборд за пријаву грешке.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = плејер не види microSD картицу: гурни је до краја, па поново покрени плејер (ископчај га, искључи и укључи, поново га прикључи)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= ископчај плејер, затим држи његов тастер за напајање (на YP4 средина крстастог тастера) 10 секунди или дуже: покреће се Rockbox. Затим га поново прикључи: следи картица
 Is the power key on the side too, with the volume keys?
 = Да ли је и тастер за напајање са стране, уз тастере за јачину звука?
 not on the bottom edge

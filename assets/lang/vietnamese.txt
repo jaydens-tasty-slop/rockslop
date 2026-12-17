@@ -125,6 +125,8 @@ boot ROM online
 = ROM khởi động đã trực tuyến
 forcing download mode
 = đang ép vào chế độ tải
+asking it to restart in download mode
+= đang yêu cầu khởi động lại vào chế độ tải
 ROCKBOX RUNNING
 = ROCKBOX ĐANG CHẠY
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = KHÔNG CÓ Ổ USB
 SET USB MODE TO MASS STORAGE
 = ĐẶT CHẾ ĐỘ USB THÀNH Ổ LƯU TRỮ
+RESTART IT INTO ROCKBOX
+= KHỞI ĐỘNG LẠI VÀO ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= RÚT CÁP, GIỮ NGUỒN 10 GIÂY, CẮM LẠI
 UNPLUG THE OTHER PLAYERS
 = RÚT CÁC MÁY KHÁC
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware đã nằm trong flash và được kiểm tra; thẻ chưa được cập nhật hết
 SYNC THE CARD
 = ĐỒNG BỘ THẺ
+USE A CARD READER
+= DÙNG ĐẦU ĐỌC THẺ
 FAULT
 = LỖI
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware gốc trên bus: đang xin chế độ tải
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} đã xác nhận 0xCB: khởi động lại vào ADFU
+asking Rockbox to restart in download mode
+= đang yêu cầu Rockbox khởi động lại vào chế độ tải
+Rockbox restarted in download mode
+= Rockbox đã khởi động lại vào chế độ tải
+the player did not come back in download mode: enter it by hand
+= máy không quay lại chế độ tải: hãy đưa máy vào bằng tay
+{0}: enter download mode by hand
+= {0}: hãy đưa máy vào chế độ tải bằng tay
+unmounted the player's card ({0})
+= đã gỡ gắn kết thẻ của máy ({0})
+could not unmount the player's card ({0})
+= không gỡ gắn kết được thẻ của máy ({0})
+more than one player's card is on this computer
+= máy tính này đang có thẻ của nhiều hơn một máy
+this Rockbox build doesn't take the request
+= bản dựng Rockbox này không nhận yêu cầu
+the request: {0}
+= yêu cầu: {0}
 attaching to {0}
 = đang gắn vào {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = chưa có ổ USB từ Rockbox: nếu đang đặt chỉ sạc, rút máy ra, giữ một phím bất kỳ rồi cắm lại (hoặc đặt Cài đặt > Cài đặt Chung > Hệ thống > USB > Chế độ USB thành Ổ lưu trữ)
 card online: {0}
 = thẻ trực tuyến: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= thẻ: {0}, trống {1} MiB trên {2} MiB, cluster {3} KiB
 removed {0} stale plugin/codec files
 = đã gỡ tệp plugin/codec cũ: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = gói không có ảnh firmware
 the card needs {0} MiB free; it has {1} MiB
 = thẻ cần trống {0} MiB; hiện có {1} MiB
+the card is full: free some space on it, or format it
+= thẻ đã đầy: hãy giải phóng bớt dung lượng trên thẻ, hoặc định dạng thẻ
 {0} did not read back correctly from the card
 = {0} đọc lại từ thẻ không đúng
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} trên {1} tệp đọc lại từ thẻ không đúng (tệp đầu tiên: {2})
 could not mount the player's card: {0}
 = không gắn kết được thẻ của máy: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox chưa từng hiện ổ USB. Nếu Chế độ USB đang đặt chỉ sạc, hãy đặt thành Ổ lưu trữ (Cài đặt > Cài đặt Chung > Hệ thống > USB), hoặc rút máy ra, giữ một phím bất kỳ rồi cắm lại
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= máy không quay lại với Rockbox đang chạy. Rút cáp, giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên, cắm lại, rồi bấm ĐỒNG BỘ THẺ. Nếu Rockbox đang chạy, hãy đặt Chế độ USB thành Ổ lưu trữ (Cài đặt > Cài đặt Chung > Hệ thống > USB)
 the card is in use by another program
 = thẻ đang được chương trình khác dùng
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Bạn cần gói Rockbox dựng cho {0}: một tệp .tar.xz. Nhấn CHỌN GÓI, hoặc thả tệp vào bảng này.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox chưa hiện ổ USB. Nếu máy chỉ sạc, hãy rút ra, giữ một phím bất kỳ rồi cắm lại.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Rút cáp khỏi máy, rồi giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên: máy sẽ khởi động Rockbox. Cắm lại, và các tệp của thẻ sẽ được chép qua USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = THỬ LẠI thường giải quyết được. Vẫn kẹt? CHÉP BÁO CÁO sẽ chép chi tiết vào bộ nhớ tạm để báo lỗi.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = CẮM MỘT THẺ VÀO, RỒI KHỞI ĐỘNG LẠI MÁY
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware đã nằm trong flash và được kiểm tra; thẻ chưa được cập nhật hết. Cứ để máy cắm cáp, rồi bấm ĐỒNG BỘ THẺ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware đã nằm trong flash và được kiểm tra. Hãy định dạng thẻ sang FAT32 (chép các tệp ra trước) hoặc cắm thẻ khác, rồi bấm ĐỒNG BỘ THẺ
+format this card FAT32 (copy off its files first) or try another one
+= định dạng thẻ này sang FAT32 (chép các tệp ra trước) hoặc thử thẻ khác
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Nếu thẻ đã có sẵn tệp, hãy chép ra những gì bạn muốn giữ, định dạng thẻ sang FAT32, rồi thử lại: cách này từng khắc phục được lỗi này. Nếu vẫn lỗi, thẻ có thể là hàng giả (bán với dung lượng lớn hơn thực tế) hoặc đã hết tuổi thọ: hãy cắm thẻ khác. Để kiểm tra thẻ, dùng đầu đọc thẻ và f3 (H2testw trên Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Đẩy thẻ microSD vào hết khe của máy. Thẻ đã ở trong rồi? Vẫn cứ khởi động lại máy: rút cáp, tắt rồi bật máy, rồi cắm lại. rockslop sẽ chờ máy.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ĐỒNG BỘ THẺ thường giải quyết được. Vẫn kẹt? CHÉP BÁO CÁO sẽ chép chi tiết vào bộ nhớ tạm để báo lỗi.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = máy không thấy thẻ microSD: đẩy một thẻ vào hết, rồi khởi động lại máy (rút cáp, tắt rồi bật máy, cắm lại)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= rút cáp khỏi máy, rồi giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên: máy sẽ khởi động Rockbox. Sau đó cắm lại: tiếp theo là thẻ
 Is the power key on the side too, with the volume keys?
 = Phím nguồn có nằm bên hông cùng với phím âm lượng không?
 not on the bottom edge

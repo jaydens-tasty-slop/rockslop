@@ -125,6 +125,8 @@ boot ROM online
 = boot-ROM online
 forcing download mode
 = downloadmodus afdwingen
+asking it to restart in download mode
+= vraagt hem om te herstarten in downloadmodus
 ROCKBOX RUNNING
 = ROCKBOX ACTIEF
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = GEEN USB-SCHIJF
 SET USB MODE TO MASS STORAGE
 = ZET USB-MODUS OP MASSAOPSLAG
+RESTART IT INTO ROCKBOX
+= HERSTART IN ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= STEEK UIT, HOUD POWER 10 S, STEEK TERUG IN
 UNPLUG THE OTHER PLAYERS
 = TREK DE ANDERE SPELERS LOS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = de firmware staat in flash en is gecontroleerd; de kaart is niet volledig bijgewerkt
 SYNC THE CARD
 = KAART SYNCHRONISEREN
+USE A CARD READER
+= KAARTLEZER GEBRUIKEN
 FAULT
 = STORING
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = originele firmware op de bus: vraagt om downloadmodus
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} bevestigde 0xCB: herstart naar ADFU
+asking Rockbox to restart in download mode
+= vraagt Rockbox om te herstarten in downloadmodus
+Rockbox restarted in download mode
+= Rockbox is herstart in downloadmodus
+the player did not come back in download mode: enter it by hand
+= de speler kwam niet terug in downloadmodus: zet hem met de hand in downloadmodus
+{0}: enter download mode by hand
+= {0}: zet de speler met de hand in downloadmodus
+unmounted the player's card ({0})
+= kaart van de speler ontkoppeld ({0})
+could not unmount the player's card ({0})
+= kon de kaart van de speler niet ontkoppelen ({0})
+more than one player's card is on this computer
+= meer dan één kaart van een speler is aangesloten op deze computer
+this Rockbox build doesn't take the request
+= deze Rockbox-build aanvaardt het verzoek niet
+the request: {0}
+= verzoek: {0}
 attaching to {0}
 = verbinden met {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = nog geen USB-schijf van Rockbox: staat hij op enkel opladen, steek de speler dan uit, houd een willekeurige toets ingedrukt en steek hem terug in (of zet Instellingen > Algemene instellingen > Systeem > USB > USB-modus op massaopslag)
 card online: {0}
 = kaart online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kaart: {0}, {1} MiB vrij van {2} MiB, clusters van {3} KiB
 removed {0} stale plugin/codec files
 = {0} verouderde plugin-/codecbestanden verwijderd
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = het pakket bevat geen firmware-image
 the card needs {0} MiB free; it has {1} MiB
 = de kaart heeft {0} MiB vrij nodig; er is {1} MiB
+the card is full: free some space on it, or format it
+= de kaart is vol: maak er wat plaats op vrij, of formatteer ze
 {0} did not read back correctly from the card
 = {0} is niet correct teruggelezen van de kaart
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} van {1} bestanden zijn niet correct teruggelezen van de kaart (de eerste: {2})
 could not mount the player's card: {0}
 = kon de kaart van de speler niet mounten: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox heeft zijn USB-schijf nooit getoond. Staat de USB-modus op enkel opladen, zet hem dan op massaopslag (Instellingen > Algemene instellingen > Systeem > USB), of steek de speler uit, houd een willekeurige toets ingedrukt en steek hem terug in
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= de speler kwam niet terug met Rockbox actief. Steek hem uit, houd zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt, steek hem terug in en klik dan op KAART SYNCHRONISEREN. Als Rockbox draait, zet dan de USB-modus op massaopslag (Instellingen > Algemene instellingen > Systeem > USB)
 the card is in use by another program
 = de kaart is in gebruik door een ander programma
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Je hebt het Rockbox-pakket nodig dat voor de {0} gebouwd is: een .tar.xz-bestand. Klik op KIES IMAGE, of sleep het naar het paneel.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox heeft zijn USB-schijf nog niet getoond. Laadt de speler enkel op, steek hem dan uit, houd een willekeurige toets ingedrukt en steek hem terug in.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Steek de speler uit en houd daarna zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt: hij start Rockbox. Steek hem terug in, dan worden de bestanden voor zijn kaart via USB overgezet.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = OPNIEUW lost het meestal op. Zit je nog altijd vast? KOPIEER RAPPORT zet de details op het klembord voor een bugrapport.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = STEEK ER EEN IN, HERSTART DAN DE SPELER
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = de firmware staat in flash en is gecontroleerd; de kaart is niet volledig bijgewerkt. Laat de speler ingestoken en klik dan op KAART SYNCHRONISEREN
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= de firmware staat in flash en is gecontroleerd. Formatteer de kaart als FAT32 (kopieer eerst de bestanden eraf) of steek er een andere in en klik dan op KAART SYNCHRONISEREN
+format this card FAT32 (copy off its files first) or try another one
+= formatteer deze kaart als FAT32 (kopieer eerst de bestanden eraf) of probeer een andere
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Stonden er al bestanden op de kaart, kopieer dan eerst wat je wilt bewaren, formatteer ze als FAT32 en probeer opnieuw: dat heeft dit al eerder opgelost. Lukt het nog altijd niet, dan is de kaart misschien nep (verkocht als groter dan ze echt is) of versleten: steek er een andere kaart in. Testen kan met een kaartlezer en f3 (H2testw op Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Duw een microSD-kaart helemaal in de kaartsleuf van de speler. Zit er al een in? Herstart de speler toch: steek hem uit, zet hem af en terug aan, en steek hem dan terug in. rockslop wacht erop.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = KAART SYNCHRONISEREN lost het meestal op. Zit je nog altijd vast? KOPIEER RAPPORT zet de details op het klembord voor een bugrapport.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = de speler ziet geen microSD-kaart: duw er een helemaal in en herstart dan de speler (steek hem uit, zet hem af en terug aan, steek hem terug in)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= steek de speler uit en houd daarna de aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt: hij start Rockbox. Steek hem dan terug in: daarna is zijn kaart aan de beurt
 Is the power key on the side too, with the volume keys?
 = Zit de aan/uit-toets ook op de zijkant, bij de volumetoetsen?
 not on the bottom edge

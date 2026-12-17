@@ -125,6 +125,8 @@ boot ROM online
 = önyükleme ROM'u çevrimiçi
 forcing download mode
 = indirme modu zorlanıyor
+asking it to restart in download mode
+= indirme moduna yeniden başlaması isteniyor
 ROCKBOX RUNNING
 = ROCKBOX ÇALIŞIYOR
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB DİSK YOK
 SET USB MODE TO MASS STORAGE
 = USB MODUNU YIĞIN BELLEK YAP
+RESTART IT INTO ROCKBOX
+= ROCKBOX İLE YENİDEN BAŞLAT
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ÇIKAR, GÜÇ'Ü 10 SN BASILI TUT, GERİ TAK
 UNPLUG THE OTHER PLAYERS
 = DİĞER ÇALARLARI ÇEK
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware flash bellekte ve denetlendi; kart tamamen güncellenmedi
 SYNC THE CARD
 = KARTI EŞİTLE
+USE A CARD READER
+= KART OKUYUCU KULLAN
 FAULT
 = HATA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = orijinal firmware yolda: indirme modu isteniyor
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0}, 0xCB'yi onayladı: ADFU'ya yeniden başlıyor
+asking Rockbox to restart in download mode
+= Rockbox'tan indirme moduna yeniden başlaması isteniyor
+Rockbox restarted in download mode
+= Rockbox indirme moduna yeniden başladı
+the player did not come back in download mode: enter it by hand
+= çalar indirme modunda geri gelmedi: elle indirme moduna al
+{0}: enter download mode by hand
+= {0}: çaları elle indirme moduna al
+unmounted the player's card ({0})
+= çaların kartının bağlantısı kaldırıldı ({0})
+could not unmount the player's card ({0})
+= çaların kartının bağlantısı kaldırılamadı ({0})
+more than one player's card is on this computer
+= bu bilgisayarda birden fazla çaların kartı var
+this Rockbox build doesn't take the request
+= bu Rockbox derlemesi isteği kabul etmiyor
+the request: {0}
+= istek: {0}
 attaching to {0}
 = {0} cihazına bağlanılıyor
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockbox'tan henüz USB disk yok: yalnızca şarj olarak ayarlıysa çaları çıkar, herhangi bir tuşa basılı tutup yeniden tak (ya da Ayarlar > Genel Ayarlar > Sistem > USB > USB Modu ayarını Yığın Bellek yap)
 card online: {0}
 = kart çevrimiçi: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kart: {0}, boş {1} MiB / {2} MiB, küme {3} KiB
 removed {0} stale plugin/codec files
 = eskimiş eklenti/codec dosyası kaldırıldı: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pakette firmware imajı yok
 the card needs {0} MiB free; it has {1} MiB
 = karta {0} MiB boş yer lazım; var olan {1} MiB
+the card is full: free some space on it, or format it
+= kart dolu: üzerinde biraz yer aç ya da biçimlendir
 {0} did not read back correctly from the card
 = {0} karttan doğru okunamadı
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} dosyadan {0} tanesi karttan doğru okunamadı (ilki: {2})
 could not mount the player's card: {0}
 = çaların kartı bağlanamadı: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox USB diskini hiç göstermedi. USB Modu yalnızca şarj olarak ayarlıysa Yığın Bellek yap (Ayarlar > Genel Ayarlar > Sistem > USB) ya da çaları çıkar, herhangi bir tuşa basılı tutup yeniden tak
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= çalar Rockbox çalışır hâlde geri gelmedi. Kablosunu çıkar, güç tuşunu (YP4'te yön tuşunun ortası) 10 saniye veya daha uzun basılı tut, yeniden tak, sonra KARTI EŞİTLE. Rockbox çalışıyorsa USB Modu ayarını Yığın Bellek yap (Ayarlar > Genel Ayarlar > Sistem > USB)
 the card is in use by another program
 = kart başka bir program tarafından kullanılıyor
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = {0} için derlenmiş Rockbox paketine ihtiyacın var: bir .tar.xz dosyası. İMAJ SEÇ'e tıkla ya da dosyayı panele bırak.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox henüz USB diskini göstermedi. Çalar yalnızca şarj oluyorsa çıkar, herhangi bir tuşa basılı tut ve yeniden tak.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Çaların kablosunu çıkar, sonra güç tuşunu (YP4'te yön tuşunun ortası) 10 saniye veya daha uzun basılı tut: Rockbox başlar. Yeniden tak, kart dosyaları USB üzerinden aktarılır.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = TEKRAR genelde işe yarar. Hâlâ takıldın mı? RAPORU KOPYALA, hata bildirimi için ayrıntıları panoya koyar.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = KART TAK, SONRA ÇALARI YENİDEN BAŞLAT
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware flash bellekte ve denetlendi; kart tamamen güncellenmedi. Çaları takılı bırak, sonra KARTI EŞİTLE
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware flash bellekte ve denetlendi. Kartı FAT32 olarak biçimlendir (önce dosyalarını başka yere kopyala) ya da başka bir kart tak, sonra KARTI EŞİTLE
+format this card FAT32 (copy off its files first) or try another one
+= bu kartı FAT32 olarak biçimlendir (önce dosyalarını başka yere kopyala) ya da başka bir kart dene
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Kartta önceden dosya varsa saklamak istediklerini başka yere kopyala, kartı FAT32 olarak biçimlendir, sonra yeniden dene: bu daha önce işe yaradı. Yine başarısız olursa kart sahte (olduğundan büyük gösterilerek satılmış) ya da yıpranmış olabilir: başka bir kart tak. Test etmek için bir kart okuyucu ve f3 kullan (Windows'ta H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Bir microSD kartı çaların yuvasına sonuna kadar it. Zaten takılı mı? Yine de çaları yeniden başlat: kablosunu çıkar, kapatıp aç, sonra yeniden tak. rockslop onu bekler.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = KARTI EŞİTLE genelde işe yarar. Hâlâ takıldın mı? RAPORU KOPYALA, hata bildirimi için ayrıntıları panoya koyar.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = çalar microSD kart görmüyor: bir kartı sonuna kadar it, sonra çaları yeniden başlat (kablosunu çıkar, kapatıp aç, yeniden tak)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= çaların kablosunu çıkar, sonra güç tuşunu (YP4'te yön tuşunun ortası) 10 saniye veya daha uzun basılı tut: Rockbox başlar. Sonra yeniden tak: sıra kartta
 Is the power key on the side too, with the volume keys?
 = Güç tuşu da ses tuşlarıyla birlikte yanda mı?
 not on the bottom edge

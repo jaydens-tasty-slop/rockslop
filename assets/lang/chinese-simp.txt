@@ -125,6 +125,8 @@ boot ROM online
 = ROM 已上线
 forcing download mode
 = 强制进入下载模式
+asking it to restart in download mode
+= 正在请求重启进入下载模式
 ROCKBOX RUNNING
 = ROCKBOX 运行中
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = 无 USB 磁盘
 SET USB MODE TO MASS STORAGE
 = 将 USB模式 设为 大容量存储
+RESTART IT INTO ROCKBOX
+= 重启进入 ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= 拔下，按住电源键 10 秒，再重新插上
 UNPLUG THE OTHER PLAYERS
 = 拔下其他播放器
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = 固件已在闪存中并通过校验；存储卡未完全更新
 SYNC THE CARD
 = 同步存储卡
+USE A CARD READER
+= 使用读卡器
 FAULT
 = 故障
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = 原厂固件在总线上：请求进入下载模式
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} 已确认 0xCB：正在重启进入 ADFU
+asking Rockbox to restart in download mode
+= 正在请求 Rockbox 重启进入下载模式
+Rockbox restarted in download mode
+= Rockbox 已重启进入下载模式
+the player did not come back in download mode: enter it by hand
+= 播放器未能以下载模式重新出现：请手动进入下载模式
+{0}: enter download mode by hand
+= {0}：请手动进入下载模式
+unmounted the player's card ({0})
+= 已取消挂载播放器的存储卡（{0}）
+could not unmount the player's card ({0})
+= 无法取消挂载播放器的存储卡（{0}）
+more than one player's card is on this computer
+= 此电脑上连接了不止一台播放器的存储卡
+this Rockbox build doesn't take the request
+= 此 Rockbox 版本不支持该请求
+the request: {0}
+= 请求：{0}
 attaching to {0}
 = 正在连接 {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = 尚未出现 Rockbox 的 USB 磁盘：若设为仅充电，请拔下播放器，按住任意键再重新插上（或将 设置 > 常规设置 > 系统 > USB > USB模式 设为 大容量存储）
 card online: {0}
 = 存储卡在线：{0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= 存储卡：{0}，{2} MiB 中可用 {1} MiB，簇大小 {3} KiB
 removed {0} stale plugin/codec files
 = 已删除 {0} 个过期的插件/编解码器文件
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = 安装包中没有固件镜像
 the card needs {0} MiB free; it has {1} MiB
 = 存储卡需要 {0} MiB 可用空间；现有 {1} MiB
+the card is full: free some space on it, or format it
+= 存储卡已满：请释放一些空间，或将其格式化
 {0} did not read back correctly from the card
 = {0} 未能从存储卡正确回读
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} 个文件中有 {0} 个未能从存储卡正确回读（第一个：{2}）
 could not mount the player's card: {0}
 = 无法挂载播放器的存储卡：{0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox 始终未出现 USB 磁盘。如果 USB模式 为 仅充电，请将其设为 大容量存储（设置 > 常规设置 > 系统 > USB），或拔下播放器，按住任意键再重新插上
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= 播放器没有回到运行 Rockbox 的状态。请拔下它，按住电源键（YP4 上是方向键中央） 10 秒以上，再重新插上，然后点“同步存储卡”。如果 Rockbox 正在运行，请将其 USB模式 设为 大容量存储（设置 > 常规设置 > 系统 > USB）
 the card is in use by another program
 = 存储卡正被其他程序占用
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = 您需要为 {0} 构建的 Rockbox 安装包：一个 .tar.xz 文件。点击“选择镜像”，或将其拖放到面板上。
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox 还没有出现 USB 磁盘。如果播放器只在充电，请拔下它，按住任意键再重新插上。
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= 拔下播放器，然后按住电源键（YP4 上是方向键中央） 10 秒以上：它会启动 Rockbox。再重新插上，存储卡文件就会通过 USB 写入。
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = 点“重试”通常就能解决。还是不行？“复制报告”会把详细信息放到剪贴板，方便提交错误报告。
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = 插入存储卡，然后重启播放器
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = 固件已在闪存中并通过校验；存储卡未完全更新。请保持播放器连接，然后点“同步存储卡”
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= 固件已在闪存中并通过校验。请将存储卡格式化为 FAT32（先把卡上的文件复制出来），或换一张卡，然后点“同步存储卡”
+format this card FAT32 (copy off its files first) or try another one
+= 请将这张卡格式化为 FAT32（先把卡上的文件复制出来），或换一张试试
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= 如果卡上已有文件，先把要保留的复制出来，再将卡格式化为 FAT32，然后重试：以前这样就解决过。如果仍然失败，这张卡可能是扩容假卡（标称容量大于实际容量）或已经磨损：请换一张卡。如需检测，请使用读卡器和 f3（Windows 上用 H2testw）。
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = 把 microSD 卡完全插入播放器的卡槽。已经插着了？也请重启一次播放器：拔下它，关机再开机，然后重新插上。rockslop 会一直等待。
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = 点“同步存储卡”通常就能解决。还是不行？“复制报告”会把详细信息放到剪贴板，方便提交错误报告。
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = 播放器检测不到 microSD 卡：请把卡完全插入，然后重启播放器（拔下它，关机再开机，再重新插上）
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= 拔下播放器，然后按住电源键（YP4 上是方向键中央） 10 秒以上：它会启动 Rockbox。然后重新插上：接下来处理存储卡
 Is the power key on the side too, with the volume keys?
 = 电源键也在侧面，和音量键在一起吗？
 not on the bottom edge

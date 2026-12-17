@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM verkossa
 forcing download mode
 = pakotetaan lataustila
+asking it to restart in download mode
+= pyydetään sitä käynnistymään uudelleen lataustilaan
 ROCKBOX RUNNING
 = ROCKBOX KÄYNNISSÄ
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = EI USB-LEVYÄ
 SET USB MODE TO MASS STORAGE
 = ASETA USB MODE ARVOON MASS STORAGE
+RESTART IT INTO ROCKBOX
+= KÄYNNISTÄ ROCKBOXIIN
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= IRROTA, PIDÄ VIRTA 10 S, LIITÄ TAKAISIN
 UNPLUG THE OTHER PLAYERS
 = IRROTA MUUT SOITTIMET
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware on flashissa ja tarkistettu; korttia ei päivitetty loppuun
 SYNC THE CARD
 = SYNKRONOI KORTTI
+USE A CARD READER
+= KÄYTÄ KORTINLUKIJAA
 FAULT
 = HÄIRIÖ
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = tehdasfirmware väylällä: pyydetään lataustilaa
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} kuittasi 0xCB: käynnistetään uudelleen ADFU:hun
+asking Rockbox to restart in download mode
+= pyydetään Rockboxia käynnistymään uudelleen lataustilaan
+Rockbox restarted in download mode
+= Rockbox käynnistyi uudelleen lataustilaan
+the player did not come back in download mode: enter it by hand
+= soitin ei palannut lataustilaan: siirrä se lataustilaan käsin
+{0}: enter download mode by hand
+= {0}: siirrä soitin lataustilaan käsin
+unmounted the player's card ({0})
+= soittimen kortti irrotettu ({0})
+could not unmount the player's card ({0})
+= soittimen korttia ei voitu irrottaa ({0})
+more than one player's card is on this computer
+= tähän tietokoneeseen on liitetty useamman kuin yhden soittimen kortti
+this Rockbox build doesn't take the request
+= tämä Rockbox-versio ei hyväksy pyyntöä
+the request: {0}
+= pyyntö: {0}
 attaching to {0}
 = yhdistetään: {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockboxin USB-levyä ei vielä näy: jos se on asetettu vain lataamaan, irrota soitin, pidä mitä tahansa näppäintä painettuna ja liitä takaisin (tai aseta Asetukset > Yleiset > Järjestelmä > USB > USB Mode arvoon Mass Storage)
 card online: {0}
 = kortti verkossa: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kortti: {0}, vapaana {1} MiB, koko {2} MiB, klusterikoko {3} KiB
 removed {0} stale plugin/codec files
 = poistettu vanhentuneita lisäosa-/kodekkitiedostoja: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = paketissa ei ole firmware-kuvaa
 the card needs {0} MiB free; it has {1} MiB
 = kortilla pitää olla {0} MiB tilaa; vapaana on {1} MiB
+the card is full: free some space on it, or format it
+= kortti on täynnä: vapauta siltä tilaa tai alusta se
 {0} did not read back correctly from the card
 = {0} ei luettu takaisin oikein kortilta
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} tiedostosta {0} luettiin kortilta takaisin virheellisesti (ensimmäinen: {2})
 could not mount the player's card: {0}
 = soittimen korttia ei voitu liittää: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox ei koskaan näyttänyt USB-levyään. Jos sen USB Mode on asetettu vain lataamaan, aseta se arvoon Mass Storage (Asetukset > Yleiset > Järjestelmä > USB) tai irrota soitin, pidä mitä tahansa näppäintä painettuna ja liitä takaisin
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= soitin ei palannut Rockboxiin. Irrota se, pidä sen virtanäppäintä (YP4:ssä ristiohjaimen keskikohta) painettuna vähintään 10 sekuntia, liitä se takaisin ja klikkaa sitten SYNKRONOI KORTTI. Jos Rockbox on käynnissä, aseta sen USB Mode arvoon Mass Storage (Asetukset > Yleiset > Järjestelmä > USB)
 the card is in use by another program
 = toinen ohjelma käyttää korttia
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Tarvitset {0}-soittimelle tehdyn Rockbox-paketin: .tar.xz-tiedoston. Klikkaa VALITSE KUVA tai pudota se paneeliin.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ei ole vielä näyttänyt USB-levyään. Jos soitin vain latautuu, irrota se, pidä mitä tahansa näppäintä painettuna ja liitä se takaisin.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Irrota soitin ja pidä sitten sen virtanäppäintä (YP4:ssä ristiohjaimen keskikohta) painettuna vähintään 10 sekuntia: se käynnistää Rockboxin. Liitä se takaisin, niin sen korttitiedostot siirtyvät USB:n kautta.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = KOKEILE yleensä auttaa. Vieläkin jumissa? KOPIOI RAPORTTI vie tiedot leikepöydälle vikailmoitusta varten.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = TYÖNNÄ KORTTI SISÄÄN JA KÄYNNISTÄ SOITIN UUDELLEEN
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware on flashissa ja tarkistettu; korttia ei päivitetty loppuun. Jätä soitin kiinni koneeseen ja klikkaa sitten SYNKRONOI KORTTI
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware on flashissa ja tarkistettu. Alusta kortti FAT32-muotoon (kopioi sen tiedostot ensin talteen) tai laita tilalle toinen ja klikkaa sitten SYNKRONOI KORTTI
+format this card FAT32 (copy off its files first) or try another one
+= alusta tämä kortti FAT32-muotoon (kopioi sen tiedostot ensin talteen) tai kokeile toista
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Jos kortilla oli jo tiedostoja, kopioi talteen se, mitä haluat säilyttää, alusta kortti FAT32-muotoon ja yritä sitten uudelleen: se on auttanut ennenkin. Jos se ei vieläkään onnistu, kortti voi olla väärennös (myyty suurempana kuin se oikeasti on) tai kulunut loppuun: laita tilalle toinen kortti. Testaa se kortinlukijan ja f3-ohjelman avulla (Windowsissa H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Työnnä microSD-kortti kokonaan soittimen korttipaikkaan. Onko kortti jo paikallaan? Käynnistä soitin silti uudelleen: irrota se, sammuta ja käynnistä se, ja liitä se sitten takaisin. rockslop odottaa sitä.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SYNKRONOI KORTTI yleensä auttaa. Vieläkin jumissa? KOPIOI RAPORTTI vie tiedot leikepöydälle vikailmoitusta varten.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = soitin ei näe microSD-korttia: työnnä kortti kokonaan sisään ja käynnistä soitin uudelleen (irrota se, sammuta ja käynnistä se, liitä se takaisin)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= irrota soitin ja pidä sitten sen virtanäppäintä (YP4:ssä ristiohjaimen keskikohta) painettuna vähintään 10 sekuntia: se käynnistää Rockboxin. Liitä se sitten takaisin: seuraavaksi on vuorossa sen kortti
 Is the power key on the side too, with the volume keys?
 = Onko virtanäppäinkin sivulla, äänenvoimakkuusnäppäinten vieressä?
 not on the bottom edge

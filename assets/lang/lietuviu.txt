@@ -125,6 +125,8 @@ boot ROM online
 = ROM veikia
 forcing download mode
 = priverčiamas atsisiuntimo režimas
+asking it to restart in download mode
+= prašoma persikrauti į atsisiuntimo režimą
 ROCKBOX RUNNING
 = ROCKBOX VEIKIA
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = NĖRA USB DISKO
 SET USB MODE TO MASS STORAGE
 = NUSTATYK USB MODE Į MASS STORAGE
+RESTART IT INTO ROCKBOX
+= PERKRAUK JĮ Į ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ATJUNK, LAIKYK MAITINIMĄ 10 S, VĖL PRIJUNK
 UNPLUG THE OTHER PLAYERS
 = ATJUNK KITUS GROTUVUS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware yra flash atmintyje ir patikrinta; kortelė atnaujinta ne iki galo
 SYNC THE CARD
 = SINCHRONIZUOTI KORTELĘ
+USE A CARD READER
+= NAUDOTI KORTELIŲ SKAITYTUVĄ
 FAULT
 = KLAIDA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = gamyklinis firmware magistralėje: prašoma atsisiuntimo režimo
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} patvirtino 0xCB: persikrauna į ADFU
+asking Rockbox to restart in download mode
+= Rockbox prašoma persikrauti į atsisiuntimo režimą
+Rockbox restarted in download mode
+= Rockbox persikrovė į atsisiuntimo režimą
+the player did not come back in download mode: enter it by hand
+= grotuvas negrįžo į atsisiuntimo režimą: perjunk jį rankiniu būdu
+{0}: enter download mode by hand
+= {0}: perjunk grotuvą į atsisiuntimo režimą rankiniu būdu
+unmounted the player's card ({0})
+= grotuvo kortelė atjungta ({0})
+could not unmount the player's card ({0})
+= nepavyko atjungti grotuvo kortelės ({0})
+more than one player's card is on this computer
+= šiame kompiuteryje yra daugiau nei vieno grotuvo kortelių
+this Rockbox build doesn't take the request
+= ši Rockbox versija nepriima užklausos
+the request: {0}
+= užklausa: {0}
 attaching to {0}
 = jungiamasi prie {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockbox USB disko dar nėra: jei nustatytas tik įkrovimas, atjunk grotuvą, laikyk bet kurį klavišą ir vėl prijunk (arba nustatyk Nuostatos > Bendros nuostatos > Systema > USB > USB Mode į Mass Storage)
 card online: {0}
 = kortelė prisijungusi: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kortelė: {0}, laisva {1} MiB iš {2} MiB, {3} KiB klasteriai
 removed {0} stale plugin/codec files
 = pašalinta pasenusių įskiepių/kodekų: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pakete nėra firmware vaizdo
 the card needs {0} MiB free; it has {1} MiB
 = kortelei reikia {0} MiB laisvos vietos; yra {1} MiB
+the card is full: free some space on it, or format it
+= kortelė pilna: atlaisvink joje vietos arba ją suformatuok
 {0} did not read back correctly from the card
 = {0} iš kortelės perskaitytas neteisingai
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} iš {1} failų iš kortelės perskaityti neteisingai (pirmasis: {2})
 could not mount the player's card: {0}
 = nepavyko prijungti grotuvo kortelės: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox taip ir neparodė savo USB disko. Jei USB Mode yra tik įkrovimas, nustatyk jį į Mass Storage (Nuostatos > Bendros nuostatos > Systema > USB) arba atjunk grotuvą, laikyk bet kurį klavišą ir vėl prijunk
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= grotuvas negrįžo su veikiančiu Rockbox. Atjunk jį, palaikyk jo maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau, vėl prijunk, tada SINCHRONIZUOTI KORTELĘ. Jei Rockbox veikia, nustatyk jo USB Mode į Mass Storage (Nuostatos > Bendros nuostatos > Systema > USB)
 the card is in use by another program
 = kortelę naudoja kita programa
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Tau reikia {0} skirto Rockbox paketo: .tar.xz failo. Spausk PASIRINK PAKETĄ arba numesk jį ant skydelio.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox dar neparodė savo USB disko. Jei grotuvas tik kraunasi, atjunk jį, laikyk bet kurį klavišą ir vėl prijunk.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Atjunk grotuvą, tada palaikyk jo maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau: pasileis Rockbox. Vėl jį prijunk, ir kortelės failai bus įrašyti per USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = BANDYTI dažniausiai padeda. Vis dar nesiseka? KOPIJUOTI ATASKAITĄ nukopijuoja detales į iškarpinę klaidos pranešimui.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ĮDĖK KORTELĘ, TADA PALEISK GROTUVĄ IŠ NAUJO
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware yra flash atmintyje ir patikrinta; kortelė atnaujinta ne iki galo. Palik grotuvą prijungtą, tada SINCHRONIZUOTI KORTELĘ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware yra flash atmintyje ir patikrinta. Suformatuok kortelę FAT32 formatu (pirma nukopijuok jos failus) arba įdėk kitą, tada SINCHRONIZUOTI KORTELĘ
+format this card FAT32 (copy off its files first) or try another one
+= suformatuok šią kortelę FAT32 formatu (pirma nukopijuok jos failus) arba pabandyk kitą
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Jei kortelėje jau buvo failų, nukopijuok, ką nori išsaugoti, suformatuok ją FAT32 formatu ir bandyk dar kartą: anksčiau tai padėdavo. Jei vis tiek nepavyksta, kortelė gali būti netikra (parduodama kaip didesnė, nei yra iš tikrųjų) arba susidėvėjusi: įdėk kitą kortelę. Jai patikrinti naudok kortelių skaitytuvą ir f3 (Windows sistemoje H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Įstumk microSD kortelę iki galo į grotuvo lizdą. Jau įdėta? Vis tiek paleisk grotuvą iš naujo: atjunk jį, išjunk ir įjunk, tada vėl prijunk. rockslop jo palauks.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINCHRONIZUOTI KORTELĘ dažniausiai padeda. Vis dar nesiseka? KOPIJUOTI ATASKAITĄ nukopijuoja detales į iškarpinę klaidos pranešimui.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = grotuvas nemato microSD kortelės: įstumk kortelę iki galo, tada paleisk grotuvą iš naujo (atjunk jį, išjunk ir įjunk, vėl prijunk)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= atjunk grotuvą, tada palaikyk jo maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau: pasileis Rockbox. Tada vėl jį prijunk: toliau eis jo kortelė
 Is the power key on the side too, with the volume keys?
 = Ar maitinimo klavišas irgi šone, kartu su garsumo klavišais?
 not on the bottom edge

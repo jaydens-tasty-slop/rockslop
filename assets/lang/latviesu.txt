@@ -125,6 +125,8 @@ boot ROM online
 = ROM darbojas
 forcing download mode
 = piespiež lejupielādes režīmu
+asking it to restart in download mode
+= lūdz pārstartēties lejupielādes režīmā
 ROCKBOX RUNNING
 = ROCKBOX DARBOJAS
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = NAV USB DISKA
 SET USB MODE TO MASS STORAGE
 = USB REŽĪMS: PIEKĻUVE KRĀTUVEI
+RESTART IT INTO ROCKBOX
+= PĀRSTARTĒ TO AR ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ATVIENO, TURI BAROŠANA 10 S, PIEVIENO ATKAL
 UNPLUG THE OTHER PLAYERS
 = ATVIENO PĀRĒJOS ATSKAŅOTĀJUS
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware ir zibatmiņā un pārbaudīts; karte nav pilnībā atjaunināta
 SYNC THE CARD
 = SINHRONIZĒT KARTI
+USE A CARD READER
+= IZMANTOT KARŠU LASĪTĀJU
 FAULT
 = KĻŪDA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = rūpnīcas firmware kopnē: lūdz lejupielādes režīmu
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} apstiprināja 0xCB: pārstartējas ADFU
+asking Rockbox to restart in download mode
+= lūdz Rockbox pārstartēties lejupielādes režīmā
+Rockbox restarted in download mode
+= Rockbox pārstartējās lejupielādes režīmā
+the player did not come back in download mode: enter it by hand
+= atskaņotājs neatgriezās lejupielādes režīmā: pārslēdz to tajā manuāli
+{0}: enter download mode by hand
+= {0}: pārslēdz atskaņotāju lejupielādes režīmā manuāli
+unmounted the player's card ({0})
+= atskaņotāja karte atmontēta ({0})
+could not unmount the player's card ({0})
+= nevarēja atmontēt atskaņotāja karti ({0})
+more than one player's card is on this computer
+= šajā datorā ir vairāk nekā viena atskaņotāja kartes
+this Rockbox build doesn't take the request
+= šis Rockbox būvējums nepieņem pieprasījumu
+the request: {0}
+= pieprasījums: {0}
 attaching to {0}
 = pievienojas {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = vēl nav Rockbox USB diska: ja iestatīta tikai uzlāde, atvieno atskaņotāju, turi jebkuru taustiņu un pievieno to vēlreiz (vai iestati Iestatījumi > Vispārīgi iestatījumi > Sistēma > USB > USB režīms uz Piekļuve krātuvei)
 card online: {0}
 = karte tiešsaistē: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= karte: {0}, brīvi {1} MiB no {2} MiB, klasteri {3} KiB
 removed {0} stale plugin/codec files
 = novecojuši spraudņi/kodeki noņemti: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pakotnē nav firmware attēla
 the card needs {0} MiB free; it has {1} MiB
 = kartei vajag {0} MiB brīvas vietas; ir {1} MiB
+the card is full: free some space on it, or format it
+= karte ir pilna: atbrīvo tajā vietu vai formatē to
 {0} did not read back correctly from the card
 = {0} no kartes nolasījās nepareizi
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} no {1} failiem nolasījās no kartes nepareizi (pirmais: {2})
 could not mount the player's card: {0}
 = nevarēja piemontēt atskaņotāja karti: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox tā arī neparādīja savu USB disku. Ja USB režīms ir tikai uzlāde, iestati to uz Piekļuve krātuvei (Iestatījumi > Vispārīgi iestatījumi > Sistēma > USB) vai atvieno atskaņotāju, turi jebkuru taustiņu un pievieno to vēlreiz
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= atskaņotājs neatgriezās ar palaistu Rockbox. Atvieno to, turi tā barošanas taustiņu (YP4 tā ir virzienu pogas vidus) 10 sekundes vai ilgāk, pievieno atkal, tad SINHRONIZĒT KARTI. Ja Rockbox darbojas, iestati tā USB režīmu uz Piekļuve krātuvei (Iestatījumi > Vispārīgi iestatījumi > Sistēma > USB)
 the card is in use by another program
 = karti lieto cita programma
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Tev vajag Rockbox pakotni, kas būvēta {0} atskaņotājam: .tar.xz failu. Noklikšķini IZVĒLIES PAKOTNI vai nomet to uz paneļa.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox vēl nav parādījis savu USB disku. Ja atskaņotājs tikai lādējas, atvieno to, turi jebkuru taustiņu un pievieno atkal.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Atvieno atskaņotāju, tad turi tā barošanas taustiņu (YP4 tā ir virzienu pogas vidus) 10 sekundes vai ilgāk: tiek palaists Rockbox. Pievieno to atkal, un kartes faili tiks pārsūtīti caur USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ATKĀRTOT parasti to atrisina. Joprojām iestrēdzis? KOPĒT ATSKAITI ieliek sīkāku informāciju starpliktuvē kļūdas ziņojumam.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = IEVIETO KARTI, TAD PĀRSTARTĒ ATSKAŅOTĀJU
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware ir zibatmiņā un pārbaudīts; karte nav pilnībā atjaunināta. Atstāj atskaņotāju pievienotu, tad SINHRONIZĒT KARTI
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware ir zibatmiņā un pārbaudīts. Formatē karti FAT32 (vispirms nokopē no tās failus) vai ieliec citu, tad SINHRONIZĒT KARTI
+format this card FAT32 (copy off its files first) or try another one
+= formatē šo karti FAT32 (vispirms nokopē no tās failus) vai mēģini citu
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Ja kartē jau bija faili, nokopē to, ko gribi paturēt, formatē to FAT32 un mēģini vēlreiz: tas jau agrāk ir palīdzējis. Ja tas joprojām neizdodas, karte var būt viltota (pārdota kā lielāka, nekā ir patiesībā) vai nolietota: ieliec citu karti. Lai to pārbaudītu, izmanto karšu lasītāju un f3 (Windows sistēmā H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Iebīdi microSD karti līdz galam atskaņotāja slotā. Jau ievietota? Tik un tā pārstartē atskaņotāju: atvieno to, izslēdz un ieslēdz, tad pievieno atkal. rockslop to sagaidīs.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINHRONIZĒT KARTI parasti to atrisina. Joprojām iestrēdzis? KOPĒT ATSKAITI ieliek sīkāku informāciju starpliktuvē kļūdas ziņojumam.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = atskaņotājs neredz microSD karti: iebīdi karti līdz galam, tad pārstartē atskaņotāju (atvieno to, izslēdz un ieslēdz, pievieno atkal)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= atvieno atskaņotāju, tad turi tā barošanas taustiņu (YP4 tā ir virzienu pogas vidus) 10 sekundes vai ilgāk: tiek palaists Rockbox. Tad pievieno to atkal: nākamā ir tā karte
 Is the power key on the side too, with the volume keys?
 = Vai arī barošanas taustiņš ir sānos, pie skaļuma taustiņiem?
 not on the bottom edge

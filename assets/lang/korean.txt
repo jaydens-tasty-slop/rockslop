@@ -125,6 +125,8 @@ boot ROM online
 = 부트 ROM 온라인
 forcing download mode
 = 다운로드 모드 강제 진입
+asking it to restart in download mode
+= 다운로드 모드로 다시 시작하도록 요청 중
 ROCKBOX RUNNING
 = ROCKBOX 실행 중
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB 디스크 없음
 SET USB MODE TO MASS STORAGE
 = USB 모드를 대용량 저장 장치로 설정
+RESTART IT INTO ROCKBOX
+= ROCKBOX로 다시 시작
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= 분리, 전원 키 10초 길게, 다시 연결
 UNPLUG THE OTHER PLAYERS
 = 다른 플레이어 분리
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = 펌웨어는 플래시에 있고 확인됨; 카드는 완전히 업데이트되지 않음
 SYNC THE CARD
 = 카드 동기화
+USE A CARD READER
+= 카드 리더 사용
 FAULT
 = 오류
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = 정품 펌웨어가 버스에 있음: 다운로드 모드 요청 중
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0}이(가) 0xCB 확인: ADFU로 재부팅 중
+asking Rockbox to restart in download mode
+= Rockbox에 다운로드 모드로 다시 시작하도록 요청 중
+Rockbox restarted in download mode
+= Rockbox가 다운로드 모드로 다시 시작됨
+the player did not come back in download mode: enter it by hand
+= 플레이어가 다운로드 모드로 돌아오지 않음: 수동으로 진입하세요
+{0}: enter download mode by hand
+= {0}: 수동으로 다운로드 모드에 진입하세요
+unmounted the player's card ({0})
+= 플레이어의 카드를 마운트 해제함 ({0})
+could not unmount the player's card ({0})
+= 플레이어의 카드를 마운트 해제할 수 없음 ({0})
+more than one player's card is on this computer
+= 이 컴퓨터에 둘 이상의 플레이어 카드가 있음
+this Rockbox build doesn't take the request
+= 이 Rockbox 빌드는 요청을 받아들이지 않음
+the request: {0}
+= 요청: {0}
 attaching to {0}
 = {0}에 연결 중
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = 아직 Rockbox의 USB 디스크 없음: 충전만으로 설정된 경우 플레이어를 분리하고 아무 키나 누른 채 다시 연결하세요 (또는 설정 > 일반 설정 > 시스템 > USB > USB 모드를 대용량 저장 장치로 설정)
 card online: {0}
 = 카드 온라인: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= 카드: {0}, 여유 공간 {1} MiB / {2} MiB, 클러스터 {3} KiB
 removed {0} stale plugin/codec files
 = 오래된 플러그인/코덱 파일 {0}개 삭제됨
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = 패키지에 펌웨어 이미지가 없음
 the card needs {0} MiB free; it has {1} MiB
 = 카드에 {0} MiB 여유 공간이 필요합니다; 현재 {1} MiB
+the card is full: free some space on it, or format it
+= 카드가 가득 참: 공간을 확보하거나 포맷하세요
 {0} did not read back correctly from the card
 = {0}을(를) 카드에서 올바르게 다시 읽지 못함
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= 파일 {1}개 중 {0}개를 카드에서 올바르게 다시 읽지 못함 (첫 번째: {2})
 could not mount the player's card: {0}
 = 플레이어의 카드를 마운트할 수 없음: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox가 USB 디스크를 한 번도 보여 주지 않았어요. USB 모드가 충전만으로 설정되어 있다면 대용량 저장 장치로 설정하거나(설정 > 일반 설정 > 시스템 > USB), 플레이어를 분리하고 아무 키나 누른 채 다시 연결하세요
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= 플레이어가 Rockbox 실행 상태로 돌아오지 않았어요. 분리하고 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누른 다음, 다시 연결하고 '카드 동기화'를 누르세요. Rockbox가 실행 중이라면 USB 모드를 대용량 저장 장치로 설정하세요(설정 > 일반 설정 > 시스템 > USB)
 the card is in use by another program
 = 카드를 다른 프로그램이 사용 중
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = {0}용으로 빌드된 Rockbox 패키지가 필요해요: .tar.xz 파일이에요. '이미지 선택'을 클릭하거나 패널에 놓으세요.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox가 아직 USB 디스크를 보여 주지 않았어요. 플레이어가 충전만 된다면, 분리한 다음 아무 키나 누른 채 다시 연결하세요.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= 플레이어를 분리한 다음 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누르세요: Rockbox가 시작돼요. 다시 연결하면 카드 파일이 USB로 들어가요.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = 보통 '재시도'로 해결돼요. 그래도 안 되나요? '보고서 복사'를 누르면 버그 보고용 세부 정보가 클립보드에 복사돼요.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = 카드를 넣고 플레이어를 다시 시작
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = 펌웨어는 플래시에 있고 확인됨; 카드는 완전히 업데이트되지 않음. 플레이어를 연결한 채로 두고 '카드 동기화'를 누르세요
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= 펌웨어는 플래시에 있고 확인됨. 카드를 FAT32로 포맷하거나(파일은 먼저 따로 복사) 다른 카드를 넣은 다음 '카드 동기화'를 누르세요
+format this card FAT32 (copy off its files first) or try another one
+= 이 카드를 FAT32로 포맷하거나(파일은 먼저 따로 복사) 다른 카드를 써 보세요
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= 카드에 이미 파일이 있었다면 남길 파일을 따로 복사하고 FAT32로 포맷한 다음 다시 시도하세요: 전에도 이렇게 해서 해결됐어요. 그래도 실패하면 카드가 가짜(실제보다 큰 용량으로 판매된 카드)이거나 수명이 다했을 수 있어요: 다른 카드를 넣으세요. 테스트하려면 카드 리더와 f3(Windows에서는 H2testw)를 사용하세요.
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = microSD 카드를 플레이어 슬롯에 끝까지 밀어 넣으세요. 이미 들어 있나요? 그래도 플레이어를 다시 시작하세요: 분리하고, 껐다 켠 다음, 다시 연결하세요. rockslop이 기다리고 있어요.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = 보통 '카드 동기화'로 해결돼요. 그래도 안 되나요? '보고서 복사'를 누르면 버그 보고용 세부 정보가 클립보드에 복사돼요.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = 플레이어가 microSD 카드를 인식하지 못함: 끝까지 밀어 넣은 다음 플레이어를 다시 시작하세요 (분리하고, 껐다 켠 다음, 다시 연결)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= 플레이어를 분리한 다음 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누르세요: Rockbox가 시작됩니다. 다시 연결하면 카드 단계로 넘어갑니다
 Is the power key on the side too, with the volume keys?
 = 전원 키도 볼륨 키와 함께 옆면에 있나요?
 not on the bottom edge

@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM ऑनलाइन
 forcing download mode
 = डाउनलोड मोड थोपा जा रहा है
+asking it to restart in download mode
+= डाउनलोड मोड में रीस्टार्ट करने को कहा जा रहा है
 ROCKBOX RUNNING
 = ROCKBOX चालू
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB डिस्क नहीं
 SET USB MODE TO MASS STORAGE
 = USB Mode को Mass Storage पर सेट करें
+RESTART IT INTO ROCKBOX
+= ROCKBOX में रीस्टार्ट करें
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= अनप्लग करें, POWER 10 सेकंड दबाए रखें, फिर से लगाएँ
 UNPLUG THE OTHER PLAYERS
 = बाकी प्लेयर अनप्लग करें
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = फ़र्मवेयर फ़्लैश में है और जाँचा गया; कार्ड पूरी तरह अपडेट नहीं हुआ
 SYNC THE CARD
 = कार्ड सिंक करें
+USE A CARD READER
+= कार्ड रीडर इस्तेमाल करें
 FAULT
 = खराबी
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = बस पर स्टॉक फ़र्मवेयर: डाउनलोड मोड माँगा जा रहा है
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} ने 0xCB माना: ADFU में रीबूट
+asking Rockbox to restart in download mode
+= Rockbox को डाउनलोड मोड में रीस्टार्ट करने को कहा जा रहा है
+Rockbox restarted in download mode
+= Rockbox डाउनलोड मोड में रीस्टार्ट हुआ
+the player did not come back in download mode: enter it by hand
+= प्लेयर डाउनलोड मोड में वापस नहीं आया: उसे हाथ से डाउनलोड मोड में ले जाएँ
+{0}: enter download mode by hand
+= {0}: प्लेयर को हाथ से डाउनलोड मोड में ले जाएँ
+unmounted the player's card ({0})
+= प्लेयर का कार्ड अनमाउंट किया ({0})
+could not unmount the player's card ({0})
+= प्लेयर का कार्ड अनमाउंट नहीं हो सका ({0})
+more than one player's card is on this computer
+= इस कंप्यूटर पर एक से अधिक प्लेयर के कार्ड हैं
+this Rockbox build doesn't take the request
+= यह Rockbox बिल्ड अनुरोध स्वीकार नहीं करता
+the request: {0}
+= अनुरोध: {0}
 attaching to {0}
 = {0} से जुड़ रहे हैं
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = Rockbox की USB डिस्क अभी नहीं: अगर यह सिर्फ़ चार्ज पर सेट है, तो प्लेयर अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ (या सेटिनगस > जनरल सेटिनगस > सिसटम > USB > USB Mode को Mass Storage पर सेट करें)
 card online: {0}
 = कार्ड ऑनलाइन: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= कार्ड: {0}, {2} MiB में से {1} MiB खाली, {3} KiB क्लस्टर
 removed {0} stale plugin/codec files
 = {0} पुरानी plugin/codec फ़ाइलें हटाईं
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = पैकेज में फ़र्मवेयर इमेज नहीं है
 the card needs {0} MiB free; it has {1} MiB
 = कार्ड में {0} MiB खाली चाहिए; है {1} MiB
+the card is full: free some space on it, or format it
+= कार्ड भर गया है: उस पर कुछ जगह खाली करें, या उसे फ़ॉर्मैट करें
 {0} did not read back correctly from the card
 = {0} कार्ड से सही वापस नहीं पढ़ा गया
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} में से {0} फ़ाइलें कार्ड से सही वापस नहीं पढ़ी गईं (पहली: {2})
 could not mount the player's card: {0}
 = प्लेयर का कार्ड माउंट नहीं हो सका: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox ने कभी अपनी USB डिस्क नहीं दिखाई। अगर USB Mode सिर्फ़ चार्ज पर सेट है, तो उसे Mass Storage पर सेट करें (सेटिनगस > जनरल सेटिनगस > सिसटम > USB), या प्लेयर अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= प्लेयर Rockbox चलाते हुए वापस नहीं आया। उसे अनप्लग करें, उसका पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें, फिर से लगाएँ, फिर कार्ड सिंक करें। अगर Rockbox चल रहा है, तो उसके USB Mode को Mass Storage पर सेट करें (सेटिनगस > जनरल सेटिनगस > सिसटम > USB)
 the card is in use by another program
 = कार्ड दूसरे प्रोग्राम में इस्तेमाल हो रहा है
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = आपको {0} के लिए बना Rockbox पैकेज चाहिए: एक .tar.xz फ़ाइल। "इमेज चुनें" पर क्लिक करें, या उसे पैनल पर छोड़ें।
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ने अभी तक अपनी USB डिस्क नहीं दिखाई। अगर प्लेयर सिर्फ़ चार्ज होता है, तो उसे अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ।
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= प्लेयर अनप्लग करें, फिर उसका पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें: Rockbox शुरू हो जाता है। फिर से लगाएँ, और कार्ड की फ़ाइलें USB से कार्ड पर पहुँच जाएँगी।
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = "फिर से" से आम तौर पर बात बन जाती है। अब भी अटके हैं? "रिपोर्ट कॉपी करें" बग रिपोर्ट के लिए विवरण क्लिपबोर्ड पर रख देता है।
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = कार्ड डालें, फिर प्लेयर रीस्टार्ट करें
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = फ़र्मवेयर फ़्लैश में है और जाँचा गया; कार्ड पूरी तरह अपडेट नहीं हुआ। प्लेयर को लगा रहने दें, फिर कार्ड सिंक करें
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= फ़र्मवेयर फ़्लैश में है और जाँचा गया। कार्ड को FAT32 में फ़ॉर्मैट करें (पहले उसकी फ़ाइलें कहीं और कॉपी कर लें) या दूसरा कार्ड लगाएँ, फिर कार्ड सिंक करें
+format this card FAT32 (copy off its files first) or try another one
+= इस कार्ड को FAT32 में फ़ॉर्मैट करें (पहले उसकी फ़ाइलें कहीं और कॉपी कर लें) या दूसरा कार्ड आज़माएँ
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= अगर कार्ड में पहले से फ़ाइलें थीं, तो जो रखना है उसे कहीं और कॉपी कर लें, कार्ड को FAT32 में फ़ॉर्मैट करें, फिर दोबारा कोशिश करें: पहले भी इससे बात बनी है। अगर फिर भी विफल हो, तो हो सकता है कार्ड नकली हो (असल से बड़ा बताकर बेचा गया) या घिसकर खराब हो चुका हो: दूसरा कार्ड लगाएँ। इसे जाँचने के लिए कार्ड रीडर और f3 (Windows पर H2testw) इस्तेमाल करें।
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = microSD कार्ड को प्लेयर के स्लॉट में पूरा अंदर तक धकेलें। पहले से लगा है? फिर भी प्लेयर रीस्टार्ट करें: उसे अनप्लग करें, बंद करके चालू करें, फिर वापस प्लग इन करें। rockslop उसका इंतज़ार करता है।
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = "कार्ड सिंक करें" से आम तौर पर बात बन जाती है। अब भी अटके हैं? "रिपोर्ट कॉपी करें" बग रिपोर्ट के लिए विवरण क्लिपबोर्ड पर रख देता है।
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = प्लेयर को कोई microSD कार्ड नहीं दिख रहा: एक कार्ड पूरा अंदर तक डालें, फिर प्लेयर रीस्टार्ट करें (अनप्लग करें, बंद करके चालू करें, वापस प्लग इन करें)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= प्लेयर अनप्लग करें, फिर उसका पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें: Rockbox शुरू हो जाता है। फिर उसे वापस लगाएँ: अगला चरण कार्ड का है
 Is the power key on the side too, with the volume keys?
 = क्या पावर बटन भी बगल में, वॉल्यूम बटनों के साथ है?
 not on the bottom edge

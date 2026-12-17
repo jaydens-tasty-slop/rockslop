@@ -125,6 +125,8 @@ boot ROM online
 = online na ang boot ROM
 forcing download mode
 = pinipilit ang download mode
+asking it to restart in download mode
+= hinihiling na mag-restart ito sa download mode
 ROCKBOX RUNNING
 = GUMAGANA ANG ROCKBOX
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = WALANG USB DISK
 SET USB MODE TO MASS STORAGE
 = ITAKDA ANG USB MODE SA MASS STORAGE
+RESTART IT INTO ROCKBOX
+= I-RESTART SA ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= TANGGALIN, HAWAK ANG POWER 10 S, IKABIT MULI
 UNPLUG THE OTHER PLAYERS
 = TANGGALIN ANG IBANG PLAYER
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = nasa flash ang firmware at nasuri na; hindi lubusang na-update ang card
 SYNC THE CARD
 = I-SYNC ANG CARD
+USE A CARD READER
+= GUMAMIT NG CARD READER
 FAULT
 = ERROR
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = stock firmware sa bus: humihingi ng download mode
 {0} acknowledged 0xCB: rebooting into ADFU
 = kinumpirma ng {0} ang 0xCB: nagre-reboot sa ADFU
+asking Rockbox to restart in download mode
+= hinihiling sa Rockbox na mag-restart sa download mode
+Rockbox restarted in download mode
+= nag-restart ang Rockbox sa download mode
+the player did not come back in download mode: enter it by hand
+= hindi bumalik ang player sa download mode: manu-manong ipasok ito
+{0}: enter download mode by hand
+= {0}: manu-manong ipasok ang player sa download mode
+unmounted the player's card ({0})
+= na-unmount ang card ng player ({0})
+could not unmount the player's card ({0})
+= hindi ma-unmount ang card ng player ({0})
+more than one player's card is on this computer
+= may card ng mahigit isang player sa computer na ito
+this Rockbox build doesn't take the request
+= hindi tinatanggap ng Rockbox build na ito ang kahilingan
+the request: {0}
+= kahilingan: {0}
 attaching to {0}
 = kumakabit sa {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = wala pang USB disk mula sa Rockbox: kung naka-set ito sa charge lang, tanggalin ang player, hawakan ang kahit anong key at ikonek muli (o itakda ang Ilagay > Heneral Tagpuan > Sistema > USB > USB Mode sa Mass Storage)
 card online: {0}
 = online ang card: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= card: {0}, {1} MiB libre sa {2} MiB, {3} KiB na cluster
 removed {0} stale plugin/codec files
 = tinanggal na lumang plugin/codec na file: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = walang firmware image ang package
 the card needs {0} MiB free; it has {1} MiB
 = kailangan ng card ng {0} MiB na libre; may {1} MiB
+the card is full: free some space on it, or format it
+= puno na ang card: magbakante ng espasyo rito, o i-format ito
 {0} did not read back correctly from the card
 = hindi tama ang pagkabasa ng {0} mula sa card
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} sa {1} file ang hindi nabasa nang tama mula sa card (ang una: {2})
 could not mount the player's card: {0}
 = hindi ma-mount ang card ng player: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Hindi kailanman ipinakita ng Rockbox ang USB disk nito. Kung naka-set ang USB Mode sa charge lang, itakda ito sa Mass Storage (Ilagay > Heneral Tagpuan > Sistema > USB), o tanggalin ang player, hawakan ang kahit anong key at ikonek muli
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= hindi bumalik ang player na gumagana ang Rockbox. I-unplug ito, hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa, ikabit muli, saka I-SYNC ANG CARD. Kung gumagana ang Rockbox, itakda ang USB Mode nito sa Mass Storage (Ilagay > Heneral Tagpuan > Sistema > USB)
 the card is in use by another program
 = ginagamit ng ibang program ang card
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Kailangan mo ang Rockbox package na ginawa para sa {0}: isang .tar.xz file. I-click ang PUMILI NG IMAGE, o ihulog ito sa panel.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Hindi pa ipinapakita ng Rockbox ang USB disk nito. Kung nagcha-charge lang ang player, tanggalin ito, hawakan ang kahit anong key at ikabit muli.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= I-unplug ang player, pagkatapos hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa: magsisimula ang Rockbox. Ikabit ito muli, at mailalagay ang mga file ng card nito sa pamamagitan ng USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Kadalasang naaayos ito ng ULIT. Stuck pa rin? Inilalagay ng KOPYAHIN ULAT ang mga detalye sa clipboard para sa bug report.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = MAGLAGAY NG ISA, SAKA I-RESTART ANG PLAYER
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = nasa flash ang firmware at nasuri na; hindi lubusang na-update ang card. Iwanang nakakabit ang player, saka I-SYNC ANG CARD
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= nasa flash ang firmware at nasuri na. I-format ang card sa FAT32 (kopyahin muna ang mga file nito) o maglagay ng iba, saka I-SYNC ANG CARD
+format this card FAT32 (copy off its files first) or try another one
+= i-format ang card na ito sa FAT32 (kopyahin muna ang mga file nito) o sumubok ng iba
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Kung may mga file na ang card, kopyahin ang gusto mong itabi, i-format ito sa FAT32, saka subukan ulit: naayos na ito nang ganito dati. Kung pumalya pa rin, baka peke ang card (ibinenta bilang mas malaki kaysa sa totoo) o sira na sa kagagamit: maglagay ng ibang card. Para subukin ito, gumamit ng card reader at ng f3 (H2testw sa Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Itulak nang buo ang isang microSD card sa slot ng player. Nakalagay na? I-restart pa rin ang player: i-unplug ito, patayin at buksan, saka ikabit muli. Hihintayin ito ng rockslop.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Kadalasang naaayos ito ng I-SYNC ANG CARD. Stuck pa rin? Inilalagay ng KOPYAHIN ULAT ang mga detalye sa clipboard para sa bug report.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = walang nakikitang microSD card ang player: itulak nang buo ang isa, saka i-restart ang player (i-unplug, patayin at buksan, ikabit muli)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= i-unplug ang player, pagkatapos hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa: magsisimula ang Rockbox. Saka ikabit ito muli: susunod ang card
 Is the power key on the side too, with the volume keys?
 = Nasa gilid din ba ang power key, kasama ng mga volume key?
 not on the bottom edge

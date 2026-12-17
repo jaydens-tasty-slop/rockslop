@@ -125,6 +125,8 @@ boot ROM online
 = ROM de arranque en liña
 forcing download mode
 = forzando o modo descarga
+asking it to restart in download mode
+= pedíndolle que se reinicie en modo descarga
 ROCKBOX RUNNING
 = ROCKBOX ACTIVO
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = SEN DISCO USB
 SET USB MODE TO MASS STORAGE
 = PON USB MODE EN MASS STORAGE
+RESTART IT INTO ROCKBOX
+= REINÍCIAO EN ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= DESCONECTA, MANTÉN POWER 10 S, RECONECTA
 UNPLUG THE OTHER PLAYERS
 = DESCONECTA OS OUTROS REPRODUTORES
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = o firmware está na flash e comprobado; a tarxeta non se actualizou de todo
 SYNC THE CARD
 = SINCRONIZAR TARXETA
+USE A CARD READER
+= USA UN LECTOR DE TARXETAS
 FAULT
 = FALLO
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware orixinal no bus: pedíndolle o modo descarga
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} confirmou 0xCB: reiniciando en ADFU
+asking Rockbox to restart in download mode
+= pedíndolle a Rockbox que se reinicie en modo descarga
+Rockbox restarted in download mode
+= Rockbox reiniciouse en modo descarga
+the player did not come back in download mode: enter it by hand
+= o reprodutor non volveu en modo descarga: ponlo en modo descarga a man
+{0}: enter download mode by hand
+= {0}: ponlo en modo descarga a man
+unmounted the player's card ({0})
+= tarxeta do reprodutor desmontada ({0})
+could not unmount the player's card ({0})
+= non se puido desmontar a tarxeta do reprodutor ({0})
+more than one player's card is on this computer
+= hai máis dunha tarxeta de reprodutor neste ordenador
+this Rockbox build doesn't take the request
+= esta versión de Rockbox non acepta a petición
+the request: {0}
+= a petición: {0}
 attaching to {0}
 = conectando a {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = aínda non hai disco USB de Rockbox: se está en só carga, desconecta o reprodutor, mantén calquera tecla e volve conectalo (ou pon Axustes > Opcións xerais > Sistema > USB > USB Mode en Mass Storage)
 card online: {0}
 = tarxeta en liña: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= tarxeta: {0}, {1} MiB libres de {2} MiB, clústeres de {3} KiB
 removed {0} stale plugin/codec files
 = eliminados {0} ficheiros obsoletos de plugins/códecs
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = o paquete non ten imaxe de firmware
 the card needs {0} MiB free; it has {1} MiB
 = a tarxeta necesita {0} MiB libres; ten {1} MiB
+the card is full: free some space on it, or format it
+= a tarxeta está chea: libera espazo nela ou formátaa
 {0} did not read back correctly from the card
-= {0} non se relou correctamente desde a tarxeta
+= {0} non se releu correctamente desde a tarxeta
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} de {1} ficheiros non se releron correctamente desde a tarxeta (o primeiro: {2})
 could not mount the player's card: {0}
 = non se puido montar a tarxeta do reprodutor: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox nunca mostrou o seu disco USB. Se o seu USB Mode está en só carga, pon Mass Storage (Axustes > Opcións xerais > Sistema > USB), ou desconecta o reprodutor, mantén calquera tecla e volve conectalo
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= o reprodutor non volveu con Rockbox en marcha. Desconéctao, mantén premida a súa tecla de acender (no YP4, o centro da cruceta) 10 segundos ou máis, volve conectalo e despois SINCRONIZAR TARXETA. Se Rockbox está en marcha, pon o seu USB Mode en Mass Storage (Axustes > Opcións xerais > Sistema > USB)
 the card is in use by another program
 = a tarxeta está en uso por outro programa
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Necesitas o paquete de Rockbox feito para o {0}: un ficheiro .tar.xz. Fai clic en ESCOLLER IMAXE ou sóltao no panel.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox aínda non mostrou o seu disco USB. Se o reprodutor só carga, desconéctao, mantén calquera tecla e volve conectalo.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Desconecta o reprodutor e despois mantén premida a súa tecla de acender (no YP4, o centro da cruceta) 10 segundos ou máis: arrinca con Rockbox. Volve conectalo, e os ficheiros da súa tarxeta cópianse por USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = REINTENTAR adoita arranxalo. Segues atascado? COPIAR INFORME pon os detalles no portapapeis para un informe de erro.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = INSIRE UNHA E REINICIA O REPRODUTOR
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = o firmware está na flash e comprobado; a tarxeta non se actualizou de todo. Deixa o reprodutor conectado e despois SINCRONIZAR TARXETA
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= o firmware está na flash e comprobado. Formata a tarxeta en FAT32 (copia antes os seus ficheiros noutro sitio) ou pon outra, e despois SINCRONIZAR TARXETA
+format this card FAT32 (copy off its files first) or try another one
+= formata esta tarxeta en FAT32 (copia antes os seus ficheiros noutro sitio) ou proba con outra
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Se a tarxeta xa tiña ficheiros, copia noutro sitio o que queiras conservar, formátaa en FAT32 e téntao de novo: iso xa o arranxou outras veces. Se segue a fallar, pode que a tarxeta sexa falsa (vendida como máis grande do que realmente é) ou estea gastada: pon outra tarxeta. Para probala, usa un lector de tarxetas e f3 (H2testw en Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Mete unha tarxeta microSD ata o fondo na rañura do reprodutor. Xa está dentro? Reinicia o reprodutor igualmente: desconéctao, apágao e acéndeo, e despois volve conectalo. rockslop agárdao.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINCRONIZAR TARXETA adoita arranxalo. Segues atascado? COPIAR INFORME pon os detalles no portapapeis para un informe de erro.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = o reprodutor non ve ningunha tarxeta microSD: mete unha ata o fondo e despois reinicia o reprodutor (desconéctao, apágao e acéndeo, volve conectalo)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= desconecta o reprodutor e despois mantén premida a súa tecla de acender (no YP4, o centro da cruceta) 10 segundos ou máis: arrinca con Rockbox. Despois volve conectalo: o seguinte é a súa tarxeta
 Is the power key on the side too, with the volume keys?
 = A tecla de acender tamén está no lateral, coas teclas de volume?
 not on the bottom edge

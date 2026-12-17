@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM na zvezi
 forcing download mode
 = vsiljujem način prenosa
+asking it to restart in download mode
+= prosim za ponovni zagon v načinu prenosa
 ROCKBOX RUNNING
 = ROCKBOX TEČE
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = BREZ USB DISKA
 SET USB MODE TO MASS STORAGE
 = NASTAVI USB MODE NA MASS STORAGE
+RESTART IT INTO ROCKBOX
+= ZNOVA GA ZAŽENI V ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ODKLOPI, DRŽI POWER 10 S, ZNOVA PRIKLOPI
 UNPLUG THE OTHER PLAYERS
 = ODKLOPI DRUGE PREDVAJALNIKE
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware je v pomnilniku flash in preverjen; kartica ni bila v celoti posodobljena
 SYNC THE CARD
 = SINHRONIZIRAJ KARTICO
+USE A CARD READER
+= UPORABI ČITALNIK KARTIC
 FAULT
 = NAPAKA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = tovarniški firmware na vodilu: prosim ga za način prenosa
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} je potrdil 0xCB: ponovni zagon v ADFU
+asking Rockbox to restart in download mode
+= prosim Rockbox za ponovni zagon v načinu prenosa
+Rockbox restarted in download mode
+= Rockbox se je znova zagnal v načinu prenosa
+the player did not come back in download mode: enter it by hand
+= predvajalnik se ni vrnil v način prenosa: preklopi ga ročno
+{0}: enter download mode by hand
+= {0}: ročno preklopi predvajalnik v način prenosa
+unmounted the player's card ({0})
+= kartica predvajalnika odklopljena ({0})
+could not unmount the player's card ({0})
+= kartice predvajalnika ni bilo mogoče odklopiti ({0})
+more than one player's card is on this computer
+= na tem računalniku so kartice več predvajalnikov
+this Rockbox build doesn't take the request
+= ta različica Rockboxa ne sprejme zahteve
+the request: {0}
+= zahteva: {0}
 attaching to {0}
 = povezujem se z {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = USB diska od Rockboxa še ni: če je nastavljen samo na polnjenje, odklopi predvajalnik, drži katero koli tipko in ga znova priklopi (ali nastavi Settings > Splosne nastavitve > Sistem > USB > USB Mode na Mass Storage)
 card online: {0}
 = kartica na zvezi: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kartica: {0}, prostih {1} MiB od {2} MiB, gruče po {3} KiB
 removed {0} stale plugin/codec files
 = odstranjenih zastarelih datotek vtičnikov/kodekov: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = paket nima slike firmwara
 the card needs {0} MiB free; it has {1} MiB
 = kartica potrebuje {0} MiB prostora; ima {1} MiB
+the card is full: free some space on it, or format it
+= kartica je polna: na njej sprosti nekaj prostora ali jo formatiraj
 {0} did not read back correctly from the card
 = {0} se s kartice ni pravilno prebral
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= s kartice se ni pravilno prebralo {0} od {1} datotek (prva: {2})
 could not mount the player's card: {0}
 = kartice predvajalnika ni bilo mogoče priklopiti: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox ni nikoli pokazal svojega USB diska. Če je USB Mode nastavljen samo na polnjenje, ga nastavi na Mass Storage (Settings > Splosne nastavitve > Sistem > USB) ali odklopi predvajalnik, drži katero koli tipko in ga znova priklopi
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= predvajalnik se ni vrnil z zagnanim Rockboxom. Odklopi ga, drži njegovo tipko za vklop (pri YP4 sredina smernega gumba) 10 sekund ali dlje, znova ga priklopi, nato SINHRONIZIRAJ KARTICO. Če Rockbox teče, nastavi njegov USB Mode na Mass Storage (Settings > Splosne nastavitve > Sistem > USB)
 the card is in use by another program
 = kartico uporablja drug program
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Potrebuješ paket Rockbox, zgrajen za {0}: datoteko .tar.xz. Klikni IZBERI SLIKO ali ga spusti na ploščo.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox še ni pokazal svojega USB diska. Če se predvajalnik samo polni, ga odklopi, drži katero koli tipko in ga znova priklopi.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Odklopi predvajalnik, nato drži njegovo tipko za vklop (pri YP4 sredina smernega gumba) 10 sekund ali dlje: zažene se Rockbox. Znova ga priklopi in datoteke za kartico se prenesejo prek USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ZNOVA običajno pomaga. Še vedno ne gre? KOPIRAJ POROČILO skopira podrobnosti v odložišče za poročilo o napaki.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = VSTAVI KARTICO IN ZNOVA ZAŽENI PREDVAJALNIK
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware je v pomnilniku flash in preverjen; kartica ni bila v celoti posodobljena. Pusti predvajalnik priklopljen, nato SINHRONIZIRAJ KARTICO
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware je v pomnilniku flash in preverjen. Formatiraj kartico v FAT32 (najprej z nje skopiraj datoteke) ali vstavi drugo, nato SINHRONIZIRAJ KARTICO
+format this card FAT32 (copy off its files first) or try another one
+= formatiraj to kartico v FAT32 (najprej z nje skopiraj datoteke) ali poskusi z drugo
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Če so bile na kartici že datoteke, skopiraj, kar želiš obdržati, nato jo formatiraj v FAT32 in poskusi znova: to je že pomagalo. Če še vedno ne gre, je kartica morda ponarejena (prodana kot večja, kot v resnici je) ali obrabljena: vstavi drugo kartico. Za preizkus uporabi čitalnik kartic in f3 (H2testw v sistemu Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Kartico microSD potisni do konca v režo predvajalnika. Je že notri? Vseeno znova zaženi predvajalnik: odklopi ga, izklopi in vklopi ga, nato ga znova priklopi. rockslop ga počaka.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINHRONIZIRAJ KARTICO običajno pomaga. Še vedno ne gre? KOPIRAJ POROČILO skopira podrobnosti v odložišče za poročilo o napaki.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = predvajalnik ne vidi kartice microSD: potisni kartico do konca, nato znova zaženi predvajalnik (odklopi ga, izklopi in vklopi, znova ga priklopi)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= odklopi predvajalnik, nato drži njegovo tipko za vklop (pri YP4 sredina smernega gumba) 10 sekund ali dlje: zažene se Rockbox. Nato ga znova priklopi: sledi kartica
 Is the power key on the side too, with the volume keys?
 = Je tudi tipka za vklop ob strani, skupaj s tipkami za glasnost?
 not on the bottom edge

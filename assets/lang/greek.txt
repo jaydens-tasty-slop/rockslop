@@ -125,6 +125,8 @@ boot ROM online
 = η ROM εκκίνησης είναι ενεργή
 forcing download mode
 = επιβολή λειτουργίας λήψης
+asking it to restart in download mode
+= ζητείται επανεκκίνηση σε λειτουργία λήψης
 ROCKBOX RUNNING
 = ΤΟ ROCKBOX ΤΡΕΧΕΙ
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = ΧΩΡΙΣ ΔΙΣΚΟ USB
 SET USB MODE TO MASS STORAGE
 = ΟΡΙΣΕ ΛΕΙΤΟΥΡΓΙΑ USB ΣΕ ΕΣΩΤΕΡΙΚΗ ΜΝΗΜΗ
+RESTART IT INTO ROCKBOX
+= ΞΕΚΙΝΗΣΕ ΤΟ ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ΑΠΟΣΥΝΔΕΣΕ, ΚΡΑΤΑ ΛΕΙΤΟΥΡΓΙΑ 10 S, ΞΑΝΑΣΥΝΔΕΣΕ
 UNPLUG THE OTHER PLAYERS
 = ΑΠΟΣΥΝΔΕΣΕ ΤΙΣ ΑΛΛΕΣ ΣΥΣΚΕΥΕΣ
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = το firmware είναι στη flash και ελεγμένο· η κάρτα δεν ενημερώθηκε πλήρως
 SYNC THE CARD
 = ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
+USE A CARD READER
+= ΧΡΗΣΗ ΑΝΑΓΝΩΣΤΗ ΚΑΡΤΩΝ
 FAULT
 = ΣΦΑΛΜΑ
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = εργοστασιακό firmware στον δίαυλο: ζητείται λειτουργία λήψης
 {0} acknowledged 0xCB: rebooting into ADFU
 = το {0} επιβεβαίωσε 0xCB: επανεκκίνηση σε ADFU
+asking Rockbox to restart in download mode
+= ζητείται από το Rockbox επανεκκίνηση σε λειτουργία λήψης
+Rockbox restarted in download mode
+= το Rockbox επανεκκίνησε σε λειτουργία λήψης
+the player did not come back in download mode: enter it by hand
+= η συσκευή δεν επέστρεψε σε λειτουργία λήψης: βάλε τη χειροκίνητα
+{0}: enter download mode by hand
+= {0}: βάλε τη συσκευή σε λειτουργία λήψης χειροκίνητα
+unmounted the player's card ({0})
+= η κάρτα της συσκευής αποπροσαρτήθηκε ({0})
+could not unmount the player's card ({0})
+= αδυναμία αποπροσάρτησης κάρτας της συσκευής ({0})
+more than one player's card is on this computer
+= σε αυτόν τον υπολογιστή υπάρχουν κάρτες από πολλές συσκευές
+this Rockbox build doesn't take the request
+= αυτή η έκδοση του Rockbox δεν δέχεται το αίτημα
+the request: {0}
+= αίτημα: {0}
 attaching to {0}
 = σύνδεση στο {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = κανένας δίσκος USB από το Rockbox ακόμα: αν είναι ρυθμισμένο μόνο για φόρτιση, αποσύνδεσε τη συσκευή, κράτα οποιοδήποτε πλήκτρο και ξανασύνδεσέ τη (ή όρισε Ρυθμίσεις > Γενικές επιλογές > Σύστημα > USB > Λειτουργία USB σε Εσωτερική μνήμη)
 card online: {0}
 = κάρτα ενεργή: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= κάρτα: {0}, {1} MiB ελεύθερα από {2} MiB, μονάδες εκχώρησης {3} KiB
 removed {0} stale plugin/codec files
 = αφαιρέθηκαν παλιά αρχεία plugin/codec: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = το πακέτο δεν έχει εικόνα firmware
 the card needs {0} MiB free; it has {1} MiB
 = η κάρτα χρειάζεται {0} MiB ελεύθερα. έχει {1} MiB
+the card is full: free some space on it, or format it
+= η κάρτα είναι γεμάτη: ελευθέρωσε λίγο χώρο σε αυτήν ή μορφοποίησέ τη
 {0} did not read back correctly from the card
 = το {0} δεν διαβάστηκε σωστά από την κάρτα
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} από {1} αρχεία δεν διαβάστηκαν σωστά από την κάρτα (το πρώτο: {2})
 could not mount the player's card: {0}
 = αδυναμία προσάρτησης κάρτας της συσκευής: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Το Rockbox δεν έδειξε ποτέ τον δίσκο USB του. Αν η Λειτουργία USB είναι ρυθμισμένη μόνο για φόρτιση, όρισέ τη σε Εσωτερική μνήμη (Ρυθμίσεις > Γενικές επιλογές > Σύστημα > USB) ή αποσύνδεσε τη συσκευή, κράτα οποιοδήποτε πλήκτρο και ξανασύνδεσέ τη
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= η συσκευή δεν επέστρεψε με το Rockbox να τρέχει. Αποσύνδεσέ τη, κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) της 10 δευτερόλεπτα ή περισσότερο, ξανασύνδεσέ τη και μετά πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ. Αν το Rockbox τρέχει, όρισε τη Λειτουργία USB σε Εσωτερική μνήμη (Ρυθμίσεις > Γενικές επιλογές > Σύστημα > USB)
 the card is in use by another program
 = η κάρτα χρησιμοποιείται από άλλο πρόγραμμα
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Χρειάζεσαι το πακέτο Rockbox για το {0}: ένα αρχείο .tar.xz. Πάτα ΕΠΙΛΟΓΗ ΕΙΚΟΝΑΣ ή ρίξε το στο πάνελ.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Το Rockbox δεν έχει δείξει ακόμα τον δίσκο USB του. Αν η συσκευή μόνο φορτίζει, αποσύνδεσέ τη, κράτα οποιοδήποτε πλήκτρο και ξανασύνδεσέ τη.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) της 10 δευτερόλεπτα ή περισσότερο: ξεκινά το Rockbox. Ξανασύνδεσέ τη και τα αρχεία της κάρτας θα περάσουν μέσω USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Το ΞΑΝΑ συνήθως το λύνει. Ακόμα κολλημένος; Το ΑΝΤΙΓΡΑΦΗ ΑΝΑΦΟΡΑΣ βάζει τις λεπτομέρειες στο πρόχειρο για αναφορά σφάλματος.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ΒΑΛΕ ΜΙΑ ΚΑΙ ΕΠΑΝΕΚΚΙΝΗΣΕ ΤΗ ΣΥΣΚΕΥΗ
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = το firmware είναι στη flash και ελεγμένο· η κάρτα δεν ενημερώθηκε πλήρως. Άφησε τη συσκευή συνδεδεμένη και μετά πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= το firmware είναι στη flash και ελεγμένο. Μορφοποίησε την κάρτα σε FAT32 (αντίγραψε πρώτα τα αρχεία της) ή βάλε άλλη, και μετά πάτα ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ
+format this card FAT32 (copy off its files first) or try another one
+= μορφοποίησε αυτή την κάρτα σε FAT32 (αντίγραψε πρώτα τα αρχεία της) ή δοκίμασε άλλη
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Αν η κάρτα είχε ήδη αρχεία, αντίγραψε ό,τι θέλεις να κρατήσεις, μορφοποίησέ τη σε FAT32 και δοκίμασε ξανά: αυτό το έχει λύσει και στο παρελθόν. Αν αποτύχει ξανά, η κάρτα ίσως είναι πλαστή (πουλήθηκε ως μεγαλύτερη απ' ό,τι είναι στην πραγματικότητα) ή φθαρμένη: βάλε άλλη κάρτα. Για να τη δοκιμάσεις, χρησιμοποίησε αναγνώστη καρτών και το f3 (το H2testw στα Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Σπρώξε μια κάρτα microSD μέχρι τέρμα στην υποδοχή της συσκευής. Είναι ήδη μέσα; Κάνε επανεκκίνηση στη συσκευή έτσι κι αλλιώς: αποσύνδεσέ τη, σβήσε την και άναψέ την, και μετά ξανασύνδεσέ τη. Το rockslop την περιμένει.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Το ΣΥΓΧΡΟΝΙΣΜΟΣ ΚΑΡΤΑΣ συνήθως το λύνει. Ακόμα κολλημένος; Το ΑΝΤΙΓΡΑΦΗ ΑΝΑΦΟΡΑΣ βάζει τις λεπτομέρειες στο πρόχειρο για αναφορά σφάλματος.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = η συσκευή δεν βλέπει κάρτα microSD: σπρώξε μία μέχρι τέρμα και μετά κάνε επανεκκίνηση στη συσκευή (αποσύνδεσέ τη, σβήσε την και άναψέ την, ξανασύνδεσέ τη)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= αποσύνδεσε τη συσκευή και μετά κράτα πατημένο το πλήκτρο τροφοδοσίας (στο YP4, το κέντρο του σταυρού) της 10 δευτερόλεπτα ή περισσότερο: ξεκινά το Rockbox. Μετά ξανασύνδεσέ τη: σειρά έχει η κάρτα
 Is the power key on the side too, with the volume keys?
 = Είναι και το πλήκτρο τροφοδοσίας στο πλάι, μαζί με τα πλήκτρα έντασης;
 not on the bottom edge

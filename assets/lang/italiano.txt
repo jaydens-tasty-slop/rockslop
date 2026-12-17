@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM online
 forcing download mode
 = forzatura del modo download
+asking it to restart in download mode
+= richiesta di riavvio in modo download
 ROCKBOX RUNNING
 = ROCKBOX ATTIVO
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = NESSUN DISCO USB
 SET USB MODE TO MASS STORAGE
 = MODALITÀ USB SU MEMORIA DI MASSA
+RESTART IT INTO ROCKBOX
+= RIAVVIALO IN ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= SCOLLEGA, TIENI POWER 10 S, RICOLLEGA
 UNPLUG THE OTHER PLAYERS
 = SCOLLEGA GLI ALTRI LETTORI
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = il firmware è nella flash e verificato; la scheda non è stata aggiornata del tutto
 SYNC THE CARD
 = SINCRONIZZA SCHEDA
+USE A CARD READER
+= USA UN LETTORE DI SCHEDE
 FAULT
 = GUASTO
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware originale sul bus: richiesta del modo download
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} ha confermato 0xCB: riavvio in ADFU
+asking Rockbox to restart in download mode
+= richiesta a Rockbox di riavviarsi in modo download
+Rockbox restarted in download mode
+= Rockbox si è riavviato in modo download
+the player did not come back in download mode: enter it by hand
+= il lettore non è tornato in modo download: mettilo in modo download a mano
+{0}: enter download mode by hand
+= {0}: mettilo in modo download a mano
+unmounted the player's card ({0})
+= scheda del lettore smontata ({0})
+could not unmount the player's card ({0})
+= impossibile smontare la scheda del lettore ({0})
+more than one player's card is on this computer
+= su questo computer c'è più di una scheda di lettore
+this Rockbox build doesn't take the request
+= questa versione di Rockbox non accetta la richiesta
+the request: {0}
+= la richiesta: {0}
 attaching to {0}
 = connessione a {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = ancora nessun disco USB da Rockbox: se è impostato su solo ricarica, scollega il lettore, tieni premuto un tasto qualsiasi e ricollegalo (oppure imposta Impostazioni > Impostazioni generali > Sistema > USB > Modalità USB su Memoria di massa)
 card online: {0}
 = scheda online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= scheda: {0}, {1} MiB liberi su {2} MiB, cluster da {3} KiB
 removed {0} stale plugin/codec files
 = rimossi {0} file plugin/codec obsoleti
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = il pacchetto non contiene immagini firmware
 the card needs {0} MiB free; it has {1} MiB
 = la scheda richiede {0} MiB liberi; ne ha {1} MiB
+the card is full: free some space on it, or format it
+= la scheda è piena: libera un po' di spazio, o formattala
 {0} did not read back correctly from the card
 = {0} non è stato riletto correttamente dalla scheda
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} file su {1} non sono stati riletti correttamente dalla scheda (il primo: {2})
 could not mount the player's card: {0}
 = impossibile montare la scheda del lettore: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox non ha mai mostrato il suo disco USB. Se la sua Modalità USB è su solo ricarica, impostala su Memoria di massa (Impostazioni > Impostazioni generali > Sistema > USB), oppure scollega il lettore, tieni premuto un tasto qualsiasi e ricollegalo
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= il lettore non è tornato con Rockbox attivo. Scollegalo, tieni premuto il suo tasto di accensione (sul YP4, il centro della croce direzionale) per 10 secondi o più, ricollegalo, poi SINCRONIZZA SCHEDA. Se Rockbox è attivo, imposta la sua Modalità USB su Memoria di massa (Impostazioni > Impostazioni generali > Sistema > USB)
 the card is in use by another program
 = la scheda è in uso da un altro programma
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Ti serve il pacchetto Rockbox compilato per il {0}: un file .tar.xz. Clicca SCEGLI IMMAGINE, oppure trascinalo sul pannello.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox non ha ancora mostrato il suo disco USB. Se il lettore si limita a caricare, scollegalo, tieni premuto un tasto qualsiasi e ricollegalo.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Scollega il lettore, poi tieni premuto il suo tasto di accensione (sul YP4, il centro della croce direzionale) per 10 secondi o più: si avvia con Rockbox. Ricollegalo, e i file della sua scheda verranno copiati via USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Di solito RIPROVA risolve. Ancora bloccato? COPIA RAPPORTO mette i dettagli negli appunti per una segnalazione di bug.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = INSERISCINE UNA, POI RIAVVIA IL LETTORE
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = il firmware è nella flash e verificato; la scheda non è stata aggiornata del tutto. Lascia il lettore collegato, poi SINCRONIZZA SCHEDA
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= il firmware è nella flash e verificato. Formatta la scheda in FAT32 (prima copia altrove i suoi file) o inseriscine un'altra, poi SINCRONIZZA SCHEDA
+format this card FAT32 (copy off its files first) or try another one
+= formatta questa scheda in FAT32 (prima copia altrove i suoi file) o provane un'altra
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Se la scheda conteneva già dei file, copia altrove quello che vuoi tenere, formattala in FAT32, poi riprova: in passato ha risolto il problema. Se fallisce ancora, la scheda potrebbe essere falsa (venduta come più grande di quanto sia davvero) o usurata: inseriscine un'altra. Per testarla, usa un lettore di schede e f3 (H2testw su Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Spingi una scheda microSD fino in fondo nello slot del lettore. È già dentro? Riavvia comunque il lettore: scollegalo, spegnilo e riaccendilo, poi ricollegalo. rockslop lo aspetta.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = Di solito SINCRONIZZA SCHEDA risolve. Ancora bloccato? COPIA RAPPORTO mette i dettagli negli appunti per una segnalazione di bug.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = il lettore non vede nessuna scheda microSD: spingine una fino in fondo, poi riavvia il lettore (scollegalo, spegnilo e riaccendilo, ricollegalo)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= scollega il lettore, poi tieni premuto il suo tasto di accensione (sul YP4, il centro della croce direzionale) per 10 secondi o più: si avvia con Rockbox. Poi ricollegalo: dopo tocca alla sua scheda
 Is the power key on the side too, with the volume keys?
 = Anche il tasto di accensione è sul lato, insieme ai tasti volume?
 not on the bottom edge

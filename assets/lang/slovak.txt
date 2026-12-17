@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM online
 forcing download mode
 = vynucujem režim sťahovania
+asking it to restart in download mode
+= žiadam o reštart do režimu sťahovania
 ROCKBOX RUNNING
 = ROCKBOX BEŽÍ
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = ŽIADNY USB DISK
 SET USB MODE TO MASS STORAGE
 = NASTAV REŽIM USB NA ÚLOŽISKO
+RESTART IT INTO ROCKBOX
+= REŠTARTUJ HO DO ROCKBOXU
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= ODPOJ, PODRŽ POWER 10 S, ZNOVA PRIPOJ
 UNPLUG THE OTHER PLAYERS
 = ODPOJ OSTATNÉ PREHRÁVAČE
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware je vo flash pamäti a skontrolovaný; karta nebola úplne aktualizovaná
 SYNC THE CARD
 = SYNCHRONIZOVAŤ KARTU
+USE A CARD READER
+= POUŽIŤ ČÍTAČKU KARIET
 FAULT
 = CHYBA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = pôvodný firmware na zbernici: žiadam režim sťahovania
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} potvrdil 0xCB: reštartuje do ADFU
+asking Rockbox to restart in download mode
+= žiadam Rockbox o reštart do režimu sťahovania
+Rockbox restarted in download mode
+= Rockbox sa reštartoval do režimu sťahovania
+the player did not come back in download mode: enter it by hand
+= prehrávač sa nevrátil do režimu sťahovania: prepni ho doň ručne
+{0}: enter download mode by hand
+= {0}: prepni prehrávač do režimu sťahovania ručne
+unmounted the player's card ({0})
+= karta prehrávača odpojená ({0})
+could not unmount the player's card ({0})
+= kartu prehrávača sa nepodarilo odpojiť ({0})
+more than one player's card is on this computer
+= na počítači sú karty viac ako jedného prehrávača
+this Rockbox build doesn't take the request
+= toto zostavenie Rockboxu žiadosť neprijíma
+the request: {0}
+= žiadosť: {0}
 attaching to {0}
 = pripájam sa k {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = zatiaľ žiadny USB disk od Rockboxu: ak je nastavené iba nabíjanie, odpoj prehrávač, podrž ľubovoľné tlačidlo a znova ho pripoj (alebo nastav Nastavenia > Všeobecné nastavenia > Systém > USB > Režim USB na úložisko)
 card online: {0}
 = karta online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= karta: {0}, voľných {1} MiB z {2} MiB, klastre {3} KiB
 removed {0} stale plugin/codec files
 = odstránené zastarané súbory pluginov/kodekov: {0}
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = balík neobsahuje obraz firmware
 the card needs {0} MiB free; it has {1} MiB
 = karta potrebuje {0} MiB voľných; má {1} MiB
+the card is full: free some space on it, or format it
+= karta je plná: uvoľni na nej miesto alebo ju naformátuj
 {0} did not read back correctly from the card
 = {0} sa z karty nenačítalo správne
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} z {1} súborov sa z karty nenačítalo správne (prvý: {2})
 could not mount the player's card: {0}
 = nepodarilo sa pripojiť kartu prehrávača: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox nikdy neukázal svoj USB disk. Ak má Režim USB nastavené iba nabíjanie, nastav ho na úložisko (Nastavenia > Všeobecné nastavenia > Systém > USB) alebo odpoj prehrávač, podrž ľubovoľné tlačidlo a znova ho pripoj
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= prehrávač sa nevrátil so spusteným Rockboxom. Odpoj ho, podrž jeho tlačidlo napájania (pri YP4 stred smerového ovládača) 10 sekúnd či dlhšie, znova ho pripoj, potom SYNCHRONIZOVAŤ KARTU. Ak Rockbox beží, nastav jeho Režim USB na úložisko (Nastavenia > Všeobecné nastavenia > Systém > USB)
 the card is in use by another program
 = kartu používa iný program
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Potrebuješ balík Rockbox zostavený pre {0}: súbor .tar.xz. Klikni na VYBRAŤ OBRAZ alebo ho pusť na panel.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox ešte neukázal svoj USB disk. Ak prehrávač iba nabíja, odpoj ho, podrž ľubovoľné tlačidlo a znova ho pripoj.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Odpoj prehrávač a potom podrž jeho tlačidlo napájania (pri YP4 stred smerového ovládača) 10 sekúnd či dlhšie: spustí sa Rockbox. Znova ho pripoj a súbory pre jeho kartu sa nahrajú cez USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = ZNOVA to zvyčajne vyrieši. Stále to nejde? KOPÍROVAŤ HLÁSENIE vloží podrobnosti do schránky na nahlásenie chyby.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = ZASUŇ KARTU, POTOM REŠTARTUJ PREHRÁVAČ
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware je vo flash pamäti a skontrolovaný; karta nebola úplne aktualizovaná. Nechaj prehrávač pripojený, potom SYNCHRONIZOVAŤ KARTU
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware je vo flash pamäti a skontrolovaný. Naformátuj kartu na FAT32 (najprv z nej skopíruj súbory) alebo vlož inú, potom SYNCHRONIZOVAŤ KARTU
+format this card FAT32 (copy off its files first) or try another one
+= naformátuj túto kartu na FAT32 (najprv z nej skopíruj súbory) alebo skús inú
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Ak na karte už boli súbory, skopíruj si z nej, čo chceš zachovať, naformátuj ju na FAT32 a skús to znova: v minulosti to pomohlo. Ak to stále zlyháva, karta môže byť falošná (predávaná ako väčšia, než v skutočnosti je) alebo opotrebovaná: vlož inú kartu. Otestovať ju môžeš čítačkou kariet a programom f3 (vo Windows H2testw).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Zasuň kartu microSD úplne do slotu prehrávača. Už tam je? Aj tak prehrávač reštartuj: odpoj ho, vypni a zapni, potom ho znova pripoj. rockslop naň počká.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SYNCHRONIZOVAŤ KARTU to zvyčajne vyrieši. Stále to nejde? KOPÍROVAŤ HLÁSENIE vloží podrobnosti do schránky na nahlásenie chyby.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = prehrávač nevidí kartu microSD: zasuň kartu úplne dnu, potom prehrávač reštartuj (odpoj ho, vypni a zapni, znova ho pripoj)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= odpoj prehrávač a potom podrž jeho tlačidlo napájania (pri YP4 stred smerového ovládača) 10 sekúnd či dlhšie: spustí sa Rockbox. Potom ho znova pripoj: na rade je jeho karta
 Is the power key on the side too, with the volume keys?
 = Je tlačidlo napájania tiež na boku, pri tlačidlách hlasitosti?
 not on the bottom edge

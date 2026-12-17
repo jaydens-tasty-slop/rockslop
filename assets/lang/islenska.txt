@@ -125,6 +125,8 @@ boot ROM online
 = ræsi-ROM virkt
 forcing download mode
 = þvinga niðurhalsham
+asking it to restart in download mode
+= bið hann um að endurræsa sig í niðurhalsham
 ROCKBOX RUNNING
 = ROCKBOX KEYRIR
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = ENGINN USB DISKUR
 SET USB MODE TO MASS STORAGE
 = STILLA USB MODE Á MASS STORAGE
+RESTART IT INTO ROCKBOX
+= ENDURRÆSTU Í ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= AFTENGDU, HALTU POWER 10 S, TENGDU AFTUR
 UNPLUG THE OTHER PLAYERS
 = TAKTU AÐRA SPILARA ÚR SAMB.
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware er í flash-minni og yfirfarið; kortið var ekki uppfært að fullu
 SYNC THE CARD
 = SAMSTILLA KORTIÐ
+USE A CARD READER
+= NOTA KORTALESARA
 FAULT
 = BILUN
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = upprunalegt firmware á bus: bið um niðurhalsham
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} staðfesti 0xCB: endurræsi í ADFU
+asking Rockbox to restart in download mode
+= bið Rockbox um að endurræsa sig í niðurhalsham
+Rockbox restarted in download mode
+= Rockbox endurræsti spilarann í niðurhalsham
+the player did not come back in download mode: enter it by hand
+= spilarinn kom ekki aftur í niðurhalsham: settu hann handvirkt í niðurhalsham
+{0}: enter download mode by hand
+= {0}: settu spilarann handvirkt í niðurhalsham
+unmounted the player's card ({0})
+= aftengdi kort spilarans ({0})
+could not unmount the player's card ({0})
+= tókst ekki að aftengja kort spilarans ({0})
+more than one player's card is on this computer
+= fleiri en eitt spilarakort eru tengd þessari tölvu
+this Rockbox build doesn't take the request
+= þessi útgáfa af Rockbox tekur ekki við beiðninni
+the request: {0}
+= beiðnin: {0}
 attaching to {0}
 = tengist {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = enginn USB diskur frá Rockbox enn: ef hann er stilltur á hleðslu eingöngu, taktu spilarann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur (eða stilltu Settings > Almennarstillingar > Kerfi > USB > USB Mode á Mass Storage)
 card online: {0}
 = kort tengt: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= kort: {0}, {1} MiB laust af {2} MiB, {3} KiB klasar
 removed {0} stale plugin/codec files
 = fjarlægði {0} úrelt viðbóta/codec skrár
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pakkinn inniheldur enga firmware mynd
 the card needs {0} MiB free; it has {1} MiB
 = kortið þarf {0} MiB laust; það hefur {1} MiB
+the card is full: free some space on it, or format it
+= kortið er fullt: losaðu pláss á því eða forsníddu það
 {0} did not read back correctly from the card
 = {0} las sig ekki rétt aftur af kortinu
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} af {1} skrám lásust ekki rétt aftur af kortinu (sú fyrsta: {2})
 could not mount the player's card: {0}
 = tókst ekki að tengja kort spilarans: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox sýndi aldrei USB diskinn sinn. Ef USB Mode er stillt á hleðslu eingöngu, stilltu það á Mass Storage (Settings > Almennarstillingar > Kerfi > USB), eða taktu spilarann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= spilarinn kom ekki aftur með Rockbox í gangi. Taktu hann úr sambandi, haltu aflhnappi hans (á YP4 miðja stefnuhnappsins) inni í 10 sekúndur eða lengur, tengdu hann aftur og smelltu svo á SAMSTILLA KORTIÐ. Ef Rockbox er í gangi, stilltu USB Mode á Mass Storage (Settings > Almennarstillingar > Kerfi > USB)
 the card is in use by another program
 = kortið er í notkun hjá öðru forriti
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Þú þarft Rockbox pakkann sem er gerður fyrir {0}: .tar.xz skrá. Smelltu á VELJA MYND, eða slepptu honum á spjaldið.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox hefur ekki enn sýnt USB diskinn sinn. Ef spilarinn hleðst bara, taktu hann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Taktu spilarann úr sambandi og haltu svo aflhnappi hans (á YP4 miðja stefnuhnappsins) inni í 10 sekúndur eða lengur: hann ræsir Rockbox. Tengdu hann aftur, þá fara skrárnar á kortið hans yfir með USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = REYNA AFTUR leysir þetta yfirleitt. Enn fastur? AFRITA SKÝRSLU setur upplýsingarnar á klippiborðið fyrir villuskýrslu.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = SETTU KORT Í, ENDURRÆSTU SVO SPILARANN
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware er í flash-minni og yfirfarið; kortið var ekki uppfært að fullu. Hafðu spilarann áfram tengdan og smelltu svo á SAMSTILLA KORTIÐ
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware er í flash-minni og yfirfarið. Forsníddu kortið sem FAT32 (afritaðu skrárnar af því fyrst) eða settu annað í, og smelltu svo á SAMSTILLA KORTIÐ
+format this card FAT32 (copy off its files first) or try another one
+= forsníddu þetta kort sem FAT32 (afritaðu skrárnar af því fyrst) eða prófaðu annað
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Ef skrár voru þegar á kortinu, afritaðu það sem þú vilt halda, forsníddu það sem FAT32 og reyndu svo aftur: það hefur leyst þetta áður. Ef það bregst enn gæti kortið verið falsað (selt sem stærra en það er í raun) eða útslitið: settu annað kort í. Til að prófa það skaltu nota kortalesara og f3 (H2testw á Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Ýttu microSD korti alla leið inn í raufina á spilaranum. Er kort þegar í honum? Endurræstu spilarann samt: taktu hann úr sambandi, slökktu og kveiktu á honum og tengdu hann svo aftur. rockslop bíður eftir honum.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SAMSTILLA KORTIÐ leysir þetta yfirleitt. Enn fastur? AFRITA SKÝRSLU setur upplýsingarnar á klippiborðið fyrir villuskýrslu.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = spilarinn sér ekkert microSD kort: ýttu einu alla leið inn og endurræstu svo spilarann (taktu hann úr sambandi, slökktu og kveiktu á honum, tengdu hann aftur)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= taktu spilarann úr sambandi og haltu svo aflhnappi hans (á YP4 miðja stefnuhnappsins) inni í 10 sekúndur eða lengur: hann ræsir Rockbox. Tengdu hann svo aftur: kortið hans er næst
 Is the power key on the side too, with the volume keys?
 = Er aflhnappurinn líka á hliðinni, hjá hljóðstyrkstökkunum?
 not on the bottom edge

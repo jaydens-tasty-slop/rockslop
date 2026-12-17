@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM متصل
 forcing download mode
 = فرض وضع التنزيل
+asking it to restart in download mode
+= نطلب منه إعادة التشغيل في وضع التنزيل
 ROCKBOX RUNNING
 = ROCKBOX يعمل
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = لا قرص USB
 SET USB MODE TO MASS STORAGE
 = اضبط USB Mode على Mass Storage
+RESTART IT INTO ROCKBOX
+= أعد تشغيله في ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= افصله، اضغط زر الطاقة 10 ثوانٍ، أعد توصيله
 UNPLUG THE OTHER PLAYERS
 = افصل المشغلات الأخرى
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = البرنامج في ذاكرة الفلاش وتم التحقق منه؛ لم تُحدَّث البطاقة بالكامل
 SYNC THE CARD
 = زامن البطاقة
+USE A CARD READER
+= استخدم قارئ بطاقات
 FAULT
 = عطل
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = البرنامج الأصلي على الناقل: نطلب وضع التنزيل
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} أقرّ 0xCB: إعادة تشغيل في ADFU
+asking Rockbox to restart in download mode
+= نطلب من Rockbox إعادة التشغيل في وضع التنزيل
+Rockbox restarted in download mode
+= أعاد Rockbox التشغيل في وضع التنزيل
+the player did not come back in download mode: enter it by hand
+= لم يعد المشغل في وضع التنزيل: أدخله فيه يدويًا
+{0}: enter download mode by hand
+= {0}: أدخل المشغل في وضع التنزيل يدويًا
+unmounted the player's card ({0})
+= أُلغي تركيب بطاقة المشغل ({0})
+could not unmount the player's card ({0})
+= تعذّر إلغاء تركيب بطاقة المشغل ({0})
+more than one player's card is on this computer
+= بطاقات أكثر من مشغل موصولة بهذا الكمبيوتر
+this Rockbox build doesn't take the request
+= نسخة Rockbox هذه لا تقبل الطلب
+the request: {0}
+= الطلب: {0}
 attaching to {0}
 = الاتصال بـ {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = لا قرص USB من Rockbox بعد: إن كان مضبوطًا على الشحن فقط، افصل المشغل، واضغط أي زر وأعد توصيله (أو اضبط الإعدادات > الإعدادات العامة > النظام > USB > USB Mode على Mass Storage)
 card online: {0}
 = البطاقة متصلة: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= البطاقة: {0}، {1} MiB فارغة من {2} MiB، عناقيد {3} KiB
 removed {0} stale plugin/codec files
 = حُذف {0} من ملفات plugin/codec القديمة
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = لا صورة برنامج في الحزمة
 the card needs {0} MiB free; it has {1} MiB
 = البطاقة تحتاج {0} MiB فارغة؛ المتاح {1} MiB
+the card is full: free some space on it, or format it
+= البطاقة ممتلئة: أفرغ بعض المساحة عليها، أو هيّئها
 {0} did not read back correctly from the card
 = {0} لم يُقرأ من البطاقة بشكل صحيح
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= لم يُقرأ {0} من {1} ملفًا من البطاقة بشكل صحيح (أولها: {2})
 could not mount the player's card: {0}
 = تعذّر تركيب بطاقة المشغل: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = لم يُظهر Rockbox قرص USB الخاص به أبدًا. إن كان USB Mode مضبوطًا على الشحن فقط، فاضبطه على Mass Storage (الإعدادات > الإعدادات العامة > النظام > USB)، أو افصل المشغل، واضغط أي زر مطولًا وأعد توصيله
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= لم يعد المشغل وهو يشغّل Rockbox. افصله، واضغط مطولًا على مفتاح التشغيل (في YP4 هو مركز لوحة الاتجاهات) 10 ثوانٍ أو أكثر، وأعد توصيله، ثم اضغط «زامن البطاقة». إن كان Rockbox يعمل، فاضبط USB Mode على Mass Storage (الإعدادات > الإعدادات العامة > النظام > USB)
 the card is in use by another program
 = البطاقة قيد الاستخدام في برنامج آخر
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = تحتاج إلى حزمة Rockbox المبنية لـ {0}: ملف بامتداد tar.xz. انقر «اختر الصورة»، أو أسقطه على اللوحة.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = لم يُظهر Rockbox قرص USB الخاص به بعد. إن كان المشغل يشحن فقط، افصله، واضغط أي زر مطولًا ثم أعد توصيله.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= افصل المشغل، ثم اضغط مطولًا على مفتاح التشغيل (في YP4 هو مركز لوحة الاتجاهات) 10 ثوانٍ أو أكثر: فيبدأ Rockbox. أعد توصيله، فتُنسخ ملفات البطاقة عبر USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = زر «أعد» يحل المشكلة عادةً. ما زلت عالقًا؟ زر «انسخ التقرير» يضع التفاصيل في الحافظة لتقرير الخطأ.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = أدخل بطاقة، ثم أعد تشغيل المشغل
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = البرنامج في ذاكرة الفلاش وتم التحقق منه؛ لم تُحدَّث البطاقة بالكامل. اترك المشغل موصولًا، ثم اضغط «زامن البطاقة»
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= البرنامج في ذاكرة الفلاش وتم التحقق منه. هيّئ البطاقة بنظام FAT32 (انسخ ملفاتها أولًا) أو ضع بطاقة أخرى، ثم اضغط «زامن البطاقة»
+format this card FAT32 (copy off its files first) or try another one
+= هيّئ هذه البطاقة بنظام FAT32 (انسخ ملفاتها أولًا) أو جرّب بطاقة أخرى
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= إن كانت على البطاقة ملفات من قبل، فانسخ ما تريد الاحتفاظ به، وهيّئها بنظام FAT32، ثم أعد المحاولة: فقد حلّ ذلك المشكلة من قبل. وإن استمر الفشل، فقد تكون البطاقة مزيفة (تُباع بسعة أكبر من سعتها الحقيقية) أو مستهلكة: ضع بطاقة أخرى. لاختبارها، استخدم قارئ بطاقات وبرنامج f3 (أو H2testw على Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = ادفع بطاقة microSD إلى آخرها في فتحة المشغل. هل هي في مكانها أصلًا؟ أعد تشغيل المشغل على أي حال: افصله، وأطفئه ثم شغّله، ثم أعد توصيله. سينتظره rockslop.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = زر «زامن البطاقة» يحل المشكلة عادةً. ما زلت عالقًا؟ زر «انسخ التقرير» يضع التفاصيل في الحافظة لتقرير الخطأ.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = لا يرى المشغل أي بطاقة microSD: ادفع واحدة إلى آخرها، ثم أعد تشغيل المشغل (افصله، وأطفئه ثم شغّله، وأعد توصيله)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= افصل المشغل، ثم اضغط مطولًا على مفتاح التشغيل (في YP4 هو مركز لوحة الاتجاهات) 10 ثوانٍ أو أكثر: فيبدأ Rockbox. ثم أعد توصيله: البطاقة هي التالية
 Is the power key on the side too, with the volume keys?
 = هل مفتاح التشغيل على الجانب أيضًا، مع مفاتيح الصوت؟
 not on the bottom edge

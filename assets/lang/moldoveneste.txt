@@ -125,6 +125,8 @@ boot ROM online
 = ROM de boot online
 forcing download mode
 = se forțează modul download
+asking it to restart in download mode
+= se cere repornirea în mod download
 ROCKBOX RUNNING
 = ROCKBOX ACTIV
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = FĂRĂ DISC USB
 SET USB MODE TO MASS STORAGE
 = SETEAZĂ MOD USB PE STOCARE ÎN MASĂ
+RESTART IT INTO ROCKBOX
+= REPORNEȘTE-L ÎN ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= DECONECTEAZĂ, ȚINE POWER 10 S, CONECTEAZĂ LA LOC
 UNPLUG THE OTHER PLAYERS
 = DECONECTEAZĂ CELELALTE PLAYERE
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmware-ul e în flash și verificat; cardul nu a fost actualizat complet
 SYNC THE CARD
 = SINCRONIZEAZĂ CARDUL
+USE A CARD READER
+= FOLOSEȘTE UN CITITOR DE CARD
 FAULT
 = EROARE
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware original pe bus: se cere modul download
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} a confirmat 0xCB: repornire în ADFU
+asking Rockbox to restart in download mode
+= se cere repornirea Rockbox în mod download
+Rockbox restarted in download mode
+= Rockbox a repornit în mod download
+the player did not come back in download mode: enter it by hand
+= aparatul nu a revenit în mod download: pune-l manual în acest mod
+{0}: enter download mode by hand
+= {0}: pune manual aparatul în mod download
+unmounted the player's card ({0})
+= cardul aparatului a fost demontat ({0})
+could not unmount the player's card ({0})
+= cardul aparatului nu a putut fi demontat ({0})
+more than one player's card is on this computer
+= pe acest calculator sunt cardurile mai multor aparate
+this Rockbox build doesn't take the request
+= această versiune de Rockbox nu acceptă cererea
+the request: {0}
+= cererea: {0}
 attaching to {0}
 = conectare la {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = încă niciun disc USB de la Rockbox: dacă e setat doar pe încărcare, deconectează aparatul, ține orice tastă și conectează-l la loc (sau setează Setări > Generale > Sistem > USB > Mod USB pe Stocare în masă)
 card online: {0}
 = card online: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= card: {0}, {1} MiB liberi din {2} MiB, clustere de {3} KiB
 removed {0} stale plugin/codec files
 = șterse {0} fișiere plugin/codec învechite
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = pachetul nu conține imagine de firmware
 the card needs {0} MiB free; it has {1} MiB
 = cardul are nevoie de {0} MiB liberi; are {1} MiB
+the card is full: free some space on it, or format it
+= cardul e plin: eliberează spațiu pe el sau formatează-l
 {0} did not read back correctly from the card
 = {0} nu a fost recitit corect de pe card
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} din {1} fișiere nu s-au recitit corect de pe card (primul: {2})
 could not mount the player's card: {0}
 = cardul aparatului nu a putut fi montat: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox nu și-a arătat niciodată discul USB. Dacă Mod USB e setat doar pe încărcare, setează-l pe Stocare în masă (Setări > Generale > Sistem > USB) sau deconectează aparatul, ține orice tastă și conectează-l la loc
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= aparatul nu a revenit cu Rockbox pornit. Deconectează-l, ține apăsată tasta lui de pornire (la YP4, centrul padului direcțional) 10 secunde sau mai mult, conectează-l la loc, apoi SINCRONIZEAZĂ CARDUL. Dacă Rockbox rulează, setează-i Mod USB pe Stocare în masă (Setări > Generale > Sistem > USB)
 the card is in use by another program
 = cardul este folosit de alt program
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = Ai nevoie de pachetul Rockbox construit pentru {0}: un fișier .tar.xz. Apasă ALEGE IMAGINEA sau trage-l pe panou.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox nu și-a arătat încă discul USB. Dacă aparatul doar se încarcă, deconectează-l, ține orice tastă și conectează-l la loc.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Deconectează aparatul, apoi ține apăsată tasta lui de pornire (la YP4, centrul padului direcțional) 10 secunde sau mai mult: pornește Rockbox. Conectează-l la loc, iar fișierele pentru card se copiază prin USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = REÎNCEARCĂ rezolvă de obicei problema. Tot nu merge? COPIAZĂ RAPORT pune detaliile în clipboard pentru un raport de eroare.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = INTRODU UN CARD, APOI REPORNEȘTE APARATUL
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmware-ul e în flash și verificat; cardul nu a fost actualizat complet. Lasă aparatul conectat, apoi SINCRONIZEAZĂ CARDUL
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmware-ul e în flash și verificat. Formatează cardul în FAT32 (copiază întâi fișierele de pe el) sau pune altul, apoi SINCRONIZEAZĂ CARDUL
+format this card FAT32 (copy off its files first) or try another one
+= formatează acest card în FAT32 (copiază întâi fișierele de pe el) sau încearcă altul
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Dacă pe card erau deja fișiere, copiază ce vrei să păstrezi, formatează-l în FAT32, apoi încearcă din nou: asta a ajutat și înainte. Dacă tot nu merge, cardul poate fi fals (vândut ca mai mare decât e de fapt) sau uzat: pune alt card. Ca să-l testezi, folosește un cititor de card și f3 (H2testw pe Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Împinge un card microSD până la capăt în slotul aparatului. E deja acolo? Repornește oricum aparatul: deconectează-l, oprește-l și pornește-l, apoi conectează-l la loc. rockslop îl așteaptă.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINCRONIZEAZĂ CARDUL rezolvă de obicei problema. Tot nu merge? COPIAZĂ RAPORT pune detaliile în clipboard pentru un raport de eroare.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = aparatul nu vede niciun card microSD: împinge unul până la capăt, apoi repornește aparatul (deconectează-l, oprește-l și pornește-l, conectează-l la loc)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= deconectează aparatul, apoi ține apăsată tasta lui de pornire (la YP4, centrul padului direcțional) 10 secunde sau mai mult: pornește Rockbox. Apoi conectează-l la loc: urmează cardul lui
 Is the power key on the side too, with the volume keys?
 = Tasta de pornire e tot pe lateral, lângă tastele de volum?
 not on the bottom edge

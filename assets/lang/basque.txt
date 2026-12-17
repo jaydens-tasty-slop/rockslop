@@ -125,6 +125,8 @@ boot ROM online
 = abioko ROM martxan
 forcing download mode
 = deskarga modua behartzen
+asking it to restart in download mode
+= deskarga moduan berrabiarazteko eskatzen
 ROCKBOX RUNNING
 = ROCKBOX MARTXAN
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = USB DISKORIK EZ
 SET USB MODE TO MASS STORAGE
 = JARRI USB MODE MASS STORAGE GISA
+RESTART IT INTO ROCKBOX
+= BERRABIARAZI ROCKBOXEN
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= DESKONEKTATU, EUTSI POWER 10 S, KONEKTATU BERRIRO
 UNPLUG THE OTHER PLAYERS
 = DESKONEKTATU BESTE ERREPRODUZITZAILEAK
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = firmwarea flashean dago, egiaztatuta; txartela ez da osorik eguneratu
 SYNC THE CARD
 = SINKRONIZATU TXARTELA
+USE A CARD READER
+= ERABILI TXARTEL-IRAKURGAILUA
 FAULT
 = HUTSEGITEA
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = firmware jatorrizkoa busean: deskarga modua eskatzen
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0}(e)k 0xCB onartu du: ADFUra berrabiarazten
+asking Rockbox to restart in download mode
+= Rockboxi deskarga moduan berrabiarazteko eskatzen
+Rockbox restarted in download mode
+= Rockbox deskarga moduan berrabiarazi da
+the player did not come back in download mode: enter it by hand
+= erreproduzitzailea ez da deskarga moduan itzuli: jarri eskuz deskarga moduan
+{0}: enter download mode by hand
+= {0}: jarri eskuz deskarga moduan
+unmounted the player's card ({0})
+= erreproduzitzailearen txartela desmuntatu da ({0})
+could not unmount the player's card ({0})
+= ezin izan da erreproduzitzailearen txartela desmuntatu ({0})
+more than one player's card is on this computer
+= ordenagailu honetan erreproduzitzaile-txartel bat baino gehiago dago
+this Rockbox build doesn't take the request
+= Rockbox bertsio honek ez du eskaera onartzen
+the request: {0}
+= eskaera: {0}
 attaching to {0}
 = {0}(e)ra atxikitzen
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = oraindik ez dago Rockboxen USB diskorik: kargatu soilik moduan badago, deskonektatu erreproduzitzailea, eutsi edozein tekla eta konektatu berriro (edo jarri Aukerak > Aukera Orokorrak > Sistema > USB > USB Mode Mass Storage gisa)
 card online: {0}
 = txartela martxan: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= txartela: {0}, {1} MiB libre ({2} MiB guztira), {3} KiB-eko klusterrak
 removed {0} stale plugin/codec files
 = {0} plugin/codec fitxategi zaharkitu kenduta
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = paketeak ez du firmware irudirik
 the card needs {0} MiB free; it has {1} MiB
 = txartelak {0} MiB libre behar ditu; {1} MiB ditu
+the card is full: free some space on it, or format it
+= txartela beteta dago: egin lekua bertan edo formateatu
 {0} did not read back correctly from the card
 = {0} ez da ondo berrirakurri txartelean
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {1} fitxategietatik {0} ez dira ondo berrirakurri txarteletik (lehenengoa: {2})
 could not mount the player's card: {0}
 = ezin izan da erreproduzitzailearen txartela muntatu: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockboxek ez du inoiz bere USB diskoa erakutsi. USB Mode kargatu soilik moduan badago, jarri Mass Storage gisa (Aukerak > Aukera Orokorrak > Sistema > USB), edo deskonektatu erreproduzitzailea, eutsi edozein tekla eta konektatu berriro
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= erreproduzitzailea ez da Rockbox martxan duela itzuli. Deskonektatu, eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago, konektatu berriro eta gero SINKRONIZATU TXARTELA. Rockbox martxan badago, jarri bere USB Mode Mass Storage gisa (Aukerak > Aukera Orokorrak > Sistema > USB)
 the card is in use by another program
 = txartela beste programa batek erabiltzen du
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = {0} erreproduzitzailerako egindako Rockbox paketea behar duzu: .tar.xz fitxategi bat. Egin klik AUKERATU IRUDIA botoian, edo jaregin panelean.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockboxek ez du oraindik bere USB diskoa erakutsi. Erreproduzitzaileak kargatu besterik egiten ez badu, deskonektatu, eutsi edozein tekla eta konektatu berriro.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= Deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago: Rockboxekin abiatzen da. Konektatu berriro, eta bere txarteleko fitxategiak USB bidez kopiatuko dira.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SAIATU BERRIZ botoiak normalean konpontzen du. Oraindik trabatuta? KOPIATU TXOSTENA botoiak xehetasunak arbelean jartzen ditu akats-txosten baterako.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = SARTU BAT, GERO BERRABIARAZI ERREPRODUZITZAILEA
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = firmwarea flashean dago, egiaztatuta; txartela ez da osorik eguneratu. Utzi erreproduzitzailea konektatuta, gero SINKRONIZATU TXARTELA
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= firmwarea flashean dago, egiaztatuta. Formateatu txartela FAT32 gisa (kopiatu lehenik bere fitxategiak beste leku batera) edo sartu beste bat, gero SINKRONIZATU TXARTELA
+format this card FAT32 (copy off its files first) or try another one
+= formateatu txartel hau FAT32 gisa (kopiatu lehenik bere fitxategiak beste leku batera) edo probatu beste bat
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= Txartelak lehendik fitxategiak bazituen, kopiatu gorde nahi duzuna beste leku batera, formateatu FAT32 gisa eta saiatu berriro: horrek lehen ere konpondu du. Oraindik huts egiten badu, baliteke txartela faltsua izatea (benetan dena baino handiagoa dela esanda saldua) edo higatuta egotea: sartu beste txartel bat. Probatzeko, erabili txartel-irakurgailu bat eta f3 (H2testw Windowsen).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = Sartu microSD txartel bat erreproduzitzailearen zirrikituan guztiz barruraino. Sartuta dago jada? Berrabiarazi erreproduzitzailea hala ere: deskonektatu, itzali eta piztu, eta konektatu berriro. rockslop zain egongo da.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = SINKRONIZATU TXARTELA botoiak normalean konpontzen du. Oraindik trabatuta? KOPIATU TXOSTENA botoiak xehetasunak arbelean jartzen ditu akats-txosten baterako.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = erreproduzitzaileak ez du microSD txartelik ikusten: sartu bat guztiz barruraino, gero berrabiarazi erreproduzitzailea (deskonektatu, itzali eta piztu, konektatu berriro)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= deskonektatu erreproduzitzailea, eta gero eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago: Rockboxekin abiatzen da. Gero konektatu berriro: hurrena bere txartela da
 Is the power key on the side too, with the volume keys?
 = Pizteko tekla ere alboan dago, bolumen-teklekin batera?
 not on the bottom edge

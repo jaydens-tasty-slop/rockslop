@@ -125,6 +125,8 @@ boot ROM online
 = boot ROM מחובר
 forcing download mode
 = כופה מצב הורדה
+asking it to restart in download mode
+= מבקש ממנו אתחול מחדש למצב הורדה
 ROCKBOX RUNNING
 = ROCKBOX פועל
 BACK
@@ -245,6 +247,10 @@ NO USB DISK
 = אין דיסק USB
 SET USB MODE TO MASS STORAGE
 = הגדר USB Mode ל-Mass Storage
+RESTART IT INTO ROCKBOX
+= הפעל מחדש ל-ROCKBOX
+UNPLUG IT, HOLD POWER 10 S, PLUG IT BACK IN
+= נתק, החזק POWER 10 שניות, חבר שוב
 UNPLUG THE OTHER PLAYERS
 = נתק את שאר הנגנים
 ROCKSLOP CAN'T TELL WHICH CARD IS THIS ONE'S
@@ -303,6 +309,8 @@ the firmware is in flash and checked; the card was not fully updated
 = הקושחה נמצאת בפלאש ונבדקה; הכרטיס לא עודכן במלואו
 SYNC THE CARD
 = סנכרן כרטיס
+USE A CARD READER
+= השתמש בקורא כרטיסים
 FAULT
 = תקלה
 COPY REPORT
@@ -353,6 +361,24 @@ stock firmware on the bus: asking it for download mode
 = קושחה מקורית בפס: מבקש ממנה מצב הורדה
 {0} acknowledged 0xCB: rebooting into ADFU
 = {0} אישר 0xCB: מאתחל ל-ADFU
+asking Rockbox to restart in download mode
+= מבקש מ-Rockbox אתחול מחדש למצב הורדה
+Rockbox restarted in download mode
+= Rockbox אותחל מחדש למצב הורדה
+the player did not come back in download mode: enter it by hand
+= הנגן לא חזר במצב הורדה: הכנס אותו אליו ידנית
+{0}: enter download mode by hand
+= {0}: הכנס את הנגן למצב הורדה ידנית
+unmounted the player's card ({0})
+= עיגון כרטיס הנגן הוסר ({0})
+could not unmount the player's card ({0})
+= הסרת עיגון כרטיס הנגן נכשלה ({0})
+more than one player's card is on this computer
+= במחשב הזה יש כרטיסים של יותר מנגן אחד
+this Rockbox build doesn't take the request
+= גרסת Rockbox הזו לא מקבלת את הבקשה
+the request: {0}
+= הבקשה: {0}
 attaching to {0}
 = מתחבר אל {0}
 sector CRC32 scan on the player
@@ -403,6 +429,8 @@ no USB disk from Rockbox yet: if it is set to charge only, unplug the player, ho
 = עדיין אין דיסק USB מ-Rockbox: אם הוא מוגדר לטעינה בלבד, נתק את הנגן, החזק מקש כלשהו וחבר אותו שוב (או הגדר את הגדרות > הגדרות כלליות > מערכת > USB > USB Mode ל-Mass Storage)
 card online: {0}
 = הכרטיס מחובר: {0}
+card: {0}, {1} MiB free of {2} MiB, {3} KiB clusters
+= כרטיס: {0}, {1} MiB פנויים מתוך {2} MiB, אשכולות של {3} KiB
 removed {0} stale plugin/codec files
 = הוסרו {0} קבצי plugin/codec ישנים
 removed {0}: the firmware is in flash, not on the card
@@ -481,12 +509,18 @@ the package has no firmware image
 = אין בחבילה תמונת קושחה
 the card needs {0} MiB free; it has {1} MiB
 = הכרטיס צריך {0} MiB פנויים; יש בו {1} MiB
+the card is full: free some space on it, or format it
+= הכרטיס מלא: פנה בו מקום, או פרמט אותו
 {0} did not read back correctly from the card
 = {0} לא נקרא חזרה כראוי מהכרטיס
+{0} of {1} files did not read back correctly from the card (the first: {2})
+= {0} מתוך {1} קבצים לא נקראו חזרה כראוי מהכרטיס (הראשון: {2})
 could not mount the player's card: {0}
 = עיגון כרטיס הנגן נכשל: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 = Rockbox מעולם לא הציג את דיסק ה-USB שלו. אם ה-USB Mode מוגדר לטעינה בלבד, הגדר אותו ל-Mass Storage (הגדרות > הגדרות כלליות > מערכת > USB), או נתק את הנגן, החזק מקש כלשהו וחבר אותו שוב
+the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+= הנגן לא חזר כשהוא מריץ Rockbox. נתק אותו, החזק את כפתור ההפעלה שלו (ב-YP4 זה מרכז לוח הכיוונים) 10 שניות או יותר, חבר אותו שוב, ואז סנכרן כרטיס. אם Rockbox פועל, הגדר את ה-USB Mode שלו ל-Mass Storage (הגדרות > הגדרות כלליות > מערכת > USB)
 the card is in use by another program
 = הכרטיס בשימוש תוכנה אחרת
 cancelled
@@ -1078,6 +1112,8 @@ You need the Rockbox package built for the {0}: a .tar.xz file. Click SELECT IMA
 = אתה צריך את חבילת Rockbox שנבנתה עבור {0}: קובץ .tar.xz. לחץ על "בחר תמונה", או שחרר אותה על הלוח.
 Rockbox hasn't shown its USB disk yet. If the player only charges, unplug it, hold any key and plug it back in.
 = Rockbox עדיין לא הציג את דיסק ה-USB שלו. אם הנגן רק נטען, נתק אותו, החזק מקש כלשהו וחבר אותו שוב.
+Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Plug it back in, and its card files go on over USB.
+= נתק את הנגן, ואז החזק את כפתור ההפעלה שלו (ב-YP4 זה מרכז לוח הכיוונים) 10 שניות או יותר: הוא מפעיל את Rockbox. חבר אותו שוב, וקובצי הכרטיס שלו יועתקו דרך USB.
 RETRY usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = לחיצה על "שוב" בדרך כלל פותרת את זה. עדיין תקוע? "העתק דוח" מעתיק את הפרטים ללוח לדיווח על באג.
 It looks like you watched all the credits. Nobody does that. Respect.
@@ -1207,12 +1243,20 @@ PUSH ONE IN, THEN RESTART THE PLAYER
 = הכנס כרטיס, ואז הפעל מחדש את הנגן
 the firmware is in flash and checked; the card was not fully updated. Leave the player plugged in, then SYNC THE CARD
 = הקושחה נמצאת בפלאש ונבדקה; הכרטיס לא עודכן במלואו. השאר את הנגן מחובר, ואז סנכרן כרטיס
+the firmware is in flash and checked. Format the card FAT32 (copy off its files first) or put in another one, then SYNC THE CARD
+= הקושחה נמצאת בפלאש ונבדקה. פרמט את הכרטיס ל-FAT32 (קודם העתק ממנו את הקבצים) או הכנס כרטיס אחר, ואז סנכרן כרטיס
+format this card FAT32 (copy off its files first) or try another one
+= פרמט את הכרטיס הזה ל-FAT32 (קודם העתק ממנו את הקבצים) או נסה כרטיס אחר
+If the card already held files, copy off what you want to keep, format it FAT32, then try again: that has fixed this before. If it still fails, the card may be fake (sold as bigger than it really is) or worn out: put in another card. To test it, use a card reader and f3 (H2testw on Windows).
+= אם היו בכרטיס קבצים, העתק ממנו את מה שתרצה לשמור, פרמט אותו ל-FAT32 ונסה שוב: זה כבר פתר את הבעיה בעבר. אם זה עדיין נכשל, ייתכן שהכרטיס מזויף (נמכר כגדול ממה שהוא באמת) או שחוק: הכנס כרטיס אחר. כדי לבדוק אותו, השתמש בקורא כרטיסים וב-f3 (H2testw ב-Windows).
 Push a microSD card all the way into the player's slot. Already in? Restart the player all the same: unplug it, turn it off and on, then plug it back in. rockslop waits for it.
 = דחוף כרטיס microSD עד הסוף לתוך החריץ של הנגן. הוא כבר בפנים? הפעל את הנגן מחדש בכל זאת: נתק אותו, כבה והדלק אותו, ואז חבר אותו שוב. rockslop ממתין לו.
 SYNC THE CARD usually sorts it out. Still stuck? COPY REPORT puts the details on the clipboard for a bug report.
 = לחיצה על "סנכרן כרטיס" בדרך כלל פותרת את זה. עדיין תקוע? "העתק דוח" מעתיק את הפרטים ללוח לדיווח על באג.
 the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)
 = הנגן לא רואה כרטיס microSD: דחוף אחד עד הסוף, ואז הפעל את הנגן מחדש (נתק אותו, כבה והדלק, חבר שוב)
+unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next
+= נתק את הנגן, ואז החזק את כפתור ההפעלה שלו (ב-YP4 זה מרכז לוח הכיוונים) 10 שניות או יותר: הוא מפעיל את Rockbox. אחר כך חבר אותו שוב: הכרטיס הבא בתור
 Is the power key on the side too, with the volume keys?
 = האם גם כפתור ההפעלה בצד, יחד עם כפתורי העוצמה?
 not on the bottom edge
