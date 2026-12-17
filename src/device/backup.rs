@@ -341,11 +341,39 @@ fn known_window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
     }
 }
 
+/// `KNOWN`'s YP3-family builds again, hashed with only the window's bytes
+/// its partition table's entries cover (`entries_only`): some units hold
+/// data where no entry is and every other unit is erased (rockslop issue
+/// 9's YP3, after its TONE), around firmware that is otherwise stock.
+const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
+    (Board::Yp3, "yp3_2.0.43", "739c75d5cfca0edf0ed232818deac41f9a1a0ca18c08d1fea6cdd397521de2d8"),
+    (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "867fd0fc668296fce7c675eff36081cf3156b6897b5ef1b59731581e844141ff"),
+    (Board::Yp3S, "yp3_2.0.43", "24dbe877648aba80a58014d632fa297baa01a6ed75fbb88cd5c448fa491336b3"),
+    (Board::Yp3A, "yp3_2.0.0", "c9a34ac2105e99fc6385ced571e3b5c75a1346a2e1f7e4a3a14ebf7740ccdc38"),
+    (Board::Yp3A, "yp3_2.0.0 2604221652", "2e0471690219ae50622925a0db56473037d87a8eaa6495a04757eef4b46e661c"),
+    (Board::Yp3T28m, "yp3_2.0.43", "45aac8e06f524f0280c577caaf4a26a6d4bdb743e04c465f538cc520464a90b3"),
+    (Board::Yp3V, "rockbox#22's unit", "3880a4be8b5ba9ea178a05dfcc3bc658714e054b7c865bed5520ef30f634935b"),
+];
+
+/// The window `(a, b)` with only its partition table's entries kept, the
+/// rest erased.
+fn entries_only(img: &[u8], (a, b): (u32, u32)) -> Vec<u8> {
+    let mut w = vec![0xff; (b - a) as usize];
+    for (_, off, len) in super::yp3::entries(img) {
+        let (lo, hi) = (off.max(a), off.saturating_add(len).min(b));
+        if lo < hi {
+            w[(lo - a) as usize..(hi - a) as usize].copy_from_slice(&img[lo as usize..hi as usize]);
+        }
+    }
+    w
+}
+
 /// The known stock firmware an image holds, if any: its board and version.
 pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
     let (a, b) = known_window(kind, img)?;
-    let h = hex(&sha256(img.get(a as usize..b as usize)?));
-    KNOWN.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1))
+    let row = |rows: &'static [(Board, &'static str, &'static str)], h: String| rows.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1));
+    row(KNOWN, hex(&sha256(img.get(a as usize..b as usize)?)))
+        .or_else(|| (kind == Kind::Yp3).then(|| row(KNOWN_ENTRIES, hex(&sha256(&entries_only(img, (a, b)))))).flatten())
 }
 
 /// An image from outside the backups folder, checked.
@@ -474,6 +502,35 @@ pub fn has_rockbox(plain: &[u8]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A YP3 with data where no table entry is matches by its entries;
+    /// every such row is a build `KNOWN` has.
+    #[test]
+    fn entries_only_window() {
+        for k in KNOWN_ENTRIES {
+            assert!(KNOWN.iter().any(|r| (r.0, r.1) == (k.0, k.1)), "{} {} is not in KNOWN", k.0.name(), k.1);
+        }
+        let mut img = vec![0xffu8; 2 << 20];
+        let mut put = |at: usize, name: &[u8; 4], off: u32, len: u32| {
+            img[at..at + 4].copy_from_slice(name);
+            img[at + 4..at + 8].copy_from_slice(&off.to_le_bytes());
+            img[at + 8..at + 12].copy_from_slice(&len.to_le_bytes());
+        };
+        put(0xd010, b"FIRM", 0xe000, 0x1000);
+        put(0xd020, b"TONE", 0x10000, 0x38);
+        put(0xd030, b"PSMP", 0x1fc000, 0x4000);
+        img[0xe000..0xf000].fill(0x11);
+        img[0x10000..0x10038].fill(0x22);
+        let win = (0xe000, 0x1fc000);
+        let clean = entries_only(&img, win);
+        assert_eq!(clean, img[0xe000..0x1fc000], "an erased unit is its own window");
+        let mut junk = img.clone();
+        junk[0x10038..0x10100].fill(0x33);
+        junk[0x1fb000..0x1fc000].fill(0);
+        assert_eq!(entries_only(&junk, win), clean, "data where no entry is");
+        junk[0xe800] = 0;
+        assert_ne!(entries_only(&junk, win), clean, "the firmware itself");
+    }
 
     /// A TS17 is the same unit after stock saves its settings: its
     /// Bluetooth address names it, hashed; without one, the range's CRC.

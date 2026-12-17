@@ -23,6 +23,20 @@ pub const SECTOR: u32 = 4096;
 pub const WRITABLE: (u32, u32) = (0xE000, 0x1FC000);
 /// The partition table (FIRM, TONE, PSMP), below the firmware.
 pub const TABLE: u32 = 0xD000;
+
+/// The partition table's entries in a flash image: after a 16-byte header,
+/// up to 8 of 16 bytes, each a name, an offset and a length (a slot with
+/// no name is skipped).
+pub fn entries(img: &[u8]) -> Vec<([u8; 4], u32, u32)> {
+    let word = |a: usize| img.get(a..a + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
+    (0..8)
+        .map(|i| TABLE as usize + 16 + 16 * i)
+        .filter_map(|e| {
+            let name: [u8; 4] = img.get(e..e + 4)?.try_into().ok()?;
+            name.iter().all(u8::is_ascii_alphanumeric).then_some((name, word(e + 4)?, word(e + 8)?))
+        })
+        .collect()
+}
 pub const CPUID: u32 = 0x410F_C241;
 /// P25Q16H (docs/hardware.md); RDID bytes 85 60 15
 pub const JEDEC: [u8; 3] = [0x85, 0x60, 0x15];

@@ -1348,11 +1348,7 @@ fn table_pin(kind: Kind, offset: u32) -> bool {
 /// entries after a 16-byte header, each a name, an offset and a length).
 /// Its span, for the log; else why not (E302).
 fn inside_firm(kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> Result<String, String> {
-    let word = |a: usize| cur.get(a..a + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
-    let firm = (kind == Kind::Yp3)
-        .then(|| (0..8).map(|i| yp3::TABLE as usize + 16 + 16 * i).find(|&e| cur.get(e..e + 4) == Some(b"FIRM")))
-        .flatten()
-        .and_then(|e| Some((word(e + 4)?, word(e + 8)?)));
+    let firm = (kind == Kind::Yp3).then(|| yp3::entries(cur).into_iter().find(|e| &e.0 == b"FIRM").map(|e| (e.1, e.2))).flatten();
     let why = match firm {
         None => "rockslop can't tell where this player's firmware partition ends".to_string(),
         Some((off, len)) => {
