@@ -73,7 +73,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -978,7 +978,10 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     // `yp3` names the family as often as the model: only another name is a
     // pick for the model flag
     let pick = named.filter(|b| kind == Kind::Yp3 && *b != Board::Yp3).map(|b| (b, flag::How::Cli));
-    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick });
+    // a build that can't say which model it is: asked here, unless a
+    // model was named, there's no one to ask (`--yes`) or no terminal
+    let ask = (kind == Kind::Yp3 && pick.is_none() && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
+    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
@@ -1157,6 +1160,9 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
     // from the terminal once it starts), and the step they answer
     let mut lines: Option<std::sync::mpsc::Receiver<String>> = None;
     let mut keys: Option<KeyStep> = None;
+    // the install's question about the model, and its models
+    let mut model: Option<ModelStep> = None;
+    let mut choices: Vec<Board> = Vec::new();
     let mut phase = None;
     loop {
         for e in h.poll() {
@@ -1215,6 +1221,34 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     println!();
                 }
                 Event::Ready if !job => return Ok(()),
+                // the install's question about the model: the user's part
+                Event::Model(m) => {
+                    bar.done();
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
+                    match &m {
+                        Some(ModelStep::Ask { models, failed }) => {
+                            choices = models.clone();
+                            println!();
+                            if *failed {
+                                println!("!!! The key test couldn't tell which model this is.");
+                            } else {
+                                println!("!!! WHICH MODEL IS THIS PLAYER? Its firmware doesn't say: Rockbox needs to be told, and keeps the answer in the player's flash.");
+                            }
+                            for (n, b) in models.iter().enumerate() {
+                                println!("      {}  {}", n + 1, b.name());
+                            }
+                            println!("{bell}>>> its number, or  t + Enter: test its keys (rockslop names two to press)  ·  l + Enter: leave it to Rockbox's own guess");
+                        }
+                        Some(ModelStep::Looks(b)) => {
+                            println!("{bell}>>> The keys look like a {}.   Enter: yes · a number from the list: another model · l + Enter: leave it", b.name());
+                        }
+                        None => {}
+                    }
+                    if m.is_some() && lines.is_none() {
+                        lines = Some(read_lines());
+                    }
+                    model = m;
+                }
                 // the key capture: the user's part, loud
                 Event::Keys(k) => {
                     let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
@@ -1224,16 +1258,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                             println!();
                             if std::io::stdin().is_terminal() {
                                 println!("{bell}!!! KEY TEST: hands off the player. Press Enter to start: rockslop then names each key to press, one at a time. (s + Enter: leave the key test out)");
-                                let (tx, rx) = std::sync::mpsc::channel();
-                                std::thread::spawn(move || {
-                                    let mut l = String::new();
-                                    while std::io::stdin().read_line(&mut l).map(|n| n > 0).unwrap_or(false) {
-                                        if tx.send(l.trim().to_lowercase()).is_err() {
-                                            return;
-                                        }
-                                        l.clear();
-                                    }
-                                });
+                                let rx = read_lines();
                                 lines = Some(rx);
                             } else {
                                 println!("!!! KEY TEST: starting (no terminal to answer from): rockslop names each key, and waits {KEYS_ASK} s for it");
@@ -1303,6 +1328,20 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
         }
         // the user's answer, by the step it answers
         while let Some(l) = lines.as_ref().and_then(|rx| rx.try_recv().ok()) {
+            // the question about the model (no key being asked for)
+            if keys.is_none() && model.is_some() {
+                let named = l.parse::<usize>().ok().and_then(|n| choices.get(n.wrapping_sub(1)).copied());
+                let input = match (&model, l.as_str()) {
+                    (Some(ModelStep::Ask { .. }), "t") => Some(ModelInput::Test),
+                    (Some(ModelStep::Looks(_)), "") => Some(ModelInput::Yes),
+                    (_, "l") => Some(ModelInput::Leave),
+                    _ => named.map(ModelInput::Pick),
+                };
+                if let Some(i) = input {
+                    h.model_input(i);
+                }
+                continue;
+            }
             let input = match (keys, l.as_str()) {
                 (Some(KeyStep::Wait), "s") => Some(KeyInput::NoMore),
                 (Some(KeyStep::Wait), _) => Some(KeyInput::Start),
@@ -1318,6 +1357,21 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
         }
         std::thread::sleep(Duration::from_millis(50));
     }
+}
+
+/// The terminal's lines, trimmed and lower-cased, as they are typed.
+fn read_lines() -> std::sync::mpsc::Receiver<String> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let mut l = String::new();
+        while std::io::stdin().read_line(&mut l).map(|n| n > 0).unwrap_or(false) {
+            if tx.send(l.trim().to_lowercase()).is_err() {
+                return;
+            }
+            l.clear();
+        }
+    });
+    rx
 }
 
 /// A one-line progress bar on a terminal; occasional lines otherwise.

@@ -145,9 +145,15 @@ async fn run(args: Vec<String>) {
         sim.fail_card = has("--fail-card");
         sim.dark = has("--dark");
         sim.rockbox = has("--rockbox");
-        // --board yp3-s (a model); unknown (a device record rockslop doesn't
+        // --board yp3-s (a model); shared (a build two models run); unknown (a device record rockslop doesn't
         // know), lookalike (none, and stock firmware it doesn't know)
-        sim.board = arg(&args, "--board").map(|b| rockslop::device::board::Board::from_id(&b).into_iter().collect());
+        sim.board = arg(&args, "--board").map(|b| match b.as_str() {
+            // a build the YP3 and the YP3-A share (rockslop issue 17)
+            "shared" => vec![rockslop::device::board::Board::Yp3, rockslop::device::board::Board::Yp3A],
+            b => rockslop::device::board::Board::from_id(b).into_iter().collect(),
+        });
+        // --really yp3-a: the model a key test finds on a build that can't say
+        sim.really = arg(&args, "--really").and_then(|b| rockslop::device::board::Board::from_id(&b));
         sim.odd_record = arg(&args, "--board").as_deref() == Some("unknown");
         sim.card_fs = arg(&args, "--card-fs");
         // --found VID:PID[:SERIAL]: the device that turns up on the

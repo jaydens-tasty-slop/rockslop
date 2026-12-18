@@ -1,0 +1,95 @@
+//! The key test that names a YP3-family model: which keys the player has,
+//! and what each does to the key ladder (ADC channel 1) and the key pad,
+//! read in download mode. A test of presses, never of the idle level
+//! alone: the YP3's idle moves with the card.
+//!
+//! The bands (12-bit ladder readings) are the Rockbox side's, measured on
+//! each board: the YP3-S and YP3-A idle high (0xfe9..0xfff) and tell
+//! apart by what Right and Left read; the YP3 idles lower (0xd00..0xf50)
+//! and has its Left and Right on the key pad instead; the YP3-T28M has
+//! neither Right nor Left, only Vol+ and Vol-. The YP3-V's keys are on
+//! another ADC channel, which download mode doesn't read here: its boot
+//! loader names it.
+
+use super::board::Board;
+use super::sl6801_triage::Press;
+
+/// The keys of the test, as pressed. None: not on the player, or never
+/// seen held.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Keys {
+    /// the ladder at rest
+    pub idle: u32,
+    pub right: Option<Press>,
+    pub left: Option<Press>,
+    pub vol_up: Option<Press>,
+    pub vol_down: Option<Press>,
+}
+
+/// The key ladder's reading of a key when it's the only thing that moved.
+fn on_ladder(p: &Option<Press>) -> Option<u32> {
+    p.and_then(|p| p.ladder).filter(|_| p.is_some_and(|p| !p.pad_up && !p.pad_dn))
+}
+
+/// The one model these presses fit, if exactly one does.
+pub fn looks_like(k: &Keys) -> Option<Board> {
+    let high = (0xfe9..=0xfff).contains(&k.idle);
+    let low_idle = (0xd00..=0xf50).contains(&k.idle);
+    let fits: Vec<Board> = [
+        (Board::Yp3S, high && on_ladder(&k.right).is_some_and(|v| (0x3ec..=0x5a0).contains(&v)) && on_ladder(&k.left).is_some_and(|v| v < 0x150)),
+        (Board::Yp3A, high && on_ladder(&k.right).is_some_and(|v| v < 0x050) && on_ladder(&k.left).is_some_and(|v| (0x330..=0x410).contains(&v))),
+        // Right to ground, Left to the supply, the ladder untouched
+        (Board::Yp3, low_idle && k.right.is_some_and(|p| p.pad_up && p.ladder.is_none()) && k.left.is_some_and(|p| p.pad_dn && p.ladder.is_none())),
+        (Board::Yp3T28m, low_idle && k.right.is_none() && k.left.is_none() && on_ladder(&k.vol_up).is_some_and(|v| v <= 0x38f) && on_ladder(&k.vol_down).is_some_and(|v| (0x390..=0xc8f).contains(&v))),
+    ]
+    .into_iter()
+    .filter_map(|(b, ok)| ok.then_some(b))
+    .collect();
+    match fits[..] {
+        [b] => Some(b),
+        _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ladder(v: u32) -> Option<Press> {
+        Some(Press { ladder: Some(v), pad_up: false, pad_dn: false })
+    }
+
+    fn pad(up: bool) -> Option<Press> {
+        Some(Press { ladder: None, pad_up: up, pad_dn: !up })
+    }
+
+    #[test]
+    fn each_board_by_its_presses() {
+        let k = |idle, right, left| Keys { idle, right, left, ..Keys::default() };
+        assert_eq!(looks_like(&k(0xff0, ladder(0x480), ladder(0x0f0))), Some(Board::Yp3S));
+        assert_eq!(looks_like(&k(0xfff, ladder(0x010), ladder(0x3a0))), Some(Board::Yp3A));
+        assert_eq!(looks_like(&k(0xe00, pad(true), pad(false))), Some(Board::Yp3));
+        let t28m = Keys { idle: 0xe90, vol_up: ladder(0x010), vol_down: ladder(0xa20), ..Keys::default() };
+        assert_eq!(looks_like(&t28m), Some(Board::Yp3T28m));
+    }
+
+    /// Presses that fit none, or the wrong keys, name nothing.
+    #[test]
+    fn no_guess_from_less() {
+        let k = |idle, right, left| Keys { idle, right, left, ..Keys::default() };
+        // the same bands, the keys the other way round
+        assert_eq!(looks_like(&k(0xff0, ladder(0x0f0), ladder(0x480))), None);
+        assert_eq!(looks_like(&k(0xff0, ladder(0x480), None)), None, "no Left");
+        // an idle level alone, whatever it is
+        assert_eq!(looks_like(&k(0xff0, None, None)), None);
+        assert_eq!(looks_like(&k(0xe00, None, None)), None);
+        // a YP3's idle with an S's presses, and the reverse
+        assert_eq!(looks_like(&k(0xe00, ladder(0x480), ladder(0x0f0))), None);
+        assert_eq!(looks_like(&k(0xff0, pad(true), pad(false))), None);
+        // T28M: both Vol keys, in their bands
+        let vols = |up, down| Keys { idle: 0xe90, vol_up: ladder(up), vol_down: ladder(down), ..Keys::default() };
+        assert_eq!(looks_like(&vols(0x010, 0x010)), None);
+        assert_eq!(looks_like(&vols(0xa20, 0x010)), None);
+        assert_eq!(looks_like(&Keys { idle: 0xe90, vol_up: ladder(0x010), ..Keys::default() }), None);
+    }
+}

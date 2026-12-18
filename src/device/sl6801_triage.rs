@@ -315,6 +315,33 @@ pub fn away(s: &Sample, i: &Idle) -> bool {
     up != [0; 4] || dn != [0; 4] || s.ladder.abs_diff(i.at.ladder) > LADDER_JITTER || (s.pmu2a ^ i.at.pmu2a) & 2 != 0
 }
 
+/// What one key did while it was asked for: where the ladder went (None:
+/// it stayed at rest) and which way the key pad (GPIO3.12, the YP3's Left
+/// and Right) moved: low with the pull-up, high with the pull-down.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Press {
+    pub ladder: Option<u32>,
+    pub pad_up: bool,
+    pub pad_dn: bool,
+}
+
+/// The key's press from the samples of its step: the ladder's median
+/// while held, the pad's movement. None if it was never held (two samples
+/// away from rest).
+pub fn press(samples: &[Sample], i: &Idle) -> Option<Press> {
+    let held: Vec<&Sample> = samples.iter().filter(|s| away(s, i)).collect();
+    if held.len() < 2 {
+        return None;
+    }
+    let mut ladder: Vec<u32> = held.iter().map(|s| s.ladder).filter(|l| l.abs_diff(i.at.ladder) > LADDER_JITTER).collect();
+    ladder.sort_unstable();
+    let pad = |dn: bool| held.iter().any(|s| (if dn { moved(s, i).1 } else { moved(s, i).0 })[3] & PAD_KEYS != 0);
+    Some(Press { ladder: ladder.get(ladder.len() / 2).copied().filter(|_| ladder.len() * 2 >= held.len()), pad_up: pad(false), pad_dn: pad(true) })
+}
+
+/// GPIO3.12, in bank 3's word.
+const PAD_KEYS: u32 = 1 << 12;
+
 /// What changed from rest, in words: pads that went high or low (and
 /// under which pull), the ladder's value, the centre key's level.
 fn change(s: &Sample, i: &Idle) -> String {

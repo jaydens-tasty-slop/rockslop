@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{flag, real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::device::{flag, real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -381,6 +381,10 @@ struct Job {
     several: bool,
     /// triage's key capture: what the user does now
     keys: Option<KeyStep>,
+    /// the install asks which model the player is (a build that can't say)
+    model: Option<ModelStep>,
+    /// a job that only rewrites the model flag: to this model
+    flag_only: Option<Board>,
     /// how each key asked for went, in order (then the keys not listed)
     keys_got: Vec<KeyGot>,
     /// the YP4 family's download mode closed: connect again, holding M
@@ -405,7 +409,7 @@ struct Job {
 impl Job {
     /// waiting on the user (a card, the disk, or the ROM): amber
     fn waiting(&self) -> bool {
-        self.need_card || self.need_disk || self.need_rom || self.several || self.need_restart
+        self.need_card || self.need_disk || self.need_rom || self.several || self.need_restart || self.model.is_some()
     }
 }
 
@@ -453,6 +457,7 @@ const FLASH_PHASES: [Phase; 10] = [
     Phase::Eject,
     Phase::Done,
 ];
+const FLAG_PHASES: [Phase; 6] = [Phase::Connect, Phase::Probe, Phase::Write, Phase::Check, Phase::Reboot, Phase::Done];
 const RESTORE_PHASES: [Phase; 8] =
     [Phase::Connect, Phase::Probe, Phase::Verify, Phase::Backup, Phase::Write, Phase::Check, Phase::Reboot, Phase::Done];
 
@@ -475,7 +480,9 @@ fn weight(p: Phase) -> f32 {
 
 impl Job {
     fn phases(&self) -> &'static [Phase] {
-        if self.restoring {
+        if self.flag_only.is_some() {
+            &FLAG_PHASES
+        } else if self.restoring {
             &RESTORE_PHASES
         } else {
             &FLASH_PHASES
@@ -601,6 +608,10 @@ pub struct App {
     /// RETURN TO STOCK was picked before the player was linked: restore as
     /// soon as it is (instead of showing the package again)
     to_stock: bool,
+    /// WRONG MODEL? PICK ANOTHER: choosing (the list is open), then the
+    /// model chosen, waiting for the player in download mode
+    repick_open: bool,
+    repick: Option<Board>,
     clippy: Clippy,
     /// when Clippy's encore started (the credits rolled all the way
     /// through), and whether it's the whole show; once it has played he
@@ -786,6 +797,8 @@ impl App {
             flavours,
             any_board: false,
             to_stock: false,
+            repick_open: false,
+            repick: None,
             clippy: Clippy::new(),
             encore: None,
             encored: false,
@@ -864,6 +877,8 @@ impl App {
         match s {
             Screen::Select => {
                 self.to_stock = false;
+                self.repick = None;
+                self.repick_open = false;
                 self.any_board = false;
                 self.board = None;
                 self.stock_note = None;
@@ -1230,6 +1245,15 @@ impl App {
                     }
                     self.job.keys = k;
                 }
+                Event::Model(m) => {
+                    if m.is_some() && self.job.model.is_none() {
+                        self.audio.sfx(Sfx::Link);
+                        self.kick = 0.7;
+                        self.flash = 0.4;
+                        self.flash_col = pal::AMBER;
+                    }
+                    self.job.model = m;
+                }
                 Event::KeyGot(g) => {
                     if g == KeyGot::Seen {
                         self.audio.sfx(Sfx::Confirm);
@@ -1563,6 +1587,10 @@ impl App {
                     if self.time - t > 1.6 && self.link.error.is_none() {
                         // RETURN TO STOCK: straight on, or (with no stock
                         // image yet) to the payload panel, which asks for one
+                        if let Some(b) = self.repick.take() {
+                            self.start_flag_only(b);
+                            return;
+                        }
                         if self.to_stock && self.stock.is_some() {
                             self.start_restore();
                             return;
@@ -2545,7 +2573,8 @@ impl App {
         let any_board = std::mem::take(&mut self.any_board);
         let model = self.model();
         let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick });
+        let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask });
         self.go(Screen::Execute);
     }
 
@@ -2562,6 +2591,14 @@ impl App {
     fn start_restore(&mut self) {
         let Some(b) = self.stock.clone() else { return };
         self.restore_from(b.path);
+    }
+
+    /// Only the model flag, to `b`: the player in download mode already.
+    fn start_flag_only(&mut self, b: Board) {
+        self.reset_job(false);
+        self.job.flag_only = Some(b);
+        self.hub.send(Cmd::Flag(FlagAction::Set(b, flag::How::Gui)));
+        self.go(Screen::Execute);
     }
 
     fn restore_from(&mut self, image: PathBuf) {
@@ -5014,6 +5051,98 @@ impl App {
                 trace(p, vec2(r.x + r.w / 2.0, r.y + r.h), pal::AMBER, 1.0, t);
             }
         }
+        if self.job.model.is_some() {
+            self.model_panel(Rect::new(x0, 152.0, w, foot - 152.0), window(st, 0.0, 0.4));
+        }
+    }
+
+    /// The install's question about the model: over the flash map, while
+    /// nothing has been written. Pick one, have its keys tested (rockslop
+    /// names the keys to press), or leave it to Rockbox's own guess.
+    fn model_panel(&mut self, r: Rect, a: f32) {
+        let t = self.time;
+        // over the flash map: nothing of it shows through
+        ui::fill_convex(&ui::chamfer(r, 14.0), Color::new(0.0, 0.0, 0.02, 0.96 * a));
+        ui::panel(r, pal::AMBER, a);
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("WHICH MODEL IS THIS?"), pal::AMBER, a, t);
+        let (x, w) = (r.x + 22.0, r.w - 44.0);
+        let mut y = r.y + 54.0;
+        let say = |me: &Self, y: &mut f32, s: &str, size: f32, col: Color| {
+            for l in ui::wrap(&me.g, Face::Mono, s, size, w).iter().take(6) {
+                text::draw(&me.g, Face::Mono, l, vec2(x, *y), size, pal::alpha(col, a), Align::Left);
+                *y += size + 5.0;
+            }
+        };
+        let step = self.job.model.clone();
+        let mut input = None;
+        let mut key = None;
+        let mut buttons: Vec<(String, Tone, ModelInput)> = Vec::new();
+        match (step, self.job.keys) {
+            // the key test: what to press, and the ways out
+            (_, Some(k)) => {
+                let (title, sub) = match k {
+                    KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS").to_string(), tf("rockslop reads the keys at rest first · {0} s", &[&s.to_string()])),
+                    KeyStep::Ask(i, s) => (
+                        tf("PRESS {0}", &[&tr(KEY_ASK[i])]),
+                        tf("on the player, once, then let go: rockslop goes on when it sees it · {0} s", &[&s.to_string()]),
+                    ),
+                    _ => (String::new(), String::new()),
+                };
+                text::glitch_title(&self.g, &title, vec2(x, y + 16.0), 22.0, pal::ACID, Align::Left, 0.1, t, 5.0, w);
+                y += 40.0;
+                say(self, &mut y, &sub, 13.0, pal::ICE);
+                // the first key asked for may be missing from the player: an answer
+                if matches!(k, KeyStep::Ask(..)) {
+                    key = Some([(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen)]);
+                }
+            }
+            (Some(ModelStep::Ask { models, failed }), None) => {
+                let what = if failed {
+                    tr("The key test couldn't tell. Choose the model yourself, or try the test again.")
+                } else {
+                    tr("This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.")
+                };
+                say(self, &mut y, what, 13.0, pal::ICE);
+                y += 6.0;
+                for b in models {
+                    buttons.push((tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, ModelInput::Pick(b)));
+                }
+                buttons.push((tr("TEST ITS KEYS").to_string(), Tone::Secondary, ModelInput::Test));
+                buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+            }
+            (Some(ModelStep::Looks(b)), None) => {
+                say(self, &mut y, &tf("The keys look like a {0}. Is it?", &[&b.name()]), 15.0, pal::ACID);
+                y += 6.0;
+                buttons.push((tf("YES, A {0}", &[&b.name()]), Tone::Primary, ModelInput::Yes));
+                for o in board::Board::of(Kind::Yp3).filter(|o| *o != b && o.port_issue().is_none()) {
+                    buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(o)));
+                }
+                buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+            }
+            (None, None) => {}
+        }
+        // one under the other, as many as fit: two columns when they don't
+        let bh = 34.0;
+        let cols = if (r.y + r.h - y - 14.0) < buttons.len() as f32 * (bh + 8.0) { 2 } else { 1 };
+        let bw = (w - 14.0 * (cols as f32 - 1.0)) / cols as f32;
+        for (n, (label, tone, m)) in buttons.into_iter().enumerate() {
+            let (c, row) = (n % cols, n / cols);
+            let rect = Rect::new(x + c as f32 * (bw + 14.0), y + row as f32 * (bh + 8.0), bw, bh);
+            if ui::button(&mut self.ui, &self.g, rect, &label, tone, a, true) {
+                input = Some(m);
+            }
+        }
+        if let Some(bs) = key {
+            for (j, (label, k)) in bs.into_iter().enumerate() {
+                let rect = Rect::new(x, y + 8.0 + j as f32 * (bh + 8.0), w.min(320.0), bh);
+                if ui::button(&mut self.ui, &self.g, rect, label, Tone::Secondary, a, true) {
+                    self.hub.key_input(k);
+                }
+            }
+        }
+        if let Some(m) = input {
+            self.hub.model_input(m);
+        }
     }
 
     /// Files in flight between the list and the player's card slot: each
@@ -5290,10 +5419,17 @@ impl App {
         let t = self.time;
         let st = self.screen_t;
         let restored = self.job.restoring;
+        let flag_only = self.job.flag_only;
         let x0 = sz.x * 0.5;
         let w = (sz.x - x0 - 40.0).min(600.0);
         let ta = window(st, 0.0, 0.6);
-        let title = if restored { tr("STOCK RESTORED") } else { tr("ACCESS GRANTED") };
+        let title = if restored {
+            tr("STOCK RESTORED")
+        } else if flag_only.is_some() {
+            tr("MODEL SET")
+        } else {
+            tr("ACCESS GRANTED")
+        };
         let ts = (w / 14.0).clamp(26.0, 46.0);
         let ty = 190.0;
         text::glitch_reveal(
@@ -5310,7 +5446,13 @@ impl App {
             ts * 0.18,
             sz.x - x0 - 40.0,
         );
-        let sub = if restored { tr("the player boots stock firmware again") } else { tr("rockbox is live on the player") };
+        let sub = if restored {
+            tr("the player boots stock firmware again")
+        } else if flag_only.is_some() {
+            tr("the player starts again as the model you chose")
+        } else {
+            tr("rockbox is live on the player")
+        };
         text::draw_fit(
             &self.g,
             Face::Mono,
@@ -5323,7 +5465,7 @@ impl App {
         );
         let o = self.job.outcome.clone().unwrap_or_default();
         // a switch's reset theme, which wants a restart: one more row
-        let r = Rect::new(x0, ty + 66.0, w, if o.restart { 214.0 } else { 186.0 });
+        let r = Rect::new(x0, ty + 66.0, w, if o.restart || (o.model.is_some() && flag_only.is_none() && !restored) { 214.0 } else { 186.0 });
         let pa = window(st, 0.5, 0.5);
         ui::panel(r, pal::ACID, pa);
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 28.0), r.w - 44.0, tr("SESSION"), pal::ACID, pa, t);
@@ -5332,8 +5474,12 @@ impl App {
         if let Some(b) = &o.backup {
             rows.push((tr("BACKUP"), b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
         }
-        rows.push((tr("FLASH"), tf("{0} sectors rewritten, checksummed", &[&self.job.written])));
-        if !restored {
+        if let Some(b) = flag_only {
+            rows.push((tr("MODEL"), b.name().to_string()));
+        } else {
+            rows.push((tr("FLASH"), tf("{0} sectors rewritten, checksummed", &[&self.job.written])));
+        }
+        if !restored && flag_only.is_none() {
             rows.push((
                 tr("CARD"),
                 if o.card {
@@ -5344,6 +5490,9 @@ impl App {
             ));
             if o.restart {
                 rows.push((tr("THEME"), tr("reset: restart the player before changing any setting").to_string()));
+            }
+            if self.kind() == Kind::Yp3 {
+                rows.push((tr("MODEL"), o.model.map_or_else(|| tr("left to Rockbox's own guess").to_string(), |f| f.board.name().to_string())));
             }
         }
         rows.push((tr("TIME"), format!("{:02}:{:05.2}", (el / 60.0) as u32, el % 60.0)));
@@ -5426,6 +5575,50 @@ impl App {
             )
         {
             self.to_stock = true;
+            self.go(Screen::Link);
+        }
+        // the firmware is the same for every model: another one rewrites
+        // only the flag
+        if !restored && self.kind() == Kind::Yp3 {
+            let label = tr("WRONG MODEL? PICK ANOTHER");
+            let pw = ui::button_width(&self.g, label, 40.0).clamp(200.0, room);
+            let pr = Rect::new(x0, by + if side { 54.0 } else { 108.0 }, pw, 40.0);
+            if ui::button(&mut self.ui, &self.g, pr, label, Tone::Secondary, ba, !self.repick_open) {
+                self.repick_open = true;
+            }
+        }
+        if self.repick_open {
+            self.repick_panel(Rect::new(x0, 150.0, w, sz.y - 150.0 - 70.0), window(st, 0.0, 0.3));
+        }
+    }
+
+    /// WRONG MODEL? PICK ANOTHER: which model; then the player is asked
+    /// for in download mode, and only its model flag is rewritten.
+    fn repick_panel(&mut self, r: Rect, a: f32) {
+        ui::fill_convex(&ui::chamfer(r, 14.0), Color::new(0.0, 0.0, 0.02, 0.96 * a));
+        ui::panel(r, pal::AMBER, a);
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("WHICH MODEL IS IT?"), pal::AMBER, a, self.time);
+        let (x, w) = (r.x + 22.0, r.w - 44.0);
+        let mut y = r.y + 54.0;
+        let say = tr("The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.");
+        for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(5) {
+            text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+            y += 18.0;
+        }
+        y += 8.0;
+        let mut chosen = None;
+        for b in Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()) {
+            if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), &tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, a, true) {
+                chosen = Some(b);
+            }
+            y += 42.0;
+        }
+        if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), tr("CANCEL"), Tone::Secondary, a, true) {
+            self.repick_open = false;
+        }
+        if let Some(b) = chosen {
+            self.repick_open = false;
+            self.repick = Some(b);
             self.go(Screen::Link);
         }
     }

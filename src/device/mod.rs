@@ -5,6 +5,7 @@ pub mod backup;
 pub mod board;
 pub mod bot;
 pub mod flag;
+pub mod keytest;
 pub mod rdm;
 pub mod real;
 pub mod sdcard;
@@ -225,6 +226,125 @@ pub fn key_input() -> Option<KeyInput> {
     }
 }
 
+/// What the install asks about the model (YP3 family) when the build the
+/// player carries can't say.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ModelStep {
+    /// which model is it? `models`: what it can be; `failed`: a key test
+    /// just ran and didn't tell
+    Ask { models: Vec<board::Board>, failed: bool },
+    /// the key test says it looks like this one
+    Looks(board::Board),
+}
+
+/// The user's answer to `ModelStep` (`Hub::model_input`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ModelInput {
+    /// test its keys
+    Test,
+    /// write no flag: Rockbox tells the model itself
+    Leave,
+    /// the test's guess is right
+    Yes,
+    /// this model, chosen directly
+    Pick(board::Board),
+}
+
+pub static MODEL_INPUT: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+pub fn put_model_input(m: ModelInput) {
+    let n = match m {
+        ModelInput::Test => 1,
+        ModelInput::Leave => 2,
+        ModelInput::Yes => 3,
+        ModelInput::Pick(b) => 16 + board::Board::ALL.iter().position(|x| *x == b).unwrap_or(0) as u8,
+    };
+    MODEL_INPUT.store(n, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Take the user's answer about the model, if any.
+pub fn model_input() -> Option<ModelInput> {
+    match MODEL_INPUT.swap(0, std::sync::atomic::Ordering::Relaxed) {
+        0 => None,
+        1 => Some(ModelInput::Test),
+        2 => Some(ModelInput::Leave),
+        3 => Some(ModelInput::Yes),
+        n => board::Board::ALL.get(n as usize - 16).map(|b| ModelInput::Pick(*b)),
+    }
+}
+
+/// How long a question about the model waits before the flag is left out.
+pub const MODEL_WAIT: u32 = 600;
+
+/// The error of a job stopped while it waited on the user (`CANCEL`).
+pub fn cancelled() -> String {
+    err!(E512, "cancelled")
+}
+
+/// The models a YP3-family install asks about: what the build fits, or,
+/// for a build rockslop doesn't know, every model with a Rockbox build.
+pub fn model_choices(told: &[board::Board]) -> Vec<board::Board> {
+    if told.is_empty() {
+        board::Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()).collect()
+    } else {
+        told.to_vec()
+    }
+}
+
+/// The install's question about the model, for a build that can't say
+/// (before anything is written): the user picks a model, has its keys
+/// tested (`test` runs that and says what it looks like) and confirms, or
+/// leaves it (None: no flag; Rockbox tells the model itself). `how`: how a
+/// model chosen directly is recorded.
+pub fn ask_model(
+    ev: &Sink,
+    models: &[board::Board],
+    how: flag::How,
+    test: &mut dyn FnMut(&[board::Board]) -> Result<Option<board::Board>, String>,
+) -> Result<Option<(board::Board, flag::How)>, String> {
+    let wait = |ev: &Sink| -> Result<ModelInput, String> {
+        let t0 = std::time::Instant::now();
+        loop {
+            if let Some(m) = model_input() {
+                return Ok(m);
+            }
+            if CANCEL.load(std::sync::atomic::Ordering::Relaxed) {
+                return Err(cancelled());
+            }
+            if t0.elapsed() > Duration::from_secs(MODEL_WAIT as u64) {
+                ev.warn("nobody answered the question about the model: no flag is written");
+                return Ok(ModelInput::Leave);
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    };
+    let mut failed = false;
+    let answer = 'ask: loop {
+        ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed })));
+        match wait(ev)? {
+            ModelInput::Leave => break None,
+            ModelInput::Pick(b) if models.contains(&b) => break Some((b, how)),
+            ModelInput::Test => match test(models)?.filter(|b| models.contains(b)) {
+                None => failed = true,
+                Some(b) => {
+                    ev.send(Event::Model(Some(ModelStep::Looks(b))));
+                    loop {
+                        match wait(ev)? {
+                            ModelInput::Yes => break 'ask Some((b, flag::How::Tested)),
+                            ModelInput::Pick(o) if models.contains(&o) => break 'ask Some((o, how)),
+                            ModelInput::Leave => break 'ask None,
+                            _ => {}
+                        }
+                    }
+                }
+            },
+            _ => {}
+        }
+    };
+    ev.send(Event::Model(None));
+    Ok(answer)
+}
+
 /// How long the key capture rests; waits for each key before it moves on
 /// (nothing seen); waits for the user to start it, before it's left out.
 pub const KEYS_REST: u32 = 3;
@@ -278,6 +398,8 @@ pub enum Event {
     Triaged(crate::triage::Report),
     /// triage's key capture: what the user does now (None: it's over)
     Keys(Option<KeyStep>),
+    /// the install's question about the model (None: answered)
+    Model(Option<ModelStep>),
     /// how the key just asked for went
     KeyGot(KeyGot),
     /// a kick (stock -> download mode) or probe finished
@@ -301,6 +423,8 @@ pub struct Outcome {
     /// the player stays in download mode, charging: the user switches it
     /// off and unplugs it (the YP4 family: its ROM can't restart it)
     pub replug: bool,
+    /// the model flag the install wrote (YP3 family)
+    pub model: Option<flag::Flag>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -339,6 +463,11 @@ pub enum Cmd {
         /// recorded in the model flag (None: not chosen; the flash's own
         /// word stands, or no flag is written)
         pick: Option<(board::Board, flag::How)>,
+        /// someone answers if the model is in doubt (the install then
+        /// stops before it writes anything and asks: `Event::Model`), and a
+        /// model chosen directly is recorded as this; None: a pick the
+        /// flash allows is taken as it is, and none leaves the flag unwritten
+        ask: Option<flag::How>,
     },
     /// The YP3 family's model flag alone (`rockslop-cli board-flag`)
     Flag(FlagAction),
@@ -506,11 +635,17 @@ impl Hub {
         KEY_INPUT.store(k as u8, std::sync::atomic::Ordering::Relaxed);
     }
 
+    /// The user's answer to the install's question about the model.
+    pub fn model_input(&self, m: ModelInput) {
+        put_model_input(m);
+    }
+
     pub fn send(&mut self, c: Cmd) {
         if c.is_job() {
             self.busy = true;
             CANCEL.store(false, std::sync::atomic::Ordering::Relaxed);
             KEY_INPUT.store(0, std::sync::atomic::Ordering::Relaxed);
+            MODEL_INPUT.store(0, std::sync::atomic::Ordering::Relaxed);
         }
         let _ = self.tx.send(c);
     }
@@ -659,7 +794,7 @@ mod tests {
 
         let mut sim = sim::Sim::new(1000.0, None);
         sim.fail = true;
-        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None, pick: None });
+        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None, pick: None, ask: None });
         assert_eq!(e, "E315: sector 0x047000: verify failed (crc 3fa2e1c9, want 8d1c2f70)");
     }
 }

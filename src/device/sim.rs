@@ -41,6 +41,8 @@ pub struct Sim {
     pub board: Option<Vec<board::Board>>,
     /// the model the user picked (`Cmd::Pick`)
     picked: Option<board::Board>,
+    /// the model a key test finds (`--really`), else the YP3-A
+    pub really: Option<board::Board>,
     /// the model flag in its flash
     flag: Option<flag::Flag>,
     /// with an unknown board: a device record rockslop doesn't know (the
@@ -80,6 +82,7 @@ impl Sim {
             board: None,
             picked: None,
             flag: None,
+            really: None,
             odd_record: false,
             card_fs: None,
             rescue: false,
@@ -416,9 +419,9 @@ impl Backend for Sim {
                 ev.send(Event::Done(Outcome::default()));
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model, pick } => self.flash(kind, Some(package), any_board, model, pick, ev),
+            Cmd::Flash { kind, package, any_board, model, pick, ask } => self.flash(kind, Some(package), any_board, model, pick, ask, ev),
             Cmd::Flag(action) => self.flag_only(action, ev),
-            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, ev),
+            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
             Cmd::FindCard => {
                 ev.info("waiting for the player's card in a card reader");
@@ -448,7 +451,7 @@ impl Backend for Sim {
 }
 
 impl Sim {
-    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, ev: &Sink) -> Result<(), String> {
         let restoring = package.is_none();
         let pkg = package.as_ref().and_then(|p| Package::open(p).ok());
         let (sectors, sector_size) = match kind {
@@ -480,6 +483,7 @@ impl Sim {
             }
         }
         let mut told = Vec::new();
+        let mut pick = pick;
         if !restoring {
             ev.phase(Phase::Backup);
             ev.info(format!("dumping {} KiB of stock flash", sectors * sector_size / 1024));
@@ -517,6 +521,22 @@ impl Sim {
             }
             ev.ok("backup verified: 512/512 sectors match");
             ev.probe("BOOTLOADER", "sha256 7c1e..9a04 KNOWN", Some(true));
+            // (the real one asks before any of this: nothing is written yet)
+            if let (Some(how), Kind::Yp3, true) = (ask, kind, told.len() != 1) {
+                let truth = self.really.unwrap_or(board::Board::Yp3A);
+                pick = ask_model(ev, &model_choices(&told), how, &mut |_| {
+                    for s in (1..=3).rev() {
+                        ev.send(Event::Keys(Some(KeyStep::Rest(s))));
+                        self.nap(700);
+                    }
+                    for k in ["RIGHT", "LEFT"] {
+                        ev.send(Event::Keys(Some(KeyStep::Ask(KEY_ASK.iter().position(|n| *n == k).unwrap_or(0), KEYS_ASK))));
+                        self.nap(1500);
+                    }
+                    ev.send(Event::Keys(None));
+                    Ok(Some(truth))
+                })?;
+            }
             if kind == Kind::Ts17 {
                 ev.log(if self.rescue { Lvl::Ok } else { Lvl::Info }, if self.rescue { "rescue stub in place: left alone" } else { "new install: the rescue stub goes in first" });
             }
@@ -566,7 +586,7 @@ impl Sim {
             ev.send(Event::Done(Outcome { restored: true, replug: true, ..Default::default() }));
             return Ok(());
         }
-        let mut out = Outcome { restored: restoring, ..Default::default() };
+        let mut out = Outcome { restored: restoring, model: self.flag.filter(|_| !restoring), ..Default::default() };
         if kind == Kind::Yp4 {
             // rockslop can't restart it: the user does, then its card
             out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));
@@ -891,7 +911,7 @@ mod tests {
             let (tx, rx) = std::sync::mpsc::channel();
             let mut sim = Sim::new(40.0, None);
             sim.dark = true;
-            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None };
+            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: None };
             let e = sim.run(flash(), &Sink(tx.clone())).unwrap_err();
             assert!(e.starts_with(code), "{e}");
             assert!(e.contains("SYNC THE CARD") && e.contains("RETURN TO STOCK"), "{e}");
@@ -928,7 +948,7 @@ mod tests {
         let ev = Sink(tx);
         let mut sim = Sim::new(400.0, None);
         sim.board = Some(vec![board::Board::Yp3, board::Board::Yp3A]);
-        let flash = |pick| Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick };
+        let flash = |pick| Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick, ask: None };
         // a build two boards run, no pick: nothing is written
         sim.run(flash(None), &ev).unwrap();
         assert_eq!(sim.flag, None);
@@ -945,5 +965,54 @@ mod tests {
         sim.run(flash(pick), &ev).unwrap();
         sim.run(Cmd::Restore { kind: Kind::Yp3, image: PathBuf::new(), force: false }, &ev).unwrap();
         assert_eq!(sim.flag, None);
+    }
+
+    /// A build that can't say which model: the install asks before it
+    /// writes, and the flag records the answer: tested and confirmed,
+    /// chosen, or none.
+    #[test]
+    fn the_install_asks_which_model() {
+        use board::Board::*;
+        // answers by what is asked; the sim finds `really` by its keys
+        let run = |really: board::Board, answers: Vec<ModelInput>| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            let mut sim = Sim::new(400.0, None);
+            sim.board = Some(vec![Yp3, Yp3A]);
+            sim.really = Some(really);
+            let job = std::thread::spawn(move || {
+                let cmd = Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: Some(flag::How::Gui) };
+                sim.run(cmd, &Sink(tx)).unwrap();
+                sim.flag
+            });
+            let mut answers = answers.into_iter();
+            let mut asked = Vec::new();
+            for e in rx {
+                if let Event::Model(Some(step)) = e {
+                    if let Some(a) = answers.next() {
+                        put_model_input(a);
+                    }
+                    asked.push(step);
+                }
+            }
+            (job.join().unwrap(), asked)
+        };
+        let models = vec![Yp3, Yp3A];
+        let ask = |failed| ModelStep::Ask { models: models.clone(), failed };
+        let want = |board, how| Some(flag::Flag { board, how, firm: SIM_FIRM });
+        // the key test names it, and the owner agrees
+        let (f, asked) = run(Yp3A, vec![ModelInput::Test, ModelInput::Yes]);
+        assert_eq!((f, asked), (want(Yp3A, flag::How::Tested), vec![ask(false), ModelStep::Looks(Yp3A)]));
+        // ... or chooses another
+        let (f, _) = run(Yp3A, vec![ModelInput::Test, ModelInput::Pick(Yp3)]);
+        assert_eq!(f, want(Yp3, flag::How::Gui));
+        // chosen with no test
+        let (f, asked) = run(Yp3A, vec![ModelInput::Pick(Yp3)]);
+        assert_eq!((f, asked), (want(Yp3, flag::How::Gui), vec![ask(false)]));
+        // left to Rockbox
+        let (f, _) = run(Yp3A, vec![ModelInput::Leave]);
+        assert_eq!(f, None);
+        // a test that can't tell (a model this build doesn't fit): asked again
+        let (f, asked) = run(Yp3S, vec![ModelInput::Test, ModelInput::Pick(Yp3A)]);
+        assert_eq!((f, asked), (want(Yp3A, flag::How::Gui), vec![ask(false), ask(true)]));
     }
 }

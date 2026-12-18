@@ -936,3 +936,26 @@ register snapshot: {0}
 key test: {0}
 triage archive -> {0}
 could not save the triage archive {0}: {1}
+
+# the install's question about the model (a player whose firmware can't say
+# which model it is); the answer goes in the player's flash for Rockbox
+WHICH MODEL IS THIS?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+# {0} = a model's name
+IT'S A {0}
+TEST ITS KEYS
+LEAVE IT TO ROCKBOX
+# {0} = a model's name
+The keys look like a {0}. Is it?
+YES, A {0}
+NO, IT'S A {0}
+
+# the done screen, after an install on the YP3 family: the model went in the
+# player's flash; picking another rewrites only that
+MODEL SET
+the player starts again as the model you chose
+left to Rockbox's own guess
+WRONG MODEL? PICK ANOTHER
+WHICH MODEL IS IT?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.

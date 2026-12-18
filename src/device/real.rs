@@ -9,6 +9,7 @@
 use super::backup::{self, Backup};
 use super::board;
 use super::flag;
+use super::keytest;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
 use super::sl6801_triage;
@@ -264,9 +265,9 @@ impl Backend for Real {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model, pick } => {
+            Cmd::Flash { kind, package, any_board, model, pick, ask } => {
                 let _l = dev_lock(kind)?;
-                let r = self.flash(kind, &package, any_board, model, pick, ev);
+                let r = self.flash(kind, &package, any_board, model, pick, ask, ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -945,7 +946,7 @@ impl Real {
         Ok(())
     }
 
-    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let mut pkg = package_for(kind, path)?;
         ev.phase(Phase::Connect);
@@ -999,6 +1000,13 @@ impl Real {
             Some(b) => self.stock.insert(kind, b.clone()),
             None => self.stock.remove(&kind),
         };
+
+        // a build that can't say which model: nothing is written yet, so
+        // the user is asked now
+        let mut pick = pick;
+        if let (Some(how), Dev::Yp3(y), true) = (ask, &mut d, kind == Kind::Yp3 && told.len() != 1) {
+            pick = ask_model(ev, &model_choices(&told), how, &mut |models| key_test(y, models, ev))?;
+        }
 
         ev.phase(Phase::Verify);
         // what the package expects of the player's flash: its boot loader,
@@ -1057,13 +1065,14 @@ impl Real {
         }
 
         let written = self.program(&mut d, kind, win, &cur, &want, ev)?;
+        let mut written_flag = None;
         ev.dim(format!("{written} sectors rewritten"));
         if kind == Kind::Yp3 {
-            let flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm));
-            self.put_flag(&mut d, kind, &want, flag, ev)?;
+            written_flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm));
+            self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
 
-        let mut out = Outcome { backup: Some(bk.path.clone()), ..Default::default() };
+        let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, ..Default::default() };
         // rockslop can't restart the YP4 family: the user does, and its
         // Rockbox then shows its card over USB
         if kind == Kind::Yp4 && pkg.files.is_empty() {
@@ -1376,6 +1385,74 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each key rockslop asked for and what it changed");
     a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
     Ok(())
+}
+
+/// The key test that names a model: the keys at rest, then Right and Left
+/// (or, on a player with no Right, Vol+ and Vol-), each pressed once. What
+/// the presses look like, if they fit one of `models` alone.
+fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<board::Board>, String> {
+    let ladder = sl6801_triage::ladder_on(y)?;
+    if !ladder {
+        ev.warn("the key ladder's ADC didn't start: the key test can't tell");
+        return Ok(None);
+    }
+    let pulls = sl6801_triage::pulls(y)?;
+    let t0 = Instant::now();
+    let r = press_keys(y, ev, t0, &pulls);
+    let back = sl6801_triage::pulls_back(y, &pulls);
+    ev.send(Event::Keys(None));
+    back?;
+    let looks = r?.and_then(|k| keytest::looks_like(&k)).filter(|b| models.contains(b));
+    ev.info(match looks {
+        Some(b) => format!("the key test: it looks like the {}", b.name()),
+        None => "the key test couldn't tell".into(),
+    });
+    Ok(looks)
+}
+
+/// The presses of the key test (`ask`'s way): None if the user gave up or a
+/// key wasn't seen.
+fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) -> Result<Option<keytest::Keys>, String> {
+    let (mut rest, r0, mut said) = (Vec::new(), Instant::now(), u32::MAX);
+    while r0.elapsed() < Duration::from_secs(KEYS_REST as u64) {
+        let left = KEYS_REST - r0.elapsed().as_secs() as u32;
+        if left != said {
+            said = left;
+            ev.send(Event::Keys(Some(KeyStep::Rest(left))));
+        }
+        rest.push(sl6801_triage::sample(y, t0, true, pulls)?);
+    }
+    let idle = sl6801_triage::idle(&rest);
+    let mut keys = keytest::Keys { idle: idle.at.ladder, ..Default::default() };
+    let index = |name: &str| KEY_ASK.iter().position(|k| *k == name).unwrap_or(0);
+    // Some(None): not on the player; None: no answer
+    let one = |name: &str, y: &mut Yp3| -> Result<Option<Option<sl6801_triage::Press>>, String> {
+        let k = index(name);
+        let (said, samples) = ask(y, ev, t0, true, pulls, &idle, &|s| KeyStep::Ask(k, s))?;
+        Ok(match said {
+            Said::Got(KeyGot::NotOnPlayer) => Some(None),
+            Said::Got(KeyGot::Seen) => sl6801_triage::press(&samples, &idle).map(Some),
+            _ => None,
+        })
+    };
+    match one("RIGHT", y)? {
+        None => return Ok(None),
+        Some(Some(right)) => {
+            keys.right = Some(right);
+            match one("LEFT", y)? {
+                Some(left) => keys.left = left,
+                None => return Ok(None),
+            }
+        }
+        // no Right: Vol+ and Vol-
+        Some(None) => {
+            for (name, slot) in [("VOL+", 0), ("VOL-", 1)] {
+                let Some(p) = one(name, y)? else { return Ok(None) };
+                *[&mut keys.vol_up, &mut keys.vol_down][slot] = p;
+            }
+        }
+    }
+    Ok(Some(keys))
 }
 
 type Samples = Vec<sl6801_triage::Sample>;
@@ -1850,7 +1927,7 @@ fn find_reader(ev: &Sink) -> Result<sdcard::Offer, String> {
     let t0 = Instant::now();
     loop {
         if CANCEL.load(Ordering::Relaxed) {
-            return Err(err!(E512, "cancelled"));
+            return Err(cancelled());
         }
         let (ready, idle) = sdcard::readers();
         if let Some(r) = ready.iter().find(|r| !before.contains(&r.card.volume)) {

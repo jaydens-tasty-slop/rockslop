@@ -235,6 +235,17 @@ rockslop-cli triage [--as-is] [--new]  # a player rockslop doesn't know: read it
     --no-backsies  (sign the first flash's waiver without typing it)
 ```
 
+**The model flag.** One Rockbox package runs on every YP3-family model, so
+an install writes the model into the player's flash (last, after the images
+check out) for Rockbox to trust before it guesses. A stock build only one
+model carries needs no question. A build several models run, or one rockslop
+doesn't know, asks which model it is: choose it directly, or **TEST ITS KEYS**
+(press the keys rockslop names; it says what they look like, and you confirm),
+or leave it to Rockbox's own guess. The done screen's **WRONG MODEL? PICK
+ANOTHER** rewrites only that sector, as `rockslop-cli board-flag set` does;
+**RETURN TO STOCK** clears it. On the CLI, `flash yp3-a` names the model and
+asks nothing; `flash yp3 --yes` on a build that can't say writes no flag.
+
 **DEMO** at the bottom of the first screen switches the GUI to the
 simulated player and back, as `--demo` does.
 
