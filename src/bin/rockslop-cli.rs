@@ -761,21 +761,23 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
 
 /// How a YP3-family player gets to download mode by hand: each board
 /// reads its own boot key, and the S and A switch off with a slide
-/// switch; all three when the model isn't known.
+/// switch, the V with Power; all of them when the model isn't known.
 fn yp3_by_hand(model: Option<Board>) -> String {
     let tail = "while connecting USB; release once it is found";
     match model {
         Some(Board::Yp3S) => format!("unplug it and slide its power switch off, then hold Left\n  (left of the round pad) {tail}"),
         Some(Board::Yp3A) => format!("unplug it and slide its power switch off, then hold Right\n  (right of the round pad) {tail}"),
+        Some(Board::Yp3V) => format!("unplug it and power it off (hold Power, on the side), then hold Vol+\n  {tail}"),
         Some(_) => format!(
             "unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel; Vol+ on a look-alike with volume keys on the side)\n  {tail}. (Or hold Down and tap RESET.)"
         ),
         None => format!(
             "unplug it and switch it off, then hold its boot key\n  {tail}.\n  \
-             YP3:   power off holding the centre key; hold Down (bottom of the wheel;\n         \
-             Vol+ on a look-alike with volume keys on the side), or hold Down and tap RESET\n  \
+             YP3:   power off holding the centre key; hold Down (bottom of the wheel),\n         \
+             or hold Down and tap RESET\n  \
              YP3-S: slide the power switch off; hold Left (left of the round pad)\n  \
-             YP3-A: slide the power switch off; hold Right (right of the round pad)"
+             YP3-A: slide the power switch off; hold Right (right of the round pad)\n  \
+             YP3-V: power off holding Power (on the side); hold Vol+"
         ),
     }
 }

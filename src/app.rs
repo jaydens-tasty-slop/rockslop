@@ -1714,12 +1714,16 @@ impl App {
                 let (key, sub, feat) = match self.link_board {
                     Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
                     Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
-                    // a look-alike with volume keys on the side (the YP3-V)
-                    // takes Vol+
+                    // Vol+ on the side, and Power above it
+                    Board::Yp3V => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
+                    // a look-alike with volume keys on the side (the YP3-V,
+                    // when the model isn't known) takes Vol+
                     _ => (tr("HOLD DOWN"), tr("bottom of the wheel (volume keys on the side? hold VOL+)"), Feature::Down),
                 };
                 if matches!(self.link_board, Board::Yp3S | Board::Yp3A) {
                     steps.push(st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None));
+                } else if self.link_board == Board::Yp3V {
+                    steps.push(st(tr("POWER OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None));
                 } else {
                     steps.push(st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None));
                 }

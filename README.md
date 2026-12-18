@@ -168,7 +168,8 @@ power button about 7 seconds restarts the player.
 
 | player | how |
 |---|---|
-| YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. A look-alike with volume keys on the side (the YP3-V) takes **Vol+** instead. |
+| YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
+| YP3-V | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
