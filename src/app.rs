@@ -25,6 +25,7 @@ use rockslop::device::{real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, E
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
+use std::collections::{HashMap, HashSet};
 use std::f32::consts::{PI, TAU};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -535,6 +536,13 @@ pub struct App {
     rels: Rels,
     rels_rx: Option<Receiver<Result<List, String>>>,
     rels_at: f32,
+    /// the models the newest release's package for a waiting model's
+    /// target is for (device::board's `waits`), by the package's name
+    listed: HashMap<String, Vec<String>>,
+    /// those packages being read, or read
+    listed_asked: HashSet<String>,
+    listed_tx: Sender<(String, Result<Vec<String>, String>)>,
+    listed_rx: Receiver<(String, Result<Vec<String>, String>)>,
     /// USE A FILE: the package is a file the user gives, not a release
     manual: bool,
     /// the version list, while it's open
@@ -586,7 +594,7 @@ pub struct App {
     /// boards each have their own key)
     link_board: Board,
     /// a touch player's build, per package target (remembered)
-    flavours: std::collections::HashMap<&'static str, Flavour>,
+    flavours: HashMap<&'static str, Flavour>,
     /// the user read the warning for a player rockslop doesn't know, and
     /// flashes it anyway
     any_board: bool,
@@ -691,8 +699,10 @@ fn mib(b: u64) -> String {
 
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
+        let (listed_tx, listed_rx) = channel();
         let flavours = Board::ALL.iter().map(|b| (b.target(), opts.flavour.unwrap_or_else(|| releases::chosen_flavour(b.target())))).collect();
-        let link_board = opts.board.filter(|b| b.kind() == opts.kind && (b.shown() || opts.pre_release)).unwrap_or(match opts.kind {
+        // a model that waits for its release isn't one until the list says
+        let link_board = opts.board.filter(|b| b.kind() == opts.kind && (!b.waits() || opts.pre_release)).unwrap_or(match opts.kind {
             Kind::Yp4 => Board::Yp4,
             _ => Board::Yp3,
         });
@@ -741,6 +751,10 @@ impl App {
             rels: Rels::Asking,
             rels_rx: None,
             rels_at: 0.0,
+            listed: HashMap::new(),
+            listed_asked: HashSet::new(),
+            listed_tx,
+            listed_rx,
             manual,
             versions: None,
             pick_rx: None,
@@ -948,6 +962,7 @@ impl App {
         self.events();
         self.package_tick();
         self.releases_tick();
+        self.listed_tick();
         self.retarget();
         self.auto_release();
         for f in get_dropped_files() {
@@ -2189,6 +2204,7 @@ impl App {
                     self.say(Lvl::Warn, i18n::msg(e));
                 }
                 self.rels = Rels::Ready(l);
+                self.ask_listed();
             }
             Err(e) => {
                 rockslop::log::line("FETCH", &e);
@@ -2200,6 +2216,63 @@ impl App {
                 }
             }
         }
+    }
+
+    /// Read which models the newest release is for, where a model waits
+    /// for it: the start of its package (the simulator's are for none).
+    fn ask_listed(&mut self) {
+        let Rels::Ready(l) = &self.rels else { return };
+        if self.opts.demo {
+            return;
+        }
+        for b in Board::ALL.into_iter().filter(|b| b.waits()) {
+            let Some((r, a)) = l.deciding(b.target()) else { continue };
+            if self.listed_asked.insert(a.name.clone()) {
+                let (r, a, tx) = (r.clone(), a.clone(), self.listed_tx.clone());
+                std::thread::spawn(move || {
+                    let _ = tx.send((a.name.clone(), releases::boards(&r, &a)));
+                });
+            }
+        }
+    }
+
+    fn listed_tick(&mut self) {
+        while let Ok((name, r)) = self.listed_rx.try_recv() {
+            match r {
+                Ok(b) => {
+                    rockslop::log::line("FETCH", &format!("{name} is for {}", b.join(", ")));
+                    self.listed.insert(name, b);
+                }
+                // asked again with the next list
+                Err(e) => {
+                    rockslop::log::line("FETCH", &format!("{name}: which players it is for: {e}"));
+                    self.listed_asked.remove(&name);
+                }
+            }
+        }
+    }
+
+    /// The models the newest release's package for `b`'s target is for
+    /// (None: not known).
+    fn listed_for(&self, b: Board) -> Option<&[String]> {
+        let Rels::Ready(l) = &self.rels else { return None };
+        l.deciding(b.target()).and_then(|(_, a)| self.listed.get(&a.name)).map(Vec::as_slice)
+    }
+
+    /// Whether rockslop offers model `b` (quiz::offered), or any with
+    /// --pre-release.
+    pub(crate) fn offered(&self, b: Board) -> bool {
+        let list = match &self.rels {
+            Rels::Ready(l) => Some(l),
+            _ => None,
+        };
+        self.opts.pre_release || rockslop::quiz::offered(b, list, self.listed_for(b))
+    }
+
+    /// Whether model `b` is shown by name, built yet or not: a model that
+    /// waits for its release (device::board) isn't until it's out.
+    fn shown(&self, b: Board) -> bool {
+        self.opts.pre_release || b.listed(self.listed_for(b))
     }
 
     /// The latest release for the chosen player, fetched as soon as it is
@@ -3798,7 +3871,8 @@ impl App {
                 2.0,
             );
             let mut x = panel.x + text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
-            for b in Board::of(kind).filter(|b| b.shown() || self.opts.pre_release) {
+            let shown: Vec<Board> = Board::of(kind).filter(|&b| self.shown(b)).collect();
+            for b in shown {
                 let w = ui::button_width(&self.g, b.name(), 28.0).max(72.0);
                 let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
                 if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {

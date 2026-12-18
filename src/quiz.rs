@@ -8,6 +8,7 @@
 //! Every user-visible line here is a key in assets/lang/strings.txt.
 
 use crate::device::board::Board;
+use crate::releases::{Flavour, List};
 
 /// The part of the player a question is about: the GUI turns the models
 /// to show it and lights it up.
@@ -97,15 +98,27 @@ impl Leaf {
         }
     }
 
-    /// `released`: whether a release has a build for a package target.
-    pub fn verdict(&self, released: impl Fn(&str) -> bool) -> Verdict {
+    /// `offered`: whether rockslop offers a model (`offered` below).
+    pub fn verdict(&self, offered: impl Fn(Board) -> bool) -> Verdict {
         match self.what {
-            What::Board(b) if b.shown() && released(b.target()) => Verdict::Install(b),
+            What::Board(b) if offered(b) => Verdict::Install(b),
             What::Board(b) => Verdict::Soon(b),
             What::Rejected => Verdict::Rejected,
             What::Unknown => Verdict::Unknown,
         }
     }
+}
+
+/// Whether rockslop offers model `b` by the releases: `list` the releases
+/// (None: not had yet, or not at all, offline), `listed` the models the
+/// newest non-prerelease package for its target is for (`List::deciding`;
+/// None: not read yet). A release must have a build for its target, and a
+/// model that waits for its own must be listed. With no list, a model that
+/// doesn't wait is taken as released (a flash says if it isn't); one that
+/// waits isn't.
+pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool {
+    let built = list.is_none_or(|l| Flavour::ALL.iter().any(|&f| l.for_target(b.target(), f).next().is_some()));
+    built && b.listed(listed)
 }
 
 const fn board(b: Board, id: &'static str, name: &'static str, looks: &'static [&'static str]) -> Leaf {
@@ -443,12 +456,65 @@ mod tests {
         }
     }
 
+    /// Releases, newest first: tag, prerelease, the targets it has
+    /// packages for (`ts28-enhanced`: one of a touch player's two).
+    fn rels(r: &[(&str, bool, &[&str])]) -> List {
+        use crate::releases::{Asset, Release};
+        let releases = r
+            .iter()
+            .enumerate()
+            .map(|(i, &(tag, prerelease, targets))| Release {
+                id: 100 - i as u64,
+                tag: tag.into(),
+                date: String::new(),
+                prerelease,
+                assets: targets
+                    .iter()
+                    .map(|t| Asset { name: format!("rockbox-{t}-{tag}.tar.xz"), url: String::new(), size: 1, sha256: None })
+                    .collect(),
+            })
+            .collect();
+        List { releases, stale: None }
+    }
+
+    fn ids(b: &[&str]) -> Vec<String> {
+        b.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn waiting_models_follow_the_release() {
+        let (before, with_v) = (ids(&["yp3", "yp3-s", "yp3-a"]), ids(&["yp3", "yp3-s", "yp3-a", "yp3-v"]));
+        // a prerelease with the V, over the release without it
+        let l = rels(&[("2f981db0aa-261219", true, &["yp3"]), ("b9143f3144-261217", false, &["yp3", "ts17"])]);
+        assert_eq!(l.deciding("yp3").map(|(r, _)| r.tag.as_str()), Some("b9143f3144-261217"), "a prerelease doesn't decide");
+        // the newest non-prerelease package lists the model: offered
+        assert_eq!(YP3_V.verdict(|b| offered(b, Some(&l), Some(&with_v))), Verdict::Install(Board::Yp3V));
+        // it doesn't, or it isn't read yet, or there's no list: hidden
+        assert_eq!(YP3_V.verdict(|b| offered(b, Some(&l), Some(&before))), Verdict::Soon(Board::Yp3V));
+        assert_eq!(YP3_V.verdict(|b| offered(b, Some(&l), None)), Verdict::Soon(Board::Yp3V));
+        assert!(!offered(Board::Yp3V, None, None));
+        // the others don't wait for it
+        for b in [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Ts17] {
+            assert!(offered(b, Some(&l), None) && offered(b, None, None), "{b:?}");
+        }
+        assert!(!offered(Board::Ts28, Some(&l), None), "no TS28 build");
+        // the T28M's builds are its own, not the YP3's
+        let l = rels(&[("c0ffee0001-261220", false, &["yp3t28m-enhanced", "yp3t28m-vanilla"]), ("b9143f3144-261217", false, &["yp3"])]);
+        assert_eq!(l.deciding("yp3").map(|(r, _)| r.tag.as_str()), Some("b9143f3144-261217"));
+        let (r, a) = l.deciding("yp3t28m").unwrap();
+        assert_eq!((r.tag.as_str(), a.name.as_str()), ("c0ffee0001-261220", "rockbox-yp3t28m-enhanced-c0ffee0001-261220.tar.xz"));
+        assert!(offered(Board::Yp3T28m, Some(&l), Some(&ids(&["yp3-t28m"]))));
+        assert!(!offered(Board::Yp3T28m, Some(&l), Some(&with_v)));
+        assert!(!offered(Board::Yp3T28m, Some(&rels(&[("b9143f3144-261217", false, &["yp3"])])), Some(&ids(&["yp3-t28m"]))));
+    }
+
     #[test]
     fn verdicts_and_pages() {
-        let only_yp3 = |t: &str| t == "yp3";
+        let l = rels(&[("b9143f3144-261217", false, &["yp3", "ts17"])]);
+        let only_yp3 = |b| offered(b, Some(&l), Some(&ids(&["yp3", "yp3-s", "yp3-a"])));
         assert_eq!(YP3_S.verdict(only_yp3), Verdict::Install(Board::Yp3S), "the YP3-S takes the YP3's build");
         assert_eq!(YP3_A.verdict(only_yp3), Verdict::Install(Board::Yp3A));
-        assert_eq!(YP3_T28M.verdict(|_| true), Verdict::Soon(Board::Yp3T28m), "not offered yet, whatever the releases");
+        assert_eq!(YP3_T28M.verdict(only_yp3), Verdict::Soon(Board::Yp3T28m), "no build of its own yet");
         assert_eq!(D30.verdict(only_yp3), Verdict::Soon(Board::D30));
         assert_eq!(S5.verdict(|_| true), Verdict::Rejected);
         assert_eq!(YP3_A_LOOKALIKE.verdict(|_| true), Verdict::Unknown);

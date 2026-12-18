@@ -13,11 +13,15 @@
 //!
 //! Editing a release on GitHub steers rockslop: a pre-release is listed
 //! but never picked by itself, and one whose title or notes say
-//! `rockslop: hide` isn't listed at all (a bad build, say).
+//! `rockslop: hide` isn't listed at all (a bad build, say). A model with a
+//! new port (device::board's `waits`) is offered once the newest release
+//! that isn't a pre-release names it: its package's MANIFEST, read from
+//! the start of the download.
 //!
 //! ```text
 //! <cache>/rockslop/releases.json        the last list, its ETag beside it
 //! <cache>/rockslop/firmware/<release id>/rockbox-yp3-....tar.xz
+//! <cache>/rockslop/models/rockbox-yp3-....tar.xz.<size>  its boards= line
 //! ```
 
 use crate::err;
@@ -170,6 +174,13 @@ impl List {
         self.for_target(target, flavour).find(|(r, _)| !r.prerelease)
     }
 
+    /// The release whose package says which models `target`'s waiting
+    /// ones are offered on (device::board's `waits`): the newest that isn't
+    /// a prerelease, either build.
+    pub fn deciding(&self, target: &str) -> Option<(&Release, &Asset)> {
+        self.releases.iter().filter(|r| !r.prerelease).find_map(|r| Some((r, Flavour::ALL.iter().find_map(|&f| r.asset(target, f))?)))
+    }
+
     /// The release tagged `tag`, with its package for `target`.
     pub fn find(&self, target: &str, tag: &str, flavour: Flavour) -> Option<(&Release, &Asset)> {
         self.for_target(target, flavour).find(|(r, _)| r.tag == tag)
@@ -205,6 +216,10 @@ pub(crate) fn agent(https_only: bool) -> ureq::Agent {
 
 fn unreachable(e: ureq::Error) -> String {
     err!(E601, "can't reach GitHub: {e}")
+}
+
+fn odd_name(a: &Asset) -> String {
+    err!(E604, "GitHub gave the package an odd name: {}", a.name)
 }
 
 fn nonsense(what: &str) -> String {
@@ -354,6 +369,45 @@ pub fn cached(rel: &Release, a: &Asset) -> Option<PathBuf> {
     path_of(rel, a).filter(|p| std::fs::metadata(p).is_ok_and(|m| m.len() == a.size))
 }
 
+/// The models release `rel`'s package `a` is for (its MANIFEST's
+/// `boards=`): from the download if there is one, else from the start of
+/// the file on GitHub (MANIFEST comes first: the transfer stops a few KiB
+/// in). Noted in the cache, as a package doesn't change (a note by its
+/// name and size: one put up again is read again).
+pub fn boards(rel: &Release, a: &Asset) -> Result<Vec<String>, String> {
+    let dir = cache_dir().join("models");
+    let note = dir.join(format!("{}.{}", a.name, a.size));
+    if !safe_name(&a.name) {
+        return Err(odd_name(a));
+    }
+    if let Ok(s) = std::fs::read_to_string(&note) {
+        let b = crate::pkg::boards_of(Some(s.trim()), "");
+        if !b.is_empty() {
+            return Ok(b);
+        }
+    }
+    let boards = match cached(rel, a) {
+        Some(p) => crate::pkg::boards_at_head(std::fs::File::open(&p).map_err(crate::pkg::open_err)?)?,
+        None => {
+            let mut res = agent(list_url().1).get(&a.url).call().map_err(unreachable)?;
+            let status = res.status().as_u16();
+            if status != 200 {
+                let body = res.body_mut().read_to_string().unwrap_or_default();
+                return Err(refused(status, &body));
+            }
+            // a package that isn't one doesn't download whole either
+            crate::pkg::boards_at_head(res.into_body().into_reader().take(8 << 20))?
+        }
+    };
+    // written whole, or not at all: another rockslop may be reading it
+    let part = dir.join(format!("{}.{}.part", a.name, std::process::id()));
+    let saved = std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&part, boards.join(","))).and_then(|_| std::fs::rename(&part, &note));
+    if saved.is_err() {
+        let _ = std::fs::remove_file(&part);
+    }
+    Ok(boards)
+}
+
 fn file_sha256(p: &Path) -> std::io::Result<[u8; 32]> {
     let mut f = std::fs::File::open(p)?;
     let mut h = Sha256::new();
@@ -374,7 +428,7 @@ pub const CANCELLED: &str = "cancelled";
 /// there already: its path. `progress(bytes, of)` as it comes; `cancel`
 /// stops it (the error is then `CANCELLED`).
 pub fn fetch(rel: &Release, a: &Asset, cancel: &AtomicBool, mut progress: impl FnMut(u64, u64)) -> Result<PathBuf, String> {
-    let path = path_of(rel, a).ok_or_else(|| err!(E604, "GitHub gave the package an odd name: {}", a.name))?;
+    let path = path_of(rel, a).ok_or_else(|| odd_name(a))?;
     let save = |e: std::io::Error| err!(E605, "can't save the download: {e}");
     if std::fs::metadata(&path).is_ok_and(|m| m.len() == a.size) {
         match a.sha256 {

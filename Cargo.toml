@@ -29,6 +29,10 @@ sys-locale = "0.3"
 ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
 serde_json = "1.0.154"
 
+[dev-dependencies]
+# tests make packages: the encoder, for them alone
+lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz", "encoder"] }
+
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 

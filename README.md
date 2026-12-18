@@ -301,6 +301,14 @@ whose title or notes say `rockslop: hide` isn't listed at all (a broken
 build, say); taking the line out brings it back. rockslop sees the change
 the next time it asks for the list.
 
+A model with a new port (the YP3-V, the YP3-T28M) is offered once the
+newest release that isn't a pre-release is for it: its package's MANIFEST
+names it in `boards=`. rockslop reads that from the start of the package
+(a few KiB). So a pre-release can carry a new model for testers
+(`--pre-release`), and publishing the release offers it to everyone.
+The YP3-T28M's builds are its own assets, `rockbox-yp3t28m-enhanced-<tag>`
+and `-vanilla-`.
+
 ### Backups
 
 Backups go in `rockslop/backups/` under the platform's data directory:

@@ -73,11 +73,15 @@ impl Board {
         }
     }
 
-    /// The package target (and release asset, `rockbox-<target>-<tag>`) its
-    /// Rockbox comes under: the YP3 family shares one.
+    /// The release asset (`rockbox-<target>-<tag>`) its Rockbox comes
+    /// under: the YP3 family shares one, but for the YP3-T28M (a touch
+    /// player: its own two builds, packaged as the YP3 family's, MANIFEST
+    /// `target=yp3`). `yp3t28m`, not `yp3-t28m`: `rockbox-yp3-...` is the
+    /// YP3's, and would take the T28M's packages for its own.
     pub fn target(self) -> &'static str {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V => "yp3",
+            Board::Yp3T28m => "yp3t28m",
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -136,11 +140,19 @@ impl Board {
         Board::ALL.into_iter().find(|b| b.target() == target).map(Board::kind)
     }
 
-    /// Offered to the user (on the select screen, by name): the YP3-T28M
-    /// and YP3-V wait for their own builds. TODO(cleanup): drop once they
-    /// have them.
-    pub fn shown(self) -> bool {
-        !matches!(self, Board::Yp3T28m | Board::Yp3V)
+    /// A model rockslop offers only once a release is for it: the newest
+    /// release's package for its target names it (MANIFEST `boards=`). Its
+    /// port is new, so its family's packages before that weren't.
+    pub fn waits(self) -> bool {
+        matches!(self, Board::Yp3T28m | Board::Yp3V)
+    }
+
+    /// Whether rockslop offers it (on the select and link screens, in the
+    /// quiz), given the models the newest release's package for its target
+    /// is for (`listed`; None while not known): any other model always, a
+    /// model that waits once that package names it.
+    pub fn listed(self, listed: Option<&[String]>) -> bool {
+        !self.waits() || listed.is_some_and(|l| l.iter().any(|m| m == self.id()))
     }
 
     /// The Rockbox issue a model's port is followed in, while there is no

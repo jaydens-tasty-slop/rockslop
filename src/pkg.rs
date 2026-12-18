@@ -119,7 +119,7 @@ pub fn looks_like(path: &Path) -> bool {
 type Arch = tar::Archive<lzma_rust2::XzReader<BufReader<File>>>;
 
 // Errors raised from more than one place.
-fn open_err(e: std::io::Error) -> String {
+pub(crate) fn open_err(e: std::io::Error) -> String {
     err!(E101, "open: {e}")
 }
 fn archive_err(e: std::io::Error) -> String {
@@ -134,6 +134,16 @@ fn unlisted(name: &str) -> String {
 /// A member that matched SHA256SUMS when checked, but not when read again.
 fn changed(name: &str) -> String {
     err!(E140, "{name}: checksum mismatch")
+}
+
+fn not_tar(e: std::io::Error) -> String {
+    err!(E102, "not a tar.xz release: {e}")
+}
+fn no_manifest() -> String {
+    err!(E110, "no MANIFEST at the start of the archive: not a Rockbox release for this flasher")
+}
+fn manifest_text(v: Vec<u8>) -> Result<String, String> {
+    String::from_utf8(v).map_err(|_| err!(E111, "MANIFEST is not UTF-8"))
 }
 
 fn archive(path: &Path) -> Result<Arch, String> {
@@ -184,6 +194,20 @@ pub fn boards_of(boards: Option<&str>, target: &str) -> Vec<String> {
         Some(b) => b.split([',', ' ']).filter(|x| !x.is_empty()).map(str::to_string).collect(),
         None => vec![target.to_string()],
     }
+}
+
+/// The models a package is for (as `Package::boards`), read from the start
+/// of its archive alone: MANIFEST is the first member, so a download can
+/// stop there, a few KiB in.
+pub fn boards_at_head(r: impl Read) -> Result<Vec<String>, String> {
+    let mut a = tar::Archive::new(lzma_rust2::XzReader::new(BufReader::with_capacity(1 << 16, r), true));
+    let e = a.entries().map_err(not_tar)?.next().ok_or_else(no_manifest)?.map_err(not_tar)?;
+    if entry_path(&e)? != "MANIFEST" {
+        return Err(no_manifest());
+    }
+    let text = manifest_text(read_all(e, 1 << 20)?)?;
+    let (meta, _, _) = parse_manifest(&text)?;
+    Ok(boards_of(get(&meta, "boards"), get(&meta, "target").unwrap_or("")))
 }
 
 fn get<'a>(meta: &'a [(String, String)], key: &str) -> Option<&'a str> {
@@ -273,7 +297,6 @@ impl Package {
         let mut a = archive(path)?;
         let mut manifest = None;
         let mut sums_text = None;
-        let not_tar = |e: std::io::Error| err!(E102, "not a tar.xz release: {e}");
         for e in a.entries().map_err(not_tar)? {
             let e = e.map_err(not_tar)?;
             match entry_path(&e)?.as_str() {
@@ -285,8 +308,7 @@ impl Package {
                 break;
             }
         }
-        let manifest =
-            manifest.ok_or_else(|| err!(E110, "no MANIFEST at the start of the archive: not a Rockbox release for this flasher"))?;
+        let manifest = manifest.ok_or_else(no_manifest)?;
         let sums_text = sums_text.ok_or_else(|| err!(E120, "no SHA256SUMS after MANIFEST"))?;
         let mut p = Package {
             path: path.to_path_buf(),
@@ -299,7 +321,7 @@ impl Package {
             dirs: Vec::new(),
             total,
         };
-        let text = String::from_utf8(manifest).map_err(|_| err!(E111, "MANIFEST is not UTF-8"))?;
+        let text = manifest_text(manifest)?;
         (p.meta, p.expect, p.own) = parse_manifest(&text)?;
         let sums = String::from_utf8(sums_text).map_err(|_| err!(E121, "SHA256SUMS is not UTF-8"))?;
         for line in sums.lines().filter(|l| !l.trim().is_empty()) {
@@ -535,6 +557,57 @@ mod tests {
     fn mkpkg_writes_this_format() {
         let py = include_str!("../packaging/mkpkg.py");
         assert!(py.contains(&format!("\nFORMAT = {FORMAT} ")), "packaging/mkpkg.py's FORMAT is not {FORMAT}");
+    }
+
+    /// A package's archive: MANIFEST, SHA256SUMS, then `bulk` bytes of
+    /// card file (that doesn't compress).
+    fn package(manifest: &str, bulk: usize) -> Vec<u8> {
+        let mut t = tar::Builder::new(Vec::new());
+        let mut add = |name: &str, data: &[u8]| {
+            let mut h = tar::Header::new_gnu();
+            h.set_size(data.len() as u64);
+            h.set_mode(0o644);
+            h.set_cksum();
+            t.append_data(&mut h, name, data).unwrap();
+        };
+        let mut noise = vec![0u8; bulk];
+        let mut x = 0x2545f491u32;
+        for b in &mut noise {
+            x ^= x << 13;
+            x ^= x >> 17;
+            x ^= x << 5;
+            *b = x as u8;
+        }
+        add("MANIFEST", manifest.as_bytes());
+        add("SHA256SUMS", format!("{}  card/.rockbox/noise\n", hex(&sha256(&noise))).as_bytes());
+        add("card/.rockbox/noise", &noise);
+        let tar = t.into_inner().unwrap();
+        let mut w = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(1)).unwrap();
+        std::io::Write::write_all(&mut w, &tar).unwrap();
+        w.finish().unwrap()
+    }
+
+    #[test]
+    fn models_from_the_start_alone() {
+        let xz = package("format=2\ntarget=yp3\nversion=x\nboards=yp3,yp3-s,yp3-a,yp3-v\n", 4 << 20);
+        assert!(xz.len() > 4 << 20);
+        // the start of a 4 MiB download says it: its first LZMA2 chunk
+        // (64 KiB at most, packed) is all it reads
+        assert_eq!(boards_at_head(&xz[..160 << 10]).unwrap(), ["yp3", "yp3-s", "yp3-a", "yp3-v"]);
+        // a package from before boards= is for its target's first model
+        assert_eq!(boards_at_head(&package("format=2\ntarget=yp3\nversion=x\n", 0)[..]).unwrap(), ["yp3"]);
+        assert!(boards_at_head(&b"not a package"[..]).unwrap_err().starts_with("E102"));
+        let late = {
+            let mut t = tar::Builder::new(Vec::new());
+            let mut h = tar::Header::new_gnu();
+            h.set_size(1);
+            h.set_cksum();
+            t.append_data(&mut h, "card/x", &b"x"[..]).unwrap();
+            let mut w = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(1)).unwrap();
+            std::io::Write::write_all(&mut w, &t.into_inner().unwrap()).unwrap();
+            w.finish().unwrap()
+        };
+        assert!(boards_at_head(&late[..]).unwrap_err().starts_with("E110"), "MANIFEST must come first");
     }
 
     #[test]

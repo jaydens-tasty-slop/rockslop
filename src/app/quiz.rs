@@ -222,15 +222,6 @@ impl App {
         self.go(Screen::Link);
     }
 
-    /// Whether a release has a build for the board (None: not known yet,
-    /// or not at all, offline).
-    fn released(&self, b: Board) -> Option<bool> {
-        match &self.rels {
-            Rels::Ready(l) => Some(Flavour::ALL.iter().any(|&f| l.for_target(b.target(), f).next().is_some())),
-            _ => None,
-        }
-    }
-
     pub(super) fn quiz_logic(&mut self) {
         if is_key_pressed(KeyCode::Escape) {
             return self.quiz_back();
@@ -461,14 +452,10 @@ impl App {
 
     /// What the quiz (and the select screen) says of a player today: the
     /// release list unknown (still asking, or offline), a model rockslop
-    /// offers is taken as released, and the payload screen says.
+    /// offers is taken as released, and the payload screen says; a model
+    /// that waits for its release isn't, until the list says.
     pub(super) fn verdict(&self, l: &Leaf) -> Verdict {
-        let released = match l.what {
-            What::Board(b) if self.opts.pre_release => return Verdict::Install(b),
-            What::Board(b) => self.released(b),
-            _ => None,
-        };
-        l.verdict(|_| released.unwrap_or(true))
+        l.verdict(|b| self.offered(b))
     }
 
     /// The quiz's end: the player it named, big, with what rockslop can do

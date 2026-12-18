@@ -129,9 +129,9 @@ fn kind_arg(s: Option<&String>) -> Option<Kind> {
     target_arg(s).and_then(Board::kind_of_target)
 }
 
-/// "TS28" for "ts28".
+/// "TS28" for "ts28", "YP3-T28M" for "yp3t28m": its first model's name.
 fn target_name(target: &str) -> &'static str {
-    Board::from_id(target).map_or("?", Board::name)
+    Board::ALL.into_iter().find(|b| b.target() == target).map_or("?", Board::name)
 }
 
 fn main() -> ExitCode {
@@ -340,13 +340,27 @@ fn quiz(o: &Opts) -> Result<(), String> {
     }
     println!("Not sure? {} shows photos of the {} to compare with yours.", l.page(), l.name);
     println!();
-    // a release with a build for it (the demo has them all)
+    // a release with a build for it (the demo has them all), and for a
+    // model that waits for its release, the newest naming it
     let rels = if o.demo { None } else { Some(rockslop::releases::list()) };
-    let released = |t: &str| match &rels {
-        Some(Ok(list)) => Flavour::ALL.iter().any(|&f| list.for_target(t, f).next().is_some()),
-        _ => true,
+    let list = match &rels {
+        Some(Ok(l)) => Some(l),
+        _ => None,
     };
-    match l.verdict(released) {
+    let listed = match (l.what, list) {
+        (What::Board(b), Some(list)) if b.waits() => match list.deciding(b.target()) {
+            Some((r, a)) => match rockslop::releases::boards(r, a) {
+                Ok(m) => Some(m),
+                Err(e) => {
+                    println!("(the newest release couldn't be read: {e})");
+                    None
+                }
+            },
+            None => None,
+        },
+        _ => None,
+    };
+    match l.verdict(|b| rockslop::quiz::offered(b, list, listed.as_deref())) {
         Verdict::Install(b) => {
             println!("Rockbox runs on the {}: rockslop-cli flash {}", l.name, b.id());
             if let Some(Err(e)) = &rels {
@@ -825,7 +839,7 @@ fn releases(target: Option<&str>) -> Result<(), String> {
     if let Some(e) = &list.stale {
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
-    let targets = target.map_or(vec!["yp3", "ts17", "ts28"], |t| vec![t]);
+    let targets = target.map_or(vec!["yp3", "yp3t28m", "ts17", "ts28"], |t| vec![t]);
     let mut any = false;
     // a touch player's two builds: a line each
     let pairs = targets.into_iter().flat_map(|t| Flavour::ALL.map(|f| (t, f)));
@@ -850,7 +864,7 @@ fn releases(target: Option<&str>) -> Result<(), String> {
             if rockslop::releases::cached(r, a).is_some() {
                 notes.push("downloaded");
             }
-            println!("{:5} {:24} {}  {:5.1} MiB  {}", target_name(t), r.tag, r.date, a.size as f64 / 1048576.0, notes.join(", "));
+            println!("{:8} {:24} {}  {:5.1} MiB  {}", target_name(t), r.tag, r.date, a.size as f64 / 1048576.0, notes.join(", "));
         }
     }
     if !any {
