@@ -154,7 +154,7 @@ pub fn choose_flavour(target: &str, f: Flavour) {
 
 #[derive(Clone, Debug, Default)]
 pub struct List {
-    /// newest first, as GitHub lists them
+    /// newest first (`parse` sorts them)
     pub releases: Vec<Release>,
     /// GitHub couldn't be asked: this is the list saved last time, and why
     pub stale: Option<String>,
@@ -311,8 +311,10 @@ fn join_pages(a: &str, b: &str) -> Result<String, String> {
     Ok(serde_json::Value::Array(a).to_string())
 }
 
-/// GitHub's JSON list of releases. Drafts (never there without a token)
-/// and assets still uploading are left out.
+/// GitHub's JSON list of releases, the newest published first. Drafts
+/// (never there without a token) and assets still uploading are left out.
+/// GitHub's own order isn't by date: on 2026-12-17 it listed b9143f3144
+/// before 5306a79df3, published 12 hours later.
 pub fn parse(body: &str) -> Result<Vec<Release>, String> {
     let bad = nonsense;
     let v: serde_json::Value = serde_json::from_str(body).map_err(|e| bad(&e.to_string()))?;
@@ -322,7 +324,9 @@ pub fn parse(body: &str) -> Result<Vec<Release>, String> {
             continue;
         }
         let (Some(id), Some(tag)) = (r["id"].as_u64(), r["tag_name"].as_str()) else { continue };
-        let date = r["published_at"].as_str().or(r["created_at"].as_str()).and_then(|d| d.get(..10)).unwrap_or("").to_string();
+        // ISO 8601 in UTC, so the text sorts as the time does
+        let when = r["published_at"].as_str().or(r["created_at"].as_str()).unwrap_or("").to_string();
+        let date = when.get(..10).unwrap_or("").to_string();
         let assets = r["assets"]
             .as_array()
             .map(|l| {
@@ -339,9 +343,11 @@ pub fn parse(body: &str) -> Result<Vec<Release>, String> {
                     .collect()
             })
             .unwrap_or_default();
-        out.push(Release { id, tag: tag.to_string(), date, prerelease: r["prerelease"].as_bool() == Some(true), assets });
+        out.push((when, Release { id, tag: tag.to_string(), date, prerelease: r["prerelease"].as_bool() == Some(true), assets }));
     }
-    Ok(out)
+    // stable: releases published at the same moment keep GitHub's order
+    out.sort_by(|a, b| b.0.cmp(&a.0));
+    Ok(out.into_iter().map(|(_, r)| r).collect())
 }
 
 /// Hidden from rockslop on GitHub: `rockslop: hide` in the release's title
@@ -570,6 +576,30 @@ mod tests {
         // hidden on GitHub, in the notes or the title: not there
         assert!(l.find("yp3", "5555555555-261122", Flavour::Enhanced).is_none() && l.find("yp3", "4444444444-261122", Flavour::Enhanced).is_none());
         assert!(parse("{\"message\": \"Not Found\"}").is_err());
+    }
+
+    /// GitHub's list isn't newest first: the newest published release is
+    /// the latest, wherever it comes in the list.
+    #[test]
+    fn newest_published_first() {
+        let rel = |id: u64, tag: &str, pre: bool, at: &str| {
+            format!(
+                r#"{{"id": {id}, "tag_name": "{tag}", "draft": false, "prerelease": {pre}, "published_at": "{at}",
+                "assets": [{{"name": "rockbox-yp3-{tag}.tar.xz", "state": "uploaded", "size": 5, "browser_download_url": "https://x"}}]}}"#
+            )
+        };
+        let body = format!(
+            "[{}, {}, {}, {}]",
+            rel(1, "b9143f3144-261217", false, "2026-12-17T06:04:43Z"),
+            rel(2, "5306a79df3-261217", false, "2026-12-17T17:48:27Z"),
+            rel(3, "20d91b34e2-261217", true, "2026-12-17T21:54:11Z"),
+            rel(4, "c5c08b7998-261216", false, "2026-12-16T19:00:00Z"),
+        );
+        let l = List { releases: parse(&body).unwrap(), stale: None };
+        let tags: Vec<&str> = l.releases.iter().map(|r| r.tag.as_str()).collect();
+        assert_eq!(tags, ["20d91b34e2-261217", "5306a79df3-261217", "b9143f3144-261217", "c5c08b7998-261216"]);
+        assert_eq!(l.latest("yp3", Flavour::Enhanced).unwrap().0.tag, "5306a79df3-261217");
+        assert_eq!(l.deciding("yp3").unwrap().0.tag, "5306a79df3-261217");
     }
 
     #[test]
