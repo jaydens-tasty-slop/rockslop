@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Prijungti {0} grotuvai {1}, ir USB jų neskiria: atjunk visus, išskyrus diegiamą. Nieko neįrašyta
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = prijungtas daugiau nei vienas grotuvas su Rockbox: atjunk visus, išskyrus diegiamą, o kortelės žingsnis tęsiasi
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kortelė {0} paruošta grotuvui {1}: ji priklauso kitam grotuvui, todėl neliečiama
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Prijungti {0} grotuvai su Rockbox, ir niekas nerodo, kuri kortelė šio: atjunk kitus, tada SINCHRONIZUOTI KORTELĘ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox taip ir neparodė savo USB disko. Jei USB Mode yra tik įkrovimas, nustatyk jį į Mass Storage (Nuostatos > Bendros nuostatos > Systema > USB) arba atjunk grotuvą, laikyk bet kurį klavišą ir vėl prijunk
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = grotuvas negrįžo su veikiančiu Rockbox. Atjunk jį, palaikyk jo maitinimo klavišą (YP4 tai krypčių mygtuko vidurys) 10 sekundžių ar ilgiau, vėl prijunk, tada SINCHRONIZUOTI KORTELĘ. Jei Rockbox veikia, nustatyk jo USB Mode į Mass Storage (Nuostatos > Bendros nuostatos > Systema > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= vienintelė pasirodžiusi kortelė paruošta grotuvui {0}, o ne šiam grotuvui: į ją nieko neįrašyta. Jei tai tikrai šio grotuvo kortelė, ištrink jos aplanką .rockbox (muzika lieka), tada SINCHRONIZUOTI KORTELĘ
 the card is in use by another program
 = kortelę naudoja kita programa
 cancelled

@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1} spilarar eru tengdir og ekkert greinir þá að á USB: taktu alla úr sambandi nema þann sem á að setja upp. Engu var skrifað
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = fleiri en einn spilari með Rockbox er tengdur: taktu alla úr sambandi nema þann sem er settur upp, og kortaskrefið heldur áfram
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kortið á {0} er sett upp fyrir {1}: það tilheyrir öðrum spilara, svo það er látið í friði
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} spilarar með Rockbox eru tengdir og ekkert sýnir hvaða kort tilheyrir þessum: taktu hina úr sambandi, svo SAMSTILLA KORTIÐ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox sýndi aldrei USB diskinn sinn. Ef USB Mode er stillt á hleðslu eingöngu, stilltu það á Mass Storage (Settings > Almennarstillingar > Kerfi > USB), eða taktu spilarann úr sambandi, haltu hvaða takka sem er og tengdu hann aftur
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = spilarinn kom ekki aftur með Rockbox í gangi. Taktu hann úr sambandi, haltu aflhnappi hans (á YP4 miðja stefnuhnappsins) inni í 10 sekúndur eða lengur, tengdu hann aftur og smelltu svo á SAMSTILLA KORTIÐ. Ef Rockbox er í gangi, stilltu USB Mode á Mass Storage (Settings > Almennarstillingar > Kerfi > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= eina kortið sem birtist er sett upp fyrir {0}, ekki þennan spilara: ekkert var skrifað á það. Ef þetta er í raun kort þessa spilara, eyddu .rockbox-möppunni á því (tónlistin helst), og smelltu svo á SAMSTILLA KORTIÐ
 the card is in use by another program
 = kortið er í notkun hjá öðru forriti
 cancelled

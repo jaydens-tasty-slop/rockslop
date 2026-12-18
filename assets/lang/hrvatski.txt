@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Spojeno je {0} uređaja {1} i USB ih ne razlikuje: odspoji sve osim onog za instalaciju. Ništa nije zapisano
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = spojeno je više od jednog uređaja s Rockboxom: odspoji sve osim onog koji se instalira, a korak s karticom se nastavlja
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kartica na {0} postavljena je za {1}: pripada drugom uređaju, pa ostaje netaknuta
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Spojeno je {0} uređaja s Rockboxom i ništa ne pokazuje koja je kartica ovog: odspoji ostale, zatim SINKRONIZIRAJ KARTICU
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox nikad nije pokazao svoj USB disk. Ako je USB Mode postavljen samo na punjenje, postavi ga na Mass Storage (Postavke > Opće postavke > Sustav > USB) ili odspoji uređaj, drži bilo koju tipku i ponovno ga spoji
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = uređaj se nije vratio s pokrenutim Rockboxom. Odspoji ga, drži njegovu tipku za napajanje (na YP4 sredina križne tipke) 10 sekundi ili dulje, ponovno ga spoji, zatim SINKRONIZIRAJ KARTICU. Ako Rockbox radi, postavi njegov USB Mode na Mass Storage (Postavke > Opće postavke > Sustav > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= jedina kartica koja se pojavila postavljena je za {0}, ne za ovaj uređaj: ništa nije zapisano na nju. Ako je to doista kartica ovog uređaja, izbriši njezinu mapu .rockbox (glazba ostaje), zatim SINKRONIZIRAJ KARTICU
 the card is in use by another program
 = karticu koristi drugi program
 cancelled

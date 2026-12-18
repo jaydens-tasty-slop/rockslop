@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} ludiloj {1} estas konektitaj kaj nenio distingas ilin per USB: malkonektu ĉiujn krom tiu por instali. Nenio estis skribita
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = pli ol unu ludilo kun Rockbox estas konektita: malkonektu ĉiujn krom la instalata, kaj la karta paŝo daŭras
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= la karto ĉe {0} estas agordita por {1}: ĝi apartenas al alia ludilo, do ĝi restas netuŝita
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} ludiloj kun Rockbox estas konektitaj kaj nenio montras kiu karto apartenas al ĉi tiu: malkonektu la aliajn, poste SINKRONIGI LA KARTON
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox neniam montris sian USB-diskon. Se ĝia USB Mode estas agordita nur por ŝargi, agordu ĝin al Mass Storage (Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB), aŭ malkonektu la ludilon, tenu iun ajn klavon kaj rekonektu ĝin
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = la ludilo ne revenis kun funkcianta Rockbox. Malkonektu ĝin, tenu ĝian ŝaltoklavon (ĉe YP4 la mezo de la direktilo) 10 sekundojn aŭ pli, rekonektu ĝin, poste premu SINKRONIGI LA KARTON. Se Rockbox funkcias, agordu ĝian USB Mode al Mass Storage (Settings > Ĝeneralaj Agordaĵoj > Sistemo > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= la sola aperinta karto estas agordita por {0}, ne por ĉi tiu ludilo: nenio estis skribita al ĝi. Se ĝi vere estas la karto de ĉi tiu ludilo, forigu ĝian dosierujon .rockbox (la muziko restas), poste premu SINKRONIGI LA KARTON
 the card is in use by another program
 = la karton uzas alia programo
 cancelled

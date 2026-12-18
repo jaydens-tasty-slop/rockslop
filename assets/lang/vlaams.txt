@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1}-spelers zijn aangesloten en niets onderscheidt ze via USB: trek alle los behalve die je wilt installeren. Er is niets geschreven
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = meer dan één speler met Rockbox is aangesloten: trek alle los behalve die geïnstalleerd wordt, en de kaartstap gaat door
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= de kaart op {0} is ingesteld voor de {1}: die is van een andere speler, dus blijft onaangeroerd
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} spelers met Rockbox zijn aangesloten en niets toont welke kaart bij deze hoort: trek de andere los, daarna KAART SYNCHRONISEREN
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox heeft zijn USB-schijf nooit getoond. Staat de USB-modus op enkel opladen, zet hem dan op massaopslag (Instellingen > Algemene instellingen > Systeem > USB), of steek de speler uit, houd een willekeurige toets ingedrukt en steek hem terug in
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = de speler kwam niet terug met Rockbox actief. Steek hem uit, houd zijn aan/uit-toets (bij de YP4 het midden van het richtingspad) 10 seconden of langer ingedrukt, steek hem terug in en klik dan op KAART SYNCHRONISEREN. Als Rockbox draait, zet dan de USB-modus op massaopslag (Instellingen > Algemene instellingen > Systeem > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= de enige kaart die opdook is ingesteld voor de {0}, niet voor deze speler: er is niets op geschreven. Is het echt de kaart van deze speler, verwijder dan de map .rockbox erop (de muziek blijft) en klik dan op KAART SYNCHRONISEREN
 the card is in use by another program
 = de kaart is in gebruik door een ander programma
 cancelled

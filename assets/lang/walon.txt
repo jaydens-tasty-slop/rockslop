@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} aparey {1} sont branchîs et rin ni les distrindje so l' USB: distchôkîz tos sacwants ci ki doet esse astalé. Ri n' a stî scrit
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = pus d' on aparey avou Rockbox est branchî: distchôkîz tos sacwants ci k' on astale, et l' etape di l' carte continouwe
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= li carte so {0} est aprestêye po l' {1}: ele est a èn ôte aparey, adon on n' i touche nén
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} aparès avou Rockbox sont branchîs et rin ni mostere cwate carte est di cist-ci: distchôkîz les ôtes, adon SINCRONIZER LI CARTE
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox n' a måy mostré s' disk USB. Si s' USB Mode est apontyî po tchedjî seulmint, metez Mass Storage (Tchuzes > Apontiaedjes djenerås > Sistinme > USB), ou distchaedjîz l' aparey, tinez on boton et l' rconectez
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = l' aparey n' est nén rvenou avou Rockbox enondé. Distchôkîz-l, tinez s' bout d' alumaedje (so l' YP4, li mitan do crou) 10 segondes ou pus, rconectez-l, adon SINCRONIZER LI CARTE. Si Rockbox est enondé, metez s' USB Mode so Mass Storage (Tchuzes > Apontiaedjes djenerås > Sistinme > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= li seule carte k' a aparexhou est aprestêye po l' {0}, nén po cist aparey ci: rén n' a stî scrit dsu. Si c' est vormint l' carte di cist aparey ci, disfacez si ridant .rockbox (li muzike dimeure), adon SINCRONIZER LI CARTE
 the card is in use by another program
 = l' carte est eployeye pa ene ôte programe
 cancelled

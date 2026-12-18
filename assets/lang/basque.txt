@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1} erreproduzitzaile konektatuta daude eta USBn ezin dira bereizi: deskonektatu instalatzekoa ez beste guztiak. Ez da ezer idatzi
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = Rockbox exekutatzen duen erreproduzitzaile bat baino gehiago konektatuta dago: deskonektatu instalatzekoa ez beste guztiak, eta txartelaren urratsak jarraitzen du
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0} txartela {1} erreproduzitzailerako prestatuta dago: beste erreproduzitzaile batena da, beraz ez da ukitzen
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Rockbox exekutatzen duten {0} erreproduzitzaile konektatuta daude eta ezin da jakin zein txartel den honena: deskonektatu besteak, gero SINKRONIZATU TXARTELA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockboxek ez du inoiz bere USB diskoa erakutsi. USB Mode kargatu soilik moduan badago, jarri Mass Storage gisa (Aukerak > Aukera Orokorrak > Sistema > USB), edo deskonektatu erreproduzitzailea, eutsi edozein tekla eta konektatu berriro
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = erreproduzitzailea ez da Rockbox martxan duela itzuli. Deskonektatu, eutsi pizteko teklari (YP4n, norabide-teklaren erdikoa) 10 segundo edo gehiago, konektatu berriro eta gero SINKRONIZATU TXARTELA. Rockbox martxan badago, jarri bere USB Mode Mass Storage gisa (Aukerak > Aukera Orokorrak > Sistema > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= agertu den txartel bakarra {0} erreproduzitzailerako prestatuta dago, ez honetarako: ez da ezer idatzi bertan. Benetan erreproduzitzaile honen txartela bada, ezabatu bere .rockbox karpeta (musika geratu egiten da), eta gero SINKRONIZATU TXARTELA
 the card is in use by another program
 = txartela beste programa batek erabiltzen du
 cancelled

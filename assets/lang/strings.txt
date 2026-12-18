@@ -583,6 +583,7 @@ battery too low to flash safely ({0})
 # several identical players plugged in at once; {0} = a number, {1} = YP3, TS17 or YP4
 {0} {1} players are plugged in, and nothing tells them apart on USB: unplug all but the one to install. Nothing was written
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
+the card at {0} is set up for the {1}: another player's, so it is left alone
 # {0} = a number; SYNC THE CARD is the button
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 # after a good write; PMU{0} is a register (PMU20), 0x{1} and 0x{2} hex bytes
@@ -607,6 +608,7 @@ the card is full: free some space on it, or format it
 could not mount the player's card: {0}
 Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mass Storage (Settings > General Settings > System > USB), or unplug the player, hold any key and plug it back in
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
 the card is in use by another program
 cancelled
 checksum mismatch at 0x{0}

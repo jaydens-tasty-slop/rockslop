@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Hi ha {0} reproductors {1} connectats i res no els distingeix per USB: desconnecta tots menys el que s'ha d'instal·lar. No s'ha escrit res
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = hi ha més d'un reproductor amb Rockbox connectat: desconnecta tots menys el que s'instal·la, i el pas de la targeta continua
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= la targeta a {0} està preparada per al {1}: és d'un altre reproductor, així que no es toca
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Hi ha {0} reproductors amb Rockbox connectats i res indica quina targeta és la d'aquest: desconnecta els altres i després SINCRONITZA TARGETA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox no ha mostrat mai el seu disc USB. Si el seu USB Mode està configurat només per carregar, posa'l a Mass Storage (Preferències > Opcions Generals > Sistema > USB), o desconnecta el reproductor, mantén qualsevol tecla i torna'l a connectar
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = el reproductor no ha tornat amb Rockbox en marxa. Desconnecta'l, mantén premuda la tecla d'engegada (en el YP4, el centre de la creueta) 10 segons o més, torna'l a connectar i després SINCRONITZA TARGETA. Si Rockbox està en marxa, posa el seu USB Mode a Mass Storage (Preferències > Opcions Generals > Sistema > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= l'única targeta que ha aparegut està preparada per al {0}, no per a aquest reproductor: no s'hi ha escrit res. Si realment és la targeta d'aquest reproductor, esborra'n la carpeta .rockbox (la música es queda) i després SINCRONITZA TARGETA
 the card is in use by another program
 = la targeta està en ús per un altre programa
 cancelled

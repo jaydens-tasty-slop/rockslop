@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {1} のプレーヤーが {0} 台接続されており、USB では区別できません：インストールする1台以外をすべて取り外してください。何も書き込まれていません
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = Rockbox が動作中のプレーヤーが複数接続されています：インストールする1台以外を取り外してください。カードの手順は続行します
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0} のカードは {1} 用に設定されています：別のプレーヤーのものなので、そのままにします
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Rockbox が動作中のプレーヤーが {0} 台接続されており、どのカードがこのプレーヤーのものか判別できません：他を取り外してから、カードを同期してください
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox は USB ディスクを一度も表示しませんでした。USBモード が 充電のみ になっている場合は、マス・ストレージ に設定する（設定 > 一般設定 > システム設定 > USB）か、プレーヤーを取り外し、いずれかのキーを押したまま再接続してください
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = プレーヤーが Rockbox 動作中の状態で戻ってきませんでした。取り外し、電源キー（YP4 では十字キーの中央）を 10 秒以上長押ししてから再接続し、「カードを同期」を押してください。Rockbox が動作中なら、USBモード を マス・ストレージ に設定してください（設定 > 一般設定 > システム設定 > USB）
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= 見つかったカードは {0} 用に設定されたものだけで、このプレーヤー用ではありません：何も書き込んでいません。本当にこのプレーヤーのカードなら、その .rockbox フォルダーを削除し（音楽は残ります）、「カードを同期」を押してください
 the card is in use by another program
 = カードは別のプログラムが使用中です
 cancelled

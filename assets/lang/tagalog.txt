@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1} player ang naka-plug in at walang makapagsabi sa USB kung alin: tanggalin ang lahat maliban sa ii-install. Walang naisulat
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = mahigit isang player na may Rockbox ang naka-plug in: tanggalin ang lahat maliban sa ii-install, tuloy ang hakbang ng card
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= ang card sa {0} ay naka-set up para sa {1}: sa ibang player ito, kaya hindi ito ginagalaw
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} player na may Rockbox ang naka-plug in at walang nagsasabi kung aling card ang sa player na ito: tanggalin ang iba, saka I-SYNC ANG CARD
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Hindi kailanman ipinakita ng Rockbox ang USB disk nito. Kung naka-set ang USB Mode sa charge lang, itakda ito sa Mass Storage (Ilagay > Heneral Tagpuan > Sistema > USB), o tanggalin ang player, hawakan ang kahit anong key at ikonek muli
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = hindi bumalik ang player na gumagana ang Rockbox. I-unplug ito, hawakan ang power key (sa YP4, ang gitna ng D-pad) nito nang 10 segundo o higit pa, ikabit muli, saka I-SYNC ANG CARD. Kung gumagana ang Rockbox, itakda ang USB Mode nito sa Mass Storage (Ilagay > Heneral Tagpuan > Sistema > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= ang tanging card na lumabas ay naka-set up para sa {0}, hindi para sa player na ito: walang naisulat dito. Kung talagang card ito ng player na ito, burahin ang .rockbox folder nito (maiiwan ang musika), saka I-SYNC ANG CARD
 the card is in use by another program
 = ginagamit ng ibang program ang card
 cancelled

@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = 已連接 {0} 台 {1} 播放器，USB 上無法區分：請拔除要安裝的那台以外的所有播放器。未寫入任何資料
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = 已連接多台執行 Rockbox 的播放器：請拔除要安裝的那台以外的所有播放器，記憶卡步驟繼續進行
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0} 上的記憶卡是為 {1} 設定的：屬於另一台播放器，因此不做更動
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = 已連接 {0} 台執行 Rockbox 的播放器，無法判斷哪張記憶卡屬於這台：請拔除其他播放器，然後同步記憶卡
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox 始終未出現 USB 磁碟。如果 USB Mode 為 僅充電，請將其設為 Mass Storage（設置 > 一般設定 > 系統設定 > USB），或拔除播放器，按住任意鍵再重新插上
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = 播放器沒有回到執行 Rockbox 的狀態。請拔除它，按住電源鍵（YP4 上是方向鍵中央） 10 秒以上，再重新插上，然後按「同步記憶卡」。如果 Rockbox 正在執行，請將其 USB Mode 設為 Mass Storage（設置 > 一般設定 > 系統設定 > USB）
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= 只出現了一張記憶卡，它是為 {0} 設定的，不是這台播放器的：沒有寫入任何內容。如果它確實是這台播放器的卡，請刪除其中的 .rockbox 資料夾（音樂會保留），然後按「同步記憶卡」
 the card is in use by another program
 = 記憶卡正被其他程式佔用
 cancelled

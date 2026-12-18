@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} lecteurs {1} sont branchés et rien ne les distingue en USB : débranchez tous sauf celui à installer. Rien n'a été écrit
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = plus d'un lecteur sous Rockbox est branché : débranchez tous sauf celui à installer, et l'étape de la carte se poursuit
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= la carte sur {0} est préparée pour le {1} : elle appartient à un autre lecteur, elle reste intacte
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} lecteurs sous Rockbox sont branchés et rien n'indique quelle carte est celle-ci : débranchez les autres, puis SYNCHRONISER CARTE
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox n'a jamais montré son disque USB. Si son Mode USB est réglé sur charge seule, réglez-le sur Stockage de masse (Réglages > Réglages généraux > Système > USB), ou débranchez le lecteur, maintenez une touche et rebranchez-le
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = le lecteur n'est pas revenu sous Rockbox. Débranchez-le, maintenez sa touche marche (sur le YP4, le centre de la croix directionnelle) 10 secondes ou plus, rebranchez-le, puis SYNCHRONISER CARTE. Si Rockbox tourne, réglez son Mode USB sur Stockage de masse (Réglages > Réglages généraux > Système > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= la seule carte apparue est préparée pour le {0}, pas pour ce lecteur : rien n'y a été écrit. Si c'est vraiment la carte de ce lecteur, supprimez son dossier .rockbox (la musique reste), puis SYNCHRONISER CARTE
 the card is in use by another program
 = la carte est utilisée par un autre programme
 cancelled

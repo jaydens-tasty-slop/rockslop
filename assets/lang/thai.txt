@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = เสียบเครื่อง {1} อยู่ {0} เครื่อง และ USB แยกไม่ออก: ถอดสายทุกเครื่องยกเว้นเครื่องที่จะติดตั้ง ยังไม่ได้เขียนอะไร
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = เสียบเครื่องที่รัน Rockbox มากกว่าหนึ่งเครื่อง: ถอดสายทุกเครื่องยกเว้นเครื่องที่ติดตั้ง ขั้นตอนการ์ดดำเนินต่อ
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= การ์ดที่ {0} ตั้งค่าไว้สำหรับ {1}: เป็นของเครื่องอื่น จึงไม่แตะต้อง
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = เสียบเครื่องที่รัน Rockbox อยู่ {0} เครื่อง และไม่รู้ว่าการ์ดใบไหนเป็นของเครื่องนี้: ถอดสายเครื่องอื่น แล้วซิงก์การ์ด
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox ไม่เคยแสดงดิสก์ USB เลย หาก USB Mode ตั้งไว้เป็นชาร์จอย่างเดียว ให้ตั้งเป็น Mass Storage (ตั้งค่า > ตั้งค่าทั่วไป > ระบบ > USB) หรือถอดสายเครื่อง กดปุ่มใดก็ได้ค้างไว้แล้วเสียบกลับ
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = เครื่องไม่กลับมาในสภาพที่รัน Rockbox ถอดสาย กดปุ่มเปิดเครื่อง (บน YP4 คือตรงกลางปุ่มทิศทาง) ค้างไว้ 10 วินาทีขึ้นไป เสียบสายกลับ แล้วกด "ซิงก์การ์ด" ถ้า Rockbox ทำงานอยู่ ให้ตั้ง USB Mode เป็น Mass Storage (ตั้งค่า > ตั้งค่าทั่วไป > ระบบ > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= การ์ดเดียวที่ปรากฏตั้งค่าไว้สำหรับ {0} ไม่ใช่เครื่องนี้: ไม่ได้เขียนอะไรลงไป ถ้าเป็นการ์ดของเครื่องนี้จริง ให้ลบโฟลเดอร์ .rockbox ในการ์ด (เพลงยังอยู่) แล้วกด "ซิงก์การ์ด"
 the card is in use by another program
 = โปรแกรมอื่นกำลังใช้การ์ดอยู่
 cancelled

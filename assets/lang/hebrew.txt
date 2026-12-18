@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} נגני {1} מחוברים ושום דבר לא מבדיל ביניהם ב-USB: נתק את כולם חוץ מזה להתקנה. לא נכתב דבר
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = יותר מנגן אחד עם Rockbox מחובר: נתק את כולם חוץ מזה שמתקינים, ושלב הכרטיס ממשיך
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= הכרטיס ב-{0} מוגדר עבור {1}: הוא של נגן אחר, ולכן לא נוגעים בו
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} נגנים עם Rockbox מחוברים ושום דבר לא מראה איזה כרטיס שייך לזה: נתק את האחרים, ואז סנכרן כרטיס
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox מעולם לא הציג את דיסק ה-USB שלו. אם ה-USB Mode מוגדר לטעינה בלבד, הגדר אותו ל-Mass Storage (הגדרות > הגדרות כלליות > מערכת > USB), או נתק את הנגן, החזק מקש כלשהו וחבר אותו שוב
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = הנגן לא חזר כשהוא מריץ Rockbox. נתק אותו, החזק את כפתור ההפעלה שלו (ב-YP4 זה מרכז לוח הכיוונים) 10 שניות או יותר, חבר אותו שוב, ואז סנכרן כרטיס. אם Rockbox פועל, הגדר את ה-USB Mode שלו ל-Mass Storage (הגדרות > הגדרות כלליות > מערכת > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= הכרטיס היחיד שהופיע מוגדר עבור {0}, לא עבור הנגן הזה: לא נכתב עליו דבר. אם זה באמת הכרטיס של הנגן הזה, מחק את תיקיית ‎.rockbox שבו (המוזיקה נשארת), ואז סנכרן כרטיס
 the card is in use by another program
 = הכרטיס בשימוש תוכנה אחרת
 cancelled

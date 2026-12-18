@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1}-soitinta on kytketty, eikä USB:llä voi erottaa niitä toisistaan: irrota kaikki paitsi asennettava. Mitään ei kirjoitettu
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = useampi kuin yksi Rockboxia ajava soitin on kytketty: irrota kaikki paitsi asennettava, korttivaihe jatkuu
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kortti kohteessa {0} on asetettu soittimelle {1}: se kuuluu toiselle soittimelle, joten siihen ei kosketa
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} Rockboxia ajavaa soitinta on kytketty, eikä mikään kerro, mikä kortti kuuluu tälle: irrota muut, sitten SYNKRONOI KORTTI
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox ei koskaan näyttänyt USB-levyään. Jos sen USB Mode on asetettu vain lataamaan, aseta se arvoon Mass Storage (Asetukset > Yleiset > Järjestelmä > USB) tai irrota soitin, pidä mitä tahansa näppäintä painettuna ja liitä takaisin
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = soitin ei palannut Rockboxiin. Irrota se, pidä sen virtanäppäintä (YP4:ssä ristiohjaimen keskikohta) painettuna vähintään 10 sekuntia, liitä se takaisin ja klikkaa sitten SYNKRONOI KORTTI. Jos Rockbox on käynnissä, aseta sen USB Mode arvoon Mass Storage (Asetukset > Yleiset > Järjestelmä > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= ainoa esiin tullut kortti on asetettu soittimelle {0}, ei tälle soittimelle: siihen ei kirjoitettu mitään. Jos se todella on tämän soittimen kortti, poista sen .rockbox-kansio (musiikki säilyy) ja klikkaa sitten SYNKRONOI KORTTI
 the card is in use by another program
 = toinen ohjelma käyttää korttia
 cancelled

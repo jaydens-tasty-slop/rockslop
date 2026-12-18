@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Ühendatud on {0} mängijat {1} ja USB kaudu pole neid võimalik eristada: ühenda lahti kõik peale installitava. Midagi ei kirjutatud
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = ühendatud on rohkem kui üks Rockboxi mängija: ühenda lahti kõik peale installitava, kaardi samm jätkub
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kaart asukohas {0} on seadistatud mängijale {1}: see on teise mängija oma, seega jäetakse puutumata
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Ühendatud on {0} Rockboxi mängijat ja pole teada, milline kaart on selle oma: ühenda teised lahti, siis SÜNKROONI KAART
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox ei näidanud oma USB-ketast kordagi. Kui USB Mode on seatud ainult laadima, sea selle väärtuseks Mass Storage (Settings > Üldseaded > Süsteem > USB) või ühenda mängija lahti, hoia mõnda klahvi all ja ühenda uuesti
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = mängija ei tulnud tagasi töötava Rockboxiga. Ühenda see lahti, hoia selle toitenuppu (YP4-l juhtnupu keskmine) all 10 sekundit või kauem, ühenda tagasi, siis klõpsa SÜNKROONI KAART. Kui Rockbox töötab, sea selle USB Mode väärtuseks Mass Storage (Settings > Üldseaded > Süsteem > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= ainus ilmunud kaart on seadistatud mängijale {0}, mitte sellele mängijale: sellele ei kirjutatud midagi. Kui see on tõesti selle mängija kaart, kustuta selle kaust .rockbox (muusika jääb alles), siis klõpsa SÜNKROONI KAART
 the card is in use by another program
 = kaarti kasutab teine programm
 cancelled

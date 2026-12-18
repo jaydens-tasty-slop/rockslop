@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {1} 플레이어 {0}대가 연결되어 있고 USB로는 구분할 수 없음: 설치할 것만 남기고 모두 분리하세요. 아무것도 기록되지 않았습니다
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = Rockbox가 실행 중인 플레이어가 둘 이상 연결됨: 설치할 것만 남기고 모두 분리하세요, 카드 단계는 계속됩니다
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0}의 카드는 {1}용으로 설정됨: 다른 플레이어의 카드라 건드리지 않음
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Rockbox가 실행 중인 플레이어 {0}대가 연결되어 있고 어느 카드가 이 플레이어 것인지 알 수 없음: 나머지를 분리한 다음 카드 동기화
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox가 USB 디스크를 한 번도 보여 주지 않았어요. USB 모드가 충전만으로 설정되어 있다면 대용량 저장 장치로 설정하거나(설정 > 일반 설정 > 시스템 > USB), 플레이어를 분리하고 아무 키나 누른 채 다시 연결하세요
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = 플레이어가 Rockbox 실행 상태로 돌아오지 않았어요. 분리하고 전원 키(YP4에서는 방향 패드 가운데)를 10초 이상 누른 다음, 다시 연결하고 '카드 동기화'를 누르세요. Rockbox가 실행 중이라면 USB 모드를 대용량 저장 장치로 설정하세요(설정 > 일반 설정 > 시스템 > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= 보이는 카드는 이 플레이어가 아닌 {0}용으로 설정된 카드 하나예요: 아무것도 쓰지 않았어요. 정말 이 플레이어의 카드라면 그 카드의 .rockbox 폴더를 지운 다음(음악은 남아요) '카드 동기화'를 누르세요
 the card is in use by another program
 = 카드를 다른 프로그램이 사용 중
 cancelled

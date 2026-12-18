@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Прикључено је {0} плејера {1} и USB их не разликује: ископчај све осим оног за инсталацију. Ништа није уписано
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = прикључено је више од једног плејера са Rockbox-ом: ископчај све осим оног који се инсталира, корак са картицом се наставља
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= картица на {0} подешена је за {1}: припада другом плејеру, па остаје нетакнута
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Прикључено је {0} плејера са Rockbox-ом и ништа не показује која је картица овог: ископчај остале, па СИНХРОНИЗУЈ КАРТИЦУ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox никад није показао свој USB диск. Ако је USB режим подешен на само пуњење, подеси га на Масовно Складиште (Подешавања > Општа подешавања > Систем > USB) или искључи плејер, држи било који тастер и поново га повежи
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = плејер се није вратио са покренутим Rockbox-ом. Ископчај га, држи његов тастер за напајање (на YP4 средина крстастог тастера) 10 секунди или дуже, поново га прикључи, па СИНХРОНИЗУЈ КАРТИЦУ. Ако Rockbox ради, подеси USB режим на Масовно Складиште (Подешавања > Општа подешавања > Систем > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= једина картица која се појавила подешена је за {0}, не за овај плејер: ништа није уписано на њу. Ако је то заиста картица овог плејера, обриши њену фасциклу .rockbox (музика остаје), па СИНХРОНИЗУЈ КАРТИЦУ
 the card is in use by another program
 = картицу користи други програм
 cancelled

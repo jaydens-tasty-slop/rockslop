@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1} çalar takılı ve USB üzerinde hiçbiri ayırt edilemiyor: kurulacak olan dışındakilerin hepsini çek. Hiçbir şey yazılmadı
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = Rockbox çalıştıran birden fazla çalar takılı: kurulan dışındakilerin hepsini çek, kart adımı sürer
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0} konumundaki kart {1} için kurulmuş: başka bir çalarındır, bu yüzden dokunulmuyor
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Rockbox çalıştıran {0} çalar takılı ve hangi kartın bununki olduğu anlaşılmıyor: diğerlerini çek, sonra KARTI EŞİTLE
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox USB diskini hiç göstermedi. USB Modu yalnızca şarj olarak ayarlıysa Yığın Bellek yap (Ayarlar > Genel Ayarlar > Sistem > USB) ya da çaları çıkar, herhangi bir tuşa basılı tutup yeniden tak
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = çalar Rockbox çalışır hâlde geri gelmedi. Kablosunu çıkar, güç tuşunu (YP4'te yön tuşunun ortası) 10 saniye veya daha uzun basılı tut, yeniden tak, sonra KARTI EŞİTLE. Rockbox çalışıyorsa USB Modu ayarını Yığın Bellek yap (Ayarlar > Genel Ayarlar > Sistem > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= görünen tek kart bu çalar için değil, {0} için kurulmuş: üzerine hiçbir şey yazılmadı. Gerçekten bu çaların kartıysa, üzerindeki .rockbox klasörünü sil (müzik kalır), sonra KARTI EŞİTLE
 the card is in use by another program
 = kart başka bir program tarafından kullanılıyor
 cancelled

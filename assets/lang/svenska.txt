@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1}-spelare är anslutna och inget skiljer dem åt över USB: koppla ur alla utom den som ska installeras. Inget skrevs
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = fler än en spelare med Rockbox är ansluten: koppla ur alla utom den som installeras, och kortsteget fortsätter
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= kortet på {0} är inställt för {1}: det tillhör en annan spelare, så det lämnas orört
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} spelare med Rockbox är anslutna och inget visar vilket kort som hör till den här: koppla ur de andra, och SYNKRONISERA KORTET
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox visade aldrig sin USB-disk. Om USB-läge är inställt på endast laddning, sätt det till Masslagring (Inställningar > Generella > System > USB), eller koppla ur spelaren, håll valfri knapp och anslut den igen
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = spelaren kom inte tillbaka med Rockbox igång. Koppla ur den, håll in dess strömknapp (på YP4 mitten av styrkorset) i 10 sekunder eller mer, anslut den igen och klicka sedan på SYNKRONISERA KORTET. Om Rockbox körs, sätt dess USB-läge till Masslagring (Inställningar > Generella > System > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= det enda kort som dök upp är inställt för {0}, inte för den här spelaren: inget skrevs till det. Om det verkligen är den här spelarens kort, radera dess .rockbox-mapp (musiken blir kvar) och klicka sedan på SYNKRONISERA KORTET
 the card is in use by another program
 = kortet används av ett annat program
 cancelled

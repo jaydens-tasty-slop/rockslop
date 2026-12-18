@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} leitores {1} estão ligados e nada os distingue por USB: desligue todos menos o que vai ser instalado. Nada foi escrito
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = mais de um leitor com Rockbox está ligado: desligue todos menos o que está a ser instalado, e o passo do cartão continua
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= o cartão em {0} está configurado para o {1}: é de outro leitor, por isso fica intacto
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} leitores com Rockbox estão ligados e nada indica qual cartão é deste: desligue os outros e depois SINCRONIZAR CARTÃO
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = O Rockbox nunca mostrou o seu disco USB. Se estiver só a carregar, defina o Modo USB como Armazenamento em Massa (Opções > Opções Gerais > Sistema > USB) ou desligue o cabo do leitor, mantenha premida qualquer tecla e volte a ligá-lo
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = o leitor não voltou com o Rockbox em execução. Retire-lhe o cabo, mantenha premida a sua tecla de energia (no YP4, o centro do direcional) 10 segundos ou mais, volte a ligar o cabo e depois SINCRONIZAR CARTÃO. Se o Rockbox estiver em execução, defina o Modo USB como Armazenamento em Massa (Opções > Opções Gerais > Sistema > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= o único cartão que apareceu está configurado para o {0}, não para este leitor: nada foi escrito nele. Se for mesmo o cartão deste leitor, apague a sua pasta .rockbox (a música fica) e depois SINCRONIZAR CARTÃO
 the card is in use by another program
 = o cartão está em uso por outro programa
 cancelled

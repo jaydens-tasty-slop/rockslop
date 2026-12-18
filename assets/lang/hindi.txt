@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} {1} प्लेयर प्लग इन हैं और USB पर उन्हें अलग पहचानने का कोई तरीका नहीं: जिसे इंस्टॉल करना है उसके सिवा सब अनप्लग करें। कुछ नहीं लिखा गया
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = Rockbox चलाने वाले एक से अधिक प्लेयर प्लग इन हैं: जिसे इंस्टॉल करना है उसके सिवा सब अनप्लग करें, कार्ड चरण जारी है
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= {0} पर कार्ड {1} के लिए सेट है: यह किसी दूसरे प्लेयर का है, इसलिए इसे छुआ नहीं गया
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Rockbox चलाने वाले {0} प्लेयर प्लग इन हैं और पता नहीं चलता कि कौन-सा कार्ड इसका है: बाकी अनप्लग करें, फिर कार्ड सिंक करें
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox ने कभी अपनी USB डिस्क नहीं दिखाई। अगर USB Mode सिर्फ़ चार्ज पर सेट है, तो उसे Mass Storage पर सेट करें (सेटिनगस > जनरल सेटिनगस > सिसटम > USB), या प्लेयर अनप्लग करें, कोई भी बटन दबाए रखें और फिर से लगाएँ
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = प्लेयर Rockbox चलाते हुए वापस नहीं आया। उसे अनप्लग करें, उसका पावर बटन (YP4 पर डी-पैड का बीच वाला बटन) 10 सेकंड या उससे ज़्यादा दबाए रखें, फिर से लगाएँ, फिर कार्ड सिंक करें। अगर Rockbox चल रहा है, तो उसके USB Mode को Mass Storage पर सेट करें (सेटिनगस > जनरल सेटिनगस > सिसटम > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= जो अकेला कार्ड दिखा वह {0} के लिए सेट है, इस प्लेयर के लिए नहीं: उस पर कुछ नहीं लिखा गया। अगर यह सच में इसी प्लेयर का कार्ड है, तो उसका .rockbox फ़ोल्डर मिटाएँ (संगीत बना रहता है), फिर कार्ड सिंक करें
 the card is in use by another program
 = कार्ड दूसरे प्रोग्राम में इस्तेमाल हो रहा है
 cancelled

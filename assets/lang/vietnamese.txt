@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Đang cắm {0} máy {1} và USB không phân biệt được: hãy rút hết trừ máy cần cài. Chưa ghi gì cả
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = đang cắm nhiều hơn một máy chạy Rockbox: hãy rút hết trừ máy đang cài, bước thẻ vẫn tiếp tục
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= thẻ ở {0} được thiết lập cho {1}: đó là thẻ của máy khác, nên được để nguyên
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Đang cắm {0} máy chạy Rockbox và không biết thẻ nào là của máy này: hãy rút các máy khác, rồi ĐỒNG BỘ THẺ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox chưa từng hiện ổ USB. Nếu Chế độ USB đang đặt chỉ sạc, hãy đặt thành Ổ lưu trữ (Cài đặt > Cài đặt Chung > Hệ thống > USB), hoặc rút máy ra, giữ một phím bất kỳ rồi cắm lại
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = máy không quay lại với Rockbox đang chạy. Rút cáp, giữ phím nguồn (trên YP4 là phím giữa của phím điều hướng) của máy từ 10 giây trở lên, cắm lại, rồi bấm ĐỒNG BỘ THẺ. Nếu Rockbox đang chạy, hãy đặt Chế độ USB thành Ổ lưu trữ (Cài đặt > Cài đặt Chung > Hệ thống > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= thẻ duy nhất xuất hiện được thiết lập cho {0}, không phải cho máy này: chưa ghi gì lên thẻ. Nếu đúng là thẻ của máy này, hãy xóa thư mục .rockbox trên thẻ (nhạc vẫn còn), rồi bấm ĐỒNG BỘ THẺ
 the card is in use by another program
 = thẻ đang được chương trình khác dùng
 cancelled

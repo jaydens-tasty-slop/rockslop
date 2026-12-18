@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = {0} db {1} lejátszó csatlakozik, és USB-n semmi sem különbözteti meg őket: húzd ki mindet, kivéve a telepítendőt. Semmi sem íródott
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = egynél több Rockboxot futtató lejátszó csatlakozik: húzd ki mindet, kivéve a telepítendőt, a kártyalépés folytatódik
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= a(z) {0} helyen lévő kártya a(z) {1} lejátszóhoz van beállítva: másik lejátszóé, ezért érintetlen marad
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = {0} Rockboxot futtató lejátszó csatlakozik, és semmi sem mutatja, melyik kártya ennek a lejátszóé: húzd ki a többit, majd KÁRTYA SZINKRONIZÁLÁSA
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = A Rockbox egyszer sem mutatta meg az USB lemezét. Ha az USB mód csak töltésre van állítva, állítsd erre: Cserélhető lemez mód (Beállítások > Általános beállítások > Rendszer > USB), vagy húzd ki a lejátszót, tarts lenyomva egy gombot, és csatlakoztasd újra
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = a lejátszó nem jelentkezett újra futó Rockboxszal. Húzd ki, tartsd nyomva a bekapcsológombját (a YP4-en az irányítógomb közepe) legalább 10 másodpercig, csatlakoztasd újra, majd KÁRTYA SZINKRONIZÁLÁSA. Ha a Rockbox fut, állítsd az USB módját erre: Cserélhető lemez mód (Beállítások > Általános beállítások > Rendszer > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= az egyetlen megjelent kártya a(z) {0} lejátszóhoz van beállítva, nem ehhez: semmi nem került rá. Ha tényleg ennek a lejátszónak a kártyája, töröld róla a .rockbox mappát (a zene megmarad), majd KÁRTYA SZINKRONIZÁLÁSA
 the card is in use by another program
 = a kártyát másik program használja
 cancelled

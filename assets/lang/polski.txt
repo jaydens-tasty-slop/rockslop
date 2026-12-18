@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Podłączono {0} odtwarzaczy {1} i po USB nic ich nie odróżnia: odłącz wszystkie poza tym do instalacji. Nic nie zapisano
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = podłączono więcej niż jeden odtwarzacz z Rockboksem: odłącz wszystkie poza instalowanym, krok z kartą trwa dalej
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= karta w {0} jest przygotowana dla {1}: należy do innego odtwarzacza, więc zostaje nietknięta
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Podłączono {0} odtwarzaczy z Rockboksem i nic nie wskazuje, która karta należy do tego: odłącz pozostałe, potem SYNCHRONIZUJ KARTĘ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox nigdy nie pokazał swojego dysku USB. Jeśli Tryb USB to tylko ładowanie, ustaw go na Pamięć masowa (Ustawienia > Ustawienia ogólne > System > USB) albo odłącz odtwarzacz, przytrzymaj dowolny klawisz i podłącz go ponownie
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = odtwarzacz nie wrócił z działającym Rockboksem. Odłącz go, przytrzymaj jego przycisk zasilania (w YP4 środek krzyżaka) przez 10 sekund lub dłużej, podłącz go ponownie, potem SYNCHRONIZUJ KARTĘ. Jeśli Rockbox działa, ustaw jego Tryb USB na Pamięć masowa (Ustawienia > Ustawienia ogólne > System > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= jedyna karta, która się pojawiła, jest przygotowana dla {0}, nie dla tego odtwarzacza: nic na niej nie zapisano. Jeśli to naprawdę karta tego odtwarzacza, usuń z niej folder .rockbox (muzyka zostaje), potem SYNCHRONIZUJ KARTĘ
 the card is in use by another program
 = kartę używa inny program
 cancelled

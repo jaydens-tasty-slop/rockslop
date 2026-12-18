@@ -487,6 +487,8 @@ battery too low to flash safely ({0})
 = Подключено {0} плееров {1}, и по USB их не различить: отключи все, кроме устанавливаемого. Ничего не записано
 more than one player running Rockbox is plugged in: unplug all but the one being installed, and the card step goes on
 = подключено больше одного плеера с Rockbox: отключи все, кроме устанавливаемого, шаг с картой продолжается
+the card at {0} is set up for the {1}: another player's, so it is left alone
+= карта в {0} настроена для {1}: она принадлежит другому плееру, поэтому её не трогаем
 {0} players running Rockbox are plugged in, and nothing tells which card is this one's: unplug the others, then SYNC THE CARD
 = Подключено {0} плееров с Rockbox, и непонятно, какая карта принадлежит этому: отключи остальные, затем СИНХРОНИЗИРОВАТЬ КАРТУ
 the player's power chip didn't take the start-up setting (PMU{0} reads 0x{1}, not 0x{2}): switch it off and on to start it
@@ -521,6 +523,8 @@ Rockbox never showed its USB disk. If its USB Mode is Charge Only, set it to Mas
 = Rockbox так и не показал свой USB-диск. Если стоит режим только зарядки, выбери в Режим USB пункт Устройство хранения информации (Настройки > Главные настройки > Система > USB) или отключи плеер, зажми любую кнопку и подключи снова
 the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)
 = плеер не вернулся с запущенным Rockbox. Отключи его, подержи его кнопку питания (у YP4 это центр крестовины) 10 секунд или дольше, подключи снова, затем нажми СИНХРОНИЗИРОВАТЬ КАРТУ. Если Rockbox запущен, выбери в Режим USB пункт Устройство хранения информации (Настройки > Главные настройки > Система > USB)
+the only card that turned up is set up for the {0}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD
+= единственная появившаяся карта настроена для {0}, а не для этого плеера: на неё ничего не записано. Если это и правда карта этого плеера, удали на ней папку .rockbox (музыка останется), затем нажми СИНХРОНИЗИРОВАТЬ КАРТУ
 the card is in use by another program
 = карта занята другой программой
 cancelled
