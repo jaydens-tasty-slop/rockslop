@@ -152,7 +152,10 @@ impl Class {
             Class::Known { family: Family::Lark, rom: false } => "Actions stock firmware (probably a Lark, the TS17's chip)".into(),
             Class::Known { family, rom } => format!("{} {}", family.chip(), mode(rom)),
             Class::Actions => match p.chip {
-                Some(c) => format!("an Actions chip (0x{c:04x}), not a Lark"),
+                Some(c) => match OLDER_ACTIONS.iter().find(|a| a.0 == c) {
+                    Some((_, name)) => format!("Actions {name} (0x{c:04x}), not a Lark: no Rockbox port"),
+                    None => format!("an Actions chip (0x{c:04x}), not a Lark"),
+                },
                 None => "an Actions chip".into(),
             },
             Class::Rockbox(b) => format!("running Rockbox ({})", b.name()),
@@ -160,6 +163,11 @@ impl Class {
         }
     }
 }
+
+/// Older Actions MP3-player chips (not Zephyr, not a Lark) by the id their
+/// download mode answers with, which no Rockbox port runs on (Ts17, from
+/// actions_flash's chip table; rockbox issue 34's player is an ATJ2157).
+const OLDER_ACTIONS: &[(u16, &str)] = &[(0x3051, "ATJ2157"), (0x10d6, "ATJ2127")];
 
 /// The devices on the bus now that weren't in `base`.
 fn new<'a>(base: &[Plugged], now: &'a [Plugged]) -> Vec<&'a Plugged> {
@@ -458,6 +466,11 @@ mod tests {
         adfu.chip = Some(0x2351);
         assert_eq!(Class::of(&adfu), k(Family::Lark, true));
         assert_eq!(Class::of(&adfu).readable(), Some(Kind::Ts17));
+        adfu.chip = Some(0x3051);
+        assert_eq!(Class::of(&adfu), Class::Actions);
+        assert_eq!(Class::Actions.label(&adfu), "Actions ATJ2157 (0x3051), not a Lark: no Rockbox port");
+        adfu.chip = Some(0x1234);
+        assert_eq!(Class::Actions.label(&adfu), "an Actions chip (0x1234), not a Lark");
         assert_eq!(Class::of(&dev(0x1209, 0x0003, None)), Class::Rockbox(Board::Ts28));
         assert_eq!(Class::of(&dev(0x1209, 0x0004, None)), Class::Rockbox(Board::Yp4));
         assert_eq!(Class::of(&dev(0x1209, 0x0005, None)), Class::Rockbox(Board::M7));
