@@ -27,6 +27,11 @@ nothing is pushed without the owner's go. Batch changes into releases.
      matching, reboot, card sync and read-back, exit 0.
    - **TS17**: `rockslop-cli flash ts17` on a TS17. Expected: the same path.
      The backup's unit id matches that unit's earlier backups.
+   - **Models waiting for a release** (`Board::waits`): `rockslop-cli quiz`,
+     answered to one of them, says "Sorry: there's no Rockbox for ..." while
+     the newest release that isn't a pre-release doesn't list it, and
+     "Rockbox runs on ..." once it does. Run it with `XDG_CACHE_HOME` set
+     to an empty directory too, so the package's start comes from GitHub.
    - Keep the output and the `rockslop.log` lines. A step that couldn't
      run (no unit, no slot) is named in the notes as untested.
 
