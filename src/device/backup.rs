@@ -466,11 +466,11 @@ pub fn import(kind: Kind, path: &Path) -> Result<Backup, String> {
 /// RETURN TO STOCK's next place to look after this computer.
 pub fn from_card(kind: Kind) -> Result<Option<Backup>, String> {
     // several players' cards: which is this one's, nothing tells
-    if matches!(sdcard::look(), Look::Absent | Look::NoMedia | Look::Several(_)) {
+    if matches!(sdcard::look(Some(kind)), Look::Absent | Look::NoMedia | Look::Several(_)) {
         return Ok(None);
     }
     // unplugged meanwhile, or not mountable: nothing found
-    let card = match sdcard::wait_card(Duration::from_secs(15), |look, _| if matches!(look, Look::Absent) { sdcard::Tick::Cancel } else { sdcard::Tick::Go }) {
+    let card = match sdcard::wait_card(Some(kind), Duration::from_secs(15), |look, _| if matches!(look, Look::Absent) { sdcard::Tick::Cancel } else { sdcard::Tick::Go }) {
         Ok(c) => c,
         Err(e) => {
             crate::log::line("CARD", &format!("no search for a stock backup: {e}"));

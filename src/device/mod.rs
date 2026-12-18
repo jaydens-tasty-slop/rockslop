@@ -38,6 +38,9 @@ macro_rules! err {
     };
 }
 
+/// The USB vendor id of the families' Rockbox builds (pid.codes).
+pub const ROCKBOX_VID: u16 = 0x1209;
+
 /// The supported players, by family (one boot ROM protocol, one flash
 /// layout), each named after its first board.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Hash)]
@@ -63,6 +66,15 @@ impl Kind {
             Kind::Yp3 => "yp3",
             Kind::Ts17 => "ts17",
             Kind::Yp4 => "yp4",
+        }
+    }
+    /// The USB ids its Rockbox shows (ROCKBOX_VID, one per model where
+    /// the builds differ), its USB disk's among them.
+    pub fn rockbox_pids(self) -> &'static [u16] {
+        match self {
+            Kind::Yp3 => &[yp3::PID_ROCKBOX],
+            Kind::Ts17 => &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28],
+            Kind::Yp4 => &[sl6806::PID_ROCKBOX_YP4, sl6806::PID_ROCKBOX_M7],
         }
     }
     pub fn geometry(self) -> Geometry {

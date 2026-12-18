@@ -1032,7 +1032,7 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
             Some(b) => b.path,
             None => {
                 // a flash leaves a copy on the player's card
-                if !o.demo && !matches!(sdcard::look(), Look::Absent) {
+                if !o.demo && !matches!(sdcard::look(Some(kind)), Look::Absent) {
                     println!("no stock backup in {}: looking on Rockbox's card", backup::dir().display());
                 }
                 match if o.demo { None } else { backup::from_card(kind)? } {
@@ -1085,7 +1085,7 @@ fn backups(kind: Option<Kind>) {
 }
 
 fn card() {
-    match sdcard::look() {
+    match sdcard::look(None) {
         Look::Absent => println!("no Rockbox USB disk on this computer"),
         Look::NoMedia => println!("Rockbox's USB disk is there, but holds no microSD card"),
         Look::Unmounted(v) => println!("{v}: not mounted"),

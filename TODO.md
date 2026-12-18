@@ -74,18 +74,23 @@ just say "this is a YP3-S: install") or build a new one remotely.
 ## Bug: the card sync can take another player's card (Ts17, 2026-12-18)
 `rockslop-cli flash PACKAGE --yes` (f3ecad7, on the bench laptop) flashed
 a TS17 while an M7 running Rockbox sat in USB storage. Waiting for "Rockbox's
-USB disk", it took the M7's (the only Rockbox disk there yet:
-`sdcard::look` takes a lone one, and refuses only two at once), removed 7
+USB disk", it took the M7's (the only Rockbox disk there yet), removed 7
 "stale" plugins and codecs from it and wrote 1269 TS17 files onto it.
-The two-players guard is per family, so a YP4-family player didn't count.
-- Wait for the disk of the player just flashed: its USB parent must be
-  the flashed family's Rockbox id (1209:0001 YP3 family, 0002 TS17, 0004
-  YP4, 0005 M7; bench's reading of the log) and, when known, the same USB
-  port path, not any Rockbox disk.
-- Before deleting or writing anything, refuse a card whose
-  `.rockbox/rockbox-info.txt` names another target than the package's.
-- A Rockbox disk already on the bus when the flash starts is never the
-  flashed player's.
+Fixed (local, ships with the next release; its two new strings need
+translating then):
+- Linux: a Rockbox disk counts only on the flashed family's Rockbox USB id
+  (`Kind::rockbox_pids`, read up sysfs).
+- Everywhere: the family's Rockbox disk on the computer just before the
+  flash restarts the player is another player's (as the YP4's by-hand
+  restart already had it); two at once is E505's "unplug the others".
+- Everywhere: a card whose `.rockbox` (rockslop.txt `target=`,
+  rockbox-info.txt `Target:`) names another family's model is left alone
+  (E507 if no other turns up).
+Left: macOS and Windows don't read a disk's USB id yet, so there another
+family's lone disk turning up after the restart is caught only by its
+card's marker; two YP3s, one in USB storage, still need the user to
+unplug one (no port match yet). A real run with two families' players in
+USB storage at once, when there's a rig slot.
 
 ## YP3 family: the model goes in flash (user, 2026-12-18)
 Why: rockslop issue 17. A YP3-A on a stock build that some YP3s carry too

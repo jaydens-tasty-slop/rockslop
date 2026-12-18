@@ -4,6 +4,7 @@
 //! volume, mount it if the desktop has not, read files back past the
 //! host's cache, and eject it.
 
+use super::Kind;
 use crate::err;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -85,8 +86,21 @@ pub enum Tick {
     Cancel,
 }
 
-/// Wait for the card to be mounted (by the desktop, or by us).
-pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) -> Result<Card, String> {
+/// Whether a Rockbox disk on USB device `usb` (vendor, product; None where
+/// the system doesn't say) may be a `kind` player's (None: any player's):
+/// one on another family's Rockbox, or another maker's, never is. (Read
+/// on Linux; on macOS and Windows any player's counts.)
+#[cfg(target_os = "linux")]
+fn family(usb: Option<(u16, u16)>, kind: Option<Kind>) -> bool {
+    match (usb, kind) {
+        (Some((v, p)), Some(k)) => v == super::ROCKBOX_VID && k.rockbox_pids().contains(&p),
+        _ => true,
+    }
+}
+
+/// Wait for a `kind` player's card (any player's: None) to be mounted (by
+/// the desktop, or by us).
+pub fn wait_card(kind: Option<Kind>, timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) -> Result<Card, String> {
     let t0 = Instant::now();
     // the unmounted volume: which, since when, failed mounts, next attempt
     let mut vol: Option<(String, Instant)> = None;
@@ -94,7 +108,7 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) ->
     let mut next = Instant::now();
     let mut said = String::new();
     loop {
-        let look = imp::look();
+        let look = imp::look(kind);
         let el = t0.elapsed().as_secs_f32();
         let now = match &look {
             Look::Absent => "no Rockbox disk".to_string(),
@@ -155,9 +169,10 @@ pub fn wait_card(timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) ->
     }
 }
 
-/// What is there right now (no mounting, no device traffic).
-pub fn look() -> Look {
-    imp::look()
+/// What is there right now (no mounting, no device traffic): a `kind`
+/// player's Rockbox disk (None: any player's).
+pub fn look(kind: Option<Kind>) -> Look {
+    imp::look(kind)
 }
 
 /// A card in a card reader: a removable volume that isn't Rockbox's USB
@@ -184,7 +199,7 @@ pub struct Offer {
 
 /// Cards in card readers: those mounted, and volumes not mounted (yet).
 pub fn readers() -> (Vec<Reader>, Vec<String>) {
-    let rockbox = match imp::look() {
+    let rockbox = match imp::look(None) {
         Look::Ready(c) => Some(c.disk),
         _ => None,
     };
@@ -319,8 +334,9 @@ mod imp {
         }
     }
 
-    fn rockbox_disks() -> Vec<String> {
-        let Ok(rd) = std::fs::read_dir("/sys/block") else { return Vec::new() };
+    /// The Rockbox disks in `block` (/sys/block) a `kind` player's may be.
+    fn rockbox_disks(block: &Path, kind: Option<Kind>) -> Vec<String> {
+        let Ok(rd) = std::fs::read_dir(block) else { return Vec::new() };
         let mut out = Vec::new();
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().to_string();
@@ -328,10 +344,26 @@ mod imp {
             if read(dev.join("vendor")) != "Rockbox" || !read(dev.join("model")).starts_with("Internal Storage") {
                 continue;
             }
+            if !family(usb_id(&dev), kind) {
+                continue;
+            }
             out.push(name);
         }
         out.sort();
         out
+    }
+
+    /// The USB device a disk's SCSI device (`/sys/block/X/device`) is on:
+    /// the first directory up its real path with USB ids.
+    fn usb_id(dev: &Path) -> Option<(u16, u16)> {
+        let mut p = std::fs::canonicalize(dev).ok()?;
+        while p.pop() {
+            let (v, d) = (read(p.join("idVendor")), read(p.join("idProduct")));
+            if !v.is_empty() {
+                return Some((u16::from_str_radix(&v, 16).ok()?, u16::from_str_radix(&d, 16).ok()?));
+            }
+        }
+        None
     }
 
     /// (device, mount point, filesystem)
@@ -349,26 +381,31 @@ mod imp {
             .collect()
     }
 
-    pub fn look() -> Look {
-        let disks = rockbox_disks();
+    pub fn look(kind: Option<Kind>) -> Look {
+        look_in(Path::new("/sys/block"), &mounts(), kind)
+    }
+
+    fn look_in(block: &Path, mounts: &[(String, PathBuf, String)], kind: Option<Kind>) -> Look {
+        let disks = rockbox_disks(block, kind);
         if disks.len() > 1 {
             return Look::Several(disks.len());
         }
         let Some(disk) = disks.first() else { return Look::Absent };
-        if read(format!("/sys/block/{disk}/size")).parse::<u64>().unwrap_or(0) == 0 {
+        let at = block.join(disk);
+        if read(at.join("size")).parse::<u64>().unwrap_or(0) == 0 {
             return Look::NoMedia;
         }
-        let mut parts: Vec<String> = std::fs::read_dir(format!("/sys/block/{disk}"))
+        let mut parts: Vec<String> = std::fs::read_dir(&at)
             .map(|rd| {
                 rd.flatten()
                     .map(|e| e.file_name().to_string_lossy().to_string())
-                    .filter(|n| n.starts_with(disk.as_str()) && Path::new(&format!("/sys/block/{disk}/{n}/partition")).exists())
+                    .filter(|n| n.starts_with(disk.as_str()) && at.join(n).join("partition").exists())
                     .collect()
             })
             .unwrap_or_default();
         parts.sort();
         let vol = format!("/dev/{}", parts.first().unwrap_or(disk));
-        match mounts().into_iter().find(|(src, _, _)| *src == vol) {
+        match mounts.iter().cloned().find(|(src, _, _)| *src == vol) {
             Some((_, mp, fs)) => Look::Ready(Card { mount: mp, volume: vol, disk: format!("/dev/{disk}"), fs }),
             None => Look::Unmounted(vol),
         }
@@ -445,6 +482,72 @@ mod imp {
         let _ = udisks(&["power-off", "--no-user-interaction", "-b", &card.disk]);
         Ok(())
     }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        /// A sysfs with a Rockbox disk `disk` (holding a card, one
+        /// partition) on USB device `usb` (vendor, product; None: no USB
+        /// ids up its path).
+        fn plug(sys: &Path, disk: &str, usb: Option<(u16, u16)>, host: u32) {
+            let port = sys.join(format!("devices/usb5/5-{host}"));
+            let scsi = port.join(format!("5-{host}:1.0/host{host}/target{host}:0:0/{host}:0:0:0"));
+            std::fs::create_dir_all(&scsi).unwrap();
+            if let Some((v, p)) = usb {
+                std::fs::write(port.join("idVendor"), format!("{v:04x}\n")).unwrap();
+                std::fs::write(port.join("idProduct"), format!("{p:04x}\n")).unwrap();
+            }
+            std::fs::write(scsi.join("vendor"), "Rockbox \n").unwrap();
+            std::fs::write(scsi.join("model"), "Internal Storage\n").unwrap();
+            let b = sys.join("block").join(disk);
+            std::fs::create_dir_all(b.join(format!("{disk}1"))).unwrap();
+            std::fs::write(b.join(format!("{disk}1/partition")), "1\n").unwrap();
+            std::fs::write(b.join("size"), "124735488\n").unwrap();
+            std::os::unix::fs::symlink(&scsi, b.join("device")).unwrap();
+        }
+
+        fn vol(l: Look) -> String {
+            match l {
+                Look::Absent => "absent".into(),
+                Look::NoMedia => "no media".into(),
+                Look::Unmounted(v) => v,
+                Look::Ready(c) => format!("{} at {}", c.volume, c.mount.display()),
+                Look::Several(n) => format!("{n} disks"),
+            }
+        }
+
+        /// rockslop-cli flashed a TS17 while an M7 running Rockbox was in
+        /// USB storage, and took the M7's card for the TS17's: the only
+        /// Rockbox disk there, the TS17 not up yet.
+        #[test]
+        fn another_familys_disk() {
+            let sys = std::env::temp_dir().join(format!("rockslop-test-sysfs-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&sys);
+            let block = sys.join("block");
+            let m7 = (crate::device::ROCKBOX_VID, crate::device::sl6806::PID_ROCKBOX_M7);
+            let ts17 = (crate::device::ROCKBOX_VID, crate::device::ts17::PID_ROCKBOX);
+            plug(&sys, "sdb", Some(m7), 6);
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Ts17))), "absent");
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp3))), "absent");
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp4))), "/dev/sdb1");
+            assert_eq!(vol(look_in(&block, &[], None)), "/dev/sdb1");
+            // then the TS17's own
+            plug(&sys, "sdc", Some(ts17), 7);
+            let mounts = [("/dev/sdc1".to_string(), PathBuf::from("/media/u/TS17"), "vfat".to_string())];
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "/dev/sdc1 at /media/u/TS17");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp4))), "/dev/sdb1");
+            assert_eq!(vol(look_in(&block, &mounts, None)), "2 disks");
+            // another maker's Rockbox counts for none of them; a disk whose
+            // USB ids sysfs doesn't show, for each
+            plug(&sys, "sdd", Some((0x0781, 0x74d1)), 8);
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "/dev/sdc1 at /media/u/TS17");
+            plug(&sys, "sde", None, 9);
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "2 disks");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp3))), "/dev/sde1");
+            std::fs::remove_dir_all(&sys).unwrap();
+        }
+    }
 }
 
 /// Reading diskutil's text output (macOS; here so the tests run anywhere).
@@ -501,8 +604,9 @@ mod imp {
     }
 
     /// From the Rockbox disk to its volume. A mounted volume carries the
-    /// card's own name, so the disk is what says Rockbox.
-    pub fn look() -> Look {
+    /// card's own name, so the disk is what says Rockbox. (Which USB
+    /// device a disk is on isn't read here: any player's counts.)
+    pub fn look(_kind: Option<Kind>) -> Look {
         let list = run("diskutil", &["list", "external", "physical"]).unwrap_or_default();
         let ours: Vec<_> = disks(&list).into_iter().filter_map(|(d, p)| info(&d).filter(|i| rockbox(i)).map(|i| (d, p, i))).collect();
         if ours.len() > 1 {
@@ -660,7 +764,9 @@ mod imp {
         s(d.VendorIdOffset) == "Rockbox" && s(d.ProductIdOffset).starts_with("Internal Storage")
     }
 
-    pub fn look() -> Look {
+    /// (Which USB device a drive is on isn't read here: any player's
+    /// counts.)
+    pub fn look(_kind: Option<Kind>) -> Look {
         let mask = unsafe { GetLogicalDrives() };
         let n = (2..26u32).filter(|&i| mask & (1 << i) != 0 && is_rockbox((b'A' + i as u8) as char)).count();
         if n > 1 {

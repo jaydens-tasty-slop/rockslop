@@ -26,16 +26,14 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Instant;
 
-const ROCKBOX_VID: u16 = 0x1209;
-
 /// VID, download-mode PID, stock PID, and Rockbox's PIDs (VID 0x1209:
 /// one per model where the models' builds differ).
 fn ident(kind: Kind) -> (u16, u16, u16, &'static [u16]) {
     match kind {
-        Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, &[yp3::PID_ROCKBOX]),
-        Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28]),
+        Kind::Yp3 => (yp3::VID, yp3::PID_ROM, yp3::PID_STOCK, kind.rockbox_pids()),
+        Kind::Ts17 => (ts17::VID, ts17::PID_ADFU, ts17::PID_STOCK, kind.rockbox_pids()),
         // stock's USB disk has the download mode's id: the serial tells
-        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, yp3::PID_ROM, &[sl6806::PID_ROCKBOX_YP4, sl6806::PID_ROCKBOX_M7]),
+        Kind::Yp4 => (yp3::VID, yp3::PID_ROM, yp3::PID_ROM, kind.rockbox_pids()),
     }
 }
 
@@ -370,7 +368,7 @@ fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
 /// error is a plain reason.
 fn recovery_request(pid: u16, ev: &Sink) -> Result<(), String> {
     let c = usb::Control::open(ROCKBOX_VID, pid)?;
-    match sdcard::look() {
+    match sdcard::look(Some(Kind::Yp3)) {
         Look::Ready(card) => {
             sdcard::unmount(&card).map_err(|e| format!("could not unmount the player's card ({e})"))?;
             ev.dim(format!("unmounted the player's card ({})", card.mount.display()));
@@ -988,7 +986,7 @@ impl Real {
         }
         if kind == Kind::Yp4 {
             drop(d);
-            (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), true, ev)?;
+            (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), true, None, ev)?;
             out.restart = out.reset > 0 && !pkg.usb_reload();
             out.card = true;
             ev.phase(Phase::Done);
@@ -996,6 +994,13 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
+        // a Rockbox disk on this computer while the player is still in
+        // download mode is another player's
+        let other = match sdcard::look(Some(kind)) {
+            Look::Ready(c) => Some(c.volume),
+            Look::Unmounted(v) => Some(v),
+            _ => None,
+        };
         let up = self.reboot(d, kind, Some(Mode::Rockbox), ev)?;
         if !up {
             // the flash is done: with the player switched back on, the
@@ -1010,7 +1015,7 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
-        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, ev)?;
+        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, other, ev)?;
         out.restart = out.reset > 0 && !pkg.usb_reload();
         out.card = true;
         ev.phase(Phase::Done);
@@ -1030,7 +1035,7 @@ impl Real {
         // a YP4 left in download mode (the flash's card step ran out of
         // time): the user restarts it first
         let by_hand = kind == Kind::Yp4 && seen_now().iter().any(|s| s.kind == kind && s.mode == Mode::Rom);
-        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), by_hand, ev)?;
+        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), by_hand, None, ev)?;
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
         let restart = reset > 0 && !pkg.usb_reload();
@@ -1451,8 +1456,10 @@ fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
 /// `by_hand`: the player is in download mode, and only the user can
 /// restart it into Rockbox (the YP4 family: unplug it, hold its power key,
 /// plug it back in). Until it leaves download mode, a Rockbox disk on this
-/// computer is another player's, and stays not this one's.
-fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, ev: &Sink) -> Result<(usize, u64, usize), String> {
+/// computer is another player's, and stays not this one's; so is `other`,
+/// the one there before a flash restarted it, and a card set up for
+/// another family's player.
+fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, other: Option<String>, ev: &Sink) -> Result<(usize, u64, usize), String> {
     ev.phase(Phase::Sync);
     if by_hand {
         ev.warn("unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next");
@@ -1469,8 +1476,9 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, e
     let mut here = by_hand;
     let mut looked = -1.0;
     let mut up: Option<f32> = (!by_hand).then_some(0.0);
-    let mut others: std::collections::HashSet<String> = std::collections::HashSet::new();
-    let r = sdcard::wait_card(Duration::from_secs(600), |look, el| {
+    let mut others: std::collections::HashSet<String> = other.into_iter().collect();
+    let mut foreign = None;
+    let r = sdcard::wait_card(Some(kind), Duration::from_secs(600), |look, el| {
         if by_hand && el - looked >= 1.0 {
             looked = el;
             let seen = seen_now();
@@ -1484,8 +1492,22 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, e
             Look::Unmounted(v) => Some(v),
             _ => None,
         };
+        // no disk at all: those there before are gone, and the next to
+        // turn up may be this one's, whatever its name
+        if matches!(look, Look::Absent) {
+            others.clear();
+        }
         if here {
             others.extend(vol.cloned());
+        }
+        if let Look::Ready(c) = look {
+            if !others.contains(&c.volume) {
+                if let Some(b) = foreign_card(kind, &c.mount) {
+                    ev.warn(format!("the card at {} is set up for the {}: another player's, so it is left alone", c.mount.display(), b.name()));
+                    others.insert(c.volume.clone());
+                    foreign = Some(b);
+                }
+            }
         }
         let other = vol.is_some_and(|v| others.contains(v));
         // in download mode still, nothing on the disk side is this one's
@@ -1535,12 +1557,17 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, e
     }
     // never restarted (as far as USB tells: builds before 2026-12-18 had
     // the YP3's id)
-    let card = r.map_err(|e| match e.starts_with("E503") && by_hand && up.is_none() {
-        true => err!(
+    let card = r.map_err(|e| match (e.starts_with("E503"), foreign) {
+        (true, Some(b)) => err!(
+            E507,
+            "the only card that turned up is set up for the {}, not this player: nothing was written to it. If it really is this player's card, delete its .rockbox folder (the music stays), then SYNC THE CARD",
+            b.name()
+        ),
+        (true, None) if by_hand && up.is_none() => err!(
             E506,
             "the player didn't come back running Rockbox. Unplug it, hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, plug it back in, then SYNC THE CARD. If Rockbox is running, set its USB Mode to Mass Storage (Settings > General Settings > System > USB)"
         ),
-        false => e,
+        _ => e,
     })?;
     if asked {
         ev.send(Event::NeedCard(false));
@@ -1757,6 +1784,16 @@ fn find_reader(ev: &Sink) -> Result<sdcard::Offer, String> {
 /// The card's note of the package it was last set up from (Rockbox
 /// ignores it): which of a touch player's builds it has.
 const RECORD: &str = ".rockbox/rockslop.txt";
+
+/// The other family's player a card is set up for, as its `.rockbox` says
+/// (rockslop's note, or Rockbox's rockbox-info.txt). None: this family's,
+/// or nothing rockslop knows.
+fn foreign_card(kind: Kind, mount: &Path) -> Option<board::Board> {
+    let read = |p: &str| std::fs::read_to_string(mount.join(p)).unwrap_or_default();
+    let (note, info) = (read(RECORD), read(".rockbox/rockbox-info.txt"));
+    let targets = note.lines().filter_map(|l| l.strip_prefix("target=")).chain(info.lines().filter_map(|l| l.strip_prefix("Target:")));
+    targets.filter_map(|t| board::Board::ALL.into_iter().find(|b| b.target() == t.trim())).find(|b| b.kind() != kind)
+}
 
 fn write_record<'a>(mount: &Path, meta: impl Fn(&str) -> Option<&'a str>) -> std::io::Result<()> {
     let mut s = String::from("# rockslop: the package this card was last set up from\n");
@@ -2063,6 +2100,31 @@ mod tests {
         assert!(inside_firm(Kind::Yp3, &cur, &[seg(0xe000, 0x1000)]).unwrap_err().contains("can't tell"));
         assert!(inside_firm(Kind::Ts17, &cur, &[seg(0x14000, 0x1000)]).is_err(), "only the SL6801's table is read");
         assert!(table_pin(Kind::Yp3, 0xd000) && !table_pin(Kind::Yp3, 0) && !table_pin(Kind::Ts17, 0xd000));
+    }
+
+    /// The M7's card, which a TS17 flash took for its own: its note and
+    /// rockbox-info.txt say whose it is.
+    #[test]
+    fn another_familys_card() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-foreign-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join(".rockbox")).unwrap();
+        assert_eq!(foreign_card(Kind::Ts17, &dir), None, "a card with nothing on it");
+        let info = dir.join(".rockbox/rockbox-info.txt");
+        std::fs::write(&info, "Target: m7\nTarget id: 112\nVersion: 1df135c\n").unwrap();
+        assert_eq!(foreign_card(Kind::Ts17, &dir), Some(board::Board::M7));
+        assert_eq!(foreign_card(Kind::Yp4, &dir), None);
+        std::fs::write(&info, "Target: ipodvideo\n").unwrap();
+        assert_eq!(foreign_card(Kind::Ts17, &dir), None, "a target rockslop doesn't know");
+        std::fs::remove_file(&info).unwrap();
+        // rockslop's own note: the YP3 family's, both its targets
+        write_record(&dir, |k| (k == "target").then_some("yp3")).unwrap();
+        assert_eq!(foreign_card(Kind::Yp3, &dir), None);
+        assert_eq!(foreign_card(Kind::Yp4, &dir), Some(board::Board::Yp3));
+        write_record(&dir, |k| (k == "target").then_some("yp3t28m")).unwrap();
+        assert_eq!(foreign_card(Kind::Yp3, &dir), None);
+        assert_eq!(foreign_card(Kind::Ts17, &dir), Some(board::Board::Yp3T28m));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
