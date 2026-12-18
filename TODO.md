@@ -71,6 +71,48 @@ just say "this is a YP3-S: install") or build a new one remotely.
   proven. Speaker and whether the slide switch cuts the battery are
   questions for the quiz, not the key test.
 
+## YP3 family: the model goes in flash (user, 2026-12-18)
+Why: rockslop issue 17. A YP3-A on a stock build that some YP3s carry too
+(FIRM 0x178418) read as a YP3 from its partition table, in rockslop and
+in Rockbox, and Rockbox ran it as one: a garbled screen. The package is
+the same for every YP3-family model, so today the model the user picks
+changes nothing on the player; Rockbox guesses at every start.
+- **The flag.** Every YP3-family install writes the model to flash,
+  after the images verify: the record planned on 2026-12-16 (sector
+  0x1FB000: magic, version, how the model was decided, stock's FIRM
+  length, the model's id, CRC32). RETURN TO STOCK clears it (the restore
+  writes the whole window back). Packages may not overlap it.
+- **Rockbox trusts the flag first.** Its own start-up detection (its
+  list of stock tables, then the key ladder and the YP3-A panel's TE
+  pulses) is the fallback when there is no valid flag. This flips the
+  12/16 plan, which put the stock list first: issue 17 shows the list
+  can be wrong. Rockbox side: yp3-a.
+- **Sure: no questions.** Firmware known for exactly one model that
+  matches the pick (or no pick: `rockslop-cli flash yp3`): write it.
+- **Unsure** (unknown firmware, a build several models share, or a pick
+  the firmware disagrees with): a short key test in download mode with
+  triage's key capture ("hold RIGHT ... now hold LEFT"), then "this looks
+  like a YP3-A". Presses, not the idle level alone: the YP3's idle moves
+  with the card. The user confirms or picks another model; that goes in
+  the flag, with "if the screen or keys look wrong, install again and
+  try another YP3 model".
+- **Skip the test.** The question always lets the user choose the model
+  directly, no keys pressed. CLI: naming the model (`flash yp3-a`) skips
+  it; `flash yp3 --yes` when unsure writes no flag and leaves it to
+  Rockbox's detection.
+- **Try another model fast.** The firmware is the same, so another model
+  rewrites only the flag sector: WRONG MODEL? PICK ANOTHER on the done
+  screen, and `rockslop-cli board-flag show | set MODEL | clear`.
+- **Gaps:** the YP3-V's keys are on ADC channel 0, which triage doesn't
+  read yet (its boot loader names it anyway); the T28M's key levels were
+  measured in Rockbox, not yet in download mode.
+- **Before a pick may override detection:** yp3-a confirms that running
+  a board as another YP3-family model can't harm it (charging, power
+  pins), not just the screen.
+- Replaces the "ITS FLASH SAYS YP3" question (branch next, 59d96c4),
+  which the user found confusing, and the 12/16 plan's key test on every
+  unknown build.
+
 ## Next (2026-12-14)
 - YP4 family: rockslop's own RAM payload (yp4's svc from auto-rockbox
   targets/yp4/payload, frozen from a pinned arb commit and pinned by
