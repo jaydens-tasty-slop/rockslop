@@ -455,7 +455,7 @@ impl Sim {
             }
             ev.ok("backup -> ~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin");
             let mut id = self.ident(kind, true);
-            if let Some(m) = model.filter(|m| kind == Kind::Yp4 && id.boards.len() > 1 && id.boards.contains(m)) {
+            if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
                 id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
             }
             ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));

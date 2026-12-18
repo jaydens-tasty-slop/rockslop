@@ -237,9 +237,10 @@ pub fn sl6806(img: &[u8]) -> Ident {
 /// not; else the settings sector's device record hints. The whole flash
 /// decides after the backup (`from_image`).
 pub fn from_probe(kind: Kind, table: &[u8], settings: &[u8]) -> Ident {
-    match backup::board_of_table(kind, table) {
-        Some(b) => Ident { kind, boards: vec![b], why: format!("the {}'s partition table", b.name()) },
-        None => from_settings(kind, settings),
+    match backup::boards_of_table(kind, table)[..] {
+        [] => from_settings(kind, settings),
+        [b] => Ident { kind, boards: vec![b], why: format!("the {}'s partition table", b.name()) },
+        ref bs => Ident { kind, boards: bs.to_vec(), why: format!("a partition table the {} share", names(bs)) },
     }
 }
 
@@ -275,6 +276,13 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             None if !stock => Ident { kind, boards: vec![b], why: format!("Rockbox on it, the {}'s boot loader and partition table", b.name()) },
             None => none(format!("the {}'s boot loader and partition table, stock firmware rockslop doesn't know", b.name())),
         },
+        // a build more than one board runs: the unit can't say which
+        Boot::Shared(bs) => match backup::known(kind, img) {
+            Some((s, v)) if bs.contains(&s) => Ident { kind, boards: bs.clone(), why: format!("stock {v}, which the {} share", names(&bs)) },
+            Some((s, v)) => none(format!("the {}'s boot loader and partition table, the {}'s firmware ({v})", names(&bs), s.name())),
+            None if !stock => Ident { kind, boards: bs.clone(), why: format!("Rockbox on it, a boot loader and partition table the {} share", names(&bs)) },
+            None => none(format!("the {}'s boot loader and partition table, stock firmware rockslop doesn't know", names(&bs))),
+        },
         Boot::Unknown => none(format!(
             "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",
             looks_like(kind, img)
@@ -288,6 +296,11 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             Ident { why: format!("{what}, {}", id.why), ..id }
         }
     }
+}
+
+/// "YP3 and YP3-A".
+fn names(bs: &[Board]) -> String {
+    bs.iter().map(|b| b.name()).collect::<Vec<_>>().join(" and ")
 }
 
 /// What the older markers say an unknown unit looks like, for its message.
@@ -384,6 +397,14 @@ mod tests {
             let id = from_probe(Kind::Yp3, &table(len), &none);
             assert_eq!(id.boards, [b], "FIRM length 0x{len:x}");
             assert_eq!(id.why, format!("the {}'s partition table", b.name()));
+        }
+        // a build the YP3 and the YP3-A both carry (rockslop issue 17):
+        // neither, whatever the record says; the pick decides
+        for s in [&none, &yp3] {
+            let id = from_probe(Kind::Yp3, &table(0x178418), s);
+            assert_eq!(id.boards, [Board::Yp3, Board::Yp3A]);
+            assert_eq!(id.why, "a partition table the YP3 and YP3-A share");
+            assert_eq!(fits(&["yp3".into(), "yp3-s".into(), "yp3-a".into(), "yp3-v".into()], &id), Ok(()));
         }
         // an unknown build: the record, or no record
         assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &yp3).boards, [Board::Yp3]);

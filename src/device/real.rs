@@ -877,9 +877,10 @@ impl Real {
         let bk = self.keep_backup(kind, &cur, ev)?;
         let win = backup::window(kind, &cur).ok_or_else(|| err!(E269, "this player's partition table isn't one rockslop knows: nothing was written"))?;
         // which board, from the whole flash: is the package for it? (a YP4
-        // and a D30 look the same there: the model the user picked decides)
+        // and a D30 look the same there, and a YP3 and a YP3-A in a build
+        // both run: the model the user picked decides)
         let mut id = identify(kind, &cur);
-        if let Some(m) = model.filter(|m| kind == Kind::Yp4 && id.boards.len() > 1 && id.boards.contains(m)) {
+        if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
@@ -1389,10 +1390,11 @@ fn identify(kind: Kind, cur: &[u8]) -> board::Ident {
         return id;
     }
     let fp = backup::fingerprint(kind, cur);
+    // (only if the stock says which: a build boards share doesn't)
     match backup::stock_of(kind, &id.boards, fp).filter(|(b, _)| b.fingerprint == fp) {
-        Some((_, img)) => match backup::known(kind, &img) {
-            Some((b, v)) => board::Ident { kind, boards: vec![b], why: format!("{}; its stock backup is {v}", id.why) },
-            None => id,
+        Some((_, img)) => match (board::of_image(kind, &img), backup::known(kind, &img)) {
+            (Some(b), Some((_, v))) if id.boards.contains(&b) => board::Ident { kind, boards: vec![b], why: format!("{}; its stock backup is {v}", id.why) },
+            _ => id,
         },
         None => id,
     }

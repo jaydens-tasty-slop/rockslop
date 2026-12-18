@@ -94,7 +94,8 @@ pub fn stock_of(kind: Kind, boards: &[Board], fingerprint: u32) -> Option<(Backu
     all.sort_by_key(|b| b.fingerprint != fingerprint);
     all.into_iter().filter(|b| b.stock).find_map(|b| {
         let img = load(&b.path, kind.geometry().size as usize).ok()?;
-        super::board::of_image(kind, &img).is_some_and(|x| boards.contains(&x)).then_some((b, img))
+        // (a build boards share is each one's stock)
+        super::board::from_image(kind, &img).boards.iter().any(|x| boards.contains(x)).then_some((b, img))
     })
 }
 
@@ -122,6 +123,9 @@ pub fn fits(kind: Kind, img: &[u8], cur: &[u8], boards: &[Board]) -> Result<(), 
     }
     match known(kind, img) {
         Some((b, _)) if boards == [b] => return Ok(()),
+        // a build boards share: with the same boot region, the unit's
+        // own stock whichever of them it is
+        Some((b, _)) if !boards.is_empty() && matches!(boot(kind, img), Boot::Shared(ref s) if s.contains(&b) && boards.iter().all(|x| s.contains(x))) => return Ok(()),
         Some((b, v)) => return Err(format!("it is the {}'s firmware ({v}), and this player is the {}", b.name(), label(boards))),
         None => {}
     }
@@ -215,10 +219,13 @@ fn has_table(kind: Kind, img: &[u8]) -> bool {
 }
 
 /// What a unit's boot region says it is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Boot {
     /// exactly one board's
     Is(Board),
+    /// a boot region more than one board's stock carries: only the unit
+    /// itself can tell them apart
+    Shared(Vec<Board>),
     /// no board's rockslop knows: another model, or a stock version (an
     /// update rewrites the table) it hasn't seen
     Unknown,
@@ -244,8 +251,11 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "ca23eb0ca75fbaa89fd8fbabe086e5a4d1ad8e6750e9f273d96eae092b9e9983")]),
     // a YP3 (device record T90026, the YP3's keys, with its own ladder
     // levels) in another stock build: FIRM length 0x178418, TONE at
-    // 0x187000 (a triage kit emailed 2026-12-17)
+    // 0x187000 (a triage kit emailed 2026-12-17). YP3-A units carry it
+    // too (rockslop issue 17: an A that read as a YP3), so it names
+    // neither: the user's pick stands
     (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "7f5e4a43c8e1d59e2a1c01dd9da47e06db30d482e467acecd8e621f5ed53bf65")]),
+    (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "7f5e4a43c8e1d59e2a1c01dd9da47e06db30d482e467acecd8e621f5ed53bf65")]),
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "8fcf7b63b576031a34b279cb81cfefd8ddf13f0423a168ef53c6296a6c35b7ad")]),
     // the black YP3-S's stock build (FIRM length 0x174270): rockslop#3,
     // #4, #11; the same board (new-targets/YP3-S.md, 2026-12-10)
@@ -287,18 +297,33 @@ pub fn boot(kind: Kind, img: &[u8]) -> Boot {
         return Boot::Unchecked;
     }
     let hit = |ranges: &[(u32, u32, &str)]| ranges.iter().all(|&(a, b, h)| img.get(a as usize..b as usize).is_some_and(|r| hex(&sha256(r)) == h));
-    BOOTS.iter().find(|(b, r)| b.kind() == kind && hit(r)).map_or(Boot::Unknown, |(b, _)| Boot::Is(*b))
+    let boards = each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && hit(r)).map(|(b, _)| *b));
+    match boards[..] {
+        [] => Boot::Unknown,
+        [b] => Boot::Is(b),
+        _ => Boot::Shared(boards),
+    }
 }
 
-/// The board whose stock build has this table header (the SL6801's sector
-/// at 0xD000): its FIRM entry gives stock's own length, which nothing
-/// rewrites, so it holds with Rockbox on the unit too. A hint for the
-/// probe: the boot loader is checked once the whole flash is read.
-pub fn board_of_table(kind: Kind, sector: &[u8]) -> Option<Board> {
-    let h = hex(&sha256(sector.get(..0x1C)?));
-    let mut hit = BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h));
-    let (b, _) = hit.next()?;
-    hit.all(|(o, _)| o == b).then_some(*b)
+/// The boards whose stock builds have this table header (the SL6801's
+/// sector at 0xD000): its FIRM entry gives stock's own length, which
+/// nothing rewrites, so it holds with Rockbox on the unit too. Usually one;
+/// more where boards share a build. A hint for the probe: the boot loader
+/// is checked once the whole flash is read.
+pub fn boards_of_table(kind: Kind, sector: &[u8]) -> Vec<Board> {
+    let Some(h) = sector.get(..0x1C).map(|t| hex(&sha256(t))) else { return Vec::new() };
+    each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h)).map(|(b, _)| *b))
+}
+
+/// The boards, in order, each once.
+fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
+    let mut out = Vec::new();
+    for b in boards {
+        if !out.contains(&b) {
+            out.push(b);
+        }
+    }
+    out
 }
 
 /// The bytes of an image's boot region that must be the player's own for
