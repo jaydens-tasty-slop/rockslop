@@ -71,6 +71,22 @@ just say "this is a YP3-S: install") or build a new one remotely.
   proven. Speaker and whether the slide switch cuts the battery are
   questions for the quiz, not the key test.
 
+## Bug: the card sync can take another player's card (Ts17, 2026-12-18)
+`rockslop-cli flash PACKAGE --yes` (f3ecad7, on the bench laptop) flashed
+a TS17 while an M7 running Rockbox sat in USB storage. Waiting for "Rockbox's
+USB disk", it took the M7's (the only Rockbox disk there yet:
+`sdcard::look` takes a lone one, and refuses only two at once), removed 7
+"stale" plugins and codecs from it and wrote 1269 TS17 files onto it.
+The two-players guard is per family, so a YP4-family player didn't count.
+- Wait for the disk of the player just flashed: its USB parent must be
+  the flashed family's Rockbox id (1209:0001 YP3 family, 0002 TS17, 0004
+  YP4, 0005 M7; bench's reading of the log) and, when known, the same USB
+  port path, not any Rockbox disk.
+- Before deleting or writing anything, refuse a card whose
+  `.rockbox/rockbox-info.txt` names another target than the package's.
+- A Rockbox disk already on the bus when the flash starts is never the
+  flashed player's.
+
 ## YP3 family: the model goes in flash (user, 2026-12-18)
 Why: rockslop issue 17. A YP3-A on a stock build that some YP3s carry too
 (FIRM 0x178418) read as a YP3 from its partition table, in rockslop and
