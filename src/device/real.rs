@@ -8,6 +8,7 @@
 
 use super::backup::{self, Backup};
 use super::board;
+use super::flag;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
 use super::sl6801_triage;
@@ -263,11 +264,19 @@ impl Backend for Real {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model } => {
+            Cmd::Flash { kind, package, any_board, model, pick } => {
                 let _l = dev_lock(kind)?;
-                let r = self.flash(kind, &package, any_board, model, ev);
+                let r = self.flash(kind, &package, any_board, model, pick, ev);
                 if r.is_err() {
                     charger_safe(kind);
+                }
+                r
+            }
+            Cmd::Flag(action) => {
+                let _l = dev_lock(Kind::Yp3)?;
+                let r = self.flag(action, ev);
+                if r.is_err() {
+                    charger_safe(Kind::Yp3);
                 }
                 r
             }
@@ -487,6 +496,7 @@ impl Real {
                 let table = y.read_sector(0xD000)?;
                 let id = board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?);
                 model_line(&id, ev);
+                ev.probe("FLAG", flag::describe(&y.read_sector(flag::SECTOR)?, &table), None);
                 let (mv, charging, stopped) = y.battery_guard()?;
                 let what = if stopped {
                     "CHARGER STOPPED"
@@ -711,6 +721,9 @@ impl Real {
             if start < lo || end > win.1 as usize || start % g.sector != 0 {
                 return Err(err!(E153, "package writes 0x{start:06x}..0x{end:06x}, outside the safe window 0x{lo:06x}..0x{:06x}", win.1));
             }
+            if kind == Kind::Yp3 && (start as usize) < flag::END as usize && end > flag::SECTOR as usize {
+                return Err(err!(E160, "package writes 0x{start:06x}..0x{end:06x}, over the sector 0x{:06x} that holds the model flag", flag::SECTOR));
+            }
             img[start as usize..start as usize + cells.len()].copy_from_slice(&cells);
             img[start as usize + cells.len()..end].fill(0xff);
         }
@@ -800,6 +813,77 @@ impl Real {
         Ok(todo.len())
     }
 
+    /// The model flag, once the images are in and checked (a flag on a
+    /// player whose firmware didn't land would mislead Rockbox): its sector
+    /// alone, through the same verified write. `flash`: the whole flash as
+    /// it is now. With nothing to say (None), what is there stays.
+    fn put_flag(&mut self, d: &mut Dev, kind: Kind, flash: &[u8], flag: Option<flag::Flag>, ev: &Sink) -> Result<(), String> {
+        let Some(f) = flag else {
+            ev.info("no model flag written: Rockbox tells the model itself");
+            return Ok(());
+        };
+        self.set_flag(d, kind, flash, Some(f), ev)?;
+        ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+        Ok(())
+    }
+
+    /// The model flag alone: read it, or rewrite its sector and restart the
+    /// player. The firmware is not touched.
+    fn flag(&mut self, action: FlagAction, ev: &Sink) -> Result<(), String> {
+        let kind = Kind::Yp3;
+        ev.phase(Phase::Connect);
+        let mut d = self.connect(kind, false, ev)?;
+        self.guarded.insert(kind, Instant::now());
+        self.probe(&mut d, ev)?;
+        let Dev::Yp3(y) = &mut d else { unreachable!("the YP3 family") };
+        let table = y.read_sector(yp3::TABLE)?;
+        let sector = y.read_sector(flag::SECTOR)?;
+        let flag = match action {
+            FlagAction::Show => {
+                ev.send(Event::Ready);
+                return Ok(());
+            }
+            FlagAction::Clear => None,
+            FlagAction::Set(b, how) => {
+                let Some(firm) = flag::firm_len(&table) else {
+                    return Err(err!(E161, "this player's partition table has no FIRM entry: no model flag was written"));
+                };
+                match backup::boards_of_table(kind, &table)[..] {
+                    [] => {}
+                    ref known if known.contains(&b) => {}
+                    ref known => ev.warn(format!(
+                        "its firmware is a build the {} carry, not the {}'s: if the screen or keys look wrong, set another model",
+                        known.iter().map(|k| k.name()).collect::<Vec<_>>().join(" or "),
+                        b.name()
+                    )),
+                }
+                Some(flag::Flag { board: b, how, firm })
+            }
+        };
+        // only the flag's sector is read and written: the rest of the
+        // image is a blank for `program`, which looks at that window alone
+        let mut flash = vec![0xff; kind.geometry().size as usize];
+        flash[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
+        self.set_flag(&mut d, kind, &flash, flag, ev)?;
+        match flag {
+            Some(f) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
+            None => ev.ok("model flag cleared: Rockbox tells the model itself"),
+        }
+        self.reboot(d, kind, None, ev)?;
+        ev.phase(Phase::Done);
+        ev.send(Event::Done(Outcome::default()));
+        Ok(())
+    }
+
+    /// Write `flag` (None: erase the sector) over the flag sector of `flash`.
+    fn set_flag(&mut self, d: &mut Dev, kind: Kind, flash: &[u8], flag: Option<flag::Flag>, ev: &Sink) -> Result<(), String> {
+        let mut want = flash.to_vec();
+        let sector = flag.map_or_else(|| vec![0xff; yp3::SECTOR as usize], |f| f.encode());
+        want[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
+        self.program(d, kind, (flag::SECTOR, flag::END), flash, &want, ev)?;
+        Ok(())
+    }
+
     /// Restart the player out of download mode and wait for it on USB:
     /// into `into`, or whatever its flash holds (None). True once it's up.
     fn reboot(&mut self, d: Dev, kind: Kind, into: Option<Mode>, ev: &Sink) -> Result<bool, String> {
@@ -861,7 +945,7 @@ impl Real {
         Ok(())
     }
 
-    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let mut pkg = package_for(kind, path)?;
         ev.phase(Phase::Connect);
@@ -878,6 +962,7 @@ impl Real {
         // and a D30 look the same there, and a YP3 and a YP3-A in a build
         // both run: the model the user picked decides)
         let mut id = identify(kind, &cur);
+        let told = id.boards.clone();
         if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
@@ -973,6 +1058,10 @@ impl Real {
 
         let written = self.program(&mut d, kind, win, &cur, &want, ev)?;
         ev.dim(format!("{written} sectors rewritten"));
+        if kind == Kind::Yp3 {
+            let flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm));
+            self.put_flag(&mut d, kind, &want, flag, ev)?;
+        }
 
         let mut out = Outcome { backup: Some(bk.path.clone()), ..Default::default() };
         // rockslop can't restart the YP4 family: the user does, and its
@@ -1127,9 +1216,7 @@ impl Real {
             ev.info("the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay");
         }
         // only the writable window comes from the backup
-        let mut want = cur.clone();
-        let (a, b) = (win.0 as usize, win.1 as usize);
-        want[a..b].copy_from_slice(&img[a..b]);
+        let want = back_to(kind, &cur, &img, win);
         self.program(&mut d, kind, win, &cur, &want, ev)?;
         self.reboot(d, kind, Some(Mode::Stock), ev)?;
         ev.phase(Phase::Done);
@@ -1403,6 +1490,19 @@ fn identify(kind: Kind, cur: &[u8]) -> board::Ident {
         },
         None => id,
     }
+}
+
+/// The flash a restore writes: the player's own, with the window from
+/// the image. Stock never carries a model flag, so an image of stock
+/// holding one (taken after rockslop set it) goes back without.
+fn back_to(kind: Kind, cur: &[u8], img: &[u8], win: (u32, u32)) -> Vec<u8> {
+    let mut want = cur.to_vec();
+    let (a, b) = (win.0 as usize, win.1 as usize);
+    want[a..b].copy_from_slice(&img[a..b]);
+    if kind == Kind::Yp3 && backup::is_stock(kind, img) && matches!(flag::read(flag::sector_of(img)), flag::Reading::Flag(_)) {
+        want[flag::SECTOR as usize..flag::END as usize].fill(0xff);
+    }
+    want
 }
 
 /// The probe panel's MODEL line, and the board for the UI.
@@ -2219,5 +2319,44 @@ mod tests {
         assert_eq!(feed(&p, &chunks), (true, 1));
         assert_eq!(std::fs::read(&p).unwrap(), b"abcdefghij");
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A package may not write over the flag's sector; its neighbours are
+    /// fine, and a stock image's way back leaves the flag erased.
+    #[test]
+    fn the_flag_sector_is_not_the_packages() {
+        let seg = |offset: u32, len: usize| (crate::pkg::Seg { offset, size: len as u32, sha256: [0; 32] }, vec![1u8; len]);
+        let r = Real::new();
+        let win = Kind::Yp3.geometry().writable;
+        let cur = vec![0xffu8; Kind::Yp3.geometry().size as usize];
+        assert!(r.compose(Kind::Yp3, win, &cur, &[seg(0xE000, 0x150000 - 0xE000)]).is_ok());
+        assert!(r.compose(Kind::Yp3, win, &cur, &[seg(0x1FA000, 0x1000)]).is_ok());
+        for (at, len) in [(0x1FB000, 1), (0x1FA000, 0x1001), (0x1FB000, 0x1000)] {
+            let e = r.compose(Kind::Yp3, win, &cur, &[seg(at, len)]).unwrap_err();
+            assert!(e.starts_with("E160"), "{e}");
+        }
+    }
+
+    #[test]
+    fn the_way_back_clears_the_flag() {
+        let g = Kind::Yp3.geometry();
+        let mut cur = vec![0xffu8; g.size as usize];
+        let f = flag::Flag { board: board::Board::Yp3A, how: flag::How::Known, firm: 0x178418 };
+        let at = flag::SECTOR as usize;
+        cur[at..at + 0x1000].copy_from_slice(&f.encode());
+        let stock = vec![0xffu8; g.size as usize];
+        assert_eq!(flag::read(flag::sector_of(&cur)), flag::Reading::Flag(f));
+        let back = back_to(Kind::Yp3, &cur, &stock, g.writable);
+        assert_eq!(flag::read(flag::sector_of(&back)), flag::Reading::Erased);
+        // a stock image that holds one (taken after `board-flag set`) too
+        let mut flagged = stock.clone();
+        flagged[at..at + 0x1000].copy_from_slice(&f.encode());
+        assert_eq!(flag::read(flag::sector_of(&back_to(Kind::Yp3, &stock, &flagged, g.writable))), flag::Reading::Erased);
+        // data of another kind in the sector (rockslop issue 9) comes back
+        let mut other = stock.clone();
+        other[at..at + 0x1000].fill(0x33);
+        assert_eq!(back_to(Kind::Yp3, &cur, &other, g.writable)[at..at + 0x1000], other[at..at + 0x1000]);
+        // and the unit's own sectors stay the player's
+        assert_eq!(back_to(Kind::Yp3, &cur, &stock, g.writable)[g.unit.0 as usize..], cur[g.unit.0 as usize..]);
     }
 }

@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::device::{flag, real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -2543,7 +2543,9 @@ impl App {
         self.reset_job(false);
         // FLASH ANYWAY counts for this one go
         let any_board = std::mem::take(&mut self.any_board);
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model: self.model() });
+        let model = self.model();
+        let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick });
         self.go(Screen::Execute);
     }
 

@@ -2,6 +2,7 @@
 //! Nothing here touches USB.
 
 use super::board;
+use super::flag;
 use super::*;
 use crate::pkg::Package;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -12,6 +13,9 @@ use std::time::Instant;
 /// The app's clock in microseconds, for screenshots: the fake device then
 /// runs on frame time instead of wall time, so a shot at t is repeatable.
 pub type Clock = Arc<AtomicU64>;
+
+/// The FIRM length the simulated YP3's partition table holds.
+const SIM_FIRM: u32 = 0x192B18;
 
 pub struct Sim {
     watch: Option<(Kind, f64)>,
@@ -37,6 +41,8 @@ pub struct Sim {
     pub board: Option<Vec<board::Board>>,
     /// the model the user picked (`Cmd::Pick`)
     picked: Option<board::Board>,
+    /// the model flag in its flash
+    flag: Option<flag::Flag>,
     /// with an unknown board: a device record rockslop doesn't know (the
     /// probe says so), else none (only the backup can tell)
     pub odd_record: bool,
@@ -73,6 +79,7 @@ impl Sim {
             rockbox: false,
             board: None,
             picked: None,
+            flag: None,
             odd_record: false,
             card_fs: None,
             rescue: false,
@@ -129,6 +136,38 @@ impl Sim {
         v
     }
 
+    fn flag_text(&self) -> String {
+        let mut table = vec![0xffu8; 0x1000];
+        table[0x10..0x14].copy_from_slice(b"FIRM");
+        table[0x18..0x1c].copy_from_slice(&SIM_FIRM.to_le_bytes());
+        flag::describe(&self.flag.map_or_else(|| vec![0xff; 0x1000], |f| f.encode()), &table)
+    }
+
+    /// The model flag alone, as `rockslop-cli board-flag` runs it.
+    fn flag_only(&mut self, action: FlagAction, ev: &Sink) -> Result<(), String> {
+        ev.phase(Phase::Connect);
+        self.nap(350);
+        self.probe(Kind::Yp3, ev);
+        if action == FlagAction::Show {
+            ev.send(Event::Ready);
+            return Ok(());
+        }
+        ev.phase(Phase::Write);
+        self.nap(300);
+        self.flag = match action {
+            FlagAction::Set(board, how) => Some(flag::Flag { board, how, firm: SIM_FIRM }),
+            _ => None,
+        };
+        ev.ok(match self.flag {
+            Some(f) => format!("model flag: {} ({})", f.board.id(), f.how.text()),
+            None => "model flag cleared: Rockbox tells the model itself".into(),
+        });
+        self.state = Some((Kind::Yp3, Mode::Rockbox));
+        ev.phase(Phase::Done);
+        ev.send(Event::Done(Outcome::default()));
+        Ok(())
+    }
+
     fn probe(&mut self, kind: Kind, ev: &Sink) {
         ev.phase(Phase::Probe);
         let lines: Vec<(&str, String, Option<bool>)> = match kind {
@@ -138,6 +177,7 @@ impl Sim {
                 ("PAYLOAD", "svc @0x806000 ONLINE".into(), Some(true)),
                 ("CPU", "CORTEX-M4 r0p1 (0x410FC241)".into(), Some(true)),
                 ("FLASH", "P25Q16H 2 MiB (85 60 15)".into(), Some(true)),
+                ("FLAG", self.flag_text(), None),
                 ("CELL", "3.94 V  CHARGER OFF".into(), Some(true)),
             ],
             Kind::Ts17 => vec![
@@ -376,8 +416,9 @@ impl Backend for Sim {
                 ev.send(Event::Done(Outcome::default()));
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model } => self.flash(kind, Some(package), any_board, model, ev),
-            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, ev),
+            Cmd::Flash { kind, package, any_board, model, pick } => self.flash(kind, Some(package), any_board, model, pick, ev),
+            Cmd::Flag(action) => self.flag_only(action, ev),
+            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
             Cmd::FindCard => {
                 ev.info("waiting for the player's card in a card reader");
@@ -407,7 +448,7 @@ impl Backend for Sim {
 }
 
 impl Sim {
-    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, ev: &Sink) -> Result<(), String> {
+    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ev: &Sink) -> Result<(), String> {
         let restoring = package.is_none();
         let pkg = package.as_ref().and_then(|p| Package::open(p).ok());
         let (sectors, sector_size) = match kind {
@@ -438,6 +479,7 @@ impl Sim {
                 ev.sector(i, Sect::Protected);
             }
         }
+        let mut told = Vec::new();
         if !restoring {
             ev.phase(Phase::Backup);
             ev.info(format!("dumping {} KiB of stock flash", sectors * sector_size / 1024));
@@ -455,6 +497,7 @@ impl Sim {
             }
             ev.ok("backup -> ~/.local/share/rockslop/backups/yp3-3fa9c21e-20261106-stock.bin");
             let mut id = self.ident(kind, true);
+            told = id.boards.clone();
             if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
                 id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
             }
@@ -508,6 +551,13 @@ impl Sim {
             }
         }
         ev.ok("flash checksum OK");
+        if kind == Kind::Yp3 {
+            // the way back clears the flag; an install writes it, last
+            self.flag = if restoring { None } else { flag::choose(&told, pick, SIM_FIRM) };
+            if let Some(f) = self.flag {
+                ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+            }
+        }
         if kind == Kind::Yp4 && restoring {
             ev.warn("unplug the player, then hold its power key (the YP4's: the d-pad's centre) 10 s: it restarts into its firmware");
             self.state = None;
@@ -841,7 +891,7 @@ mod tests {
             let (tx, rx) = std::sync::mpsc::channel();
             let mut sim = Sim::new(40.0, None);
             sim.dark = true;
-            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None };
+            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None };
             let e = sim.run(flash(), &Sink(tx.clone())).unwrap_err();
             assert!(e.starts_with(code), "{e}");
             assert!(e.contains("SYNC THE CARD") && e.contains("RETURN TO STOCK"), "{e}");
@@ -868,5 +918,32 @@ mod tests {
             e,
             Event::Phase(Phase::Backup | Phase::Write | Phase::Check) | Event::Sector(..)
         )));
+    }
+
+    /// An install writes the model flag after the images; the way back
+    /// clears it; `board-flag` rewrites it alone.
+    #[test]
+    fn the_model_flag_follows_the_install() {
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let ev = Sink(tx);
+        let mut sim = Sim::new(400.0, None);
+        sim.board = Some(vec![board::Board::Yp3, board::Board::Yp3A]);
+        let flash = |pick| Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick };
+        // a build two boards run, no pick: nothing is written
+        sim.run(flash(None), &ev).unwrap();
+        assert_eq!(sim.flag, None);
+        let pick = Some((board::Board::Yp3A, flag::How::Gui));
+        sim.run(flash(pick), &ev).unwrap();
+        assert_eq!(sim.flag, Some(flag::Flag { board: board::Board::Yp3A, how: flag::How::Gui, firm: SIM_FIRM }));
+        // the CLI's: another model, then none; only the flag changes
+        sim.run(Cmd::Flag(FlagAction::Set(board::Board::Yp3, flag::How::Cli)), &ev).unwrap();
+        assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3, flag::How::Cli)));
+        sim.run(Cmd::Flag(FlagAction::Show), &ev).unwrap();
+        assert!(sim.flag.is_some());
+        sim.run(Cmd::Flag(FlagAction::Clear), &ev).unwrap();
+        assert_eq!(sim.flag, None);
+        sim.run(flash(pick), &ev).unwrap();
+        sim.run(Cmd::Restore { kind: Kind::Yp3, image: PathBuf::new(), force: false }, &ev).unwrap();
+        assert_eq!(sim.flag, None);
     }
 }

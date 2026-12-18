@@ -416,7 +416,12 @@ fn entries_only(img: &[u8], (a, b): (u32, u32)) -> Vec<u8> {
 pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
     let (a, b) = known_window(kind, img)?;
     let row = |rows: &'static [(Board, &'static str, &'static str)], h: String| rows.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1));
-    row(KNOWN, hex(&sha256(img.get(a as usize..b as usize)?)))
+    // stock never carries a model flag: one rockslop wrote isn't part of it
+    let mut win = img.get(a as usize..b as usize)?.to_vec();
+    if kind == Kind::Yp3 {
+        win[(super::flag::SECTOR - a) as usize..(super::flag::END - a) as usize].fill(0xff);
+    }
+    row(KNOWN, hex(&sha256(&win)))
         .or_else(|| (kind == Kind::Yp3).then(|| row(KNOWN_ENTRIES, hex(&sha256(&entries_only(img, (a, b)))))).flatten())
 }
 

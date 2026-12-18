@@ -4,6 +4,7 @@
 pub mod backup;
 pub mod board;
 pub mod bot;
+pub mod flag;
 pub mod rdm;
 pub mod real;
 pub mod sdcard;
@@ -302,6 +303,16 @@ pub struct Outcome {
     pub replug: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FlagAction {
+    /// say what the player's flag holds
+    Show,
+    /// write this model's, recorded as `how`
+    Set(board::Board, flag::How),
+    /// erase it: Rockbox tells the model itself again
+    Clear,
+}
+
 #[derive(Clone, Debug)]
 pub enum Cmd {
     /// which player the UI is waiting for (sim uses it to stage arrivals)
@@ -324,7 +335,13 @@ pub enum Cmd {
         /// the model the user picked: decides between boards the flash
         /// can't tell apart (a YP4 and a D30)
         model: Option<board::Board>,
+        /// the model the user chose for the YP3 family, and how it is
+        /// recorded in the model flag (None: not chosen; the flash's own
+        /// word stands, or no flag is written)
+        pick: Option<(board::Board, flag::How)>,
     },
+    /// The YP3 family's model flag alone (`rockslop-cli board-flag`)
+    Flag(FlagAction),
     Restore {
         kind: Kind,
         image: PathBuf,
@@ -642,7 +659,7 @@ mod tests {
 
         let mut sim = sim::Sim::new(1000.0, None);
         sim.fail = true;
-        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None });
+        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None, pick: None });
         assert_eq!(e, "E315: sector 0x047000: verify failed (crc 3fa2e1c9, want 8d1c2f70)");
     }
 }

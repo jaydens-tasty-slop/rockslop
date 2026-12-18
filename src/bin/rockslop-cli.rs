@@ -73,7 +73,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, real::Real, sim::Sim, ts17, Cmd, Event, Hub, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -108,7 +108,8 @@ fn usage() -> ExitCode {
         "usage: rockslop-cli status | check PACKAGE | probe PLAYER | flash PACKAGE |\n       \
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
-         restore PLAYER [IMAGE] | boot PLAYER | backups [PLAYER] | card | quiz | triage\n\
+         restore PLAYER [IMAGE] | boot PLAYER |\n       \
+         board-flag show | board-flag set MODEL | board-flag clear | backups [PLAYER] | card | quiz | triage\n\
          options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --new  --version\n         \
                   --all-gas-no-brakes-brick-my-player\n\
          {}  ·  bugs: {}",
@@ -200,7 +201,7 @@ fn main() -> ExitCode {
         }
     }
     // the log, for the commands that talk to a player or check a package
-    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "boot" | "check" | "fetch" | "triage")) {
+    if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "boot" | "board-flag" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
     }
     // a newer rockslop? asked beside the command (at most once a day),
@@ -252,6 +253,20 @@ fn main() -> ExitCode {
         Some("boot") => match kind_arg(args.get(1)) {
             Some(k) => boot(&o, k),
             None => return usage(),
+        },
+        Some("board-flag") => match args.get(1).map(String::as_str) {
+            Some("show") if args.len() == 2 => board_flag(&o, FlagAction::Show),
+            Some("clear") if args.len() == 2 => board_flag(&o, FlagAction::Clear),
+            Some("set") if args.len() == 3 => match Board::from_id(&args[2].to_ascii_lowercase()) {
+                Some(b) if b.kind() == Kind::Yp3 => board_flag(&o, FlagAction::Set(b, flag::How::Cli)),
+                _ => Err(err!(
+                    E811,
+                    "{} is not a YP3-family model: {}",
+                    args[2],
+                    Board::of(Kind::Yp3).map(Board::id).collect::<Vec<_>>().join(", ")
+                )),
+            },
+            _ => return usage(),
         },
         Some("restore") => match kind_arg(args.get(1)) {
             Some(k) => restore(&o, k, args.get(1).and_then(|a| Board::from_id(&a.to_ascii_lowercase())), args.get(2).map(PathBuf::from)),
@@ -834,6 +849,29 @@ fn boot(o: &Opts, kind: Kind) -> Result<(), String> {
     run(&mut h, false, None)
 }
 
+/// The YP3 family's model flag, in the player's flash: what Rockbox trusts
+/// before it guesses the model. Setting or clearing rewrites that sector
+/// only.
+fn board_flag(o: &Opts, action: FlagAction) -> Result<(), String> {
+    let mut h = hub(o);
+    wait_rom(o, &mut h, Kind::Yp3, None)?;
+    if action == FlagAction::Show {
+        h.send(Cmd::Flag(action));
+        return run(&mut h, false, None);
+    }
+    waiver(o)?;
+    // what the player is first, so that the question is an informed one
+    h.send(Cmd::Probe(Kind::Yp3));
+    run(&mut h, false, None)?;
+    let what = match action {
+        FlagAction::Set(b, _) => format!("Write the model flag {} to the player's flash (its firmware stays as it is)", b.id()),
+        _ => "Erase the model flag in the player's flash: Rockbox tells the model itself again".to_string(),
+    };
+    confirm(o, &what)?;
+    h.send(Cmd::Flag(action));
+    run(&mut h, true, None)
+}
+
 /// The releases on GitHub with a package for `target` (every player's,
 /// with none), newest first.
 fn releases(target: Option<&str>) -> Result<(), String> {
@@ -937,7 +975,10 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
         wait_rom(o, &mut h, kind, model)?;
         confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
     }
-    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model });
+    // `yp3` names the family as often as the model: only another name is a
+    // pick for the model flag
+    let pick = named.filter(|b| kind == Kind::Yp3 && *b != Board::Yp3).map(|b| (b, flag::How::Cli));
+    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
