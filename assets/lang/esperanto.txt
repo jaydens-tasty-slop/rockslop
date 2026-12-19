@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = diagnoza arkivo -> {0}
 could not save the triage archive {0}: {1}
 = ne eblis konservi la diagnozan arkivon {0}: {1}
+WHICH MODEL IS THIS?
+= KIU MODELO ĈI TIU ESTAS?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= La programaro de ĉi tiu ludilo ne diras, kiu modelo ĝi estas. Rockbox konservas la respondon en la flash de la ludilo. Elektu mem, aŭ lasu rockslop testi ĝiajn klavojn.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= La klavotesto ne povis decidi. Elektu la modelon mem, aŭ provu la teston denove.
+IT'S A {0}
+= ĜI ESTAS {0}
+TEST ITS KEYS
+= TESTI ĜIAJN KLAVOJN
+LEAVE IT TO ROCKBOX
+= LASI AL ROCKBOX
+The keys look like a {0}. Is it?
+= La klavoj aspektas kiel de {0}. Ĉu jes?
+YES, A {0}
+= JES, {0}
+NO, IT'S A {0}
+= NE, ĜI ESTAS {0}
+MODEL SET
+= MODELO AGORDITA
+the player starts again as the model you chose
+= la ludilo denove ekas kiel la modelo, kiun vi elektis
+left to Rockbox's own guess
+= lasita al la propra diveno de Rockbox
+WRONG MODEL? PICK ANOTHER
+= MALĜUSTA MODELO? ELEKTU ALIAN
+WHICH MODEL IS IT?
+= KIU MODELO?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= La programaro estas la sama por ĉiuj modeloj: nur la modelo, kiun oni diras al Rockbox, ŝanĝiĝas. Por tio rockslop bezonas la ludilon en elŝuta modo, kaj nenion alian reskribas.
+model flag: {0} ({1})
+= modelmarko: {0} ({1})
+its model flag stays: {0} ({1})
+= ĝia modelmarko restas: {0} ({1})
+known stock build
+= konata fabrika eldono
+key test, confirmed
+= klavotesto, konfirmita
+picked in the app
+= elektita en la aplikaĵo
+named on the command line
+= nomita en la komandlinio
+no model flag written: Rockbox tells the model itself
+= neniu modelmarko skribita: Rockbox mem scias la modelon
+model flag cleared: Rockbox tells the model itself
+= modelmarko forigita: Rockbox mem scias la modelon
+nobody answered the question about the model: no flag is written
+= neniu respondis la demandon pri la modelo: neniu marko estas skribata
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= ĝia programaro estas tiu de {0}, sed la modelmarko diras {1}, kiel elektite: Rockbox funkciigas ĝin kiel tiun. Se la ekrano aŭ la klavoj aspektas malĝuste: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= la sektoro de la marko enhavis aliajn datumojn, ne markon: la marko estas skribata super ili (la sekurkopio, kiun instalo faras, konservas tiujn datumojn)
+this player's partition table has no FIRM entry: no model flag was written
+= la subdiska tabelo de ĉi tiu ludilo ne havas FIRM-eron: neniu modelmarko skribita
+the key test: it looks like the {0}
+= la klavotesto: ĝi aspektas kiel {0}
+the key test couldn't tell
+= la klavotesto ne povis decidi
+the key ladder's ADC didn't start: the key test can't tell
+= la ADC de la klavoŝtuparo ne ekis: la klavotesto ne povas decidi
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = TRENU POR TURNI

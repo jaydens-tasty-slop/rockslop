@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triage safn -> {0}
 could not save the triage archive {0}: {1}
 = gat ekki vistað triage safnið {0}: {1}
+WHICH MODEL IS THIS?
+= HVAÐA GERÐ ER ÞETTA?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware þessa spilara segir ekki hvaða gerð hann er. Rockbox geymir svarið í flash spilarans. Veldu sjálfur eða láttu rockslop prófa hnappana hans.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Hnappaprófið gat ekki skorið úr. Veldu gerðina sjálfur eða reyndu prófið aftur.
+IT'S A {0}
+= ÞETTA ER {0}
+TEST ITS KEYS
+= PRÓFA HNAPPA
+LEAVE IT TO ROCKBOX
+= LÁTA ROCKBOX RÁÐA
+The keys look like a {0}. Is it?
+= Hnapparnir líta út eins og á {0}. Er það rétt?
+YES, A {0}
+= JÁ, {0}
+NO, IT'S A {0}
+= NEI, ÞETTA ER {0}
+MODEL SET
+= GERÐ STILLT
+the player starts again as the model you chose
+= spilarinn ræsir sig aftur sem gerðin sem þú valdir
+left to Rockbox's own guess
+= látið eftir eigin ágiskun Rockbox
+WRONG MODEL? PICK ANOTHER
+= RÖNG GERÐ? VELDU AÐRA
+WHICH MODEL IS IT?
+= HVAÐA GERÐ ER ÞAÐ?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware er það sama fyrir allar gerðir: aðeins gerðin sem Rockbox er sögð breytist. rockslop þarf spilarann í niðurhalshami til þess og endurskrifar ekkert annað.
+model flag: {0} ({1})
+= gerðarmerki: {0} ({1})
+its model flag stays: {0} ({1})
+= gerðarmerkið helst: {0} ({1})
+known stock build
+= þekkt upprunaleg útgáfa
+key test, confirmed
+= hnappapróf, staðfest
+picked in the app
+= valið í forritinu
+named on the command line
+= gefið í skipanalínu
+no model flag written: Rockbox tells the model itself
+= ekkert gerðarmerki skrifað: Rockbox finnur gerðina sjálft
+model flag cleared: Rockbox tells the model itself
+= gerðarmerki hreinsað: Rockbox finnur gerðina sjálft
+nobody answered the question about the model: no flag is written
+= enginn svaraði spurningunni um gerðina: ekkert merki er skrifað
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= firmware hans er af gerðinni {0}, en gerðarmerkið segir {1}, eins og valið var: Rockbox keyrir hann sem hana. Ef skjárinn eða hnapparnir líta rangt út: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= svæði merkisins geymdi önnur gögn, ekki merki: merkið er skrifað yfir þau (afritið sem uppsetningin tekur geymir þau gögn)
+this player's partition table has no FIRM entry: no model flag was written
+= disksneiðataflan í þessum spilara hefur enga FIRM færslu: ekkert gerðarmerki var skrifað
+the key test: it looks like the {0}
+= hnappaprófið: lítur út eins og {0}
+the key test couldn't tell
+= hnappaprófið gat ekki skorið úr
+the key ladder's ADC didn't start: the key test can't tell
+= ADC hnappastigans ræsti ekki: hnappaprófið getur ekki skorið úr
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = DRAGÐU TIL AÐ SNÚA

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = ไฟล์คัดกรอง -> {0}
 could not save the triage archive {0}: {1}
 = บันทึกไฟล์คัดกรอง {0} ไม่ได้: {1}
+WHICH MODEL IS THIS?
+= นี่คือรุ่นอะไร?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= เฟิร์มแวร์ของเครื่องนี้ไม่บอกว่าเป็นรุ่นอะไร Rockbox เก็บคำตอบไว้ในแฟลชของเครื่อง เลือกเอง หรือให้ rockslop ทดสอบปุ่มของเครื่องก็ได้
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= การทดสอบปุ่มบอกไม่ได้ เลือกรุ่นเอง หรือลองทดสอบอีกครั้ง
+IT'S A {0}
+= เป็น {0}
+TEST ITS KEYS
+= ทดสอบปุ่ม
+LEAVE IT TO ROCKBOX
+= ให้ ROCKBOX เดา
+The keys look like a {0}. Is it?
+= ปุ่มดูเหมือนของ {0} ใช่หรือไม่?
+YES, A {0}
+= ใช่ เป็น {0}
+NO, IT'S A {0}
+= ไม่ใช่ เป็น {0}
+MODEL SET
+= ตั้งรุ่นแล้ว
+the player starts again as the model you chose
+= เครื่องจะเริ่มใหม่เป็นรุ่นที่คุณเลือก
+left to Rockbox's own guess
+= ปล่อยให้ Rockbox เดาเอง
+WRONG MODEL? PICK ANOTHER
+= รุ่นผิด? เลือกใหม่
+WHICH MODEL IS IT?
+= เป็นรุ่นอะไร?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= เฟิร์มแวร์เหมือนกันทุกรุ่น: มีแค่รุ่นที่บอก Rockbox เท่านั้นที่เปลี่ยน rockslop ต้องให้เครื่องอยู่ในโหมดดาวน์โหลดเพื่อทำสิ่งนี้ และไม่เขียนทับส่วนอื่น
+model flag: {0} ({1})
+= แฟล็กรุ่น: {0} ({1})
+its model flag stays: {0} ({1})
+= แฟล็กรุ่นยังคงอยู่: {0} ({1})
+known stock build
+= บิลด์ต้นฉบับที่รู้จัก
+key test, confirmed
+= ทดสอบปุ่ม ยืนยันแล้ว
+picked in the app
+= เลือกในแอป
+named on the command line
+= ระบุในบรรทัดคำสั่ง
+no model flag written: Rockbox tells the model itself
+= ไม่ได้เขียนแฟล็กรุ่น: Rockbox ระบุรุ่นเอง
+model flag cleared: Rockbox tells the model itself
+= ล้างแฟล็กรุ่นแล้ว: Rockbox ระบุรุ่นเอง
+nobody answered the question about the model: no flag is written
+= ไม่มีใครตอบคำถามเรื่องรุ่น: จะไม่เขียนแฟล็ก
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= เฟิร์มแวร์ของเครื่องนี้เป็นของ {0} แต่แฟล็กรุ่นบอกว่า {1} ตามที่เลือก: Rockbox จะรันเป็นรุ่นนั้น ถ้าหน้าจอหรือปุ่มดูผิด: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= เซกเตอร์ของแฟล็กมีข้อมูลอื่น ไม่ใช่แฟล็ก: แฟล็กจะเขียนทับ (ไฟล์สำรองที่การติดตั้งทำไว้เก็บข้อมูลนั้นไว้)
+this player's partition table has no FIRM entry: no model flag was written
+= ตารางพาร์ทิชันของเครื่องนี้ไม่มีรายการ FIRM: ไม่ได้เขียนแฟล็กรุ่น
+the key test: it looks like the {0}
+= ทดสอบปุ่ม: ดูเหมือน {0}
+the key test couldn't tell
+= ทดสอบปุ่มบอกไม่ได้
+the key ladder's ADC didn't start: the key test can't tell
+= ADC ของบันไดปุ่มไม่เริ่มทำงาน: ทดสอบปุ่มบอกไม่ได้
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ลากเพื่อหมุน

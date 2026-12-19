@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = årtchive di triaje -> {0}
 could not save the triage archive {0}: {1}
 = n' a nén polou schaper l' årtchive di triaje {0}: {1}
+WHICH MODEL IS THIS?
+= KEL MODÈLE EST-CE?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Li firmware di cist aparey ne dit nén kel modèle c' est. Rockbox schape li réponse dins l' flash di l' aparey. Tchoezixhoz vos-minme, ou lèyîz rockslop saye ses bouts.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Li saye des bouts n' a nén seu dire. Tchoezixhoz li modèle vos-minme ou rissayîz.
+IT'S A {0}
+= C' EST ON {0}
+TEST ITS KEYS
+= SAYER SES BOUTS
+LEAVE IT TO ROCKBOX
+= LÈYE A ROCKBOX
+The keys look like a {0}. Is it?
+= Les bouts ravisèt a on {0}. Èst-ce bin ça?
+YES, A {0}
+= OYI, ON {0}
+NO, IT'S A {0}
+= NÉN, C' EST ON {0}
+MODEL SET
+= MODÈLE MIS
+the player starts again as the model you chose
+= l' aparey rimonte come li modèle ki vos avoz tchoezi
+left to Rockbox's own guess
+= lêyî al dvinète di Rockbox
+WRONG MODEL? PICK ANOTHER
+= MAUVAIS MODÈLE? TCHOEZI ON ÅTE
+WHICH MODEL IS IT?
+= KEL MODÈLE EST-CE?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Li firmware est l' minme po tos les modèles: seulmint li modèle dit a Rockbox candje. rockslop a dandjî di l' aparey e mode tcherdjaedje po çoula, et n' ritche rén d' ôte.
+model flag: {0} ({1})
+= drapea do modèle: {0} ({1})
+its model flag stays: {0} ({1})
+= si drapea do modèle dmeure: {0} ({1})
+known stock build
+= compôzaedje d' oridjine k' on conoxhe
+key test, confirmed
+= saye des bouts, acertinné
+picked in the app
+= tchoezi dins l' programe
+named on the command line
+= no dné so l' linne di comande
+no model flag written: Rockbox tells the model itself
+= nou drapea do modèle scrît: Rockbox dit li modèle li minme
+model flag cleared: Rockbox tells the model itself
+= drapea do modèle disfacé: Rockbox dit li modèle li minme
+nobody answered the question about the model: no flag is written
+= nén onk n' a respondu a l' kestion do modèle: nou drapea n' est scrît
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= si firmware est ci d' on {0}, mins li drapea do modèle dit {1}, come tchoezi: Rockbox l' fwait mouvè come ci modèle-la. Si l' waitroû ou les bouts ont l' ér di mwais: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= li secteur do drapea avou d' ôtes dnêyes, nén on drapea: li drapea ritche pa dzeur (li copeye ki fwait ene astalaedje shape ces dnêyes-la)
+this player's partition table has no FIRM entry: no model flag was written
+= li tåve des pårtixhions di cist aparey n' a nén d' intrêye FIRM: nou drapea do modèle n' a stî scrît
+the key test: it looks like the {0}
+= li saye des bouts: i ravise a on {0}
+the key test couldn't tell
+= li saye des bouts n' a nén seu dire
+the key ladder's ADC didn't start: the key test can't tell
+= l' ADC del escâlire des bouts n' a nén dmarè: li saye des bouts n' sait nén dire
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = SAETCHÎZ PO TOURNER

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triage arhīvs -> {0}
 could not save the triage archive {0}: {1}
 = neizdevās saglabāt triage arhīvu {0}: {1}
+WHICH MODEL IS THIS?
+= KURŠ MODELIS TAS IR?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Šī atskaņotāja firmware nesaka, kāds modelis tas ir. Rockbox atbildi glabā atskaņotāja flash. Izvēlies pats vai ļauj rockslop pārbaudīt tā taustiņus.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Taustiņu tests nevarēja noteikt. Izvēlies modeli pats vai mēģini testu vēlreiz.
+IT'S A {0}
+= TAS IR {0}
+TEST ITS KEYS
+= PĀRBAUDĪT TAUSTIŅUS
+LEAVE IT TO ROCKBOX
+= PALIKT ROCKBOX ZINĀ
+The keys look like a {0}. Is it?
+= Taustiņi izskatās pēc {0}. Vai tas tā ir?
+YES, A {0}
+= JĀ, {0}
+NO, IT'S A {0}
+= NĒ, TAS IR {0}
+MODEL SET
+= MODELIS IESTATĪTS
+the player starts again as the model you chose
+= atskaņotājs startē atkal kā tevis izvēlētais modelis
+left to Rockbox's own guess
+= atstāts paša Rockbox minējumam
+WRONG MODEL? PICK ANOTHER
+= NEPAREIZS MODELIS? IZVĒLIES CITU
+WHICH MODEL IS IT?
+= KURŠ MODELIS TAS IR?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware ir vienāds visiem modeļiem: mainās tikai modelis, ko pasaka Rockbox. Tam rockslop vajag atskaņotāju lejupielādes režīmā, un tas nepārraksta neko citu.
+model flag: {0} ({1})
+= modeļa karogs: {0} ({1})
+its model flag stays: {0} ({1})
+= tā modeļa karogs paliek: {0} ({1})
+known stock build
+= zināma rūpnīcas versija
+key test, confirmed
+= taustiņu tests, apstiprināts
+picked in the app
+= izvēlēts lietotnē
+named on the command line
+= norādīts komandrindā
+no model flag written: Rockbox tells the model itself
+= modeļa karogs nav ierakstīts: Rockbox modeli nosaka pats
+model flag cleared: Rockbox tells the model itself
+= modeļa karogs notīrīts: Rockbox modeli nosaka pats
+nobody answered the question about the model: no flag is written
+= neviens neatbildēja uz jautājumu par modeli: karogs netiek ierakstīts
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= tā firmware ir {0} firmware, bet modeļa karogs saka {1}, kā izvēlēts: Rockbox to palaiž kā tādu. Ja ekrāns vai taustiņi izskatās nepareizi: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= karoga sektorā bija citi dati, nevis karogs: karogs tiek ierakstīts pāri (instalēšanas veiktā kopija šos datus saglabā)
+this player's partition table has no FIRM entry: no model flag was written
+= šī atskaņotāja partīciju tabulā nav FIRM ieraksta: modeļa karogs nav ierakstīts
+the key test: it looks like the {0}
+= taustiņu tests: izskatās pēc {0}
+the key test couldn't tell
+= taustiņu tests nevarēja noteikt
+the key ladder's ADC didn't start: the key test can't tell
+= taustiņu kāpņu ADC nestartēja: taustiņu tests nevar noteikt
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VELC, LAI GROZĪTU

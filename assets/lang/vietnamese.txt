@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = kho phân tích -> {0}
 could not save the triage archive {0}: {1}
 = không lưu được kho phân tích {0}: {1}
+WHICH MODEL IS THIS?
+= ĐÂY LÀ MẪU NÀO?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware của máy này không cho biết đây là mẫu nào. Rockbox lưu câu trả lời trong flash của máy. Hãy tự chọn, hoặc để rockslop thử các phím của máy.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Phép thử phím không xác định được. Hãy tự chọn mẫu máy hoặc thử lại.
+IT'S A {0}
+= LÀ {0}
+TEST ITS KEYS
+= THỬ PHÍM
+LEAVE IT TO ROCKBOX
+= ĐỂ ROCKBOX ĐOÁN
+The keys look like a {0}. Is it?
+= Các phím trông giống {0}. Đúng không?
+YES, A {0}
+= ĐÚNG, LÀ {0}
+NO, IT'S A {0}
+= KHÔNG, LÀ {0}
+MODEL SET
+= ĐÃ ĐẶT MẪU
+the player starts again as the model you chose
+= máy khởi động lại với mẫu bạn đã chọn
+left to Rockbox's own guess
+= để Rockbox tự đoán
+WRONG MODEL? PICK ANOTHER
+= SAI MẪU? CHỌN LẠI
+WHICH MODEL IS IT?
+= MẪU NÀO?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware giống nhau cho mọi mẫu máy: chỉ mẫu được báo cho Rockbox là đổi. rockslop cần máy ở chế độ tải xuống để làm việc này và không ghi lại gì khác.
+model flag: {0} ({1})
+= cờ mẫu máy: {0} ({1})
+its model flag stays: {0} ({1})
+= cờ mẫu máy giữ nguyên: {0} ({1})
+known stock build
+= bản gốc đã biết
+key test, confirmed
+= thử phím, đã xác nhận
+picked in the app
+= chọn trong ứng dụng
+named on the command line
+= nêu trên dòng lệnh
+no model flag written: Rockbox tells the model itself
+= chưa ghi cờ mẫu máy: Rockbox tự xác định mẫu máy
+model flag cleared: Rockbox tells the model itself
+= đã xóa cờ mẫu máy: Rockbox tự xác định mẫu máy
+nobody answered the question about the model: no flag is written
+= không ai trả lời câu hỏi về mẫu máy: không ghi cờ
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= firmware của nó là của {0}, nhưng cờ mẫu máy ghi {1}, theo lựa chọn: Rockbox chạy nó như mẫu đó. Nếu màn hình hoặc phím trông sai: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= sector của cờ chứa dữ liệu khác, không phải cờ: cờ sẽ ghi đè lên đó (bản sao lưu khi cài giữ lại dữ liệu này)
+this player's partition table has no FIRM entry: no model flag was written
+= bảng phân vùng của máy này không có mục FIRM: chưa ghi cờ mẫu máy
+the key test: it looks like the {0}
+= thử phím: trông giống {0}
+the key test couldn't tell
+= thử phím không xác định được
+the key ladder's ADC didn't start: the key test can't tell
+= ADC của thang phím không khởi động: thử phím không xác định được
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = KÉO ĐỂ XOAY

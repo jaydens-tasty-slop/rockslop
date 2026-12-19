@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triagearchief -> {0}
 could not save the triage archive {0}: {1}
 = kon het triagearchief {0} niet bewaren: {1}
+WHICH MODEL IS THIS?
+= WELK MODEL IS DIT?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= De firmware van deze speler zegt niet welk model het is. Rockbox bewaart het antwoord in de flash van de speler. Kies zelf, of laat rockslop de toetsen testen.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= De toetstest kon het niet uitmaken. Kies het model zelf of probeer de test opnieuw.
+IT'S A {0}
+= HET IS EEN {0}
+TEST ITS KEYS
+= TOETSEN TESTEN
+LEAVE IT TO ROCKBOX
+= LAAT ROCKBOX RADEN
+The keys look like a {0}. Is it?
+= De toetsen lijken op die van een {0}. Klopt dat?
+YES, A {0}
+= JA, EEN {0}
+NO, IT'S A {0}
+= NEE, HET IS EEN {0}
+MODEL SET
+= MODEL INGESTELD
+the player starts again as the model you chose
+= de speler start opnieuw op als het model dat je koos
+left to Rockbox's own guess
+= overgelaten aan Rockbox' eigen gok
+WRONG MODEL? PICK ANOTHER
+= FOUT MODEL? KIES EEN ANDER
+WHICH MODEL IS IT?
+= WELK MODEL IS HET?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= De firmware is voor elk model dezelfde: enkel het model dat Rockbox te horen krijgt, verandert. Daarvoor heeft rockslop de speler in downloadmodus nodig, en het overschrijft verder niets.
+model flag: {0} ({1})
+= modelvlag: {0} ({1})
+its model flag stays: {0} ({1})
+= zijn modelvlag blijft: {0} ({1})
+known stock build
+= bekende originele build
+key test, confirmed
+= toetstest, bevestigd
+picked in the app
+= gekozen in de app
+named on the command line
+= opgegeven op de opdrachtregel
+no model flag written: Rockbox tells the model itself
+= geen modelvlag geschreven: Rockbox bepaalt het model zelf
+model flag cleared: Rockbox tells the model itself
+= modelvlag gewist: Rockbox bepaalt het model zelf
+nobody answered the question about the model: no flag is written
+= niemand antwoordde op de vraag over het model: er wordt geen vlag geschreven
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= zijn firmware is die van de {0}, maar de modelvlag zegt {1}, zoals gekozen: Rockbox draait hem als dat model. Als het scherm of de toetsen er fout uitzien: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= de sector van de vlag bevatte andere gegevens, geen vlag: de vlag komt erover (de backup van een installatie bewaart die gegevens)
+this player's partition table has no FIRM entry: no model flag was written
+= de partitietabel van deze speler heeft geen FIRM-item: er is geen modelvlag geschreven
+the key test: it looks like the {0}
+= de toetstest: het lijkt op de {0}
+the key test couldn't tell
+= de toetstest kon het niet uitmaken
+the key ladder's ADC didn't start: the key test can't tell
+= de ADC van de toetsenladder startte niet: de toetstest kan het niet uitmaken
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = SLEEP OM TE DRAAIEN

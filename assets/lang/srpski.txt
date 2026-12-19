@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = архива тријаже -> {0}
 could not save the triage archive {0}: {1}
 = није успело чување архиве тријаже {0}: {1}
+WHICH MODEL IS THIS?
+= КОЈИ ЈЕ ТО МОДЕЛ?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Фирмвер овог плејера не каже који је то модел. Rockbox чува одговор у флешу плејера. Изаберите га сами или нека rockslop испроба његове тастере.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Тест тастера није могао да одлучи. Изаберите модел сами или покушајте тест поново.
+IT'S A {0}
+= ТО ЈЕ {0}
+TEST ITS KEYS
+= ИСПРОБАЈ ТАСТЕРЕ
+LEAVE IT TO ROCKBOX
+= ПУСТИ ROCKBOX-У
+The keys look like a {0}. Is it?
+= Тастери личе на {0}. Је ли тако?
+YES, A {0}
+= ДА, {0}
+NO, IT'S A {0}
+= НЕ, ТО ЈЕ {0}
+MODEL SET
+= МОДЕЛ ПОСТАВЉЕН
+the player starts again as the model you chose
+= плејер се поново покреће као модел који сте изабрали
+left to Rockbox's own guess
+= остављено Rockbox-овој процени
+WRONG MODEL? PICK ANOTHER
+= ПОГРЕШАН МОДЕЛ? ИЗАБЕРИ ДРУГИ
+WHICH MODEL IS IT?
+= КОЈИ ЈЕ ТО МОДЕЛ?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Фирмвер је исти за сваки модел: мења се само модел који се јавља Rockbox-у. rockslop за то треба плејер у режиму преузимања и ништа друго не преписује.
+model flag: {0} ({1})
+= ознака модела: {0} ({1})
+its model flag stays: {0} ({1})
+= ознака модела остаје: {0} ({1})
+known stock build
+= познато фабричко издање
+key test, confirmed
+= тест тастера, потврђено
+picked in the app
+= изабрано у апликацији
+named on the command line
+= задато у командној линији
+no model flag written: Rockbox tells the model itself
+= ознака модела није записана: Rockbox сам утврђује модел
+model flag cleared: Rockbox tells the model itself
+= ознака модела обрисана: Rockbox сам утврђује модел
+nobody answered the question about the model: no flag is written
+= нико није одговорио на питање о моделу: ознака се не записује
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= његов фирмвер је од {0}, али ознака модела каже {1}, како је изабрано: Rockbox га покреће као тај модел. Ако екран или тастери изгледају погрешно: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= сектор ознаке је садржао друге податке, а не ознаку: ознака их преписује (копија при инсталацији задржава те податке)
+this player's partition table has no FIRM entry: no model flag was written
+= табела партиција овог плејера нема унос FIRM: ознака модела није записана
+the key test: it looks like the {0}
+= тест тастера: изгледа као {0}
+the key test couldn't tell
+= тест тастера није могао да одлучи
+the key ladder's ADC didn't start: the key test can't tell
+= ADC лествице тастера није почео: тест тастера не може да одлучи
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ВУЦИ И ОКРЕЋИ

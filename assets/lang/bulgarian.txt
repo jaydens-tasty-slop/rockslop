@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = архив на диагностиката -> {0}
 could not save the triage archive {0}: {1}
 = не успях да запиша архива на диагностиката {0}: {1}
+WHICH MODEL IS THIS?
+= КОЙ МОДЕЛ Е ТОВА?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Фърмуерът на този плеър не казва кой модел е. Rockbox пази отговора във флаш паметта на плеъра. Избери сам или остави rockslop да тества бутоните му.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Тестът на бутоните не успя да определи. Избери модела сам или опитай теста отново.
+IT'S A {0}
+= ТОВА Е {0}
+TEST ITS KEYS
+= ТЕСТ НА БУТОНИТЕ
+LEAVE IT TO ROCKBOX
+= ОСТАВИ НА ROCKBOX
+The keys look like a {0}. Is it?
+= Бутоните приличат на {0}. Така ли е?
+YES, A {0}
+= ДА, {0}
+NO, IT'S A {0}
+= НЕ, ТОВА Е {0}
+MODEL SET
+= МОДЕЛЪТ Е ЗАДАДЕН
+the player starts again as the model you chose
+= плеърът стартира отново като избрания от теб модел
+left to Rockbox's own guess
+= оставено на собствената преценка на Rockbox
+WRONG MODEL? PICK ANOTHER
+= ГРЕШЕН МОДЕЛ? ИЗБЕРИ ДРУГ
+WHICH MODEL IS IT?
+= КОЙ МОДЕЛ Е?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Фърмуерът е един и същ за всички модели: променя се само моделът, който се съобщава на Rockbox. rockslop има нужда плеърът да е в режим на изтегляне за това и не презаписва нищо друго.
+model flag: {0} ({1})
+= флаг за модела: {0} ({1})
+its model flag stays: {0} ({1})
+= флагът за модела остава: {0} ({1})
+known stock build
+= познато заводско издание
+key test, confirmed
+= тест на бутоните, потвърдено
+picked in the app
+= избрано в приложението
+named on the command line
+= зададено от командния ред
+no model flag written: Rockbox tells the model itself
+= не е записан флаг за модела: Rockbox сам определя модела
+model flag cleared: Rockbox tells the model itself
+= флагът за модела е изчистен: Rockbox сам определя модела
+nobody answered the question about the model: no flag is written
+= никой не отговори на въпроса за модела: не се записва флаг
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= фърмуерът му е на {0}, но флагът за модела казва {1}, както е избрано: Rockbox го пуска като такъв. Ако екранът или бутоните изглеждат грешни: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= секторът на флага съдържаше други данни, а не флаг: флагът се записва върху тях (копието, което прави инсталацията, пази тези данни)
+this player's partition table has no FIRM entry: no model flag was written
+= таблицата на дяловете на този плеър няма запис FIRM: не е записан флаг за модела
+the key test: it looks like the {0}
+= тестът на бутоните: прилича на {0}
+the key test couldn't tell
+= тестът на бутоните не успя да определи
+the key ladder's ADC didn't start: the key test can't tell
+= ADC на стълбата от бутони не стартира: тестът на бутоните не може да определи
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ВЛАЧИ ЗА ВЪРТЕНЕ

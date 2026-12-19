@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = undersøgelsesarkiv -> {0}
 could not save the triage archive {0}: {1}
 = kunne ikke gemme undersøgelsesarkivet {0}: {1}
+WHICH MODEL IS THIS?
+= HVILKEN MODEL ER DETTE?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Denne afspillers firmware oplyser ikke, hvilken model den er. Rockbox gemmer svaret i afspillerens flash. Vælg selv, eller lad rockslop teste dens taster.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Tastetesten kunne ikke afgøre det. Vælg modellen selv, eller prøv testen igen.
+IT'S A {0}
+= DET ER EN {0}
+TEST ITS KEYS
+= TEST TASTERNE
+LEAVE IT TO ROCKBOX
+= OVERLAD TIL ROCKBOX
+The keys look like a {0}. Is it?
+= Tasterne ligner en {0}. Er det rigtigt?
+YES, A {0}
+= JA, EN {0}
+NO, IT'S A {0}
+= NEJ, DET ER EN {0}
+MODEL SET
+= MODEL SAT
+the player starts again as the model you chose
+= afspilleren starter igen som den model, du valgte
+left to Rockbox's own guess
+= overladt til Rockbox' eget gæt
+WRONG MODEL? PICK ANOTHER
+= FORKERT MODEL? VÆLG EN ANDEN
+WHICH MODEL IS IT?
+= HVILKEN MODEL ER DET?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmwaren er den samme til alle modeller: kun den model, Rockbox får at vide, ændres. rockslop skal bruge afspilleren i downloadtilstand til det og omskriver intet andet.
+model flag: {0} ({1})
+= modelflag: {0} ({1})
+its model flag stays: {0} ({1})
+= dets modelflag bliver stående: {0} ({1})
+known stock build
+= kendt original-build
+key test, confirmed
+= tastetest, bekræftet
+picked in the app
+= valgt i appen
+named on the command line
+= angivet på kommandolinjen
+no model flag written: Rockbox tells the model itself
+= intet modelflag skrevet: Rockbox finder selv modellen
+model flag cleared: Rockbox tells the model itself
+= modelflag ryddet: Rockbox finder selv modellen
+nobody answered the question about the model: no flag is written
+= ingen svarede på spørgsmålet om modellen: der skrives intet flag
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= dets firmware hører til {0}, men modelflaget siger {1}, som valgt: Rockbox kører den som den model. Hvis skærmen eller tasterne ser forkerte ud: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= flagets sektor indeholdt andre data, ikke et flag: flaget skrives oven på dem (den backup, en installation tager, beholder disse data)
+this player's partition table has no FIRM entry: no model flag was written
+= denne afspillers partitionstabel har ingen FIRM-post: der er ikke skrevet noget modelflag
+the key test: it looks like the {0}
+= tastetesten: det ligner en {0}
+the key test couldn't tell
+= tastetesten kunne ikke afgøre det
+the key ladder's ADC didn't start: the key test can't tell
+= tastestigens ADC startede ikke: tastetesten kan ikke afgøre det
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = TRÆK FOR AT DREJE

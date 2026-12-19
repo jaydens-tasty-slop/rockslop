@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triagearkiv -> {0}
 could not save the triage archive {0}: {1}
 = kunde inte spara triagearkivet {0}: {1}
+WHICH MODEL IS THIS?
+= VILKEN MODELL ÄR DET?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Den här spelarens firmware säger inte vilken modell den är. Rockbox sparar svaret i spelarens flash. Välj själv, eller låt rockslop testa dess knappar.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Knapptestet kunde inte avgöra det. Välj modell själv eller försök med testet igen.
+IT'S A {0}
+= DET ÄR EN {0}
+TEST ITS KEYS
+= TESTA KNAPPARNA
+LEAVE IT TO ROCKBOX
+= LÅT ROCKBOX GISSA
+The keys look like a {0}. Is it?
+= Knapparna ser ut som en {0}. Stämmer det?
+YES, A {0}
+= JA, EN {0}
+NO, IT'S A {0}
+= NEJ, DET ÄR EN {0}
+MODEL SET
+= MODELL SATT
+the player starts again as the model you chose
+= spelaren startar om som den modell du valde
+left to Rockbox's own guess
+= överlåtet åt Rockboxs egen gissning
+WRONG MODEL? PICK ANOTHER
+= FEL MODELL? VÄLJ EN ANNAN
+WHICH MODEL IS IT?
+= VILKEN MODELL ÄR DET?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware är densamma för alla modeller: bara modellen som Rockbox får veta ändras. rockslop behöver spelaren i nedladdningsläge för det och skriver inte över något annat.
+model flag: {0} ({1})
+= modellflagga: {0} ({1})
+its model flag stays: {0} ({1})
+= modellflaggan står kvar: {0} ({1})
+known stock build
+= känd originalbygge
+key test, confirmed
+= knapptest, bekräftat
+picked in the app
+= vald i appen
+named on the command line
+= angiven på kommandoraden
+no model flag written: Rockbox tells the model itself
+= ingen modellflagga skriven: Rockbox avgör modellen själv
+model flag cleared: Rockbox tells the model itself
+= modellflagga rensad: Rockbox avgör modellen själv
+nobody answered the question about the model: no flag is written
+= ingen svarade på frågan om modellen: ingen flagga skrivs
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= dess firmware är {0}s, men modellflaggan säger {1}, som valt: Rockbox kör den som den modellen. Om skärmen eller knapparna ser fel ut: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= flaggans sektor innehöll andra data, inte en flagga: flaggan skrivs över dem (backupen en installation tar behåller dessa data)
+this player's partition table has no FIRM entry: no model flag was written
+= den här spelarens partitionstabell har ingen FIRM-post: ingen modellflagga skrevs
+the key test: it looks like the {0}
+= knapptestet: det ser ut som en {0}
+the key test couldn't tell
+= knapptestet kunde inte avgöra det
+the key ladder's ADC didn't start: the key test can't tell
+= knappstegens ADC startade inte: knapptestet kan inte avgöra det
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = DRA FÖR ATT SNURRA

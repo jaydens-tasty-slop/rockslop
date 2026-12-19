@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = archive de triage -> {0}
 could not save the triage archive {0}: {1}
 = impossible d'enregistrer l'archive de triage {0} : {1}
+WHICH MODEL IS THIS?
+= QUEL MODÈLE EST-CE ?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Le firmware de ce lecteur ne dit pas de quel modèle il s'agit. Rockbox garde la réponse dans le flash du lecteur. Choisissez vous-même, ou laissez rockslop tester ses touches.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Le test des touches n'a pas pu trancher. Choisissez le modèle vous-même, ou refaites le test.
+IT'S A {0}
+= C'EST UN {0}
+TEST ITS KEYS
+= TESTER LES TOUCHES
+LEAVE IT TO ROCKBOX
+= LAISSER ROCKBOX
+The keys look like a {0}. Is it?
+= Les touches ressemblent à celles d'un {0}. C'est bien ça ?
+YES, A {0}
+= OUI, UN {0}
+NO, IT'S A {0}
+= NON, UN {0}
+MODEL SET
+= MODÈLE DÉFINI
+the player starts again as the model you chose
+= le lecteur redémarre avec le modèle choisi
+left to Rockbox's own guess
+= laissé à l'appréciation de Rockbox
+WRONG MODEL? PICK ANOTHER
+= MAUVAIS MODÈLE ? EN CHOISIR UN AUTRE
+WHICH MODEL IS IT?
+= QUEL EST LE MODÈLE ?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Le firmware est le même pour tous les modèles : seul le modèle indiqué à Rockbox change. rockslop a besoin du lecteur en mode téléchargement pour cela, et ne réécrit rien d'autre.
+model flag: {0} ({1})
+= indicateur de modèle : {0} ({1})
+its model flag stays: {0} ({1})
+= son indicateur de modèle reste : {0} ({1})
+known stock build
+= version d'origine connue
+key test, confirmed
+= test des touches, confirmé
+picked in the app
+= choisi dans l'appli
+named on the command line
+= indiqué en ligne de commande
+no model flag written: Rockbox tells the model itself
+= aucun indicateur de modèle écrit : Rockbox détermine le modèle lui-même
+model flag cleared: Rockbox tells the model itself
+= indicateur de modèle effacé : Rockbox détermine le modèle lui-même
+nobody answered the question about the model: no flag is written
+= personne n'a répondu à la question sur le modèle : aucun indicateur n'est écrit
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= son firmware est celui du {0}, mais l'indicateur de modèle dit {1}, comme choisi : Rockbox le fait tourner comme tel. Si l'écran ou les touches semblent faux : {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= le secteur de l'indicateur contenait d'autres données, pas un indicateur : l'indicateur s'écrit par-dessus (la sauvegarde faite à l'installation conserve ces données)
+this player's partition table has no FIRM entry: no model flag was written
+= la table de partitions de ce lecteur n'a pas d'entrée FIRM : aucun indicateur de modèle écrit
+the key test: it looks like the {0}
+= le test des touches : on dirait le {0}
+the key test couldn't tell
+= le test des touches n'a pas pu trancher
+the key ladder's ADC didn't start: the key test can't tell
+= l'ADC de l'échelle de touches n'a pas démarré : le test des touches ne peut pas trancher
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = GLISSER POUR TOURNER

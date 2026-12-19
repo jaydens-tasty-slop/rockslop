@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triage-arkisto -> {0}
 could not save the triage archive {0}: {1}
 = triage-arkiston {0} tallennus epäonnistui: {1}
+WHICH MODEL IS THIS?
+= MIKÄ MALLI TÄMÄ ON?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Soittimen firmware ei kerro, mikä malli se on. Rockbox pitää vastauksen soittimen flashissa. Valitse itse tai anna rockslopin testata sen näppäimet.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Näppäintesti ei osannut sanoa. Valitse malli itse tai kokeile testiä uudelleen.
+IT'S A {0}
+= SE ON {0}
+TEST ITS KEYS
+= TESTAA NÄPPÄIMET
+LEAVE IT TO ROCKBOX
+= JÄTÄ ROCKBOXILLE
+The keys look like a {0}. Is it?
+= Näppäimet näyttävät mallilta {0}. Onko se?
+YES, A {0}
+= KYLLÄ, {0}
+NO, IT'S A {0}
+= EI, SE ON {0}
+MODEL SET
+= MALLI ASETETTU
+the player starts again as the model you chose
+= soitin käynnistyy taas valitsemanasi mallina
+left to Rockbox's own guess
+= jätetty Rockboxin omalle arvaukselle
+WRONG MODEL? PICK ANOTHER
+= VÄÄRÄ MALLI? VALITSE TOINEN
+WHICH MODEL IS IT?
+= MIKÄ MALLI SE ON?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware on sama kaikille malleille: vain Rockboxille kerrottu malli muuttuu. rockslop tarvitsee siihen soittimen lataustilassa eikä kirjoita mitään muuta uudelleen.
+model flag: {0} ({1})
+= mallilippu: {0} ({1})
+its model flag stays: {0} ({1})
+= mallilippu pysyy: {0} ({1})
+known stock build
+= tunnettu tehdasversio
+key test, confirmed
+= näppäintesti, vahvistettu
+picked in the app
+= valittu sovelluksessa
+named on the command line
+= annettu komentorivillä
+no model flag written: Rockbox tells the model itself
+= mallilippua ei kirjoitettu: Rockbox selvittää mallin itse
+model flag cleared: Rockbox tells the model itself
+= mallilippu tyhjennetty: Rockbox selvittää mallin itse
+nobody answered the question about the model: no flag is written
+= kukaan ei vastannut mallia koskevaan kysymykseen: lippua ei kirjoiteta
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= sen firmware on mallin {0}, mutta mallilippu sanoo {1}, kuten valittiin: Rockbox ajaa sitä sinä. Jos näyttö tai näppäimet näyttävät väärältä: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= lipun sektorissa oli muuta dataa, ei lippua: lippu kirjoitetaan sen päälle (asennuksen ottama varmuuskopio säilyttää sen datan)
+this player's partition table has no FIRM entry: no model flag was written
+= tämän soittimen osiotaulussa ei ole FIRM-merkintää: mallilippua ei kirjoitettu
+the key test: it looks like the {0}
+= näppäintesti: se näyttää mallilta {0}
+the key test couldn't tell
+= näppäintesti ei osannut sanoa
+the key ladder's ADC didn't start: the key test can't tell
+= näppäinsarjan ADC ei käynnistynyt: näppäintesti ei osaa sanoa
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VEDÄ JA PYÖRITÄ

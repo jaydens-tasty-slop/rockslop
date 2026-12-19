@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = arxiu de diagnòstic -> {0}
 could not save the triage archive {0}: {1}
 = no s'ha pogut desar l'arxiu de diagnòstic {0}: {1}
+WHICH MODEL IS THIS?
+= QUIN MODEL ÉS AQUEST?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= El firmware d'aquest reproductor no diu de quin model és. Rockbox desa la resposta a la flash del reproductor. Tria-ho tu mateix o deixa que rockslop en provi les tecles.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= La prova de tecles no ha pogut determinar-ho. Tria el model tu mateix o torna a provar.
+IT'S A {0}
+= ÉS UN {0}
+TEST ITS KEYS
+= PROVA LES TECLES
+LEAVE IT TO ROCKBOX
+= DEIXA-HO A ROCKBOX
+The keys look like a {0}. Is it?
+= Les tecles semblen d'un {0}. Ho és?
+YES, A {0}
+= SÍ, UN {0}
+NO, IT'S A {0}
+= NO, ÉS UN {0}
+MODEL SET
+= MODEL FIXAT
+the player starts again as the model you chose
+= el reproductor torna a arrencar amb el model que has triat
+left to Rockbox's own guess
+= deixat a l'endevinació de Rockbox
+WRONG MODEL? PICK ANOTHER
+= MODEL INCORRECTE? TRIA'N UN ALTRE
+WHICH MODEL IS IT?
+= QUIN MODEL ÉS?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= El firmware és el mateix per a tots els models: només canvia el model que se li diu a Rockbox. rockslop necessita el reproductor en mode descàrrega per a això i no reescriu res més.
+model flag: {0} ({1})
+= indicador de model: {0} ({1})
+its model flag stays: {0} ({1})
+= el seu indicador de model es manté: {0} ({1})
+known stock build
+= versió original coneguda
+key test, confirmed
+= prova de tecles, confirmat
+picked in the app
+= triat a l'aplicació
+named on the command line
+= indicat a la línia d'ordres
+no model flag written: Rockbox tells the model itself
+= no s'ha escrit cap indicador de model: Rockbox sap el model per si mateix
+model flag cleared: Rockbox tells the model itself
+= indicador de model esborrat: Rockbox sap el model per si mateix
+nobody answered the question about the model: no flag is written
+= ningú no ha respost la pregunta sobre el model: no s'escriu cap indicador
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= el seu firmware és el del {0}, però l'indicador de model diu {1}, tal com s'ha triat: Rockbox l'executa com a tal. Si la pantalla o les tecles es veuen malament: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= el sector de l'indicador tenia altres dades, no un indicador: l'indicador s'escriu al damunt (la còpia que fa la instal·lació conserva aquestes dades)
+this player's partition table has no FIRM entry: no model flag was written
+= la taula de particions d'aquest reproductor no té cap entrada FIRM: no s'ha escrit cap indicador de model
+the key test: it looks like the {0}
+= la prova de tecles: sembla un {0}
+the key test couldn't tell
+= la prova de tecles no ha pogut determinar-ho
+the key ladder's ADC didn't start: the key test can't tell
+= l'ADC de l'escala de tecles no ha arrencat: la prova de tecles no pot determinar-ho
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ARROSSEGA PER GIRAR

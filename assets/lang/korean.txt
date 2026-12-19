@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = 트리아지 아카이브 -> {0}
 could not save the triage archive {0}: {1}
 = 트리아지 아카이브 {0}을(를) 저장할 수 없음: {1}
+WHICH MODEL IS THIS?
+= 어떤 모델인가요?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= 이 플레이어의 펌웨어는 어떤 모델인지 알려주지 않습니다. Rockbox는 답을 플레이어의 플래시에 보관합니다. 직접 고르거나, rockslop이 키를 테스트하게 하세요.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= 키 테스트로 판단할 수 없었습니다. 모델을 직접 고르거나 테스트를 다시 해 보세요.
+IT'S A {0}
+= {0}입니다
+TEST ITS KEYS
+= 키 테스트
+LEAVE IT TO ROCKBOX
+= ROCKBOX가 판단
+The keys look like a {0}. Is it?
+= 키가 {0} 같습니다. 맞나요?
+YES, A {0}
+= 예, {0}
+NO, IT'S A {0}
+= 아니요, {0}입니다
+MODEL SET
+= 모델 설정됨
+the player starts again as the model you chose
+= 플레이어가 선택한 모델로 다시 시작합니다
+left to Rockbox's own guess
+= Rockbox가 직접 판단
+WRONG MODEL? PICK ANOTHER
+= 모델이 다름? 다른 모델 선택
+WHICH MODEL IS IT?
+= 어떤 모델인가요?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= 펌웨어는 모든 모델이 같고, Rockbox에 알려 주는 모델만 달라집니다. 이를 위해 rockslop은 플레이어가 다운로드 모드여야 하며 다른 것은 다시 쓰지 않습니다.
+model flag: {0} ({1})
+= 모델 플래그: {0} ({1})
+its model flag stays: {0} ({1})
+= 모델 플래그 유지: {0} ({1})
+known stock build
+= 알려진 정품 빌드
+key test, confirmed
+= 키 테스트, 확인됨
+picked in the app
+= 프로그램에서 선택함
+named on the command line
+= 명령어로 지정함
+no model flag written: Rockbox tells the model itself
+= 모델 플래그를 쓰지 않음: Rockbox가 모델을 직접 판단함
+model flag cleared: Rockbox tells the model itself
+= 모델 플래그 삭제됨: Rockbox가 모델을 직접 판단함
+nobody answered the question about the model: no flag is written
+= 모델 질문에 답이 없음: 플래그를 쓰지 않음
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= 펌웨어는 {0}의 것이지만 선택한 대로 모델 플래그는 {1}임: Rockbox는 그 모델로 실행함. 화면이나 키가 이상하면: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= 플래그 섹터에 플래그가 아닌 다른 데이터가 있었음: 플래그를 그 위에 씀 (설치 때 만든 백업에 그 데이터가 남음)
+this player's partition table has no FIRM entry: no model flag was written
+= 이 플레이어의 파티션 테이블에 FIRM 항목이 없음: 모델 플래그를 쓰지 않음
+the key test: it looks like the {0}
+= 키 테스트: {0}으로 보임
+the key test couldn't tell
+= 키 테스트로 판단할 수 없음
+the key ladder's ADC didn't start: the key test can't tell
+= 키 래더의 ADC가 시작되지 않음: 키 테스트로 판단할 수 없음
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = 드래그하여 회전

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triázs archívum -> {0}
 could not save the triage archive {0}: {1}
 = nem sikerült menteni a triázs archívumot {0}: {1}
+WHICH MODEL IS THIS?
+= MELYIK MODELL EZ?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= A lejátszó firmware-e nem árulja el, melyik modell. A Rockbox a választ a lejátszó flash-ében tárolja. Válaszd ki magad, vagy végeztesd el a rockslop-pal a gombok tesztjét.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= A gombteszt nem tudta eldönteni. Válaszd ki a modellt magad, vagy próbáld újra a tesztet.
+IT'S A {0}
+= EZ EGY {0}
+TEST ITS KEYS
+= GOMBOK TESZTELÉSE
+LEAVE IT TO ROCKBOX
+= ROCKBOXRA BÍZOM
+The keys look like a {0}. Is it?
+= A gombok alapján ez egy {0}. Igaz?
+YES, A {0}
+= IGEN, {0}
+NO, IT'S A {0}
+= NEM, EZ EGY {0}
+MODEL SET
+= MODELL BEÁLLÍTVA
+the player starts again as the model you chose
+= a lejátszó a választott modellként indul újra
+left to Rockbox's own guess
+= a Rockbox saját tippjére bízva
+WRONG MODEL? PICK ANOTHER
+= ROSSZ MODELL? VÁLASSZ MÁSIKAT
+WHICH MODEL IS IT?
+= MELYIK MODELL EZ?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= A firmware minden modellnél ugyanaz: csak az változik, melyik modellnek tudja magát a Rockbox. Ehhez a rockslop-nak letöltő módban kell látnia a lejátszót, és semmi mást nem ír át.
+model flag: {0} ({1})
+= modelljelző: {0} ({1})
+its model flag stays: {0} ({1})
+= a modelljelző marad: {0} ({1})
+known stock build
+= ismert gyári build
+key test, confirmed
+= gombteszt, megerősítve
+picked in the app
+= az appban kiválasztva
+named on the command line
+= a parancssorban megadva
+no model flag written: Rockbox tells the model itself
+= nem íródott modelljelző: a Rockbox maga állapítja meg a modellt
+model flag cleared: Rockbox tells the model itself
+= modelljelző törölve: a Rockbox maga állapítja meg a modellt
+nobody answered the question about the model: no flag is written
+= senki sem válaszolt a modellre vonatkozó kérdésre: nem íródik jelző
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= a firmware-e {0} modellé, de a modelljelzőben {1} áll, ahogy választottad: a Rockbox annak futtatja. Ha a kijelző vagy a gombok rosszul működnek: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= a jelző szektora más adatot tartalmazott, nem jelzőt: a jelző felülírja (a telepítéskor készült mentés megőrzi az adatot)
+this player's partition table has no FIRM entry: no model flag was written
+= a lejátszó partíciós táblájában nincs FIRM bejegyzés: nem íródott modelljelző
+the key test: it looks like the {0}
+= a gombteszt: úgy néz ki, mint a {0}
+the key test couldn't tell
+= a gombteszt nem tudta eldönteni
+the key ladder's ADC didn't start: the key test can't tell
+= a gombsor ADC-je nem indult el: a gombteszt nem tudja eldönteni
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = HÚZD ÉS FORGASD

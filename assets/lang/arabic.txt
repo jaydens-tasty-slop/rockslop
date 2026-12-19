@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = أرشيف الفحص -> {0}
 could not save the triage archive {0}: {1}
 = تعذّر حفظ أرشيف الفحص {0}: {1}
+WHICH MODEL IS THIS?
+= أي طراز هذا؟
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= برنامج هذا المشغل لا يحدد طرازه. يحفظ Rockbox الجواب في فلاش المشغل. اختره بنفسك، أو دع rockslop يختبر مفاتيحه.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= لم يستطع اختبار المفاتيح الحسم. اختر الطراز بنفسك، أو أعد الاختبار.
+IT'S A {0}
+= إنه {0}
+TEST ITS KEYS
+= اختبر مفاتيحه
+LEAVE IT TO ROCKBOX
+= اتركه لـ ROCKBOX
+The keys look like a {0}. Is it?
+= المفاتيح تبدو كمفاتيح {0}. هل هو كذلك؟
+YES, A {0}
+= نعم، {0}
+NO, IT'S A {0}
+= لا، إنه {0}
+MODEL SET
+= ضُبط الطراز
+the player starts again as the model you chose
+= يبدأ المشغل من جديد بالطراز الذي اخترته
+left to Rockbox's own guess
+= ترك لتخمين Rockbox نفسه
+WRONG MODEL? PICK ANOTHER
+= طراز خاطئ؟ اختر آخر
+WHICH MODEL IS IT?
+= أي طراز هو؟
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= البرنامج الثابت واحد لكل الطرازات: الذي يتغير هو الطراز الذي يُخبَر به Rockbox فقط. يحتاج rockslop إلى المشغل في وضع التنزيل لذلك، ولا يعيد كتابة أي شيء آخر.
+model flag: {0} ({1})
+= علم الطراز: {0} ({1})
+its model flag stays: {0} ({1})
+= علم الطراز يبقى: {0} ({1})
+known stock build
+= إصدار أصلي معروف
+key test, confirmed
+= اختبار المفاتيح، مؤكَّد
+picked in the app
+= اختير في التطبيق
+named on the command line
+= حُدد في سطر الأوامر
+no model flag written: Rockbox tells the model itself
+= لم يُكتب علم الطراز: Rockbox يعرف الطراز بنفسه
+model flag cleared: Rockbox tells the model itself
+= مُسح علم الطراز: Rockbox يعرف الطراز بنفسه
+nobody answered the question about the model: no flag is written
+= لم يجب أحد عن سؤال الطراز: لا يُكتب أي علم
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= البرنامج الثابت لهذا المشغل يخص {0}، لكن علم الطراز يقول {1}، كما اخترت: يشغّله Rockbox على هذا الأساس. إذا بدت الشاشة أو المفاتيح خاطئة: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= قطاع العلم يحوي بيانات أخرى لا علمًا: سيُكتب العلم فوقها (النسخة التي يأخذها التثبيت تحتفظ بتلك البيانات)
+this player's partition table has no FIRM entry: no model flag was written
+= جدول أقسام هذا المشغل لا يحوي مدخل FIRM: لم يُكتب علم الطراز
+the key test: it looks like the {0}
+= اختبار المفاتيح: يبدو أنه {0}
+the key test couldn't tell
+= لم يستطع اختبار المفاتيح الحسم
+the key ladder's ADC didn't start: the key test can't tell
+= لم يبدأ ADC سلّم المفاتيح: لا يستطيع اختبار المفاتيح الحسم
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = اسحب للتدوير

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = arhivă de diagnostic -> {0}
 could not save the triage archive {0}: {1}
 = nu s-a putut salva arhiva de diagnostic {0}: {1}
+WHICH MODEL IS THIS?
+= CE MODEL ESTE?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware-ul acestui player nu spune ce model este. Rockbox păstrează răspunsul în memoria flash a playerului. Alege singur sau lasă rockslop să-i testeze tastele.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Testul tastelor nu a putut stabili. Alege singur modelul sau repetă testul.
+IT'S A {0}
+= ESTE UN {0}
+TEST ITS KEYS
+= TESTEAZĂ TASTELE
+LEAVE IT TO ROCKBOX
+= LASĂ PE ROCKBOX
+The keys look like a {0}. Is it?
+= Tastele par de {0}. Așa este?
+YES, A {0}
+= DA, UN {0}
+NO, IT'S A {0}
+= NU, ESTE UN {0}
+MODEL SET
+= MODEL SETAT
+the player starts again as the model you chose
+= playerul pornește din nou ca modelul ales
+left to Rockbox's own guess
+= lăsat pe seama ghicirii Rockbox
+WRONG MODEL? PICK ANOTHER
+= MODEL GREȘIT? ALEGE ALTUL
+WHICH MODEL IS IT?
+= CE MODEL ESTE?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware-ul este același pentru orice model: se schimbă doar modelul pe care îl află Rockbox. Pentru asta rockslop are nevoie ca playerul să fie în mod download și nu rescrie nimic altceva.
+model flag: {0} ({1})
+= marcajul de model: {0} ({1})
+its model flag stays: {0} ({1})
+= marcajul de model rămâne: {0} ({1})
+known stock build
+= versiune originală cunoscută
+key test, confirmed
+= test de taste, confirmat
+picked in the app
+= ales în aplicație
+named on the command line
+= indicat în linia de comandă
+no model flag written: Rockbox tells the model itself
+= niciun marcaj de model scris: Rockbox află singur modelul
+model flag cleared: Rockbox tells the model itself
+= marcaj de model șters: Rockbox află singur modelul
+nobody answered the question about the model: no flag is written
+= nimeni nu a răspuns la întrebarea despre model: nu se scrie niciun marcaj
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= firmware-ul lui este cel de {0}, dar marcajul de model spune {1}, cum s-a ales: Rockbox îl rulează ca atare. Dacă ecranul sau tastele arată greșit: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= sectorul marcajului conținea alte date, nu un marcaj: marcajul se scrie peste ele (copia făcută la instalare păstrează acele date)
+this player's partition table has no FIRM entry: no model flag was written
+= tabela de partiții a acestui player nu are intrare FIRM: nu s-a scris niciun marcaj de model
+the key test: it looks like the {0}
+= testul tastelor: seamănă cu {0}
+the key test couldn't tell
+= testul tastelor nu a putut stabili
+the key ladder's ADC didn't start: the key test can't tell
+= ADC-ul scării de taste nu a pornit: testul tastelor nu poate stabili
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = TRAGE ȘI ROTEȘTE

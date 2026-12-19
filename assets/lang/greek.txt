@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = αρχείο triage -> {0}
 could not save the triage archive {0}: {1}
 = αδυναμία αποθήκευσης αρχείου triage {0}: {1}
+WHICH MODEL IS THIS?
+= ΠΟΙΟ ΜΟΝΤΕΛΟ ΕΙΝΑΙ;
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Το firmware αυτής της συσκευής δεν λέει ποιο μοντέλο είναι. Το Rockbox κρατά την απάντηση στο flash της συσκευής. Διάλεξε μόνος σου ή άσε το rockslop να δοκιμάσει τα πλήκτρα της.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Η δοκιμή πλήκτρων δεν μπόρεσε να αποφασίσει. Διάλεξε μόνος σου το μοντέλο ή ξαναδοκίμασε.
+IT'S A {0}
+= ΕΙΝΑΙ {0}
+TEST ITS KEYS
+= ΔΟΚΙΜΗ ΠΛΗΚΤΡΩΝ
+LEAVE IT TO ROCKBOX
+= ΑΦΗΣΕ ΤΟ ΣΤΟ ROCKBOX
+The keys look like a {0}. Is it?
+= Τα πλήκτρα μοιάζουν με {0}. Είναι;
+YES, A {0}
+= ΝΑΙ, {0}
+NO, IT'S A {0}
+= ΟΧΙ, ΕΙΝΑΙ {0}
+MODEL SET
+= ΜΟΝΤΕΛΟ ΟΡΙΣΤΗΚΕ
+the player starts again as the model you chose
+= η συσκευή ξεκινά ξανά ως το μοντέλο που διάλεξες
+left to Rockbox's own guess
+= αφέθηκε στη δική του εκτίμηση του Rockbox
+WRONG MODEL? PICK ANOTHER
+= ΛΑΘΟΣ ΜΟΝΤΕΛΟ; ΔΙΑΛΕΞΕ ΑΛΛΟ
+WHICH MODEL IS IT?
+= ΠΟΙΟ ΜΟΝΤΕΛΟ ΕΙΝΑΙ;
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Το firmware είναι το ίδιο για κάθε μοντέλο: αλλάζει μόνο το μοντέλο που λέγεται στο Rockbox. Για αυτό το rockslop χρειάζεται τη συσκευή σε λειτουργία λήψης και δεν ξαναγράφει τίποτα άλλο.
+model flag: {0} ({1})
+= σημαία μοντέλου: {0} ({1})
+its model flag stays: {0} ({1})
+= η σημαία μοντέλου μένει: {0} ({1})
+known stock build
+= γνωστή εργοστασιακή έκδοση
+key test, confirmed
+= δοκιμή πλήκτρων, επιβεβαιωμένη
+picked in the app
+= επιλέχθηκε στην εφαρμογή
+named on the command line
+= δόθηκε στη γραμμή εντολών
+no model flag written: Rockbox tells the model itself
+= δεν γράφτηκε σημαία μοντέλου: το Rockbox βρίσκει μόνο του το μοντέλο
+model flag cleared: Rockbox tells the model itself
+= η σημαία μοντέλου διαγράφηκε: το Rockbox βρίσκει μόνο του το μοντέλο
+nobody answered the question about the model: no flag is written
+= κανείς δεν απάντησε στην ερώτηση για το μοντέλο: δεν γράφεται σημαία
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= το firmware της είναι του {0}, αλλά η σημαία μοντέλου λέει {1}, όπως επιλέχθηκε: το Rockbox το τρέχει ως τέτοιο. Αν η οθόνη ή τα πλήκτρα φαίνονται λάθος: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= ο τομέας της σημαίας είχε άλλα δεδομένα, όχι σημαία: η σημαία γράφεται από πάνω (το αντίγραφο που κάνει η εγκατάσταση κρατά αυτά τα δεδομένα)
+this player's partition table has no FIRM entry: no model flag was written
+= ο πίνακας διαμερισμάτων της συσκευής δεν έχει εγγραφή FIRM: δεν γράφτηκε σημαία μοντέλου
+the key test: it looks like the {0}
+= η δοκιμή πλήκτρων: μοιάζει με {0}
+the key test couldn't tell
+= η δοκιμή πλήκτρων δεν μπόρεσε να αποφασίσει
+the key ladder's ADC didn't start: the key test can't tell
+= το ADC της σκάλας πλήκτρων δεν ξεκίνησε: η δοκιμή πλήκτρων δεν μπορεί να αποφασίσει
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ΣΥΡΕ ΓΙΑ ΠΕΡΙΣΤΡΟΦΗ

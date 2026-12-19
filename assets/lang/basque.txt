@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = azterketa-artxiboa -> {0}
 could not save the triage archive {0}: {1}
 = ezin izan da {0} azterketa-artxiboa gorde: {1}
+WHICH MODEL IS THIS?
+= ZEIN EREDU DA HAU?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Erreproduzitzaile honen firmwareak ez du esaten zein eredu den. Rockbox-ek erantzuna erreproduzitzailearen flashean gordetzen du. Aukeratu zuk zeuk, edo utzi rockslop-i teklak probatzen.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Teklen probak ezin izan du jakin. Aukeratu eredua zuk, edo saiatu proba berriro.
+IT'S A {0}
+= {0} DA
+TEST ITS KEYS
+= PROBATU TEKLAK
+LEAVE IT TO ROCKBOX
+= UTZI ROCKBOX-I
+The keys look like a {0}. Is it?
+= Teklak {0} bat dirudite. Hala da?
+YES, A {0}
+= BAI, {0}
+NO, IT'S A {0}
+= EZ, {0} DA
+MODEL SET
+= EREDUA ZEHAZTUTA
+the player starts again as the model you chose
+= erreproduzitzailea berriro abiatzen da aukeratu duzun ereduarekin
+left to Rockbox's own guess
+= Rockbox-en neurrira utzita
+WRONG MODEL? PICK ANOTHER
+= EREDU OKERRA? AUKERATU BESTE BAT
+WHICH MODEL IS IT?
+= ZEIN EREDU DA?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmwarea berbera da eredu guztietan: Rockbox-i esaten zaion eredua baino ez da aldatzen. rockslop-ek erreproduzitzailea deskarga moduan behar du horretarako, eta ez du beste ezer berridazten.
+model flag: {0} ({1})
+= eredu-bandera: {0} ({1})
+its model flag stays: {0} ({1})
+= bere eredu-bandera berdin dago: {0} ({1})
+known stock build
+= jatorrizko bertsio ezaguna
+key test, confirmed
+= teklen proba, baieztatuta
+picked in the app
+= aplikazioan aukeratuta
+named on the command line
+= komando-lerroan izendatuta
+no model flag written: Rockbox tells the model itself
+= ez da eredu-banderarik idatzi: Rockbox-ek berak jakiten du eredua
+model flag cleared: Rockbox tells the model itself
+= eredu-bandera garbitu da: Rockbox-ek berak jakiten du eredua
+nobody answered the question about the model: no flag is written
+= inork ez dio ereduari buruzko galderari erantzun: ez da banderarik idazten
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= bere firmwarea {0}(r)ena da, baina eredu-banderak {1} dio, aukeratu bezala: Rockbox-ek hala exekutatzen du. Pantaila edo teklak gaizki badaude: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= banderaren sektorean beste datu batzuk zeuden, ez bandera: bandera haien gainean idazten da (instalazioak egiten duen babeskopiak datu horiek gordetzen ditu)
+this player's partition table has no FIRM entry: no model flag was written
+= erreproduzitzaile honen partizio-taulak ez du FIRM sarrerarik: ez da eredu-banderarik idatzi
+the key test: it looks like the {0}
+= teklen proba: {0} dirudi
+the key test couldn't tell
+= teklen probak ezin izan du jakin
+the key ladder's ADC didn't start: the key test can't tell
+= teklen eskailerako ADC-a ez da abiatu: teklen probak ezin du jakin
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ARRASTATU BIRATZEKO

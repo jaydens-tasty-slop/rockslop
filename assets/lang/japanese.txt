@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = トリアージ アーカイブ -> {0}
 could not save the triage archive {0}: {1}
 = トリアージ アーカイブ {0} を保存できません：{1}
+WHICH MODEL IS THIS?
+= どの型番ですか？
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= このプレーヤーのファームウェアからは型番が分かりません。Rockbox は答えをプレーヤーのフラッシュに保存します。自分で選択するか、rockslop にキーを調べさせてください。
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= キーテストでは判定できませんでした。型番を自分で選択するか、もう一度テストしてください。
+IT'S A {0}
+= {0} です
+TEST ITS KEYS
+= キーを調べる
+LEAVE IT TO ROCKBOX
+= ROCKBOX に任せる
+The keys look like a {0}. Is it?
+= キーは {0} のようです。合っていますか？
+YES, A {0}
+= はい、{0}
+NO, IT'S A {0}
+= いいえ、{0} です
+MODEL SET
+= 型番設定済み
+the player starts again as the model you chose
+= 選んだ型番としてプレーヤーが再起動します
+left to Rockbox's own guess
+= Rockbox 自身の推測に任せる
+WRONG MODEL? PICK ANOTHER
+= 型番が違う？ 別を選択
+WHICH MODEL IS IT?
+= どの型番ですか？
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= ファームウェアはどの型番でも同じで、Rockbox に伝える型番だけが変わります。そのため rockslop はプレーヤーがダウンロード モードである必要があり、他は何も書き換えません。
+model flag: {0} ({1})
+= 型番フラグ：{0}（{1}）
+its model flag stays: {0} ({1})
+= 型番フラグはそのまま：{0}（{1}）
+known stock build
+= 既知の標準ビルド
+key test, confirmed
+= キーテスト、確認済み
+picked in the app
+= アプリで選択
+named on the command line
+= コマンドラインで指定
+no model flag written: Rockbox tells the model itself
+= 型番フラグは書き込まれていません：Rockbox が自分で型番を判断します
+model flag cleared: Rockbox tells the model itself
+= 型番フラグを消去しました：Rockbox が自分で型番を判断します
+nobody answered the question about the model: no flag is written
+= 型番の質問に答えがありませんでした：フラグは書き込まれません
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= ファームウェアは {0} のものですが、選択どおり型番フラグは {1} です：Rockbox はその型番として動かします。画面やキーがおかしい場合：{2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= フラグのセクターにはフラグではない別のデータがありました：フラグはその上に書き込まれます（インストール時のバックアップにそのデータは残ります）
+this player's partition table has no FIRM entry: no model flag was written
+= このプレーヤーのパーティションテーブルに FIRM エントリがありません：型番フラグは書き込まれていません
+the key test: it looks like the {0}
+= キーテスト：{0} のようです
+the key test couldn't tell
+= キーテストでは判定できませんでした
+the key ladder's ADC didn't start: the key test can't tell
+= キーラダーの ADC が起動しませんでした：キーテストでは判定できません
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ドラッグで回転

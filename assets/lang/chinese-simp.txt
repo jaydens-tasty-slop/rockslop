@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = 诊断归档 -> {0}
 could not save the triage archive {0}: {1}
 = 无法保存诊断归档 {0}：{1}
+WHICH MODEL IS THIS?
+= 这是哪个型号？
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= 这台播放器的固件没有说明它是哪个型号。Rockbox 把答案保存在播放器的闪存中。请自己选择，或让 rockslop 测试它的按键。
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= 按键测试无法判断。请自己选择型号，或再试一次测试。
+IT'S A {0}
+= 是 {0}
+TEST ITS KEYS
+= 测试按键
+LEAVE IT TO ROCKBOX
+= 交给 ROCKBOX
+The keys look like a {0}. Is it?
+= 按键看起来像 {0}。是吗？
+YES, A {0}
+= 是，{0}
+NO, IT'S A {0}
+= 不，是 {0}
+MODEL SET
+= 型号已设置
+the player starts again as the model you chose
+= 播放器将以你选择的型号重新启动
+left to Rockbox's own guess
+= 交由 Rockbox 自行判断
+WRONG MODEL? PICK ANOTHER
+= 型号不对？重新选择
+WHICH MODEL IS IT?
+= 是哪个型号？
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= 所有型号的固件都相同：只有告诉 Rockbox 的型号不同。为此 rockslop 需要播放器处于下载模式，且不会改写其他任何内容。
+model flag: {0} ({1})
+= 型号标志：{0}（{1}）
+its model flag stays: {0} ({1})
+= 型号标志保持不变：{0}（{1}）
+known stock build
+= 已知原厂版本
+key test, confirmed
+= 按键测试，已确认
+picked in the app
+= 在应用中选择
+named on the command line
+= 由命令行指定
+no model flag written: Rockbox tells the model itself
+= 未写入型号标志：Rockbox 自行判断型号
+model flag cleared: Rockbox tells the model itself
+= 型号标志已清除：Rockbox 自行判断型号
+nobody answered the question about the model: no flag is written
+= 无人回答型号问题：不写入标志
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= 其固件属于 {0}，但型号标志为 {1}（按所选）：Rockbox 将按该型号运行。如果屏幕或按键不对：{2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= 标志所在扇区存有其他数据，并非标志：标志将写入该扇区（安装时所做的备份会保留这些数据）
+this player's partition table has no FIRM entry: no model flag was written
+= 此播放器的分区表中没有 FIRM 条目：未写入型号标志
+the key test: it looks like the {0}
+= 按键测试：看起来像 {0}
+the key test couldn't tell
+= 按键测试无法判断
+the key ladder's ADC didn't start: the key test can't tell
+= 按键的 ADC 未启动：按键测试无法判断
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = 拖动旋转

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = archív triáže -> {0}
 could not save the triage archive {0}: {1}
 = nepodarilo sa uložiť archív triáže {0}: {1}
+WHICH MODEL IS THIS?
+= KTORÝ MODEL JE TO?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware tohto prehrávača nehovorí, aký je to model. Rockbox si odpoveď uloží do flash pamäte prehrávača. Vyberte ju sami alebo nechajte rockslop otestovať jeho tlačidlá.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Test tlačidiel to nerozlíšil. Vyberte model sami alebo skúste test znova.
+IT'S A {0}
+= JE TO {0}
+TEST ITS KEYS
+= OTESTOVAŤ TLAČIDLÁ
+LEAVE IT TO ROCKBOX
+= PONECHAŤ ROCKBOXU
+The keys look like a {0}. Is it?
+= Tlačidlá vyzerajú ako {0}. Je to tak?
+YES, A {0}
+= ÁNO, {0}
+NO, IT'S A {0}
+= NIE, JE TO {0}
+MODEL SET
+= MODEL NASTAVENÝ
+the player starts again as the model you chose
+= prehrávač sa znova spustí ako vami zvolený model
+left to Rockbox's own guess
+= ponechané na odhad samotného Rockboxu
+WRONG MODEL? PICK ANOTHER
+= ZLÝ MODEL? VYBRAŤ INÝ
+WHICH MODEL IS IT?
+= KTORÝ MODEL JE TO?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware je pre všetky modely rovnaký: mení sa len model, ktorý sa oznámi Rockboxu. rockslop na to potrebuje prehrávač v režime sťahovania a nič iné neprepisuje.
+model flag: {0} ({1})
+= príznak modelu: {0} ({1})
+its model flag stays: {0} ({1})
+= príznak modelu ostáva: {0} ({1})
+known stock build
+= známa pôvodná zostava
+key test, confirmed
+= test tlačidiel, potvrdené
+picked in the app
+= vybrané v aplikácii
+named on the command line
+= zadané v príkazovom riadku
+no model flag written: Rockbox tells the model itself
+= príznak modelu nezapísaný: Rockbox si model zistí sám
+model flag cleared: Rockbox tells the model itself
+= príznak modelu vymazaný: Rockbox si model zistí sám
+nobody answered the question about the model: no flag is written
+= na otázku o modeli nikto neodpovedal: žiadny príznak sa nezapíše
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= jeho firmware je od {0}, ale príznak modelu hovorí {1}, ako bolo zvolené: Rockbox ho spúšťa ako tento model. Ak obrazovka alebo tlačidlá nesedia: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= sektor príznaku obsahoval iné dáta, nie príznak: príznak ich prepíše (záloha pri inštalácii tieto dáta zachová)
+this player's partition table has no FIRM entry: no model flag was written
+= tabuľka oddielov tohto prehrávača nemá záznam FIRM: príznak modelu nezapísaný
+the key test: it looks like the {0}
+= test tlačidiel: vyzerá ako {0}
+the key test couldn't tell
+= test tlačidiel nerozlíšil
+the key ladder's ADC didn't start: the key test can't tell
+= ADC rebríka tlačidiel sa nespustil: test tlačidiel nerozlíši
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ŤAHAJ A OTÁČAJ

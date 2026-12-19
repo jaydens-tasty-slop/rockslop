@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = ארכיון triage -> {0}
 could not save the triage archive {0}: {1}
 = לא ניתן לשמור את ארכיון ה-triage {0}: {1}
+WHICH MODEL IS THIS?
+= איזה דגם זה?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= הקושחה של הנגן הזה לא אומרת איזה דגם הוא. Rockbox שומר את התשובה בפלאש של הנגן. בחר בעצמך, או תן ל-rockslop לבדוק את המקשים שלו.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= בדיקת המקשים לא הצליחה להכריע. בחר את הדגם בעצמך, או נסה את הבדיקה שוב.
+IT'S A {0}
+= זה {0}
+TEST ITS KEYS
+= בדוק את המקשים
+LEAVE IT TO ROCKBOX
+= השאר ל-ROCKBOX
+The keys look like a {0}. Is it?
+= המקשים נראים כמו של {0}. נכון?
+YES, A {0}
+= כן, {0}
+NO, IT'S A {0}
+= לא, זה {0}
+MODEL SET
+= הדגם נקבע
+the player starts again as the model you chose
+= הנגן יופעל שוב כדגם שבחרת
+left to Rockbox's own guess
+= הושאר לניחוש של Rockbox עצמו
+WRONG MODEL? PICK ANOTHER
+= דגם שגוי? בחר אחר
+WHICH MODEL IS IT?
+= איזה דגם זה?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= הקושחה זהה לכל הדגמים: רק הדגם שנאמר ל-Rockbox משתנה. לשם כך rockslop צריך את הנגן במצב הורדה, ואינו כותב מחדש שום דבר אחר.
+model flag: {0} ({1})
+= דגל דגם: {0} ({1})
+its model flag stays: {0} ({1})
+= דגל הדגם נשאר: {0} ({1})
+known stock build
+= גרסה מקורית מוכרת
+key test, confirmed
+= בדיקת מקשים, אושר
+picked in the app
+= נבחר באפליקציה
+named on the command line
+= צוין בשורת הפקודה
+no model flag written: Rockbox tells the model itself
+= לא נכתב דגל דגם: Rockbox קובע את הדגם בעצמו
+model flag cleared: Rockbox tells the model itself
+= דגל הדגם נמחק: Rockbox קובע את הדגם בעצמו
+nobody answered the question about the model: no flag is written
+= איש לא ענה על השאלה לגבי הדגם: לא נכתב דגל
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= הקושחה שלו היא של {0}, אבל דגל הדגם אומר {1}, כפי שנבחר: Rockbox מריץ אותו ככזה. אם המסך או המקשים נראים שגויים: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= במקטע של הדגל היו נתונים אחרים, לא דגל: הדגל נכתב מעליהם (הגיבוי שההתקנה לוקחת שומר את הנתונים האלה)
+this player's partition table has no FIRM entry: no model flag was written
+= בטבלת המחיצות של הנגן הזה אין רשומת FIRM: לא נכתב דגל דגם
+the key test: it looks like the {0}
+= בדיקת המקשים: נראה כמו {0}
+the key test couldn't tell
+= בדיקת המקשים לא הצליחה להכריע
+the key ladder's ADC didn't start: the key test can't tell
+= ה-ADC של סולם המקשים לא התחיל: בדיקת המקשים לא יכולה להכריע
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = גרור לסיבוב

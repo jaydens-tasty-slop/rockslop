@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triage archive -> {0}
 could not save the triage archive {0}: {1}
 = hindi ma-save ang triage archive {0}: {1}
+WHICH MODEL IS THIS?
+= ALING MODELO ITO?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Hindi sinasabi ng firmware ng player na ito kung anong modelo ito. Itinatago ng Rockbox ang sagot sa flash ng player. Pumili ka mismo, o ipasubok sa rockslop ang mga key nito.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Hindi matukoy ng key test. Pumili ka mismo ng modelo o subukan ulit ang test.
+IT'S A {0}
+= ITO AY {0}
+TEST ITS KEYS
+= SUBUKAN ANG KEYS
+LEAVE IT TO ROCKBOX
+= IWAN SA ROCKBOX
+The keys look like a {0}. Is it?
+= Mukhang {0} ang mga key. Tama ba?
+YES, A {0}
+= OO, {0}
+NO, IT'S A {0}
+= HINDI, {0} ITO
+MODEL SET
+= NAITAKDA ANG MODELO
+the player starts again as the model you chose
+= magsisimula ulit ang player bilang modelong pinili mo
+left to Rockbox's own guess
+= iniwan sa sariling hula ng Rockbox
+WRONG MODEL? PICK ANOTHER
+= MALI ANG MODELO? PUMILI NG IBA
+WHICH MODEL IS IT?
+= ALIN ANG MODELO?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Pareho ang firmware sa bawat modelo: ang modelong sinasabi sa Rockbox lang ang nagbabago. Kailangan ng rockslop ang player sa download mode para dito, at wala nang ibang isinusulat.
+model flag: {0} ({1})
+= model flag: {0} ({1})
+its model flag stays: {0} ({1})
+= nananatili ang model flag nito: {0} ({1})
+known stock build
+= kilalang stock build
+key test, confirmed
+= key test, nakumpirma
+picked in the app
+= pinili sa app
+named on the command line
+= pinangalanan sa command line
+no model flag written: Rockbox tells the model itself
+= walang naisulat na model flag: ang Rockbox mismo ang nagsasabi ng modelo
+model flag cleared: Rockbox tells the model itself
+= nabura ang model flag: ang Rockbox mismo ang nagsasabi ng modelo
+nobody answered the question about the model: no flag is written
+= walang sumagot sa tanong tungkol sa modelo: walang isusulat na flag
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= ang firmware nito ay sa {0}, pero ang sabi ng model flag ay {1}, ayon sa napili: pinapatakbo ito ng Rockbox bilang iyon. Kung mukhang mali ang screen o mga key: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= may ibang data ang sector ng flag, hindi flag: isusulat ang flag sa ibabaw nito (iniingatan ng backup ng install ang data na iyon)
+this player's partition table has no FIRM entry: no model flag was written
+= walang FIRM entry ang partition table ng player na ito: walang naisulat na model flag
+the key test: it looks like the {0}
+= ang key test: mukhang {0}
+the key test couldn't tell
+= hindi matukoy ng key test
+the key ladder's ADC didn't start: the key test can't tell
+= hindi nagsimula ang ADC ng key ladder: hindi matukoy ng key test
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = I-DRAG PARA IKUTIN

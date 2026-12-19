@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = archiwum diagnozy -> {0}
 could not save the triage archive {0}: {1}
 = nie udało się zapisać archiwum diagnozy {0}: {1}
+WHICH MODEL IS THIS?
+= JAKI TO MODEL?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware tego odtwarzacza nie podaje, jakim jest modelem. Rockbox trzyma odpowiedź we flash odtwarzacza. Wybierz sam albo niech rockslop przetestuje jego przyciski.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Test przycisków nie rozstrzygnął. Wybierz model sam albo powtórz test.
+IT'S A {0}
+= TO {0}
+TEST ITS KEYS
+= TESTUJ PRZYCISKI
+LEAVE IT TO ROCKBOX
+= ZOSTAW ROCKBOXOWI
+The keys look like a {0}. Is it?
+= Przyciski pasują do modelu {0}. Zgadza się?
+YES, A {0}
+= TAK, {0}
+NO, IT'S A {0}
+= NIE, TO {0}
+MODEL SET
+= MODEL USTAWIONY
+the player starts again as the model you chose
+= odtwarzacz znów startuje jako wybrany model
+left to Rockbox's own guess
+= zostawiono domysłowi samego Rockboxa
+WRONG MODEL? PICK ANOTHER
+= ZŁY MODEL? WYBIERZ INNY
+WHICH MODEL IS IT?
+= JAKI TO MODEL?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware jest taki sam dla każdego modelu: zmienia się tylko model, o którym wie Rockbox. rockslop potrzebuje do tego odtwarzacza w trybie pobierania i niczego innego nie nadpisuje.
+model flag: {0} ({1})
+= flaga modelu: {0} ({1})
+its model flag stays: {0} ({1})
+= flaga modelu zostaje: {0} ({1})
+known stock build
+= znana fabryczna wersja
+key test, confirmed
+= test przycisków, potwierdzony
+picked in the app
+= wybrano w aplikacji
+named on the command line
+= podano w wierszu poleceń
+no model flag written: Rockbox tells the model itself
+= nie zapisano flagi modelu: Rockbox sam rozpoznaje model
+model flag cleared: Rockbox tells the model itself
+= flaga modelu wyczyszczona: Rockbox sam rozpoznaje model
+nobody answered the question about the model: no flag is written
+= nikt nie odpowiedział na pytanie o model: flaga nie zostanie zapisana
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= jego firmware pochodzi z modelu {0}, ale flaga modelu mówi {1}, jak wybrano: Rockbox uruchamia go jako ten model. Jeśli ekran lub przyciski wyglądają źle: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= sektor flagi zawierał inne dane, a nie flagę: flaga zostanie zapisana na wierzch (kopia, którą robi instalacja, zachowuje te dane)
+this player's partition table has no FIRM entry: no model flag was written
+= tablica partycji tego odtwarzacza nie ma wpisu FIRM: nie zapisano flagi modelu
+the key test: it looks like the {0}
+= test przycisków: wygląda na {0}
+the key test couldn't tell
+= test przycisków nie rozstrzygnął
+the key ladder's ADC didn't start: the key test can't tell
+= ADC drabinki przycisków nie wystartował: test przycisków nie może rozstrzygnąć
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = PRZECIĄGNIJ, BY OBRÓCIĆ

@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = diagnozės archyvas -> {0}
 could not save the triage archive {0}: {1}
 = nepavyko išsaugoti diagnozės archyvo {0}: {1}
+WHICH MODEL IS THIS?
+= KOKS ČIA MODELIS?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Šio grotuvo firmware nenurodo, koks tai modelis. Rockbox atsakymą saugo grotuvo flash atmintyje. Pasirink pats arba leisk rockslop išbandyti jo klavišus.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Klavišų testas negalėjo nustatyti. Pasirink modelį pats arba išbandyk testą dar kartą.
+IT'S A {0}
+= TAI {0}
+TEST ITS KEYS
+= IŠBANDYTI KLAVIŠUS
+LEAVE IT TO ROCKBOX
+= PALIKTI ROCKBOX
+The keys look like a {0}. Is it?
+= Klavišai atrodo kaip {0}. Ar tikrai?
+YES, A {0}
+= TAIP, {0}
+NO, IT'S A {0}
+= NE, TAI {0}
+MODEL SET
+= MODELIS NUSTATYTAS
+the player starts again as the model you chose
+= grotuvas vėl paleidžiamas kaip pasirinktas modelis
+left to Rockbox's own guess
+= paliktas pačiam Rockbox atspėti
+WRONG MODEL? PICK ANOTHER
+= NE TAS MODELIS? PASIRINKTI KITĄ
+WHICH MODEL IS IT?
+= KOKS TAI MODELIS?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware visiems modeliams tas pats: keičiasi tik modelis, apie kurį sakoma Rockbox. Tam rockslop reikia, kad grotuvas būtų atsisiuntimo režime; nieko kito neperrašoma.
+model flag: {0} ({1})
+= modelio žymė: {0} ({1})
+its model flag stays: {0} ({1})
+= modelio žymė lieka: {0} ({1})
+known stock build
+= žinoma gamyklinė versija
+key test, confirmed
+= klavišų testas, patvirtinta
+picked in the app
+= pasirinkta programoje
+named on the command line
+= nurodyta komandų eilutėje
+no model flag written: Rockbox tells the model itself
+= modelio žymė neįrašyta: Rockbox pats nustato modelį
+model flag cleared: Rockbox tells the model itself
+= modelio žymė išvalyta: Rockbox pats nustato modelį
+nobody answered the question about the model: no flag is written
+= niekas neatsakė į klausimą apie modelį: žymė neįrašoma
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= jo firmware yra {0} modelio, bet modelio žymė nurodo {1}, kaip pasirinkta: Rockbox paleidžia jį kaip tą modelį. Jei ekranas ar klavišai atrodo neteisingai: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= žymės sektoriuje buvo kiti duomenys, ne žymė: žymė rašoma ant viršaus (diegiant padaryta atsarginė kopija tuos duomenis išsaugo)
+this player's partition table has no FIRM entry: no model flag was written
+= šio grotuvo skaidinių lentelėje nėra FIRM įrašo: modelio žymė neįrašyta
+the key test: it looks like the {0}
+= klavišų testas: atrodo kaip {0}
+the key test couldn't tell
+= klavišų testas negalėjo nustatyti
+the key ladder's ADC didn't start: the key test can't tell
+= klavišų kopėčių ADC nepasileido: klavišų testas negali nustatyti
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = VILK IR SUK

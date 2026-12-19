@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = архив диагностики -> {0}
 could not save the triage archive {0}: {1}
 = не удалось сохранить архив диагностики {0}: {1}
+WHICH MODEL IS THIS?
+= КАКАЯ ЭТО МОДЕЛЬ?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Прошивка этого плеера не говорит, какая это модель. Rockbox хранит ответ во флеш-памяти плеера. Выбери сам или пусть rockslop проверит его кнопки.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Тест кнопок не смог определить. Выбери модель сам или повтори тест.
+IT'S A {0}
+= ЭТО {0}
+TEST ITS KEYS
+= ПРОВЕРИТЬ КНОПКИ
+LEAVE IT TO ROCKBOX
+= ОСТАВИТЬ ROCKBOX
+The keys look like a {0}. Is it?
+= Кнопки похожи на {0}. Так ли это?
+YES, A {0}
+= ДА, {0}
+NO, IT'S A {0}
+= НЕТ, ЭТО {0}
+MODEL SET
+= МОДЕЛЬ ЗАДАНА
+the player starts again as the model you chose
+= плеер снова запустится как выбранная модель
+left to Rockbox's own guess
+= оставлено на догадку самого Rockbox
+WRONG MODEL? PICK ANOTHER
+= НЕ ТА МОДЕЛЬ? ВЫБРАТЬ ДРУГУЮ
+WHICH MODEL IS IT?
+= КАКАЯ ЭТО МОДЕЛЬ?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Прошивка одинакова для всех моделей: меняется только модель, о которой знает Rockbox. Для этого rockslop нужен плеер в режиме загрузки; больше он ничего не перезаписывает.
+model flag: {0} ({1})
+= флаг модели: {0} ({1})
+its model flag stays: {0} ({1})
+= флаг модели остаётся: {0} ({1})
+known stock build
+= известная штатная сборка
+key test, confirmed
+= тест кнопок, подтверждено
+picked in the app
+= выбрано в приложении
+named on the command line
+= указано в командной строке
+no model flag written: Rockbox tells the model itself
+= флаг модели не записан: Rockbox определяет модель сам
+model flag cleared: Rockbox tells the model itself
+= флаг модели сброшен: Rockbox определяет модель сам
+nobody answered the question about the model: no flag is written
+= на вопрос о модели никто не ответил: флаг не записывается
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= его прошивка от {0}, но флаг модели говорит {1}, как выбрано: Rockbox запускает его как эту модель. Если экран или кнопки выглядят неправильно: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= сектор флага содержал другие данные, не флаг: флаг записывается поверх (копия, которую делает установка, сохраняет эти данные)
+this player's partition table has no FIRM entry: no model flag was written
+= в таблице разделов этого плеера нет записи FIRM: флаг модели не записан
+the key test: it looks like the {0}
+= тест кнопок: похоже на {0}
+the key test couldn't tell
+= тест кнопок не смог определить
+the key ladder's ADC didn't start: the key test can't tell
+= ADC лестницы кнопок не запустился: тест кнопок не может определить
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = ТЯНИ И КРУТИ

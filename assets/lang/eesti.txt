@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = diagnostika arhiiv -> {0}
 could not save the triage archive {0}: {1}
 = diagnostika arhiivi {0} salvestamine ebaõnnestus: {1}
+WHICH MODEL IS THIS?
+= MILLINE MUDEL SEE ON?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Selle mängija firmware ei ütle, mis mudel see on. Rockbox hoiab vastust mängija flashis. Vali ise või lase rockslopil selle nuppe testida.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Nuppude test ei osanud öelda. Vali mudel ise või proovi testi uuesti.
+IT'S A {0}
+= SEE ON {0}
+TEST ITS KEYS
+= TESTI NUPPE
+LEAVE IT TO ROCKBOX
+= JÄTA ROCKBOXI OTSUSTADA
+The keys look like a {0}. Is it?
+= Nupud sarnanevad mudeliga {0}. Kas see on see?
+YES, A {0}
+= JAH, {0}
+NO, IT'S A {0}
+= EI, SEE ON {0}
+MODEL SET
+= MUDEL MÄÄRATUD
+the player starts again as the model you chose
+= mängija käivitub uuesti valitud mudelina
+left to Rockbox's own guess
+= jäetud Rockboxi enda otsustada
+WRONG MODEL? PICK ANOTHER
+= VALE MUDEL? VALI TEINE
+WHICH MODEL IS IT?
+= MILLINE MUDEL?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware on kõigil mudelitel sama: muutub vaid mudel, mida Rockboxile öeldakse. Selleks vajab rockslop mängijat laadimisrežiimis ega kirjuta midagi muud üle.
+model flag: {0} ({1})
+= mudelilipp: {0} ({1})
+its model flag stays: {0} ({1})
+= selle mudelilipp jääb: {0} ({1})
+known stock build
+= tuntud tehase versioon
+key test, confirmed
+= nuppude test, kinnitatud
+picked in the app
+= valitud rakenduses
+named on the command line
+= antud käsureal
+no model flag written: Rockbox tells the model itself
+= mudelilippu ei kirjutatud: Rockbox tuvastab mudeli ise
+model flag cleared: Rockbox tells the model itself
+= mudelilipp tühjendatud: Rockbox tuvastab mudeli ise
+nobody answered the question about the model: no flag is written
+= mudeli küsimusele ei vastanud keegi: lippu ei kirjutata
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= selle firmware on mudeli {0} oma, aga mudelilipp ütleb {1}, nagu valitud: Rockbox käivitab selle valitud mudelina. Kui ekraan või nupud tunduvad valed: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= lipu sektoris olid muud andmed, mitte lipp: lipp kirjutatakse nende peale (paigalduse tehtav varukoopia hoiab need andmed alles)
+this player's partition table has no FIRM entry: no model flag was written
+= selle mängija partitsioonitabelis pole FIRM-kirjet: mudelilippu ei kirjutatud
+the key test: it looks like the {0}
+= nuppude test: see näeb välja nagu {0}
+the key test couldn't tell
+= nuppude test ei osanud öelda
+the key ladder's ADC didn't start: the key test can't tell
+= nuppude redeli ADC ei käivitunud: nuppude test ei oska öelda
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = LOHISTA PÖÖRAMISEKS

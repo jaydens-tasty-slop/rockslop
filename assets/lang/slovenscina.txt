@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = arhiv triaže -> {0}
 could not save the triage archive {0}: {1}
 = arhiva triaže ni bilo mogoče shraniti {0}: {1}
+WHICH MODEL IS THIS?
+= KATERI MODEL JE TO?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= Firmware tega predvajalnika ne pove, kateri model je. Rockbox shrani odgovor v flash predvajalnika. Izberite ga sami ali pa naj rockslop preizkusi njegove tipke.
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= Preizkus tipk ni mogel presoditi. Model izberite sami ali poskusite preizkus znova.
+IT'S A {0}
+= TO JE {0}
+TEST ITS KEYS
+= PREIZKUSI TIPKE
+LEAVE IT TO ROCKBOX
+= PUSTI ROCKBOXU
+The keys look like a {0}. Is it?
+= Tipke so videti kot pri {0}. Drži?
+YES, A {0}
+= DA, {0}
+NO, IT'S A {0}
+= NE, TO JE {0}
+MODEL SET
+= MODEL NASTAVLJEN
+the player starts again as the model you chose
+= predvajalnik se znova zažene kot izbrani model
+left to Rockbox's own guess
+= prepuščeno Rockboxovi lastni presoji
+WRONG MODEL? PICK ANOTHER
+= NAROBE? IZBERI DRUGEGA
+WHICH MODEL IS IT?
+= KATERI MODEL JE TO?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= Firmware je za vse modele enak: spremeni se samo model, ki ga izve Rockbox. rockslop za to potrebuje predvajalnik v načinu prenosa in ničesar drugega ne prepiše.
+model flag: {0} ({1})
+= oznaka modela: {0} ({1})
+its model flag stays: {0} ({1})
+= oznaka modela ostaja: {0} ({1})
+known stock build
+= znana tovarniška izdaja
+key test, confirmed
+= preizkus tipk, potrjeno
+picked in the app
+= izbrano v aplikaciji
+named on the command line
+= podano v ukazni vrstici
+no model flag written: Rockbox tells the model itself
+= oznaka modela ni zapisana: Rockbox model ugotovi sam
+model flag cleared: Rockbox tells the model itself
+= oznaka modela izbrisana: Rockbox model ugotovi sam
+nobody answered the question about the model: no flag is written
+= nihče ni odgovoril na vprašanje o modelu: oznaka se ne zapiše
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= njegov firmware je od {0}, oznaka modela pa pravi {1}, kot je bilo izbrano: Rockbox ga požene kot ta model. Če sta zaslon ali tipke videti napačno: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= sektor oznake je vseboval druge podatke, ne oznake: oznaka jih prepiše (kopija ob namestitvi te podatke ohrani)
+this player's partition table has no FIRM entry: no model flag was written
+= particijska tabela tega predvajalnika nima vnosa FIRM: oznaka modela ni zapisana
+the key test: it looks like the {0}
+= preizkus tipk: videti je kot {0}
+the key test couldn't tell
+= preizkus tipk ni mogel presoditi
+the key ladder's ADC didn't start: the key test can't tell
+= ADC lestvice tipk se ni zagnal: preizkus tipk ne more presoditi
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = POVLECI IN ZAVRTI

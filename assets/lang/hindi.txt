@@ -1013,6 +1013,66 @@ triage archive -> {0}
 = triage आर्काइव -> {0}
 could not save the triage archive {0}: {1}
 = triage आर्काइव {0} सहेजा न जा सका: {1}
+WHICH MODEL IS THIS?
+= यह कौन-सा मॉडल है?
+This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.
+= इस प्लेयर का फ़र्मवेयर नहीं बताता कि यह कौन-सा मॉडल है। Rockbox जवाब प्लेयर की फ़्लैश में रखता है। खुद चुनें, या rockslop से इसके बटन परखवाएँ।
+The key test couldn't tell. Choose the model yourself, or try the test again.
+= बटन परीक्षण तय नहीं कर सका। मॉडल खुद चुनें, या परीक्षण फिर आज़माएँ।
+IT'S A {0}
+= यह {0} है
+TEST ITS KEYS
+= बटन परखें
+LEAVE IT TO ROCKBOX
+= ROCKBOX पर छोड़ें
+The keys look like a {0}. Is it?
+= बटन {0} जैसे लगते हैं। क्या यही है?
+YES, A {0}
+= हाँ, {0}
+NO, IT'S A {0}
+= नहीं, यह {0} है
+MODEL SET
+= मॉडल सेट
+the player starts again as the model you chose
+= प्लेयर आपके चुने मॉडल के रूप में फिर शुरू होता है
+left to Rockbox's own guess
+= Rockbox के अपने अनुमान पर छोड़ा
+WRONG MODEL? PICK ANOTHER
+= गलत मॉडल? दूसरा चुनें
+WHICH MODEL IS IT?
+= यह कौन-सा मॉडल है?
+The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+= फ़र्मवेयर हर मॉडल के लिए एक ही है: बस Rockbox को बताया गया मॉडल बदलता है। इसके लिए rockslop को प्लेयर डाउनलोड मोड में चाहिए, और वह और कुछ दोबारा नहीं लिखता।
+model flag: {0} ({1})
+= मॉडल फ़्लैग: {0} ({1})
+its model flag stays: {0} ({1})
+= इसका मॉडल फ़्लैग वैसा ही रहेगा: {0} ({1})
+known stock build
+= ज्ञात स्टॉक बिल्ड
+key test, confirmed
+= बटन परीक्षण, पुष्ट
+picked in the app
+= ऐप में चुना गया
+named on the command line
+= कमांड लाइन पर बताया गया
+no model flag written: Rockbox tells the model itself
+= कोई मॉडल फ़्लैग नहीं लिखा: Rockbox मॉडल खुद पहचानता है
+model flag cleared: Rockbox tells the model itself
+= मॉडल फ़्लैग हटाया: Rockbox मॉडल खुद पहचानता है
+nobody answered the question about the model: no flag is written
+= मॉडल के सवाल का किसी ने जवाब नहीं दिया: कोई फ़्लैग नहीं लिखा जाता
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+= इसका फ़र्मवेयर {0} का है, पर मॉडल फ़्लैग {1} कहता है, जैसा चुना गया: Rockbox इसे वैसे ही चलाता है। अगर स्क्रीन या बटन गलत दिखें: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+= फ़्लैग के सेक्टर में फ़्लैग नहीं, दूसरा डेटा था: फ़्लैग उसके ऊपर लिखा जाता है (इंस्टॉल का लिया बैकअप वह डेटा रखता है)
+this player's partition table has no FIRM entry: no model flag was written
+= इस प्लेयर की पार्टीशन टेबल में FIRM एंट्री नहीं है: कोई मॉडल फ़्लैग नहीं लिखा
+the key test: it looks like the {0}
+= बटन परीक्षण: यह {0} जैसा दिखता है
+the key test couldn't tell
+= बटन परीक्षण तय नहीं कर सका
+the key ladder's ADC didn't start: the key test can't tell
+= बटन लैडर का ADC शुरू नहीं हुआ: बटन परीक्षण तय नहीं कर सकता
 # Clippy, and the new download-mode steps
 DRAG TO SPIN
 = घुमाने के लिए खींचें
