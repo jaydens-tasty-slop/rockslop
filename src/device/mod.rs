@@ -282,13 +282,12 @@ pub fn cancelled() -> String {
 }
 
 /// The models a YP3-family install asks about: what the build fits, or,
-/// for a build rockslop doesn't know, every model with a Rockbox build.
-pub fn model_choices(told: &[board::Board]) -> Vec<board::Board> {
-    if told.is_empty() {
-        board::Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()).collect()
-    } else {
-        told.to_vec()
-    }
+/// for a build rockslop doesn't know, every model with a Rockbox build; of
+/// those, the ones the package is for (`pkg`: its `boards`; the YP3-T28M's
+/// builds are its own).
+pub fn model_choices(told: &[board::Board], pkg: &[String]) -> Vec<board::Board> {
+    let all: Vec<board::Board> = if told.is_empty() { board::Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()).collect() } else { told.to_vec() };
+    all.into_iter().filter(|b| pkg.iter().any(|p| p == b.id())).collect()
 }
 
 /// The install's question about the model, for a build that can't say

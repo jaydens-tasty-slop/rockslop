@@ -122,6 +122,15 @@ impl Flag {
     }
 }
 
+/// The flag of a whole-flash image that still holds: its firmware is the
+/// one it was written for.
+pub fn on(img: &[u8]) -> Option<Flag> {
+    match read(sector_of(img)) {
+        Reading::Flag(f) if f.current(table_of(img)) => Some(f),
+        _ => None,
+    }
+}
+
 pub fn read(sector: &[u8]) -> Reading {
     match Flag::decode(sector) {
         Some(f) => Reading::Flag(f),
@@ -142,19 +151,52 @@ pub fn describe(sector: &[u8], table: &[u8]) -> String {
     }
 }
 
+/// What to say of a model chosen by hand (`how`: on the command line or in
+/// the app) that the firmware isn't known for: Rockbox runs it as the
+/// model chosen, and how to choose another. `known`: the models the build
+/// is known for (none: an unknown build, nothing to say).
+pub fn against(known: &[Board], b: Board, how: How) -> Option<String> {
+    if known.is_empty() || known.contains(&b) {
+        return None;
+    }
+    let names = known.iter().map(|k| k.name()).collect::<Vec<_>>().join(" / ");
+    let again = if how == How::Cli { "rockslop-cli board-flag set MODEL" } else { "WRONG MODEL? PICK ANOTHER" };
+    Some(format!(
+        "its firmware is the {names}'s, but the model flag says the {}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {again}",
+        b.name()
+    ))
+}
+
+/// Where an install's model starts, before anyone is asked: a model named
+/// on the command line; else the unit's own flag (`had`, from `on`), unless
+/// it was written as a known build that `boards` no longer names alone;
+/// else the pick. And whether to ask: a build that can't say, with no flag
+/// of its own to go by.
+pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, bool) {
+    let kept = had.filter(|f| f.how != How::Known || boards == [f.board]);
+    match (pick, kept) {
+        (Some(p @ (_, How::Cli)), _) => (Some(p), false),
+        (_, Some(f)) => (Some((f.board, f.how)), false),
+        (p, None) => (p, boards.len() != 1),
+    }
+}
+
 /// The flag an install writes. `boards`: what the flash says the unit can
 /// be; `pick`: the model the user chose, if they did, and how it is
-/// recorded. Sure (one board, the pick, if any, agreeing): the build
-/// decides. A build several boards run, or none known: the pick, if it is
-/// one of them, with no key test result behind it. A pick the firmware
-/// disagrees with doesn't override it. With nothing to go by, nothing:
-/// Rockbox's own detection is left to it.
+/// recorded (`start`, or the answer to the question). A build known for
+/// one model: that model, as a known build, unless the user chose another
+/// (Rockbox then charges at the family's lowest current, so a wrong
+/// choice is safe). Otherwise the choice; with none, nothing: Rockbox's
+/// own detection is left to it. Only the build's own model is ever
+/// recorded as known: that is what lets Rockbox charge at its current.
 pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option<Flag> {
     let family = |b: &Board| b.kind() == Kind::Yp3;
     let pick = pick.filter(|(b, _)| family(b));
     match (boards, pick) {
-        ([b], _) if family(b) => Some(Flag { board: *b, how: How::Known, firm }),
-        (bs, Some((b, how))) if bs.is_empty() || bs.contains(&b) => Some(Flag { board: b, how, firm }),
+        ([b], None) if family(b) => Some(Flag { board: *b, how: How::Known, firm }),
+        ([b], Some((p, _))) if p == *b => Some(Flag { board: *b, how: How::Known, firm }),
+        (_, Some((b, How::Known))) => Some(Flag { board: b, how: How::Gui, firm }),
+        (_, Some((b, how))) => Some(Flag { board: b, how, firm }),
         _ => None,
     }
 }
@@ -250,18 +292,56 @@ mod tests {
         // sure: one board, the pick agreeing or none
         assert_eq!(choose(&[Yp3S], None, 7), f(Yp3S, How::Known));
         assert_eq!(choose(&[Yp3S], gui(Yp3S), 7), f(Yp3S, How::Known));
-        // a build several boards run: the pick among them, else nothing
+        // a build several boards run: the choice, else nothing
         assert_eq!(choose(&[Yp3, Yp3A], gui(Yp3A), 7), f(Yp3A, How::Gui));
         assert_eq!(choose(&[Yp3, Yp3A], Some((Yp3, How::Cli)), 7), f(Yp3, How::Cli));
+        assert_eq!(choose(&[Yp3, Yp3A], Some((Yp3S, How::Cli)), 7), f(Yp3S, How::Cli));
         assert_eq!(choose(&[Yp3, Yp3A], None, 7), None);
-        assert_eq!(choose(&[Yp3, Yp3A], gui(Yp3S), 7), None);
-        // an unknown build: the pick, else nothing
+        // an unknown build: the choice, else nothing
         assert_eq!(choose(&[], gui(Yp3V), 7), f(Yp3V, How::Gui));
         assert_eq!(choose(&[], None, 7), None);
-        // the firmware disagrees with the pick: the firmware stands
-        assert_eq!(choose(&[Yp3], gui(Yp3A), 7), f(Yp3, How::Known));
+        // the user chose another model than the build's: theirs, never
+        // as a known build
+        assert_eq!(choose(&[Yp3], Some((Yp3A, How::Cli)), 7), f(Yp3A, How::Cli));
+        assert_eq!(choose(&[Yp3], Some((Yp3A, How::Tested)), 7), f(Yp3A, How::Tested));
+        assert_eq!(choose(&[Yp3, Yp3A], Some((Yp3A, How::Known)), 7), f(Yp3A, How::Gui));
         // never another family's model
         assert_eq!(choose(&[Ts17], None, 7), None);
         assert_eq!(choose(&[], gui(Yp4), 7), None);
+    }
+
+    /// A reinstall keeps the model the unit was given, without asking
+    /// again; a model named on the command line replaces it.
+    #[test]
+    fn where_an_install_starts() {
+        use Board::*;
+        let had = |board, how| Some(Flag { board, how, firm: 7 });
+        let (gui, cli) = (Some((Yp3, How::Gui)), Some((Yp3S, How::Cli)));
+        // nothing on it: a shared or unknown build asks, a known one doesn't
+        assert_eq!(start(&[Yp3, Yp3A], None, gui), (gui, true));
+        assert_eq!(start(&[], None, None), (None, true));
+        assert_eq!(start(&[Yp3A], None, None), (None, false));
+        // its own flag stands, whatever the app had selected
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), gui), (Some((Yp3A, How::Tested)), false));
+        assert_eq!(start(&[Yp3], had(Yp3A, How::Gui), gui), (Some((Yp3A, How::Gui)), false));
+        assert_eq!(start(&[Yp3A], had(Yp3A, How::Known), None), (Some((Yp3A, How::Known)), false));
+        // but not a known build's flag that the build no longer names
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3, How::Known), None), (None, true));
+        // a model named on the command line wins
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), cli), (cli, false));
+    }
+
+    /// A choice the firmware disagrees with is said plainly, with the way
+    /// to change it; one it agrees with, or an unknown build, says nothing.
+    #[test]
+    fn a_choice_against_the_firmware() {
+        use Board::*;
+        let w = against(&[Yp3], Yp3A, How::Cli).unwrap();
+        assert!(w.starts_with("its firmware is the YP3's, but the model flag says the YP3-A"), "{w}");
+        assert!(w.ends_with("rockslop-cli board-flag set MODEL"), "{w}");
+        let w = against(&[Yp3, Yp3A], Yp3S, How::Gui).unwrap();
+        assert!(w.contains("the YP3 / YP3-A's") && w.ends_with("WRONG MODEL? PICK ANOTHER"), "{w}");
+        assert_eq!(against(&[Yp3, Yp3A], Yp3A, How::Cli), None);
+        assert_eq!(against(&[], Yp3V, How::Cli), None);
     }
 }

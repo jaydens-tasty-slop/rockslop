@@ -817,14 +817,22 @@ impl Real {
     /// The model flag, once the images are in and checked (a flag on a
     /// player whose firmware didn't land would mislead Rockbox): its sector
     /// alone, through the same verified write. `flash`: the whole flash as
-    /// it is now. With nothing to say (None), what is there stays.
+    /// it is now. With nothing to say (None), a flag already there is
+    /// erased (one left behind would still name a model, and Rockbox would
+    /// charge at a known build's current); other data there stays
+    /// (rockslop issue 9's YP3).
     fn put_flag(&mut self, d: &mut Dev, kind: Kind, flash: &[u8], flag: Option<flag::Flag>, ev: &Sink) -> Result<(), String> {
-        let Some(f) = flag else {
-            ev.info("no model flag written: Rockbox tells the model itself");
-            return Ok(());
-        };
-        self.set_flag(d, kind, flash, Some(f), ev)?;
-        ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+        match flag {
+            Some(f) => {
+                self.set_flag(d, kind, flash, Some(f), ev)?;
+                ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+            }
+            None if matches!(flag::read(flag::sector_of(flash)), flag::Reading::Flag(_)) => {
+                self.set_flag(d, kind, flash, None, ev)?;
+                ev.ok("model flag cleared: Rockbox tells the model itself");
+            }
+            None => ev.info("no model flag written: Rockbox tells the model itself"),
+        }
         Ok(())
     }
 
@@ -849,26 +857,35 @@ impl Real {
                 let Some(firm) = flag::firm_len(&table) else {
                     return Err(err!(E161, "this player's partition table has no FIRM entry: no model flag was written"));
                 };
-                match backup::boards_of_table(kind, &table)[..] {
-                    [] => {}
-                    ref known if known.contains(&b) => {}
-                    ref known => ev.warn(format!(
-                        "its firmware is a build the {} carry, not the {}'s: if the screen or keys look wrong, set another model",
-                        known.iter().map(|k| k.name()).collect::<Vec<_>>().join(" or "),
-                        b.name()
-                    )),
+                // a build known for this model alone is recorded as known,
+                // as an install would
+                let known = backup::boards_of_table(kind, &table);
+                if let Some(w) = flag::against(&known, b, how) {
+                    ev.warn(w);
                 }
-                Some(flag::Flag { board: b, how, firm })
+                Some(flag::Flag { board: b, how: if known == [b] { flag::How::Known } else { how }, firm })
             }
         };
-        // only the flag's sector is read and written: the rest of the
-        // image is a blank for `program`, which looks at that window alone
-        let mut flash = vec![0xff; kind.geometry().size as usize];
-        flash[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
-        self.set_flag(&mut d, kind, &flash, flag, ev)?;
-        match flag {
-            Some(f) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
-            None => ev.ok("model flag cleared: Rockbox tells the model itself"),
+        match (flag, flag::read(&sector)) {
+            // nothing of rockslop's to clear: other data there stays
+            // (rockslop issue 9's YP3)
+            (None, flag::Reading::Erased) => ev.ok("no model flag on it: nothing to clear"),
+            (None, flag::Reading::Other) => ev.ok("no model flag on it: its sector holds other data, left as it is"),
+            (_, there) => {
+                if there == flag::Reading::Other {
+                    ev.warn("the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)");
+                }
+                // only the flag's sector is read and written: the rest of
+                // the image is a blank for `program`, which looks at that
+                // window alone
+                let mut flash = vec![0xff; kind.geometry().size as usize];
+                flash[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
+                self.set_flag(&mut d, kind, &flash, flag, ev)?;
+                match flag {
+                    Some(f) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
+                    None => ev.ok("model flag cleared: Rockbox tells the model itself"),
+                }
+            }
         }
         self.reboot(d, kind, None, ev)?;
         ev.phase(Phase::Done);
@@ -968,7 +985,20 @@ impl Real {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
+        // the YP3 family's model for the flag: one named on the command
+        // line, the unit's own flag, or the pick; asked for below, if the
+        // build can't say and there's no flag to go by
+        let had = (kind == Kind::Yp3).then(|| flag::on(&cur)).flatten();
+        let (mut pick, asking) = flag::start(&told, had, pick);
+        let asking = asking && ask.is_some() && kind == Kind::Yp3;
+        if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
+            ev.info(format!("its model flag stays: {} ({})", f.board.id(), f.how.text()));
+        }
+        // a model chosen by hand goes in the flag over the firmware's word
+        // (`ask`: the app's, else the command line's way to change it)
+        let over = pick.filter(|_| kind == Kind::Yp3 && !asking).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli)));
         match board::fits(&pkg.boards(), &id) {
+            Ok(()) if over.is_some() => ev.warn(over.unwrap_or_default()),
             // the player plugged in isn't the one picked: say so plainly
             // (with two plugged in, the user may think it's the other)
             Ok(()) if model.is_some_and(|m| id.boards.len() == 1 && !id.boards.contains(&m)) => {
@@ -1003,9 +1033,8 @@ impl Real {
 
         // a build that can't say which model: nothing is written yet, so
         // the user is asked now
-        let mut pick = pick;
-        if let (Some(how), Dev::Yp3(y), true) = (ask, &mut d, kind == Kind::Yp3 && told.len() != 1) {
-            pick = ask_model(ev, &model_choices(&told), how, &mut |models| key_test(y, models, ev))?;
+        if let (Some(how), Dev::Yp3(y), true) = (ask, &mut d, asking) {
+            pick = ask_model(ev, &model_choices(&told, &pkg.boards()), how, &mut |models| key_test(y, models, ev))?;
         }
 
         ev.phase(Phase::Verify);

@@ -44,8 +44,8 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E157 | TS17: the package has no Rockbox image for `0x15000`. | Build it again with mkpkg.py. |
 | E158 | rockslop doesn't know this player: it answers like a YP3 or a TS17, but neither its stock firmware nor its device record or model text is one rockslop has seen. It may be another model that only looks the same. Nothing was written. | Report it (REPORT A BUG). To flash it anyway: FLASH ANYWAY on the error screen, or `--any-board` in the CLI. The backup is kept. No brakes: a warning. |
 | E159 | A model rockslop knows, with no Rockbox build yet (the YP3-V): no package is for it. Refused after the backup; nothing was written. | Nothing to do yet: its port is followed in the Rockbox issue the message names (the YP3-V: rockbox#16). |
-| E160 | YP3 family: the package would write over the sector that holds the model flag (0x1FB000). Refused; nothing was written. | Do not use this package. |
-| E161 | YP3 family, `rockslop-cli board-flag set`: the player's partition table has no FIRM entry, so there is no firmware length to tie the flag to. Nothing was written. | Report it (REPORT A BUG). |
+| E160 | YP3 family: the package would write over the sector that holds the model flag (0x1FB000). Refused after the backup; nothing was written. | Do not use this package: report it (REPORT A BUG). |
+| E161 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's partition table has no FIRM entry, so there is no firmware length to tie the flag to. Nothing was written. | Report it (REPORT A BUG). |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
 | E205 | Another tool has the player open. | Close the other tool. |
@@ -138,7 +138,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E507 | The card step waited ten minutes, and the only card that turned up was set up for a player from another family (its `.rockbox` names it): another player's card, so nothing was written to it. | Unplug the other player. If that card really is this player's, delete its `.rockbox` folder (the music stays), then SYNC THE CARD (`rockslop-cli sync`). |
 | E510 | Not enough free space on the card. Each file takes whole clusters, so the package takes more than its bytes (about 160 MiB on 32 KiB clusters). | Free some space, or copy the card's files off and format it FAT32. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. |
 | E511 | The card is formatted exFAT (or another filesystem Rockbox can't read). Nothing was written to it. | Put in a FAT32 card, or copy this card's files to the computer and format it FAT32 (README, "Format a card FAT32"), then press SYNC THE CARD. No brakes: a warning. |
-| E512 | The wait for a card in a card reader was cancelled. | Nothing to do. |
+| E512 | Cancelled while rockslop waited on you: for a card in a card reader, or for the answer to which model a YP3-family player is (nothing was written yet). | Nothing to do. |
 | E513 | The card in the card reader went away before the copy began. Nothing was written to it. | Put it back, then try again. |
 | E514 | No card turned up in a card reader within 15 minutes. | Put the player's card in a card reader, then try again. |
 | E520 | A folder could not be created on the card. | Check the card is not full or locked. The firmware is in: leave the player plugged in and running Rockbox, then SYNC THE CARD (`rockslop-cli sync`). Files already right are skipped. If it fails again: copy the card's files off, format it FAT32, try again; then another card (it may be fake, sold as bigger than it is, or worn out). |
@@ -170,7 +170,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
 | E809 | CLI triage: no new USB device turned up in time. | Plug the player in, switched on; some only show up while a key is held as the cable goes in. `--wait` gives it longer. |
 | E810 | CLI triage: a known chip turned up in its own firmware, and didn't come back in download mode in time. | Switch it off, hold one key and plug the cable in; try each key in turn (the steps it prints). `--wait` gives it longer; `--as-is` triages it in its own firmware (USB only). |
-| E811 | CLI: `board-flag set` was given something that is not a YP3-family model. | Use one of the ids it lists: yp3, yp3-s, yp3-a, yp3-v, yp3-t28m. |
+| E811 | CLI: `board-flag set` was given something that is not a YP3-family model. | Use one of the ids it lists: yp3, yp3-s, yp3-a, yp3-t28m, yp3-v. |
 | E901 | The flasher crashed. A bug. | Report it with the message. |
 | E902 | TS17: an internal command list is too long. A bug. | Report it. |
 | E903 | rockslop's own copy of the TS17 rescue stub fails its checksum. rockslop won't start. | Download rockslop again. |

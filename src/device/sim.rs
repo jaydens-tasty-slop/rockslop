@@ -155,15 +155,24 @@ impl Sim {
             ev.send(Event::Ready);
             return Ok(());
         }
+        // what its partition table names, as the real one reads it
+        let known = self.boards(Kind::Yp3).unwrap_or(vec![board::Board::Yp3]);
+        if let FlagAction::Set(b, how) = action {
+            if let Some(w) = flag::against(&known, b, how) {
+                ev.warn(w);
+            }
+        }
         ev.phase(Phase::Write);
         self.nap(300);
+        let had = self.flag.take();
         self.flag = match action {
-            FlagAction::Set(board, how) => Some(flag::Flag { board, how, firm: SIM_FIRM }),
+            FlagAction::Set(board, how) => Some(flag::Flag { board, how: if known == [board] { flag::How::Known } else { how }, firm: SIM_FIRM }),
             _ => None,
         };
-        ev.ok(match self.flag {
-            Some(f) => format!("model flag: {} ({})", f.board.id(), f.how.text()),
-            None => "model flag cleared: Rockbox tells the model itself".into(),
+        ev.ok(match (self.flag, had) {
+            (Some(f), _) => format!("model flag: {} ({})", f.board.id(), f.how.text()),
+            (None, Some(_)) => "model flag cleared: Rockbox tells the model itself".into(),
+            (None, None) => "no model flag on it: nothing to clear".into(),
         });
         self.state = Some((Kind::Yp3, Mode::Rockbox));
         ev.phase(Phase::Done);
@@ -522,9 +531,21 @@ impl Sim {
             ev.ok("backup verified: 512/512 sectors match");
             ev.probe("BOOTLOADER", "sha256 7c1e..9a04 KNOWN", Some(true));
             // (the real one asks before any of this: nothing is written yet)
-            if let (Some(how), Kind::Yp3, true) = (ask, kind, told.len() != 1) {
+            let had = self.flag.filter(|_| kind == Kind::Yp3);
+            let (started, asking) = flag::start(&told, had, pick);
+            pick = started;
+            let asking = asking && ask.is_some() && kind == Kind::Yp3;
+            if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
+                ev.info(format!("its model flag stays: {} ({})", f.board.id(), f.how.text()));
+            }
+            if let Some(w) = pick.filter(|_| kind == Kind::Yp3 && !asking).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli))) {
+                ev.warn(w);
+            }
+            if let (Some(how), true) = (ask, asking) {
                 let truth = self.really.unwrap_or(board::Board::Yp3A);
-                pick = ask_model(ev, &model_choices(&told), how, &mut |_| {
+                // the demo package is for every model of the family
+                let boards = pkg.as_ref().map_or_else(|| board::Board::of(kind).map(|b| b.id().to_string()).collect(), Package::boards);
+                pick = ask_model(ev, &model_choices(&told, &boards), how, &mut |_| {
                     for s in (1..=3).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(700);
@@ -571,11 +592,18 @@ impl Sim {
             }
         }
         ev.ok("flash checksum OK");
-        if kind == Kind::Yp3 {
-            // the way back clears the flag; an install writes it, last
-            self.flag = if restoring { None } else { flag::choose(&told, pick, SIM_FIRM) };
-            if let Some(f) = self.flag {
-                ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+        if kind == Kind::Yp3 && restoring {
+            // the way back clears the flag
+            self.flag = None;
+        } else if kind == Kind::Yp3 {
+            // an install writes it, last, or clears one it had with nothing
+            // to say
+            let had = self.flag.take();
+            self.flag = flag::choose(&told, pick, SIM_FIRM);
+            match (self.flag, had) {
+                (Some(f), _) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
+                (None, Some(_)) => ev.ok("model flag cleared: Rockbox tells the model itself"),
+                (None, None) => ev.info("no model flag written: Rockbox tells the model itself"),
             }
         }
         if kind == Kind::Yp4 && restoring {
@@ -963,7 +991,23 @@ mod tests {
         sim.run(Cmd::Flag(FlagAction::Clear), &ev).unwrap();
         assert_eq!(sim.flag, None);
         sim.run(flash(pick), &ev).unwrap();
+        // a reinstall keeps its own, whatever the app had selected; a model
+        // named on the command line replaces it
+        sim.run(flash(Some((board::Board::Yp3, flag::How::Gui))), &ev).unwrap();
+        assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3A, flag::How::Gui)));
+        sim.run(flash(Some((board::Board::Yp3S, flag::How::Cli))), &ev).unwrap();
+        assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3S, flag::How::Cli)));
         sim.run(Cmd::Restore { kind: Kind::Yp3, image: PathBuf::new(), force: false }, &ev).unwrap();
+        assert_eq!(sim.flag, None);
+        // a build known for one model: that one, as known, and set as known
+        // too; once the build is known as shared, that flag goes
+        sim.board = Some(vec![board::Board::Yp3A]);
+        sim.run(flash(None), &ev).unwrap();
+        assert_eq!(sim.flag.map(|f| f.how), Some(flag::How::Known));
+        sim.run(Cmd::Flag(FlagAction::Set(board::Board::Yp3A, flag::How::Cli)), &ev).unwrap();
+        assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3A, flag::How::Known)));
+        sim.board = Some(vec![board::Board::Yp3, board::Board::Yp3A]);
+        sim.run(flash(None), &ev).unwrap();
         assert_eq!(sim.flag, None);
     }
 

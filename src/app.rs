@@ -381,8 +381,13 @@ struct Job {
     several: bool,
     /// triage's key capture: what the user does now
     keys: Option<KeyStep>,
-    /// the install asks which model the player is (a build that can't say)
+    /// the install asks which model the player is (a build that can't say),
+    /// and the models it asks among (for the key test's NO, IT'S A ...)
     model: Option<ModelStep>,
+    model_choices: Vec<Board>,
+    /// when the question's step came, until it is answered (the demo's
+    /// --auto answers each once)
+    model_t: Option<f32>,
     /// a job that only rewrites the model flag: to this model
     flag_only: Option<Board>,
     /// how each key asked for went, in order (then the keys not listed)
@@ -1246,6 +1251,10 @@ impl App {
                     self.job.keys = k;
                 }
                 Event::Model(m) => {
+                    if let Some(ModelStep::Ask { models, .. }) = &m {
+                        self.job.model_choices = models.clone();
+                    }
+                    self.job.model_t = m.is_some().then_some(self.time);
                     if m.is_some() && self.job.model.is_none() {
                         self.audio.sfx(Sfx::Link);
                         self.kick = 0.7;
@@ -1585,12 +1594,13 @@ impl App {
                 }
                 if let Some(t) = self.link.probed_at {
                     if self.time - t > 1.6 && self.link.error.is_none() {
-                        // RETURN TO STOCK: straight on, or (with no stock
-                        // image yet) to the payload panel, which asks for one
+                        // WRONG MODEL? PICK ANOTHER: only the flag
                         if let Some(b) = self.repick.take() {
                             self.start_flag_only(b);
                             return;
                         }
+                        // RETURN TO STOCK: straight on, or (with no stock
+                        // image yet) to the payload panel, which asks for one
                         if self.to_stock && self.stock.is_some() {
                             self.start_restore();
                             return;
@@ -1639,6 +1649,20 @@ impl App {
                 }
                 if self.job.error.is_some() && self.job.ended.map(|t| self.time - t > 0.5).unwrap_or(false) {
                     self.go(Screen::Fail);
+                }
+                // the demo's --auto answers the question about the model:
+                // its keys tested, the guess taken
+                if let (true, None, Some(t0)) = (self.opts.demo && self.opts.auto, self.job.keys, self.job.model_t) {
+                    let answer = match self.job.model {
+                        Some(ModelStep::Ask { failed: false, .. }) if self.time - t0 > 4.0 => Some(ModelInput::Test),
+                        Some(ModelStep::Ask { failed: true, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Leave),
+                        Some(ModelStep::Looks(_)) if self.time - t0 > 3.0 => Some(ModelInput::Yes),
+                        _ => None,
+                    };
+                    if let Some(a) = answer {
+                        self.job.model_t = None;
+                        self.hub.model_input(a);
+                    }
                 }
             }
             Screen::Complete => {
@@ -5114,8 +5138,8 @@ impl App {
                 say(self, &mut y, &tf("The keys look like a {0}. Is it?", &[&b.name()]), 15.0, pal::ACID);
                 y += 6.0;
                 buttons.push((tf("YES, A {0}", &[&b.name()]), Tone::Primary, ModelInput::Yes));
-                for o in board::Board::of(Kind::Yp3).filter(|o| *o != b && o.port_issue().is_none()) {
-                    buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(o)));
+                for o in self.job.model_choices.iter().filter(|o| **o != b) {
+                    buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(*o)));
                 }
                 buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
             }
@@ -5464,11 +5488,6 @@ impl App {
             sz.x - x0 - 40.0,
         );
         let o = self.job.outcome.clone().unwrap_or_default();
-        // a switch's reset theme, which wants a restart: one more row
-        let r = Rect::new(x0, ty + 66.0, w, if o.restart || (o.model.is_some() && flag_only.is_none() && !restored) { 214.0 } else { 186.0 });
-        let pa = window(st, 0.5, 0.5);
-        ui::panel(r, pal::ACID, pa);
-        ui::header(&self.g, vec2(r.x + 22.0, r.y + 28.0), r.w - 44.0, tr("SESSION"), pal::ACID, pa, t);
         let el = self.job.ended.unwrap_or(t) - self.job.started;
         let mut rows: Vec<(&str, String)> = Vec::new();
         if let Some(b) = &o.backup {
@@ -5496,11 +5515,20 @@ impl App {
             }
         }
         rows.push((tr("TIME"), format!("{:02}:{:05.2}", (el / 60.0) as u32, el % 60.0)));
+        // room for four rows, as it always had; a reset theme's and the
+        // model's make it taller, and six sit a little closer. The model
+        // alone: its two
+        let step = if rows.len() > 5 { 24.0 } else { 28.0 };
+        let n = if flag_only.is_some() { rows.len() } else { rows.len().max(4) };
+        let r = Rect::new(x0, ty + 66.0, w, 74.0 + step * n as f32);
+        let pa = window(st, 0.5, 0.5);
+        ui::panel(r, pal::ACID, pa);
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 28.0), r.w - 44.0, tr("SESSION"), pal::ACID, pa, t);
         let keys: Vec<&str> = rows.iter().map(|r| r.0).collect();
         let kw = key_column(&self.g, &keys, 11.0, 88.0, r.w * 0.4);
         for (k, (key, val)) in rows.iter().enumerate() {
             let ra = window(st, 0.7 + k as f32 * 0.12, 0.4);
-            let y = r.y + 64.0 + k as f32 * 28.0;
+            let y = r.y + 64.0 + k as f32 * step;
             text::draw_fit(&self.g, Face::Mono, key, vec2(r.x + 22.0, y), 11.0, pal::alpha(pal::DIM, ra), Align::Left, kw - 8.0);
             text::draw_fit(
                 &self.g,
@@ -5529,7 +5557,14 @@ impl App {
             text::draw_spaced_fit(
                 &self.g,
                 Face::Semi,
-                &if restored { tr("UNPLUG TO FINISH").to_string() } else { format!("{}  //  {}", tr("EJECTED"), tr("UNPLUG AND ROCK")) },
+                &if restored {
+                    tr("UNPLUG TO FINISH").to_string()
+                } else if flag_only.is_some() {
+                    // (no card in this one)
+                    tr("UNPLUG AND ROCK").to_string()
+                } else {
+                    format!("{}  //  {}", tr("EJECTED"), tr("UNPLUG AND ROCK"))
+                },
                 vec2(x0, r.y + r.h + 40.0),
                 12.0,
                 pal::alpha(pal::MAGENTA, ba),
@@ -5607,7 +5642,10 @@ impl App {
         }
         y += 8.0;
         let mut chosen = None;
-        for b in Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()) {
+        // the models the package installed is for
+        let all = || Board::of(Kind::Yp3).map(|b| b.id().to_string()).collect();
+        let boards: Vec<String> = self.pkg.as_ref().map_or_else(all, |p| p.boards.clone());
+        for b in rockslop::device::model_choices(&[], &boards) {
             if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), &tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, a, true) {
                 chosen = Some(b);
             }

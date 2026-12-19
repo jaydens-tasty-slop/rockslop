@@ -241,10 +241,14 @@ check out) for Rockbox to trust before it guesses. A stock build only one
 model carries needs no question. A build several models run, or one rockslop
 doesn't know, asks which model it is: choose it directly, or **TEST ITS KEYS**
 (press the keys rockslop names; it says what they look like, and you confirm),
-or leave it to Rockbox's own guess. The done screen's **WRONG MODEL? PICK
+or leave it to Rockbox's own guess. A reinstall keeps the model the player
+was given, without asking again. The done screen's **WRONG MODEL? PICK
 ANOTHER** rewrites only that sector, as `rockslop-cli board-flag set` does;
 **RETURN TO STOCK** clears it. On the CLI, `flash yp3-a` names the model and
-asks nothing; `flash yp3 --yes` on a build that can't say writes no flag.
+asks nothing (it wins over the stock build's word and the player's own flag,
+with a warning when the build is known as another model); `flash yp3 --yes`
+on a build that can't say writes no flag. `board-flag clear` erases only a
+flag rockslop wrote, never other data in that sector.
 
 **DEMO** at the bottom of the first screen switches the GUI to the
 simulated player and back, as `--demo` does.

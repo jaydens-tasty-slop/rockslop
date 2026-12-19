@@ -959,3 +959,26 @@ left to Rockbox's own guess
 WRONG MODEL? PICK ANOTHER
 WHICH MODEL IS IT?
 The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
+
+# the device log, about the model flag (YP3 family): the model goes in the
+# player's flash for Rockbox. {0} = a model's id (yp3-a); {1} = how it was
+# decided: one of the four lines after these
+model flag: {0} ({1})
+its model flag stays: {0} ({1})
+known stock build
+key test, confirmed
+picked in the app
+named on the command line
+no model flag written: Rockbox tells the model itself
+model flag cleared: Rockbox tells the model itself
+nobody answered the question about the model: no flag is written
+# {0} = the models the player's firmware is known for (YP3, or YP3 / YP3-A);
+# {1} = the model chosen; {2} = how to choose another: the button WRONG MODEL?
+# PICK ANOTHER, or a command (which stays as it is)
+its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
+the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
+this player's partition table has no FIRM entry: no model flag was written
+# the key test that tells the model; {0} = a model's name
+the key test: it looks like the {0}
+the key test couldn't tell
+the key ladder's ADC didn't start: the key test can't tell
