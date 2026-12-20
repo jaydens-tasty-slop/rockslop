@@ -253,10 +253,10 @@ flag rockslop wrote, never other data in that sector.
 To try the question on a player rockslop knows, `ROCKSLOP_FAKE_BOARDS`
 fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`
 makes it one those models share, and an empty value one rockslop doesn't
-know. The probe's MODEL line says it's faked. It changes what is asked and
-offered, never what the flag vouches for: a flag is recorded as a known
-build only when the flash itself names that model alone, and RETURN TO
-STOCK's checks ignore it.
+know. The probe's MODEL line says it's faked; the demo takes it too. It
+changes what is asked and offered, never what the flag vouches for: a
+flag is recorded as a known build only when the flash itself names that
+model alone, and RETURN TO STOCK's checks ignore it.
 
 **DEMO** at the bottom of the first screen switches the GUI to the
 simulated player and back, as `--demo` does.
@@ -366,16 +366,20 @@ rockslop knows (`KNOWN` in `src/device/backup.rs`), and it must fit the
 player as above. To write an image anyway, whatever it is, use
 `rockslop-cli flash PLAYER IMAGE --effing-send-it`: rockslop backs the
 player up first and writes only its firmware window, never the boot
-loader, partition table or settings.
+loader, partition table or settings. It still asks first (`--yes`
+doesn't).
 
 `--all-gas-no-brakes-brick-my-player` (on `rockslop` or `rockslop-cli`)
 turns rockslop's checks into warnings: an unknown or another model, a
 boot loader or partition table the package wasn't built for, another
 flash chip, a low battery, an exFAT card. It says what it went past and
 goes on, and that may brick the player; **NO BRAKES** shows in red on
-every screen. It never goes past another chip or family, writes outside
-the firmware window (the boot loader, the partition table and the
-unit's calibration), two players plugged in at once, or the flash
+every screen. `rockslop-cli` shows each check that fails and asks before
+going on past it, and still asks before it writes (`--yes` skips both
+and goes on; off a terminal it needs `--yes`). It never goes past
+another chip or family, writes outside the firmware window (the boot
+loader, the partition table and the unit's calibration), a package over
+the model flag's sector, two players plugged in at once, or the flash
 itself failing. The backup still comes first.
 
 ## Platform setup

@@ -166,7 +166,10 @@ impl Sim {
         self.nap(300);
         let had = self.flag.take();
         self.flag = match action {
-            FlagAction::Set(board, how) => Some(flag::Flag { board, how: if known == [board] { flag::How::Known } else { how }, firm: SIM_FIRM }),
+            FlagAction::Set(board, how) => {
+                let named = self.named(Kind::Yp3).unwrap_or(vec![board::Board::Yp3]);
+                Some(flag::vouch(flag::Flag { board, how: if known == [board] { flag::How::Known } else { how }, firm: SIM_FIRM }, &named))
+            }
             _ => None,
         };
         ev.ok(match (self.flag, had) {
@@ -219,6 +222,12 @@ impl Sim {
 
     /// The models it plays: `--board`'s, else the one the user picked.
     fn boards(&self, kind: Kind) -> Option<Vec<board::Board>> {
+        board::faked(kind).or_else(|| self.named(kind))
+    }
+
+    /// What its stock build names, before ROCKSLOP_FAKE_BOARDS: only
+    /// this vouches for a flag's model.
+    fn named(&self, kind: Kind) -> Option<Vec<board::Board>> {
         self.board.clone().or_else(|| self.picked.filter(|b| b.kind() == kind).map(|b| vec![b]))
     }
 
@@ -599,7 +608,8 @@ impl Sim {
             // an install writes it, last, or clears one it had with nothing
             // to say
             let had = self.flag.take();
-            self.flag = flag::choose(&told, pick, SIM_FIRM);
+            let named = self.named(kind).unwrap_or(vec![board::Board::Yp3]);
+            self.flag = flag::choose(&told, pick, SIM_FIRM).map(|f| flag::vouch(f, &named));
             match (self.flag, had) {
                 (Some(f), _) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
                 (None, Some(_)) => ev.ok("model flag cleared: Rockbox tells the model itself"),

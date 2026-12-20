@@ -51,9 +51,10 @@
 //! looks like a supported model but whose stock firmware it hasn't seen;
 //! or with a known boot loader and another partition table, while the
 //! package writes only inside its firmware partition),
-//! --all-gas-no-brakes-brick-my-player (every check a warning, but for
-//! another chip or family, the write window, two players at once, and the
-//! flash failing; implies --effing-send-it).
+//! --all-gas-no-brakes-brick-my-player (no check stops it, but for another
+//! chip or family, the write window, a package over the model flag's
+//! sector, two players at once, and the flash failing; each failed check is
+//! asked about before it goes on, unless --yes; implies --effing-send-it).
 //!
 //! Players of one family can be different models (the YP3, YP3-S and
 //! YP3-A share one download mode): the probe names the model, and a
@@ -92,7 +93,8 @@ struct Opts {
     /// flash a player rockslop doesn't know (a lookalike, say)
     any_board: bool,
     /// --effing-send-it: flash IMAGE whatever it is (only the player's own
-    /// window, and a backup first); implies --any-board and --yes
+    /// window, and a backup first); implies --any-board. Only --yes skips
+    /// a question
     send_it: bool,
     /// a touch player's build, if named (else the one picked last time)
     flavour: Option<Flavour>,
@@ -172,15 +174,20 @@ fn main() -> ExitCode {
                 args.remove(i);
             }
             "--effing-send-it" => {
-                (o.send_it, o.any_board, o.yes) = (true, true, true);
+                (o.send_it, o.any_board) = (true, true);
                 args.remove(i);
             }
+            // checks no longer stop it, but each one that fails is asked
+            // about (past_asks below), as the confirmations are: only
+            // --yes goes on without asking
             rockslop::device::NO_BRAKES_FLAG => {
-                (o.send_it, o.any_board, o.yes) = (true, true, true);
+                o.send_it = true;
                 rockslop::device::set_no_brakes(true);
-                eprintln!("\x07!!! NO BRAKES: rockslop's checks are warnings now; it goes on past them, and that may");
-                eprintln!("!!! brick the player. Still stopped: another chip or family, writes outside the firmware");
-                eprintln!("!!! window, two players at once, and the flash failing. The backup still comes first.");
+                eprintln!("\x07!!! NO BRAKES: rockslop's checks no longer stop it. Each one that fails is shown, and it");
+                eprintln!("!!! asks before going on past it (with --yes it doesn't ask); that may brick the player.");
+                eprintln!("!!! Still stopped: another chip or family, writes outside the firmware window, a package");
+                eprintln!("!!! over the model flag's sector, two players at once, and the flash failing. The backup");
+                eprintln!("!!! still comes first.");
                 args.remove(i);
             }
             "--vanilla" | "--enhanced" => {
@@ -200,6 +207,9 @@ fn main() -> ExitCode {
             _ => i += 1,
         }
     }
+    // with the brakes off, someone at the terminal confirms each check
+    // that is gone past (--yes: nobody is asked)
+    rockslop::device::set_past_asks(rockslop::device::no_brakes() && !o.yes && std::io::stdin().is_terminal());
     // the log, for the commands that talk to a player or check a package
     if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "boot" | "board-flag" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
@@ -621,7 +631,8 @@ fn confirm(o: &Opts, what: &str) -> Result<(), String> {
         return Ok(());
     }
     terminal(what)?;
-    if matches!(ask(&format!("{what}? [y/N] "))?.trim(), "y" | "Y" | "yes") {
+    let brakes = if rockslop::device::no_brakes() { "NO BRAKES: " } else { "" };
+    if matches!(ask(&format!("{brakes}{what}? [y/N] "))?.trim(), "y" | "Y" | "yes") {
         Ok(())
     } else {
         Err(err!(E801, "cancelled"))
@@ -1163,6 +1174,8 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
     // the install's question about the model, and its models
     let mut model: Option<ModelStep> = None;
     let mut choices: Vec<Board> = Vec::new();
+    // with the brakes off: a failed check waits for its yes or no
+    let mut past = false;
     let mut phase = None;
     loop {
         for e in h.poll() {
@@ -1249,6 +1262,22 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     }
                     model = m;
                 }
+                // no brakes: the check that would have stopped it, and the
+                // user's word before it goes on
+                Event::Past(e) => {
+                    bar.done();
+                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
+                    println!("{bell}");
+                    println!("!!! NO BRAKES: this would have stopped here:");
+                    for l in wrap(&e, 74) {
+                        println!("!!!   {l}");
+                    }
+                    println!(">>> go on past it anyway? that may brick the player.   y + Enter: go on · Enter: stop here");
+                    if lines.is_none() {
+                        lines = Some(read_lines());
+                    }
+                    past = true;
+                }
                 // the key capture: the user's part, loud
                 Event::Keys(k) => {
                     let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
@@ -1328,6 +1357,12 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
         }
         // the user's answer, by the step it answers
         while let Some(l) = lines.as_ref().and_then(|rx| rx.try_recv().ok()) {
+            // a check the brakes are off for: only a yes goes on
+            if past {
+                rockslop::device::put_past_input(matches!(l.trim(), "y" | "Y" | "yes"));
+                past = false;
+                continue;
+            }
             // the question about the model (no key being asked for)
             if keys.is_none() && model.is_some() {
                 let named = l.parse::<usize>().ok().and_then(|n| choices.get(n.wrapping_sub(1)).copied());

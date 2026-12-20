@@ -80,6 +80,7 @@ pub fn event(e: &Event) {
         Event::NeedCard(b) => line("CARD", if *b { "no card in the player" } else { "card present" }),
         Event::Board(id) => line("BOARD", &format!("{} ({})", id.label(), id.why)),
         Event::Model(m) => line("MODEL", &format!("{m:?}")),
+        Event::Past(e) => line("PAST", &format!("no brakes, asked whether to go on past: {e}")),
         Event::NeedDisk(b) => line("CARD", if *b { "no USB disk from Rockbox" } else { "USB disk present" }),
         Event::NeedRestart(b) => line("CARD", if *b { "waiting for the player to be restarted into Rockbox" } else { "restarted" }),
         Event::Several(b) => line("CARD", if *b { "several Rockbox disks" } else { "one Rockbox disk" }),

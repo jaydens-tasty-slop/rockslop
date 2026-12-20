@@ -1250,6 +1250,9 @@ impl App {
                     }
                     self.job.keys = k;
                 }
+                // the GUI's brakes-off checks go on with a warning (it never
+                // asks for them: set_past_asks is the CLI's)
+                Event::Past(_) => rockslop::device::put_past_input(true),
                 Event::Model(m) => {
                     if let Some(ModelStep::Ask { models, .. }) = &m {
                         self.job.model_choices = models.clone();

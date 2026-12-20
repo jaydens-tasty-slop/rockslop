@@ -399,6 +399,9 @@ pub enum Event {
     Keys(Option<KeyStep>),
     /// the install's question about the model (None: answered)
     Model(Option<ModelStep>),
+    /// with the brakes off, a check that failed: go on past it?
+    /// (`set_past_asks`; answered with `put_past_input`)
+    Past(String),
     /// how the key just asked for went
     KeyGot(KeyGot),
     /// a kick (stock -> download mode) or probe finished
@@ -543,14 +546,30 @@ impl Sink {
         self.log(Lvl::Ok, s)
     }
     /// A check that failed: its error, or with the brakes off
-    /// (`NO_BRAKES_FLAG`) a warning, and on.
+    /// (`NO_BRAKES_FLAG`) a warning, and on. A front end that asks
+    /// (`set_past_asks`) is asked first, and a no stops there.
     pub fn past(&self, e: String) -> Result<(), String> {
-        if no_brakes() {
-            self.warn(format!("NO BRAKES, going on past: {e}"));
-            Ok(())
-        } else {
-            Err(e)
+        use std::sync::atomic::Ordering::Relaxed;
+        if !no_brakes() {
+            return Err(e);
         }
+        if PAST_ASKS.load(Relaxed) {
+            PAST_INPUT.store(0, Relaxed);
+            self.send(Event::Past(e.clone()));
+            loop {
+                match PAST_INPUT.swap(0, Relaxed) {
+                    1 => break,
+                    2 => return Err(e),
+                    _ => {}
+                }
+                if CANCEL.load(Relaxed) {
+                    return Err(cancelled());
+                }
+                std::thread::sleep(Duration::from_millis(50));
+            }
+        }
+        self.warn(format!("NO BRAKES, going on past: {e}"));
+        Ok(())
     }
     pub fn warn(&self, s: impl Into<String>) {
         self.log(Lvl::Warn, s)
@@ -680,12 +699,29 @@ pub fn hex_feed(ev: &Sink, addr: u32, data: &[u8], every: usize) {
 
 /// The switch that turns rockslop's checks into warnings, in the GUI and
 /// the CLI: whatever the player, the package or the battery, it goes on,
-/// saying what it went past. Not past what is plainly another chip or
-/// family (the wrong payload would run, or write blind), the write window
-/// (the boot loader, the partition table and the unit's calibration stay
-/// out of reach), which of two players or cards, or the flash failing.
+/// saying what it went past (the CLI at a terminal asks first). Not past
+/// what is plainly another chip or family (the wrong payload would run, or
+/// write blind), the write window (the boot loader, the partition table
+/// and the unit's calibration stay out of reach), a package over the
+/// model flag's sector, which of two players or cards, or the flash
+/// failing.
 pub const NO_BRAKES_FLAG: &str = "--all-gas-no-brakes-brick-my-player";
 static NO_BRAKES: AtomicBool = AtomicBool::new(false);
+/// The front end asks before each check is gone past (`Event::Past`), and
+/// its answer: 0 none yet, 1 go on, 2 stop.
+static PAST_ASKS: AtomicBool = AtomicBool::new(false);
+static PAST_INPUT: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+/// Whether a check the brakes are off for is asked about first (the CLI
+/// at a terminal, without --yes).
+pub fn set_past_asks(on: bool) {
+    PAST_ASKS.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// The answer to `Event::Past`: go on past that check, or stop.
+pub fn put_past_input(go: bool) {
+    PAST_INPUT.store(if go { 1 } else { 2 }, std::sync::atomic::Ordering::Relaxed);
+}
 
 /// After an install, the player came back neither running Rockbox nor in
 /// download mode within the wait: a release Rockbox that doesn't start

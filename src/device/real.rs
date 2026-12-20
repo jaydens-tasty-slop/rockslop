@@ -495,7 +495,7 @@ impl Real {
                 // sector's record (a hint; the whole flash decides after
                 // the backup)
                 let table = y.read_sector(0xD000)?;
-                let id = fake(Kind::Yp3, board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?));
+                let id = board::fake(Kind::Yp3, board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?));
                 model_line(&id, ev);
                 ev.probe("FLAG", flag::describe(&y.read_sector(flag::SECTOR)?, &table), None);
                 let (mv, charging, stopped) = y.battery_guard()?;
@@ -860,7 +860,7 @@ impl Real {
                 // a build known for this model alone is recorded as known,
                 // as an install would
                 let named = backup::boards_of_table(kind, &table);
-                let known = faked(kind).unwrap_or_else(|| named.clone());
+                let known = board::faked(kind).unwrap_or_else(|| named.clone());
                 if let Some(w) = flag::against(&known, b, how) {
                     ev.warn(w);
                 }
@@ -981,7 +981,7 @@ impl Real {
         // and a D30 look the same there, and a YP3 and a YP3-A in a build
         // both run: the model the user picked decides)
         let named = identify(kind, &cur);
-        let mut id = fake(kind, named.clone());
+        let mut id = board::fake(kind, named.clone());
         let told = id.boards.clone();
         if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
@@ -1083,7 +1083,8 @@ impl Real {
                 None => return Err(err!(E157, "this TS17 package has no Rockbox image for 0x{:06x}", ts17::APP)),
             }
         }
-        if table_differs && any_board {
+        // (here too with the brakes off, which went past E303 above)
+        if table_differs {
             match inside_firm(kind, &cur, &segs) {
                 Ok(firm) => ev.warn(format!("its partition table isn't the package's, but every write lies inside its own firmware partition ({firm}): flashing anyway, as asked")),
                 Err(e) => ev.past(e)?,
@@ -1578,25 +1579,6 @@ fn ask(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage:
                 return Ok((Said::Got(KeyGot::Seen), out));
             }
         }
-    }
-}
-
-/// For trying the model question on a player rockslop knows (testing):
-/// `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a` says a YP3-family build is one those
-/// models share, and an empty value that rockslop doesn't know it. It
-/// steers what is asked and offered, never what is vouched for: only the
-/// flash makes a flag a known build's (`flag::vouch`), and RETURN TO
-/// STOCK's checks never see it.
-fn faked(kind: Kind) -> Option<Vec<board::Board>> {
-    let v = std::env::var("ROCKSLOP_FAKE_BOARDS").ok()?;
-    (kind == Kind::Yp3).then(|| v.split(',').map(str::trim).filter_map(board::Board::from_id).filter(|b| b.kind() == kind).collect())
-}
-
-/// `id` as `faked` has it, saying so.
-fn fake(kind: Kind, id: board::Ident) -> board::Ident {
-    match faked(kind) {
-        Some(boards) => board::Ident { boards, why: format!("{}; faked by ROCKSLOP_FAKE_BOARDS", id.why), ..id },
-        None => id,
     }
 }
 
