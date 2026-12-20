@@ -250,6 +250,14 @@ with a warning when the build is known as another model); `flash yp3 --yes`
 on a build that can't say writes no flag. `board-flag clear` erases only a
 flag rockslop wrote, never other data in that sector.
 
+To try the question on a player rockslop knows, `ROCKSLOP_FAKE_BOARDS`
+fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`
+makes it one those models share, and an empty value one rockslop doesn't
+know. The probe's MODEL line says it's faked. It changes what is asked and
+offered, never what the flag vouches for: a flag is recorded as a known
+build only when the flash itself names that model alone, and RETURN TO
+STOCK's checks ignore it.
+
 **DEMO** at the bottom of the first screen switches the GUI to the
 simulated player and back, as `--demo` does.
 

@@ -201,6 +201,18 @@ pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option
     }
 }
 
+/// The flag as recorded: a known build only where the flash itself names
+/// that model alone (`named`: the unit's own identification, never a faked
+/// one), else as named by hand. Rockbox charges at a model's own current
+/// on a known build's word alone.
+pub fn vouch(f: Flag, named: &[Board]) -> Flag {
+    if f.how == How::Known && named != [f.board] {
+        Flag { how: How::Cli, ..f }
+    } else {
+        f
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -343,5 +355,17 @@ mod tests {
         assert!(w.contains("the YP3 / YP3-A's") && w.ends_with("WRONG MODEL? PICK ANOTHER"), "{w}");
         assert_eq!(against(&[Yp3, Yp3A], Yp3A, How::Cli), None);
         assert_eq!(against(&[], Yp3V, How::Cli), None);
+    }
+
+    /// Only the flash vouches for a known build: one a faked identification
+    /// says names the model alone is recorded as named by hand.
+    #[test]
+    fn only_the_flash_vouches() {
+        use Board::*;
+        assert_eq!(vouch(flag(Yp3A, How::Known), &[Yp3A]).how, How::Known);
+        assert_eq!(vouch(flag(Yp3A, How::Known), &[Yp3]).how, How::Cli);
+        assert_eq!(vouch(flag(Yp3A, How::Known), &[Yp3, Yp3A]).how, How::Cli);
+        assert_eq!(vouch(flag(Yp3A, How::Known), &[]).how, How::Cli);
+        assert_eq!(vouch(flag(Yp3A, How::Tested), &[Yp3]).how, How::Tested);
     }
 }
