@@ -22,6 +22,7 @@ use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
 use rockslop::device::{flag, real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::langslot;
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -347,6 +348,9 @@ struct PkgView {
     card: u64,
     files: usize,
     segs: Vec<(u32, u32)>,
+    /// the player languages it offers (Rockbox names, English among them);
+    /// none when its Rockbox has no language slot
+    langs: Vec<String>,
     t: f32,
 }
 
@@ -607,6 +611,8 @@ pub struct App {
     link_board: Board,
     /// a touch player's build, per package target (remembered)
     flavours: HashMap<&'static str, Flavour>,
+    /// the player language picked here (`player_lang`), while rockslop runs
+    lang_pick: Option<String>,
     /// the user read the warning for a player rockslop doesn't know, and
     /// flashes it anyway
     any_board: bool,
@@ -800,6 +806,7 @@ impl App {
             board: None,
             link_board,
             flavours,
+            lang_pick: None,
             any_board: false,
             to_stock: false,
             repick_open: false,
@@ -1452,6 +1459,9 @@ impl App {
         self.np.update(self.audio.now_playing(), self.time);
         if let Some(p) = &mut self.picker {
             p.keys(self.time);
+            if let Some(l) = p.picked.take() {
+                self.lang_pick = Some(l);
+            }
             if p.gone(self.time) {
                 self.picker = None;
             }
@@ -2159,6 +2169,7 @@ impl App {
             card: 0,
             files: 0,
             segs: Vec::new(),
+            langs: Vec::new(),
             t: self.time,
         });
         self.pkg_rx = Some(rx);
@@ -2189,6 +2200,14 @@ impl App {
             Some([b]) => Some(*b),
             _ => self.seen().and_then(|s| s.board).or((self.link_board.kind() == kind).then_some(self.link_board)),
         }
+    }
+
+    /// The player's language, for a package whose Rockbox has a language
+    /// slot: the one picked here, else rockslop's own if the package has
+    /// it, else English. None: the package has no slot.
+    fn player_lang(&self) -> Option<String> {
+        let ui = (!i18n::pseudo()).then(|| i18n::current().id);
+        player_lang(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), ui)
     }
 
     /// The build picked for this target, of a touch player's two.
@@ -2365,10 +2384,22 @@ impl App {
                     v.card = p.card_bytes();
                     v.files = p.files.len();
                     v.segs = p.flash.iter().map(|s| (s.offset, s.size)).collect();
-                    v.state = if p.get("target").and_then(Board::kind_of_target) == Some(kind) {
-                        PkgState::Ok
-                    } else {
+                    // the picker shows for a build with a language slot
+                    // (the TS17 has none)
+                    let slot = p.lang_slot().filter(|_| kind != Kind::Ts17);
+                    if let Some(Ok(_)) = slot {
+                        v.langs = p.languages();
+                        if !v.langs.iter().any(|l| l == langslot::ENGLISH) {
+                            v.langs.push(langslot::ENGLISH.into());
+                            v.langs.sort();
+                        }
+                    }
+                    v.state = if p.get("target").and_then(Board::kind_of_target) != Some(kind) {
                         PkgState::Bad(tf("built for {0}, not {1}", &[&v.target, &kind.name()]))
+                    } else if let Some(Err(e)) = slot {
+                        PkgState::Bad(i18n::msg(&e))
+                    } else {
+                        PkgState::Ok
                     };
                     done = true;
                 }
@@ -2385,6 +2416,10 @@ impl App {
                         Kind::Ts17 => vec![(0x14000, 0x13A000)],
                         Kind::Yp4 => vec![(0x10000, 0x180000)],
                     };
+                    // the demo's builds have a language slot, as a release's
+                    if kind != Kind::Ts17 {
+                        v.langs = i18n::LANGS.iter().map(|l| l.id.to_string()).collect();
+                    }
                     v.state = PkgState::Ok;
                     done = true;
                 }
@@ -2601,7 +2636,8 @@ impl App {
         let model = self.model();
         let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
         let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang: None });
+        let lang = self.player_lang();
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang });
         self.go(Screen::Execute);
     }
 
@@ -4245,6 +4281,8 @@ impl App {
         let mut retry_pkg = false;
         let mut flavour_pick = None;
         let mut chip_at = None;
+        let lang_now = self.player_lang();
+        let mut lang_open = false;
         match &self.pkg {
             _ if self.to_stock => (pick, anyway) = self.stock_panel(inner, st),
             None if self.manual => pick = self.drop_zone(inner, st, None),
@@ -4434,6 +4472,29 @@ impl App {
                             }
                             y += 24.0;
                         }
+                        // a build with a language slot: the player's
+                        // language, on a plate that opens the picker
+                        if let Some(cur) = &lang_now {
+                            let ra = clamp01((t - p.t - 0.1 * rows.len() as f32) * 4.0) * ap;
+                            y += 4.0;
+                            text::draw_fit(&self.g, Face::Mono, tr("LANGUAGE"), vec2(inner.x, y), 11.0, pal::alpha(pal::DIM, ra), Align::Left, kw - 8.0);
+                            let chip = Rect::new(inner.x + kw - 10.0, y - 18.0, inner.w - kw + 10.0, 27.0);
+                            let over = ra > 0.6 && self.ui.over(chip);
+                            let hot = self.ui.hover("player-lang", over);
+                            ui::chip(chip, pal::MAGENTA, hot, ra);
+                            let name = i18n::LANGS.iter().find(|l| l.id == cur).map_or(cur.as_str(), |l| l.name);
+                            let x = chip.x + 10.0;
+                            let nw = text::draw_fit(&self.g, Face::Semi, name, vec2(x, y), 13.0, pal::alpha(pal::ICE, ra), Align::Left, chip.w * 0.55);
+                            let more = format!("+{}", p.langs.len() - 1);
+                            text::draw_fit(&self.g, Face::Mono, &more, vec2(x + nw + 12.0, y), 11.0, pal::alpha(pal::DIM, ra), Align::Left, (chip.x + chip.w - 30.0 - x - nw - 12.0).max(0.0));
+                            let (cx, cy) = (chip.x + chip.w - 14.0, chip.y + chip.h / 2.0);
+                            let c = pal::alpha(pal::mix(pal::MAGENTA, pal::WHITE, 0.4 * hot), ra);
+                            draw_triangle(vec2(cx - 5.0, cy - 3.0), vec2(cx + 5.0, cy - 3.0), vec2(cx, cy + 3.0), c);
+                            if self.ui.click(over, Sfx::Click) {
+                                lang_open = true;
+                            }
+                            y += 28.0;
+                        }
                     }
                 }
                 let busy = matches!(p.state, PkgState::Checking(..) | PkgState::Fetching(..));
@@ -4466,6 +4527,9 @@ impl App {
         }
         if pick {
             self.pick_file();
+        }
+        if let (true, Some(p), Some(cur)) = (lang_open, &self.pkg, &lang_now) {
+            self.picker = Some(Picker::player(self.time, &p.langs, cur));
         }
         if retry_list {
             self.ask_releases();
@@ -5802,6 +5866,14 @@ impl App {
 // ---------------------------------------------------------------- bits
 
 /// A package file opened and every member checked, with progress on `tx`.
+/// The player's language, of a package's `langs`: `picked` here, else
+/// rockslop's own (`ui`), else English; None for a package without them.
+fn player_lang(langs: &[String], picked: Option<&str>, ui: Option<&str>) -> Option<String> {
+    let has = |l: &&str| langs.iter().any(|x| x == l);
+    let l = picked.filter(has).or(ui.filter(has)).unwrap_or(langslot::ENGLISH);
+    (!langs.is_empty()).then(|| l.to_string())
+}
+
 fn check_package(p: &Path, tx: &Sender<PkgMsg>) -> Result<Package, String> {
     let mut pkg = Package::open(p)?;
     let tx2 = tx.clone();
@@ -6167,5 +6239,22 @@ fn dashed(pts: &[Vec2], c: Color, time: f32) {
             d += 14.0;
         }
         phase = (phase + len) % 14.0;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::player_lang;
+
+    /// The player's language: the pick, else rockslop's own, else English;
+    /// none for a package without a language slot.
+    #[test]
+    fn player_language_default() {
+        let langs: Vec<String> = ["deutsch", "english", "francais"].map(String::from).into();
+        assert_eq!(player_lang(&langs, None, Some("deutsch")).as_deref(), Some("deutsch"));
+        assert_eq!(player_lang(&langs, Some("francais"), Some("deutsch")).as_deref(), Some("francais"));
+        assert_eq!(player_lang(&langs, None, Some("svenska")).as_deref(), Some("english"));
+        assert_eq!(player_lang(&langs, Some("svenska"), None).as_deref(), Some("english"));
+        assert_eq!(player_lang(&[], Some("deutsch"), Some("deutsch")), None);
     }
 }

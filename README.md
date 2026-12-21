@@ -217,6 +217,10 @@ rockslop-cli check  rockbox-yp3-4.0.tar.xz
 rockslop-cli probe  yp3|ts17|ts28
 rockslop-cli flash  rockbox-yp3-4.0.tar.xz
 rockslop-cli flash  yp3|ts17|ts28 [VERSION]  # the latest release (or VERSION), downloaded first
+rockslop-cli flash  PACKAGE|PLAYER --player-lang deutsch  # Rockbox's menus in that language (below);
+                                 # an install without it keeps the language the player has
+rockslop-cli languages PACKAGE   # the player languages a package offers
+rockslop-cli lang-slot PACKAGE NAME OUT [IDS OFFSET,SIZE,XIP]  # the language slot an install would write, as a file
 rockslop-cli releases [yp3|ts17|ts28]        # the releases on GitHub
 rockslop-cli fetch  yp3|ts17|ts28 [VERSION]  # download one; prints where it went
 rockslop-cli sync   PACKAGE | yp3|ts17|ts28 [VERSION]  # only the card, when the flash is done (no Down+RESET)
@@ -257,6 +261,22 @@ know. The probe's MODEL line says it's faked; the demo takes it too. It
 changes what is asked and offered, never what the flag vouches for: a
 flag is recorded as a known build only when the flash itself names that
 model alone, and RETURN TO STOCK's checks ignore it.
+
+**The player's language.** A Rockbox release with a language slot (a
+package whose MANIFEST has `lang_ids=` and `lang_slot=`) shows its menus in
+any of the languages it carries. rockslop builds the chosen language from
+the package's own `.lng` files into a 64 KiB slot in the player's flash as
+part of the install (YP3 family: 0x1E3000); English leaves the slot empty.
+The payload panel's **LANGUAGE** picks it: rockslop's own language if the
+release has it, else English. On the CLI, `--player-lang NAME` picks it, and
+an install without it keeps the one in the player's slot. Changing only the
+language is the same install again: only the slot's sectors differ, so only
+they are written. A language picked in rockslop also drops the player's own
+`lang:` setting from its card, so it follows the slot. On the player,
+Settings > Language switches between English and that language. Every
+language is offered: a script the theme's font lacks shows as boxes until a
+font that has it goes on the card. Older releases are English only, and no
+picker shows for them.
 
 **DEMO** at the bottom of the first screen switches the GUI to the
 simulated player and back, as `--demo` does.

@@ -2,6 +2,9 @@
 //! system's guess first. The whole interface previews each language as the
 //! pointer passes over it (or the arrow keys reach it); a click or Enter
 //! picks, and the choice is remembered.
+//!
+//! The same grid picks the player's language, from the ones a package
+//! carries: nothing previews, and the app takes the pick (`picked`).
 
 use crate::anim::{clamp01, ease_out_cubic, ease_out_expo};
 use crate::audio::Sfx;
@@ -11,11 +14,31 @@ use crate::i18n::{self, tr, LANGS};
 use crate::ui::{self, Tone, Ui};
 use macroquad::prelude::*;
 
-/// Grid cell 0 is "automatic", cell i the language LANGS[i - 1].
-const CELLS: usize = 1 + LANGS.len();
+/// One language on the grid.
+struct Cell {
+    /// Rockbox's name for it ("deutsch"); for "automatic", the language it
+    /// stands for
+    id: String,
+    /// what it calls itself, else its Rockbox name
+    name: String,
+    /// "automatic", which follows the system
+    auto: bool,
+}
+
+fn cell(id: &str) -> Cell {
+    let name = LANGS.iter().find(|l| l.id == id).map_or(id, |l| l.name);
+    Cell { id: id.to_string(), name: name.to_string(), auto: false }
+}
 
 pub struct Picker {
     t0: f32,
+    /// for rockslop's own interface: cell 0 is "automatic", cell i the
+    /// language LANGS[i - 1]
+    cells: Vec<Cell>,
+    /// the player's language (else rockslop's)
+    player: bool,
+    /// the player's language, once picked, for the app to take
+    pub picked: Option<String>,
     sel: usize,
     /// the cell being previewed by the pointer; held while the pointer is
     /// over the grid, so crossing the gaps between cells doesn't flicker
@@ -32,13 +55,6 @@ pub struct Picker {
     cols: usize,
 }
 
-fn lang_of(cell: usize, detected: Option<&'static str>) -> &'static str {
-    match cell {
-        0 => detected.unwrap_or("english"),
-        i => LANGS[i - 1].id,
-    }
-}
-
 impl Picker {
     pub fn open(time: f32) -> Picker {
         let detected = i18n::system();
@@ -49,8 +65,13 @@ impl Picker {
         } else {
             LANGS.iter().position(|l| l.id == cur).map(|i| i + 1).unwrap_or(0)
         };
+        let mut cells = vec![Cell { auto: true, ..cell(detected.unwrap_or("english")) }];
+        cells.extend(LANGS.iter().map(|l| cell(l.id)));
         Picker {
             t0: time,
+            cells,
+            player: false,
+            picked: None,
             sel,
             hover: None,
             shown: sel,
@@ -63,21 +84,34 @@ impl Picker {
         }
     }
 
+    /// The player's language, of `langs` (Rockbox names), `cur` chosen.
+    pub fn player(time: f32, langs: &[String], cur: &str) -> Picker {
+        let cells: Vec<Cell> = langs.iter().map(|l| cell(l)).collect();
+        let sel = cells.iter().position(|c| c.id == cur).unwrap_or(0);
+        Picker { cells, player: true, sel, shown: sel, ..Picker::open(time) }
+    }
+
     /// The close animation has finished.
     pub fn gone(&self, time: f32) -> bool {
         self.closed.map(|c| time - c > 0.35).unwrap_or(false)
     }
 
     fn pick(&mut self, time: f32) {
-        let id = lang_of(self.sel, self.detected);
-        i18n::set(id);
-        i18n::save(if self.sel == 0 { i18n::AUTO } else { id });
+        let c = &self.cells[self.sel];
+        if self.player {
+            self.picked = Some(c.id.clone());
+        } else {
+            i18n::set(&c.id);
+            i18n::save(if c.auto { i18n::AUTO } else { &c.id });
+        }
         self.shown = self.sel;
         self.closed = Some(time);
     }
 
     fn cancel(&mut self, time: f32) {
-        i18n::set(if self.was_pseudo { i18n::PSEUDO } else { self.was });
+        if !self.player {
+            i18n::set(if self.was_pseudo { i18n::PSEUDO } else { self.was });
+        }
         self.closed = Some(time);
     }
 
@@ -87,7 +121,8 @@ impl Picker {
             return;
         }
         let c = self.cols as isize;
-        let mv = |d: isize, sel: usize| (sel as isize + d).clamp(0, CELLS as isize - 1) as usize;
+        let n = self.cells.len();
+        let mv = |d: isize, sel: usize| (sel as isize + d).clamp(0, n as isize - 1) as usize;
         let mut moved = None;
         for (k, d) in [(KeyCode::Left, -1), (KeyCode::Right, 1), (KeyCode::Up, -c), (KeyCode::Down, c)] {
             if is_key_pressed(k) {
@@ -98,7 +133,7 @@ impl Picker {
             moved = Some(0);
         }
         if is_key_pressed(KeyCode::End) {
-            moved = Some(CELLS - 1);
+            moved = Some(n - 1);
         }
         if let Some(m) = moved {
             self.sel = m;
@@ -130,7 +165,7 @@ impl Picker {
         let x = p.x + 30.0;
         text::glitch_reveal(
             g,
-            tr("LANGUAGE"),
+            if self.player { tr("PLAYER LANGUAGE") } else { tr("LANGUAGE") },
             st * 2.5,
             5,
             vec2(x, p.y + 54.0),
@@ -142,17 +177,26 @@ impl Picker {
             5.0,
             pw * 0.6,
         );
-        // what the system asked for, and what it got
-        let det = match self.detected {
-            Some(d) => format!("locale {}  ->  {d}.lang", self.locale),
-            None => format!("locale {}  ->  --", self.locale),
-        };
-        text::draw_fit(g, Face::Mono, &det, vec2(p.x + pw - 30.0, p.y + 50.0), 11.0, pal::alpha(pal::DIM, a), Align::Right, pw * 0.36);
+        if self.player {
+            // the fonts are the user's business: say what that means
+            let note = tr("Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card");
+            for (k, l) in ui::wrap(g, Face::Mono, note, 11.0, pw * 0.36).iter().take(3).enumerate() {
+                text::draw(g, Face::Mono, l, vec2(p.x + pw - 30.0 - pw * 0.36, p.y + 34.0 + k as f32 * 14.0), 11.0, pal::alpha(pal::DIM, a), Align::Left);
+            }
+        } else {
+            // what the system asked for, and what it got
+            let det = match self.detected {
+                Some(d) => format!("locale {}  ->  {d}.lang", self.locale),
+                None => format!("locale {}  ->  --", self.locale),
+            };
+            text::draw_fit(g, Face::Mono, &det, vec2(p.x + pw - 30.0, p.y + 50.0), 11.0, pal::alpha(pal::DIM, a), Align::Right, pw * 0.36);
+        }
         // the grid
         let gx = Rect::new(x, p.y + 82.0, pw - 60.0, ph - 82.0 - 76.0);
         let gap = 6.0;
         self.cols = ((gx.w / 172.0) as usize).clamp(3, 6);
-        let rows = CELLS.div_ceil(self.cols);
+        let n = self.cells.len();
+        let rows = n.div_ceil(self.cols);
         let cw = (gx.w - gap * (self.cols - 1) as f32) / self.cols as f32;
         let ch = ((gx.h - gap * (rows - 1) as f32) / rows as f32).min(46.0);
         let over_grid = Rect::new(gx.x - gap, gx.y - gap, gx.w + 2.0 * gap, rows as f32 * (ch + gap) + gap).contains(ui.mouse);
@@ -160,7 +204,7 @@ impl Picker {
             self.hover = None;
         }
         let mut clicked = None;
-        for i in 0..CELLS {
+        for i in 0..n {
             let r = Rect::new(gx.x + (i % self.cols) as f32 * (cw + gap), gx.y + (i / self.cols) as f32 * (ch + gap), cw, ch);
             let ca = ease_out_cubic(clamp01((st - 0.15) * 4.0 - i as f32 * 0.035)) * (1.0 - out);
             if ca <= 0.0 {
@@ -193,17 +237,12 @@ impl Picker {
             // the language's own name; under it, its Rockbox name
             let two = ch >= 36.0;
             let ny = if two { r.y + ch * 0.5 + 1.0 } else { r.y + ch * 0.5 + 5.0 };
-            let (name, sub, nc) = if i == 0 {
-                let d = self.detected.and_then(|d| LANGS.iter().find(|l| l.id == d)).map(|l| l.name).unwrap_or("English (UK)");
-                (tr("AUTOMATIC"), d.to_string(), pal::ACID)
-            } else {
-                let l = &LANGS[i - 1];
-                (l.name, l.id.to_string(), pal::ICE)
-            };
+            let c = &self.cells[i];
+            let (name, sub, nc) = if c.auto { (tr("AUTOMATIC"), &c.name, pal::ACID) } else { (&c.name[..], &c.id, pal::ICE) };
             let nc = pal::mix(nc, pal::WHITE, h * 0.6);
             text::draw_fit(g, Face::Semi, name, vec2(r.x + 20.0, ny), 14.0, pal::alpha(nc, ca), Align::Left, cw - 30.0);
             if two {
-                text::draw_fit(g, Face::Mono, &sub, vec2(r.x + 20.0, ny + 14.0), 10.0, pal::alpha(pal::DIM, ca), Align::Left, cw - 30.0);
+                text::draw_fit(g, Face::Mono, sub, vec2(r.x + 20.0, ny + 14.0), 10.0, pal::alpha(pal::DIM, ca), Align::Left, cw - 30.0);
             }
             if i == self.shown && self.closed.is_none() {
                 // the language on screen right now
@@ -217,8 +256,8 @@ impl Picker {
         }
         // preview: the interface follows the pointer, else the selection
         let want = self.hover.unwrap_or(self.sel);
-        if want != self.shown && self.closed.is_none() {
-            i18n::set(lang_of(want, self.detected));
+        if want != self.shown && self.closed.is_none() && !self.player {
+            i18n::set(&self.cells[want].id);
             self.shown = want;
         }
         // footer

@@ -982,3 +982,18 @@ this player's partition table has no FIRM entry: no model flag was written
 the key test: it looks like the {0}
 the key test couldn't tell
 the key ladder's ADC didn't start: the key test can't tell
+
+## Player language: the language of Rockbox's own menus on the player.
+## rockslop writes it into the player's flash as it installs (a release
+## carries every language Rockbox has); English needs nothing written
+PLAYER LANGUAGE
+# a note in the player-language picker: the player draws text with its
+# theme's font, and a character that font lacks shows as an empty box
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+# the device log; {0} = a language's Rockbox name (deutsch, english), as it is
+player language: {0}
+this release has no {0}: the player shows English
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+cleared the player's own language setting: it follows the language picked here
+# {0} = an error; Settings > Language is the player's own menu
+could not clear the player's language setting ({0}): pick the language in Settings > Language
