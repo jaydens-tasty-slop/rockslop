@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Zkus nejdřív Dolů (VOL na kolečku), pak Vlevo (předchozí), pak Vpravo (další), pak VOL+, pokud má na boku tlačítka hlasitosti, pak ostatní.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop tento přehrávač zná: je to {0} a seznam ukazuje, jestli je pro něj Rockbox připravený. Něco nefunguje? NAHLÁSIT CHYBU založí hlášení chyby: přilož k němu tento soubor.
+PLAYER LANGUAGE
+= JAZYK PŘEHRÁVAČE
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Nabídky Rockbox v přehrávači. Písmo, které dané znaky nemá, je zobrazí jako čtverečky: dejte na kartu písmo, které je obsahuje
+player language: {0}
+= jazyk přehrávače: {0}
+this release has no {0}: the player shows English
+= toto vydání nemá {0}: přehrávač zobrazí angličtinu
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= jeho tabulka oddílů není z balíčku: rockslop nechá jazykový slot být a přehrávač zobrazí angličtinu
+cleared the player's own language setting: it follows the language picked here
+= vlastní nastavení jazyka přehrávače smazáno: řídí se jazykem zvoleným zde
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= nastavení jazyka přehrávače se nepodařilo smazat ({0}): vyberte jazyk v Nastavení > Jazyk

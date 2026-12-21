@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Probatu lehenik Behera (VOL gurpilean), gero Ezkerra (aurrekoa), gero Eskuina (hurrengoa), gero VOL+ alboan bolumen-teklak baditu, gero besteak.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop-ek ezagutzen du erreproduzitzaile hau: {0} bat da, eta zerrendak erakusten du Rockbox harentzat prest dagoen ala ez. Zerbait ez dabil? JAKINARAZI AKATSA botoiak akats-txosten bat hasten du: erantsi fitxategi hau bertan.
+PLAYER LANGUAGE
+= ERREPRODUZITZAILEAREN HIZKUNTZA
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox-en menuak erreproduzitzailean. Letra-tipoak ez duen idazkera laukitxo gisa ageri da: jarri txartelean hura duen letra-tipo bat
+player language: {0}
+= erreproduzitzailearen hizkuntza: {0}
+this release has no {0}: the player shows English
+= bertsio honek ez du {0} hizkuntzarik: erreproduzitzaileak ingelesa erakusten du
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= bere partizio-taula ez da paketearena: rockslop-ek ez du hizkuntza-zirrikitua ukitzen, eta erreproduzitzaileak ingelesa erakusten du
+cleared the player's own language setting: it follows the language picked here
+= erreproduzitzailearen berezko hizkuntza-ezarpena garbitu da: hemen aukeratutako hizkuntzari jarraitzen dio
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= ezin izan da erreproduzitzailearen hizkuntza-ezarpena garbitu ({0}): aukeratu hizkuntza Aukerak > Hizkuntza atalean

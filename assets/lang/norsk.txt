@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Prøv Ned først (VOL på et hjul), så Venstre (forrige), så Høyre (neste), så VOL+ hvis den har volumtaster på siden, så de andre.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop kjenner denne spilleren: det er en {0}, og listen viser om Rockbox er klar for den. Virker noe ikke? RAPPORTER FEIL starter en feilrapport: legg ved denne filen.
+PLAYER LANGUAGE
+= SPILLERSPRÅK
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox-menyene på spilleren. Skrift som skrifttypen mangler, vises som bokser: legg en skrifttype som har dem på kortet
+player language: {0}
+= spillerspråk: {0}
+this release has no {0}: the player shows English
+= denne utgivelsen har ikke {0}: spilleren viser engelsk
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= partisjonstabellen er ikke den i pakken: rockslop lar språkplassen være, og spilleren viser engelsk
+cleared the player's own language setting: it follows the language picked here
+= spillerens eget språkvalg er fjernet: den følger språket valgt her
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= kunne ikke fjerne språkvalget på spilleren ({0}): velg språk i Innstillinger > Språk

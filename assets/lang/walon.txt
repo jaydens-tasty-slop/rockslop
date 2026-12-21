@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Sayîz d' abord Bas (VOL so ene roye), pwis Gåche (di dvant), pwis Drwat (shuvant), pwis VOL+ s' il a des bouts di sonoré so l' costé, pwis les ôtes.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop cnoxhe cist aparey ci: c' est on {0}, et l' djivêye mostere si Rockbox est presse por lu. Ene sacwè ni va nén? RAPOIRTER ENE AROKE enonde on rapoirt d' aroke: djondoz-lyi ci fitchî.
+PLAYER LANGUAGE
+= LINGAEDJE DI L' APAREY
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Les menus di Rockbox so l' aparey. Èn ecriteure ki s' fonte n' a nén s' mostere come des boesses: mete so l' carte ene fonte ki l' a
+player language: {0}
+= lingaedje di l' aparey: {0}
+this release has no {0}: the player shows English
+= cist sortîe n' a nén {0}: l' aparey mostere l' inglès
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= si tåve des pårtixhions n' est nén cisse do pacadje: rockslop ni touche nén a l' plaece do lingaedje, et l' aparey mostere l' inglès
+cleared the player's own language setting: it follows the language picked here
+= li prôpe apontiaedje do lingaedje di l' aparey a stî disfacé: il shût l' lingaedje tchoezi chal
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= n' a nén polou disfacer l' apontiaedje do lingaedje di l' aparey ({0}): tchoezixh li lingaedje dins Tchuzes > Lingaedje

@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Thử Xuống trước (VOL trên bánh xe), rồi Trái (bài trước), rồi Phải (bài sau), rồi VOL+ nếu máy có phím âm lượng bên hông, rồi các phím khác.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop biết máy này: là một {0}, và danh sách cho biết Rockbox đã sẵn sàng cho nó chưa. Có gì không chạy? BÁO LỖI sẽ tạo một báo cáo lỗi: hãy đính kèm tệp này vào đó.
+PLAYER LANGUAGE
+= NGÔN NGỮ MÁY
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Menu của Rockbox trên máy. Chữ mà phông không có sẽ hiện thành ô vuông: hãy chép vào thẻ một phông có chữ đó
+player language: {0}
+= ngôn ngữ máy: {0}
+this release has no {0}: the player shows English
+= bản phát hành này không có {0}: máy hiển thị tiếng Anh
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= bảng phân vùng của máy không phải của gói: rockslop không động đến ô ngôn ngữ, và máy hiển thị tiếng Anh
+cleared the player's own language setting: it follows the language picked here
+= đã xóa cài đặt ngôn ngữ riêng của máy: máy theo ngôn ngữ chọn ở đây
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= không xóa được cài đặt ngôn ngữ của máy ({0}): hãy chọn ngôn ngữ trong Cài đặt > Ngôn ngữ

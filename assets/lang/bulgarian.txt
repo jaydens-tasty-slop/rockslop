@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Първо опитай „надолу“ (VOL на колелото), после „наляво“ (предишен), после „надясно“ (следващ), после VOL+, ако има бутони за звука отстрани, после останалите.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop познава този плеър: това е {0}, а списъкът показва дали Rockbox е готов за него. Нещо не работи? ДОКЛАДВАЙ ГРЕШКА започва доклад за грешка: прикачи този файл към него.
+PLAYER LANGUAGE
+= ЕЗИК НА ПЛЕЪРА
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Менютата на Rockbox на плеъра. Писменост, която шрифтът му няма, се показва като квадратчета: сложете на картата шрифт, който я има
+player language: {0}
+= език на плеъра: {0}
+this release has no {0}: the player shows English
+= това издание няма {0}: плеърът показва английски
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= таблицата на дяловете му не е тази на пакета: rockslop не пипа слота за език и плеърът показва английски
+cleared the player's own language setting: it follows the language picked here
+= изчистена е собствената настройка за език на плеъра: следва езика, избран тук
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= настройката за език на плеъра не можа да се изчисти ({0}): изберете езика от Настройки > Език

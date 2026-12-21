@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = 先试下键（滚轮上的 VOL），再试左键（上一首），再试右键（下一首），如果侧面有音量键再试 VOL+，然后试其他键。
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop 认识这台播放器：它是 {0}，列表里能看到 Rockbox 是否已经可用。有什么不正常？点“报告错误”新建一份错误报告，并把这个文件附上。
+PLAYER LANGUAGE
+= 播放器语言
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox 在播放器上的菜单语言。字体里没有的文字会显示为方框：请把含有该文字的字体放到存储卡上
+player language: {0}
+= 播放器语言：{0}
+this release has no {0}: the player shows English
+= 此发行包没有 {0}：播放器显示英语
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= 其分区表与软件包的不一致：rockslop 不动语言槽，播放器显示英语
+cleared the player's own language setting: it follows the language picked here
+= 已清除播放器自己的语言设置：改为跟随此处选择的语言
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= 无法清除播放器的语言设置 ({0})：请在 设置 > 语言 中选择语言

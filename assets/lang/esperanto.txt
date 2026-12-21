@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Provu unue Suben (VOL sur rado), poste Maldekstren (antaŭa), poste Dekstren (sekva), poste VOL+ se ĝi havas laŭtecajn klavojn sur la flanko, poste la aliajn.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop konas ĉi tiun ludilon: ĝi estas {0}, kaj la listo montras ĉu Rockbox estas preta por ĝi. Ĉu io ne funkcias? RAPORTI ERARON komencas erarraporton: aldonu ĉi tiun dosieron al ĝi.
+PLAYER LANGUAGE
+= LINGVO DE LUDILO
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= La menuoj de Rockbox sur la ludilo. Skribsistemo, kiun ĝia tiparo ne havas, aperas kiel kestoj: metu sur la karton tiparon, kiu havas ĝin
+player language: {0}
+= lingvo de la ludilo: {0}
+this release has no {0}: the player shows English
+= ĉi tiu eldono ne havas {0}: la ludilo montras la anglan
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= ĝia subdisktabelo ne estas tiu de la pakaĵo: rockslop ne tuŝas ĝian lingvan lokon, kaj la ludilo montras la anglan
+cleared the player's own language setting: it follows the language picked here
+= forigis la propran lingvan agordon de la ludilo: ĝi sekvas la lingvon elektitan ĉi tie
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= ne eblis forigi la lingvan agordon de la ludilo ({0}): elektu la lingvon en Agordoj > Lingvo

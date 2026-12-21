@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = 먼저 아래(휠은 VOL), 그다음 왼쪽(이전), 그다음 오른쪽(다음), 옆면에 볼륨 키가 있으면 VOL+, 이후 나머지 키를 시도하세요.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop이 아는 플레이어예요: {0}. Rockbox가 준비됐는지는 목록에서 확인할 수 있어요. 문제가 있나요? '버그 보고'를 누르면 버그 신고를 시작할 수 있어요: 이 파일을 첨부하세요.
+PLAYER LANGUAGE
+= 플레이어 언어
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= 플레이어의 Rockbox 메뉴 언어. 글꼴에 없는 문자는 네모 상자로 표시됨: 해당 글꼴을 카드에 넣으세요
+player language: {0}
+= 플레이어 언어: {0}
+this release has no {0}: the player shows English
+= 이 릴리스에 {0} 없음: 플레이어는 영어로 표시
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= 파티션 테이블이 패키지와 다름: rockslop은 언어 슬롯을 건드리지 않으며 플레이어는 영어로 표시
+cleared the player's own language setting: it follows the language picked here
+= 플레이어 자체 언어 설정을 지움: 여기서 고른 언어를 따름
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= 플레이어 언어 설정을 지우지 못함 ({0}): 설정 > 언어에서 언어를 고르세요

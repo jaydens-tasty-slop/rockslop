@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = まず下（ホイールでは VOL）、次に左（前へ）、次に右（次へ）、側面に音量キーがあれば VOL+、その後ほかのキーを試す。
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop はこのプレーヤーを知っています：{0} です。Rockbox が使えるかどうかはリストで確認できます。うまく動かない？「バグを報告」でバグ報告を始め、このファイルを添付してください。
+PLAYER LANGUAGE
+= プレーヤーの言語
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= プレーヤー上の Rockbox メニューの言語。フォントにない文字は四角で表示されます：その文字を含むフォントをカードに入れてください
+player language: {0}
+= プレーヤーの言語：{0}
+this release has no {0}: the player shows English
+= このリリースに {0} はありません：プレーヤーは英語で表示
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= パーティションテーブルがパッケージのものと違います：rockslop は言語スロットに触れず、プレーヤーは英語で表示
+cleared the player's own language setting: it follows the language picked here
+= プレーヤー自身の言語設定を消去しました：ここで選んだ言語に従います
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= プレーヤーの言語設定を消去できませんでした ({0})：設定 > 表示言語 で言語を選んでください

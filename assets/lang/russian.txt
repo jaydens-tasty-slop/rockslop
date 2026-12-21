@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Сначала попробуй «вниз» (VOL на колесе), потом «влево» (назад), потом «вправо» (вперёд), потом VOL+, если сбоку есть кнопки громкости, потом остальные.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop знает этот плеер: это {0}, и в списке видно, готов ли для него Rockbox. Что-то не работает? СООБЩИТЬ ОБ ОШИБКЕ создаёт отчёт об ошибке: приложи к нему этот файл.
+PLAYER LANGUAGE
+= ЯЗЫК ПЛЕЕРА
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Меню Rockbox на плеере. Письменность, которой нет в шрифте, отображается квадратиками: положите на карту шрифт, где она есть
+player language: {0}
+= язык плеера: {0}
+this release has no {0}: the player shows English
+= в этом релизе нет языка {0}: плеер показывает английский
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= его таблица разделов не совпадает с таблицей пакета: rockslop не трогает слот языка, плеер показывает английский
+cleared the player's own language setting: it follows the language picked here
+= собственная настройка языка плеера сброшена: он следует языку, выбранному здесь
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= не удалось сбросить настройку языка плеера ({0}): выберите язык в Настройки > Язык

@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = पहले नीचे (व्हील पर VOL), फिर बाएँ (पिछला), फिर दाएँ (अगला), फिर VOL+ (अगर बगल में वॉल्यूम बटन हों), फिर बाकी आज़माएँ।
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop इस प्लेयर को जानता है: यह {0} है, और सूची दिखाती है कि Rockbox इसके लिए तैयार है या नहीं। कुछ काम नहीं कर रहा? "बग रिपोर्ट करें" से बग रिपोर्ट शुरू होती है: यह फ़ाइल उसमें जोड़ें।
+PLAYER LANGUAGE
+= प्लेयर की भाषा
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= प्लेयर पर Rockbox के मेनू। जो लिपि उसके फ़ॉन्ट में नहीं है, वह खाली डिब्बों जैसी दिखती है: कार्ड पर ऐसा फ़ॉन्ट रखें जिसमें वह हो
+player language: {0}
+= प्लेयर की भाषा: {0}
+this release has no {0}: the player shows English
+= इस रिलीज़ में {0} नहीं है: प्लेयर अंग्रेज़ी दिखाता है
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= उसकी पार्टिशन टेबल पैकेज वाली नहीं है: rockslop भाषा स्लॉट को नहीं छेड़ता, और प्लेयर अंग्रेज़ी दिखाता है
+cleared the player's own language setting: it follows the language picked here
+= प्लेयर की अपनी भाषा सेटिंग हटाई गई: वह यहाँ चुनी भाषा के साथ चलता है
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= प्लेयर की भाषा सेटिंग नहीं हटाई जा सकी ({0}): सेटिनगस > भाषा में भाषा चुनें

@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Prvo probaj Dolje (VOL na kotačiću), zatim Lijevo (prethodna), zatim Desno (sljedeća), zatim VOL+ ako ima tipke za glasnoću sa strane, zatim ostale.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop poznaje ovaj uređaj: to je {0}, a popis pokazuje je li Rockbox spreman za njega. Nešto ne radi? PRIJAVI GREŠKU pokreće prijavu greške: priložite joj ovu datoteku.
+PLAYER LANGUAGE
+= JEZIK UREĐAJA
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockboxovi izbornici na uređaju. Pismo kojeg njegov font nema prikazuje se kao kvadratići: stavi na karticu font koji ga ima
+player language: {0}
+= jezik uređaja: {0}
+this release has no {0}: the player shows English
+= ovo izdanje nema {0}: uređaj prikazuje engleski
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= njegova particijska tablica nije ona iz paketa: rockslop ne dira jezični slot, a uređaj prikazuje engleski
+cleared the player's own language setting: it follows the language picked here
+= obrisana je vlastita jezična postavka uređaja: prati jezik odabran ovdje
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= jezična postavka uređaja nije se mogla obrisati ({0}): odaberi jezik pod Postavke > Jezik

@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Prófaðu fyrst Niður (VOL á hjóli), svo Vinstri (fyrra), svo Hægri (næsta), svo VOL+ ef hann er með hljóðstyrkstakka á hliðinni, svo hina.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop þekkir þennan spilara: þetta er {0}, og listinn sýnir hvort Rockbox sé tilbúið fyrir hann. Virkar eitthvað ekki? TILKYNNA VILLU býr til villuskýrslu: hengdu þessa skrá við hana.
+PLAYER LANGUAGE
+= TUNGUMÁL SPILARA
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Valmyndir Rockbox í spilaranum. Ritkerfi sem letrið skortir birtist sem kassar: settu letur sem hefur það á kortið
+player language: {0}
+= tungumál spilarans: {0}
+this release has no {0}: the player shows English
+= þessi útgáfa hefur ekki {0}: spilarinn sýnir ensku
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= skiptingartafla hans er ekki sú sama og í pakkanum: rockslop snertir ekki tungumálsraufina og spilarinn sýnir ensku
+cleared the player's own language setting: it follows the language picked here
+= eigin tungumálsstilling spilarans hreinsuð: hann fylgir tungumálinu sem valið er hér
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= gat ekki hreinsað tungumálsstillingu spilarans ({0}): veldu tungumál í Stillingar > Tungumál

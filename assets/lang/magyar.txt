@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Próbáld először: Le (keréken VOL), aztán Bal (előző), aztán Jobb (következő), aztán VOL+, ha oldalt vannak hangerőgombjai, aztán a többit.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = A rockslop ismeri ezt a lejátszót: ez egy {0}, és a listán látszik, hogy kész-e már hozzá a Rockbox. Valami nem működik? A HIBA BEJELENTÉSE elindít egy hibajelentést: csatold hozzá ezt a fájlt.
+PLAYER LANGUAGE
+= LEJÁTSZÓ NYELVE
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= A Rockbox menüi a lejátszón. Amit a betűkészlete nem tartalmaz, az négyzetként jelenik meg: tegyél a kártyára olyan betűkészletet, amelyben megvan
+player language: {0}
+= lejátszó nyelve: {0}
+this release has no {0}: the player shows English
+= ebben a kiadásban nincs {0}: a lejátszó angolul jelenik meg
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= a partíciós táblája nem a csomagé: a rockslop nem nyúl a nyelvi helyhez, és a lejátszó angolul jelenik meg
+cleared the player's own language setting: it follows the language picked here
+= a lejátszó saját nyelvi beállítása törölve: az itt választott nyelvet követi
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= nem sikerült törölni a lejátszó nyelvi beállítását ({0}): válaszd ki a nyelvet a Beállítások > Nyelv menüben

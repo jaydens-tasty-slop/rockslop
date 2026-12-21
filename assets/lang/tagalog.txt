@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Subukan muna ang Pababa (VOL sa wheel), tapos Kaliwa (nakaraan), tapos Kanan (susunod), tapos VOL+ kung may volume key sa gilid, tapos ang iba.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = Kilala ng rockslop ang player na ito: isa itong {0}, at makikita sa listahan kung handa na ang Rockbox para dito. May hindi gumagana? Sinisimulan ng IULAT ANG BUG ang isang bug report: i-attach dito ang file na ito.
+PLAYER LANGUAGE
+= WIKA NG PLAYER
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Ang mga menu ng Rockbox sa player. Ang script na wala sa font nito ay lalabas na mga kahon: maglagay sa card ng font na mayroon nito
+player language: {0}
+= wika ng player: {0}
+this release has no {0}: the player shows English
+= walang {0} ang release na ito: Ingles ang ipapakita ng player
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= hindi sa package ang partition table nito: hindi gagalawin ng rockslop ang language slot, at Ingles ang ipapakita ng player
+cleared the player's own language setting: it follows the language picked here
+= nabura ang sariling setting ng wika ng player: susundan na nito ang wikang pinili rito
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= hindi mabura ang setting ng wika ng player ({0}): piliin ang wika sa Ilagay > Salita

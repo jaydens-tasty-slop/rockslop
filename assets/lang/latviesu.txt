@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Vispirms mēģini Lejup (VOL uz riteņa), tad Pa kreisi (iepriekšējais), tad Pa labi (nākamais), tad VOL+, ja tam sānos ir skaļuma taustiņi, tad pārējos.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop pazīst šo atskaņotāju: tas ir {0}, un sarakstā redzams, vai Rockbox tam ir gatavs. Kaut kas nedarbojas? ZIŅOT PAR KĻŪDU sāk kļūdas ziņojumu: pievieno tam šo failu.
+PLAYER LANGUAGE
+= ATSKAŅOTĀJA VALODA
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox izvēlnes atskaņotājā. Rakstzīmes, kuru fontā nav, parādās kā rāmīši: ieliec kartē fontu, kurā tās ir
+player language: {0}
+= atskaņotāja valoda: {0}
+this release has no {0}: the player shows English
+= šajā izlaidumā nav valodas {0}: atskaņotājs rāda angļu valodu
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= tā partīciju tabula nav pakotnes tabula: rockslop valodas slotu neskar, un atskaņotājs rāda angļu valodu
+cleared the player's own language setting: it follows the language picked here
+= atskaņotāja paša valodas iestatījums notīrīts: tas seko šeit izvēlētajai valodai
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= neizdevās notīrīt atskaņotāja valodas iestatījumu ({0}): izvēlies valodu sadaļā Iestatījumi > Valoda

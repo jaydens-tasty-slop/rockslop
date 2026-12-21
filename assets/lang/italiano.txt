@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Prova prima Giù (VOL su una rotella), poi Sinistra (precedente), poi Destra (successivo), poi VOL+ se ha i tasti volume sul lato, poi gli altri.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop conosce questo lettore: è un {0}, e la lista mostra se Rockbox è pronto per lui. Qualcosa non funziona? SEGNALA UN BUG avvia una segnalazione di bug: allegaci questo file.
+PLAYER LANGUAGE
+= LINGUA DEL LETTORE
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= I menu di Rockbox sul lettore. Una scrittura che il suo font non ha appare come riquadri: metti sulla scheda un font che la contenga
+player language: {0}
+= lingua del lettore: {0}
+this release has no {0}: the player shows English
+= questa release non ha {0}: il lettore mostra l'inglese
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= la sua tabella delle partizioni non è quella del pacchetto: rockslop non tocca lo slot della lingua e il lettore mostra l'inglese
+cleared the player's own language setting: it follows the language picked here
+= impostazione della lingua del lettore cancellata: segue la lingua scelta qui
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= impossibile cancellare l'impostazione della lingua del lettore ({0}): scegli la lingua in Impostazioni > Lingua

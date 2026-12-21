@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Prova först Ner (VOL på ett hjul), sedan Vänster (föregående), sedan Höger (nästa), sedan VOL+ om den har volymknappar på sidan, sedan de andra.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop känner till den här spelaren: det är en {0}, och listan visar om Rockbox är redo för den. Fungerar något inte? RAPPORTERA FEL startar en felrapport: bifoga den här filen.
+PLAYER LANGUAGE
+= SPELARENS SPRÅK
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox menyer på spelaren. Ett skrift som typsnittet saknar visas som rutor: lägg ett typsnitt som har det på kortet
+player language: {0}
+= spelarens språk: {0}
+this release has no {0}: the player shows English
+= den här releasen har inte {0}: spelaren visar engelska
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= dess partitionstabell är inte paketets: rockslop låter språkplatsen vara, och spelaren visar engelska
+cleared the player's own language setting: it follows the language picked here
+= spelarens eget språkval är rensat: den följer språket som valts här
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= kunde inte rensa spelarens språkval ({0}): välj språk i Inställningar > Språk

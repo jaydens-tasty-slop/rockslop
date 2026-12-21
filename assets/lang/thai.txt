@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = ลองปุ่มลงก่อน (VOL บนวีล) แล้วปุ่มซ้าย (ก่อนหน้า) แล้วปุ่มขวา (ถัดไป) แล้ว VOL+ ถ้ามีปุ่มเสียงด้านข้าง แล้วปุ่มอื่น ๆ
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop รู้จักเครื่องนี้: คือ {0} และรายการจะบอกว่า Rockbox พร้อมสำหรับเครื่องนี้หรือยัง มีอะไรไม่ทำงานเหรอ ปุ่ม "รายงานบั๊ก" จะเริ่มรายงานบั๊ก: แนบไฟล์นี้ไปด้วย
+PLAYER LANGUAGE
+= ภาษาของเครื่อง
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= เมนูของ Rockbox บนเครื่อง ตัวอักษรที่ฟอนต์ไม่มีจะแสดงเป็นกล่อง: ใส่ฟอนต์ที่มีตัวอักษรนั้นลงในการ์ด
+player language: {0}
+= ภาษาของเครื่อง: {0}
+this release has no {0}: the player shows English
+= รีลีสนี้ไม่มี {0}: เครื่องจะแสดงภาษาอังกฤษ
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= ตารางพาร์ทิชันของเครื่องไม่ตรงกับของแพ็กเกจ: rockslop จะไม่แตะช่องภาษา และเครื่องจะแสดงภาษาอังกฤษ
+cleared the player's own language setting: it follows the language picked here
+= ล้างการตั้งค่าภาษาของเครื่องแล้ว: เครื่องใช้ภาษาที่เลือกไว้ที่นี่
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= ล้างการตั้งค่าภาษาของเครื่องไม่ได้ ({0}): เลือกภาษาที่ ตั้งค่า > ภาษา

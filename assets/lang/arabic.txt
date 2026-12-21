@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = جرّب أسفل أولًا (VOL في العجلة)، ثم يسار (السابق)، ثم يمين (التالي)، ثم VOL+ إن كانت له مفاتيح صوت على الجانب، ثم البقية.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = يعرف rockslop هذا المشغل: إنه {0}، والقائمة تبيّن إن كان Rockbox جاهزًا له. هل هناك ما لا يعمل؟ زر «أبلغ عن خطأ» يبدأ تقرير خطأ: أرفق به هذا الملف.
+PLAYER LANGUAGE
+= لغة المشغل
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= قوائم Rockbox على المشغل. الكتابة التي ينقصها خطه تظهر مربعات: ضع على البطاقة خطًا يحتويها
+player language: {0}
+= لغة المشغل: {0}
+this release has no {0}: the player shows English
+= هذا الإصدار لا يتضمن {0}: يعرض المشغل الإنجليزية
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= جدول التقسيم فيه ليس جدول الحزمة: يترك rockslop خانة اللغة فيه كما هي ويعرض المشغل الإنجليزية
+cleared the player's own language setting: it follows the language picked here
+= مُسح إعداد اللغة الخاص بالمشغل: يتبع الآن اللغة المختارة هنا
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= تعذّر مسح إعداد لغة المشغل ({0}): اختر اللغة من الإعدادات > اللغة

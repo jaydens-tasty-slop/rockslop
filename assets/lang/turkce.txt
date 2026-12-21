@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Önce Aşağı'yı dene (çarkta VOL), sonra Sol'u (önceki), sonra Sağ'ı (sonraki), yanda ses tuşları varsa sonra VOL+ tuşunu, sonra da diğerlerini.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop bu çaları tanıyor: bu bir {0}; listede Rockbox'ın onun için hazır olup olmadığı görünür. Bir şey çalışmıyor mu? HATA BİLDİR bir hata bildirimi başlatır: bu dosyayı ona ekle.
+PLAYER LANGUAGE
+= ÇALAR DİLİ
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox menüleri çalarda. Yazı tipinde olmayan bir alfabe kutu olarak görünür: karta o alfabeyi içeren bir yazı tipi koy
+player language: {0}
+= çalar dili: {0}
+this release has no {0}: the player shows English
+= bu sürümde {0} yok: çalar İngilizce gösterir
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= bölüm tablosu paketinkiyle aynı değil: rockslop dil yuvasına dokunmaz, çalar İngilizce gösterir
+cleared the player's own language setting: it follows the language picked here
+= çaların kendi dil ayarı silindi: burada seçilen dili izler
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= çaların dil ayarı silinemedi ({0}): dili Ayarlar > Dil içinden seç

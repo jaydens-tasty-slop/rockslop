@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Δοκίμασε πρώτα Κάτω (VOL σε τροχό), μετά Αριστερά (προηγούμενο), μετά Δεξιά (επόμενο), μετά VOL+ αν έχει πλήκτρα έντασης στο πλάι, μετά τα υπόλοιπα.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = Το rockslop ξέρει αυτή τη συσκευή: είναι {0}, και η λίστα δείχνει αν το Rockbox είναι έτοιμο γι' αυτήν. Κάτι δεν δουλεύει; Το ΑΝΑΦΟΡΑ ΣΦΑΛΜΑΤΟΣ ξεκινά μια αναφορά σφάλματος: επισύναψε αυτό το αρχείο σε αυτήν.
+PLAYER LANGUAGE
+= ΓΛΩΣΣΑ ΣΥΣΚΕΥΗΣ
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Τα μενού του Rockbox στη συσκευή. Ένα αλφάβητο που λείπει από τη γραμματοσειρά της εμφανίζεται ως κουτάκια: βάλε στην κάρτα μια γραμματοσειρά που το έχει
+player language: {0}
+= γλώσσα συσκευής: {0}
+this release has no {0}: the player shows English
+= αυτή η έκδοση δεν έχει {0}: η συσκευή δείχνει αγγλικά
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= ο πίνακας διαμερισμάτων της δεν είναι του πακέτου: το rockslop αφήνει ήσυχη τη θέση γλώσσας και η συσκευή δείχνει αγγλικά
+cleared the player's own language setting: it follows the language picked here
+= καθαρίστηκε η δική της ρύθμιση γλώσσας: ακολουθεί τη γλώσσα που διάλεξες εδώ
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= η ρύθμιση γλώσσας της συσκευής δεν καθαρίστηκε ({0}): διάλεξε γλώσσα από Ρυθμίσεις > Γλώσσα

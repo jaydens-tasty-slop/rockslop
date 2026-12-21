@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Încearcă întâi Jos (VOL pe rotiță), apoi Stânga (anterioară), apoi Dreapta (următoare), apoi VOL+ dacă are taste de volum pe lateral, apoi celelalte.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop cunoaște acest player: este un {0}, iar lista arată dacă Rockbox e gata pentru el. Ceva nu merge? RAPORTEAZĂ O EROARE pornește un raport de eroare: atașează-i acest fișier.
+PLAYER LANGUAGE
+= LIMBA PLAYERULUI
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Meniurile Rockbox de pe player. Un alfabet absent din font apare ca pătrățele: pune pe card un font care îl conține
+player language: {0}
+= limba playerului: {0}
+this release has no {0}: the player shows English
+= această versiune nu are {0}: playerul afișează engleza
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= tabela sa de partiții nu e cea a pachetului: rockslop nu atinge slotul de limbă, iar playerul afișează engleza
+cleared the player's own language setting: it follows the language picked here
+= setarea de limbă proprie a playerului a fost ștearsă: urmează limba aleasă aici
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= nu s-a putut șterge setarea de limbă a playerului ({0}): alege limba din Setări > Limbă

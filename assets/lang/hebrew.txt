@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = נסו קודם את מקש למטה (VOL בגלגל), אחר כך שמאל (הקודם), אחר כך ימין (הבא), אחר כך VOL+ אם יש לו כפתורי עוצמה בצד, ואז את השאר.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop מכיר את הנגן הזה: זה {0}, והרשימה מראה אם Rockbox מוכן בשבילו. משהו לא עובד? "דווח על באג" פותח דיווח על באג: צרפו אליו את הקובץ הזה.
+PLAYER LANGUAGE
+= שפת הנגן
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= תפריטי Rockbox בנגן. כתב שחסר בגופן שלו מוצג כריבועים: שים בכרטיס גופן שכולל אותו
+player language: {0}
+= שפת הנגן: {0}
+this release has no {0}: the player shows English
+= בשחרור הזה אין {0}: הנגן מציג אנגלית
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= טבלת המחיצות שלו אינה של החבילה: rockslop לא נוגע במשבצת השפה והנגן מציג אנגלית
+cleared the player's own language setting: it follows the language picked here
+= הגדרת השפה של הנגן עצמו נמחקה: הוא עוקב אחרי השפה שנבחרה כאן
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= לא ניתן היה למחוק את הגדרת השפה של הנגן ({0}): בחר שפה בהגדרות > שפה

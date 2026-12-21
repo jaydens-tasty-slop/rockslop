@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Pirma bandyk Žemyn (VOL ant ratuko), tada Kairė (ankstesnis), tada Dešinė (kitas), tada VOL+, jei šone yra garsumo klavišai, tada likusius.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop pažįsta šį grotuvą: tai {0}, o sąraše matyti, ar Rockbox jam paruoštas. Kažkas neveikia? PRANEŠTI APIE KLAIDĄ pradeda pranešimą apie klaidą: pridėk prie jo šį failą.
+PLAYER LANGUAGE
+= GROTUVO KALBA
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox meniu grotuve. Rašto ženklai, kurių nėra šrifte, rodomi kaip langeliai: įdėk į kortelę šriftą, kuriame jie yra
+player language: {0}
+= grotuvo kalba: {0}
+this release has no {0}: the player shows English
+= šiame leidime nėra kalbos {0}: grotuvas rodo anglų kalbą
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= jo skaidinių lentelė nėra paketo: rockslop kalbos vietos nelieka, o grotuvas rodo anglų kalbą
+cleared the player's own language setting: it follows the language picked here
+= grotuvo paties kalbos nustatymas išvalytas: jis seka čia pasirinktą kalbą
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= nepavyko išvalyti grotuvo kalbos nustatymo ({0}): pasirink kalbą per Nuostatos > Kalba

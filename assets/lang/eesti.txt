@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Proovi esmalt Alla (VOL rattal), siis Vasak (eelmine), siis Parem (järgmine), siis VOL+, kui küljel on helitugevusnupud, siis teisi.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop tunneb seda mängijat: see on {0} ja nimekirjast näed, kas Rockbox on selle jaoks valmis. Midagi ei tööta? TEATA VEAST alustab veateadet: lisa see fail sellele.
+PLAYER LANGUAGE
+= MÄNGIJA KEEL
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Rockbox'i menüüd mängijal. Kirjasüsteem, mida selle font ei sisalda, kuvatakse kastidena: pane kaardile font, milles see on
+player language: {0}
+= mängija keel: {0}
+this release has no {0}: the player shows English
+= sellel väljalasel pole {0}: mängija näitab inglise keelt
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= selle partitsioonitabel pole paketi oma: rockslop jätab keeleruumi puutumata ja mängija näitab inglise keelt
+cleared the player's own language setting: it follows the language picked here
+= mängija enda keelesäte tühjendatud: ta järgib siin valitud keelt
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= mängija keelesätet ei õnnestunud tühjendada ({0}): vali keel menüüst Seaded > Keel

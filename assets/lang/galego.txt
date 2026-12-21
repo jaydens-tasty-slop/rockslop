@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Proba primeiro Abaixo (VOL nunha roda), despois Esquerda (anterior), despois Dereita (seguinte), despois VOL+ se ten teclas de volume no lateral, despois as outras.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop coñece este reprodutor: é un {0}, e a lista mostra se Rockbox está listo para el. Algo non funciona? INFORMAR DUN ERRO abre un informe de erro: anéxalle este ficheiro.
+PLAYER LANGUAGE
+= IDIOMA DO REPRODUTOR
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= Os menús de Rockbox no reprodutor. Unha escritura que a súa tipografía non ten móstrase como cadros: pon na tarxeta un tipo de letra que a teña
+player language: {0}
+= idioma do reprodutor: {0}
+this release has no {0}: the player shows English
+= esta versión non ten {0}: o reprodutor mostra inglés
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= a súa táboa de particións non é a do paquete: rockslop non toca a ranura de idioma e o reprodutor mostra inglés
+cleared the player's own language setting: it follows the language picked here
+= borrouse o axuste de idioma propio do reprodutor: segue o idioma escollido aquí
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= non se puido borrar o axuste de idioma do reprodutor ({0}): escolle o idioma en Axustes > Lingua

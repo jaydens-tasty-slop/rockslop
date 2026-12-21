@@ -1337,3 +1337,17 @@ Try Down first (VOL on a wheel), then Left (previous), then Right (next), then V
 = Probeer eerst Omlaag (VOL op een wiel), dan Links (vorige), dan Rechts (volgende), dan VOL+ als hij volumetoetsen aan de zijkant heeft, dan de rest.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
 = rockslop kent deze speler: het is een {0}, en de lijst laat zien of Rockbox er klaar voor is. Werkt er iets niet? MELD EEN BUG start een bugrapport: voeg dit bestand eraan toe.
+PLAYER LANGUAGE
+= TAAL SPELER
+Rockbox's menus on the player. A script its font lacks shows as boxes: put a font that has it on the card
+= De menu's van Rockbox op de speler. Een schrift dat het lettertype mist, verschijnt als vakjes: zet een lettertype dat het wel heeft op de kaart
+player language: {0}
+= taal speler: {0}
+this release has no {0}: the player shows English
+= deze release heeft geen {0}: de speler toont Engels
+its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English
+= de partitietabel wijkt af van die van het pakket: rockslop laat de taalslot met rust en de speler toont Engels
+cleared the player's own language setting: it follows the language picked here
+= de eigen taalinstelling van de speler is gewist: hij volgt de hier gekozen taal
+could not clear the player's language setting ({0}): pick the language in Settings > Language
+= kon de taalinstelling van de speler niet wissen ({0}): kies de taal in Instellingen > Taal
