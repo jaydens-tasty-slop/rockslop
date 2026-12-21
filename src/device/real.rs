@@ -77,11 +77,14 @@ pub struct Real {
     chips: HashMap<(u8, u8), Option<u16>>,
     /// the model the user picked (`Cmd::Pick`): its download-mode key
     picked: Option<board::Board>,
+    /// a player language was picked here and burnt: the card's own `lang:`
+    /// setting, which would override it, goes at the next card sync
+    lang_picked: std::collections::HashSet<Kind>,
 }
 
 impl Real {
     pub fn new() -> Real {
-        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new(), picked: None }
+        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new(), picked: None, lang_picked: Default::default() }
     }
 
     /// Every device on the bus, when it changed; an Actions download mode
@@ -265,9 +268,9 @@ impl Backend for Real {
                 ev.send(Event::Ready);
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model, pick, ask } => {
+            Cmd::Flash { kind, package, any_board, model, pick, ask, lang } => {
                 let _l = dev_lock(kind)?;
-                let r = self.flash(kind, &package, any_board, model, pick, ask, ev);
+                let r = self.flash(kind, &package, any_board, model, pick, ask, lang.as_deref(), ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -964,7 +967,8 @@ impl Real {
         Ok(())
     }
 
-    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, ev: &Sink) -> Result<(), String> {
+    #[allow(clippy::too_many_arguments)]
+    fn flash(&mut self, kind: Kind, path: &Path, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, lang: Option<&str>, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
         let mut pkg = package_for(kind, path)?;
         ev.phase(Phase::Connect);
@@ -1073,7 +1077,7 @@ impl Real {
         if pkg.files.is_empty() {
             pkg.verify(|f, _| ev.progress(f))?;
         }
-        let segs = pkg.read_flash()?;
+        let mut segs = pkg.read_flash()?;
         if segs.is_empty() {
             return Err(err!(E152, "the package has no firmware image"));
         }
@@ -1088,6 +1092,14 @@ impl Real {
             match inside_firm(kind, &cur, &segs) {
                 Ok(firm) => ev.warn(format!("its partition table isn't the package's, but every write lies inside its own firmware partition ({firm}): flashing anyway, as asked")),
                 Err(e) => ev.past(e)?,
+            }
+        }
+        if let Some(slot) = pkg.lang_slot().transpose()? {
+            if let Some(seg) = lang_seg(kind, &pkg, slot, &cur, lang, table_differs, ev)? {
+                segs.push(seg);
+                if lang.is_some() {
+                    self.lang_picked.insert(kind);
+                }
             }
         }
         let mut want = self.compose(kind, win, &cur, &segs)?;
@@ -1116,7 +1128,8 @@ impl Real {
         }
         if kind == Kind::Yp4 {
             drop(d);
-            (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), true, None, ev)?;
+            (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), true, None, self.lang_picked.contains(&kind), ev)?;
+            self.lang_picked.remove(&kind);
             out.restart = out.reset > 0 && !pkg.usb_reload();
             out.card = true;
             ev.phase(Phase::Done);
@@ -1145,7 +1158,8 @@ impl Real {
             ev.send(Event::Done(out));
             return Ok(());
         }
-        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, other, ev)?;
+        (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, other, self.lang_picked.contains(&kind), ev)?;
+        self.lang_picked.remove(&kind);
         out.restart = out.reset > 0 && !pkg.usb_reload();
         out.card = true;
         ev.phase(Phase::Done);
@@ -1165,7 +1179,8 @@ impl Real {
         // a YP4 left in download mode (the flash's card step ran out of
         // time): the user restarts it first
         let by_hand = kind == Kind::Yp4 && seen_now().iter().any(|s| s.kind == kind && s.mode == Mode::Rom);
-        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), by_hand, None, ev)?;
+        let (files, bytes, reset) = sync_card(kind, &pkg, stock.as_ref(), by_hand, None, self.lang_picked.contains(&kind), ev)?;
+        self.lang_picked.remove(&kind);
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
         let restart = reset > 0 && !pkg.usb_reload();
@@ -1182,7 +1197,8 @@ impl Real {
             return Err(err!(E513, "the card in the card reader went away: put it back, then try again"));
         };
         let stock = self.stock.get(&kind).cloned();
-        let (files, bytes, reset) = fill_card(kind, &pkg, stock.as_ref(), r.card, true, ev)?;
+        let (files, bytes, reset) = fill_card(kind, &pkg, stock.as_ref(), r.card, true, self.lang_picked.contains(&kind), ev)?;
+        self.lang_picked.remove(&kind);
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
         ev.send(Event::Done(Outcome { files, bytes, card: true, reset, ..Default::default() }));
@@ -1620,6 +1636,45 @@ fn model_line(id: &board::Ident, ev: &Sink) {
     ev.send(Event::Board(id.clone()));
 }
 
+/// The language slot to lay over the image: the language asked for, else
+/// the one the player's slot holds now (an update keeps it), else English
+/// (the slot erased). None on a player whose partition table isn't the
+/// package's, where the slot's sectors may hold something else, and on the
+/// TS17 (no build of it has a slot).
+fn lang_seg(
+    kind: Kind,
+    pkg: &Package,
+    slot: crate::langslot::Slot,
+    cur: &[u8],
+    lang: Option<&str>,
+    table_differs: bool,
+    ev: &Sink,
+) -> Result<Option<(crate::pkg::Seg, Vec<u8>)>, String> {
+    use crate::langslot::{self, ENGLISH};
+    if kind == Kind::Ts17 {
+        return Ok(None);
+    }
+    let Some(now) = cur.get(slot.offset as usize..slot.offset as usize + slot.size as usize) else {
+        return Err(err!(E177, "the package's language slot (0x{:06x}, {} bytes) lies past the player's flash", slot.offset, slot.size));
+    };
+    if table_differs {
+        ev.warn("its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English");
+        return Ok(None);
+    }
+    let name = match (lang, langslot::name_in(now)) {
+        (Some(l), _) => l.to_string(),
+        (None, Some(had)) if pkg.languages().contains(&had) => had,
+        (None, Some(had)) => {
+            ev.warn(format!("this release has no {had}: the player shows English"));
+            ENGLISH.into()
+        }
+        (None, None) => ENGLISH.into(),
+    };
+    let data = langslot::image(pkg, &name, slot)?;
+    ev.ok(format!("player language: {name}"));
+    Ok(Some((crate::pkg::Seg { offset: slot.offset, size: slot.size, sha256: sha256(&data) }, data)))
+}
+
 /// Whether a package's pin at `offset` is on the partition table (not the
 /// boot loader below it): the SL6801's table at 0xD000.
 fn table_pin(kind: Kind, offset: u32) -> bool {
@@ -1668,7 +1723,9 @@ fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
 /// computer is another player's, and stays not this one's; so is `other`,
 /// the one there before a flash restarted it, and a card set up for
 /// another family's player.
-fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, other: Option<String>, ev: &Sink) -> Result<(usize, u64, usize), String> {
+/// `forget_lang`: a player language was picked here, so the card's own
+/// `lang:` setting goes (it would override the slot).
+fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, other: Option<String>, forget_lang: bool, ev: &Sink) -> Result<(usize, u64, usize), String> {
     ev.phase(Phase::Sync);
     if by_hand {
         ev.warn("unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it starts Rockbox. Then plug it back in: its card is next");
@@ -1787,13 +1844,21 @@ fn sync_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, by_hand: bool, o
     if several {
         ev.send(Event::Several(false));
     }
-    fill_card(kind, pkg, stock, card, false, ev)
+    fill_card(kind, pkg, stock, card, false, forget_lang, ev)
 }
 
 /// The card part of a sync, once the card is mounted: through Rockbox's
 /// USB disk, or in a card reader (`reader`: the player is off, and starts
 /// with the card's new settings).
-fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard::Card, reader: bool, ev: &Sink) -> Result<(usize, u64, usize), String> {
+fn fill_card(
+    kind: Kind,
+    pkg: &Package,
+    stock: Option<&Backup>,
+    mut card: sdcard::Card,
+    reader: bool,
+    forget_lang: bool,
+    ev: &Sink,
+) -> Result<(usize, u64, usize), String> {
     ev.ok(format!("card online: {}", card.mount.display()));
     // Rockbox reads FAT only; SDXC cards (64 GB and up) come exFAT
     if sdcard::is_fat(&card.fs) == Some(false) {
@@ -1839,6 +1904,14 @@ fn fill_card(kind: Kind, pkg: &Package, stock: Option<&Backup>, mut card: sdcard
             0
         }
     };
+    // the player's own language setting would override the slot
+    if forget_lang {
+        match drop_from_config(&card.mount, &["lang".to_string()]) {
+            Ok(0) => {}
+            Ok(_) => ev.ok("cleared the player's own language setting: it follows the language picked here"),
+            Err(e) => ev.warn(format!("could not clear the player's language setting ({e}): pick the language in Settings > Language")),
+        }
+    }
     for dir in &pkg.dirs {
         let _ = std::fs::create_dir_all(card.mount.join(dir));
     }
@@ -2029,6 +2102,12 @@ fn reset_settings(mount: &Path, keys: &[String], flavour: Option<&str>) -> Resul
     if had.is_some() && had == flavour {
         return Ok(0);
     }
+    drop_from_config(mount, keys)
+}
+
+/// Drop the lines that set `keys` from the card's config.cfg; the most
+/// lines one file lost.
+fn drop_from_config(mount: &Path, keys: &[String]) -> Result<usize, String> {
     // Rockbox writes changed settings to config.cfg.new, and the next
     // boot renames that over config.cfg: both, then
     let mut most = 0;

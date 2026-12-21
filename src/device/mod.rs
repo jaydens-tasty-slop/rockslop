@@ -470,6 +470,9 @@ pub enum Cmd {
         /// model chosen directly is recorded as this; None: a pick the
         /// flash allows is taken as it is, and none leaves the flag unwritten
         ask: Option<flag::How>,
+        /// the player's language, for a package with a language slot
+        /// (`langslot`): none keeps the one the player's slot holds
+        lang: Option<String>,
     },
     /// The YP3 family's model flag alone (`rockslop-cli board-flag`)
     Flag(FlagAction),
@@ -839,7 +842,7 @@ mod tests {
 
         let mut sim = sim::Sim::new(1000.0, None);
         sim.fail = true;
-        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None, pick: None, ask: None });
+        let e = failure(Box::new(sim), Cmd::Flash { kind: Kind::Yp3, package: "missing.tar.xz".into(), any_board: false, model: None, pick: None, ask: None, lang: None });
         assert_eq!(e, "E315: sector 0x047000: verify failed (crc 3fa2e1c9, want 8d1c2f70)");
     }
 }

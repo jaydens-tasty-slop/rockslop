@@ -103,6 +103,9 @@ struct Opts {
     /// triage only a device that turns up after the start (not one
     /// plugged in already)
     new: bool,
+    /// --player-lang NAME: the player's language (a package with a
+    /// language slot); none keeps the one the player has
+    player_lang: Option<String>,
 }
 
 fn usage() -> ExitCode {
@@ -111,8 +114,9 @@ fn usage() -> ExitCode {
          flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
          sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
          restore PLAYER [IMAGE] | boot PLAYER |\n       \
-         board-flag show | board-flag set MODEL | board-flag clear | backups [PLAYER] | card | quiz | triage\n\
-         options: --yes  --wait SECS  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --new  --version\n         \
+         board-flag show | board-flag set MODEL | board-flag clear | backups [PLAYER] | card | quiz | triage |\n       \
+         languages PACKAGE | lang-slot PACKAGE LANGUAGE OUT [IDS OFFSET,SIZE,XIP]\n\
+         options: --yes  --wait SECS  --player-lang NAME  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --new  --version\n         \
                   --all-gas-no-brakes-brick-my-player\n\
          {}  ·  bugs: {}",
         rockslop::WEBSITE,
@@ -145,7 +149,7 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false, new: false };
+    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false, new: false, player_lang: None };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -193,6 +197,10 @@ fn main() -> ExitCode {
             "--vanilla" | "--enhanced" => {
                 o.flavour = Flavour::from_id(&args[i][2..]);
                 args.remove(i);
+            }
+            "--player-lang" if i + 1 < args.len() => {
+                o.player_lang = Some(args[i + 1].to_lowercase());
+                args.drain(i..i + 2);
             }
             "--wait" if i + 1 < args.len() => {
                 let Ok(s) = args[i + 1].parse::<u64>() else { return usage() };
@@ -291,6 +299,8 @@ fn main() -> ExitCode {
             Ok(())
         }
         Some("quiz") if args.len() == 1 => quiz(&o),
+        Some("languages") if args.len() == 2 => languages(Path::new(&args[1])),
+        Some("lang-slot") if args.len() == 4 || args.len() == 6 => lang_slot(&args[1..]),
         Some("triage") if args.len() == 1 => triage(&o, Vec::new()),
         _ => return usage(),
     };
@@ -958,6 +968,55 @@ fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Resul
     Ok(p)
 }
 
+fn english_only() -> String {
+    err!(E178, "this release's Rockbox is English only: it has no language slot")
+}
+
+/// `languages PACKAGE`: the player languages a package offers.
+fn languages(path: &Path) -> Result<(), String> {
+    let pkg = Package::open(path)?;
+    let slot = pkg.lang_slot().transpose()?.ok_or_else(english_only)?;
+    println!("slot     0x{:06x}, {} KiB (XIP 0x{:06x}), string ids 0x{:08x}", slot.offset, slot.size / 1024, slot.xip, slot.ids);
+    println!("english  (the slot erased)");
+    for l in pkg.languages().iter().filter(|l| *l != rockslop::langslot::ENGLISH) {
+        println!("{l}");
+    }
+    Ok(())
+}
+
+/// `lang-slot PACKAGE NAME OUT [IDS OFFSET,SIZE,XIP]`: the slot image a
+/// flash would write, into a file (for the firmware's tests); IDS and the
+/// slot stand in for a package's MANIFEST lines.
+fn lang_slot(a: &[String]) -> Result<(), String> {
+    let pkg = Package::open(Path::new(&a[0]))?;
+    let slot = match a {
+        [_, _, _, ids, at] => rockslop::langslot::Slot::of(Some(at), Some(ids)),
+        _ => pkg.lang_slot(),
+    };
+    let slot = slot.transpose()?.ok_or_else(english_only)?;
+    let img = rockslop::langslot::image(&pkg, &a[1], slot)?;
+    let len = img.iter().rposition(|&b| b != 0xff).map_or(0, |i| i + 1);
+    std::fs::write(&a[2], &img).map_err(|e| err!(E180, "{}: {e}", a[2]))?;
+    println!("{}: {} bytes used of {}", a[2], len, img.len());
+    println!("sha256 of the slot      {}", rockslop::pkg::hex(&rockslop::pkg::sha256(&img)));
+    Ok(())
+}
+
+/// `--player-lang` names one of the package's languages, and the package
+/// has a language slot for it.
+fn player_lang(o: &Opts, pkg: &Package) -> Result<(), String> {
+    let Some(want) = &o.player_lang else { return Ok(()) };
+    let slot = pkg.lang_slot().transpose()?;
+    let langs = pkg.languages();
+    if slot.is_none() || langs.is_empty() {
+        return Err(english_only());
+    }
+    if want != rockslop::langslot::ENGLISH && !langs.contains(want) {
+        return Err(err!(E179, "this release has no language {want:?}; it has: {}", langs.join(" ")));
+    }
+    Ok(())
+}
+
 fn target(pkg: &Package) -> Result<Kind, String> {
     match pkg.get("target") {
         Some(t) if Board::kind_of_target(t).is_some() => Ok(Board::kind_of_target(t).unwrap()),
@@ -969,6 +1028,7 @@ fn target(pkg: &Package) -> Result<Kind, String> {
 fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let pkg = check(path)?;
     let kind = target(&pkg)?;
+    player_lang(o, &pkg)?;
     waiver(o)?;
     if !pkg.files.is_empty() {
         println!("put a microSD card in the player before flashing: Rockbox needs it");
@@ -992,7 +1052,7 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     // a build that can't say which model it is: asked here, unless a
     // model was named, there's no one to ask (`--yes`) or no terminal
     let ask = (kind == Kind::Yp3 && pick.is_none() && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
-    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask });
+    h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask, lang: o.player_lang.clone() });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")

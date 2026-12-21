@@ -2601,7 +2601,7 @@ impl App {
         let model = self.model();
         let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
         let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask });
+        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang: None });
         self.go(Screen::Execute);
     }
 

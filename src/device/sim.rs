@@ -45,6 +45,8 @@ pub struct Sim {
     pub really: Option<board::Board>,
     /// the model flag in its flash
     flag: Option<flag::Flag>,
+    /// the language its language slot holds (None: erased, English)
+    lang: Option<String>,
     /// with an unknown board: a device record rockslop doesn't know (the
     /// probe says so), else none (only the backup can tell)
     pub odd_record: bool,
@@ -82,6 +84,7 @@ impl Sim {
             board: None,
             picked: None,
             flag: None,
+            lang: None,
             really: None,
             odd_record: false,
             card_fs: None,
@@ -437,9 +440,9 @@ impl Backend for Sim {
                 ev.send(Event::Done(Outcome::default()));
                 Ok(())
             }
-            Cmd::Flash { kind, package, any_board, model, pick, ask } => self.flash(kind, Some(package), any_board, model, pick, ask, ev),
+            Cmd::Flash { kind, package, any_board, model, pick, ask, lang } => self.flash(kind, Some(package), any_board, model, pick, ask, lang, ev),
             Cmd::Flag(action) => self.flag_only(action, ev),
-            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, None, ev),
+            Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, None, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
             Cmd::FindCard => {
                 ev.info("waiting for the player's card in a card reader");
@@ -469,7 +472,8 @@ impl Backend for Sim {
 }
 
 impl Sim {
-    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, ev: &Sink) -> Result<(), String> {
+    #[allow(clippy::too_many_arguments)]
+    fn flash(&mut self, kind: Kind, package: Option<PathBuf>, any_board: bool, model: Option<board::Board>, pick: Option<(board::Board, flag::How)>, ask: Option<flag::How>, lang: Option<String>, ev: &Sink) -> Result<(), String> {
         let restoring = package.is_none();
         let pkg = package.as_ref().and_then(|p| Package::open(p).ok());
         let (sectors, sector_size) = match kind {
@@ -570,6 +574,14 @@ impl Sim {
             if kind == Kind::Ts17 {
                 ev.log(if self.rescue { Lvl::Ok } else { Lvl::Info }, if self.rescue { "rescue stub in place: left alone" } else { "new install: the rescue stub goes in first" });
             }
+            // the demo's builds have a language slot (a package file's
+            // MANIFEST says): the one asked for, else the one it holds
+            let slot = kind != Kind::Ts17 && pkg.as_ref().is_none_or(|p| p.lang_slot().is_some());
+            if slot {
+                let name = lang.clone().or(self.lang.clone()).unwrap_or_else(|| crate::langslot::ENGLISH.into());
+                ev.ok(format!("player language: {name}"));
+                self.lang = Some(name).filter(|n| n != crate::langslot::ENGLISH);
+            }
         }
         ev.phase(Phase::Write);
         let n_write = if kind == Kind::Yp3 { 168 } else { 210 };
@@ -601,6 +613,10 @@ impl Sim {
             }
         }
         ev.ok("flash checksum OK");
+        if restoring {
+            // the way back puts stock's own bytes over the language slot
+            self.lang = None;
+        }
         if kind == Kind::Yp3 && restoring {
             // the way back clears the flag
             self.flag = None;
@@ -661,6 +677,9 @@ impl Sim {
             self.nap(2600);
             ev.send(Event::NeedCard(false));
             self.card_check(ev)?;
+            if lang.is_some() && kind != Kind::Ts17 {
+                ev.ok("cleared the player's own language setting: it follows the language picked here");
+            }
             if self.fail_card {
                 ev.ok("card online: /run/media/demo/SD_CARD");
                 self.nap(1200);
@@ -949,7 +968,7 @@ mod tests {
             let (tx, rx) = std::sync::mpsc::channel();
             let mut sim = Sim::new(40.0, None);
             sim.dark = true;
-            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: None };
+            let flash = || Cmd::Flash { kind, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: None, lang: None };
             let e = sim.run(flash(), &Sink(tx.clone())).unwrap_err();
             assert!(e.starts_with(code), "{e}");
             assert!(e.contains("SYNC THE CARD") && e.contains("RETURN TO STOCK"), "{e}");
@@ -986,7 +1005,7 @@ mod tests {
         let ev = Sink(tx);
         let mut sim = Sim::new(400.0, None);
         sim.board = Some(vec![board::Board::Yp3, board::Board::Yp3A]);
-        let flash = |pick| Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick, ask: None };
+        let flash = |pick| Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick, ask: None, lang: None };
         // a build two boards run, no pick: nothing is written
         sim.run(flash(None), &ev).unwrap();
         assert_eq!(sim.flag, None);
@@ -1035,7 +1054,7 @@ mod tests {
             sim.board = Some(vec![Yp3, Yp3A]);
             sim.really = Some(really);
             let job = std::thread::spawn(move || {
-                let cmd = Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: Some(flag::How::Gui) };
+                let cmd = Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick: None, ask: Some(flag::How::Gui), lang: None };
                 sim.run(cmd, &Sink(tx)).unwrap();
                 sim.flag
             });

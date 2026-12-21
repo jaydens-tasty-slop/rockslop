@@ -128,6 +128,10 @@ fn archive_err(e: std::io::Error) -> String {
 fn unsafe_path(name: &str) -> String {
     err!(E130, "unsafe path in archive: {name}")
 }
+/// Members SHA256SUMS lists that the archive doesn't hold.
+fn missing(n: usize) -> String {
+    err!(E135, "archive is missing {n} file(s) listed in SHA256SUMS")
+}
 fn unlisted(name: &str) -> String {
     err!(E132, "{name} is not in SHA256SUMS")
 }
@@ -424,7 +428,7 @@ impl Package {
             }
         }
         if seen != self.sums.len() {
-            return Err(err!(E135, "archive is missing {} file(s) listed in SHA256SUMS", self.sums.len() - seen));
+            return Err(missing(self.sums.len() - seen));
         }
         if flash.is_empty() {
             return Err(err!(E136, "release contains no flash image"));
@@ -491,6 +495,47 @@ impl Package {
 
     pub fn sum(&self, member: &str) -> Option<[u8; 32]> {
         self.sums.get(member).copied()
+    }
+
+    /// The player's language slot, if this build has one (MANIFEST
+    /// `lang_slot=` and `lang_ids=`).
+    pub fn lang_slot(&self) -> Option<Result<crate::langslot::Slot, String>> {
+        crate::langslot::Slot::of(self.get("lang_slot"), self.get("lang_ids"))
+    }
+
+    /// The player languages it offers: every one its card files carry
+    /// (`.rockbox/langs/NAME.lng`), as stock Rockbox does, whatever the
+    /// fonts draw; by name, sorted.
+    pub fn languages(&self) -> Vec<String> {
+        let mut v: Vec<String> = self
+            .sums
+            .keys()
+            .filter_map(|m| m.strip_prefix("card/.rockbox/langs/")?.strip_suffix(".lng"))
+            .filter(|n| !n.is_empty() && !n.contains('/'))
+            .map(String::from)
+            .collect();
+        v.sort();
+        v
+    }
+
+    /// One card file (`rel` to the card's root), checked against
+    /// SHA256SUMS.
+    pub fn card_file(&self, rel: &str, limit: u64) -> Result<Vec<u8>, String> {
+        let member = format!("card/{rel}");
+        let want = self.sum(&member).ok_or_else(|| err!(E176, "{rel} is not in this package"))?;
+        let mut a = archive(&self.path)?;
+        for e in a.entries().map_err(archive_err)? {
+            let e = e.map_err(archive_err)?;
+            if entry_path(&e)? != member {
+                continue;
+            }
+            let data = read_all(e, limit)?;
+            if sha256(&data) != want {
+                return Err(changed(&member));
+            }
+            return Ok(data);
+        }
+        Err(missing(1))
     }
 }
 
@@ -561,7 +606,8 @@ mod tests {
 
     /// A package's archive: MANIFEST, SHA256SUMS, then `bulk` bytes of
     /// card file (that doesn't compress).
-    fn package(manifest: &str, bulk: usize) -> Vec<u8> {
+    /// A package: the MANIFEST, SHA256SUMS listing `files`, then `files`.
+    fn package_of(manifest: &str, files: &[(&str, &[u8])]) -> Vec<u8> {
         let mut t = tar::Builder::new(Vec::new());
         let mut add = |name: &str, data: &[u8]| {
             let mut h = tar::Header::new_gnu();
@@ -570,6 +616,19 @@ mod tests {
             h.set_cksum();
             t.append_data(&mut h, name, data).unwrap();
         };
+        add("MANIFEST", manifest.as_bytes());
+        let sums: String = files.iter().map(|(n, d)| format!("{}  {n}\n", hex(&sha256(d)))).collect();
+        add("SHA256SUMS", sums.as_bytes());
+        for (n, d) in files {
+            add(n, d);
+        }
+        let tar = t.into_inner().unwrap();
+        let mut w = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(1)).unwrap();
+        std::io::Write::write_all(&mut w, &tar).unwrap();
+        w.finish().unwrap()
+    }
+
+    fn package(manifest: &str, bulk: usize) -> Vec<u8> {
         let mut noise = vec![0u8; bulk];
         let mut x = 0x2545f491u32;
         for b in &mut noise {
@@ -578,13 +637,34 @@ mod tests {
             x ^= x << 5;
             *b = x as u8;
         }
-        add("MANIFEST", manifest.as_bytes());
-        add("SHA256SUMS", format!("{}  card/.rockbox/noise\n", hex(&sha256(&noise))).as_bytes());
-        add("card/.rockbox/noise", &noise);
-        let tar = t.into_inner().unwrap();
-        let mut w = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(1)).unwrap();
-        std::io::Write::write_all(&mut w, &tar).unwrap();
-        w.finish().unwrap()
+        package_of(manifest, &[("card/.rockbox/noise", &noise)])
+    }
+
+    /// The languages a package offers, and their slot images.
+    #[test]
+    fn player_languages() {
+        use crate::langslot::{self, tests::lng};
+        let (en, de, ar) = (lng(0, &[(0, "Yes")], 1), lng(0, &[(0, "Ja")], 1), lng(1, &[(0, "نعم")], 1));
+        let files: [(&str, &[u8]); 3] =
+            [("card/.rockbox/langs/english.lng", &en), ("card/.rockbox/langs/deutsch.lng", &de), ("card/.rockbox/langs/arabic.lng", &ar)];
+        let open = |manifest: &str| {
+            let p = std::env::temp_dir().join(format!("rockslop-langs-{}.tar.xz", std::process::id()));
+            std::fs::write(&p, package_of(manifest, &files)).unwrap();
+            let pkg = Package::open(&p).unwrap();
+            (pkg, p)
+        };
+        let (pkg, p) = open("format=2\ntarget=yp3\nversion=x\n");
+        assert!(pkg.lang_slot().is_none());
+        assert_eq!(pkg.languages(), ["arabic", "deutsch", "english"]);
+        let (pkg, p2) = open("format=2\ntarget=yp3\nversion=x\nlang_ids=0x12345678\nlang_slot=0x1e3000,0x10000,0xde3000\n");
+        assert_eq!(p, p2);
+        let slot = pkg.lang_slot().unwrap().unwrap();
+        let img = langslot::image(&pkg, "deutsch", slot).unwrap();
+        assert_eq!((&img[..4], img.len()), (&b"RBLS"[..], 0x10000));
+        assert_eq!(langslot::name_in(&img).as_deref(), Some("deutsch"));
+        assert!(langslot::image(&pkg, "english", slot).unwrap().iter().all(|&b| b == 0xff));
+        assert!(langslot::image(&pkg, "klingon", slot).unwrap_err().starts_with("E176"));
+        std::fs::remove_file(&p).unwrap();
     }
 
     #[test]

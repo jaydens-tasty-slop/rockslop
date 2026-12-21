@@ -97,6 +97,7 @@ fn ends(body: &str) -> String {
 
 pub mod consent;
 pub mod device;
+pub mod langslot;
 pub mod log;
 pub mod pkg;
 pub mod quiz;
