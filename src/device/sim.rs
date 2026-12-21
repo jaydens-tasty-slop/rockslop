@@ -1027,6 +1027,7 @@ mod tests {
     #[test]
     fn the_install_asks_which_model() {
         use board::Board::*;
+        let _jobs = crate::device::job_lock();
         // answers by what is asked; the sim finds `really` by its keys
         let run = |really: board::Board, answers: Vec<ModelInput>| {
             let (tx, rx) = std::sync::mpsc::channel();

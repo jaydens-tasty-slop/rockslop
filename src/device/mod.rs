@@ -520,6 +520,15 @@ impl Cmd {
 /// `Hub::cancel`. The job clears it when it starts.
 pub static CANCEL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+/// Held by a test that starts a job through a Hub or answers a job's
+/// question: a job's start clears the answers (`MODEL_INPUT`, `KEY_INPUT`,
+/// `CANCEL`), which every test in the process shares.
+#[cfg(test)]
+pub(crate) fn job_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 /// Something that can find and drive players: real USB, or the demo.
 pub trait Backend: Send {
     /// Who is on the bus; may also run idle housekeeping (charger guard).
@@ -795,6 +804,7 @@ mod tests {
     }
 
     fn failure(backend: Box<dyn Backend>, cmd: Cmd) -> String {
+        let _jobs = job_lock();
         let mut hub = Hub::start(backend);
         hub.send(cmd);
         let t0 = std::time::Instant::now();
