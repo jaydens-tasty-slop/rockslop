@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Build a rockslop release package: a plain .tar.xz.
 
-    MANIFEST              format=N, target=..., metadata, expect= lines
+    MANIFEST              format=N, target=..., metadata, expect= lines;
+                          lang_ids= and lang_slot= from the card's
+                          .rockbox/rockbox-info.txt when the build has a
+                          language slot (rockslop then offers its languages)
     SHA256SUMS            sha256sum format, one line per file below
     flash/0x0000e000.bin  a flash image, written at the offset in its name
     card/.rockbox/...     the SD card tree, copied to the card root
@@ -112,6 +115,33 @@ BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE
 
 def die(msg):
     sys.exit(f"mkpkg: {msg}")
+
+
+def lang_lines(a, target, segs):
+    """The MANIFEST's language lines: a build with a language slot says so
+    in its card's .rockbox/rockbox-info.txt (`Language IDs: 0x...`,
+    `Language slot: OFFSET,SIZE,XIP`); an English-only build has neither."""
+    info = Path(a.card or "") / ".rockbox" / "rockbox-info.txt"
+    got = {}
+    if a.card and info.is_file():
+        for line in info.read_text(errors="replace").splitlines():
+            k, _, v = line.partition(":")
+            if k.strip() in ("Language IDs", "Language slot"):
+                got[k.strip()] = v.strip()
+    if not got:
+        return []
+    try:
+        ids = num(got["Language IDs"])
+        off, size, xip = (num(x) for x in got["Language slot"].split(","))
+    except (KeyError, ValueError):
+        die(f"{info}: Language IDs and Language slot must both be there, as 0x... and OFFSET,SIZE,XIP ({got})")
+    lo, hi = WRITABLE[target]
+    if not 0 <= ids <= 0xFFFFFFFF or size < 64 or off % 4096 or size % 4096 or off < lo or off + size > hi:
+        die(f"{info}: language slot {off:#x}+{size:#x} (ids {ids:#x}) is outside {lo:#x}..{hi:#x} or unaligned")
+    for o, data in segs:
+        if o < off + size and off < o + len(data):
+            die(f"the language slot {off:#x}+{size:#x} overlaps the flash image at {o:#x}+{len(data):#x}")
+    return [f"lang_ids=0x{ids:08x}", f"lang_slot=0x{off:x},0x{size:x},0x{xip:x}"]
 
 
 def num(s):
@@ -265,6 +295,8 @@ def main():
                 card.append((rel, full))
         card.sort(key=lambda x: x[0])
 
+    lang = lang_lines(a, target, segs)
+
     epoch = int(os.environ.get("SOURCE_DATE_EPOCH", datetime.datetime.now(datetime.timezone.utc).timestamp()))
     built = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).strftime("%Y-%m-%d")
     manifest = [f"format={FORMAT}", f"target={target}", f"version={a.version}", f"built={built}"]
@@ -286,6 +318,7 @@ def main():
         manifest.append("reset=" + ",".join(keys))
     if a.usb_reload:
         manifest.append("usb-reload=yes")
+    manifest += lang
     manifest += [f"expect=0x{off:x} 0x{n:x} {h}" for off, n, h in expect]
     for b in boards:
         manifest += [f"expect.{b}=0x{off:x} 0x{n:x} {h}" for off, n, h in BOOT_OF.get(b, [])]
