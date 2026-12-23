@@ -18,6 +18,8 @@ nothing is pushed without the owner's go. Batch changes into releases.
    A Rockbox release that changes `lang_ids`: run bench.rs's
    `real_packages_keep_the_language` with the last public package and the
    new one (its comment has the command).
+   One that adds or changes many card files: real.rs's
+   `real_packages_fill_a_card`, likewise.
 3. **Hardware smoke**, with the release binary: `make linux` at the commit
    to push gives `dist/rockslop-cli-linux-x86_64`, the same container
    build CI publishes, with the same version (commit time and hash).

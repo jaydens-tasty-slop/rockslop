@@ -1217,7 +1217,7 @@ impl Real {
     /// already: no download mode, so no Down+RESET.
     fn sync(&mut self, kind: Kind, path: &Path, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
-        let pkg = package_for(kind, path)?;
+        let pkg = card_package(kind, path, ev)?;
         // the stock backup a flash here chose for this player, if any: with
         // no flash to read, nothing tells which other one is its
         let stock = self.stock.get(&kind).cloned();
@@ -1236,8 +1236,7 @@ impl Real {
     /// Only the card, in a card reader the user confirmed (`find_reader`).
     fn sync_to(&mut self, kind: Kind, path: &Path, mount: &Path, ev: &Sink) -> Result<(), String> {
         let t0 = Instant::now();
-        let pkg = package_for(kind, path)?;
-        ev.phase(Phase::Sync);
+        let pkg = card_package(kind, path, ev)?;
         let Some(r) = sdcard::readers().0.into_iter().find(|r| r.card.mount == mount) else {
             return Err(err!(E513, "the card in the card reader went away: put it back, then try again"));
         };
@@ -1766,6 +1765,17 @@ fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
     if board::Board::kind_of_target(pkg.get("target").unwrap_or("")) != Some(kind) {
         return Err(err!(E150, "this package is for {}, not {}", pkg.get("target").unwrap_or("?"), kind.name()));
     }
+    Ok(pkg)
+}
+
+/// The package for a job that is only the card's, checked whole: that fills
+/// in its list of files, which says what the card needs room for and which
+/// plugins on it are stale.
+fn card_package(kind: Kind, path: &Path, ev: &Sink) -> Result<Package, String> {
+    let mut pkg = package_for(kind, path)?;
+    ev.phase(Phase::Sync);
+    ev.info("checking the package");
+    pkg.verify(|_, _| {})?;
     Ok(pkg)
 }
 
@@ -2618,6 +2628,72 @@ mod tests {
         std::fs::write(&p, b"abcd").unwrap();
         assert_eq!(feed(&p, &chunks), (true, 1));
         assert_eq!(std::fs::read(&p).unwrap(), b"abcdefghij");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A sync of only the card knows the package's files: it counts the room
+    /// they take, and only plugins the package lacks go.
+    #[test]
+    fn a_card_only_sync_knows_its_files() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-cardonly-{}", std::process::id()));
+        let (path, mount) = (dir.join("p.tar.xz"), dir.join("card"));
+        std::fs::create_dir_all(mount.join(".rockbox/rocks")).unwrap();
+        std::fs::write(mount.join(".rockbox/rocks/kept.rock"), b"plugin").unwrap();
+        std::fs::write(mount.join(".rockbox/rocks/old.rock"), b"stale").unwrap();
+        let files: [(&str, &[u8]); 3] =
+            [("flash/0x0000e000.bin", b"core"), ("card/.rockbox/rocks/kept.rock", b"plugin"), ("card/.rockbox/fallback.fnt", b"font")];
+        std::fs::write(&path, crate::pkg::tests::package_of("format=2\ntarget=yp3\nboards=yp3\nversion=x\n", &files)).unwrap();
+        let (tx, rx) = std::sync::mpsc::channel();
+        let ev = Sink(tx);
+        let pkg = card_package(Kind::Yp3, &path, &ev).unwrap();
+        assert_eq!((pkg.files.len(), pkg.card_bytes()), (2, 10));
+        // no volume or disk: nothing for eject to act on
+        let card = sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+        assert_eq!(fill_card(Kind::Yp3, &pkg, None, card, true, false, &ev).unwrap(), (2, 10, 0));
+        let same: Vec<String> = rx.try_iter().filter_map(|e| if let Event::Unchanged(f, _) = e { Some(f) } else { None }).collect();
+        assert_eq!(same, [".rockbox/rocks/kept.rock"]);
+        assert!(!mount.join(".rockbox/rocks/old.rock").exists());
+        assert_eq!(std::fs::read(mount.join(".rockbox/fallback.fnt")).unwrap(), b"font");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Two real packages' card files, on a folder: the old one's on an empty
+    /// card, the new one's over them, and the new one's again.
+    /// `ROCKSLOP_CARD=OLD.tar.xz,NEW.tar.xz cargo test --release --lib real_packages_fill -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn real_packages_fill_a_card() {
+        let var = std::env::var("ROCKSLOP_CARD").expect("ROCKSLOP_CARD=OLD.tar.xz,NEW.tar.xz");
+        let [old, new] = var.split(',').map(|p| card_package(Kind::Yp3, Path::new(p), &Sink(std::sync::mpsc::channel().0)).unwrap()).collect::<Vec<_>>().try_into().ok().unwrap();
+        // (named as the bench's: it clears away what a killed run leaves)
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("target/bench-scratch/card-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut left = 0;
+        for (name, pkg) in [("old", &old), ("new", &new), ("new again", &new)] {
+            // no volume or disk: nothing for eject to act on
+            let card = sdcard::Card { mount: dir.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+            let sp = sdcard::Space { free: 0, total: 0, cluster: 32 << 10 };
+            let (need, had) = room(&dir, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &[], &sp);
+            assert!(need >= pkg.card_bytes());
+            let (tx, rx) = std::sync::mpsc::channel();
+            let (files, bytes, _) = fill_card(Kind::Yp3, pkg, None, card, true, false, &Sink(tx)).unwrap();
+            assert_eq!((files, bytes), (pkg.files.len(), pkg.card_bytes()));
+            let same = rx.try_iter().filter(|e| matches!(e, Event::Unchanged(..))).count();
+            pkg.for_each_card_file(
+                |_, _| Ok(Box::new(|_: &[u8]| Ok(())) as Chunks),
+                |rel, sum| {
+                    assert!(sha256(&std::fs::read(dir.join(rel)).unwrap()) == sum, "{rel}");
+                    Ok(())
+                },
+            )
+            .unwrap();
+            println!("{name}: {files} files, {bytes} bytes, {same} already there; on 32 KiB clusters {} KiB, {} KiB of it given back", need >> 10, had >> 10);
+            left = files - same;
+        }
+        assert_eq!(left, 0, "a second sync writes nothing");
+        for f in new.files.iter().filter(|f| !old.files.iter().any(|o| o.path == f.path)) {
+            println!("only in the new one: {} ({} bytes)", f.path, f.size);
+        }
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

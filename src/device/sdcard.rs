@@ -307,6 +307,10 @@ pub fn read_back(path: &Path) -> std::io::Result<Vec<u8>> {
 
 /// The error is a plain reason, without a number: callers only log it.
 pub fn eject(card: &Card) -> Result<(), String> {
+    #[cfg(test)]
+    if card.disk.is_empty() {
+        return Ok(()); // a test's folder
+    }
     imp::eject(card)
 }
 
