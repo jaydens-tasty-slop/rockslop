@@ -669,7 +669,8 @@ pub(crate) mod tests {
     #[test]
     fn player_languages() {
         use crate::langslot::{self, tests::lng};
-        let (en, de, ar) = (lng(0, &[(0, "Yes")], 1), lng(0, &[(0, "Ja")], 1), lng(1, &[(0, "نعم")], 1));
+        // (the last counts a string more than the build has)
+        let (en, de, ar) = (lng(0, &[(0, "Yes")], 1), lng(0, &[(0, "Ja")], 1), lng(1, &[(0, "نعم")], 2));
         let files: [(&str, &[u8]); 3] =
             [("card/.rockbox/langs/english.lng", &en), ("card/.rockbox/langs/deutsch.lng", &de), ("card/.rockbox/langs/arabic.lng", &ar)];
         let open = |manifest: &str| {
@@ -687,6 +688,7 @@ pub(crate) mod tests {
         let img = langslot::image(&pkg, "deutsch", slot).unwrap();
         assert_eq!((&img[..4], img.len()), (&b"RBLS"[..], 0x10000));
         assert_eq!(langslot::name_in(&img).as_deref(), Some("deutsch"));
+        assert_eq!(langslot::image(&pkg, "arabic", slot).unwrap()[12..14], [1, 0]);
         assert!(langslot::image(&pkg, "english", slot).unwrap().iter().all(|&b| b == 0xff));
         assert!(langslot::image(&pkg, "klingon", slot).unwrap_err().starts_with("E176"));
         std::fs::remove_file(&p).unwrap();

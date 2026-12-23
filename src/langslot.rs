@@ -33,6 +33,9 @@ const NAME: usize = 36;
 /// The language that is the slot erased.
 pub const ENGLISH: &str = "english";
 
+/// The YP3 family's slot, for the probe, which has no package to ask.
+pub const YP3_OFFSET: u32 = 0x1E_3000;
+
 /// Where the slot is, and the build it is for: from the MANIFEST.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Slot {
@@ -140,7 +143,18 @@ pub fn image(pkg: &crate::pkg::Package, name: &str, slot: Slot) -> Result<Vec<u8
     let mut out = if name == ENGLISH {
         Vec::new()
     } else {
-        let lng = pkg.card_file(&format!(".rockbox/langs/{name}.lng"), 1 << 16)?;
+        let file = |name: &str| pkg.card_file(&format!(".rockbox/langs/{name}.lng"), 1 << 16);
+        let mut lng = file(name)?;
+        // The build has as many strings as its English. A file that counts
+        // more (chinese-trad's, in releases to d6e563558b-261222: phrases
+        // its source had twice) has them all, and no more.
+        if let Ok(en) = file(ENGLISH) {
+            if let (Some(n), Some(of)) = (en.get(4..6), lng.get_mut(4..6)) {
+                if n < &*of {
+                    of.copy_from_slice(n);
+                }
+            }
+        }
         compile(name, &parse(name, &lng)?, slot)?
     };
     out.resize(slot.size as usize, 0xff);
