@@ -36,6 +36,22 @@ pub const ENGLISH: &str = "english";
 /// The YP3 family's slot, for the probe, which has no package to ask.
 pub const YP3_OFFSET: u32 = 0x1E_3000;
 
+/// The language the GUI shows for the player, of a package's `langs`:
+/// `picked` there, else the one it `had`, else rockslop's own (`ui`), else
+/// English; None for a package without them.
+pub fn choose(langs: &[String], picked: Option<&str>, had: Option<&str>, ui: Option<&str>) -> Option<String> {
+    let has = |l: &&str| langs.iter().any(|x| x == l);
+    let l = picked.filter(has).or(had.filter(has)).or(ui.filter(has)).unwrap_or(ENGLISH);
+    (!langs.is_empty()).then(|| l.to_string())
+}
+
+/// What an install is asked for (`Cmd::Flash`'s `lang`), with `shown` in
+/// the GUI. The player's own stays by itself, and its card's `lang:`
+/// setting with it: only another one is asked for.
+pub fn ask(shown: Option<String>, picked: bool, had: Option<&str>) -> Option<String> {
+    shown.filter(|l| picked || had != Some(l))
+}
+
 /// Where the slot is, and the build it is for: from the MANIFEST.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Slot {
@@ -205,6 +221,27 @@ pub(crate) mod tests {
     }
 
     const SLOT: Slot = Slot { offset: 0x1E_3000, size: 0x1_0000, xip: 0xDE_3000, ids: 0xC0FF_EE11 };
+
+    /// The GUI's pick, else the player's own, else rockslop's, else
+    /// English; none for a package without a language slot.
+    #[test]
+    fn the_guis_choice() {
+        let langs: Vec<String> = ["deutsch", "english", "francais"].map(String::from).into();
+        let go = |picked: Option<&str>, had: Option<&str>, ui: Option<&str>| {
+            let shown = choose(&langs, picked, had, ui);
+            (shown.clone().unwrap(), ask(shown, picked.is_some(), had))
+        };
+        let asked = |l: &str| (l.to_string(), Some(l.to_string()));
+        assert_eq!(go(None, None, Some("deutsch")), asked("deutsch"));
+        assert_eq!(go(None, Some("francais"), Some("deutsch")), ("francais".into(), None), "an update keeps it");
+        assert_eq!(go(Some("english"), Some("francais"), Some("deutsch")), asked("english"));
+        assert_eq!(go(Some("francais"), Some("francais"), None), asked("francais"));
+        assert_eq!(go(None, Some("svenska"), Some("deutsch")), asked("deutsch"));
+        assert_eq!(go(Some("francais"), None, Some("deutsch")), asked("francais"));
+        assert_eq!(go(None, None, Some("svenska")), asked("english"));
+        assert_eq!(go(Some("svenska"), None, None), asked("english"));
+        assert_eq!(choose(&[], Some("deutsch"), None, Some("deutsch")), None);
+    }
 
     #[test]
     fn crc_is_zlibs() {

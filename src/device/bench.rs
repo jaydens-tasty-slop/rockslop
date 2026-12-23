@@ -793,6 +793,62 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    /// The same with two real packages, before a release whose string ids
+    /// change: every language of the old one, on a player's own stock,
+    /// updated as the CLI does it and as the GUI does (rockslop itself in
+    /// another language).
+    /// `ROCKSLOP_UPDATE=STOCK.bin,OLD.tar.xz,NEW.tar.xz cargo test --release --lib real_packages -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn real_packages_keep_the_language() {
+        use crate::{device::Event, langslot, pkg::Package};
+        let var = std::env::var("ROCKSLOP_UPDATE").expect("ROCKSLOP_UPDATE=STOCK.bin,OLD.tar.xz,NEW.tar.xz");
+        let [stock, old, new] = var.split(',').map(PathBuf::from).collect::<Vec<_>>().try_into().unwrap();
+        let (stands, dir) = (Rc::new(HashMap::new()), scratch("update"));
+        let shape = |flash: Vec<u8>| Shape { flash, ..shapes().0.into_iter().find(|s| s.name.starts_with("YP3 ")).unwrap() };
+        let install = |flash: Vec<u8>, package: &Path, lang: Option<String>| {
+            let cmd = Cmd::Flash { kind: Kind::Yp3, package: package.into(), any_board: false, model: None, pick: None, ask: None, lang };
+            let (r, p) = job(&shape(flash), cmd, false, &dir, &stands);
+            assert_eq!(r, Err("no card on the bench".into()), "the flash is in, and the card step is all that is left");
+            p.flash
+        };
+        let had = |flash: Vec<u8>| {
+            let p = Rc::new(RefCell::new(Player::new(Kind::Yp3, "5-1", flash)));
+            let bench = Bench { players: vec![p], brakes_off: false, port: None, data: dir.clone(), stands: stands.clone() };
+            BENCH.with(|b| *b.borrow_mut() = Some(bench));
+            let (tx, rx) = std::sync::mpsc::channel();
+            let r = Real::new().run(Cmd::Probe(Kind::Yp3), &Sink(tx));
+            BENCH.with(|b| *b.borrow_mut() = None);
+            r.unwrap();
+            rx.try_iter().filter_map(|e| if let Event::Lang(l) = e { Some(l) } else { None }).last().unwrap()
+        };
+        let (po, pn) = (Package::open(&old).unwrap(), Package::open(&new).unwrap());
+        let (so, sn) = (po.lang_slot().unwrap().unwrap(), pn.lang_slot().unwrap().unwrap());
+        assert_ne!(so.ids, sn.ids);
+        let slot = |f: &[u8]| f[sn.offset as usize..(sn.offset + sn.size) as usize].to_vec();
+        let base = install(std::fs::read(&stock).unwrap(), &old, None);
+        let langs = po.languages();
+        for l in &langs {
+            // the old release with this language, as its install leaves it
+            let mut flash = base.clone();
+            let was = langslot::image(&po, l, so).unwrap();
+            flash[so.offset as usize..][..was.len()].copy_from_slice(&was);
+            let want = langslot::image(&pn, l, sn).unwrap();
+            let english = l == langslot::ENGLISH;
+            let own = had(flash.clone());
+            assert_eq!(own.as_ref(), Some(l).filter(|_| !english));
+            assert!(slot(&install(flash.clone(), &new, None)) == want, "{l}: the CLI");
+            let ui = if l == "deutsch" { "francais" } else { "deutsch" };
+            let shown = langslot::choose(&pn.languages(), None, own.as_deref(), Some(ui));
+            assert_eq!(shown.as_ref(), Some(if english { "deutsch" } else { l.as_str() }).map(String::from).as_ref());
+            let after = slot(&install(flash, &new, langslot::ask(shown, false, own.as_deref())));
+            assert!(english || after == want, "{l}: the GUI");
+            assert!(english || after[8..12] == sn.ids.to_le_bytes());
+        }
+        println!("{} languages, {:#x} -> {:#x}, by the CLI and the GUI", langs.len(), so.ids, sn.ids);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the
     /// other hears nothing, whatever is done to the first. Not named, both
     /// are refused.

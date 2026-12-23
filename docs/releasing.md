@@ -15,6 +15,9 @@ nothing is pushed without the owner's go. Batch changes into releases.
    never the short repo-and-number form GitHub links): nothing in the notes
    or the commit messages may notify anyone. Check
    `git log --format=%B origin/master..master` for the same.
+   A Rockbox release that changes `lang_ids`: run bench.rs's
+   `real_packages_keep_the_language` with the last public package and the
+   new one (its comment has the command).
 3. **Hardware smoke**, with the release binary: `make linux` at the commit
    to push gives `dist/rockslop-cli-linux-x86_64`, the same container
    build CI publishes, with the same version (commit time and hash).

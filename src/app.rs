@@ -2212,7 +2212,7 @@ impl App {
     /// None: the package has no slot.
     fn player_lang(&self) -> Option<String> {
         let ui = (!i18n::pseudo()).then(|| i18n::current().id);
-        player_lang(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), self.lang_had.as_deref(), ui)
+        langslot::choose(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), self.lang_had.as_deref(), ui)
     }
 
     /// The build picked for this target, of a touch player's two.
@@ -2650,9 +2650,7 @@ impl App {
         let model = self.model();
         let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
         let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
-        // the player's own language stays by itself, and its card's `lang:`
-        // setting with it: only another one is asked for
-        let lang = self.player_lang().filter(|l| self.lang_pick.is_some() || self.lang_had.as_ref() != Some(l));
+        let lang = langslot::ask(self.player_lang(), self.lang_pick.is_some(), self.lang_had.as_deref());
         self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang });
         self.go(Screen::Execute);
     }
@@ -5909,15 +5907,6 @@ impl App {
 // ---------------------------------------------------------------- bits
 
 /// A package file opened and every member checked, with progress on `tx`.
-/// The player's language, of a package's `langs`: `picked` here, else the
-/// one it `had`, else rockslop's own (`ui`), else English; None for a
-/// package without them.
-fn player_lang(langs: &[String], picked: Option<&str>, had: Option<&str>, ui: Option<&str>) -> Option<String> {
-    let has = |l: &&str| langs.iter().any(|x| x == l);
-    let l = picked.filter(has).or(had.filter(has)).or(ui.filter(has)).unwrap_or(langslot::ENGLISH);
-    (!langs.is_empty()).then(|| l.to_string())
-}
-
 fn check_package(p: &Path, tx: &Sender<PkgMsg>) -> Result<Package, String> {
     let mut pkg = Package::open(p)?;
     let tx2 = tx.clone();
@@ -6283,25 +6272,5 @@ fn dashed(pts: &[Vec2], c: Color, time: f32) {
             d += 14.0;
         }
         phase = (phase + len) % 14.0;
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::player_lang;
-
-    /// The player's language: the pick, else its own, else rockslop's, else English;
-    /// none for a package without a language slot.
-    #[test]
-    fn player_language_default() {
-        let langs: Vec<String> = ["deutsch", "english", "francais"].map(String::from).into();
-        assert_eq!(player_lang(&langs, None, None, Some("deutsch")).as_deref(), Some("deutsch"));
-        assert_eq!(player_lang(&langs, None, Some("francais"), Some("deutsch")).as_deref(), Some("francais"), "an update keeps it");
-        assert_eq!(player_lang(&langs, Some("english"), Some("francais"), Some("deutsch")).as_deref(), Some("english"));
-        assert_eq!(player_lang(&langs, None, Some("svenska"), Some("deutsch")).as_deref(), Some("deutsch"));
-        assert_eq!(player_lang(&langs, Some("francais"), None, Some("deutsch")).as_deref(), Some("francais"));
-        assert_eq!(player_lang(&langs, None, None, Some("svenska")).as_deref(), Some("english"));
-        assert_eq!(player_lang(&langs, Some("svenska"), None, None).as_deref(), Some("english"));
-        assert_eq!(player_lang(&[], Some("deutsch"), None, Some("deutsch")), None);
     }
 }
