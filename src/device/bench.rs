@@ -605,10 +605,37 @@ mod tests {
         out
     }
 
-    fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("rockslop-bench-{name}-{}", std::process::id()));
+    /// A test's own folder, under target/ (hundreds of MB of flash images:
+    /// not for /tmp, which is memory), gone when the test ends, failed or
+    /// not. A run that was killed leaves its: the next one takes it away.
+    struct Scratch(PathBuf);
+
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    impl std::ops::Deref for Scratch {
+        type Target = Path;
+        fn deref(&self) -> &Path {
+            &self.0
+        }
+    }
+
+    fn scratch(name: &str) -> Scratch {
+        let all = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/bench-scratch");
+        std::fs::create_dir_all(&all).unwrap();
+        #[cfg(target_os = "linux")]
+        for old in std::fs::read_dir(&all).unwrap().flatten() {
+            let of = old.file_name().to_string_lossy().rsplit('-').next().and_then(|p| p.parse::<u32>().ok());
+            if of.is_some_and(|p| !Path::new(&format!("/proc/{p}")).exists()) {
+                let _ = std::fs::remove_dir_all(old.path());
+            }
+        }
+        let d = all.join(format!("{name}-{}", std::process::id()));
         std::fs::create_dir_all(&d).unwrap();
-        d
+        Scratch(d)
     }
 
     /// Layouts whose boot region can still be written over, with the brakes
@@ -643,7 +670,6 @@ mod tests {
                 });
             }
         });
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     fn judge(s: &Shape, tried: &[Tried]) {
@@ -719,7 +745,6 @@ mod tests {
                 assert_eq!(neither, [if what == "install" { 1 } else { whole - 1 }], "{name}: {what}");
             }
         }
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// An update keeps the player's language, built anew for the release's
@@ -766,7 +791,7 @@ mod tests {
             assert_eq!(r, Err("no card on the bench".into()), "never a real player's disk");
             // back in download mode, the next time
             let p = Rc::new(RefCell::new(Player::new(s.kind, "5-1", p.flash)));
-            let bench = Bench { players: vec![p.clone()], brakes_off: false, port: None, data: dir.clone(), stands: stands.clone() };
+            let bench = Bench { players: vec![p.clone()], brakes_off: false, port: None, data: dir.to_path_buf(), stands: stands.clone() };
             BENCH.with(|b| *b.borrow_mut() = Some(bench));
             let (tx, rx) = std::sync::mpsc::channel();
             let probed = Real::new().run(Cmd::Probe(Kind::Yp3), &Sink(tx));
@@ -790,7 +815,6 @@ mod tests {
         assert_eq!(said, None);
         let (r, p, _) = install(&was, &new, Some("english"));
         assert!(held(&p).iter().all(|&b| b == 0xff), "{r:?}");
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// The same with two real packages, before a release whose string ids
@@ -814,7 +838,7 @@ mod tests {
         };
         let had = |flash: Vec<u8>| {
             let p = Rc::new(RefCell::new(Player::new(Kind::Yp3, "5-1", flash)));
-            let bench = Bench { players: vec![p], brakes_off: false, port: None, data: dir.clone(), stands: stands.clone() };
+            let bench = Bench { players: vec![p], brakes_off: false, port: None, data: dir.to_path_buf(), stands: stands.clone() };
             BENCH.with(|b| *b.borrow_mut() = Some(bench));
             let (tx, rx) = std::sync::mpsc::channel();
             let r = Real::new().run(Cmd::Probe(Kind::Yp3), &Sink(tx));
@@ -846,7 +870,6 @@ mod tests {
             assert!(english || after[8..12] == sn.ids.to_le_bytes());
         }
         println!("{} languages, {:#x} -> {:#x}, by the CLI and the GUI", langs.len(), so.ids, sn.ids);
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the
@@ -885,6 +908,5 @@ mod tests {
             assert!(o.heard == 0 && o.writes.is_empty() && o.flash == s.flash && o.mode == mode, "the other player was touched");
         }
         BENCH.with(|b| *b.borrow_mut() = None);
-        std::fs::remove_dir_all(&dir).unwrap();
     }
 }
