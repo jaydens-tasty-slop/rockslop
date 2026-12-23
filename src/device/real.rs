@@ -991,6 +991,12 @@ impl Real {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
+        if let Some(at) = yp3::table_elsewhere(&cur).filter(|_| kind == Kind::Yp3) {
+            ev.past(err!(
+                E304,
+                "this player's flash is laid out differently: its partition table is at 0x{at:06x}, where Rockbox would overwrite it, and it may not start again. No package is for it yet. Nothing was written"
+            ))?;
+        }
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
         // build can't say and there's no flag to go by

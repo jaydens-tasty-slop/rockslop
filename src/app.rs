@@ -5791,17 +5791,19 @@ impl App {
         // in download mode, and the user may go ahead
         // or one with a known boot loader and another table (E303)
         let unknown = !self.job.restoring && self.pkg.is_some() && (e.starts_with("E158") || e.starts_with("E303"));
+        // or one Rockbox would overwrite the wrong part of (E304): only triage
+        let triage = unknown || e.starts_with("E304");
         let mut by = r.y + r.h + 30.0;
         // BACK's x and y, and the next row's y, when the card buttons place it
         let mut back = None;
-        if unknown {
+        if triage {
             // triage first; flashing it anyway is asked again
             let sw = ui::button_width(&self.g, tr("TRIAGE IT"), 48.0).clamp(240.0, w);
             if ui::button(&mut self.ui, &self.g, Rect::new(x0, by, sw, 48.0), tr("TRIAGE IT"), Tone::Primary, ba, true) {
                 self.triage_linked();
             }
             let aw = ui::button_width(&self.g, tr("FLASH ANYWAY"), 40.0).clamp(160.0, (w - sw - 16.0).max(160.0));
-            if ui::button(&mut self.ui, &self.g, Rect::new(x0 + sw + 16.0, by + 4.0, aw, 40.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
+            if unknown && ui::button(&mut self.ui, &self.g, Rect::new(x0 + sw + 16.0, by + 4.0, aw, 40.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
                 self.ask_sure();
             }
             by += 64.0;
@@ -5842,8 +5844,8 @@ impl App {
             // a row of its own would push the last row off the screen
             back = Some(if x + 140.0 > x0 + w { (x0, by + 64.0, by + 120.0) } else { (x, by + 4.0, by + 64.0) });
         }
-        let rh = if card_only || unknown { 40.0 } else { 48.0 };
-        let tone = if unknown { Tone::Secondary } else { Tone::Primary };
+        let rh = if card_only || triage { 40.0 } else { 48.0 };
+        let tone = if triage { Tone::Secondary } else { Tone::Primary };
         // with only the card to do, SYNC THE CARD is the retry: the whole
         // job again would want download mode for a flash that's done
         let (back_x, back_y, next_y) = back.unwrap_or((x0 + 200.0, by, by + rh + 16.0));

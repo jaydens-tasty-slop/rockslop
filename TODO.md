@@ -154,3 +154,18 @@ changes nothing on the player; Rockbox guesses at every start.
   the YP4's panel on until yp4 says the PMU set-up is in.
 - TS17, TS28: boot-region digests (Ts17 after Tue 12/15; ask ts28), so
   they too are known only by an exact match (`backup::BOOTS`).
+
+## New stock builds from users (2026-12-22)
+- MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another
+  flash layout, partition table at 0x11000. Refused with E304 (no FLASH
+  ANYWAY). Clean-room IQ-032 (Q-091) asks which board it is and what its
+  boot loader does with a table that's gone; then a layout of its own, or
+  a plain refusal.
+- YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
+  T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
+  Rockbox on it: no stock hash until the owner's first backup. IQ-032
+  (Q-092).
+- rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
+  known; waits for its owner's flash image.
+- At ship: translate E254 and E304. Hands: a TS17 on stock on Windows, with
+  and without WinUSB for 10D6 10D6 (rockslop issue 18).
