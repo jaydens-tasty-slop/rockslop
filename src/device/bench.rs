@@ -21,6 +21,8 @@ pub struct Player {
     pub flash: Vec<u8>,
     /// every erase and program: (start, end), whatever it changed
     pub writes: Vec<(u32, u32)>,
+    /// the cable goes, or the cell, after this many erases and programs
+    pub cut: Option<usize>,
     /// commands it was sent
     pub heard: usize,
     ram: Vec<u8>,
@@ -36,7 +38,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), heard: 0, ram: vec![0; 0x40000], regs }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, ram: vec![0; 0x40000], regs }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -78,7 +80,7 @@ impl Player {
 
     fn exec(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
         self.heard += 1;
-        if self.mode != Mode::Rom {
+        if self.mode != Mode::Rom || self.cut == Some(self.writes.len()) {
             return Err("the device went away".into());
         }
         match self.kind {
@@ -494,7 +496,16 @@ mod tests {
 
     /// One job on one simulated player: how it ended, and the player after.
     fn job(s: &Shape, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player) {
-        let p = Rc::new(RefCell::new(Player::new(s.kind, "5-1", s.flash.clone())));
+        run(Player::new(s.kind, "5-1", s.flash.clone()), cmd, brakes_off, data, stands)
+    }
+
+    /// The same, the player gone after `cut` erases and programs.
+    fn job_cut(s: &Shape, cmd: Cmd, cut: Option<usize>, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player) {
+        run(Player { cut, ..Player::new(s.kind, "5-1", s.flash.clone()) }, cmd, false, data, stands)
+    }
+
+    fn run(p: Player, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player) {
+        let p = Rc::new(RefCell::new(p));
         let bench = Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() };
         BENCH.with(|b| *b.borrow_mut() = Some(bench));
         let (tx, _rx) = std::sync::mpsc::channel();
@@ -663,6 +674,52 @@ mod tests {
                 assert!(t.ended.as_ref().is_err_and(|e| e.starts_with("E304")), "{}: {:?}", t.what, t.ended);
             }
         }
+    }
+
+    /// A TS17 job cut short at each erase and program, an install and the
+    /// way back: whatever is left, the rescue stub is whole (it answers the
+    /// keys), or the stock firmware is; and the job done again ends right.
+    /// Only while the stub's own sector is erased and not yet programmed is
+    /// there neither: once in each job, first or last.
+    #[test]
+    fn a_cut_leaves_a_way_back() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("cut"));
+        for name in ["TS17", "TS28"] {
+            let stock = all.iter().find(|s| s.name == name).unwrap();
+            let data = dir.join(name);
+            std::fs::create_dir_all(&data).unwrap();
+            let package = packages(Kind::Ts17, &all, &data).remove(0).1;
+            let own = data.join("own.img");
+            std::fs::write(&own, &stock.flash).unwrap();
+            let install = || flash(Kind::Ts17, package.clone(), false);
+            let back = || Cmd::Restore { kind: Kind::Ts17, image: own.clone(), force: false };
+            let (r, p) = job(stock, install(), false, &data, &stands);
+            assert_eq!(r, Ok(()));
+            let rockbox = Shape { flash: p.flash, ..stock.clone() };
+            let stub = ts17::RESCUE as usize..ts17::APP as usize;
+            let rdm = Rdm::new();
+            assert!(ts17::is_frozen(&rdm, &rockbox.flash[stub.clone()]));
+            for (what, from, to, cmd) in [("install", stock, &rockbox, &install as &dyn Fn() -> Cmd), ("restore", &rockbox, stock, &back)] {
+                let whole = job(from, cmd(), false, &data, &stands).1.writes.len();
+                assert!(whole > 4, "{what}: {whole} steps");
+                let mut neither = Vec::new();
+                for cut in 0..whole {
+                    let (r, p) = job_cut(from, cmd(), Some(cut), &data, &stands);
+                    assert!(r.is_err(), "{what} cut at {cut} of {whole}");
+                    assert_eq!(p.writes.len(), cut);
+                    if !ts17::is_frozen(&rdm, &p.flash[stub.clone()]) && p.flash != stock.flash {
+                        assert!(p.flash[stub.clone()].iter().all(|&b| b == 0xff), "{what} cut at {cut}: neither the stub nor stock");
+                        neither.push(cut);
+                    }
+                    let (r, p) = job(&Shape { flash: p.flash, ..from.clone() }, cmd(), false, &data, &stands);
+                    assert_eq!(r, Ok(()), "{what} again, after a cut at {cut}");
+                    assert!(p.flash == to.flash, "{what} again, after a cut at {cut}");
+                }
+                assert_eq!(neither, [if what == "install" { 1 } else { whole - 1 }], "{name}: {what}");
+            }
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the

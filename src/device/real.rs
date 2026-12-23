@@ -765,9 +765,12 @@ impl Real {
     fn program(&mut self, d: &mut Dev, kind: Kind, win: (u32, u32), cur: &[u8], want: &[u8], ev: &Sink) -> Result<usize, String> {
         let g = kind.geometry();
         let ss = g.sector as usize;
-        let todo: Vec<u32> = (win.0 / g.sector..win.1 / g.sector)
+        let mut todo: Vec<u32> = (win.0 / g.sector..win.1 / g.sector)
             .filter(|&i| cur[i as usize * ss..(i as usize + 1) * ss] != want[i as usize * ss..(i as usize + 1) * ss])
             .collect();
+        if kind == Kind::Ts17 {
+            stub_last(&self.rdm, want, &mut todo);
+        }
         ev.phase(Phase::Write);
         ev.info(format!("{} of {} sectors differ", todo.len(), (win.1 - win.0) / g.sector));
         if let Dev::Ts17(t) = d {
@@ -1642,6 +1645,17 @@ fn identify(kind: Kind, cur: &[u8]) -> board::Ident {
             _ => id,
         },
         None => id,
+    }
+}
+
+/// The TS17's sectors, in the order to write them. The rescue stub is the
+/// way into download mode by keys while the rest is half written: a new one
+/// goes in first (it is the window's first sector), and one a restore takes
+/// away stays until all the rest is there.
+fn stub_last(rdm: &Rdm, want: &[u8], todo: &mut Vec<u32>) {
+    let stub = ts17::RESCUE / ts17::SECTOR;
+    if todo.first() == Some(&stub) && !ts17::has_stub(rdm, &want[ts17::RESCUE as usize..]) {
+        todo.rotate_left(1);
     }
 }
 

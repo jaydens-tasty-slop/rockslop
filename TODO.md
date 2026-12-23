@@ -192,9 +192,10 @@ its `OPEN` list is what can still lose a boot region, with
 - Make absolute, the firmware alone: a YP4 or D30 package on an M7 (E156;
   FIRM starts at 0xC000, so it can't start); on the TS17 family another
   model's stock image (it takes the rescue stub away).
-- Low battery (E270): keep for the YP3 family; on the TS17 family a restore
-  cut short after its first sector has no stub and no whole stock. Write
-  the stub's sector last there (needs a TS17 to try it on).
+- Low battery (E270): keep. (A TS17 restore now writes the stub's sector
+  last, so one cut short still answers the keys; simulated at each step.
+  Hands, 2027-01-02: restore a TS17 to stock, pull the cable halfway,
+  hold Down with USB in: download mode, and the restore again ends well.)
 - Keep: E156, E158, E159, E301, E303 on the known layout, E263. The boot
   loader stays, and the backup goes back over download mode.
 
