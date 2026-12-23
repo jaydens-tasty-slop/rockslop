@@ -1984,20 +1984,17 @@ fn fill(
     if cut_short {
         ev.warn("the last copy to this card was cut short: this one puts it right, and checks every file again at the end");
     }
-    if old_boot.as_ref().is_some_and(|p| std::fs::remove_file(p).is_ok()) {
+    if old_boot.as_ref().is_some_and(|p| sdcard::remove(p).is_ok()) {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }
-    let removed = stale.iter().filter(|p| std::fs::remove_file(p).is_ok()).count();
-    let from: std::collections::BTreeSet<&Path> = stale.iter().chain(&old_boot).filter_map(|p| p.parent()).collect();
-    from.into_iter().for_each(sdcard::sync_dir);
+    let removed = stale.iter().filter(|p| sdcard::remove(p).is_ok()).count();
     if removed > 0 {
         ev.dim(format!("removed {removed} stale plugin/codec files"));
     }
     // The accessible build's voice file, 2.5 MB no other build can speak.
     // (Only that build's own: a voice file the user put there stays.)
     let note = std::fs::read_to_string(card.mount.join(RECORD)).unwrap_or_default();
-    if !keep.contains(VOICE) && note.lines().any(|l| l == "flavour=accessible") && std::fs::remove_file(card.mount.join(VOICE)).is_ok() {
-        sdcard::sync_dir(&card.mount.join(".rockbox/langs"));
+    if !keep.contains(VOICE) && note.lines().any(|l| l == "flavour=accessible") && sdcard::remove(&card.mount.join(VOICE)).is_ok() {
         ev.dim(format!("removed {VOICE}: only the accessible build speaks from it"));
     }
     // a switch to another build: what it can't use goes back to its default
@@ -2300,8 +2297,10 @@ type Chunks = Box<dyn FnMut(&[u8]) -> Result<(), String>>;
 /// whether anything was written; `writing` runs as the first write starts.
 ///
 /// The card can be pulled at any moment, so what it holds has to make sense
-/// at each: a file is never emptied to be written again (its entry can then
-/// outlive its hold on its clusters, and the next file takes them), and one
+/// at each. Only a file of the same size is written over, which leaves its
+/// clusters alone; any other goes first and is made anew (emptied, made
+/// longer or shorter in place, its entry and its clusters can disagree, and
+/// Linux then stops writing to the card, or the next file takes them). One
 /// half written over doesn't pass for a plugin: its first bytes, which name
 /// its build, are blank until the rest is on the card.
 fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnMut() + 'static) -> Result<Chunks, String> {
@@ -2312,22 +2311,23 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
         /// the first bytes, written last, and how many there are to hold
         head: Vec<u8>,
         hold: usize,
-        /// the file it writes over is longer
-        cut: bool,
     }
     // at 0 the file is made, or written over whole; past 0, from there
     fn open_at(p: &Path, at: u64, size: u64) -> Result<Out, String> {
-        let old = std::fs::metadata(p).map_or(0, |m| m.len());
-        let over = old > 0 && size > 0;
+        let old = std::fs::metadata(p).ok().filter(|m| m.is_file()).map(|m| m.len());
+        let over = size > 0 && old == Some(size);
         let open = || {
             if at > 0 || over {
                 let mut f = std::fs::OpenOptions::new().write(true).open(p)?;
                 if at == 0 {
-                    f.write_all(&vec![0; old.min(HEAD) as usize])?;
+                    f.write_all(&vec![0; size.min(HEAD) as usize])?;
                     sdcard::sync_file(&f)?;
                 }
                 f.seek(SeekFrom::Start(if at == 0 { size.min(HEAD) } else { at }))?;
                 return Ok(f);
+            }
+            if old.is_some() {
+                sdcard::remove(p)?;
             }
             let f = std::fs::File::create(p)?;
             // its name goes to the card before its bytes
@@ -2343,7 +2343,7 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
         }
         let f = open().map_err(|e: std::io::Error| full(&e).unwrap_or_else(|| err!(E521, "{}: {e}", p.display())))?;
         let hold = if at == 0 && over { size.min(HEAD) as usize } else { 0 };
-        Ok(Out { w: BufWriter::with_capacity(256 << 10, f), head: Vec::new(), hold, cut: over && old > size })
+        Ok(Out { w: BufWriter::with_capacity(256 << 10, f), head: Vec::new(), hold })
     }
     enum To {
         /// the card's copy, how far it matches, a buffer for its bytes
@@ -2383,9 +2383,6 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
             if left == 0 {
                 o.w.flush().map_err(write_err)?;
                 let f = o.w.get_mut();
-                if o.cut {
-                    f.set_len(size).map_err(write_err)?;
-                }
                 // The clusters it took, before its entry that points at
                 // them (Linux flushes a file's entry first, a folder's
                 // last): the other way round, a card pulled in between

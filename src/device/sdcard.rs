@@ -297,6 +297,24 @@ pub fn sync_dir(dir: &Path) {
     let _ = dir;
 }
 
+/// Remove a file so that a card pulled at any moment stays sound: its entry
+/// goes first and is flushed, and only then its clusters are free. (Held
+/// open, Linux frees them when it is closed; together, they reach the card
+/// in any order, and an entry can be left that points at free clusters.)
+pub fn remove(p: &Path) -> std::io::Result<()> {
+    #[cfg(unix)]
+    let held = std::fs::File::open(p);
+    std::fs::remove_file(p)?;
+    if let Some(dir) = p.parent() {
+        sync_dir(dir);
+        #[cfg(unix)]
+        if held.map(drop).is_ok() {
+            sync_dir(dir);
+        }
+    }
+    Ok(())
+}
+
 /// Make the next reads come from the card, not the host's cache; returns
 /// the (possibly new) mount point.
 pub fn drop_cache(card: &mut Card) -> Result<(), String> {
