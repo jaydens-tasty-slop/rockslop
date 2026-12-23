@@ -872,6 +872,39 @@ mod tests {
         println!("{} languages, {:#x} -> {:#x}, by the CLI and the GUI", langs.len(), so.ids, sn.ids);
     }
 
+    /// The YP4 family: a Rockbox from its FIRM up to 0x240000, codecs and
+    /// the sector it saves to itself with it, goes in whole; the way back
+    /// writes everything the backup had there.
+    #[test]
+    fn the_yp4s_way_back_covers_its_codecs() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("codecs"));
+        for (name, id) in [("YP4 ", "yp4"), ("M7 ", "m7"), ("D30", "d30")] {
+            let s = all.iter().find(|s| s.name.starts_with(name)).unwrap();
+            let image = dir.join(format!("{id}.img"));
+            std::fs::write(&image, &s.flash).unwrap();
+            let firm = s.boot_end.max(0xc000) as usize;
+            let mut core = noise(600, 0x240000 - firm);
+            words(&mut core, 0, &[0x0100_1000, 0x1000_1001]);
+            lay(&mut core, 0x40, b"Rockbox");
+            // a player with it on, as flashed, and its own sector written since
+            let mut on = s.clone();
+            on.flash[firm..0x240000].copy_from_slice(&core);
+            on.flash[0x13f000..0x140000].copy_from_slice(&noise(601, 0x1000));
+            if id != "d30" {
+                let m = format!("format=2\ntarget={id}\nboards={id}\nversion=bench\nexpect=0x0 {firm:#x} {}\n", hex(&sha256(&s.flash[..firm])));
+                let p = dir.join(format!("{id}.tar.xz"));
+                std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
+                let (r, p) = job(s, flash(Kind::Yp4, p, false), false, &dir.join("data"), &stands);
+                assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
+                assert!(p.flash[..firm] == s.flash[..firm] && p.flash[0x240000..] == s.flash[0x240000..], "{name}: past the image");
+            }
+            let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp4, image, force: false }, false, &dir.join("data"), &stands);
+            assert!(r.is_ok(), "{name}: {r:?}");
+            assert!(p.flash == s.flash, "{name}: the whole flash is stock's again");
+        }
+    }
+
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the
     /// other hears nothing, whatever is done to the first. Not named, both
     /// are refused.
