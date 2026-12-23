@@ -271,9 +271,9 @@ impl WindowsDisplay {
         let win_style: DWORD = get_win_style(self.fullscreen, self.window_resizable);
 
         unsafe {
-            #[cfg(target_arch = "x86_64")]
+            #[cfg(target_pointer_width = "64")]
             SetWindowLongPtrA(self.wnd, GWL_STYLE, win_style as _);
-            #[cfg(target_arch = "x86")]
+            #[cfg(target_pointer_width = "32")]
             SetWindowLong(self.wnd, GWL_STYLE, win_style as _);
 
             if self.fullscreen {

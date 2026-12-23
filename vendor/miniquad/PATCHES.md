@@ -28,6 +28,11 @@ marked `rockslop patch` in the source:
   deleted, or the frame ends, so drawing on into the same target needs
   none: one resolve a frame, the same pixels.
 
+- **Windows on ARM** (`src/native/windows.rs`). Upstream stores the window's
+  data only on x86 and x86-64, so on arm64 every message goes to the default
+  handler and the app hears no mouse or keyboard. The patch goes by pointer
+  width, as the reading side does. By reading; not tried on an ARM PC.
+
 Only `src/`, `build.rs`, `Cargo.toml`, the README and the licences are
 copied; the Android and web glue upstream ships is not needed here.
 
