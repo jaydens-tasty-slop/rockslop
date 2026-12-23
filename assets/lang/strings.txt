@@ -1013,3 +1013,6 @@ DON'T UNPLUG IT YET
 leave it plugged in until the card is ejected
 the last copy to this card was cut short: this one puts it right, and checks every file again at the end
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+# a flash, restore or card copy that was held back: the package, the player or
+# the image is not the one the user confirmed
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.

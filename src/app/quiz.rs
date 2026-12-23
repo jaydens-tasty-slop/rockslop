@@ -221,8 +221,7 @@ impl App {
         self.link_board = b;
         // the quiz also opens on the way to RETURN TO STOCK or to a new
         // model flag: INSTALL is neither
-        self.to_stock = false;
-        self.repick = None;
+        self.forget();
         self.go(Screen::Link);
     }
 
@@ -620,11 +619,11 @@ impl App {
     fn start_triage(&mut self) {
         let Some(h) = &mut self.hunt else { return };
         let Some((usb, _)) = &h.found else { return };
-        let cmd = Cmd::Triage { usb: usb.clone(), answers: h.answers.clone() };
+        let (usb, answers) = (usb.clone(), h.answers.clone());
         h.triage = Triage::Running;
         self.reset_job(false);
         self.link.lines.clear();
-        self.hub.send(cmd);
+        self.hub.send(Cmd::Triage { usb, answers });
         self.kick = self.kick.max(0.5);
     }
 

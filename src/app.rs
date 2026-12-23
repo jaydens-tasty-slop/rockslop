@@ -46,6 +46,8 @@ use releases::list as release_list;
 use tests::{get_dropped_files, is_key_pressed, real_backend, release_list};
 #[cfg(test)]
 pub(crate) mod tests;
+mod guard;
+use guard::Sure;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Screen {
@@ -406,6 +408,8 @@ struct Job {
     /// when the question's step came, until it is answered (the demo's
     /// --auto answers each once)
     model_t: Option<f32>,
+    /// the image a restore puts back
+    image: Option<PathBuf>,
     /// a job that only rewrites the model flag: to this model
     flag_only: Option<Board>,
     /// how each key asked for went, in order (then the keys not listed)
@@ -646,16 +650,15 @@ pub struct App {
     lang_pick: Option<String>,
     /// the one the player has now (the probe's `Event::Lang`)
     lang_had: Option<String>,
-    /// the user read the warning for a player rockslop doesn't know, and
-    /// flashes it anyway
-    any_board: bool,
     /// RETURN TO STOCK was picked before the player was linked: restore as
     /// soon as it is (instead of showing the package again)
     to_stock: bool,
+    /// the user's word for that: for the image it was said with
+    stock_word: Option<Sure>,
     /// WRONG MODEL? PICK ANOTHER: choosing (the list is open), then the
     /// model chosen, waiting for the player in download mode
     repick_open: bool,
-    repick: Option<Board>,
+    repick: Option<(Board, Sure)>,
     clippy: Clippy,
     /// when Clippy's encore started (the credits rolled all the way
     /// through), and whether it's the whole show; once it has played he
@@ -664,6 +667,8 @@ pub struct App {
     encored: bool,
     /// the first flash's waiver, while it's up
     waiver: Option<Waiver>,
+    /// the flash it is signed for (and whether that's FLASH ANYWAY)
+    waiver_for: Option<(bool, Sure)>,
     /// signed in this session (if saving it failed, it isn't asked again)
     waived: bool,
     /// the YP4 family's battery question, while it's up: when it opened,
@@ -675,8 +680,11 @@ pub struct App {
     quiz: Option<quiz::Quiz>,
     /// the unknown-player path: what's on USB, and the triage
     hunt: Option<quiz::Hunt>,
-    /// FLASH ANYWAY on a player rockslop doesn't know: asked again, since then
-    sure: Option<f32>,
+    /// FLASH ANYWAY on a player rockslop doesn't know: asked again, since
+    /// then, about this
+    sure: Option<(f32, Sure)>,
+    /// a job wasn't sent, at: what it was agreed for had changed
+    changed: Option<f32>,
 }
 
 /// Muted with the sound badge (or M) last time: rockslop starts muted.
@@ -845,19 +853,21 @@ impl App {
             flavours,
             lang_pick: None,
             lang_had: None,
-            any_board: false,
             to_stock: false,
+            stock_word: None,
             repick_open: false,
             repick: None,
             clippy: Clippy::new(),
             encore: None,
             encored: false,
             waiver: None,
+            waiver_for: None,
             reader: None,
             waived: false,
             quiz: None,
             hunt: None,
             sure: None,
+            changed: None,
         };
         // the releases, by the time a player is picked
         app.ask_releases();
@@ -926,10 +936,8 @@ impl App {
         self.audio.sfx(if s == Screen::Fail { Sfx::Error } else { Sfx::Transition });
         match s {
             Screen::Select => {
-                self.to_stock = false;
-                self.repick = None;
+                self.forget();
                 self.repick_open = false;
-                self.any_board = false;
                 self.board = None;
                 self.stock_note = None;
                 self.unknown = None;
@@ -964,6 +972,7 @@ impl App {
                 }
             }
             Screen::Execute => {
+                self.changed = None;
                 self.flash = 0.5;
                 self.flash_col = pal::MAGENTA;
                 self.audio.music(true);
@@ -1276,7 +1285,7 @@ impl App {
                         // would swap another model's itself; say so first)
                         let other = self.stock.as_ref().and_then(|s| backup::load(&s.path, id.kind.geometry().size as usize).ok()).and_then(|img| board::of_image(id.kind, &img)).is_some_and(|m| m != b);
                         if other {
-                            self.stock = backup::stock_of(id.kind, &[b], 0).map(|(s, _)| s);
+                            self.restock(backup::stock_of(id.kind, &[b], 0).map(|(s, _)| s));
                         }
                     }
                     self.board = Some(id);
@@ -1653,8 +1662,8 @@ impl App {
                 if let Some(t) = self.link.probed_at {
                     if self.time - t > 1.6 && self.link.error.is_none() {
                         // WRONG MODEL? PICK ANOTHER: only the flag
-                        if let Some(b) = self.repick.take() {
-                            self.start_flag_only(b);
+                        if let Some((b, sure)) = self.repick.take() {
+                            self.write(self.flag_cmd(b), sure);
                             return;
                         }
                         // RETURN TO STOCK: straight on, or (with no stock
@@ -1904,6 +1913,7 @@ impl App {
         let seen = self.seen();
         let cable = tr("Still nothing? Try another cable: some only charge.");
         match self.screen {
+            Screen::Payload | Screen::Fail if self.changed.is_some_and(|t| self.time - t < 20.0) => say(Tip::Changed, 0.0, guard::changed().into()),
             // the list, its ID card and WHICH ONE IS MINE? say it all
             Screen::Select => None,
             Screen::Link if self.link.error.is_some() => None,
@@ -2548,6 +2558,8 @@ impl App {
     /// RETURN TO STOCK the stock image.
     fn picked(&mut self, p: PathBuf) {
         if self.to_stock {
+            // given for RETURN TO STOCK: the word is for this one now
+            self.want_stock();
             self.find_stock(Some(p));
         } else {
             self.manual = true;
@@ -2589,7 +2601,7 @@ impl App {
             Ok(Find::Found(b)) => {
                 let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                 self.say(Lvl::Ok, tf("stock firmware: {0}", &[&name]));
-                self.stock = Some(b);
+                self.restock(Some(b));
                 self.stock_note = None;
                 self.audio.sfx(Sfx::Drop);
                 if self.screen == Screen::Payload && self.to_stock {
@@ -2618,7 +2630,7 @@ impl App {
 
     /// RETURN TO STOCK: at once with an image in hand, else ask for one.
     fn return_to_stock(&mut self) {
-        self.to_stock = true;
+        self.want_stock();
         if self.stock.is_some() {
             self.start_restore();
         } else {
@@ -2634,14 +2646,22 @@ impl App {
     /// FLASH: the first time on this computer (and every time in the
     /// demo) the waiver comes first.
     fn flash_pressed(&mut self) {
+        let Some(cmd) = self.flash_cmd(false) else { return };
+        let sure = self.word(&cmd);
+        self.flash_agreed(false, sure);
+    }
+
+    /// `sure`: the user's word for the flash (`any_board`: FLASH ANYWAY).
+    fn flash_agreed(&mut self, any_board: bool, sure: Sure) {
         if self.opts.demo || !(self.waived || consent::signed()) {
             // --auto signs it only for the simulated player: never for real
             self.waiver = Some(Waiver::open(self.time, self.player_name(), self.opts.demo, self.opts.auto && self.opts.demo));
             self.kick = self.kick.max(0.6);
             self.flash = 0.35;
             self.flash_col = pal::RED;
+            self.waiver_for = Some((any_board, sure));
         } else {
-            self.start_flash();
+            self.start_flash(any_board, sure);
         }
     }
 
@@ -2668,60 +2688,49 @@ impl App {
                 self.world.speed = 40.0;
                 self.actors[self.sel].shake = 1.0;
             }
-            waiver::Out::Done => self.start_flash(),
+            waiver::Out::Done => {
+                if let Some((any_board, sure)) = self.waiver_for.take() {
+                    self.start_flash(any_board, sure);
+                }
+            }
             waiver::Out::Flare => {
                 self.kick = 1.1;
                 self.flash = 0.7;
                 self.flash_col = pal::WHITE;
                 self.world.speed = 48.0;
             }
-            waiver::Out::Cancelled => {}
+            waiver::Out::Cancelled => self.waiver_for = None,
         }
     }
 
-    fn start_flash(&mut self) {
-        self.send_flash();
+    fn start_flash(&mut self, any_board: bool, sure: Sure) {
+        match self.flash_cmd(any_board) {
+            Some(cmd) => self.write(cmd, sure),
+            None => self.ask_again(),
+        }
     }
 
-    fn send_flash(&mut self) {
-        let Some(p) = &self.pkg else { return };
-        let path = p.path.clone();
-        self.reset_job(false);
-        // FLASH ANYWAY counts for this one go
-        let any_board = std::mem::take(&mut self.any_board);
-        let model = self.model();
-        let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
-        let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
-        let lang = langslot::ask(self.player_lang(), self.lang_pick.is_some(), self.lang_had.as_deref());
-        self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang });
-        self.go(Screen::Execute);
-    }
-
-    /// Only the card, after a flash whose card step failed: the firmware
-    /// is in already, and Rockbox is running, so no Down+RESET.
+    /// SYNC THE CARD.
     fn start_sync(&mut self) {
-        let Some(p) = &self.pkg else { return };
-        let path = p.path.clone();
-        self.reset_job(false);
-        self.hub.send(Cmd::Sync { kind: self.kind(), package: path });
-        self.go(Screen::Execute);
+        let Some(cmd) = self.sync_cmd() else { return };
+        let sure = self.word(&cmd);
+        self.write(cmd, sure);
     }
 
     fn start_restore(&mut self) {
         let Some(b) = self.stock.clone() else { return };
-        self.restore_from(b.path);
+        match self.stock_word.take() {
+            Some(sure) => self.write(self.restore_cmd(b.path), sure),
+            None => self.ask_again(),
+        }
     }
 
-    /// Only the model flag, to `b`: the player in download mode already.
-    fn start_flag_only(&mut self, b: Board) {
-        self.reset_job(false);
-        self.job.flag_only = Some(b);
-        self.hub.send(Cmd::Flag(FlagAction::Set(b, flag::How::Gui)));
-        self.go(Screen::Execute);
-    }
-
-    fn restore_from(&mut self, image: PathBuf) {
-        self.send_restore(image);
+    /// FLASH ANYWAY, for the image on the screen that isn't stock rockslop
+    /// knows.
+    fn restore_anyway(&mut self, image: PathBuf) {
+        let cmd = self.restore_cmd(image);
+        let sure = self.word(&cmd);
+        self.write(cmd, sure);
     }
 
     fn open_reader(&mut self) {
@@ -2744,20 +2753,11 @@ impl App {
             }
             Some(true) => {
                 let Some((_, Some((o, _)))) = self.reader.take() else { return };
-                let Some(p) = &self.pkg else { return };
-                let package = p.path.clone();
-                self.reset_job(false);
-                self.job.reader = true;
-                self.hub.send(Cmd::SyncTo { kind: self.kind(), package, mount: o.mount });
-                self.go(Screen::Execute);
+                let Some(cmd) = self.sync_to_cmd(&o) else { return };
+                let sure = self.word(&cmd);
+                self.write(cmd, sure);
             }
         }
-    }
-
-    fn send_restore(&mut self, image: PathBuf) {
-        self.reset_job(true);
-        self.hub.send(Cmd::Restore { kind: self.kind(), image, force: false });
-        self.go(Screen::Execute);
     }
 
     // ------------------------------------------------------------ draw
@@ -3327,7 +3327,8 @@ impl App {
 
     /// The battery question: charged, or not yet.
     fn ask_sure(&mut self) {
-        self.sure = Some(self.time);
+        let Some(cmd) = self.flash_cmd(true) else { return };
+        self.sure = Some((self.time, self.word(&cmd)));
         self.kick = self.kick.max(0.8);
         self.flash = 0.45;
         self.flash_col = pal::RED;
@@ -3337,7 +3338,7 @@ impl App {
     /// The second confirmation for FLASH ANYWAY: the warning again, with
     /// the way out first.
     fn sure_ask(&mut self) {
-        let Some(t0) = self.sure else { return };
+        let Some(t0) = self.sure.as_ref().map(|s| s.0) else { return };
         let (sz, t, st) = (self.g.size(), self.time, self.time - t0);
         let a = window(st, 0.0, 0.35);
         draw_rectangle(0.0, 0.0, sz.x, sz.y, Color::new(0.03, 0.0, 0.01, 0.75 * a));
@@ -3365,14 +3366,13 @@ impl App {
 
     /// YES, FLASH IT.
     fn sure_yes(&mut self) {
-        self.sure = None;
-        self.any_board = true;
+        let Some((_, sure)) = self.sure.take() else { return };
         // the payload screen's flash signs the waiver first; the fail
         // screen's was signed
         if self.screen == Screen::Fail {
-            self.start_flash();
+            self.start_flash(true, sure);
         } else {
-            self.flash_pressed();
+            self.flash_agreed(true, sure);
         }
     }
 
@@ -4636,7 +4636,7 @@ impl App {
         }
         if let Some(path) = anyway {
             if ui::button(&mut self.ui, &self.g, fb, tr("FLASH ANYWAY"), Tone::Primary, ap, true) {
-                self.restore_from(path);
+                self.restore_anyway(path);
             }
         } else if unknown_board {
             // the way it should go: triage; flashing it anyway is asked again
@@ -4680,7 +4680,7 @@ impl App {
         ) {
             if self.to_stock {
                 // back to the package
-                self.to_stock = false;
+                self.forget();
                 self.unknown = None;
                 self.stock_note = None;
             } else {
@@ -5817,19 +5817,21 @@ impl App {
     /// IT'S A ...: only the model flag, once the player is linked.
     fn repicked(&mut self, b: Board) {
         self.repick_open = false;
-        self.repick = Some(b);
+        self.repick = Some((b, self.word(&self.flag_cmd(b))));
         self.go(Screen::Link);
     }
 
     /// RETURN TO STOCK on the complete screen: once the player is linked.
     fn done_to_stock(&mut self) {
-        self.to_stock = true;
+        self.want_stock();
         self.go(Screen::Link);
     }
 
-    /// RETRY: the same job again: a failed restore restores.
+    /// RETRY: the same job again: a failed restore restores, the same
+    /// image.
     fn retry(&mut self) {
         self.to_stock = self.job.restoring;
+        self.stock_word = self.job.image.clone().map(|i| self.word(&self.restore_cmd(i)));
         self.go(Screen::Link);
     }
 

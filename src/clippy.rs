@@ -33,6 +33,8 @@ pub enum Tip {
     Fail,
     /// a TS17 flashed with the rescue stub: how to use it
     Rescue,
+    /// a job wasn't sent: it was no longer the one agreed to
+    Changed,
 }
 
 /// A tip for the situation the user is in now.

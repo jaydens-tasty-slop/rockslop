@@ -61,6 +61,15 @@ fn writes(c: &Cmd) -> bool {
     !matches!(c, Cmd::Watch(_) | Cmd::Pick(_) | Cmd::Kick(_) | Cmd::Boot(_) | Cmd::Probe(_) | Cmd::Survey(_) | Cmd::Triage { .. } | Cmd::FindCard)
 }
 
+/// The stock backup there is.
+const STOCK: &str = "yp3-3fa9c21e-20261106-231500-stock.bin";
+
+fn stock(name: &str) -> PathBuf {
+    let p = backup::dir().join(name);
+    std::fs::write(&p, b"stock").unwrap();
+    p
+}
+
 /// The app, with a data folder of its own. One at a time: the folder's
 /// place is the process's.
 struct Bench {
@@ -82,8 +91,11 @@ impl Bench {
         std::fs::create_dir_all(backup::dir()).unwrap();
         let _ = std::fs::remove_file(backup::data_dir().join("waiver"));
         assert!(!consent::signed());
-        // a stock backup, for RETURN TO STOCK
-        std::fs::write(backup::dir().join("yp3-3fa9c21e-20261106-231500-stock.bin"), b"stock").unwrap();
+        // one stock backup, for RETURN TO STOCK
+        for old in std::fs::read_dir(backup::dir()).unwrap() {
+            std::fs::remove_file(old.unwrap().path()).unwrap();
+        }
+        stock(STOCK);
         SENT.with(|s| s.lock().unwrap().clear());
         let opts = Opts {
             demo,
@@ -117,6 +129,13 @@ impl Bench {
         panic!("never came: {what} (on {:?})", self.app.screen);
     }
 
+    /// What was sent that writes, up to now, forgotten.
+    fn take(&mut self) -> Vec<Cmd> {
+        let sent = self.sent();
+        SENT.with(|s| s.lock().unwrap().clear());
+        sent
+    }
+
     /// What was sent that writes.
     fn sent(&mut self) -> Vec<Cmd> {
         // the worker has it by its next answer
@@ -147,8 +166,7 @@ impl Bench {
         self.app.waived = true;
         self.app.flash_pressed();
         self.until("the end of the install", |a| a.screen == Screen::Complete);
-        assert!(matches!(&self.sent()[..], [Cmd::Flash { .. }]));
-        SENT.with(|s| s.lock().unwrap().clear());
+        assert!(matches!(&self.take()[..], [Cmd::Flash { .. }]));
     }
 
     /// NOT SURE? on the link screen, the quiz's answers, INSTALL ROCKBOX,
@@ -228,8 +246,7 @@ fn the_way_back_and_another_model() {
     b.installed();
     b.app.done_to_stock();
     b.until("the restore", |a| a.screen == Screen::Complete);
-    assert!(matches!(&b.sent()[..], [Cmd::Restore { kind: Kind::Yp3, image, force: false }] if image.ends_with("yp3-3fa9c21e-20261106-231500-stock.bin")));
-    SENT.with(|s| s.lock().unwrap().clear());
+    assert!(matches!(&b.take()[..], [Cmd::Restore { kind: Kind::Yp3, image, force: false }] if image.ends_with(STOCK)));
     b.app.repicked(Board::Yp3A);
     b.until("the flag", |a| a.screen == Screen::Complete);
     assert!(matches!(&b.sent()[..], [Cmd::Flag(FlagAction::Set(Board::Yp3A, _))]));
@@ -265,4 +282,171 @@ fn another_file_behind_flash_anyway() {
         a.sure_yes();
     };
     another_file_meanwhile(App::ask_sure, yes, true);
+}
+
+/// FLASH ANYWAY, and its waiver closed: a later FLASH is a plain one.
+#[test]
+fn flash_anyway_is_for_one_go() {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.ask_sure();
+    b.app.sure_yes();
+    b.app.waiver_did(waiver::Out::Cancelled);
+    b.app.waiver = None;
+    b.app.flash_pressed();
+    b.app.waiver_did(waiver::Out::Done);
+    let sent = b.sent();
+    assert!(matches!(&sent[..], [Cmd::Flash { any_board: false, .. }]), "{sent:?}");
+}
+
+/// Another stock backup turns up after RETURN TO STOCK's screen was drawn:
+/// it isn't the one that goes on the player.
+#[test]
+fn another_stock_backup_meanwhile() {
+    let mut b = Bench::new(false);
+    b.installed();
+    stock("yp3-0badf00d-20261207-101500-stock.bin");
+    b.app.done_to_stock();
+    b.until("a job, or the payload screen", |a| matches!(a.screen, Screen::Payload | Screen::Execute));
+    let sent = b.sent();
+    assert!(sent.is_empty(), "{sent:?}");
+}
+
+// ------------------------------------------------------------- the guard
+
+/// Something changes between the word and the write: nothing is sent, the
+/// user is told, on the screen that asks, and the next press works.
+fn refused(change: fn(&mut Bench)) {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.flash_pressed();
+    change(&mut b);
+    b.app.waiver_did(waiver::Out::Done);
+    b.app.waiver = None;
+    assert_eq!((b.sent().len(), b.app.screen), (0, Screen::Payload));
+    assert!(b.app.changed.is_some() && b.app.tip().is_some_and(|t| t.tip == Tip::Changed));
+    b.app.flash_pressed();
+    b.app.waiver_did(waiver::Out::Done);
+    assert_eq!((b.sent().len(), b.app.screen), (1, Screen::Execute));
+}
+
+#[test]
+fn another_package() {
+    refused(|b| {
+        let p = b.package("other");
+        b.app.load_package(p);
+    });
+}
+
+/// The same path loaded again: another file may be there now.
+#[test]
+fn the_package_loaded_again() {
+    refused(|b| {
+        b.app.time += 1.0;
+        let p = b.package("a");
+        b.app.load_package(p);
+    });
+}
+
+#[test]
+fn another_model() {
+    refused(|b| b.app.board = Some(Ident { kind: Kind::Yp3, boards: vec![Board::Yp3T28m], why: String::new() }));
+}
+
+#[test]
+fn a_real_player_for_the_demos() {
+    refused(|b| b.app.opts.demo = !b.app.opts.demo);
+}
+
+/// The word for one job is none for another.
+#[test]
+fn a_word_is_for_its_job() {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.payload(&p);
+    let card = |m: &str| Offer { mount: m.into(), label: String::new(), size: 0, fs: String::new(), record: None };
+    let jobs = |a: &App| {
+        vec![
+            a.flash_cmd(false).unwrap(),
+            a.flash_cmd(true).unwrap(),
+            a.sync_cmd().unwrap(),
+            a.sync_to_cmd(&card("/a")).unwrap(),
+            a.sync_to_cmd(&card("/b")).unwrap(),
+            a.restore_cmd("a.bin".into()),
+            a.restore_cmd("b.bin".into()),
+            a.flag_cmd(Board::Yp3),
+            a.flag_cmd(Board::Yp3A),
+        ]
+    };
+    for (i, said) in jobs(&b.app).iter().enumerate() {
+        for (k, cmd) in jobs(&b.app).into_iter().enumerate() {
+            let sure = b.app.word(said);
+            assert_eq!(b.app.is_for(&sure, &cmd), i == k, "{said:?} for {cmd:?}");
+            if i != k {
+                b.app.write(cmd, sure);
+                assert_eq!(b.app.screen, Screen::Payload);
+            }
+        }
+    }
+    assert!(b.sent().is_empty());
+    // the player's language is no other job
+    let sure = b.app.word(&b.app.flash_cmd(false).unwrap());
+    let Some(Cmd::Flash { kind, package, any_board, model, pick, ask, .. }) = b.app.flash_cmd(false) else { panic!() };
+    assert!(b.app.is_for(&sure, &Cmd::Flash { kind, package, any_board, model, pick, ask, lang: Some("deutsch".into()) }));
+}
+
+/// RETURN TO STOCK with no image here: the file given is the one that goes
+/// back, at once; and so it is after RETRY of a restore of another.
+#[test]
+fn the_image_given_goes_back() {
+    let mut b = Bench::new(true);
+    std::fs::remove_file(backup::dir().join(STOCK)).unwrap();
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.return_to_stock();
+    assert_eq!((b.sent().len(), b.app.screen), (0, Screen::Payload));
+    b.app.picked("given.bin".into());
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    assert!(matches!(&b.take()[..], [Cmd::Restore { .. }]));
+    // one that rockslop doesn't know failed; there is still none here
+    b.app.go(Screen::Payload);
+    b.app.restore_anyway("unknown.bin".into());
+    b.app.go(Screen::Fail);
+    b.app.job = Job { restoring: true, image: b.app.job.image.take(), ..Default::default() };
+    b.take();
+    b.app.retry();
+    b.until("the payload screen", |a| a.screen == Screen::Payload);
+    assert!(b.app.to_stock && b.sent().is_empty());
+    b.app.picked("given.bin".into());
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { .. }]));
+}
+
+/// RETRY of a failed restore is one press.
+#[test]
+fn a_restore_again() {
+    let mut b = Bench::new(false);
+    b.installed();
+    b.app.done_to_stock();
+    b.until("the restore", |a| a.screen == Screen::Execute);
+    b.app.go(Screen::Fail);
+    b.take();
+    b.app.retry();
+    b.until("the restore", |a| a.screen == Screen::Execute);
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { image, .. }] if image.ends_with(STOCK)));
+}
+
+/// `App::write` is the one place that sends what writes.
+#[test]
+fn only_write_sends_what_writes() {
+    let harmless = ["Cmd::Watch(", "Cmd::Pick(", "Cmd::Kick(", "Cmd::Probe(", "Cmd::Survey(", "Cmd::Triage {", "Cmd::FindCard"];
+    for (name, src) in [("app.rs", include_str!("../app.rs")), ("quiz.rs", include_str!("quiz.rs"))] {
+        for (i, _) in src.match_indices("hub.send(") {
+            let sent = &src[i + "hub.send(".len()..];
+            assert!(harmless.iter().any(|h| sent.starts_with(h)), "{name}: {}", sent.lines().next().unwrap());
+        }
+    }
+    assert_eq!(include_str!("guard.rs").matches("hub.send(").count(), 1);
 }
