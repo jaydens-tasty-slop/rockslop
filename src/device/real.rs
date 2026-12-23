@@ -47,28 +47,38 @@ enum Dev {
 }
 
 /// Courtesy lock shared with the rockbox-yp3 dev tools, so a flash never
-/// interleaves with their traffic.
-struct DevLock(#[allow(dead_code)] Option<std::fs::File>);
+/// interleaves with their traffic: the family's file (`/tmp/yp3dev.lock`),
+/// held alone. Kept to one port (`usb::PORT_VAR`), as auto-rockbox does:
+/// that port's file alone, and the family's shared with whoever is on
+/// other ports; a tool that takes the whole family still keeps out, and
+/// is kept out.
+struct DevLock(#[allow(dead_code)] Option<std::fs::File>, #[allow(dead_code)] Option<usb::PortLock>);
 
 #[cfg(unix)]
 fn dev_lock(kind: Kind) -> Result<DevLock, String> {
-    use std::os::unix::io::AsRawFd;
     // (a simulated player isn't one the dev tools drive)
     #[cfg(test)]
     if super::bench::on() {
-        return Ok(DevLock(None));
+        return Ok(DevLock(None, None));
     }
-    let p = format!("/tmp/{}dev.lock", kind.id());
-    let Ok(f) = std::fs::OpenOptions::new().write(true).open(&p) else { return Ok(DevLock(None)) };
-    if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err(usb::held(&p));
+    lock_in(&format!("/tmp/{}dev.lock", kind.id()), usb::only_port().as_deref())
+}
+
+#[cfg(unix)]
+fn lock_in(family: &str, port: Option<&str>) -> Result<DevLock, String> {
+    use std::os::unix::io::AsRawFd;
+    let port = port.map(usb::lock_port).transpose()?;
+    let Ok(f) = std::fs::OpenOptions::new().write(true).open(family) else { return Ok(DevLock(None, port)) };
+    let how = if port.is_some() { libc::LOCK_SH } else { libc::LOCK_EX };
+    if unsafe { libc::flock(f.as_raw_fd(), how | libc::LOCK_NB) } != 0 {
+        return Err(usb::held(family));
     }
-    Ok(DevLock(Some(f)))
+    Ok(DevLock(Some(f), port))
 }
 
 #[cfg(not(unix))]
 fn dev_lock(_kind: Kind) -> Result<DevLock, String> {
-    Ok(DevLock(None))
+    Ok(DevLock(None, None))
 }
 
 pub struct Real {
@@ -2349,6 +2359,45 @@ mod tests {
         let e = same_layout(Kind::Yp3, &theirs, None).unwrap_err();
         let key = e["E304: ".len()..].replace("0x011000", "0x{0}");
         assert!(include_str!("../../assets/lang/strings.txt").lines().any(|l| l == key), "{key}");
+    }
+
+    /// The dev tools' locks: alone on the family without a port; with one,
+    /// that port alone, beside others on theirs, and never beside a tool
+    /// that takes the family.
+    #[cfg(unix)]
+    #[test]
+    fn locks_with_the_dev_tools() {
+        use std::os::unix::io::AsRawFd;
+        let family = std::env::temp_dir().join(format!("rockslop-test-family-{}.lock", std::process::id()));
+        std::fs::write(&family, b"").unwrap();
+        let family = family.to_str().unwrap();
+        let (a, b) = (format!("test-a{}", std::process::id()), format!("test-b{}", std::process::id()));
+        let file = |p: &str| format!("/tmp/auto-rockbox-usb-{p}.lock");
+        let held = |r: Result<DevLock, String>, by: &str| r.err().is_some_and(|e| e.starts_with("E205") && e.contains(by));
+        let flock = |p: &str, how| {
+            let f = std::fs::File::open(p).unwrap();
+            (unsafe { libc::flock(f.as_raw_fd(), how | libc::LOCK_NB) } == 0).then_some(f)
+        };
+        // auto-rockbox on another port
+        let arb = flock(family, libc::LOCK_SH).unwrap();
+        assert!(held(lock_in(family, None), family), "no port named: the family is in use");
+        let job = lock_in(family, Some(&a)).ok().expect("beside it, on its own port");
+        assert!(flock(&file(&a), libc::LOCK_EX).is_none(), "its port is its own for the whole job");
+        drop(arb);
+        assert!(flock(family, libc::LOCK_EX).is_none(), "a tool that takes the family waits for it");
+        drop(job);
+        // that tool first; then the port in use
+        let all = flock(family, libc::LOCK_EX).expect("let go");
+        assert!(held(lock_in(family, Some(&a)), family));
+        drop(all);
+        std::fs::write(file(&b), b"").unwrap();
+        let other = flock(&file(&b), libc::LOCK_EX).unwrap();
+        assert!(held(lock_in(family, Some(&b)), &file(&b)));
+        drop(other);
+        assert!(lock_in(family, Some(&b)).is_ok() && lock_in(family, None).is_ok());
+        for f in [file(&a), file(&b), family.to_string()] {
+            std::fs::remove_file(f).unwrap();
+        }
     }
 
     /// E541 says how much of the card was bad, and what to do about it.

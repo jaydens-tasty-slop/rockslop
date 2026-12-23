@@ -344,7 +344,8 @@ On a test bench with several players alike, `ROCKSLOP_USB_PORT=5-3.1.1`
 (Linux; the port's name in `/sys/bus/usb/devices`) keeps rockslop to one
 port: a player or a Rockbox disk on any other is as if unplugged, card
 readers too. While the player's own disk isn't there it waits, and never
-takes another's.
+takes another's. It holds that port's lock (auto-rockbox's) for the whole
+job, and shares the family's with tools on other ports.
 
 To try the question on a player rockslop knows, `ROCKSLOP_FAKE_BOARDS`
 fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`

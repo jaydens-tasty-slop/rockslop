@@ -20,7 +20,8 @@ pub struct Link {
 /// Per-port courtesy locks: other tools on a test bench (auto-rockbox)
 /// keep `/tmp/auto-rockbox-usb-<bus>-<ports>.lock` for each port they
 /// drive. A link to a port holds that file's lock exclusively while it is
-/// open, if the file exists (rockslop never makes one). A link opened
+/// open, if the file exists (it is made only where rockslop is kept to one
+/// port: `lock_port`). A link opened
 /// again while an older one lives shares the hold: one per port per
 /// process.
 #[cfg(unix)]
@@ -60,6 +61,25 @@ mod port_lock {
         Ok(None)
     }
 }
+
+/// `port`'s lock for a whole job, the player's restart and its card
+/// included; the file is made if there is none. None where there are no
+/// such locks.
+#[cfg(unix)]
+pub fn lock_port(port: &str) -> Result<PortLock, String> {
+    if let Some(h) = port_lock::take(port)? {
+        return Ok(PortLock(Some(h)));
+    }
+    // (made by another tool meanwhile: it's there, then)
+    let _ = std::fs::OpenOptions::new().write(true).create_new(true).open(format!("/tmp/auto-rockbox-usb-{port}.lock"));
+    match port_lock::take(port)? {
+        Some(h) => Ok(PortLock(Some(h))),
+        None => Err(err!(E206, "could not make the lock file for USB port {port} in /tmp")),
+    }
+}
+
+/// A port held (`lock_port`).
+pub struct PortLock(#[allow(dead_code)] Option<std::sync::Arc<port_lock::Held>>);
 
 /// Another tool holds the player: `lock` is the lock file it holds.
 pub fn held(lock: &str) -> String {

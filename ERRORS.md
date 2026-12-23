@@ -50,6 +50,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
 | E205 | Another tool has the player open. | Close the other tool. |
+| E206 | Test benches (`ROCKSLOP_USB_PORT`): the port's lock file could not be made in `/tmp`. Nothing was done. | Check that `/tmp` is writable. |
 | E210 | The player is not on the bus. | Reconnect it in download mode. |
 | E211 | The player is not in the expected USB mode. | Reconnect it in download mode. |
 | E212 | No permission to open the player (on Windows: it has no WinUSB driver). | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
