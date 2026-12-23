@@ -397,7 +397,7 @@ goes on, and that may brick the player; **NO BRAKES** shows in red on
 every screen. `rockslop-cli` shows each check that fails and asks before
 going on past it, and still asks before it writes (`--yes` skips both
 and goes on; off a terminal it needs `--yes`). It never goes past
-another chip or family, writes outside the firmware window (the boot
+another chip or family, another flash layout, writes outside the firmware window (the boot
 loader, the partition table and the unit's calibration), a package over
 the model flag's sector, two players plugged in at once, or the flash
 itself failing. The backup still comes first.

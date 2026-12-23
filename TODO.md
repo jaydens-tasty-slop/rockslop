@@ -157,10 +157,10 @@ changes nothing on the player; Rockbox guesses at every start.
 
 ## New stock builds from users (2026-12-22)
 - MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another
-  flash layout, partition table at 0x11000. Refused with E304 (no FLASH
-  ANYWAY). Clean-room IQ-032 (Q-091) asks which board it is and what its
-  boot loader does with a table that's gone; then a layout of its own, or
-  a plain refusal.
+  flash layout, partition table at 0x11000. Refused with E304,
+  brakes off too: its boot loader runs past 0xE000 (F-0298). An image for
+  it has to start at 0x12000 with its own load words (F-0300). Which board
+  it is: open (IQ-032, Q-091 (2), (3)).
 - YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
   T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
   Rockbox on it: no stock hash until the owner's first backup. IQ-032
