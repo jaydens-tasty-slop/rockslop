@@ -14,6 +14,8 @@ use crate::gfx::{pal, Gfx};
 use crate::i18n::{tf, tr};
 use crate::ui::{self, Tone, Ui};
 use macroquad::prelude::*;
+#[cfg(test)]
+use crate::app::tests::{is_key_down, is_key_pressed};
 use rockslop::consent::{CLAUSES, STATEMENT, VIBES};
 
 /// Seconds HOLD TO SIGN must be held.

@@ -21,7 +21,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
-use rockslop::device::{flag, real::Real, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::device::{flag, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::langslot;
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
@@ -32,6 +32,20 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
+
+/// The players plugged in.
+#[cfg(not(test))]
+fn real_backend() -> Box<dyn rockslop::device::Backend> {
+    Box::new(rockslop::device::real::Real::new())
+}
+#[cfg(not(test))]
+use releases::list as release_list;
+// tests have no window to ask for keys and files, touch no player and
+// don't go online
+#[cfg(test)]
+use tests::{get_dropped_files, is_key_pressed, real_backend, release_list};
+#[cfg(test)]
+pub(crate) mod tests;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Screen {
@@ -516,15 +530,32 @@ impl Job {
     }
 }
 
+/// What needs the window's GL context: tests drive the app without one,
+/// and don't draw.
+pub struct Late<T>(Option<T>);
+
+impl<T> std::ops::Deref for Late<T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        self.0.as_ref().expect("a window")
+    }
+}
+
+impl<T> std::ops::DerefMut for Late<T> {
+    fn deref_mut(&mut self) -> &mut T {
+        self.0.as_mut().expect("a window")
+    }
+}
+
 pub struct App {
-    pub g: Gfx,
+    pub g: Late<Gfx>,
     world: World,
     batch: LineBatch,
     actors: [Actor; 3],
     cable: Cable,
-    lcd: RenderTarget,
+    lcd: Late<RenderTarget>,
     /// the light behind the player's screen: what shines through it
-    lcd_light: RenderTarget,
+    lcd_light: Late<RenderTarget>,
     ui: Ui,
     hub: Hub,
     opts: Opts,
@@ -723,6 +754,14 @@ fn mib(b: u64) -> String {
 
 impl App {
     pub fn new(hub: Hub, opts: Opts, audio: Audio) -> App {
+        let lcd = render_target(128, 160);
+        lcd.texture.set_filter(FilterMode::Nearest);
+        let lcd_light = render_target(128, 160);
+        lcd_light.texture.set_filter(FilterMode::Linear);
+        App::build(hub, opts, audio, Late(Some(Gfx::new())), Late(Some(lcd)), Late(Some(lcd_light)))
+    }
+
+    fn build(hub: Hub, opts: Opts, audio: Audio, g: Late<Gfx>, lcd: Late<RenderTarget>, lcd_light: Late<RenderTarget>) -> App {
         let (listed_tx, listed_rx) = channel();
         let flavours = Board::ALL.iter().map(|b| (b.target(), opts.flavour.unwrap_or_else(|| releases::chosen_flavour(b.target())))).collect();
         // a model that waits for its release isn't one until the list says
@@ -737,15 +776,11 @@ impl App {
             std::thread::spawn(move || tx.send(rockslop::update::check()));
             rx
         });
-        let lcd = render_target(128, 160);
-        lcd.texture.set_filter(FilterMode::Nearest);
-        let lcd_light = render_target(128, 160);
-        lcd_light.texture.set_filter(FilterMode::Linear);
         let mut world = World::new();
         world.intensity = 0.0;
         let manual = opts.package.is_some();
         let mut app = App {
-            g: Gfx::new(),
+            g,
             world,
             batch: LineBatch::new(),
             actors: [Actor::new(Player::new(Kind::Yp3), -6.4), Actor::new(Player::new(Kind::Ts17), 0.0), Actor::new(Player::new(Kind::Yp4), 6.4)],
@@ -978,17 +1013,18 @@ impl App {
     // ------------------------------------------------------------ update
 
     pub fn update(&mut self, dt: f32) {
+        let m: Vec2 = self.opts.mouse.unwrap_or_else(|| mouse_position().into());
+        let b = MouseButton::Left;
+        self.decide(dt, m, is_mouse_button_pressed(b), is_mouse_button_released(b), is_mouse_button_down(b));
+        self.animate(dt);
+    }
+
+    /// What happened since the last frame, and what the app does about it:
+    /// all of a frame but the show.
+    fn decide(&mut self, dt: f32, mouse: Vec2, pressed: bool, released: bool, down: bool) {
         self.time += dt;
         self.screen_t += dt;
-        let m: Vec2 = self.opts.mouse.unwrap_or_else(|| mouse_position().into());
-        self.ui.frame(
-            dt,
-            self.time,
-            m,
-            is_mouse_button_pressed(MouseButton::Left),
-            is_mouse_button_released(MouseButton::Left),
-            is_mouse_button_down(MouseButton::Left),
-        );
+        self.ui.frame(dt, self.time, mouse, pressed, released, down);
         self.events();
         self.package_tick();
         self.releases_tick();
@@ -1019,6 +1055,9 @@ impl App {
             }
         }
         self.logic();
+    }
+
+    fn animate(&mut self, dt: f32) {
         let (to, rise) = self.waiver.as_ref().map(|w| w.riser(self.time)).unwrap_or((0.0, Rise::Cut));
         self.audio.riser(to, rise);
         // the select screen shows the model in focus; past it, the player
@@ -2275,7 +2314,7 @@ impl App {
         let (tx, rx) = channel();
         let demo = self.opts.demo;
         std::thread::spawn(move || {
-            let _ = tx.send(if demo { Ok(demo_releases()) } else { releases::list() });
+            let _ = tx.send(if demo { Ok(demo_releases()) } else { release_list() });
         });
         self.rels_rx = Some(rx);
     }
@@ -2464,7 +2503,7 @@ impl App {
     /// Switch to the simulated player (nothing touches USB) or back.
     fn set_demo(&mut self, on: bool) {
         self.opts.demo = on;
-        let backend: Box<dyn rockslop::device::Backend> = if on { Box::new(Sim::new(1.0, None)) } else { Box::new(Real::new()) };
+        let backend: Box<dyn rockslop::device::Backend> = if on { Box::new(Sim::new(1.0, None)) } else { real_backend() };
         // the old hub's thread ends with its channel
         self.hub = Hub::start(backend);
         // a demo package is no use to a real player, nor the other way round,
@@ -3320,15 +3359,20 @@ impl App {
         if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 26.0, by, bw, 44.0), tr("CANCEL"), Tone::Secondary, ba, true) {
             self.sure = None;
         } else if ui::button(&mut self.ui, &self.g, Rect::new(p.x + 40.0 + bw, by, bw, 44.0), tr("YES, FLASH IT"), Tone::Primary, ba, true) {
-            self.sure = None;
-            self.any_board = true;
-            // the payload screen's flash signs the waiver first; the fail
-            // screen's was signed
-            if self.screen == Screen::Fail {
-                self.start_flash();
-            } else {
-                self.flash_pressed();
-            }
+            self.sure_yes();
+        }
+    }
+
+    /// YES, FLASH IT.
+    fn sure_yes(&mut self) {
+        self.sure = None;
+        self.any_board = true;
+        // the payload screen's flash signs the waiver first; the fail
+        // screen's was signed
+        if self.screen == Screen::Fail {
+            self.start_flash();
+        } else {
+            self.flash_pressed();
         }
     }
 
@@ -5721,8 +5765,7 @@ impl App {
                 true,
             )
         {
-            self.to_stock = true;
-            self.go(Screen::Link);
+            self.done_to_stock();
         }
         // the firmware is the same for every model: another one rewrites
         // only the flag
@@ -5767,10 +5810,27 @@ impl App {
             self.repick_open = false;
         }
         if let Some(b) = chosen {
-            self.repick_open = false;
-            self.repick = Some(b);
-            self.go(Screen::Link);
+            self.repicked(b);
         }
+    }
+
+    /// IT'S A ...: only the model flag, once the player is linked.
+    fn repicked(&mut self, b: Board) {
+        self.repick_open = false;
+        self.repick = Some(b);
+        self.go(Screen::Link);
+    }
+
+    /// RETURN TO STOCK on the complete screen: once the player is linked.
+    fn done_to_stock(&mut self) {
+        self.to_stock = true;
+        self.go(Screen::Link);
+    }
+
+    /// RETRY: the same job again: a failed restore restores.
+    fn retry(&mut self) {
+        self.to_stock = self.job.restoring;
+        self.go(Screen::Link);
     }
 
     /// The flash is done and only the card failed: that alone again.
@@ -5895,9 +5955,7 @@ impl App {
         // job again would want download mode for a flash that's done
         let (back_x, back_y, next_y) = back.unwrap_or((x0 + 200.0, by, by + rh + 16.0));
         if !card_only && ui::button(&mut self.ui, &self.g, Rect::new(x0, by, 180.0, rh), tr("RETRY"), tone, ba, true) {
-            // the same job again: a failed restore restores
-            self.to_stock = self.job.restoring;
-            self.go(Screen::Link);
+            self.retry();
         }
         if ui::button(&mut self.ui, &self.g, Rect::new(back_x, back_y, 140.0, rh), tr("BACK"), Tone::Secondary, ba, true) {
             self.go(Screen::Select);
