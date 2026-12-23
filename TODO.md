@@ -159,12 +159,19 @@ changes nothing on the player; Rockbox guesses at every start.
 - MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another
   flash layout, partition table at 0x11000. Refused with E304,
   brakes off too: its boot loader runs past 0xE000 (F-0298). An image for
-  it has to start at 0x12000 with its own load words (F-0300). Which board
-  it is: open (IQ-032, Q-091 (2), (3)).
+  it has to start at 0x12000 with its own load words (F-0300). The MP230 is
+  probably the YP3-A's board or one wired the same (F-0301, a guess), but
+  charges at 200, not 300 (F-0302). Known by word 0x20 plus "FIRM" in the
+  table there, nothing at run time (F-0303). The K177 unit's Up key reads
+  in the MP230's Down band: another board until its kit is here. No table
+  rows until there is an image for the layout.
 - YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
   T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
-  Rockbox on it: no stock hash until the owner's first backup. IQ-032
-  (Q-092).
+  Rockbox on it: no stock hash until the owner's first backup.
+  No proven way to tell the two apart (F-0307); its table's FIRM length,
+  0x1c7488, is only a tiebreak. Not to be taken as a T28M: 4-bit SD,
+  another panel list, charge 200, not 300 (F-0304, F-0306). A board of its
+  own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
   known; waits for its owner's flash image.
 - At ship: translate E254 and E304. Hands: a TS17 on stock on Windows, with
