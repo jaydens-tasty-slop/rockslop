@@ -142,6 +142,12 @@ pub fn model_in_cells(img: &[u8]) -> Option<String> {
     text(&Rdm::new().decode(img.get(0x1320..0x1360)?, XIP_RUN)[0x18..0x38])
 }
 
+/// Where a dump's partition table puts the firmware (fw0_sys: offset and
+/// size), descrambled the same way.
+pub fn firmware_in_cells(img: &[u8]) -> Option<(u32, u32)> {
+    partition(&Rdm::new().decode(img.get(0x1000..0x1200)?, XIP_RUN), "fw0_sys")
+}
+
 /// The unit's Bluetooth address, from its factory settings (`unit`: the
 /// per-unit range, raw cells, which are plain there): an ASCII-hex record
 /// under the key "BT_MAC", wherever the store appended it (Lark facts).

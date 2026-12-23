@@ -331,13 +331,17 @@ fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
 }
 
 /// The bytes of an image's boot region that must be the player's own for
-/// it to be written back: the ranges `BOOTS` hashes (for the TS17 family,
-/// nothing yet).
+/// it to be written back: the ranges `BOOTS` hashes. (The TS17 family has
+/// no such list, and its boot chain is the same on each model: its model
+/// text and where its table puts the firmware.)
 pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
     let end = match kind {
         Kind::Yp3 => Some(0xD01C),
         Kind::Yp4 => window(kind, a).map(|w| w.0 as usize),
-        Kind::Ts17 => None,
+        Kind::Ts17 => {
+            let of = |i: &[u8]| (super::ts17::model_in_cells(i), super::ts17::firmware_in_cells(i));
+            return of(a) == of(b);
+        }
     };
     end.is_none_or(|e| a.get(..e).is_some() && a.get(..e) == b.get(..e))
 }
@@ -555,6 +559,31 @@ pub fn has_rockbox(plain: &[u8]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A TS17 takes back a TS17's stock, not a TS28's, nor one whose table
+    /// puts the firmware elsewhere: the rescue stub goes with a restore,
+    /// and a stock that doesn't start leaves no way into download mode.
+    #[test]
+    fn another_lark_models_stock() {
+        let image = |model: &str, sys: u32, fill: u8| {
+            let mut head = vec![0u8; 0x200];
+            head[..12].copy_from_slice(b"ACPT\x01\x01\xe8\x02\x01\x00\x18\x00");
+            head[16..23].copy_from_slice(b"fw0_sys");
+            head[28..32].copy_from_slice(&sys.to_le_bytes());
+            head[32..36].copy_from_slice(&(0x1BB000 - sys).to_le_bytes());
+            let mut version = vec![0u8; 0x40];
+            version[0x18..0x18 + model.len()].copy_from_slice(model.as_bytes());
+            let mut img = vec![fill; Kind::Ts17.geometry().size as usize];
+            img[0x1000..0x1200].copy_from_slice(&Rdm::new().encode(&head, XIP_RUN));
+            img[0x1320..0x1360].copy_from_slice(&Rdm::new().encode(&version, XIP_RUN));
+            img
+        };
+        let mine = image("xlx_58209_TS17_01", 0x14000, 1);
+        let fits = |img: &[u8]| fits(Kind::Ts17, img, &mine, &[Board::Ts17]);
+        assert_eq!(fits(&image("xlx_58209_TS17_01", 0x14000, 2)), Ok(()), "another TS17's");
+        assert!(fits(&image("xlx_TS28", 0x14000, 2)).is_err());
+        assert!(fits(&image("xlx_58209_TS17_01", 0x18000, 2)).is_err());
+    }
 
     /// A YP3 with data where no table entry is matches by its entries;
     /// every such row is a build `KNOWN` has.
