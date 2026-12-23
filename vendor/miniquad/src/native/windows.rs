@@ -1263,9 +1263,9 @@ where
 
         display.event_handler = Some(f());
 
-        #[cfg(target_arch = "x86_64")]
+        #[cfg(target_pointer_width = "64")]
         SetWindowLongPtrA(wnd, GWLP_USERDATA, &mut display as *mut _ as isize);
-        #[cfg(target_arch = "x86")]
+        #[cfg(target_pointer_width = "32")]
         SetWindowLong(wnd, GWLP_USERDATA, &mut display as *mut _ as isize);
 
         let mut done = false;
