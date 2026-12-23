@@ -1580,16 +1580,16 @@ enum Said {
 }
 
 /// One key: samples until it's pressed and let go, the user answers, or
-/// `KEYS_ASK` passes with nothing held.
+/// `keys_ask()` passes with nothing held.
 fn ask(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls, idle: &sl6801_triage::Idle, step: &dyn Fn(u32) -> KeyStep) -> Result<(Said, Samples), String> {
-    let start = Instant::now();
+    let (start, wait) = (Instant::now(), keys_ask());
     let (mut out, mut said, mut on, mut off, mut held) = (Vec::new(), u32::MAX, 0, 0, false);
     loop {
         let gone = start.elapsed().as_secs() as u32;
-        if gone >= KEYS_ASK && !held {
+        if gone >= wait && !held {
             return Ok((Said::Timeout, out));
         }
-        let left = KEYS_ASK.saturating_sub(gone);
+        let left = wait.saturating_sub(gone);
         if left != said {
             said = left;
             ev.send(Event::Keys(Some(step(left))));

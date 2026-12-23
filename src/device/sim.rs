@@ -564,7 +564,7 @@ impl Sim {
                         self.nap(700);
                     }
                     for k in ["RIGHT", "LEFT"] {
-                        ev.send(Event::Keys(Some(KeyStep::Ask(KEY_ASK.iter().position(|n| *n == k).unwrap_or(0), KEYS_ASK))));
+                        ev.send(Event::Keys(Some(KeyStep::Ask(KEY_ASK.iter().position(|n| *n == k).unwrap_or(0), keys_ask()))));
                         self.nap(1500);
                     }
                     ev.send(Event::Keys(None));
@@ -789,12 +789,12 @@ impl Sim {
                         def
                     };
                     for k in 0..KEY_ASK.len() {
-                        let got = wait(KeyStep::Ask(k, KEYS_ASK), if k < 5 { KeyGot::Seen } else { KeyGot::NotOnPlayer });
+                        let got = wait(KeyStep::Ask(k, keys_ask()), if k < 5 { KeyGot::Seen } else { KeyGot::NotOnPlayer });
                         ev.send(Event::KeyGot(got));
                     }
-                    let got = wait(KeyStep::Other(0, KEYS_ASK), KeyGot::Seen);
+                    let got = wait(KeyStep::Other(0, keys_ask()), KeyGot::Seen);
                     ev.send(Event::KeyGot(got));
-                    wait(KeyStep::Other(1, KEYS_ASK), KeyGot::Seen);
+                    wait(KeyStep::Other(1, keys_ask()), KeyGot::Seen);
                     ev.send(Event::Keys(None));
                     let fact = "seen: up, down, left, right, centre; not on this player: vol+, vol-, power; 1 other key";
                     ev.probe("KEYS", fact, None);

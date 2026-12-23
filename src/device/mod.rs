@@ -348,6 +348,20 @@ pub fn ask_model(
 /// (nothing seen); waits for the user to start it, before it's left out.
 pub const KEYS_REST: u32 = 3;
 pub const KEYS_ASK: u32 = 20;
+/// The same, for the CLI at a terminal: a screen reader reads the prompt
+/// out first.
+pub const KEYS_ASK_SPOKEN: u32 = 60;
+static KEYS_SECS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(KEYS_ASK);
+
+/// How long each key is waited for: `KEYS_ASK`, unless the front end said.
+pub fn keys_ask() -> u32 {
+    KEYS_SECS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+pub fn set_keys_ask(secs: u32) {
+    KEYS_SECS.store(secs, std::sync::atomic::Ordering::Relaxed);
+}
+
 pub const KEYS_WAIT: u32 = 600;
 /// At most this many keys not listed.
 pub const KEYS_OTHERS: usize = 16;
