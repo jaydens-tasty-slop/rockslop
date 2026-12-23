@@ -409,10 +409,16 @@ itself failing. The backup still comes first.
   then reconnect the player. The SD card is mounted and ejected through
   udisks (`udisksctl`).
 - **Windows**: the YP3 needs no driver: rockslop sends its commands
-  through Windows' own USB disk driver, as a normal user. The TS17's boot
-  ROM still needs the WinUSB driver: use [Zadig](https://zadig.akeo.ie/)
-  on `10d6:10d6`, once per player, in download mode. (A YP3 that already
-  has WinUSB from Zadig works too.)
+  through Windows' own USB disk driver, as a normal user. (One that already
+  has WinUSB from Zadig works too.) The TS17's download mode still needs
+  the WinUSB driver. It doesn't stay open long enough to install one, so
+  do that first, with the player unplugged:
+  1. Run [Zadig](https://zadig.akeo.ie/) as administrator and turn on
+     Options > Advanced Mode.
+  2. Pick Device > Create New Device. Name it `TS17 download mode`, enter
+     `10D6` and `10D6` as the USB ID, and leave the third box empty.
+  3. Choose WinUSB as the driver and install it.
+  4. Start rockslop and connect the player.
 - **macOS** 11 or newer, Intel or Apple Silicon (`Rockslop.app` and
   `rockslop-cli-macos` are universal). The YP3's boot ROM presents as mass
   storage, so macOS claims it. The CLI may need `sudo` to detach it. Both

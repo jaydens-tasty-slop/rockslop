@@ -47,11 +47,11 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E160 | YP3 family: the package would write over the sector that holds the model flag (0x1FB000). Refused after the backup; nothing was written. | Do not use this package: report it (REPORT A BUG). |
 | E161 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's partition table has no FIRM entry, so there is no firmware length to tie the flag to. Nothing was written. | Report it (REPORT A BUG). |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
-| E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
+| E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
 | E205 | Another tool has the player open. | Close the other tool. |
 | E210 | The player is not on the bus. | Reconnect it in download mode. |
 | E211 | The player is not in the expected USB mode. | Reconnect it in download mode. |
-| E212 | No permission to open the player (on Windows: it has no WinUSB driver). | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig. |
+| E212 | No permission to open the player (on Windows: it has no WinUSB driver). | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
 | E213 | Another program is using the player. | Close it. Retry. |
 | E214 | The player dropped off USB. | Check the cable. Reconnect in download mode. Retry. |
 | E215 | The player stopped answering. | Unplug, enter download mode again, retry. |
@@ -77,6 +77,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E251 | The player did not come back in download mode. | Enter download mode by hand. |
 | E252 | Older versions: the YP3 could not be switched to download mode by software. (Now one running Rockbox is asked to restart in it.) | Unplug it. YP3: power off (hold the centre key), then hold Down. YP3-S: slide the power switch off, then hold Left. YP3-A: slide the power switch off, then hold Right. Keep holding while connecting USB. |
 | E253 | The YP4, M7 and D30 cannot be switched to download mode by software. | Switch it off, then hold M while connecting USB, and keep holding until it links. |
+| E254 | Windows: no driver for the TS17's download mode is installed. The player was left in its stock firmware: download mode closes too soon to install one then. | Install WinUSB for `10D6 10D6` with Zadig before connecting the player (README, Platform setup, Windows). Then reconnect it. |
 | E260 | YP3: the USB device is not a SmartLink boot ROM. Nothing was written. | Check it is a YP3 in download mode. |
 | E261 | TS17: wrong chip ID. Nothing was written. | Check it is a TS17. |
 | E262 | Wrong CPU ID. Nothing was written. | Check it is the player you picked. |

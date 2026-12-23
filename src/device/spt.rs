@@ -1,5 +1,6 @@
-//! Windows: a boot ROM's vendor SCSI commands through Windows' own USB disk
-//! driver, so download mode needs no WinUSB driver (Zadig). Windows lets a
+//! Windows: vendor SCSI commands through Windows' own USB disk driver, so
+//! the SmartLink ROMs' download mode and the TS17's stock firmware (asked
+//! for its download mode) need no WinUSB driver (Zadig). Windows lets a
 //! normal user open a removable disk's volume for read/write (the disk
 //! itself only an administrator), and pass-through sent to the volume goes
 //! to the disk.
@@ -21,8 +22,9 @@ use windows_sys::Win32::System::Ioctl::{
 };
 use windows_sys::Win32::System::IO::DeviceIoControl;
 
-/// The download modes that are reached this way.
-const VIA_DISK: [(u16, u16); 1] = [(super::yp3::VID, super::yp3::PID_ROM)];
+/// The modes that are reached this way.
+const VIA_DISK: [(u16, u16); 2] =
+    [(super::yp3::VID, super::yp3::PID_ROM), (super::ts17::VID, super::ts17::PID_STOCK)];
 
 const SENSE: usize = 32;
 
@@ -171,8 +173,8 @@ fn take(h: &H) -> bool {
     false
 }
 
-/// Whether (vid, pid) is a download mode on Windows' own disk driver, with
-/// a volume to send commands through.
+/// Whether (vid, pid) is one of those modes on Windows' own disk driver,
+/// with a volume to send commands through.
 pub fn reachable(vid: u16, pid: u16) -> bool {
     VIA_DISK.contains(&(vid, pid)) && disk_of(vid, pid).and_then(|(n, _)| volume_on(n)).is_some()
 }

@@ -262,6 +262,42 @@ fn via_disk(_: u16, _: u16) -> bool {
     false
 }
 
+/// Whether libusb will be able to open (vid, pid) once it shows up: on
+/// Windows, whether a driver package for it is installed. Only Windows needs
+/// one.
+#[cfg(windows)]
+pub fn driver_ready(vid: u16, pid: u16) -> bool {
+    let root = std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into());
+    // a folder that can't be read says nothing: go on as if it were there
+    let Ok(dir) = std::fs::read_dir(std::path::Path::new(&root).join("INF")) else { return true };
+    dir.flatten()
+        .filter(|e| {
+            let n = e.file_name().to_string_lossy().to_ascii_lowercase();
+            n.starts_with("oem") && n.ends_with(".inf")
+        })
+        .filter_map(|e| std::fs::read(e.path()).ok())
+        .any(|inf| inf_serves(&inf, vid, pid))
+}
+
+#[cfg(not(windows))]
+pub fn driver_ready(_: u16, _: u16) -> bool {
+    true
+}
+
+/// Whether a driver package's INF puts (vid, pid) on a driver libusb can
+/// use. INFs are UTF-16 or an 8-bit text.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn inf_serves(inf: &[u8], vid: u16, pid: u16) -> bool {
+    let text: String = match inf {
+        [0xff, 0xfe, rest @ ..] => {
+            String::from_utf16_lossy(&rest.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect::<Vec<_>>())
+        }
+        _ => String::from_utf8_lossy(inf).into_owned(),
+    };
+    let text = text.to_ascii_uppercase();
+    text.contains(&format!("VID_{vid:04X}&PID_{pid:04X}")) && ["WINUSB", "LIBUSBK", "LIBUSB0"].iter().any(|d| text.contains(d))
+}
+
 /// Windows: the instance IDs of the present USB devices.
 #[cfg(windows)]
 pub fn windows_ids() -> Vec<String> {
@@ -308,6 +344,17 @@ mod tests {
         assert_eq!(super::device_ids(r"USB\VID_1209&PID_0001&MI_00\6&65CFE5F&0&0000"), None);
         assert_eq!(super::device_ids(r"USB\ROOT_HUB30\4&1"), None);
         assert_eq!(super::device_ids(""), None);
+    }
+
+    #[test]
+    fn driver_packages() {
+        let zadig = "[Strings]\r\nDeviceName = \"TS17 Download Mode\"\r\nDeviceID = \"VID_10D6&PID_10D6\"\r\n[USB_Install]\r\nInclude = winusb.inf\r\n";
+        let utf16: Vec<u8> = [0xff, 0xfe].into_iter().chain(zadig.encode_utf16().flat_map(u16::to_le_bytes)).collect();
+        assert!(super::inf_serves(zadig.as_bytes(), 0x10d6, 0x10d6));
+        assert!(super::inf_serves(&utf16, 0x10d6, 0x10d6));
+        assert!(!super::inf_serves(&utf16, 0x10d6, 0xb00b), "another id's package");
+        assert!(!super::inf_serves(b"DeviceID = \"VID_10D6&PID_10D6\"\r\nServiceBinary = adfu.sys", 0x10d6, 0x10d6), "a driver libusb can't use");
+        assert!(!super::inf_serves(b"", 0x10d6, 0x10d6));
     }
 
     #[cfg(unix)]

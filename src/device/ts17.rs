@@ -285,8 +285,22 @@ fn adfu_cdb(cmd: u32, len: u32, addr: u32) -> [u8; 16] {
 /// Stock firmware's USB disk (10d6:b00b): vendor 0xcc identifies it,
 /// 0xcb reboots it into download mode (stock.py).
 pub fn kick_stock() -> Result<String, String> {
-    let link = Link::open(VID, PID_STOCK)?;
-    let mut bot = Bot::new(Pipe::Usb(link), true, false);
+    // Windows: download mode needs a driver of its own, and doesn't stay
+    // long enough to install one (rockslop issue 18), so look first
+    if !super::usb::driver_ready(VID, PID_ADFU) {
+        return Err(err!(
+            E254,
+            "Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player"
+        ));
+    }
+    let pipe = match Link::open(VID, PID_STOCK) {
+        Ok(link) => Pipe::Usb(link),
+        // Windows: the stock firmware is a USB disk, on Windows' own driver
+        #[cfg(windows)]
+        Err(_) if super::spt::reachable(VID, PID_STOCK) => Pipe::Disk(super::spt::Disk::open(VID, PID_STOCK)?),
+        Err(e) => return Err(e),
+    };
+    let mut bot = Bot::new(pipe, true, false);
     bot.drain();
     let ident = bot.exec(&[0xcc, 0, 0, 0, 0, 0], 6, Data::In(11), Duration::from_secs(2))?;
     let ident = String::from_utf8_lossy(&ident).to_string();
