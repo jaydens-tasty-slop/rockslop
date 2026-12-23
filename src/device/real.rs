@@ -53,6 +53,11 @@ struct DevLock(#[allow(dead_code)] Option<std::fs::File>);
 #[cfg(unix)]
 fn dev_lock(kind: Kind) -> Result<DevLock, String> {
     use std::os::unix::io::AsRawFd;
+    // (a simulated player isn't one the dev tools drive)
+    #[cfg(test)]
+    if super::bench::on() {
+        return Ok(DevLock(None));
+    }
     let p = format!("/tmp/{}dev.lock", kind.id());
     let Ok(f) = std::fs::OpenOptions::new().write(true).open(&p) else { return Ok(DevLock(None)) };
     if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
@@ -190,7 +195,7 @@ fn wait_mode(kind: Kind, modes: &[Mode], timeout: Duration, mut tick: impl FnMut
             return m;
         }
         tick(t0.elapsed().as_secs_f32());
-        std::thread::sleep(Duration::from_millis(150));
+        pause(Duration::from_millis(150));
     }
     None
 }
@@ -325,6 +330,11 @@ impl Backend for Real {
 /// After a failure with the player still in download mode, make sure it is
 /// not left charging unsupervised.
 fn charger_safe(kind: Kind) {
+    // two alike: the job was refused (E219), and the first to answer may be
+    // the other one
+    if one_player(kind).is_err() {
+        return;
+    }
     match kind {
         Kind::Yp3 => {
             if let Ok(mut y) = Yp3::open() {
@@ -941,7 +951,7 @@ impl Real {
             Some(_) => "rebooting into stock firmware",
             None => "rebooting into what its flash holds",
         });
-        std::thread::sleep(Duration::from_millis(800));
+        pause(Duration::from_millis(800));
         let up: &[Mode] = match into {
             Some(m) => &[m, Mode::Rom],
             None => &[Mode::Stock, Mode::Rockbox, Mode::Rom],

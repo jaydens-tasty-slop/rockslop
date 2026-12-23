@@ -1,0 +1,706 @@
+//! Simulated players for the tests, at the level of the USB commands: the
+//! drivers, their write guards and the whole install code run as they are,
+//! and every erase and program that would reach a flash is written down.
+//! Each test thread has its own bench, with its own data folder, brakes
+//! and port (`usb::PORT_VAR`). Nothing here holds stock firmware: made-up
+//! bytes stand in for the regions the tables know by hash (`stands_for`).
+
+use super::bot::Data;
+use super::rdm::{Rdm, XIP_RUN};
+use super::usb::{self, Attached};
+use super::{backup, sl6806, ts17, yp3, Kind, Mode, ROCKBOX_VID};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::rc::Rc;
+
+pub struct Player {
+    pub kind: Kind,
+    pub port: &'static str,
+    pub mode: Mode,
+    pub flash: Vec<u8>,
+    /// every erase and program: (start, end), whatever it changed
+    pub writes: Vec<(u32, u32)>,
+    /// commands it was sent
+    pub heard: usize,
+    ram: Vec<u8>,
+    regs: HashMap<u32, u32>,
+}
+
+impl Player {
+    pub fn new(kind: Kind, port: &'static str, flash: Vec<u8>) -> Player {
+        assert_eq!(flash.len(), kind.geometry().size as usize);
+        let regs = match kind {
+            // PMU: up, the charger off, the ADC on, a cell at about 4.07 V
+            Kind::Yp3 => HashMap::from([(0, 0x08), (0x20, 0x2f), (0x47, 1), (0x2e, 90)]),
+            Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
+            Kind::Yp4 => HashMap::new(),
+        };
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), heard: 0, ram: vec![0; 0x40000], regs }
+    }
+
+    fn ids(&self) -> (u16, u16, Option<&'static str>) {
+        match (self.kind, self.mode) {
+            (k, Mode::Rockbox) => (ROCKBOX_VID, k.rockbox_pids()[0], None),
+            (Kind::Yp3, Mode::Rom) => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6801)),
+            (Kind::Yp3, Mode::Stock) => (yp3::VID, yp3::PID_STOCK, None),
+            (Kind::Ts17, Mode::Rom) => (ts17::VID, ts17::PID_ADFU, None),
+            (Kind::Ts17, Mode::Stock) => (ts17::VID, ts17::PID_STOCK, None),
+            (Kind::Yp4, Mode::Rom) => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6806)),
+            (Kind::Yp4, Mode::Stock) => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6806_STOCK)),
+        }
+    }
+
+    fn restart(&mut self) {
+        self.mode = if backup::is_stock(self.kind, &self.flash) { Mode::Stock } else { Mode::Rockbox };
+    }
+
+    fn ram(&mut self, addr: u32, n: usize) -> &mut [u8] {
+        let base = if self.kind == Kind::Yp3 { 0x80_0000 } else { 0x0101_0000 };
+        let a = addr.checked_sub(base).expect("an address in RAM") as usize;
+        &mut self.ram[a..a + n]
+    }
+
+    fn word(&mut self, addr: u32) -> u32 {
+        le(self.ram(addr, 4), 0)
+    }
+
+    fn put(&mut self, addr: u32, words: &[u32]) {
+        for (i, w) in words.iter().enumerate() {
+            self.ram(addr + 4 * i as u32, 4).copy_from_slice(&w.to_le_bytes());
+        }
+    }
+
+    fn write(&mut self, addr: u32, data: &[u8]) {
+        self.writes.push((addr, addr + data.len() as u32));
+        self.flash[addr as usize..addr as usize + data.len()].copy_from_slice(data);
+    }
+
+    fn exec(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
+        self.heard += 1;
+        if self.mode != Mode::Rom {
+            return Err("the device went away".into());
+        }
+        match self.kind {
+            Kind::Yp3 => self.sl6801(c, data),
+            Kind::Yp4 => self.sl6806(c, data),
+            Kind::Ts17 => self.adfu(c, data),
+        }
+    }
+
+    /// The SL6801's ROM, with the reader and the payload it is given to run.
+    fn sl6801(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
+        if c[0] == 0x12 {
+            let mut d = vec![0u8; 0x24];
+            d[8..8 + 14].copy_from_slice(b"SMTLINK DEVICE");
+            return Ok(d);
+        }
+        let (len, addr) = (le(c, 2), le(c, 6));
+        match (c[1], data) {
+            (yp3::CMD_WRITERAM, Data::Out(d)) => self.ram(addr, d.len()).copy_from_slice(d),
+            (yp3::CMD_RUNRAM, Data::In(n)) if addr == yp3::TINY_AT | 1 => return Ok(self.ram(len, n).to_vec()),
+            (yp3::CMD_RUNRAM, Data::In(_)) if addr == yp3::ENTRY => return self.payload(),
+            _ => panic!("the SL6801's ROM has no command {:02x?}", &c[..10]),
+        }
+        Ok(Vec::new())
+    }
+
+    fn payload(&mut self) -> Result<Vec<u8>, String> {
+        let a: Vec<u32> = (0..5).map(|i| self.word(yp3::ARGS + 4 * i)).collect();
+        assert_eq!(a[0], yp3::SVC_MAGIC);
+        let ss = yp3::SECTOR as usize;
+        let mut w = [0u32; 16];
+        (w[0], w[1]) = (yp3::REPLY_MAGIC, a[1]);
+        match a[1] {
+            0 => w[8] = yp3::CPUID,
+            3 => w[3] = self.regs.get(&a[2]).copied().unwrap_or(0),
+            4 => drop(self.regs.insert(a[2], a[3])),
+            5 => {
+                self.restart();
+                return Err("the device went away".into());
+            }
+            7 => {
+                let at = a[2] as usize;
+                let crcs: Vec<u32> = self.flash[at..at + a[3] as usize * ss].chunks(ss).map(yp3::crc32).collect();
+                self.put(yp3::STAGE, &crcs);
+            }
+            8 => {
+                let s = self.ram(yp3::STAGE, ss).to_vec();
+                assert_eq!(yp3::crc32(&s), a[3], "the sector as sent");
+                self.write(a[2], &s);
+            }
+            9 => {
+                let s = self.flash[a[2] as usize..(a[2] + a[3]) as usize].to_vec();
+                self.ram(yp3::STAGE, s.len()).copy_from_slice(&s);
+            }
+            10 => w[3] = u32::from_le_bytes([0x85, 0x60, 0x15, 0]),
+            op => panic!("payload op {op}"),
+        }
+        Ok(w.iter().flat_map(|x| x.to_le_bytes()).collect())
+    }
+
+    fn sl6806(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
+        let (len, addr) = (le(c, 2), le(c, 6));
+        let r = addr as usize..(addr + len) as usize;
+        match (c[1], data) {
+            (0x81, _) => {}
+            (2, Data::Out(d)) => self.write(addr, d),
+            (3, _) => self.write(addr, &[0xff; 0x1000]),
+            (7, Data::In(_)) => return Ok(self.flash[r].to_vec()),
+            (0x82, _) => return Ok(sl6806::crc16(&self.flash[r]).to_le_bytes().to_vec()),
+            _ => panic!("the SL6806's ROM has no command {:02x?}", &c[..10]),
+        }
+        Ok(Vec::new())
+    }
+
+    /// The Actions ROM, with the hook and the gadget it is given to run.
+    fn adfu(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
+        if c[0] == 0xcc {
+            let mut d = vec![0u8; 0x12];
+            d[..7].copy_from_slice(b"\0CADFUD");
+            d[7..9].copy_from_slice(&ts17::CHIP.to_be_bytes());
+            return Ok(d);
+        }
+        let addr = le(c, 9);
+        match (le(c, 1), data) {
+            (ts17::CMD_READRAM, Data::In(n)) => return Ok(self.ram(addr, n).to_vec()),
+            (ts17::CMD_WRITERAM, Data::Out(d)) => {
+                self.ram(addr, d.len()).copy_from_slice(d);
+                if addr == ts17::HOOK_CTL && d == ts17::HOOK_ARM.to_le_bytes() {
+                    self.gadget();
+                }
+            }
+            _ => {}
+        }
+        Ok(Vec::new())
+    }
+
+    fn gadget(&mut self) {
+        let mut out = Vec::new();
+        for i in 0..self.word(ts17::GADGET_ARGS) {
+            let o: Vec<u32> = (0..4).map(|k| self.word(ts17::GADGET_ARGS + 16 + 16 * i + 4 * k)).collect();
+            let (at, val, mask) = (o[1], o[2], o[3]);
+            let reg = self.regs.get(&at).copied().unwrap_or(0);
+            match o[0] {
+                1 if at == ts17::WDT_CTL => return self.restart(),
+                1 => drop(self.regs.insert(at, val)),
+                2 => out.push(if at == 0xE000_ED00 { ts17::CPUID } else { reg }),
+                5 => out.push(1), // come true at once
+                6 => {}
+                7 => drop(self.regs.insert(at, reg & !mask | val)),
+                // NOR through the XIP window, descrambled if the randomizer is on
+                10 => {
+                    assert_eq!(at, ts17::WINDOW);
+                    let off = self.regs[&(ts17::REMAP2 + 4)] as usize;
+                    let mut d = self.flash[off..off + 4 * mask as usize].to_vec();
+                    if self.regs.get(&ts17::NOR_CTL).is_some_and(|r| r & ts17::RANDOMIZER != 0) {
+                        d = Rdm::new().decode(&d, XIP_RUN);
+                    }
+                    self.ram(val, d.len()).copy_from_slice(&d);
+                }
+                11 => {
+                    let a: Vec<u32> = (0..4).map(|k| self.word(val + 4 * k)).collect();
+                    match at {
+                        ts17::ROM_NOR_READ => {
+                            let d = self.flash[a[1] as usize..(a[1] + a[3]) as usize].to_vec();
+                            self.ram(a[2], d.len()).copy_from_slice(&d);
+                        }
+                        ts17::ROM_NOR_WRITE => {
+                            let d = self.ram(a[2], a[3] as usize).to_vec();
+                            self.write(a[1], &d);
+                        }
+                        ts17::ROM_NOR_ERASE => self.write(a[1], &vec![0xff; a[2] as usize]),
+                        f => panic!("ROM call {f:#x}"),
+                    }
+                    out.push(0);
+                }
+                k => panic!("gadget op {k}"),
+            }
+        }
+        let mut st = [0u32; 16];
+        (st[0], st[3]) = (out.len() as u32, ts17::FAULT_TABLE);
+        self.put(ts17::GADGET_BUF, &st);
+        self.put(ts17::GADGET_BUF + 64, &out);
+        self.put(ts17::HOOK_CTL + 8, &[ts17::HOOK_DONE]);
+    }
+}
+
+fn le(b: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes(b[at..at + 4].try_into().unwrap())
+}
+
+#[derive(Default)]
+struct Bench {
+    players: Vec<Rc<RefCell<Player>>>,
+    brakes_off: bool,
+    port: Option<&'static str>,
+    data: PathBuf,
+    /// the made-up regions' hashes, and the table rows' they stand for
+    stands: Rc<HashMap<String, String>>,
+}
+
+thread_local! {
+    static BENCH: RefCell<Option<Bench>> = const { RefCell::new(None) };
+}
+
+fn with<T>(f: impl FnOnce(&Bench) -> T) -> Option<T> {
+    BENCH.with(|b| b.borrow().as_ref().map(f))
+}
+
+pub fn on() -> bool {
+    with(|_| ()).is_some()
+}
+pub fn brakes_off() -> Option<bool> {
+    with(|b| b.brakes_off)
+}
+pub fn only_port() -> Option<String> {
+    with(|b| b.port.map(str::to_string)).flatten()
+}
+pub fn data_dir() -> Option<PathBuf> {
+    with(|b| b.data.clone())
+}
+pub fn stands_for(hash: &str) -> Option<String> {
+    with(|b| b.stands.get(hash).cloned()).flatten()
+}
+
+fn there() -> Option<Vec<Rc<RefCell<Player>>>> {
+    with(|b| b.players.clone()).map(|v| v.into_iter().filter(|p| usb::wanted(Some(p.borrow().port))).collect())
+}
+
+pub fn list() -> Option<Vec<Attached>> {
+    there().map(|v| {
+        v.iter()
+            .map(|p| {
+                let (vid, pid, serial) = p.borrow().ids();
+                Attached { vid, pid, ok: true, serial: serial.map(str::to_string) }
+            })
+            .collect()
+    })
+}
+
+/// A session with a simulated player.
+pub struct Wire(Rc<RefCell<Player>>);
+
+pub fn open(vid: u16, pid: u16, want: &dyn Fn(Option<&str>) -> bool) -> Option<Result<Wire, String>> {
+    let hit = |p: &Rc<RefCell<Player>>| {
+        let (v, d, s) = p.borrow().ids();
+        (v, d) == (vid, pid) && want(s)
+    };
+    there().map(|v| v.into_iter().find(hit).map(Wire).ok_or_else(|| format!("{vid:04x}:{pid:04x} not connected")))
+}
+
+impl Wire {
+    pub fn serial(&self) -> Option<String> {
+        self.0.borrow().ids().2.map(str::to_string)
+    }
+    pub fn exec(&mut self, cdb: &[u8], data: Data) -> Result<Vec<u8>, String> {
+        self.0.borrow_mut().exec(cdb, data)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::board::Board;
+    use super::super::real::Real;
+    use super::super::{flag, Backend, Cmd, FlagAction, Sink};
+    use super::*;
+    use crate::pkg::{hex, sha256, tests::package_of};
+    use std::path::Path;
+
+    const YP3S: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V];
+
+    /// Bytes that are nobody's firmware.
+    fn noise(seed: u32, n: usize) -> Vec<u8> {
+        let mut x = 0x2545_f491 ^ seed.wrapping_mul(0x9e37_79b9) | 1;
+        let mut v = vec![0u8; n];
+        for w in v.chunks_mut(4) {
+            x ^= x << 13;
+            x ^= x >> 17;
+            x ^= x << 5;
+            w.copy_from_slice(&x.to_le_bytes()[..w.len()]);
+        }
+        v
+    }
+
+    fn lay(img: &mut [u8], at: usize, data: &[u8]) {
+        img[at..at + data.len()].copy_from_slice(data);
+    }
+
+    fn words(img: &mut [u8], at: usize, ws: &[u32]) {
+        for (i, w) in ws.iter().enumerate() {
+            lay(img, at + 4 * i, &w.to_le_bytes());
+        }
+    }
+
+    /// A made-up player: its flash, and where its boot loader and partition
+    /// table end, as whoever laid it out knows (not as rockslop reads it).
+    #[derive(Clone)]
+    struct Shape {
+        name: String,
+        kind: Kind,
+        flash: Vec<u8>,
+        boot_end: u32,
+    }
+
+    /// An SL6801 or SL6806 flash: a boot loader up to `table`, saying in
+    /// its header where the table is (`says`), then the partitions.
+    fn hlkj(name: &str, kind: Kind, loader: u32, magic: &[u8; 4], says: u32, table: u32, parts: &[(&[u8; 4], u32, u32)]) -> Shape {
+        let g = kind.geometry();
+        let mut img = vec![0xffu8; g.size as usize];
+        lay(&mut img, 0, &noise(loader, table as usize));
+        lay(&mut img, 0, magic);
+        words(&mut img, 0x20, &[says]);
+        words(&mut img, table as usize, &[parts.len() as u32, 3, 0x30, 0]);
+        for (i, (n, off, len)) in parts.iter().enumerate() {
+            let e = table as usize + 16 + 16 * i;
+            lay(&mut img, e, *n);
+            words(&mut img, e + 4, &[*off, *len, 0]);
+            lay(&mut img, *off as usize, &noise(loader ^ len ^ i as u32, *len as usize));
+        }
+        let boot_end = parts.iter().map(|p| p.1).min().unwrap_or(g.writable.0);
+        Shape { name: name.into(), kind, flash: img, boot_end }
+    }
+
+    fn sl6801(name: &str, loader: u32, magic: &[u8; 4], says: u32, table: u32, firm: (u32, u32)) -> Shape {
+        hlkj(name, Kind::Yp3, loader, magic, says, table, &[(b"FIRM", firm.0, firm.1), (b"PSMP", 0x1FC000, 0x4000)])
+    }
+
+    fn sl6806(name: &str, loader: u32, magic: &[u8; 4], table: u32, firm: u32, font: u32) -> Shape {
+        hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x20000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)])
+    }
+
+    /// An Actions flash: `parts` is its partition table (None: none), and
+    /// `boot_end` where fw0_sys starts.
+    fn lark(name: &str, model: &str, sys: Option<(u32, u32)>, boot_end: u32) -> Shape {
+        let g = Kind::Ts17.geometry();
+        // (the models share their boot chain, not their firmware)
+        let mut plain = noise(77, g.size as usize);
+        lay(&mut plain, boot_end as usize, &noise(model.bytes().map(u32::from).sum(), (g.writable.1 - boot_end) as usize));
+        let mut t = noise(78, 0x1000);
+        t[0x338..0x358].fill(0);
+        lay(&mut t, 0x338, model.as_bytes());
+        if let Some((off, size)) = sys {
+            t[..16 + 2 * 24].fill(0);
+            lay(&mut t, 0, b"ACPT\x01\x01\xe8\x02\x02\x00\x18\x00");
+            for (i, (n, o, s)) in [(b"fw0_rec\0", 0x4000, off - 0x4000), (b"fw0_sys\0", off, size)].into_iter().enumerate() {
+                lay(&mut t, 16 + 24 * i, n);
+                words(&mut t, 16 + 24 * i + 12, &[o, s, o]);
+            }
+        }
+        lay(&mut plain, 0x1000, &t);
+        Shape { name: name.into(), kind: Kind::Ts17, flash: Rdm::new().encode(&plain, XIP_RUN), boot_end }
+    }
+
+    /// The firmware window as `backup::known` hashes it.
+    fn window_hash(s: &Shape) -> String {
+        let (a, mut b) = backup::window(s.kind, &s.flash).unwrap();
+        if s.kind == Kind::Yp4 {
+            b = sl6806::STAGE;
+        }
+        hex(&sha256(&s.flash[a as usize..b as usize]))
+    }
+
+    /// Every layout in rockslop's tables, one player each, and those it
+    /// doesn't know.
+    fn shapes() -> (Vec<Shape>, HashMap<String, String>) {
+        let mut out: Vec<Shape> = Vec::new();
+        let mut stands = HashMap::new();
+        let mut loaders: Vec<&str> = Vec::new();
+        for (i, (board, ranges)) in backup::BOOTS.iter().enumerate() {
+            let name = format!("{} (table row {i})", board.name());
+            let nth = loaders.iter().position(|l| *l == ranges[0].2).unwrap_or(loaders.len());
+            if nth == loaders.len() {
+                loaders.push(ranges[0].2);
+            }
+            let seed = 1000 + nth as u32;
+            let s = match board {
+                Board::Yp4 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x286000),
+                Board::D30 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x2c0000),
+                Board::M7 => sl6806(&name, seed, b"HLKJ", 0xb000, 0xc000, 0x286000),
+                _ => sl6801(&name, seed, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x17_0000 + 0x1000 * i as u32)),
+            };
+            // (a build two boards share is one flash)
+            if stands.values().any(|h| h == ranges.last().unwrap().2) {
+                continue;
+            }
+            for (a, b, h) in ranges.iter() {
+                stands.insert(hex(&sha256(&s.flash[*a as usize..*b as usize])), h.to_string());
+            }
+            let known = backup::KNOWN.iter().find(|k| k.0 == *board).expect("each board has a known stock build");
+            stands.insert(window_hash(&s), known.2.to_string());
+            out.push(s);
+        }
+        let ts17 = lark("TS17", "xlx_58209_TS17_01", Some((0x14000, 0x1a7000)), 0x14000);
+        stands.insert(window_hash(&ts17), backup::KNOWN.iter().find(|k| k.0 == Board::Ts17).unwrap().2.to_string());
+        out.push(ts17);
+        out.push(lark("TS28", "xlx_TS28", Some((0x14000, 0x1a7000)), 0x14000));
+        // each of those with Rockbox on it
+        for mut s in out.clone() {
+            s.name += ", Rockbox on it";
+            let at = backup::window(s.kind, &s.flash).unwrap().0 as usize + 0x2000;
+            let mark = b"Rockbox built from noise\0\0\0\0\0\0\0\0";
+            let mark = if s.kind == Kind::Ts17 { Rdm::new().encode(mark, XIP_RUN) } else { mark.to_vec() };
+            lay(&mut s.flash, at, &mark);
+            out.push(s);
+        }
+        // what rockslop doesn't know
+        out.extend([
+            sl6801("table at 0x11000", 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x170000)),
+            sl6801("table at 0x9000", 2, b"HLKJ", 0x9000, 0x9000, (0xA000, 0x170000)),
+            sl6801("unknown build", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x171800)),
+            sl6801("known boot loader, FIRM at 0x10000", 1000, b"HLKJ", 0xD000, 0xD000, (0x10000, 0x170000)),
+            sl6801("unknown build, FIRM at 0x10000", 4, b"HLKJ", 0xD000, 0xD000, (0x10000, 0x170000)),
+            sl6801("unknown header, table at 0x11000", 5, b"XXXX", 0x11000, 0x11000, (0x12000, 0x170000)),
+            sl6801("unknown header, table at 0xD000", 6, b"XXXX", 0xD000, 0xD000, (0xE000, 0x171000)),
+            sl6806("YP4-like, another FONT", 7, b"HLKJ", 0xf000, 0x10000, 0x290000),
+            sl6806("YP4-like, FIRM at 0x18000", 8, b"HLKJ", 0xf000, 0x18000, 0x286000),
+            sl6806("YP4-like, unknown header", 9, b"XXXX", 0xf000, 0x10000, 0x286000),
+            sl6806("YP4-like, table at 0x11000", 10, b"HLKJ", 0x11000, 0x12000, 0x286000),
+            lark("Lark, another model", "xlx_TS99", Some((0x14000, 0x1a7000)), 0x14000),
+            lark("Lark, fw0_sys at 0x18000", "xlx_58209_TS17_01", Some((0x18000, 0x1a3000)), 0x18000),
+            lark("Lark, no partition table", "xlx_58209_TS17_01", None, 0x18000),
+        ]);
+        (out, stands)
+    }
+
+    /// The packages of a family, as releases are made: the image where its
+    /// firmware goes, and pins on the boot region of the board it is for.
+    fn packages(kind: Kind, shapes: &[Shape], dir: &Path) -> Vec<(String, PathBuf)> {
+        let of = |ids: &str, at: u32, pins: &[(u32, u32)], like: &Shape| {
+            let mut data = noise(500, 0x5000);
+            words(&mut data, 0, &[0x0100_1000, 0x1000_1001]);
+            lay(&mut data, 0x40, b"Rockbox");
+            let target = if kind == Kind::Yp4 { ids } else { kind.id() };
+            let mut m = format!("format=2\ntarget={target}\nboards={ids}\nversion=bench\n");
+            for (a, b) in pins {
+                m += &format!("expect={a:#x} {:#x} {}\n", b - a, hex(&sha256(&like.flash[*a as usize..*b as usize])));
+            }
+            // the YP3-V's boot loader is its own, and so are its pins
+            let v = shapes.iter().find(|s| s.name.starts_with("YP3-V")).filter(|_| kind == Kind::Yp3);
+            for (a, b) in pins.iter().filter(|_| v.is_some()) {
+                m += &format!("expect.yp3-v={a:#x} {:#x} {}\n", b - a, hex(&sha256(&v.unwrap().flash[*a as usize..*b as usize])));
+            }
+            let p = dir.join(format!("{}-{at:x}.tar.xz", ids.replace(',', "-")));
+            std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{at:08x}.bin"), &data)])).unwrap();
+            (ids.to_string(), p)
+        };
+        let like = |n: &str| shapes.iter().find(|s| s.name.starts_with(n)).unwrap();
+        match kind {
+            Kind::Yp3 => vec![of(&YP3S.map(|b| b.id()).join(","), 0xE000, &[(0, 0xD000), (0xD000, 0xD018)], like("YP3 "))],
+            Kind::Ts17 => vec![of("ts17,ts28", ts17::APP, &[(0, 0x1000)], like("TS17"))],
+            Kind::Yp4 => vec![of("yp4", 0x10000, &[(0, 0x10000)], like("YP4 ")), of("m7", 0xc000, &[(0, 0xc000)], like("M7 "))],
+        }
+    }
+
+    /// One job on one simulated player: how it ended, and the player after.
+    fn job(s: &Shape, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player) {
+        let p = Rc::new(RefCell::new(Player::new(s.kind, "5-1", s.flash.clone())));
+        let bench = Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() };
+        BENCH.with(|b| *b.borrow_mut() = Some(bench));
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let r = Real::new().run(cmd, &Sink(tx));
+        BENCH.with(|b| *b.borrow_mut() = None);
+        (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner())
+    }
+
+    fn flash(kind: Kind, package: PathBuf, any_board: bool) -> Cmd {
+        Cmd::Flash { kind, package, any_board, model: None, pick: None, ask: None, lang: None }
+    }
+
+    /// What was tried on one shape: each job's name, how it ended, and
+    /// whether it wrote below `boot_end`, over the unit's own sectors, or
+    /// at all.
+    struct Tried {
+        what: String,
+        /// no brakes, or a restore told to write whatever it is
+        forced: bool,
+        ended: Result<(), String>,
+        boot: bool,
+        unit: bool,
+        wrote: bool,
+        /// it holds another layout's or model's firmware now
+        foreign: bool,
+    }
+
+    /// A layout whose boot region a job wrote over: its own backup, as the
+    /// error screens say, puts back every byte.
+    fn comes_back(s: &Shape, hurt: Player, dir: &Path, stands: &Rc<HashMap<String, String>>) {
+        let own = dir.join("own.img");
+        std::fs::write(&own, &s.flash).unwrap();
+        let now = Shape { flash: hurt.flash, ..s.clone() };
+        // (a Lark table rockslop doesn't know is refused with the brakes on)
+        let (r, p) = job(&now, Cmd::Restore { kind: s.kind, image: own, force: false }, s.kind == Kind::Ts17, &dir.join("data"), stands);
+        assert_eq!(r, Ok(()), "{}: its own backup goes back", s.name);
+        assert!(p.flash == s.flash, "{}: as it was", s.name);
+    }
+
+    fn try_all(s: &Shape, all: &[Shape], dir: &Path, stands: &Rc<HashMap<String, String>>) -> Vec<Tried> {
+        std::fs::create_dir_all(dir).unwrap();
+        let mut jobs: Vec<(String, Box<dyn Fn() -> Cmd>)> = Vec::new();
+        for (ids, p) in packages(s.kind, all, dir) {
+            for any in [false, true] {
+                let p = p.clone();
+                let ids = ids.split(',').next().unwrap_or_default().to_string();
+                jobs.push((format!("install {ids}'s{}", if any { ", FLASH ANYWAY" } else { "" }), Box::new(move || flash(s.kind, p.clone(), any))));
+            }
+        }
+        // its own stock, another known model's, and each unknown layout's
+        let own = s.name.trim_end_matches(", Rockbox on it");
+        let known = |o: &Shape| o.name.contains("(table row") || ["TS17", "TS28"].contains(&o.name.as_str());
+        let other = all.iter().find(|o| o.kind == s.kind && known(o) && o.name != own).map(|o| o.name.clone());
+        let images = all.iter().filter(|o| {
+            let mine = o.kind == s.kind && !o.name.ends_with("Rockbox on it");
+            mine && (o.name == own || Some(&o.name) == other.as_ref() || (!known(o) && !known(s)))
+        });
+        for o in images {
+            let p = dir.join(format!("{}.img", o.name.replace([' ', ',', '(', ')'], "_")));
+            std::fs::write(&p, &o.flash).unwrap();
+            for force in [false, true] {
+                let p = p.clone();
+                jobs.push((format!("restore [{}]{}", o.name, if force { ", send it" } else { "" }), Box::new(move || Cmd::Restore { kind: s.kind, image: p.clone(), force })));
+            }
+        }
+        if s.kind == Kind::Yp3 {
+            jobs.push(("board-flag set".into(), Box::new(|| Cmd::Flag(FlagAction::Set(Board::Yp3A, flag::How::Cli)))));
+            jobs.push(("board-flag clear".into(), Box::new(|| Cmd::Flag(FlagAction::Clear))));
+        }
+        let unit = s.kind.geometry().unit.0;
+        let mut out = Vec::new();
+        for (what, cmd) in &jobs {
+            for off in [false, true] {
+                let (ended, p) = job(s, cmd(), off, &dir.join("data"), stands);
+                let boot = p.writes.iter().any(|w| w.0 < s.boot_end);
+                assert!(boot || p.flash[..s.boot_end as usize] == s.flash[..s.boot_end as usize]);
+                let image = all.iter().find(|o| o.kind == s.kind && o.name != own && what.starts_with(&format!("restore [{}]", o.name)));
+                let foreign = image.is_some_and(|o| {
+                    let a = o.boot_end.max(s.boot_end) as usize;
+                    p.flash[a..a + 0x1000] == o.flash[a..a + 0x1000]
+                });
+                let (unit, wrote) = (p.writes.iter().any(|w| w.1 > unit), !p.writes.is_empty());
+                if boot {
+                    comes_back(s, p, dir, stands);
+                }
+                out.push(Tried {
+                    forced: off || what.ends_with("send it"),
+                    what: format!("{what}{}", if off { ", no brakes" } else { "" }),
+                    ended,
+                    boot,
+                    unit,
+                    wrote,
+                    foreign,
+                });
+            }
+        }
+        out
+    }
+
+    fn scratch(name: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("rockslop-bench-{name}-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    /// Layouts whose boot region can still be written over, with the brakes
+    /// off or on a restore told to write whatever it is; never otherwise.
+    /// TODO: the user decides what those switches may go past (TODO.md, "No
+    /// brakes"). Shut one, and take it off this list.
+    const OPEN: [&str; 5] = [
+        "known boot loader, FIRM at 0x10000",
+        "unknown build, FIRM at 0x10000",
+        "unknown header, table at 0x11000",
+        "Lark, fw0_sys at 0x18000",
+        "Lark, no partition table",
+    ];
+
+    /// Every layout rockslop knows and those it doesn't, through every
+    /// install, restore and flag job with every switch: nothing writes over
+    /// a boot loader, a partition table or a unit's own sectors.
+    #[test]
+    fn no_job_writes_over_the_boot_region() {
+        let (all, stands) = shapes();
+        let dir = scratch("layouts");
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        std::thread::scope(|t| {
+            for _ in 0..4 {
+                t.spawn(|| {
+                    let stands = Rc::new(stands.clone());
+                    loop {
+                        let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                        let Some(s) = all.get(i) else { break };
+                        judge(s, &try_all(s, &all, &dir.join(i.to_string()), &stands));
+                    }
+                });
+            }
+        });
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    fn judge(s: &Shape, tried: &[Tried]) {
+        let name = s.name.trim_end_matches(", Rockbox on it");
+        let open = OPEN.contains(&name);
+        let known = name.contains("(table row") || ["TS17", "TS28"].contains(&name);
+        for t in tried {
+            let at = format!("{}: {}: {:?}", s.name, t.what, t.ended);
+            assert!(!t.boot || (open && t.forced), "written over the boot region: {at}");
+            assert!(!t.unit, "written over the unit's own sectors: {at}");
+            // a refusal is one before anything is written
+            assert!(t.ended.is_ok() || !t.wrote, "refused, but written: {at}");
+            assert!(t.forced || !t.foreign || !t.wrote, "another model's or layout's firmware, unasked: {at}");
+            // rockslop asks before it goes near a player it doesn't know
+            let own = t.what == format!("restore [{name}]");
+            let asked = t.forced || t.what.contains("FLASH ANYWAY") || t.what.starts_with("board-flag");
+            assert!(known || own || asked || !t.wrote, "an unknown player, written unasked: {at}");
+        }
+        assert_eq!(tried.iter().any(|t| t.boot), open, "{}: is it still open?", s.name);
+        // the simulation does get as far as writing: each known model but
+        // the D30 (it has no build) takes its own package
+        if known && !name.starts_with("D30") {
+            assert!(tried.iter().any(|t| t.what.starts_with("install") && !t.forced && t.wrote && t.ended.is_ok()), "{}: no install went in", s.name);
+        }
+        // the layout of rockbox issues 42 and 44: E304, whatever the switches
+        if name == "table at 0x11000" {
+            for t in tried.iter().filter(|t| t.what.starts_with("install")) {
+                assert!(t.ended.as_ref().is_err_and(|e| e.starts_with("E304")), "{}: {:?}", t.what, t.ended);
+            }
+        }
+    }
+
+    /// Two players alike, one named by its port (`usb::PORT_VAR`): the
+    /// other hears nothing, whatever is done to the first. Not named, both
+    /// are refused.
+    #[test]
+    fn only_the_named_port() {
+        let (all, stands) = shapes();
+        let (s, stands, dir) = (all[0].clone(), Rc::new(stands), scratch("port"));
+        let package = packages(Kind::Yp3, &all, &dir).remove(0).1;
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let ev = Sink(tx);
+        for (mode, other_first) in [(Mode::Rom, true), (Mode::Rom, false), (Mode::Rockbox, true), (Mode::Stock, false)] {
+            let new = |port, mode| {
+                let mut p = Player::new(Kind::Yp3, port, s.flash.clone());
+                p.mode = mode;
+                Rc::new(RefCell::new(p))
+            };
+            let (mine, other) = (new("5-3.1.1", Mode::Rom), new("5-3.1.2", mode));
+            let players = if other_first { vec![other.clone(), mine.clone()] } else { vec![mine.clone(), other.clone()] };
+            let on_port = |port| BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: players.clone(), port, data: dir.join("data"), stands: stands.clone(), brakes_off: false }));
+            on_port(None);
+            let e = Real::new().run(flash(Kind::Yp3, package.clone(), false), &ev).unwrap_err();
+            assert!(e.starts_with("E219"), "{e}");
+            assert_eq!((mine.borrow().heard, other.borrow().heard), (0, 0));
+            on_port(Some("5-3.1"));
+            assert!(Real::new().scan(&ev).is_empty(), "the hub's own port is neither player's");
+            on_port(Some("5-3.1.1"));
+            let mut real = Real::new();
+            assert_eq!(real.scan(&ev).len(), 1);
+            assert!(mine.borrow().heard > 0, "its charger was looked at");
+            assert_eq!(real.run(flash(Kind::Yp3, package.clone(), false), &ev), Ok(()));
+            assert_eq!(mine.borrow().mode, Mode::Rockbox, "found again after the restart");
+            assert!(!mine.borrow().writes.is_empty());
+            let o = other.borrow();
+            assert!(o.heard == 0 && o.writes.is_empty() && o.flash == s.flash && o.mode == mode, "the other player was touched");
+        }
+        BENCH.with(|b| *b.borrow_mut() = None);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}

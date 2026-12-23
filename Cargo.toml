@@ -64,6 +64,10 @@ strip = true
 [profile.dev.package."*"]
 opt-level = 2
 
+# The simulated players' tests hash and compare whole flashes.
+[profile.test]
+opt-level = 1
+
 # miniquad 0.4.11 with its X11 drag-and-drop fixed (accepts text/uri-list,
 # decodes file:// URIs, sends XdndFinished), its window sized in points on
 # high-DPI X11 and Windows, and one MSAA resolve a frame instead of one per

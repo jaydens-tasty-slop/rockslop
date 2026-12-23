@@ -10,7 +10,6 @@
 
 use super::bot::{Bot, Data, Pipe};
 use super::rdm::{Rdm, XIP_RUN};
-use super::usb::Link;
 use crate::err;
 use crate::pkg::{hex, sha256};
 use std::time::{Duration, Instant};
@@ -142,6 +141,12 @@ pub fn model_in_cells(img: &[u8]) -> Option<String> {
     text(&Rdm::new().decode(img.get(0x1320..0x1360)?, XIP_RUN)[0x18..0x38])
 }
 
+/// Where a dump's partition table puts the firmware (fw0_sys: offset and
+/// size), descrambled the same way.
+pub fn firmware_in_cells(img: &[u8]) -> Option<(u32, u32)> {
+    partition(&Rdm::new().decode(img.get(0x1000..0x1200)?, XIP_RUN), "fw0_sys")
+}
+
 /// The unit's Bluetooth address, from its factory settings (`unit`: the
 /// per-unit range, raw cells, which are plain there): an ASCII-hex record
 /// under the key "BT_MAC", wherever the store appended it (Lark facts).
@@ -177,42 +182,42 @@ pub fn is_ts28(model: &str) -> bool {
     model == "xlx_TS28" || model.ends_with("_TS28")
 }
 
-const CMD_READRAM: u32 = 0x93;
-const CMD_WRITERAM: u32 = 0x13;
+pub(super) const CMD_READRAM: u32 = 0x93;
+pub(super) const CMD_WRITERAM: u32 = 0x13;
 const CMD_SWITCH: u32 = 0x20;
 const ROM_BLOCK: usize = 0x200;
 
 const HOOK_CODE: u32 = 0x0101_99c0;
-const HOOK_CTL: u32 = 0x0101_9980;
-const HOOK_ARM: u32 = 0xa4a4_c0de;
-const HOOK_DONE: u32 = 0xd0d0_d0d0;
+pub(super) const HOOK_CTL: u32 = 0x0101_9980;
+pub(super) const HOOK_ARM: u32 = 0xa4a4_c0de;
+pub(super) const HOOK_DONE: u32 = 0xd0d0_d0d0;
 const GADGET_CODE: u32 = 0x0101_8000;
-const GADGET_ARGS: u32 = 0x0101_8800;
-const GADGET_BUF: u32 = 0x0104_0000;
+pub(super) const GADGET_ARGS: u32 = 0x0101_8800;
+pub(super) const GADGET_BUF: u32 = 0x0104_0000;
 const CALL_ARGS: u32 = 0x0101_9c00;
-const FAULT_TABLE: u32 = 0x0101_a000;
+pub(super) const FAULT_TABLE: u32 = 0x0101_a000;
 const COPY_BUF: u32 = 0x0104_8000;
 const CHUNK: u32 = 0x8000;
 
-const NOR_CTL: u32 = 0x4002_8000;
+pub(super) const NOR_CTL: u32 = 0x4002_8000;
 const CACHE_CTL: u32 = 0x4001_4000;
 const CACHE_INV: u32 = 0x4001_4004;
-const REMAP2: u32 = 0x4001_0310;
-const WINDOW: u32 = 0x1200_0000;
-const RANDOMIZER: u32 = 0x2000_1000;
-const WDT_CTL: u32 = 0x4000_c020;
+pub(super) const REMAP2: u32 = 0x4001_0310;
+pub(super) const WINDOW: u32 = 0x1200_0000;
+pub(super) const RANDOMIZER: u32 = 0x2000_1000;
+pub(super) const WDT_CTL: u32 = 0x4000_c020;
 const ADFU_MAGIC_REG: u32 = 0x4000_c03c;
 const SPIN_10US: u32 = 2000;
 
-const ROM_NOR_READ: u32 = 0x4219;
-const ROM_NOR_WRITE: u32 = 0x42dd;
-const ROM_NOR_ERASE: u32 = 0x4135;
+pub(super) const ROM_NOR_READ: u32 = 0x4219;
+pub(super) const ROM_NOR_WRITE: u32 = 0x42dd;
+pub(super) const ROM_NOR_ERASE: u32 = 0x4135;
 
 const CHG_CTL: u32 = 0x4000_4100;
 const CHG_STOP: u32 = 1 << 19;
 const CHG_CV_MASK: u32 = 0x1f << 5;
 const ADC_PEND: u32 = 0x4000_4208;
-const BAT_ADC: u32 = 0x4000_4214;
+pub(super) const BAT_ADC: u32 = 0x4000_4214;
 const CHARGE_STOP_MV: u32 = 4000;
 
 const HOOK: &[u8] = include_bytes!("../../payloads/ts17/hook.bin");
@@ -293,14 +298,7 @@ pub fn kick_stock() -> Result<String, String> {
             "Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player"
         ));
     }
-    let pipe = match Link::open(VID, PID_STOCK) {
-        Ok(link) => Pipe::Usb(link),
-        // Windows: the stock firmware is a USB disk, on Windows' own driver
-        #[cfg(windows)]
-        Err(_) if super::spt::reachable(VID, PID_STOCK) => Pipe::Disk(super::spt::Disk::open(VID, PID_STOCK)?),
-        Err(e) => return Err(e),
-    };
-    let mut bot = Bot::new(pipe, true, false);
+    let mut bot = Bot::new(Pipe::open(VID, PID_STOCK, |_| true)?, true, false);
     bot.drain();
     let ident = bot.exec(&[0xcc, 0, 0, 0, 0, 0], 6, Data::In(11), Duration::from_secs(2))?;
     let ident = String::from_utf8_lossy(&ident).to_string();
@@ -313,8 +311,7 @@ pub fn kick_stock() -> Result<String, String> {
 
 impl Ts17 {
     pub fn open() -> Result<Ts17, String> {
-        let link = Link::open(VID, PID_ADFU)?;
-        let mut t = Ts17 { bot: Bot::new(Pipe::Usb(link), true, false) };
+        let mut t = Ts17 { bot: Bot::new(Pipe::open(VID, PID_ADFU, |_| true)?, true, false) };
         t.bot.drain();
         Ok(t)
     }

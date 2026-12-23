@@ -30,6 +30,10 @@ pub struct Backup {
 /// rockslop's own folder in the user's data directory: the backups, and
 /// the GUI's settings.
 pub fn data_dir() -> PathBuf {
+    #[cfg(test)]
+    if let Some(d) = super::bench::data_dir() {
+        return d;
+    }
     let base = if cfg!(windows) {
         std::env::var_os("APPDATA").map(PathBuf::from)
     } else if cfg!(target_os = "macos") {
@@ -247,7 +251,7 @@ const SL6801_BOOT: (u32, u32, &str) = (0x0, 0xD000, "47fe9ad6074d83b8d2a0619bdfb
 /// so each board's), stopping before the FIRM checksum, which moves; the
 /// SL6806's everything below FIRM (stock writes only PSMP: yp4, Y4-F-0079,
 /// 0080). An exact match is the only way a unit counts as a board.
-const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
+pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp3, &[SL6801_BOOT, (0xD000, 0xD01C, "3b8c6abe37c52ede4ade536275ee0cb772b68861ed78b27246c7728fefc66661")]),
     // the Genai GN-408-1-P (Brazil): a YP3 (its device record T90026, its
     // keys) with the brand's logo, in its own build of yp3_2.0.43: FIRM
@@ -295,12 +299,21 @@ const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
 ];
 
+/// The SHA-256 `BOOTS` and `KNOWN` go by. (The tests have no stock
+/// firmware: made-up bytes stand in for each row's.)
+fn digest(b: &[u8]) -> String {
+    let h = hex(&sha256(b));
+    #[cfg(test)]
+    let h = super::bench::stands_for(&h).unwrap_or(h);
+    h
+}
+
 /// Which board an image's boot region is, exactly.
 pub fn boot(kind: Kind, img: &[u8]) -> Boot {
     if !BOOTS.iter().any(|(b, _)| b.kind() == kind) {
         return Boot::Unchecked;
     }
-    let hit = |ranges: &[(u32, u32, &str)]| ranges.iter().all(|&(a, b, h)| img.get(a as usize..b as usize).is_some_and(|r| hex(&sha256(r)) == h));
+    let hit = |ranges: &[(u32, u32, &str)]| ranges.iter().all(|&(a, b, h)| img.get(a as usize..b as usize).is_some_and(|r| digest(r) == h));
     let boards = each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && hit(r)).map(|(b, _)| *b));
     match boards[..] {
         [] => Boot::Unknown,
@@ -315,7 +328,7 @@ pub fn boot(kind: Kind, img: &[u8]) -> Boot {
 /// more where boards share a build. A hint for the probe: the boot loader
 /// is checked once the whole flash is read.
 pub fn boards_of_table(kind: Kind, sector: &[u8]) -> Vec<Board> {
-    let Some(h) = sector.get(..0x1C).map(|t| hex(&sha256(t))) else { return Vec::new() };
+    let Some(h) = sector.get(..0x1C).map(digest) else { return Vec::new() };
     each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h)).map(|(b, _)| *b))
 }
 
@@ -331,13 +344,17 @@ fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
 }
 
 /// The bytes of an image's boot region that must be the player's own for
-/// it to be written back: the ranges `BOOTS` hashes (for the TS17 family,
-/// nothing yet).
+/// it to be written back: the ranges `BOOTS` hashes. (The TS17 family has
+/// no such list, and its boot chain is the same on each model: its model
+/// text and where its table puts the firmware.)
 pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
     let end = match kind {
         Kind::Yp3 => Some(0xD01C),
         Kind::Yp4 => window(kind, a).map(|w| w.0 as usize),
-        Kind::Ts17 => None,
+        Kind::Ts17 => {
+            let of = |i: &[u8]| (super::ts17::model_in_cells(i), super::ts17::firmware_in_cells(i));
+            return of(a) == of(b);
+        }
     };
     end.is_none_or(|e| a.get(..e).is_some() && a.get(..e) == b.get(..e))
 }
@@ -345,7 +362,7 @@ pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
 /// Stock firmware rockslop knows, by the SHA-256 of its firmware window
 /// (what a restore writes; it is the same on every unit of a board). It
 /// also tells the boards of a family apart. Add versions as they turn up.
-const KNOWN: &[(Board, &str, &str)] = &[
+pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43", "72c3484c208998740a8f7e5e69856947b81dce7a57ade8bc55a4b6f5ac9a9d44"),
     (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "179d8f0be1a4a44d1b5ee03bf4409055e8c156a03f9ab98d1bf6a5504693fd05"),
     (Board::Yp3, "FIRM 0x178418 build", "15732a19b54767621ff4276610bc26531c16a9a778142247240c49ce234e5310"),
@@ -425,8 +442,8 @@ pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
     if kind == Kind::Yp3 {
         win[(super::flag::SECTOR - a) as usize..(super::flag::END - a) as usize].fill(0xff);
     }
-    row(KNOWN, hex(&sha256(&win)))
-        .or_else(|| (kind == Kind::Yp3).then(|| row(KNOWN_ENTRIES, hex(&sha256(&entries_only(img, (a, b)))))).flatten())
+    row(KNOWN, digest(&win))
+        .or_else(|| (kind == Kind::Yp3).then(|| row(KNOWN_ENTRIES, digest(&entries_only(img, (a, b))))).flatten())
 }
 
 /// An image from outside the backups folder, checked.

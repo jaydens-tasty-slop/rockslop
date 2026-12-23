@@ -11,7 +11,6 @@
 //! by holding M while connecting again.
 
 use super::bot::{Bot, Data, Pipe};
-use super::usb::Link;
 use super::yp3::{PID_ROM, SERIAL_SL6806, VID};
 use crate::err;
 use std::time::Duration;
@@ -87,13 +86,7 @@ pub struct Rom {
 impl Rom {
     /// Opens 301a:2800, and only an SL6806's: nothing is sent to another chip.
     pub fn open() -> Result<Rom, String> {
-        let pipe = match Link::open_with(VID, PID_ROM, |s| s == Some(SERIAL_SL6806)) {
-            Ok(link) => Pipe::Usb(link),
-            #[cfg(windows)]
-            Err(_) if super::spt::reachable(VID, PID_ROM) => Pipe::Disk(super::spt::Disk::open(VID, PID_ROM)?),
-            Err(e) => return Err(e),
-        };
-        let mut bot = Bot::new(pipe, false, true);
+        let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| s == Some(SERIAL_SL6806))?, false, true);
         bot.drain();
         match bot.serial() {
             Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false }),
@@ -160,10 +153,10 @@ impl Rom {
         let old = self.read(addr, SECTOR)?;
         let Plan::Rewrite { program } = plan(&old, data) else { return Ok(false) };
         self.exec(Op::Erase4k, SECTOR, addr, Data::None, Duration::from_secs(3))?;
-        std::thread::sleep(Duration::from_millis(2));
+        super::pause(Duration::from_millis(2));
         if program {
             self.exec(Op::Program, SECTOR, addr, Data::Out(data), Duration::from_secs(3))?;
-            std::thread::sleep(Duration::from_millis(50));
+            super::pause(Duration::from_millis(50));
         }
         let (got, want) = (self.crc(addr, SECTOR)?, crc16(data));
         if got != want {

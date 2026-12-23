@@ -199,6 +199,10 @@ pub struct Offer {
 
 /// Cards in card readers: those mounted, and volumes not mounted (yet).
 pub fn readers() -> (Vec<Reader>, Vec<String>) {
+    // kept to one player's port, a card reader is somewhere else
+    if super::usb::only_port().is_some() {
+        return (Vec::new(), Vec::new());
+    }
     let rockbox = match imp::look(None) {
         Look::Ready(c) => Some(c.disk),
         _ => None,
@@ -335,16 +339,19 @@ mod imp {
     }
 
     /// The Rockbox disks in `block` (/sys/block) a `kind` player's may be.
-    fn rockbox_disks(block: &Path, kind: Option<Kind>) -> Vec<String> {
+    /// `port`: only on that USB port (`usb::PORT_VAR`); a disk whose port
+    /// sysfs doesn't show isn't.
+    fn rockbox_disks(block: &Path, kind: Option<Kind>, port: Option<&str>) -> Vec<String> {
         let Ok(rd) = std::fs::read_dir(block) else { return Vec::new() };
         let mut out = Vec::new();
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().to_string();
             let dev = e.path().join("device");
-            if read(dev.join("vendor")) != "Rockbox" || !read(dev.join("model")).starts_with("Internal Storage") {
+            if !is_rockbox(&dev) {
                 continue;
             }
-            if !family(usb_id(&dev), kind) {
+            let usb = usb_of(&dev);
+            if !family(usb.as_ref().map(|u| u.1), kind) || port.is_some_and(|p| usb.is_none_or(|u| u.0 != p)) {
                 continue;
             }
             out.push(name);
@@ -353,14 +360,20 @@ mod imp {
         out
     }
 
-    /// The USB device a disk's SCSI device (`/sys/block/X/device`) is on:
-    /// the first directory up its real path with USB ids.
-    fn usb_id(dev: &Path) -> Option<(u16, u16)> {
+    /// A disk's SCSI device (`/sys/block/X/device`) is Rockbox's USB disk.
+    fn is_rockbox(dev: &Path) -> bool {
+        read(dev.join("vendor")) == "Rockbox" && read(dev.join("model")).starts_with("Internal Storage")
+    }
+
+    /// The USB device a disk's SCSI device is on, its port and its ids: the
+    /// first directory up its real path with USB ids.
+    fn usb_of(dev: &Path) -> Option<(String, (u16, u16))> {
         let mut p = std::fs::canonicalize(dev).ok()?;
         while p.pop() {
             let (v, d) = (read(p.join("idVendor")), read(p.join("idProduct")));
             if !v.is_empty() {
-                return Some((u16::from_str_radix(&v, 16).ok()?, u16::from_str_radix(&d, 16).ok()?));
+                let port = p.file_name()?.to_string_lossy().into_owned();
+                return Some((port, (u16::from_str_radix(&v, 16).ok()?, u16::from_str_radix(&d, 16).ok()?)));
             }
         }
         None
@@ -382,11 +395,11 @@ mod imp {
     }
 
     pub fn look(kind: Option<Kind>) -> Look {
-        look_in(Path::new("/sys/block"), &mounts(), kind)
+        look_in(Path::new("/sys/block"), &mounts(), kind, crate::device::usb::only_port().as_deref())
     }
 
-    fn look_in(block: &Path, mounts: &[(String, PathBuf, String)], kind: Option<Kind>) -> Look {
-        let disks = rockbox_disks(block, kind);
+    fn look_in(block: &Path, mounts: &[(String, PathBuf, String)], kind: Option<Kind>, port: Option<&str>) -> Look {
+        let disks = rockbox_disks(block, kind, port);
         if disks.len() > 1 {
             return Look::Several(disks.len());
         }
@@ -425,7 +438,8 @@ mod imp {
         names.sort();
         for disk in names {
             let removable = read(format!("/sys/block/{disk}/removable")) == "1" || disk.starts_with("mmcblk");
-            if !removable || read(format!("/sys/block/{disk}/size")).parse::<u64>().unwrap_or(0) == 0 {
+            // a player's own disk is no card reader, whoever's it is
+            if !removable || is_rockbox(&Path::new("/sys/block").join(&disk).join("device")) || read(format!("/sys/block/{disk}/size")).parse::<u64>().unwrap_or(0) == 0 {
                 continue;
             }
             let mut parts: Vec<String> = std::fs::read_dir(format!("/sys/block/{disk}"))
@@ -528,23 +542,48 @@ mod imp {
             let m7 = (crate::device::ROCKBOX_VID, crate::device::sl6806::PID_ROCKBOX_M7);
             let ts17 = (crate::device::ROCKBOX_VID, crate::device::ts17::PID_ROCKBOX);
             plug(&sys, "sdb", Some(m7), 6);
-            assert_eq!(vol(look_in(&block, &[], Some(Kind::Ts17))), "absent");
-            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp3))), "absent");
-            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp4))), "/dev/sdb1");
-            assert_eq!(vol(look_in(&block, &[], None)), "/dev/sdb1");
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Ts17), None)), "absent");
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp3), None)), "absent");
+            assert_eq!(vol(look_in(&block, &[], Some(Kind::Yp4), None)), "/dev/sdb1");
+            assert_eq!(vol(look_in(&block, &[], None, None)), "/dev/sdb1");
             // then the TS17's own
             plug(&sys, "sdc", Some(ts17), 7);
             let mounts = [("/dev/sdc1".to_string(), PathBuf::from("/media/u/TS17"), "vfat".to_string())];
-            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "/dev/sdc1 at /media/u/TS17");
-            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp4))), "/dev/sdb1");
-            assert_eq!(vol(look_in(&block, &mounts, None)), "2 disks");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17), None)), "/dev/sdc1 at /media/u/TS17");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp4), None)), "/dev/sdb1");
+            assert_eq!(vol(look_in(&block, &mounts, None, None)), "2 disks");
             // another maker's Rockbox counts for none of them; a disk whose
             // USB ids sysfs doesn't show, for each
             plug(&sys, "sdd", Some((0x0781, 0x74d1)), 8);
-            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "/dev/sdc1 at /media/u/TS17");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17), None)), "/dev/sdc1 at /media/u/TS17");
             plug(&sys, "sde", None, 9);
-            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17))), "2 disks");
-            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp3))), "/dev/sde1");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Ts17), None)), "2 disks");
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp3), None)), "/dev/sde1");
+            std::fs::remove_dir_all(&sys).unwrap();
+        }
+
+        /// Kept to one port (`usb::PORT_VAR`): two players alike, and only
+        /// the disk on that port is ever the card; until it's there, there
+        /// is none.
+        #[test]
+        fn one_ports_disk() {
+            let sys = std::env::temp_dir().join(format!("rockslop-test-port-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&sys);
+            let block = sys.join("block");
+            let yp3 = Some((crate::device::ROCKBOX_VID, crate::device::yp3::PID_ROCKBOX));
+            let mounts = [("/dev/sdb1".to_string(), PathBuf::from("/media/u/OTHER"), "vfat".to_string())];
+            let at = |port| vol(look_in(&block, &mounts, Some(Kind::Yp3), Some(port)));
+            plug(&sys, "sdb", yp3, 6);
+            assert_eq!(at("5-7"), "absent", "the other player's disk alone, mounted");
+            assert_eq!(at("5-6"), "/dev/sdb1 at /media/u/OTHER");
+            plug(&sys, "sdc", yp3, 7);
+            assert_eq!(at("5-7"), "/dev/sdc1");
+            assert_eq!(at("5-6"), "/dev/sdb1 at /media/u/OTHER");
+            assert_eq!((at("5"), at(""), at("5-70")), ("absent".into(), "absent".into(), "absent".into()));
+            assert_eq!(vol(look_in(&block, &mounts, Some(Kind::Yp3), None)), "2 disks", "no port named: as ever");
+            // a disk whose port sysfs doesn't show is not the port's
+            plug(&sys, "sdd", None, 8);
+            assert_eq!(at("5-8"), "absent");
             std::fs::remove_dir_all(&sys).unwrap();
         }
     }

@@ -340,6 +340,12 @@ with a warning when the build is known as another model); `flash yp3 --yes`
 on a build that can't say writes no flag. `board-flag clear` erases only a
 flag rockslop wrote, never other data in that sector.
 
+On a test bench with several players alike, `ROCKSLOP_USB_PORT=5-3.1.1`
+(Linux; the port's name in `/sys/bus/usb/devices`) keeps rockslop to one
+port: a player or a Rockbox disk on any other is as if unplugged, card
+readers too. While the player's own disk isn't there it waits, and never
+takes another's.
+
 To try the question on a player rockslop knows, `ROCKSLOP_FAKE_BOARDS`
 fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`
 makes it one those models share, and an empty value one rockslop doesn't

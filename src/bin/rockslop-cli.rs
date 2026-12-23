@@ -306,6 +306,14 @@ fn main() -> ExitCode {
     if std::io::stdin().is_terminal() {
         rockslop::device::set_keys_ask(KEYS_ASK_SPOKEN);
     }
+    // a test bench keeps it to one USB port: said, and never guessed at
+    if let Some(p) = rockslop::device::usb::only_port().filter(|_| !o.demo) {
+        if !cfg!(target_os = "linux") || !rockslop::device::usb::is_port(&p) {
+            eprintln!("{}", err!(E812, "ROCKSLOP_USB_PORT={p}: it takes a port as Linux names it (5-3.1.1), on Linux only. Nothing was done"));
+            return ExitCode::FAILURE;
+        }
+        eprintln!("only USB port {p} (ROCKSLOP_USB_PORT)");
+    }
     // the log, for the commands that talk to a player or check a package
     if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "boot" | "board-flag" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));

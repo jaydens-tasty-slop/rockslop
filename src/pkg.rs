@@ -563,7 +563,7 @@ impl<R: Read> Read for Counting<R> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     #[test]
     fn paths() {
@@ -632,7 +632,7 @@ mod tests {
     /// A package's archive: MANIFEST, SHA256SUMS, then `bulk` bytes of
     /// card file (that doesn't compress).
     /// A package: the MANIFEST, SHA256SUMS listing `files`, then `files`.
-    fn package_of(manifest: &str, files: &[(&str, &[u8])]) -> Vec<u8> {
+    pub(crate) fn package_of(manifest: &str, files: &[(&str, &[u8])]) -> Vec<u8> {
         let mut t = tar::Builder::new(Vec::new());
         let mut add = |name: &str, data: &[u8]| {
             let mut h = tar::Header::new_gnu();

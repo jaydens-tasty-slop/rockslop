@@ -16,6 +16,26 @@ pub enum Pipe {
     /// Windows' own USB disk driver
     #[cfg(windows)]
     Disk(super::spt::Disk),
+    /// a simulated player (the tests)
+    #[cfg(test)]
+    Bench(super::bench::Wire),
+}
+
+impl Pipe {
+    /// The first (vid, pid) whose serial `want` takes; on Windows, one
+    /// libusb can't open goes through Windows' own disk driver, if it can.
+    pub fn open(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Pipe, String> {
+        #[cfg(test)]
+        if let Some(r) = super::bench::open(vid, pid, &want) {
+            return r.map(Pipe::Bench);
+        }
+        match Link::open_with(vid, pid, want) {
+            Ok(link) => Ok(Pipe::Usb(link)),
+            #[cfg(windows)]
+            Err(_) if super::spt::reachable(vid, pid) => Ok(Pipe::Disk(super::spt::Disk::open(vid, pid)?)),
+            Err(e) => Err(e),
+        }
+    }
 }
 
 pub struct Bot {
@@ -44,6 +64,8 @@ impl Bot {
             Pipe::Usb(link) => link.drain(),
             #[cfg(windows)]
             Pipe::Disk(_) => {}
+            #[cfg(test)]
+            Pipe::Bench(_) => {}
         }
     }
 
@@ -52,6 +74,8 @@ impl Bot {
             Pipe::Usb(link) => link.serial(),
             #[cfg(windows)]
             Pipe::Disk(d) => d.serial.clone(),
+            #[cfg(test)]
+            Pipe::Bench(w) => w.serial(),
         }
     }
 
@@ -75,6 +99,8 @@ impl Bot {
             Pipe::Usb(link) => bulk(link, &cbw, data, want_tag, timeout),
             #[cfg(windows)]
             Pipe::Disk(d) => d.exec(cdb, cdb_len, data, timeout),
+            #[cfg(test)]
+            Pipe::Bench(w) => w.exec(cdb, data).map(|out| (0, 0, out)),
         };
         self.tag = self.tag.wrapping_add(1).max(1);
         let (status, residue, out) = r?;

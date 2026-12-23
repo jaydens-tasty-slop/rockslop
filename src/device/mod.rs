@@ -2,6 +2,8 @@
 //! thread, and the events they report to the UI.
 
 pub mod backup;
+#[cfg(test)]
+mod bench;
 pub mod board;
 pub mod bot;
 pub mod flag;
@@ -770,7 +772,20 @@ pub fn set_no_brakes(on: bool) {
     NO_BRAKES.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
+/// Give a player time (a simulated one needs none).
+fn pause(d: Duration) {
+    #[cfg(test)]
+    if bench::on() {
+        return;
+    }
+    std::thread::sleep(d);
+}
+
 pub fn no_brakes() -> bool {
+    #[cfg(test)]
+    if let Some(b) = bench::brakes_off() {
+        return b;
+    }
     NO_BRAKES.load(std::sync::atomic::Ordering::Relaxed)
 }
 
@@ -802,7 +817,7 @@ mod tests {
         ];
         let mut seen = std::collections::HashMap::new();
         for (file, src) in srcs {
-            let code = src.split("#[cfg(test)]").next().unwrap();
+            let code = src.split("#[cfg(test)]\nmod tests").next().unwrap();
             for (i, pat) in code.match_indices(concat!("err", "!(")) {
                 let line = &code[code[..i].rfind('\n').map_or(0, |n| n + 1)..i];
                 if line.trim_start().starts_with("//") {

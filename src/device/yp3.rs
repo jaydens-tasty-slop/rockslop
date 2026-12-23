@@ -7,7 +7,6 @@
 //! the ROM's own flash commands hang in the watchdog-return ROM state.
 
 use super::bot::{Bot, Data, Pipe};
-use super::usb::Link;
 use crate::err;
 use std::time::Duration;
 
@@ -71,17 +70,17 @@ pub fn is_sl6806(serial: Option<&str>) -> bool {
     matches!(serial, Some(SERIAL_SL6806 | SERIAL_SL6806_STOCK))
 }
 
-const CMD_WRITERAM: u8 = 9;
-const CMD_RUNRAM: u8 = 10;
+pub(super) const CMD_WRITERAM: u8 = 9;
+pub(super) const CMD_RUNRAM: u8 = 10;
 const LOAD: u32 = 0x806000;
-const ENTRY: u32 = 0x806001;
-const ARGS: u32 = 0x806c00;
+pub(super) const ENTRY: u32 = 0x806001;
+pub(super) const ARGS: u32 = 0x806c00;
 const RESULT: u32 = 0x806c40;
-const STAGE: u32 = 0x807000;
-const SVC_MAGIC: u32 = 0x5653_3359;
-const REPLY_MAGIC: u32 = 0x5052_3359;
+pub(super) const STAGE: u32 = 0x807000;
+pub(super) const SVC_MAGIC: u32 = 0x5653_3359;
+pub(super) const REPLY_MAGIC: u32 = 0x5052_3359;
 // ROM reply buffer: descriptor 0x800de8 + 8; the tiny reader sits after it
-const TINY_AT: u32 = 0x800de8 + 8 + 64;
+pub(super) const TINY_AT: u32 = 0x800de8 + 8 + 64;
 
 const SVC: &[u8] = include_bytes!("../../payloads/yp3/svc.bin");
 
@@ -151,14 +150,7 @@ pub fn sector_failed(addr: u32, why: &str) -> String {
 
 impl Yp3 {
     pub fn open() -> Result<Yp3, String> {
-        let pipe = match Link::open_with(VID, PID_ROM, |s| !is_sl6806(s)) {
-            Ok(link) => Pipe::Usb(link),
-            // Windows, no WinUSB: through Windows' own disk driver
-            #[cfg(windows)]
-            Err(_) if super::spt::reachable(VID, PID_ROM) => Pipe::Disk(super::spt::Disk::open(VID, PID_ROM)?),
-            Err(e) => return Err(e),
-        };
-        let mut bot = Bot::new(pipe, false, true);
+        let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| !is_sl6806(s))?, false, true);
         bot.drain();
         let serial = bot.serial();
         if is_sl6806(serial.as_deref()) {
@@ -313,7 +305,7 @@ impl Yp3 {
         let mut raw = 0;
         for _ in 0..2 {
             self.pmu_write(0x47, r47 | 0x10)?;
-            std::thread::sleep(Duration::from_millis(50));
+            super::pause(Duration::from_millis(50));
             raw = self.pmu_read(0x2e)? & 127;
             self.pmu_write(0x47, r47 & !0x10)?;
             if raw != 0 {

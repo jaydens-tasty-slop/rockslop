@@ -66,6 +66,36 @@ pub fn held(lock: &str) -> String {
     err!(E205, "another tool holds the player ({lock})")
 }
 
+/// The one port rockslop may look at (`5-3.1.1`, Linux's name for it), for
+/// a test bench with several players alike on it: devices and disks on any
+/// other port are as if unplugged. Set to anything that is no port, it
+/// matches none.
+pub const PORT_VAR: &str = "ROCKSLOP_USB_PORT";
+
+pub fn only_port() -> Option<String> {
+    #[cfg(test)]
+    if let Some(p) = super::bench::only_port() {
+        return Some(p);
+    }
+    std::env::var_os(PORT_VAR).map(|p| p.to_string_lossy().into_owned())
+}
+
+/// Whether a device on `port` may be looked at (`PORT_VAR`).
+pub fn wanted(port: Option<&str>) -> bool {
+    only_port().is_none_or(|p| port == Some(p.as_str()))
+}
+
+/// Whether `p` names a port: a bus, a dash, and hub ports with dots.
+pub fn is_port(p: &str) -> bool {
+    let num = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
+    p.split_once('-').is_some_and(|(bus, ports)| num(bus) && ports.split('.').all(num))
+}
+
+/// The devices on the bus, those on a port rockslop may look at.
+fn devices() -> rusb::Result<Vec<rusb::Device<Context>>> {
+    Ok(ctx().devices()?.iter().filter(|d| wanted(port_name(d).as_deref())).collect())
+}
+
 /// A device's port, as Linux names it in sysfs: "5-3.1.4".
 fn port_name(d: &rusb::Device<Context>) -> Option<String> {
     let ports = d.port_numbers().ok().filter(|p| !p.is_empty())?;
@@ -132,9 +162,13 @@ fn serial_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> Option
 
 /// Every attached device of ours.
 pub fn list() -> Vec<Attached> {
-    let mut out: Vec<Attached> = match ctx().devices() {
+    #[cfg(test)]
+    if let Some(l) = super::bench::list() {
+        return l;
+    }
+    let mut out: Vec<Attached> = match devices() {
         Ok(devs) => devs
-            .iter()
+            .into_iter()
             .filter_map(|d| {
                 let desc = d.device_descriptor().ok()?;
                 let (vid, pid) = (desc.vendor_id(), desc.product_id());
@@ -225,8 +259,8 @@ fn names_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> (Option
 
 /// Every device on the bus but hubs.
 pub fn all() -> Vec<Plugged> {
-    let Ok(devs) = ctx().devices() else { return Vec::new() };
-    devs.iter()
+    let Ok(devs) = devices() else { return Vec::new() };
+    devs.into_iter()
         .filter_map(|d| {
             let desc = d.device_descriptor().ok()?;
             if desc.class_code() == 0x09 {
@@ -347,6 +381,12 @@ mod tests {
     }
 
     #[test]
+    fn port_names() {
+        assert!(["5-3.1.1", "1-2", "10-14.4"].iter().all(|p| super::is_port(p)));
+        assert!(["", "5", "5-", "-3", "5-3.", "5-3.1.1 ", "usb5", "5-3:1.0"].iter().all(|p| !super::is_port(p)));
+    }
+
+    #[test]
     fn driver_packages() {
         let zadig = "[Strings]\r\nDeviceName = \"TS17 Download Mode\"\r\nDeviceID = \"VID_10D6&PID_10D6\"\r\n[USB_Install]\r\nInclude = winusb.inf\r\n";
         let utf16: Vec<u8> = [0xff, 0xfe].into_iter().chain(zadig.encode_utf16().flat_map(u16::to_le_bytes)).collect();
@@ -424,14 +464,9 @@ fn usb_err(what: &str, e: rusb::Error) -> String {
 }
 
 impl Link {
-    /// Open (vid, pid), detach any kernel driver and claim the first
-    /// interface that has a bulk IN/OUT pair (or the given endpoints).
-    pub fn open(vid: u16, pid: u16) -> Result<Link, String> {
-        Link::open_with(vid, pid, |_| true)
-    }
-
-    /// The same, for the first (vid, pid) whose serial `want` takes, on a
-    /// port no other tool holds (`port_lock`).
+    /// Open the first (vid, pid) whose serial `want` takes, on a port no
+    /// other tool holds (`port_lock`), detach any kernel driver and claim
+    /// the first interface that has a bulk IN/OUT pair.
     pub fn open_with(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Link, String> {
         let (dev, port) = pick(vid, pid, want)?;
         let cfg = dev.active_config_descriptor().or_else(|_| dev.config_descriptor(0)).map_err(|e| usb_err("descriptor", e))?;
@@ -519,9 +554,9 @@ impl Link {
 /// The first (vid, pid) whose serial `want` takes, on a port no other tool
 /// holds, with that port's courtesy lock.
 fn pick(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<(rusb::Device<Context>, Option<std::sync::Arc<port_lock::Held>>), String> {
-    let devs = ctx().devices().map_err(|e| usb_err("usb", e))?;
+    let devs = devices().map_err(|e| usb_err("usb", e))?;
     let mut held = None;
-    for d in devs.iter().filter(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref()))) {
+    for d in devs.into_iter().filter(|d| d.device_descriptor().is_ok_and(|x| x.vendor_id() == vid && x.product_id() == pid && want(serial_of(d, &x).as_deref()))) {
         match port_name(&d).map_or(Ok(None), |p| port_lock::take(&p)) {
             Ok(lock) => return Ok((d, lock)),
             Err(e) => held = Some(e),

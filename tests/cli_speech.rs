@@ -109,3 +109,13 @@ fn mistakes_are_short() {
     assert!(!ok && out.starts_with("E101"), "{out}");
     std::fs::remove_dir_all(&d).unwrap();
 }
+
+/// A bench's port that is no port stops the run before it looks at USB.
+#[test]
+fn a_port_that_is_none() {
+    for p in ["", "usb5", "5-3.1.1 "] {
+        let o = Command::new(env!("CARGO_BIN_EXE_rockslop-cli")).arg("status").env("ROCKSLOP_USB_PORT", p).stdin(Stdio::null()).output().unwrap();
+        assert!(!o.status.success() && o.stdout.is_empty());
+        assert!(String::from_utf8(o.stderr).unwrap().starts_with("E812: "), "{p:?}");
+    }
+}
