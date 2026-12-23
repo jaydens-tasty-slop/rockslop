@@ -907,6 +907,9 @@ impl Real {
                 // a build known for this model alone is recorded as known,
                 // as an install would
                 let named = backup::boards_of_table(kind, &table);
+                if let Some(e) = flag::foreign(&named, b) {
+                    ev.past(e)?;
+                }
                 let known = board::faked(kind).unwrap_or_else(|| named.clone());
                 if let Some(w) = flag::against(&known, b, how) {
                     ev.warn(w);
@@ -921,6 +924,9 @@ impl Real {
             (None, flag::Reading::Other) => ev.ok("no model flag on it: its sector holds other data, left as it is"),
             (_, there) => {
                 if there == flag::Reading::Other {
+                    // no backup of the whole flash is taken here
+                    let kept = backup::save_sector(kind, flag::SECTOR, &sector)?;
+                    ev.ok(format!("backup -> {}", kept.display()));
                     ev.warn("the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)");
                 }
                 // only the flag's sector is read and written: the rest of

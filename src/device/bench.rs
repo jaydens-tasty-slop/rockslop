@@ -747,6 +747,62 @@ mod tests {
         }
     }
 
+    /// WRONG MODEL? PICK ANOTHER writes no flag of a model that runs
+    /// another Rockbox: not the YP3's on a YP3-T28M, nor the other way
+    /// round. A player whose flash names none takes any, as before.
+    #[test]
+    fn no_flag_of_another_build() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("foreign-flag"));
+        let set = |s: &str, b: Board, off: bool| {
+            let s = all.iter().find(|x| x.name.starts_with(s)).unwrap();
+            let (r, p) = job(s, Cmd::Flag(FlagAction::Set(b, flag::How::Gui)), off, &dir, &stands);
+            let written = match flag::read(flag::sector_of(&p.flash)) {
+                flag::Reading::Flag(f) => Some(f.board),
+                _ => None,
+            };
+            assert_eq!(written.is_some(), !p.writes.is_empty());
+            (r, written)
+        };
+        for (s, b) in [("YP3-T28M", Board::Yp3), ("YP3-T28M", Board::Yp3A), ("YP3-S", Board::Yp3T28m), ("YP3 ", Board::Yp3T28m)] {
+            let (r, written) = set(s, b, false);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E162")), "{s}, {b:?}: {r:?}");
+            assert_eq!(written, None, "{s}, {b:?}");
+            assert_eq!(set(s, b, true), (Ok(()), Some(b)), "{s}, {b:?}, no brakes");
+        }
+        for (s, b) in [("YP3-T28M", Board::Yp3T28m), ("YP3-S", Board::Yp3A), ("YP3 ", Board::Yp3S), ("unknown build", Board::Yp3), ("unknown build", Board::Yp3T28m)] {
+            assert_eq!(set(s, b, false), (Ok(()), Some(b)), "{s}, {b:?}");
+        }
+    }
+
+    /// Other data where the flag goes (rockslop issue 9) is in the backup
+    /// folder before a flag alone is written over it; if it can't be kept,
+    /// nothing is written.
+    #[test]
+    fn the_flag_sectors_other_data_is_kept() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("flag-sector"));
+        let set = |s: &Shape, data: &Path| job(s, Cmd::Flag(FlagAction::Set(Board::Yp3S, flag::How::Gui)), false, data, &stands);
+        let kept = |data: &Path| -> Vec<Vec<u8>> {
+            let of = |e: std::fs::DirEntry| e.path().extension().is_some_and(|x| x == "bin").then(|| std::fs::read(e.path()).unwrap());
+            std::fs::read_dir(data.join("backups")).map(|d| d.filter_map(|e| of(e.unwrap())).collect()).unwrap_or_default()
+        };
+        let mut s = all.iter().find(|s| s.name.starts_with("YP3-S")).unwrap().clone();
+        // an empty sector: nothing to keep
+        let (r, p) = set(&s, &dir.join("empty"));
+        assert_eq!((r, p.writes.is_empty(), kept(&dir.join("empty")).len()), (Ok(()), false, 0));
+        let other = noise(900, 0x1000);
+        lay(&mut s.flash, flag::SECTOR as usize, &other);
+        let (r, p) = set(&s, &dir.join("other"));
+        assert_eq!((r, p.writes.is_empty()), (Ok(()), false));
+        assert_eq!(kept(&dir.join("other")), [other]);
+        // no folder to keep it in
+        std::fs::write(dir.join("a file"), b"").unwrap();
+        let (r, p) = set(&s, &dir.join("a file"));
+        assert!(r.as_ref().is_err_and(|e| e.starts_with("E410")), "{r:?}");
+        assert!(p.writes.is_empty());
+    }
+
     /// An update keeps the player's language, built anew for the release's
     /// own string ids (a slot of another build's shows English), and the
     /// probe tells the GUI which it is.

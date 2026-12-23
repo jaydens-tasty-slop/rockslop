@@ -14,6 +14,7 @@
 use super::board::Board;
 use super::yp3::{crc32, SECTOR as SIZE, TABLE, WRITABLE};
 use super::Kind;
+use crate::err;
 
 /// Where the flag's sector is: the last of the writable window, below the
 /// settings sector.
@@ -165,6 +166,17 @@ pub fn against(known: &[Board], b: Board, how: How) -> Option<String> {
         "its firmware is the {names}'s, but the model flag says the {}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {again}",
         b.name()
     ))
+}
+
+/// A flag for a model that runs another Rockbox than this player does (a
+/// YP3's on a YP3-T28M): never right, however it was chosen. `named`: the
+/// models the player's own flash names (none: not told, nothing to say).
+pub fn foreign(named: &[Board], b: Board) -> Option<String> {
+    if named.is_empty() || named.iter().any(|n| n.target() == b.target()) {
+        return None;
+    }
+    let names = named.iter().map(|k| k.name()).collect::<Vec<_>>().join(" / ");
+    Some(err!(E162, "this player is the {names}: a model flag for the {} is not for it. Nothing was written", b.name()))
 }
 
 /// Where an install's model starts, before anyone is asked: a model named

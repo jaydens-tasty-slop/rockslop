@@ -161,6 +161,9 @@ impl Sim {
         // what its partition table names, as the real one reads it
         let known = self.boards(Kind::Yp3).unwrap_or(vec![board::Board::Yp3]);
         if let FlagAction::Set(b, how) = action {
+            if let Some(e) = flag::foreign(&self.named(Kind::Yp3).unwrap_or_default(), b) {
+                ev.past(e)?;
+            }
             if let Some(w) = flag::against(&known, b, how) {
                 ev.warn(w);
             }

@@ -534,9 +534,20 @@ fn read_sum(path: &Path) -> Option<[u8; 32]> {
 }
 
 pub fn save(kind: Kind, fingerprint: u32, stock: bool, image: &[u8]) -> Result<Backup, String> {
+    let path = store(format!("{}-{fingerprint:08x}-{}-{}.bin", kind.id(), stamp_now(), if stock { "stock" } else { "other" }), image)?;
+    Ok(Backup { path, kind, fingerprint, stamp: stamp_now(), stock })
+}
+
+/// Keep one sector of a player's flash, where no whole backup is taken.
+/// (Its name is not a backup's: `list` passes it over.)
+pub fn save_sector(kind: Kind, at: u32, data: &[u8]) -> Result<PathBuf, String> {
+    store(format!("sector-0x{at:x}-{}-{}.bin", kind.id(), stamp_now()), data)
+}
+
+/// A file in the backup folder, read back, with its checksum beside it.
+fn store(name: String, image: &[u8]) -> Result<PathBuf, String> {
     let d = dir();
     std::fs::create_dir_all(&d).map_err(|e| err!(E410, "backup folder {}: {e}", d.display()))?;
-    let name = format!("{}-{fingerprint:08x}-{}-{}.bin", kind.id(), stamp_now(), if stock { "stock" } else { "other" });
     let path = d.join(&name);
     let tmp = d.join(format!(".{name}.part"));
     std::fs::write(&tmp, image).map_err(|e| err!(E411, "write backup: {e}"))?;
@@ -546,7 +557,7 @@ pub fn save(kind: Kind, fingerprint: u32, stock: bool, image: &[u8]) -> Result<B
     }
     std::fs::rename(&tmp, &path).map_err(|e| err!(E413, "backup: {e}"))?;
     std::fs::write(sidecar(&path), format!("{}  {name}\n", hex(&sha256(image)))).map_err(|e| err!(E414, "backup checksum: {e}"))?;
-    Ok(Backup { path, kind, fingerprint, stamp: stamp_now(), stock })
+    Ok(path)
 }
 
 /// Load a backup (or any image the user picked) and check it against its

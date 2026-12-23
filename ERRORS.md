@@ -47,6 +47,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E159 | A model rockslop knows, with no Rockbox build yet (the YP3-V): no package is for it. Refused after the backup; nothing was written. | Nothing to do yet: its port is followed in the Rockbox issue the message names (the YP3-V: rockbox#16). |
 | E160 | YP3 family: the package would write over the sector that holds the model flag (0x1FB000). Refused after the backup; nothing was written. | Do not use this package: report it (REPORT A BUG). |
 | E161 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's partition table has no FIRM entry, so there is no firmware length to tie the flag to. Nothing was written. | Report it (REPORT A BUG). |
+| E162 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's flash names a model that runs another Rockbox than the one picked (a YP3-T28M, and a YP3's flag). Nothing was written. | Pick the player's own model. No brakes: a warning. |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
 | E205 | Another tool has the player open. | Close the other tool. |

@@ -987,6 +987,8 @@ nobody answered the question about the model: no flag is written
 its firmware is the {0}'s, but the model flag says the {1}, as chosen: Rockbox runs it as that. If the screen or keys look wrong: {2}
 the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)
 this player's partition table has no FIRM entry: no model flag was written
+# {0}, {1} = models' names (YP3-T28M, YP3)
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
 # the key test that tells the model; {0} = a model's name
 the key test: it looks like the {0}
 the key test couldn't tell
