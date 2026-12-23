@@ -4999,13 +4999,16 @@ impl App {
         let hr = Rect::new(x0, hy, w, hh);
         let ha = window(st, 0.4, 0.5);
         let syncing = matches!(job.phase, Some(Phase::Sync | Phase::Eject));
+        // not while it asks for a card or a restart, which unplugs it, nor
+        // once the job has ended
+        let busy = syncing && !job.waiting() && job.ended.is_none();
         ui::panel(hr, pal::MAGENTA, ha);
         ui::header(
             &self.g,
             vec2(hr.x + 22.0, hr.y + 26.0),
             hr.w - 44.0,
-            &if syncing { format!("SD:// {}", tr("DON'T UNPLUG IT YET")) } else { tr("BUS TAP").to_string() },
-            pal::MAGENTA,
+            if busy { tr("DON'T UNPLUG IT YET") } else if syncing { "SD://" } else { tr("BUS TAP") },
+            if busy { pal::AMBER } else { pal::MAGENTA },
             ha,
             t,
         );
