@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = çaların dil ayarı silinemedi ({0}): dili Ayarlar > Dil içinden seç
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = bu çaların flash belleği farklı düzenlenmiş (bölüm tablosu 0x{0} adresinde): bu işlem önyükleyicinin bir kısmının üzerine yazar ve çalar bir daha açılmaz. Hiçbir şey yazılmadı
+ACCESSIBLE BUILD
+= ERİŞİLEBİLİR SÜRÜM
+speaks its menus (in English), black and white screen
+= menülerini sesli okur (İngilizce), siyah beyaz ekran
+this accessible build has no voice file, so the player would be silent
+= bu erişilebilir sürümde ses dosyası yok, oynatıcı sessiz kalırdı
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows'ta TS17'nin indirme modu için henüz sürücü yok, bu yüzden oynatıcıya dokunulmadı. Zadig ile 10D6 10D6 USB kimliği için WinUSB'yi kurun (adımlar README'nin Windows bölümünde), sonra oynatıcıyı yeniden bağlayın

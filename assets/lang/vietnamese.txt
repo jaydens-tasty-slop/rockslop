@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = không xóa được cài đặt ngôn ngữ của máy ({0}): hãy chọn ngôn ngữ trong Cài đặt > Ngôn ngữ
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = bộ nhớ flash của máy này được bố trí khác (bảng phân vùng ở 0x{0}): việc này sẽ ghi đè một phần trình khởi động và máy sẽ không khởi động lại được. Chưa ghi gì cả
+ACCESSIBLE BUILD
+= BẢN DỰNG TRỢ NĂNG
+speaks its menus (in English), black and white screen
+= đọc to các menu (bằng tiếng Anh), màn hình đen trắng
+this accessible build has no voice file, so the player would be silent
+= bản dựng trợ năng này không có tệp giọng nói nên máy nghe nhạc sẽ im lặng
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows chưa có trình điều khiển cho chế độ tải xuống của TS17 nên máy nghe nhạc được giữ nguyên. Hãy cài WinUSB cho USB ID 10D6 10D6 bằng Zadig (các bước ở phần Windows của README), rồi kết nối lại máy nghe nhạc

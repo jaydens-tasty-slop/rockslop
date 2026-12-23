@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = η ρύθμιση γλώσσας της συσκευής δεν καθαρίστηκε ({0}): διάλεξε γλώσσα από Ρυθμίσεις > Γλώσσα
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα
+ACCESSIBLE BUILD
+= ΠΡΟΣΒΑΣΙΜΗ ΕΚΔΟΣΗ
+speaks its menus (in English), black and white screen
+= διαβάζει τα μενού της (στα αγγλικά), ασπρόμαυρη οθόνη
+this accessible build has no voice file, so the player would be silent
+= αυτή η προσβάσιμη έκδοση δεν έχει αρχείο φωνής, οπότε η συσκευή θα έμενε σιωπηλή
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Τα Windows δεν έχουν ακόμη πρόγραμμα οδήγησης για τη λειτουργία λήψης του TS17, γι' αυτό η συσκευή δεν πειράχτηκε. Εγκαταστήστε το WinUSB για το USB ID 10D6 10D6 με το Zadig (τα βήματα είναι στην ενότητα Windows του README) και συνδέστε ξανά τη συσκευή

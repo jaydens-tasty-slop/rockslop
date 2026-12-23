@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = 无法清除播放器的语言设置 ({0})：请在 设置 > 语言 中选择语言
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = 此播放器的闪存布局不同（分区表位于 0x{0}）：这会改写部分引导程序，播放器将无法再启动。未写入任何数据
+ACCESSIBLE BUILD
+= 语音版本
+speaks its menus (in English), black and white screen
+= 用英语语音读出菜单，黑白屏幕
+this accessible build has no voice file, so the player would be silent
+= 此语音版本没有语音文件，播放器将不会发声
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows 还没有 TS17 下载模式的驱动，因此未改动播放器。请用 Zadig 为 USB ID 10D6 10D6 安装 WinUSB（步骤见 README 的 Windows 部分），然后重新连接播放器

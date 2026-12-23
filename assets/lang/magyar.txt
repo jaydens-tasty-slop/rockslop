@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = nem sikerült törölni a lejátszó nyelvi beállítását ({0}): válaszd ki a nyelvet a Beállítások > Nyelv menüben
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = a lejátszó flash memóriája másképp van felosztva (a partíciós tábla helye 0x{0}): ez felülírná a rendszerbetöltő egy részét, és a lejátszó nem indulna el többé. Semmi sem íródott
+ACCESSIBLE BUILD
+= AKADÁLYMENTES BUILD
+speaks its menus (in English), black and white screen
+= felolvassa a menüit (angolul), fekete-fehér képernyő
+this accessible build has no voice file, so the player would be silent
+= ebben az akadálymentes buildben nincs hangfájl, a lejátszó néma maradna
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= A Windowsban még nincs illesztő a TS17 letöltési módjához, ezért a lejátszó érintetlen maradt. Telepítsd a WinUSB-t a 10D6 10D6 USB-azonosítóhoz a Zadiggal (a lépések a README Windows részében vannak), majd csatlakoztasd újra a lejátszót

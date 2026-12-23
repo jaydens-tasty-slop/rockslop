@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = не удалось сбросить настройку языка плеера ({0}): выберите язык в Настройки > Язык
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = флеш-память этого плеера размечена иначе (таблица разделов по адресу 0x{0}): это затёрло бы часть загрузчика, и плеер больше не запустился бы. Ничего не записано
+ACCESSIBLE BUILD
+= ДОСТУПНАЯ СБОРКА
+speaks its menus (in English), black and white screen
+= читает меню вслух (на английском), чёрно-белый экран
+this accessible build has no voice file, so the player would be silent
+= в этой доступной сборке нет голосового файла, и плеер молчал бы
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= В Windows пока нет драйвера для режима загрузки TS17, поэтому плеер не тронут. Установите WinUSB для USB ID 10D6 10D6 с помощью Zadig (шаги описаны в разделе README о Windows) и подключите плеер заново

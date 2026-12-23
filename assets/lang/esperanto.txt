@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = ne eblis forigi la lingvan agordon de la ludilo ({0}): elektu la lingvon en Agordoj > Lingvo
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = la fulmmemoro de ĉi tiu ludilo estas alie aranĝita (la subdiska tabelo estas ĉe 0x{0}): tio anstataŭigus parton de la startŝargilo, kaj ĝi ne plu startus. Nenio estis skribita
+ACCESSIBLE BUILD
+= ALIREBLA KONSTRUO
+speaks its menus (in English), black and white screen
+= voĉlegas siajn menuojn (angle), nigra-blanka ekrano
+this accessible build has no voice file, so the player would be silent
+= ĉi tiu alirebla konstruo ne havas voĉdosieron, do la ludilo restus muta
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Vindozo ankoraŭ ne havas pilotilon por la elŝuta reĝimo de TS17, do la ludilo restis netuŝita. Instalu WinUSB por la USB-identigilo 10D6 10D6 per Zadig (la paŝoj estas en la Windows-sekcio de README), kaj rekonektu la ludilon

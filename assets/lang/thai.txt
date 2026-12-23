@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = ล้างการตั้งค่าภาษาของเครื่องไม่ได้ ({0}): เลือกภาษาที่ ตั้งค่า > ภาษา
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = แฟลชของเครื่องนี้จัดวางต่างออกไป (ตารางพาร์ทิชันอยู่ที่ 0x{0}): การทำเช่นนี้จะเขียนทับบางส่วนของบูตโหลดเดอร์ และเครื่องจะเปิดไม่ติดอีก ยังไม่ได้เขียนอะไร
+ACCESSIBLE BUILD
+= รุ่นสำหรับผู้พิการทางสายตา
+speaks its menus (in English), black and white screen
+= อ่านเมนูออกเสียง (ภาษาอังกฤษ) หน้าจอขาวดำ
+this accessible build has no voice file, so the player would be silent
+= รุ่นสำหรับผู้พิการทางสายตานี้ไม่มีไฟล์เสียงพูด เครื่องเล่นจะเงียบ
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows ยังไม่มีไดรเวอร์สำหรับโหมดดาวน์โหลดของ TS17 จึงไม่ได้แตะต้องเครื่องเล่น ติดตั้ง WinUSB สำหรับ USB ID 10D6 10D6 ด้วย Zadig (ขั้นตอนอยู่ในส่วน Windows ของ README) แล้วต่อเครื่องเล่นใหม่

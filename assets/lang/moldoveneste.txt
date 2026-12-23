@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = nu s-a putut șterge setarea de limbă a playerului ({0}): alege limba din Setări > Limbă
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = memoria flash a acestui player este organizată altfel (tabela de partiții este la 0x{0}): s-ar suprascrie o parte din bootloader și playerul nu ar mai porni. Nu s-a scris nimic
+ACCESSIBLE BUILD
+= BUILD ACCESIBIL
+speaks its menus (in English), black and white screen
+= își citește meniurile cu voce tare (în engleză), ecran alb-negru
+this accessible build has no voice file, so the player would be silent
+= acest build accesibil nu are fișier de voce, așa că playerul ar rămâne mut
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows nu are încă driver pentru modul de descărcare al TS17, așa că playerul nu a fost atins. Instalează WinUSB pentru ID-ul USB 10D6 10D6 cu Zadig (pașii sunt în secțiunea Windows din README), apoi reconectează playerul

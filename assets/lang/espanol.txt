@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = no se pudo borrar el ajuste de idioma del reproductor ({0}): elige el idioma en Configuración > Idioma
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = la flash de este reproductor está organizada de otra forma (la tabla de particiones está en 0x{0}): esto sobrescribiría parte del cargador de arranque y no volvería a arrancar. No se escribió nada
+ACCESSIBLE BUILD
+= COMPILACIÓN ACCESIBLE
+speaks its menus (in English), black and white screen
+= lee sus menús en voz alta (en inglés), pantalla en blanco y negro
+this accessible build has no voice file, so the player would be silent
+= esta compilación accesible no tiene archivo de voz: el reproductor quedaría mudo
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows aún no tiene controlador para el modo de descarga del TS17, así que no se tocó el reproductor. Instala WinUSB para el ID USB 10D6 10D6 con Zadig (los pasos están en la sección de Windows del README) y vuelve a conectar el reproductor

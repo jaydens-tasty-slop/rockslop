@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = kunde inte rensa spelarens språkval ({0}): välj språk i Inställningar > Språk
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = den här spelarens flash är indelad på ett annat sätt (partitionstabellen ligger på 0x{0}): detta skulle skriva över en del av starthanteraren, och spelaren skulle inte starta igen. Inget skrevs
+ACCESSIBLE BUILD
+= TILLGÄNGLIG BUILD
+speaks its menus (in English), black and white screen
+= läser upp sina menyer (på engelska), svartvit skärm
+this accessible build has no voice file, so the player would be silent
+= den här tillgängliga builden saknar röstfil, så spelaren skulle vara tyst
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows har ännu ingen drivrutin för TS17:s nedladdningsläge, så spelaren lämnades orörd. Installera WinUSB för USB-ID 10D6 10D6 med Zadig (stegen finns i README:s Windows-avsnitt) och anslut spelaren igen

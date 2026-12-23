@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = jezična postavka uređaja nije se mogla obrisati ({0}): odaberi jezik pod Postavke > Jezik
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = flash ovog uređaja drukčije je raspoređen (particijska tablica je na 0x{0}): ovo bi prebrisalo dio pokretačkog programa i uređaj se više ne bi pokrenuo. Ništa nije zapisano
+ACCESSIBLE BUILD
+= PRISTUPAČNI BUILD
+speaks its menus (in English), black and white screen
+= čita svoje izbornike naglas (na engleskom), crno-bijeli zaslon
+this accessible build has no voice file, so the player would be silent
+= ovaj pristupačni build nema glasovnu datoteku pa bi svirač šutio
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows još nema upravljački program za način preuzimanja TS17, pa svirač nije diran. Instalirajte WinUSB za USB ID 10D6 10D6 pomoću Zadiga (koraci su u odjeljku o Windowsima u README-u), zatim ponovno spojite svirač

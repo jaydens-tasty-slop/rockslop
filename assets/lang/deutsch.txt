@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = Spracheinstellung des Players konnte nicht gelöscht werden ({0}): die Sprache unter Einstellungen > Sprache wählen
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = der Flash dieses Players ist anders aufgeteilt (die Partitionstabelle liegt bei 0x{0}): das würde einen Teil des Bootloaders überschreiben, und er würde nicht mehr starten. Nichts wurde geschrieben
+ACCESSIBLE BUILD
+= BARRIEREFREIER BUILD
+speaks its menus (in English), black and white screen
+= liest seine Menüs vor (auf Englisch), schwarz-weißer Bildschirm
+this accessible build has no voice file, so the player would be silent
+= diesem barrierefreien Build fehlt die Sprachdatei, der Player bliebe stumm
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Windows hat noch keinen Treiber für den Download-Modus des TS17, daher blieb der Player unberührt. Installiere mit Zadig WinUSB für die USB-ID 10D6 10D6 (die Schritte stehen im Windows-Abschnitt der README) und schließe den Player dann neu an

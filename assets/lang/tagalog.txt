@@ -1353,3 +1353,11 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = hindi mabura ang setting ng wika ng player ({0}): piliin ang wika sa Ilagay > Salita
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = iba ang ayos ng flash ng player na ito (nasa 0x{0} ang partition table): mapapatungan nito ang bahagi ng boot loader, at hindi na ito aandar muli. Walang naisulat
+ACCESSIBLE BUILD
+= ACCESSIBLE NA BUILD
+speaks its menus (in English), black and white screen
+= binabasa nang malakas ang mga menu (sa Ingles), itim at puting screen
+this accessible build has no voice file, so the player would be silent
+= walang voice file ang accessible na build na ito, kaya magiging tahimik ang player
+Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
+= Wala pang driver ang Windows para sa download mode ng TS17, kaya hindi ginalaw ang player. I-install ang WinUSB para sa USB ID 10D6 10D6 gamit ang Zadig (nasa seksyong Windows ng README ang mga hakbang), tapos ikonekta muli ang player
