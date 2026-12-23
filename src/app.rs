@@ -613,6 +613,8 @@ pub struct App {
     flavours: HashMap<&'static str, Flavour>,
     /// the player language picked here (`player_lang`), while rockslop runs
     lang_pick: Option<String>,
+    /// the one the player has now (the probe's `Event::Lang`)
+    lang_had: Option<String>,
     /// the user read the warning for a player rockslop doesn't know, and
     /// flashes it anyway
     any_board: bool,
@@ -807,6 +809,7 @@ impl App {
             link_board,
             flavours,
             lang_pick: None,
+            lang_had: None,
             any_board: false,
             to_stock: false,
             repick_open: false,
@@ -1237,6 +1240,7 @@ impl App {
                     }
                     self.board = Some(id);
                 }
+                Event::Lang(l) => self.lang_had = l,
                 Event::Keys(k) => {
                     // each step's start (a key asked for: a new one): a
                     // kick; the key test's start, a sound and a flash
@@ -2203,11 +2207,12 @@ impl App {
     }
 
     /// The player's language, for a package whose Rockbox has a language
-    /// slot: the one picked here, else rockslop's own if the package has
-    /// it, else English. None: the package has no slot.
+    /// slot: the one picked here, else the one it has (an update keeps
+    /// it), else rockslop's own, if the package has it, else English.
+    /// None: the package has no slot.
     fn player_lang(&self) -> Option<String> {
         let ui = (!i18n::pseudo()).then(|| i18n::current().id);
-        player_lang(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), ui)
+        player_lang(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), self.lang_had.as_deref(), ui)
     }
 
     /// The build picked for this target, of a touch player's two.
@@ -2645,7 +2650,9 @@ impl App {
         let model = self.model();
         let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
         let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
-        let lang = self.player_lang();
+        // the player's own language stays by itself, and its card's `lang:`
+        // setting with it: only another one is asked for
+        let lang = self.player_lang().filter(|l| self.lang_pick.is_some() || self.lang_had.as_ref() != Some(l));
         self.hub.send(Cmd::Flash { kind: self.kind(), package: path, any_board, model, pick, ask, lang });
         self.go(Screen::Execute);
     }
@@ -5902,11 +5909,12 @@ impl App {
 // ---------------------------------------------------------------- bits
 
 /// A package file opened and every member checked, with progress on `tx`.
-/// The player's language, of a package's `langs`: `picked` here, else
-/// rockslop's own (`ui`), else English; None for a package without them.
-fn player_lang(langs: &[String], picked: Option<&str>, ui: Option<&str>) -> Option<String> {
+/// The player's language, of a package's `langs`: `picked` here, else the
+/// one it `had`, else rockslop's own (`ui`), else English; None for a
+/// package without them.
+fn player_lang(langs: &[String], picked: Option<&str>, had: Option<&str>, ui: Option<&str>) -> Option<String> {
     let has = |l: &&str| langs.iter().any(|x| x == l);
-    let l = picked.filter(has).or(ui.filter(has)).unwrap_or(langslot::ENGLISH);
+    let l = picked.filter(has).or(had.filter(has)).or(ui.filter(has)).unwrap_or(langslot::ENGLISH);
     (!langs.is_empty()).then(|| l.to_string())
 }
 
@@ -6282,15 +6290,18 @@ fn dashed(pts: &[Vec2], c: Color, time: f32) {
 mod tests {
     use super::player_lang;
 
-    /// The player's language: the pick, else rockslop's own, else English;
+    /// The player's language: the pick, else its own, else rockslop's, else English;
     /// none for a package without a language slot.
     #[test]
     fn player_language_default() {
         let langs: Vec<String> = ["deutsch", "english", "francais"].map(String::from).into();
-        assert_eq!(player_lang(&langs, None, Some("deutsch")).as_deref(), Some("deutsch"));
-        assert_eq!(player_lang(&langs, Some("francais"), Some("deutsch")).as_deref(), Some("francais"));
-        assert_eq!(player_lang(&langs, None, Some("svenska")).as_deref(), Some("english"));
-        assert_eq!(player_lang(&langs, Some("svenska"), None).as_deref(), Some("english"));
-        assert_eq!(player_lang(&[], Some("deutsch"), Some("deutsch")), None);
+        assert_eq!(player_lang(&langs, None, None, Some("deutsch")).as_deref(), Some("deutsch"));
+        assert_eq!(player_lang(&langs, None, Some("francais"), Some("deutsch")).as_deref(), Some("francais"), "an update keeps it");
+        assert_eq!(player_lang(&langs, Some("english"), Some("francais"), Some("deutsch")).as_deref(), Some("english"));
+        assert_eq!(player_lang(&langs, None, Some("svenska"), Some("deutsch")).as_deref(), Some("deutsch"));
+        assert_eq!(player_lang(&langs, Some("francais"), None, Some("deutsch")).as_deref(), Some("francais"));
+        assert_eq!(player_lang(&langs, None, None, Some("svenska")).as_deref(), Some("english"));
+        assert_eq!(player_lang(&langs, Some("svenska"), None, None).as_deref(), Some("english"));
+        assert_eq!(player_lang(&[], Some("deutsch"), None, Some("deutsch")), None);
     }
 }

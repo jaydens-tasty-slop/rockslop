@@ -221,6 +221,7 @@ impl Sim {
         let id = self.ident(kind, false);
         ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
         ev.send(Event::Board(id));
+        ev.send(Event::Lang(self.lang.clone()));
     }
 
     /// The models it plays: `--board`'s, else the one the user picked.

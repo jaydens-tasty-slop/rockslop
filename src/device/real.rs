@@ -196,6 +196,9 @@ fn seen_in(list: &[usb::Attached]) -> Vec<Seen> {
 
 /// Wait for the player to show up in one of `modes` (stably).
 fn wait_mode(kind: Kind, modes: &[Mode], timeout: Duration, mut tick: impl FnMut(f32)) -> Option<Mode> {
+    // (a simulated player is there at once, or never)
+    #[cfg(test)]
+    let timeout = if super::bench::on() { Duration::from_millis(50) } else { timeout };
     let t0 = Instant::now();
     let mut stable = (None, 0);
     while t0.elapsed() < timeout {
@@ -496,6 +499,7 @@ impl Real {
     /// Identity checks; every one must pass before anything is written.
     fn probe(&mut self, d: &mut Dev, ev: &Sink) -> Result<(), String> {
         ev.phase(Phase::Probe);
+        ev.send(Event::Lang(None));
         // a failed check is marked on the panel; its value goes in the error
         let fail = |k: &str, v: String| -> String {
             ev.probe(k, v.clone(), Some(false));
@@ -537,6 +541,7 @@ impl Real {
                 let id = board::fake(Kind::Yp3, board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?));
                 model_line(&id, ev);
                 ev.probe("FLAG", flag::describe(&y.read_sector(flag::SECTOR)?, &table), None);
+                ev.send(Event::Lang(crate::langslot::name_in(&y.read_sector(crate::langslot::YP3_OFFSET)?)));
                 let (mv, charging, stopped) = y.battery_guard()?;
                 let what = if stopped {
                     "CHARGER STOPPED"

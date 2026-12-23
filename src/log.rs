@@ -79,6 +79,7 @@ pub fn event(e: &Event) {
         Event::Presence(seen) => line("USB", &format!("{seen:?}")),
         Event::NeedCard(b) => line("CARD", if *b { "no card in the player" } else { "card present" }),
         Event::Board(id) => line("BOARD", &format!("{} ({})", id.label(), id.why)),
+        Event::Lang(l) => line("LANG", l.as_deref().unwrap_or("none")),
         Event::Model(m) => line("MODEL", &format!("{m:?}")),
         Event::Past(e) => line("PAST", &format!("no brakes, asked whether to go on past: {e}")),
         Event::NeedDisk(b) => line("CARD", if *b { "no USB disk from Rockbox" } else { "USB disk present" }),

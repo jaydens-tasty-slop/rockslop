@@ -101,6 +101,11 @@ fn family(usb: Option<(u16, u16)>, kind: Option<Kind>) -> bool {
 /// Wait for a `kind` player's card (any player's: None) to be mounted (by
 /// the desktop, or by us).
 pub fn wait_card(kind: Option<Kind>, timeout: Duration, mut tick: impl FnMut(&Look, f32) -> Tick) -> Result<Card, String> {
+    // a simulated player has no card, and the disks here are real players'
+    #[cfg(test)]
+    if super::bench::on() {
+        return Err("no card on the bench".into());
+    }
     let t0 = Instant::now();
     // the unmounted volume: which, since when, failed mounts, next attempt
     let mut vol: Option<(String, Instant)> = None;
@@ -172,6 +177,10 @@ pub fn wait_card(kind: Option<Kind>, timeout: Duration, mut tick: impl FnMut(&Lo
 /// What is there right now (no mounting, no device traffic): a `kind`
 /// player's Rockbox disk (None: any player's).
 pub fn look(kind: Option<Kind>) -> Look {
+    #[cfg(test)]
+    if super::bench::on() {
+        return Look::Absent;
+    }
     imp::look(kind)
 }
 
@@ -199,6 +208,10 @@ pub struct Offer {
 
 /// Cards in card readers: those mounted, and volumes not mounted (yet).
 pub fn readers() -> (Vec<Reader>, Vec<String>) {
+    #[cfg(test)]
+    if super::bench::on() {
+        return (Vec::new(), Vec::new());
+    }
     // kept to one player's port, a card reader is somewhere else
     if super::usb::only_port().is_some() {
         return (Vec::new(), Vec::new());
@@ -220,6 +233,8 @@ fn card_fs(fs: &str) -> bool {
 
 /// Mount a volume a reader shows (where the desktop doesn't).
 pub fn mount(vol: &str) -> Result<(), String> {
+    #[cfg(test)]
+    assert!(!super::bench::on(), "a real disk, from a simulated job: {vol}");
     imp::mount(vol)
 }
 

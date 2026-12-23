@@ -722,6 +722,77 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    /// An update keeps the player's language, built anew for the release's
+    /// own string ids (a slot of another build's shows English), and the
+    /// probe tells the GUI which it is.
+    #[test]
+    fn an_update_keeps_the_language() {
+        use crate::langslot::{self, tests::lng};
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("lang"));
+        let yp3 = all.iter().find(|s| s.name.starts_with("YP3 ")).unwrap();
+        let mut image = noise(500, 0x5000);
+        words(&mut image, 0, &[0x0100_1000, 0x1000_1001]);
+        lay(&mut image, 0x2000, b"Rockbox built from noise\0\0\0\0\0\0\0\0");
+        let release = |ids: u32, langs: &[(&str, &str)], strings: &[(u16, &str)]| {
+            let mut m = format!("format=2\ntarget=yp3\nboards=yp3,yp3-s,yp3-a,yp3-v\nversion=bench\nlang_ids={ids:#x}\nlang_slot=0x1e3000,0x10000,0xde3000\n");
+            for (a, b) in [(0, 0xD000), (0xD000, 0xD018)] {
+                m += &format!("expect={a:#x} {:#x} {}\n", b - a, hex(&sha256(&yp3.flash[a..b])));
+            }
+            let lngs: Vec<(String, Vec<u8>)> = langs
+                .iter()
+                .map(|(file, yes)| {
+                    let own: Vec<(u16, &str)> = std::iter::once((0, *yes)).chain(strings.iter().copied()).collect();
+                    (format!("card/.rockbox/langs/{file}.lng"), lng(0, &own, own.len() as u16))
+                })
+                .collect();
+            let mut files: Vec<(&str, &[u8])> = vec![("flash/0x0000e000.bin", &image)];
+            files.extend(lngs.iter().map(|(n, d)| (n.as_str(), &d[..])));
+            let p = dir.join(format!("{ids:x}.tar.xz"));
+            std::fs::write(&p, package_of(&m, &files)).unwrap();
+            p
+        };
+        let old = release(0x1b99_63b4, &[("deutsch", "Ja"), ("english", "Yes"), ("svenska", "Ja")], &[]);
+        let new = release(0x1d6d_db2e, &[("deutsch", "Ja"), ("english", "Yes")], &[(1, "Neu")]);
+        let held = |p: &Player| p.flash[0x1E_3000..0x1F_3000].to_vec();
+        let made = |package: &Path, name: &str| {
+            let pkg = crate::pkg::Package::open(package).unwrap();
+            langslot::image(&pkg, name, pkg.lang_slot().unwrap().unwrap()).unwrap()
+        };
+        let install = |s: &Shape, package: &Path, lang: Option<&str>| {
+            let cmd = Cmd::Flash { kind: Kind::Yp3, package: package.into(), any_board: false, model: None, pick: None, ask: None, lang: lang.map(String::from) };
+            // (the card step has no card here: the flash is what counts)
+            let (r, p) = job(s, cmd, false, &dir, &stands);
+            assert_eq!(r, Err("no card on the bench".into()), "never a real player's disk");
+            // back in download mode, the next time
+            let p = Rc::new(RefCell::new(Player::new(s.kind, "5-1", p.flash)));
+            let bench = Bench { players: vec![p.clone()], brakes_off: false, port: None, data: dir.clone(), stands: stands.clone() };
+            BENCH.with(|b| *b.borrow_mut() = Some(bench));
+            let (tx, rx) = std::sync::mpsc::channel();
+            let probed = Real::new().run(Cmd::Probe(Kind::Yp3), &Sink(tx));
+            BENCH.with(|b| *b.borrow_mut() = None);
+            probed.unwrap();
+            let said = rx.try_iter().filter_map(|e| if let crate::device::Event::Lang(l) = e { Some(l) } else { None }).last().unwrap();
+            (r, Rc::try_unwrap(p).ok().unwrap().into_inner(), said)
+        };
+        let (r, p, said) = install(yp3, &old, Some("deutsch"));
+        assert!(held(&p) == made(&old, "deutsch"), "{r:?}");
+        assert_eq!(said.as_deref(), Some("deutsch"));
+        let was = Shape { flash: p.flash, ..yp3.clone() };
+        let (r, p, said) = install(&was, &new, None);
+        assert!(held(&p) == made(&new, "deutsch"), "{r:?}");
+        assert!(held(&p) != made(&old, "deutsch"));
+        assert_eq!(said.as_deref(), Some("deutsch"));
+        // a language the new release lacks, and English asked for
+        let (_, p, _) = install(yp3, &old, Some("svenska"));
+        let (r, p, said) = install(&Shape { flash: p.flash, ..yp3.clone() }, &new, None);
+        assert!(held(&p).iter().all(|&b| b == 0xff), "{r:?}");
+        assert_eq!(said, None);
+        let (r, p, _) = install(&was, &new, Some("english"));
+        assert!(held(&p).iter().all(|&b| b == 0xff), "{r:?}");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the
     /// other hears nothing, whatever is done to the first. Not named, both
     /// are refused.

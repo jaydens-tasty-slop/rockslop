@@ -360,7 +360,9 @@ package whose MANIFEST has `lang_ids=` and `lang_slot=`) shows its menus in
 any of the languages it carries. rockslop builds the chosen language from
 the package's own `.lng` files into a 64 KiB slot in the player's flash as
 part of the install (YP3 family: 0x1E3000); English leaves the slot empty.
-The payload panel's **LANGUAGE** picks it: rockslop's own language if the
+The payload panel's **LANGUAGE** picks it. Without a pick an update keeps
+the language the player has, built anew for the release's own string ids
+(`lang_ids`); a player with none gets rockslop's own language if the
 release has it, else English. On the CLI, `--player-lang NAME` picks it, and
 an install without it keeps the one in the player's slot. Changing only the
 language is the same install again: only the slot's sectors differ, so only
