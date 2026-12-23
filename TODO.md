@@ -178,6 +178,26 @@ changes nothing on the player; Rockbox guesses at every start.
   it, and check the wording of the errors as strings.txt keys. Hands: a TS17 on stock on Windows, with
   and without WinUSB for 10D6 10D6 (rockslop issue 18).
 
+## No brakes: what it may still go past (2026-12-22; the user decides)
+`device/bench.rs` runs every layout through the install code in simulation;
+its `OPEN` list is what can still lose a boot region, with
+`--all-gas-no-brakes-brick-my-player` or a restore with `--effing-send-it`.
+- Make absolute, as E304 is (each is an area rockslop can't vouch for):
+  - E264, E265 (TS17 family: no table, or fw0_sys elsewhere). The worst:
+    the recovery stage may reach into what is written, and nothing then
+    answers the keys (L-F-0012, 0016, 0017).
+  - E302 with FIRM not at 0xE000, and a YP3-family boot header that isn't
+    "HLKJ" with its table at 0xD000. The same for a restore. Download mode
+    is in the ROM: the unit's own backup brings it back (tested).
+- Make absolute, the firmware alone: a YP4 or D30 package on an M7 (E156;
+  FIRM starts at 0xC000, so it can't start); on the TS17 family another
+  model's stock image (it takes the rescue stub away).
+- Low battery (E270): keep for the YP3 family; on the TS17 family a restore
+  cut short after its first sector has no stub and no whole stock. Write
+  the stub's sector last there (needs a TS17 to try it on).
+- Keep: E156, E158, E159, E301, E303 on the known layout, E263. The boot
+  loader stays, and the backup goes back over download mode.
+
 ## Accessibility (2026-12-22)
 - The accessible build (`rockbox-yp3access-<tag>`, flavour=accessible) is
   offered once a release has it. Still to do: an install of yp3-a's test
