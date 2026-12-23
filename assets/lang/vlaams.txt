@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = de eigen taalinstelling van de speler is gewist: hij volgt de hier gekozen taal
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = kon de taalinstelling van de speler niet wissen ({0}): kies de taal in Instellingen > Taal
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= de flash van deze speler is anders ingedeeld (de partitietabel staat op 0x{0}): dit zou een deel van de bootloader overschrijven en de speler zou niet meer starten. Er is niets geschreven

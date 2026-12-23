@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = изчистена е собствената настройка за език на плеъра: следва езика, избран тук
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = настройката за език на плеъра не можа да се изчисти ({0}): изберете езика от Настройки > Език
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= флаш паметта на този плеър е разпределена по друг начин (таблицата на дяловете е на 0x{0}): това би презаписало част от зареждащата програма и той няма да тръгне отново. Нищо не е записано

@@ -2321,6 +2321,10 @@ mod tests {
         assert!(same_layout(Kind::Yp3, &theirs, Some(&ours)).unwrap_err().starts_with("E304"));
         assert!(same_layout(Kind::Yp3, &ours, Some(&theirs)).unwrap_err().starts_with("E304"));
         assert_eq!(same_layout(Kind::Ts17, &theirs, None), Ok(()));
+        // its words are a key to translate by
+        let e = same_layout(Kind::Yp3, &theirs, None).unwrap_err();
+        let key = e["E304: ".len()..].replace("0x011000", "0x{0}");
+        assert!(include_str!("../../assets/lang/strings.txt").lines().any(|l| l == key), "{key}");
     }
 
     /// E541 says how much of the card was bad, and what to do about it.

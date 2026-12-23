@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = obrisana je vlastita jezična postavka uređaja: prati jezik odabran ovdje
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = jezična postavka uređaja nije se mogla obrisati ({0}): odaberi jezik pod Postavke > Jezik
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= flash ovog uređaja drukčije je raspoređen (particijska tablica je na 0x{0}): ovo bi prebrisalo dio pokretačkog programa i uređaj se više ne bi pokrenuo. Ništa nije zapisano

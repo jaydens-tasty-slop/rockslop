@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = a configuração de idioma do próprio player foi apagada: ele segue o idioma escolhido aqui
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = não foi possível apagar a configuração de idioma do player ({0}): escolha o idioma em Opções > Idioma
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= a flash deste player é organizada de outra forma (a tabela de partições fica em 0x{0}): isto sobrescreveria parte do bootloader, e ele não ligaria mais. Nada foi gravado

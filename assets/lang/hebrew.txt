@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = הגדרת השפה של הנגן עצמו נמחקה: הוא עוקב אחרי השפה שנבחרה כאן
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = לא ניתן היה למחוק את הגדרת השפה של הנגן ({0}): בחר שפה בהגדרות > שפה
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= זיכרון הפלאש של הנגן הזה מחולק אחרת (טבלת המחיצות נמצאת ב-0x{0}): הפעולה תדרוס חלק ממנהל האתחול והנגן לא יעלה שוב. לא נכתב דבר

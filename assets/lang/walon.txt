@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = li prôpe apontiaedje do lingaedje di l' aparey a stî disfacé: il shût l' lingaedje tchoezi chal
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = n' a nén polou disfacer l' apontiaedje do lingaedje di l' aparey ({0}): tchoezixh li lingaedje dins Tchuzes > Lingaedje
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= li flash di cist aparey est arindjeye ôtrumint (li tåve des pårtixhions est a 0x{0}): çoula rascrireut ene pårteye do tcherdjeu d' enondaedje, eyet l' aparey ni s' enondreut pus. Ri n' a stî scrit

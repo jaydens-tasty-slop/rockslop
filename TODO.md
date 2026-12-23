@@ -174,7 +174,7 @@ changes nothing on the player; Rockbox guesses at every start.
   own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
   known; waits for its owner's flash image.
-- At ship: translate E137, E254, E304, ACCESSIBLE BUILD and its line under
+- At ship: translate E137, E254, ACCESSIBLE BUILD and its line under
   it, and check the wording of the errors as strings.txt keys. Hands: a TS17 on stock on Windows, with
   and without WinUSB for 10D6 10D6 (rockslop issue 18).
 

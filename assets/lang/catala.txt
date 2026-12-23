@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = s'ha esborrat l'ajust d'idioma propi del reproductor: segueix l'idioma triat aquí
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = no s'ha pogut esborrar l'ajust d'idioma del reproductor ({0}): trieu l'idioma a Preferències > Idioma
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= la flash d'aquest reproductor està organitzada d'una altra manera (la taula de particions és a 0x{0}): això sobreescriuria part del carregador d'arrencada i no tornaria a arrencar. No s'ha escrit res

@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = réglage de langue propre au lecteur effacé : il suit la langue choisie ici
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = impossible d'effacer le réglage de langue du lecteur ({0}) : choisissez la langue dans Réglages > Langue
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= la flash de ce lecteur est organisée autrement (la table de partitions est à 0x{0}) : cela écraserait une partie du chargeur de démarrage et il ne démarrerait plus. Rien n'a été écrit

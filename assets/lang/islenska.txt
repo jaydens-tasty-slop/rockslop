@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = eigin tungumálsstilling spilarans hreinsuð: hann fylgir tungumálinu sem valið er hér
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = gat ekki hreinsað tungumálsstillingu spilarans ({0}): veldu tungumál í Stillingar > Tungumál
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= flash-minni þessa spilara er skipt öðruvísi (disksneiðataflan er á 0x{0}): þetta myndi skrifa yfir hluta af ræsiforritinu og hann færi ekki aftur í gang. Engu var skrifað
