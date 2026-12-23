@@ -212,7 +212,11 @@ pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
 /// Is the player's partition table where its boot chain keeps it?
 fn has_table(kind: Kind, img: &[u8]) -> bool {
     match kind {
-        Kind::Yp3 => img.get(0xd010..0xd014) == Some(b"FIRM"),
+        // (another layout's own stock can go back to it too)
+        Kind::Yp3 => {
+            let at = super::yp3::table_elsewhere(img).unwrap_or(super::yp3::TABLE) as usize;
+            at.checked_add(0x14).and_then(|end| img.get(at + 0x10..end)) == Some(b"FIRM")
+        }
         Kind::Ts17 => img.get(0x1000..0x1000 + BOOT_RUN).is_some_and(|c| Rdm::new().decode(c, BOOT_RUN).starts_with(b"ACPT")),
         Kind::Yp4 => super::sl6806::window(img).is_some(),
     }
@@ -617,6 +621,11 @@ mod tests {
         assert_eq!(import(Kind::Yp3, &path).map_err(|e| e[..4].to_string()).err(), Some("E426".into()));
         img[0xd010] = 0;
         assert_eq!(check(&img), Err("E424".into()), "no partition table");
+        img[..4].copy_from_slice(b"HLKJ");
+        img[0x20..0x24].copy_from_slice(&0x11000u32.to_le_bytes());
+        assert_eq!(check(&img), Err("E424".into()), "none where its boot loader looks");
+        img[0x11010..0x11014].copy_from_slice(b"FIRM");
+        assert_eq!(check(&img), Ok((None, false)), "another layout's table");
         let _ = std::fs::remove_file(&path);
         assert!(KNOWN.iter().all(|k| unhex32(k.2).is_some()));
     }
