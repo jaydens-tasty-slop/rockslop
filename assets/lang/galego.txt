@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = borrouse o axuste de idioma propio do reprodutor: segue o idioma escollido aquí
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = non se puido borrar o axuste de idioma do reprodutor ({0}): escolle o idioma en Axustes > Lingua
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= a flash deste reprodutor está organizada doutro xeito (a táboa de particións está en 0x{0}): isto sobrescribiría parte do cargador de arranque e non volvería arrincar. Non se escribiu nada

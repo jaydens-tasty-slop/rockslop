@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = forigis la propran lingvan agordon de la ludilo: ĝi sekvas la lingvon elektitan ĉi tie
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = ne eblis forigi la lingvan agordon de la ludilo ({0}): elektu la lingvon en Agordoj > Lingvo
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= la fulmmemoro de ĉi tiu ludilo estas alie aranĝita (la subdiska tabelo estas ĉe 0x{0}): tio anstataŭigus parton de la startŝargilo, kaj ĝi ne plu startus. Nenio estis skribita

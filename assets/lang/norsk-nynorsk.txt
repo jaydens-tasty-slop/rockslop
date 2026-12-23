@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = språkinnstillinga til spelaren sjølv er fjerna: han følgjer språket valt her
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = kunne ikkje fjerne språkinnstillinga til spelaren ({0}): vel språket i Innstillingar > Språk
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= flashminnet til denne spelaren er delt inn annleis (partisjonstabellen ligg på 0x{0}): dette ville skrive over ein del av oppstartslastaren, og spelaren ville ikkje starte att. Ingenting vart skrive

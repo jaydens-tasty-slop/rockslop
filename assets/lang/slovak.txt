@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = vlastné nastavenie jazyka prehrávača sa vymazalo: riadi sa jazykom vybraným tu
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = nastavenie jazyka prehrávača sa nepodarilo vymazať ({0}): vyber jazyk v Nastavenia > Jazyk
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= flash tohto prehrávača je rozvrhnutá inak (tabuľka oddielov je na 0x{0}): tým by sa prepísala časť zavádzača a prehrávač by sa už nespustil. Nič sa nezapísalo

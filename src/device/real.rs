@@ -341,6 +341,22 @@ fn charger_safe(kind: Kind) {
     }
 }
 
+/// A YP3-family player whose flash is laid out as `img`'s (a restore), or as
+/// a package's (`TABLE`). On another layout the boot loader reaches into
+/// what would be written, and the boot ROM won't start a broken one
+/// (clean-room facts F-0298..F-0300): never, whatever the brakes.
+fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String> {
+    let at = yp3::table_elsewhere(cur);
+    if kind != Kind::Yp3 || at == img.and_then(yp3::table_elsewhere) {
+        return Ok(());
+    }
+    Err(err!(
+        E304,
+        "this player's flash is laid out differently (its partition table is at 0x{:06x}): this would overwrite part of its boot loader, and it would not start again. Nothing was written",
+        at.unwrap_or(yp3::TABLE)
+    ))
+}
+
 fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
     match kind {
         Kind::Ts17 => {
@@ -991,6 +1007,7 @@ impl Real {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
+        same_layout(kind, &cur, None)?;
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
         // build can't say and there's no flag to go by
@@ -1228,6 +1245,7 @@ impl Real {
         let cur = self.dump(&mut d, ev)?;
         let id = identify(kind, &cur);
         model_line(&id, ev);
+        same_layout(kind, &cur, Some(&img))?;
         let win = if force || super::no_brakes() {
             // whatever the image is, only this player's own window
             ev.warn("no model, unit or boot checks (--effing-send-it, or no brakes): writing it as asked");
@@ -2292,6 +2310,22 @@ fn stale_binaries(mount: &Path, keep: &std::collections::HashSet<&str>) -> Vec<P
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn another_flash_layout_is_refused() {
+        let boot = |at: u32| [&b"HLKJ"[..], &[0; 28], &at.to_le_bytes()].concat();
+        let (ours, theirs) = (boot(yp3::TABLE), boot(0x11000));
+        assert_eq!(same_layout(Kind::Yp3, &ours, None), Ok(()));
+        assert_eq!(same_layout(Kind::Yp3, &theirs, Some(&theirs)), Ok(()), "its own stock goes back");
+        assert!(same_layout(Kind::Yp3, &theirs, None).unwrap_err().starts_with("E304"));
+        assert!(same_layout(Kind::Yp3, &theirs, Some(&ours)).unwrap_err().starts_with("E304"));
+        assert!(same_layout(Kind::Yp3, &ours, Some(&theirs)).unwrap_err().starts_with("E304"));
+        assert_eq!(same_layout(Kind::Ts17, &theirs, None), Ok(()));
+        // its words are a key to translate by
+        let e = same_layout(Kind::Yp3, &theirs, None).unwrap_err();
+        let key = e["E304: ".len()..].replace("0x011000", "0x{0}");
+        assert!(include_str!("../../assets/lang/strings.txt").lines().any(|l| l == key), "{key}");
+    }
 
     /// E541 says how much of the card was bad, and what to do about it.
     #[test]

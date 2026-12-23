@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = καθαρίστηκε η δική της ρύθμιση γλώσσας: ακολουθεί τη γλώσσα που διάλεξες εδώ
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = η ρύθμιση γλώσσας της συσκευής δεν καθαρίστηκε ({0}): διάλεξε γλώσσα από Ρυθμίσεις > Γλώσσα
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα

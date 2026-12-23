@@ -37,6 +37,13 @@ pub fn entries(img: &[u8]) -> Vec<([u8; 4], u32, u32)> {
         })
         .collect()
 }
+/// Where a boot loader's own header puts the partition table, if that isn't
+/// `TABLE`: another flash layout (rockbox issues 42 and 44: 0x11000, inside
+/// what a package for `TABLE` writes).
+pub fn table_elsewhere(img: &[u8]) -> Option<u32> {
+    let at = u32::from_le_bytes(img.get(0x20..0x24)?.try_into().ok()?);
+    (img.starts_with(b"HLKJ") && at != TABLE).then_some(at)
+}
 pub const CPUID: u32 = 0x410F_C241;
 /// The NOR chips rockslop writes, by their RDID bytes: the P25Q16H most
 /// units carry (docs/hardware.md), and the GigaDevice GD25Q16 on some
@@ -407,5 +414,17 @@ impl Yp3 {
             }
             Err(_) => Ok(()),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn a_table_elsewhere() {
+        let boot = |at: u32| [&b"HLKJ"[..], &[0; 28], &at.to_le_bytes()].concat();
+        assert_eq!(super::table_elsewhere(&boot(super::TABLE)), None);
+        assert_eq!(super::table_elsewhere(&boot(0x11000)), Some(0x11000));
+        assert_eq!(super::table_elsewhere(&[0xff; 0x24]), None, "no boot loader header to go by");
+        assert_eq!(super::table_elsewhere(b"HLKJ"), None);
     }
 }

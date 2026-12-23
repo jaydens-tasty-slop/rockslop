@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = nabura ang sariling setting ng wika ng player: susundan na nito ang wikang pinili rito
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = hindi mabura ang setting ng wika ng player ({0}): piliin ang wika sa Ilagay > Salita
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= iba ang ayos ng flash ng player na ito (nasa 0x{0} ang partition table): mapapatungan nito ang bahagi ng boot loader, at hindi na ito aandar muli. Walang naisulat

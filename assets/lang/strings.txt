@@ -600,6 +600,8 @@ the image's settings and calibration sectors differ from the player's (another u
 the player came back in download mode: the new firmware did not start
 this package is for {0}, not {1}
 this player's flash at 0x{0} is not what the package was built for; nothing was written
+# another flash layout (E304): {0} = a hexadecimal address
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 the package has no firmware image
 the card needs {0} MiB free; it has {1} MiB
 the card is full: free some space on it, or format it

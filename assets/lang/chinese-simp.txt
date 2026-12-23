@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = 已清除播放器自己的语言设置：改为跟随此处选择的语言
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = 无法清除播放器的语言设置 ({0})：请在 设置 > 语言 中选择语言
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= 此播放器的闪存布局不同（分区表位于 0x{0}）：这会改写部分引导程序，播放器将无法再启动。未写入任何数据

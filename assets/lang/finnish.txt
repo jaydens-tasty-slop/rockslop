@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = soittimen oma kieliasetus tyhjennetty: se seuraa tässä valittua kieltä
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = soittimen kieliasetusta ei voitu tyhjentää ({0}): valitse kieli kohdasta Asetukset > Kieli
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= tämän soittimen flash on jaettu eri tavalla (osiotaulu on kohdassa 0x{0}): tämä kirjoittaisi osan käynnistyslataimesta yli, eikä soitin enää käynnistyisi. Mitään ei kirjoitettu

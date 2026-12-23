@@ -1351,3 +1351,5 @@ cleared the player's own language setting: it follows the language picked here
 = erreproduzitzailearen berezko hizkuntza-ezarpena garbitu da: hemen aukeratutako hizkuntzari jarraitzen dio
 could not clear the player's language setting ({0}): pick the language in Settings > Language
 = ezin izan da erreproduzitzailearen hizkuntza-ezarpena garbitu ({0}): aukeratu hizkuntza Aukerak > Hizkuntza atalean
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
+= erreproduzitzaile honen flash memoria beste era batera antolatuta dago (partizio-taula 0x{0} helbidean): honek abio-kargatzailearen zati bat gainidatziko luke, eta ez litzateke berriro abiaraziko. Ez da ezer idatzi
