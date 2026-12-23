@@ -170,6 +170,8 @@ Options:
   --yes                 Don't ask before going on.
   --wait SECONDS        How long to wait for the player. 300 if not given.
   --player-lang NAME    The language of Rockbox's menus.
+  --accessible          The YP3 family's build that speaks its menus (English).
+                        Remembered. --standard goes back to the ordinary one.
   --vanilla, --enhanced Which build a touch player gets.
   --no-backsies         Sign the first flash's waiver without typing it.
   --as-is               triage: don't go through download mode.

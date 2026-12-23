@@ -76,13 +76,16 @@ downloading.
 ## With a screen reader
 
 Use `rockslop-cli`, the command-line one. The graphical `rockslop` draws
-its whole window itself, so a screen reader finds a window called ROCKSLOP
-with nothing in it, and most of its buttons need a mouse. `rockslop-cli`
+its whole window itself, so a screen reader finds a window title with
+nothing under it, and most of its buttons need a mouse. `rockslop-cli`
 does the same installs as plain text: nothing is redrawn, every question
 says what to type, and keys are described by where they are on the player.
 Adding `--demo` to a command tries it on a simulated player.
 
-Some players' Rockbox has no spoken menus yet: the player's page on
+The YP3, YP3-S, YP3-A and YP3-V speak only with their accessible build:
+add `--accessible` to the `flash` command below. If no release has it yet,
+rockslop says so and installs nothing.
+Some other players' Rockbox has no spoken menus yet: the player's page on
 [the website](https://rockslop.jayd.ml/players/) says, under "Voice and
 spoken menus". Check before you install.
 

@@ -174,5 +174,17 @@ changes nothing on the player; Rockbox guesses at every start.
   own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
   known; waits for its owner's flash image.
-- At ship: translate E254 and E304. Hands: a TS17 on stock on Windows, with
+- At ship: translate E137, E254, E304, ACCESSIBLE BUILD and its line under
+  it, and check the wording of the errors as strings.txt keys. Hands: a TS17 on stock on Windows, with
   and without WinUSB for 10D6 10D6 (rockslop issue 18).
+
+## Accessibility (2026-12-22)
+- The accessible build (`rockbox-yp3access-<tag>`, flavour=accessible) is
+  offered once a release has it. Still to do: an install of yp3-a's test
+  package on a player, and a switch back to the ordinary build.
+- Screen-reader users are sent to rockslop-cli. Nobody has listened to it
+  with NVDA, VoiceOver or Orca yet.
+- The GUI: reachable with AccessKit, but a project of about 1,000 to 1,500
+  lines: hooks in the vendored miniquad (Windows and macOS attach before the
+  window shows), keyboard focus for every button, a description of each
+  screen, and spoken progress. Not started.

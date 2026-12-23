@@ -46,7 +46,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 fn window_conf() -> macroquad::conf::Conf {
     macroquad::conf::Conf {
         miniquad_conf: Conf {
-            window_title: "ROCKSLOP".to_string(),
+            // all of this window a screen reader can read
+            window_title: "ROCKSLOP (screen reader? use rockslop-cli)".to_string(),
             window_width: 1280,
             window_height: 800,
             high_dpi: true,
