@@ -872,6 +872,31 @@ mod tests {
         println!("{} languages, {:#x} -> {:#x}, by the CLI and the GUI", langs.len(), so.ids, sn.ids);
     }
 
+    /// Real packages one after the other on a real stock image: the model
+    /// flag the first install leaves is there after each, and says STOCK's
+    /// model. `ROCKSLOP_MODEL=STOCK.bin,PACKAGE.tar.xz,... cargo test --release
+    /// --lib real_packages_keep_the_model -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn real_packages_keep_the_model() {
+        use super::super::backup;
+        let var = std::env::var("ROCKSLOP_MODEL").expect("ROCKSLOP_MODEL=STOCK.bin,PACKAGE.tar.xz,...");
+        let mut files = var.split(',').map(PathBuf::from);
+        let stock = files.next().unwrap();
+        let known = backup::check_image(Kind::Yp3, &stock).unwrap().known.expect("a stock image rockslop knows");
+        let (stands, dir) = (Rc::new(HashMap::new()), scratch("model"));
+        let mut s = Shape { flash: std::fs::read(&stock).unwrap(), ..shapes().0.into_iter().find(|s| s.name.starts_with("YP3 ")).unwrap() };
+        println!("{} ({}), flag before: {:?}", known.0.name(), known.1, flag::on(&s.flash).map(|f| f.board.name()));
+        for package in files {
+            let (r, p) = job(&s, flash(Kind::Yp3, package.clone(), false), false, &dir, &stands);
+            assert_eq!(r, Err("no card on the bench".into()), "the flash is in, and the card step is all that is left");
+            let f = flag::on(&p.flash).expect("a flag that holds");
+            println!("{}: flag {}", package.display(), f.board.name());
+            assert_eq!(f.board, known.0);
+            s.flash = p.flash;
+        }
+    }
+
     /// The YP4 family: a Rockbox from its FIRM up to 0x240000, codecs and
     /// the sector it saves to itself with it, goes in whole; the way back
     /// writes everything the backup had there.
