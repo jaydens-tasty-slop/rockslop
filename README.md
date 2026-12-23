@@ -73,6 +73,82 @@ publishes one, named after its commit's time (UTC) and hash, e.g.
 `rockslop-cli --version` prints it. Linux binaries need `chmod +x` after
 downloading.
 
+## With a screen reader
+
+Use `rockslop-cli`, the command-line one. The graphical `rockslop` draws
+its whole window itself, so a screen reader finds a window called ROCKSLOP
+with nothing in it, and most of its buttons need a mouse. `rockslop-cli`
+does the same installs as plain text: nothing is redrawn, every question
+says what to type, and keys are described by where they are on the player.
+Adding `--demo` to a command tries it on a simulated player.
+
+Some players' Rockbox has no spoken menus yet: the player's page on
+[the website](https://rockslop.jayd.ml/players/) says, under "Voice and
+spoken menus". Check before you install.
+
+**1. Get it.** Download the file for your computer from the
+[latest release](https://github.com/jaydens-tasty-slop/rockslop/releases/latest)
+into your Downloads folder, then open a terminal and type the lines given.
+
+- **Windows**: `rockslop-cli.exe` (on ARM, `rockslop-cli-arm64.exe`). In
+  PowerShell:
+
+  ```
+  cd ~\Downloads
+  Unblock-File .\rockslop-cli.exe
+  .\rockslop-cli.exe quiz
+  ```
+
+  The YP3 family needs no driver. The TS17 and TS28 do: see *Platform setup*.
+- **macOS**: `rockslop-cli-macos`. In Terminal:
+
+  ```
+  cd ~/Downloads
+  chmod +x rockslop-cli-macos
+  xattr -dr com.apple.quarantine rockslop-cli-macos
+  ./rockslop-cli-macos quiz
+  ```
+
+  If a later command says it has no permission to open the player, put
+  `sudo` and a space in front of it.
+- **Linux**: `rockslop-cli-linux-x86_64` (or `rockslop-cli-linux-arm64`).
+  The two `sudo` lines let you use the player without being root:
+
+  ```
+  cd ~/Downloads
+  chmod +x rockslop-cli-linux-x86_64
+  sudo curl -o /etc/udev/rules.d/70-rockslop.rules https://raw.githubusercontent.com/jaydens-tasty-slop/rockslop/master/packaging/udev/70-rockslop.rules
+  sudo udevadm control --reload
+  ./rockslop-cli-linux-x86_64 quiz
+  ```
+
+**2. Find out which player it is.** The last line above asks a few
+questions, most of them answered by touch, and ends with the command that
+installs Rockbox on that player, such as `rockslop-cli flash yp3-s`. In
+that command and those below, type the program's name as you did above
+(`.\rockslop-cli.exe flash yp3-s`).
+
+**3. Install.** Put a microSD card in the player, formatted FAT32 (see
+*Format a card FAT32*), and run that `flash` command. It:
+
+1. downloads the latest Rockbox for the player;
+2. the first time on a computer, reads out a waiver: type `NO BACKSIES`
+   and press Enter to go on;
+3. says which key to hold while you plug the player in, and says when the
+   player is found (it waits five minutes; `--wait 900` makes that
+   fifteen). The YP4, M7 and D30 are asked about first;
+4. asks whether to back up and flash: type `y` and press Enter;
+5. may ask which model it is: type its number, or `t` to have two of its
+   keys tested;
+6. backs up, writes, restarts the player and fills the card, which can
+   take several minutes, and says "done: unplug the player".
+
+An error starts with a number, which [ERRORS.md](ERRORS.md) explains. If
+only the card is left to do, it says so, with the command for it.
+
+**4. To go back to stock**: `rockslop-cli restore` and the player's name.
+`rockslop-cli --help` lists the other commands.
+
 ## Before the first flash
 
 The first time **FLASH** is pressed on a computer, rockslop asks you to
