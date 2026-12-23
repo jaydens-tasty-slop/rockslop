@@ -995,17 +995,19 @@ impl App {
         self.listed_tick();
         self.retarget();
         self.auto_release();
+        // a file counts on the payload panel only, and not while the waiver or
+        // FLASH ANYWAY? asks about the one that is there: the file dialog can
+        // stay open behind them
+        let open = matches!(self.screen, Screen::Payload) && self.waiver.is_none() && self.sure.is_none();
         for f in get_dropped_files() {
-            if let Some(p) = f.path {
-                if matches!(self.screen, Screen::Payload) {
-                    self.picked(p);
-                }
+            if let Some(p) = f.path.filter(|_| open) {
+                self.picked(p);
             }
         }
         if let Some(rx) = &self.pick_rx {
             if let Ok(r) = rx.try_recv() {
                 self.pick_rx = None;
-                if let Some(p) = r {
+                if let Some(p) = r.filter(|_| open) {
                     self.picked(p);
                 }
             }

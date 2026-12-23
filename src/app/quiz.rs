@@ -219,6 +219,10 @@ impl App {
     pub(super) fn install(&mut self, b: Board) {
         self.sel = idx(b.kind());
         self.link_board = b;
+        // the quiz also opens on the way to RETURN TO STOCK or to a new
+        // model flag: INSTALL is neither
+        self.to_stock = false;
+        self.repick = None;
         self.go(Screen::Link);
     }
 
