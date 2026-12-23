@@ -2607,11 +2607,12 @@ impl App {
     fn waiver_did(&mut self, e: waiver::Out) {
         match e {
             waiver::Out::Signed => {
-                self.waived = true;
+                // one signed in the demo is no consent for a real player
                 if self.opts.demo {
                     self.say(Lvl::Info, tr("waiver signed (demo: not saved)"));
                     return;
                 }
+                self.waived = true;
                 rockslop::log::line("WAIVER", &format!("signed (version {})", consent::VERSION));
                 match consent::sign("rockslop") {
                     Ok(()) => self.say(Lvl::Ok, tr("waiver signed: rockslop won't ask again on this computer")),
