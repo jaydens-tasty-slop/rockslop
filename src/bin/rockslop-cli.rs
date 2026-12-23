@@ -1,4 +1,8 @@
-//! rockslop-cli: the same flasher, minus the theatrics.
+//! rockslop-cli: the same flasher, minus the theatrics, and the one for a
+//! screen reader (the GUI draws its own pixels, which none can read). So
+//! its output is read aloud: whole sentences, in order, each line once. No
+//! redrawn lines, no meaning in symbols or columns alone, every choice
+//! spelled out, and keys described by where they are.
 //!
 //!   rockslop-cli status                        players on USB
 //!   rockslop-cli check PACKAGE                 verify a package offline
@@ -76,7 +80,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -110,20 +114,90 @@ struct Opts {
     player_lang: Option<String>,
 }
 
+/// What the commands are, the everyday ones first.
+const HELP: &str = "\
+rockslop-cli installs Rockbox on cheap MP3 players.
+
+Everyday commands:
+  rockslop-cli quiz
+      Which player is mine? A few questions about it.
+  rockslop-cli flash PLAYER
+      Back up the player, install the latest Rockbox, and fill its card.
+      Add a version for another release, or name a package file instead.
+  rockslop-cli restore PLAYER
+      Put the player back to its stock firmware.
+      Add an image file to use that instead of the stock backup.
+  rockslop-cli status
+      The players on USB, and what they are running.
+  rockslop-cli probe PLAYER
+      Identify a player in download mode. Writes nothing.
+  rockslop-cli triage
+      Look at a player rockslop doesn't know, for a bug report. Writes nothing.
+
+PLAYER is one of: yp3, yp3-s, yp3-a, yp3-v, yp3-t28m, ts17, ts28, yp4, m7, d30.
+
+If the card was not finished:
+  rockslop-cli sync PLAYER
+      Only the card, with the player running Rockbox and plugged in.
+  rockslop-cli reader PLAYER
+      Only the card, in a card reader.
+  Both take a version or a package file too.
+
+Other commands:
+  rockslop-cli boot PLAYER
+      Leave download mode. Writes nothing.
+  rockslop-cli backups [PLAYER]
+      The firmware backups on this computer.
+  rockslop-cli card
+      Where Rockbox's USB disk is mounted.
+  rockslop-cli releases [PLAYER]
+      The releases on GitHub.
+  rockslop-cli fetch PLAYER [VERSION]
+      Download a release, and print where it is.
+  rockslop-cli check PACKAGE
+      Verify a package file.
+  rockslop-cli languages PACKAGE
+      The player languages a package offers.
+  rockslop-cli lang-slot PACKAGE LANGUAGE OUT [IDS OFFSET,SIZE,XIP]
+      Write a language slot's image to a file.
+  rockslop-cli board-flag show
+  rockslop-cli board-flag set MODEL
+  rockslop-cli board-flag clear
+      The model a YP3-family player has written down.
+
+Options:
+  --demo                Try any of it on a simulated player. Touches nothing.
+  --yes                 Don't ask before going on.
+  --wait SECONDS        How long to wait for the player. 300 if not given.
+  --player-lang NAME    The language of Rockbox's menus.
+  --vanilla, --enhanced Which build a touch player gets.
+  --no-backsies         Sign the first flash's waiver without typing it.
+  --as-is               triage: don't go through download mode.
+  --new                 triage: only a player plugged in after the start.
+  --any-board           Flash a player rockslop doesn't know.
+  --effing-send-it      Flash an image without checking what it is.
+  --all-gas-no-brakes-brick-my-player
+                        Failed checks no longer stop it.
+  --version             Print the version.
+  --help                Print this.
+";
+
+fn help() -> ExitCode {
+    print!("{HELP}\nWebsite: {}\nReport a bug: {}\n", rockslop::WEBSITE, rockslop::ISSUES);
+    ExitCode::SUCCESS
+}
+
+/// A command line that makes no sense: short, as it is read out whole.
 fn usage() -> ExitCode {
-    eprintln!(
-        "usage: rockslop-cli status | check PACKAGE | probe PLAYER | flash PACKAGE |\n       \
-         flash PLAYER [VERSION] | releases [PLAYER] | fetch PLAYER [VERSION] |\n       \
-         sync PACKAGE | sync PLAYER [VERSION] | reader PACKAGE | reader PLAYER [VERSION] |\n       \
-         restore PLAYER [IMAGE] | boot PLAYER |\n       \
-         board-flag show | board-flag set MODEL | board-flag clear | backups [PLAYER] | card | quiz | triage |\n       \
-         languages PACKAGE | lang-slot PACKAGE LANGUAGE OUT [IDS OFFSET,SIZE,XIP]\n\
-         options: --yes  --wait SECS  --player-lang NAME  --demo  --no-backsies  --any-board  --effing-send-it  --vanilla|--enhanced  --as-is  --new  --version\n         \
-                  --all-gas-no-brakes-brick-my-player\n\
-         {}  ·  bugs: {}",
-        rockslop::WEBSITE,
-        rockslop::ISSUES
-    );
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.is_empty() {
+        eprintln!("rockslop-cli needs a command.");
+    } else {
+        eprintln!("Not a command rockslop-cli knows, or something is missing: rockslop-cli {}", args.join(" "));
+    }
+    eprintln!("To find out which player you have: rockslop-cli quiz");
+    eprintln!("To install Rockbox: rockslop-cli flash PLAYER, for example rockslop-cli flash yp3");
+    eprintln!("For all the commands: rockslop-cli --help");
     ExitCode::from(2)
 }
 
@@ -136,6 +210,12 @@ fn target_arg(s: Option<&String>) -> Option<&'static str> {
 /// The same, for what goes by family (probe, restore, backups).
 fn kind_arg(s: Option<&String>) -> Option<Kind> {
     target_arg(s).and_then(Board::kind_of_target)
+}
+
+/// The model named, for its own way to download mode: a family's name
+/// (yp3, yp4) is no word on which of its models it is.
+fn named_model(s: Option<&String>) -> Option<Board> {
+    Board::from_id(&s?.to_ascii_lowercase()).filter(|b| b.id() != b.kind().id())
 }
 
 /// "TS28" for "ts28", "YP3-T28M" for "yp3t28m": its first model's name.
@@ -189,11 +269,11 @@ fn main() -> ExitCode {
             rockslop::device::NO_BRAKES_FLAG => {
                 o.send_it = true;
                 rockslop::device::set_no_brakes(true);
-                eprintln!("\x07!!! NO BRAKES: rockslop's checks no longer stop it. Each one that fails is shown, and it");
-                eprintln!("!!! asks before going on past it (with --yes it doesn't ask); that may brick the player.");
-                eprintln!("!!! Still stopped: another chip or family, writes outside the firmware window, a package");
-                eprintln!("!!! over the model flag's sector, two players at once, and the flash failing. The backup");
-                eprintln!("!!! still comes first.");
+                eprintln!("\x07NO BRAKES: rockslop's checks no longer stop it. Each one that fails is shown, and rockslop");
+                eprintln!("asks before going on past it (with --yes it doesn't ask). That may brick the player.");
+                eprintln!("Still stopped: another chip or family, writes outside the firmware window, a package");
+                eprintln!("over the model flag's sector, two players at once, and the flash failing. The backup");
+                eprintln!("still comes first.");
                 args.remove(i);
             }
             "--vanilla" | "--enhanced" | "--accessible" | "--standard" => {
@@ -210,7 +290,7 @@ fn main() -> ExitCode {
                 o.wait = Duration::from_secs(s);
                 args.drain(i..i + 2);
             }
-            "-h" | "--help" => return usage(),
+            "-h" | "--help" => return help(),
             "-V" | "--version" => {
                 println!("rockslop-cli {}", rockslop::VERSION);
                 return ExitCode::SUCCESS;
@@ -221,6 +301,9 @@ fn main() -> ExitCode {
     // with the brakes off, someone at the terminal confirms each check
     // that is gone past (--yes: nobody is asked)
     rockslop::device::set_past_asks(rockslop::device::no_brakes() && !o.yes && std::io::stdin().is_terminal());
+    if std::io::stdin().is_terminal() {
+        rockslop::device::set_keys_ask(KEYS_ASK_SPOKEN);
+    }
     // the log, for the commands that talk to a player or check a package
     if !o.demo && matches!(args.first().map(String::as_str), Some("probe" | "flash" | "sync" | "reader" | "restore" | "boot" | "board-flag" | "check" | "fetch" | "triage")) {
         rockslop::log::open(&format!("rockslop-cli {}", args.join(" ")));
@@ -236,7 +319,7 @@ fn main() -> ExitCode {
         Some("status") => status(&o),
         Some("check") if args.len() == 2 => check(Path::new(&args[1])).map(|_| ()),
         Some("probe") => match kind_arg(args.get(1)) {
-            Some(k) => probe(&o, k),
+            Some(k) => probe(&o, k, named_model(args.get(1))),
             None => return usage(),
         },
         // a player's name, unless there's a file by that name
@@ -272,7 +355,7 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         Some("boot") => match kind_arg(args.get(1)) {
-            Some(k) => boot(&o, k),
+            Some(k) => boot(&o, k, named_model(args.get(1))),
             None => return usage(),
         },
         Some("board-flag") => match args.get(1).map(String::as_str) {
@@ -314,7 +397,12 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             // the error's number leads, as in the GUI
-            eprintln!("{e}");
+            let said = in_commands(&e, args.get(1).filter(|a| kind_arg(Some(a)).is_some()).map_or("PLAYER", |a| a));
+            if std::io::stderr().is_terminal() {
+                said.lines().flat_map(|l| wrap(l, 78)).for_each(|l| eprintln!("{l}"));
+            } else {
+                eprintln!("{said}");
+            }
             if rockslop::device::sdcard::card_fault(&e) {
                 eprintln!("{}", rockslop::device::sdcard::SUSPECT);
             }
@@ -322,10 +410,51 @@ fn main() -> ExitCode {
                 rockslop::log::line("FAIL", &e);
                 eprintln!("log: {}", rockslop::log::path().display());
             }
-            eprintln!("report a bug (with the log): {}/new", rockslop::ISSUES);
+            // (E8xx: the answer or the command line, not a bug)
+            if !e.starts_with("E8") {
+                eprintln!("report a bug (with the log): {}/new", rockslop::ISSUES);
+            }
             ExitCode::FAILURE
         }
     }
+}
+
+/// An error that names the GUI's buttons, in this program's commands for
+/// `player`.
+fn in_commands(e: &str, player: &str) -> String {
+    let sync = format!("run: rockslop-cli sync {player}");
+    e.replace("press SYNC THE CARD", &sync)
+        .replace("SYNC THE CARD", &sync)
+        .replace("RETURN TO STOCK", &format!("run: rockslop-cli restore {player}"))
+        .replace("FLASH ANYWAY doesn't", "--any-board doesn't")
+        .replace(" (FAT32 GUIDE)", " (rockslop's README says how)")
+}
+
+/// A question of the quiz as it is asked here: what to feel for, where the
+/// question is about something only seen; then each answer by its number.
+fn question(q: usize) -> String {
+    let qq = &QUESTIONS[q];
+    let mut s = format!("{} ({})\n", qq.ask, qq.hint);
+    if q == 0 {
+        s += "By touch: if you can feel keys on the front, the answer is NO. A smooth front is either\na touchscreen or flat touch keys: if nobody can look at it for you, answer 0.\n";
+    }
+    for (k, a) in qq.answers.iter().enumerate() {
+        let hint = if a.hint.is_empty() { String::new() } else { format!(" ({})", a.hint) };
+        s += &format!("  {} for {}{hint}\n", k + 1, a.label);
+    }
+    s + "  0 for NOT SURE\n"
+}
+
+/// The answer typed to a question of the quiz: its number, or its words.
+/// Some(None): not sure; None: neither.
+fn quiz_answer(q: usize, s: &str) -> Option<Option<usize>> {
+    let answers = QUESTIONS[q].answers;
+    let s = s.trim();
+    if matches!(s, "0" | "?") || s.eq_ignore_ascii_case("not sure") {
+        return Some(None);
+    }
+    let by_number = s.parse::<usize>().ok().filter(|n| (1..=answers.len()).contains(n)).map(|n| n - 1);
+    by_number.or_else(|| answers.iter().position(|a| a.label.eq_ignore_ascii_case(s))).map(Some)
 }
 
 /// Which player is it? The quiz's questions, answered at the terminal;
@@ -335,26 +464,16 @@ fn quiz(o: &Opts) -> Result<(), String> {
     let mut answers = Vec::new();
     let mut q = 0;
     let found = loop {
-        let qq = &QUESTIONS[q];
+        let n = QUESTIONS[q].answers.len();
         println!();
-        println!("{}  ({})", qq.ask, qq.hint);
-        for (k, a) in qq.answers.iter().enumerate() {
-            let hint = if a.hint.is_empty() { String::new() } else { format!("  ({})", a.hint) };
-            println!("  {}) {}{hint}", k + 1, a.label);
-        }
-        println!("  ?) NOT SURE");
-        let s = ask("> ")?;
-        let s = s.trim();
-        let pick = s.parse::<usize>().ok().filter(|n| (1..=qq.answers.len()).contains(n)).map(|n| n - 1);
-        let pick = pick.or_else(|| qq.answers.iter().position(|a| a.label.eq_ignore_ascii_case(s)));
-        let next = match pick {
-            Some(k) => qq.answers[k].next,
-            None if s == "?" || s.eq_ignore_ascii_case("not sure") => Next::Unknown,
-            None => {
-                println!("  (1 to {}, or ?)", qq.answers.len());
-                continue;
+        print!("{}", question(q));
+        let pick = loop {
+            match quiz_answer(q, &ask(&format!("Your answer, 0 to {n}: "))?) {
+                Some(p) => break p,
+                None => println!("Type a number from 1 to {n}, or 0 if you're not sure."),
             }
         };
+        let next = pick.map_or(Next::Unknown, |k| QUESTIONS[q].answers[k].next);
         answers.push(said(q, pick));
         match next {
             Next::Ask(n) => q = n,
@@ -372,11 +491,14 @@ fn quiz(o: &Opts) -> Result<(), String> {
         Some(b) => println!("It looks like the {} ({b}).", l.name),
         None => println!("It looks like the {}.", l.name),
     }
-    println!("Check yours:");
+    println!("Check that yours has:");
     for line in l.looks {
-        println!("  [ ] {line}");
+        println!("  {line}");
     }
-    println!("Not sure? {} shows photos of the {} to compare with yours.", l.page(), l.name);
+    println!("Not sure? {} describes the {}, with photos.", l.page(), l.name);
+    if let What::Board(b) = l.what {
+        println!("Or let rockslop look: rockslop-cli probe {} names the model over USB, and writes nothing.", b.kind().id());
+    }
     println!();
     // a release with a build for it (the demo has them all), and for a
     // model that waits for its release, the newest naming it
@@ -425,8 +547,8 @@ fn quiz(o: &Opts) -> Result<(), String> {
 fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     let mut h = hub(o);
     h.send(Cmd::Survey(true));
-    println!("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
-    println!("Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.");
+    say("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
+    say("Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.");
     let t0 = Instant::now();
     let (mut base, mut found, mut hinted) = (None, None, false);
     // a player plugged in already is taken only after a while with nothing
@@ -465,7 +587,7 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
             h.send(Cmd::Survey(true));
         }
         if !hinted && t0.elapsed() > Duration::from_secs(20) {
-            println!("Nothing new yet. Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
+            say("Nothing new yet. Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
             hinted = true;
         }
         if t0.elapsed() > o.wait {
@@ -475,7 +597,7 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     }
     let mut p = found.unwrap();
     if let (Class::Known { family, rom: false }, false) = (Class::of(&p), o.as_is) {
-        println!("found    {}  ({}, in its own firmware)", p.describe(), family.chip());
+        println!("found    {} ({}, in its own firmware)", p.describe(), family.chip());
         p = download_mode(&mut h, o, base.unwrap_or_default(), p, family, t0)?;
     }
     let class = Class::of(&p);
@@ -502,7 +624,7 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     let r = run(&mut h, true, None);
     // done or not, it's still in download mode: the way out
     if let Some((how, stays)) = triage::way_out(class) {
-        println!("{how}{}", if stays { format!(" {}", triage::WAY_OUT[4]) } else { String::new() });
+        say(&format!("{how}{}", if stays { format!(" {}", triage::WAY_OUT[4]) } else { String::new() }));
     }
     r
 }
@@ -511,14 +633,14 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
 /// from `base` for it to come back there: the player in download mode.
 fn download_mode(h: &mut Hub, o: &Opts, mut base: Vec<Plugged>, mut p: Plugged, family: Family, t0: Instant) -> Result<Plugged, String> {
     let keys = match family {
-        Family::Sl6801 => "Down first (VOL on a wheel), then Left (previous), then Right (next), then the others",
+        Family::Sl6801 => "Down first (the bottom of the round pad, VOL on some), then Left (previous), then Right (next), then the others",
         Family::Sl6806 => "M first, then Power + Vol-, then Vol-, then the others",
         Family::Lark => "the on/off key first, then the others",
     };
     println!("Triage reads the most in download mode. To get there:");
     println!("  1. Unplug the player and switch it off.");
     println!("  2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.");
-    println!("  3. In download mode the screen stays dark, and this says so. If the screen lights up, unplug it and try the next key.");
+    say("  3. rockslop says whether it worked, a few seconds later. (In download mode the screen stays dark.) If it didn't, unplug it and try the next key.");
     println!("  Try {keys}.");
     println!("(Can't get there? rockslop-cli triage --as-is saves what USB tells.)");
     let mut gone = false;
@@ -645,7 +767,7 @@ fn confirm(o: &Opts, what: &str) -> Result<(), String> {
     }
     terminal(what)?;
     let brakes = if rockslop::device::no_brakes() { "NO BRAKES: " } else { "" };
-    if matches!(ask(&format!("{brakes}{what}? [y/N] "))?.trim(), "y" | "Y" | "yes") {
+    if matches!(ask(&format!("{brakes}{what}? Type y for yes. Just Enter means no: "))?.trim().to_lowercase().as_str(), "y" | "yes") {
         Ok(())
     } else {
         Err(err!(E801, "cancelled"))
@@ -683,9 +805,9 @@ fn waiver(o: &Opts) -> Result<(), String> {
     }
     println!();
     for (k, (head, body)) in consent::CLAUSES.iter().enumerate() {
-        println!("  {:02}  {head}", k + 1);
-        for l in wrap(body, 68) {
-            println!("      {l}");
+        println!("  {} of {}: {head}", k + 1, consent::CLAUSES.len());
+        for l in wrap(body, 74) {
+            println!("  {l}");
         }
         println!();
     }
@@ -732,6 +854,7 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
     // asking. The hub doesn't look while it asks, so until its next look
     // a player already back in download mode still shows as it was.
     let mut fresh = false;
+    let mut minutes = 0;
     loop {
         for e in h.poll() {
             match e {
@@ -754,31 +877,34 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
         // asked, and still running Rockbox: the keys after all
         if kind == Kind::Yp3 && kicked && !by_hand && s.is_some_and(|x| x.0 == Mode::Rockbox) {
             by_hand = true;
-            println!("so by hand: {}", yp3_by_hand(model));
+            say(&format!("It didn't restart by itself. {}", yp3_by_hand(model)));
         }
         if said != Some(s) {
             said = Some(s);
             match (kind, s) {
                 (_, Some((Mode::Rom, true))) => {
-                    println!("{} found in download mode", kind.name());
+                    println!("{} found in download mode. If you are holding a key, let go.", kind.name());
                     return Ok(());
                 }
                 (_, Some((_, false))) => {
                     return Err(err!(E202, "{} is connected but this user may not open it: {}", kind.name(), permission_hint()))
                 }
-                (Kind::Yp3, None) => println!("waiting for the {}: {}", model.map_or("YP3", Board::name), yp3_by_hand(model)),
+                (Kind::Yp3, None) => {
+                    println!("waiting for the {} in download mode", model.map_or("YP3", Board::name));
+                    say(&yp3_by_hand(model));
+                }
                 (Kind::Yp3, Some((Mode::Rockbox, _))) if !kicked => println!("the {} is running Rockbox: asking it to restart in download mode", model.map_or("YP3", Board::name)),
-                (Kind::Yp3, Some((m, _))) => println!("the {} is running {}: {}", model.map_or("YP3", Board::name), mode_name(m), yp3_by_hand(model)),
+                (Kind::Yp3, Some((m, _))) => say(&format!("The {} is running {}. {}", model.map_or("YP3", Board::name), mode_name(m), yp3_by_hand(model))),
                 (Kind::Ts17, None) => println!("waiting for the TS17: connect it over USB, switched on"),
                 (Kind::Ts17, Some((Mode::Stock, _))) => println!("stock firmware: asking it to reboot into download mode"),
                 (Kind::Ts17, Some((m, _))) => {
-                    println!(
-                        "the TS17 is running {}: unplug it and switch it off. Then hold Down (or POWER), plug in USB and keep\n  holding about 3 s: the screen stays dark. (Or in Rockbox: System > Debug > Reboot to USB download mode.)",
+                    say(&format!(
+                        "The TS17 is running {}. Unplug it and switch it off. Then hold Down, the bottom of the ring of keys, or the power key, on the bottom edge. Plug in USB, and keep holding until rockslop says it is found. (Or in Rockbox: System > Debug > Reboot to USB download mode.)",
                         mode_name(m)
-                    )
+                    ))
                 }
-                (Kind::Yp4, None) => println!("{}", m_usb(None)),
-                (Kind::Yp4, Some((m, _))) => println!("the {} is running {}: unplug it. {}", told.map_or("player", Board::name), mode_name(m), m_usb(told)),
+                (Kind::Yp4, None) => say(&format!("Waiting for the player. {}", m_usb(model))),
+                (Kind::Yp4, Some((m, _))) => say(&format!("The {} is running {}. Unplug it. {}", told.map_or("player", Board::name), mode_name(m), m_usb(told))),
             }
         }
         let asks = match kind {
@@ -794,42 +920,54 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
         if t0.elapsed() > o.wait {
             return Err(err!(E201, "timed out waiting for the player"));
         }
+        // a minute of silence could be a hang
+        if t0.elapsed().as_secs() / 60 > minutes {
+            minutes += 1;
+            println!("still waiting for the player: {} s left", o.wait.saturating_sub(t0.elapsed()).as_secs());
+        }
         std::thread::sleep(Duration::from_millis(100));
     }
 }
 
 /// How a YP3-family player gets to download mode by hand: each board
 /// reads its own boot key, and the S and A switch off with a slide
-/// switch, the V with Power; all of them when the model isn't known.
+/// switch, the V and T28M with Power; all of them when the model isn't
+/// known. Every key by where it is, for someone who can't see it.
 fn yp3_by_hand(model: Option<Board>) -> String {
-    let tail = "while connecting USB; release once it is found";
+    let tail = "While you hold it, plug in USB, and let go once rockslop says the player is found. The screen stays dark.";
+    let held = "Hold the player with the screen facing you and the round pad below it.";
     match model {
-        Some(Board::Yp3S) => format!("unplug it and slide its power switch off, then hold Left\n  (left of the round pad) {tail}"),
-        Some(Board::Yp3A) => format!("unplug it and slide its power switch off, then hold Right\n  (right of the round pad) {tail}"),
-        Some(Board::Yp3V) => format!("unplug it and power it off (hold Power, on the side), then hold Vol+\n  {tail}"),
+        Some(Board::Yp3S) => format!("{held} Unplug it, and slide its power switch, on the bottom edge, to off. Then hold Left, the left side of the round pad. {tail}"),
+        Some(Board::Yp3A) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Right, the right side of the round pad. {tail}"),
+        Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
+        Some(Board::Yp3T28m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(_) => format!(
-            "unplug it and power it off (hold the centre key), then hold Down\n  (bottom of the wheel; Vol+ on a look-alike with volume keys on the side)\n  {tail}. (Or hold Down and tap RESET.)"
+            "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
         ),
         None => format!(
-            "unplug it and switch it off, then hold its boot key\n  {tail}.\n  \
-             YP3:   power off holding the centre key; hold Down (bottom of the wheel),\n         \
-             or hold Down and tap RESET\n  \
-             YP3-S: slide the power switch off; hold Left (left of the round pad)\n  \
-             YP3-A: slide the power switch off; hold Right (right of the round pad)\n  \
-             YP3-V: power off holding Power (on the side); hold Vol+"
+            "{held} Unplug it, switch it off, then hold its download key. Which key depends on the model:\n\
+             YP3, with no switch and no keys on its edges: switch it off by holding the centre key, then hold Down, the bottom of the pad.\n\
+             YP3-S, with a slide switch on the bottom edge: slide it to off, then hold Left, the left side of the pad.\n\
+             YP3-A, with a slide switch on the top edge: slide it to off, then hold Right, the right side of the pad.\n\
+             YP3-V, with power and volume keys on the right edge: hold Power to switch it off, then hold volume up.\n\
+             {tail}"
         ),
     }
 }
 
-/// The YP4 family's way into download mode.
 /// How a YP4-family player gets to download mode: its own key, or all
 /// three when the model isn't known.
 fn m_usb(model: Option<Board>) -> String {
-    let key = match model.and_then(Board::rom_key) {
-        Some(k) => k.to_string(),
-        None => "its key (YP4: M, M7: POWER + VOL-, D30: VOL-)".to_string(),
+    let place = |b: Board| match b {
+        Board::Yp4 => "M, the separate key above and to the left of the round pad",
+        Board::M7 => "Power, on the left edge, and volume down, on the right edge, together",
+        _ => "volume down, on the right edge",
     };
-    format!("switch the player off, then hold {key} while connecting USB, and keep holding until it is found")
+    let key = match model.filter(|b| b.rom_key().is_some()) {
+        Some(b) => format!("hold {}", place(b)),
+        None => format!("hold its download key. On the YP4: {}. On the M7: {}. On the D30: {}", place(Board::Yp4), place(Board::M7), place(Board::D30)),
+    };
+    format!("Switch the player off, then {key}. While you hold, plug in USB, and keep holding until rockslop says it is found.")
 }
 
 /// The YP4 family's download mode may close soon after it opens: the user
@@ -842,8 +980,8 @@ fn arm_yp4(o: &Opts, h: &mut Hub, model: Option<Board>, what: &str) -> Result<()
     }
     println!("if its battery is nearly flat, charge it on USB first");
     confirm(o, what)?;
-    println!("if it stops part way, nothing is lost for good: {}, and run this again", m_usb(model));
-    println!("{}", m_usb(model));
+    say(&m_usb(model));
+    say("If it stops part way, nothing is lost for good: do the same again, and run this again.");
     Ok(())
 }
 
@@ -857,18 +995,18 @@ fn permission_hint() -> &'static str {
     }
 }
 
-fn probe(o: &Opts, kind: Kind) -> Result<(), String> {
+fn probe(o: &Opts, kind: Kind, model: Option<Board>) -> Result<(), String> {
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind, None)?;
+    wait_rom(o, &mut h, kind, model)?;
     h.send(Cmd::Probe(kind));
     run(&mut h, false, None)
 }
 
 /// Leave download mode: reset the player into whatever its flash holds.
 /// Nothing is read back and nothing is written.
-fn boot(o: &Opts, kind: Kind) -> Result<(), String> {
+fn boot(o: &Opts, kind: Kind, model: Option<Board>) -> Result<(), String> {
     let mut h = hub(o);
-    wait_rom(o, &mut h, kind, None)?;
+    wait_rom(o, &mut h, kind, model)?;
     h.send(Cmd::Boot(kind));
     run(&mut h, false, None)
 }
@@ -1049,10 +1187,10 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let model = named.or_else(|| Board::from_id(pkg.get("target").unwrap_or("")).filter(|_| kind == Kind::Yp4));
     if kind == Kind::Yp4 {
         let name = model.map_or(kind.name(), Board::name);
-        arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", path.display()))?;
+        arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", file_name(path)))?;
     } else {
         wait_rom(o, &mut h, kind, model)?;
-        confirm(o, &format!("Back up and flash {} with {}", kind.name(), path.display()))?;
+        confirm(o, &format!("Back up and flash {} with {}", kind.name(), file_name(path)))?;
     }
     // `yp3` names the family as often as the model: only another name is a
     // pick for the model flag
@@ -1086,7 +1224,7 @@ fn reader(o: &Opts, path: &Path) -> Result<(), String> {
         println!("this package has nothing for the card");
         return Ok(());
     }
-    println!("switch the player off, take its microSD card out, and put it in a card reader on this computer");
+    println!("Switch the player off, take its microSD card out, and put it in a card reader on this computer. rockslop waits for it.");
     let mut h = hub(o);
     h.send(Cmd::FindCard);
     let offer = 'wait: loop {
@@ -1121,10 +1259,15 @@ fn sync(o: &Opts, path: &Path) -> Result<(), String> {
         return Ok(());
     }
     println!("for a {} whose flash holds this firmware already, running Rockbox and plugged in", kind.name());
-    confirm(o, &format!("Update the {}'s card from {}", kind.name(), path.display()))?;
+    confirm(o, &format!("Update the {}'s card from {}", kind.name(), file_name(path)))?;
     let mut h = hub(o);
     h.send(Cmd::Sync { kind, package: path.to_path_buf() });
     run(&mut h, true, Some(path))
+}
+
+/// A path's last part: the whole of one is a lot to listen to.
+fn file_name(p: &Path) -> String {
+    p.file_name().unwrap_or(p.as_os_str()).to_string_lossy().into_owned()
 }
 
 /// A file that isn't a package: a whole-flash image.
@@ -1135,10 +1278,7 @@ fn is_image(arg: &str) -> bool {
 fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
     let image = match image {
         Some(p) if o.send_it => {
-            println!("!!! --effing-send-it: {} goes on as it is.", p.display());
-            println!("!!! No checks on what it is: model, unit, stock or not, boot loader. The player's flash is");
-            println!("!!! backed up first, and only its firmware window is written (never the boot loader, table");
-            println!("!!! or settings). If it doesn't start, the way back is its backup, from download mode.");
+            say(&format!("--effing-send-it: {} goes on as it is. No checks on what it is: model, unit, stock or not, boot loader. The player's flash is backed up first, and only its firmware window is written (never the boot loader, table or settings). If it doesn't start, the way back is its backup, from download mode.", p.display()));
             p
         }
         Some(p) => {
@@ -1220,15 +1360,111 @@ fn card() {
     }
 }
 
-fn log(l: Lvl, s: &str) {
+/// Something the user reads or acts on, in lines of words.
+fn say(msg: &str) {
+    for l in msg.lines().flat_map(|l| wrap(l, 78)) {
+        println!("{l}");
+    }
+}
+
+/// The user's part, on its own and with the terminal's bell: easily missed
+/// among the progress lines.
+fn your_turn(msg: &str) {
+    println!("{}", if std::io::stdout().is_terminal() { "\x07" } else { "" });
+    say(msg);
+}
+
+/// A log line as it is printed: no arrows, and no checksum to listen to
+/// (rockslop.log has it).
+fn plain(l: Lvl, s: &str) -> Option<String> {
     let tag = match l {
-        Lvl::Info => "  ",
-        Lvl::Ok => "  ",
-        Lvl::Warn => "! ",
-        Lvl::Err => "x ",
-        Lvl::Dim => return,
+        Lvl::Info | Lvl::Ok => "",
+        Lvl::Warn => "attention: ",
+        Lvl::Err => "error: ",
+        Lvl::Dim => return None,
     };
-    println!("{tag}{s}");
+    let s = s.split("  sha256 ").next().unwrap_or(s);
+    Some(format!("  {tag}{}", s.replace(" -> ", ": ")))
+}
+
+fn log(l: Lvl, s: &str) {
+    if let Some(s) = plain(l, s) {
+        println!("{s}");
+    }
+}
+
+/// A warning that only repeats a `your_turn`: the one right after it
+/// (`after`), or the YP4 family's restart, which comes right before; and
+/// where triage's archive is, which its end says.
+fn said_twice(s: &str, after: bool) -> bool {
+    let same = ["no USB disk from Rockbox", "more than one player", "the player sees no microSD card", "no media"];
+    after && same.iter().any(|p| s.starts_with(p)) || s.ends_with("its card is next") || s.starts_with("triage archive")
+}
+
+/// A result of the probe, its verdict in words.
+fn finding(k: &str, v: &str, ok: Option<bool>) -> String {
+    let k = if k == "CELL" { "BATTERY" } else { k };
+    let verdict = match ok {
+        Some(true) => ", ok",
+        Some(false) => ", FAILED",
+        None => "",
+    };
+    format!("  {k}: {v}{verdict}")
+}
+
+/// What a job does now, and the word its progress goes by.
+fn stage(p: Phase) -> (&'static str, &'static str) {
+    match p {
+        Phase::Connect => ("Connecting to the player.", "connecting"),
+        Phase::Probe => ("Identifying the player.", "identifying"),
+        Phase::Backup => ("Reading the player's flash into a file.", "reading"),
+        Phase::Verify => ("Checking.", "checking"),
+        Phase::Write => ("Writing to the player's flash. Leave it plugged in.", "writing"),
+        Phase::Check => ("Checking what was written.", "checking"),
+        Phase::Reboot => ("Restarting the player.", "restarting"),
+        Phase::Sync => ("The card: Rockbox's files go on the player's microSD card.", "card"),
+        Phase::Eject => ("Ejecting the card.", "ejecting"),
+        Phase::Done => ("", ""),
+    }
+}
+
+/// What tells a YP3-family model by touch.
+fn feel(b: Board) -> &'static str {
+    match b {
+        Board::Yp3 => "no switch and no keys on its edges, only a reset pinhole on the right one",
+        Board::Yp3S => "a slide switch on the bottom edge",
+        Board::Yp3A => "a slide switch on the top edge, and an aluminum case",
+        Board::Yp3V => "a round pad on the front, and power and volume keys on the right edge",
+        Board::Yp3T28m => "a smooth front, all touchscreen, and three keys on the right edge",
+        _ => "",
+    }
+}
+
+/// The install's question about the model, its answers in words.
+fn which_model(models: &[Board], failed: bool) -> String {
+    let mut s = String::from(if failed {
+        "The key test couldn't tell which model this is. Which is it?\n"
+    } else {
+        "Which model is this player? Its firmware doesn't say. Rockbox needs to be told, and keeps the answer in the player's flash.\n"
+    });
+    for (n, b) in models.iter().enumerate() {
+        s += &format!("  {} for the {}: {}\n", n + 1, b.name(), feel(*b));
+    }
+    s + "  t to test its keys: rockslop names two to press\n  l to leave it to Rockbox's own guess\nType one of these, then press Enter."
+}
+
+/// Where each of `KEY_ASK` is.
+fn key_place(i: usize) -> &'static str {
+    match KEY_ASK[i] {
+        "UP" => "the top of the round pad",
+        "DOWN" => "the bottom of the round pad",
+        "LEFT" => "the left side of the round pad",
+        "RIGHT" => "the right side of the round pad",
+        "CENTRE" => "the middle of the round pad. A short tap: don't hold it",
+        "VOL+" => "volume up, on an edge",
+        "VOL-" => "volume down, on an edge",
+        _ => "on an edge. A short tap: don't hold it",
+    }
 }
 
 /// Print a job's events until it finishes. A job that fails at the card
@@ -1245,83 +1481,60 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
     // with the brakes off: a failed check waits for its yes or no
     let mut past = false;
     let mut phase = None;
+    // the last event was a "your turn"; and how to answer the key test
+    // was said
+    let (mut said, mut told_keys) = (false, false);
     loop {
         for e in h.poll() {
+            let after = std::mem::take(&mut said);
             match e {
                 Event::Phase(p) => {
                     bar.done();
                     if p != Phase::Done {
-                        println!("[{}]", p.label().to_lowercase());
+                        println!("{}", stage(p).0);
                     }
                     phase = Some(p);
                 }
-                Event::Progress(f) => bar.set(phase.map(|p| p.label()).unwrap_or(""), f),
+                Event::Progress(f) => bar.set(phase.map_or("", |p| stage(p).1), f),
                 Event::Log(l, s) => {
-                    bar.done();
-                    log(l, &s);
+                    // the warning that comes with a "your turn" says it again
+                    if !(l == Lvl::Warn && said_twice(&s, after)) {
+                        log(l, &s);
+                    }
                 }
                 Event::Probe(k, v, ok) => {
-                    bar.done();
-                    let mark = match ok {
-                        Some(true) => "ok",
-                        Some(false) => "FAIL",
-                        None => "",
-                    };
-                    println!("  {k:<10} {v:<44} {mark}");
+                    println!("{}", finding(&k, &v, ok));
                 }
                 Event::NeedCard(true) => {
-                    bar.done();
-                    println!("! the player sees no microSD card: push one all the way in, then restart the player (unplug it, turn it off and on, plug it back in)");
+                    said = true;
+                    your_turn("The player sees no microSD card. Push one all the way in. Then restart the player: unplug it, turn it off and on, and plug it back in. rockslop waits for it.");
                 }
-                // easily missed among the progress lines: a banner, and the
-                // terminal's bell
                 Event::Several(true) => {
-                    bar.done();
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!("{bell}");
-                    println!("!!! MORE THAN ONE PLAYER running Rockbox is plugged in: nothing tells which card");
-                    println!("!!! is this one's. Unplug all but the one being installed; the card step then goes on.");
-                    println!();
+                    said = true;
+                    your_turn("More than one player running Rockbox is plugged in, and nothing tells which card is this one's. Unplug all but the one being installed. The card step then goes on.");
                 }
-                // the user's part: loud
                 Event::NeedRestart(true) => {
-                    bar.done();
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!("{bell}");
-                    println!("!!! RESTART IT INTO ROCKBOX: unplug the player, then hold its power key (on the YP4,");
-                    println!("!!! the centre of the d-pad) 10 seconds or more. Plug it back in: its card is next.");
-                    println!();
+                    your_turn("Restart the player into Rockbox. Unplug it, then hold its power key 10 seconds or more (on the YP4, the centre of the round pad). Then plug it back in: its card is next.");
                 }
                 Event::NeedDisk(true) => {
-                    bar.done();
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!("{bell}");
-                    println!("!!! NO USB DISK from Rockbox: is it set to charge only? On the player:");
-                    println!("!!! Settings > General Settings > System > USB > USB Mode: Mass Storage");
-                    println!("!!! (or unplug it, hold any key, and plug it back in)");
-                    println!();
+                    said = true;
+                    your_turn("Rockbox shows no USB disk. It may be set to charge only. Unplug the player, hold any key, and plug it back in. To change it for good, on the player: Settings, General Settings, System, USB, USB Mode, Mass Storage.");
                 }
                 Event::Ready if !job => return Ok(()),
                 // the install's question about the model: the user's part
                 Event::Model(m) => {
                     bar.done();
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
                     match &m {
                         Some(ModelStep::Ask { models, failed }) => {
                             choices = models.clone();
-                            println!();
-                            if *failed {
-                                println!("!!! The key test couldn't tell which model this is.");
-                            } else {
-                                println!("!!! WHICH MODEL IS THIS PLAYER? Its firmware doesn't say: Rockbox needs to be told, and keeps the answer in the player's flash.");
-                            }
-                            for (n, b) in models.iter().enumerate() {
-                                println!("      {}  {}", n + 1, b.name());
-                            }
-                            println!("{bell}>>> its number, or  t + Enter: test its keys (rockslop names two to press)  ·  l + Enter: leave it to Rockbox's own guess");
+                            your_turn(&which_model(models, *failed));
                         }
                         Some(ModelStep::Looks(b)) => {
-                            println!("{bell}>>> The keys look like a {}.   Enter: yes · a number from the list: another model · l + Enter: leave it", b.name());
+                            your_turn(&format!(
+                                "The keys look like the {}: {}. Is that right? Press Enter for yes, or type the number of another model, or l to leave it to Rockbox's own guess, then press Enter.",
+                                b.name(),
+                                feel(*b)
+                            ));
                         }
                         None => {}
                     }
@@ -1334,13 +1547,8 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 // user's word before it goes on
                 Event::Past(e) => {
                     bar.done();
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
-                    println!("{bell}");
-                    println!("!!! NO BRAKES: this would have stopped here:");
-                    for l in wrap(&e, 74) {
-                        println!("!!!   {l}");
-                    }
-                    println!(">>> go on past it anyway? that may brick the player.   y + Enter: go on · Enter: stop here");
+                    your_turn(&format!("NO BRAKES: this would have stopped here. {e}"));
+                    say("Go on past it anyway? That may brick the player. Type y, then Enter, to go on. Just Enter stops here.");
                     if lines.is_none() {
                         lines = Some(read_lines());
                     }
@@ -1348,27 +1556,34 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 }
                 // the key capture: the user's part, loud
                 Event::Keys(k) => {
-                    let bell = if std::io::stdout().is_terminal() { "\x07" } else { "" };
                     match k {
                         Some(KeyStep::Wait) => {
-                            bar.done();
-                            println!();
                             if std::io::stdin().is_terminal() {
-                                println!("{bell}!!! KEY TEST: hands off the player. Press Enter to start: rockslop then names each key to press, one at a time. (s + Enter: leave the key test out)");
+                                your_turn("Key test. Take your hands off the player, then press Enter to start. rockslop then names each key to press, one at a time. To leave the key test out, type s, then Enter.");
                                 let rx = read_lines();
                                 lines = Some(rx);
                             } else {
-                                println!("!!! KEY TEST: starting (no terminal to answer from): rockslop names each key, and waits {KEYS_ASK} s for it");
+                                println!("Key test: starting, as there is no terminal to answer from. rockslop names each key, and waits {} s for it.", keys_ask());
                                 h.key_input(KeyInput::Start);
                             }
                         }
-                        Some(KeyStep::Rest(s)) if s == KEYS_REST => println!("!!! HANDS OFF THE KEYS: rockslop reads them at rest first ({KEYS_REST} s)"),
-                        Some(KeyStep::Ask(i, s)) if s == KEYS_ASK => {
-                            let tap = if matches!(KEY_ASK[i], "CENTRE" | "POWER") { " (a tap: don't hold it)" } else { "" };
-                            println!("{bell}>>> press {} on the player, once, then let go{tap}.   Enter: I pressed it, nothing happened · n + Enter: not on this player", KEY_ASK[i]);
+                        Some(KeyStep::Rest(s)) if s == KEYS_REST => {
+                            told_keys = false;
+                            println!("Keep your hands off the keys for {KEYS_REST} seconds: rockslop reads them at rest first.");
                         }
-                        Some(KeyStep::Other(n, s)) if s == KEYS_ASK => {
-                            println!("{bell}>>> another key not listed ({}): press it once, then let go, and note which it was (the issue asks).   Enter: no more keys · p + Enter: I pressed it, nothing happened", n + 1);
+                        Some(KeyStep::Ask(i, s)) if s == keys_ask() => {
+                            // how to answer, once
+                            if !std::mem::replace(&mut told_keys, true) {
+                                say(&format!("rockslop names each key, and waits {} seconds for it. Press it once, then let go, with the screen facing you. If you pressed it and rockslop doesn't go on, press Enter here. If the player has no such key, type n, then Enter.", keys_ask()));
+                            }
+                            your_turn(&format!("Press {}: {}.", KEY_ASK[i], key_place(i)));
+                        }
+                        Some(KeyStep::Other(n, s)) if s == keys_ask() => {
+                            your_turn(if n == 0 {
+                                "Has it any other key? Press it once, then let go, and note which it was: the issue asks. If there are no more, press Enter here. If you pressed one and rockslop doesn't go on, type p, then Enter."
+                            } else {
+                                "And another? Press it, or Enter here if there are no more."
+                            });
                         }
                         None => println!("key test done"),
                         _ => {}
@@ -1386,13 +1601,20 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 Event::Triaged(r) => {
                     bar.done();
                     println!("archive  {}", r.path.display());
+                    // the filled-in link is a page long to listen to: in a
+                    // file, with a short one here
+                    let link = r.path.with_extension("link.txt");
+                    let filled = std::fs::write(&link, format!("{}\n", r.url())).is_ok();
                     match &r.known {
                         // not a new player
-                        Some(m) => println!("This is a {m}: a player rockslop knows (rockslop-cli releases shows whether Rockbox is out for it). Something not working? Open this link to report a bug, and attach the file there."),
-                        None => println!("Open this link: it fills in a new-player issue. Attach the file there, with photos of the front, the back and every edge."),
+                        Some(m) => say(&format!("This is a {m}: a player rockslop knows (rockslop-cli releases shows whether Rockbox is out for it). Something not working? Report a bug at the address below, and attach the archive there.")),
+                        None => say("Open a new-player issue at the address below, and attach the archive there, with photos of the front, the back and every edge if you can."),
                     }
-                    println!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL);
-                    println!("  {}", r.url());
+                    say(&format!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL));
+                    println!("{}/new{}", rockslop::ISSUES, if r.known.is_some() { "" } else { "?template=new-player.yml" });
+                    if filled {
+                        println!("The same address with the form filled in is long, so it is in this file: {}", link.display());
+                    }
                     return Ok(());
                 }
                 Event::Done(out) => {
@@ -1436,12 +1658,13 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                 let named = l.parse::<usize>().ok().and_then(|n| choices.get(n.wrapping_sub(1)).copied());
                 let input = match (&model, l.as_str()) {
                     (Some(ModelStep::Ask { .. }), "t") => Some(ModelInput::Test),
-                    (Some(ModelStep::Looks(_)), "") => Some(ModelInput::Yes),
+                    (Some(ModelStep::Looks(_)), "" | "y" | "yes") => Some(ModelInput::Yes),
                     (_, "l") => Some(ModelInput::Leave),
                     _ => named.map(ModelInput::Pick),
                 };
-                if let Some(i) = input {
-                    h.model_input(i);
+                match input {
+                    Some(i) => h.model_input(i),
+                    None => println!("Not one of the choices. Type a number from 1 to {}, or l, then press Enter.", choices.len()),
                 }
                 continue;
             }
@@ -1477,34 +1700,157 @@ fn read_lines() -> std::sync::mpsc::Receiver<String> {
     rx
 }
 
-/// A one-line progress bar on a terminal; occasional lines otherwise.
+/// A long step's progress: a line every so often, never redrawn (a screen
+/// reader reads every redraw out), and none for a step that is soon over.
 struct Bar {
-    tty: bool,
-    shown: bool,
+    /// when the last line was, or the step began
+    since: Option<Instant>,
     last: f32,
 }
 
+/// At least this long between two progress lines, and this much further.
+const BAR_EVERY: Duration = Duration::from_secs(10);
+const BAR_STEP: f32 = 0.05;
+
 impl Bar {
     fn new() -> Bar {
-        Bar { tty: std::io::stdout().is_terminal(), shown: false, last: -1.0 }
+        Bar { since: None, last: 0.0 }
     }
     fn set(&mut self, what: &str, f: f32) {
-        let f = f.clamp(0.0, 1.0);
-        if self.tty {
-            let n = (f * 30.0) as usize;
-            print!("\r  {:<9} [{}{}] {:3.0}%", what.to_lowercase(), "#".repeat(n), ".".repeat(30 - n), f * 100.0);
-            let _ = std::io::stdout().flush();
-            self.shown = true;
-        } else if f - self.last >= 0.25 || (f >= 1.0 && self.last < 1.0) {
-            println!("  {} {:3.0}%", what.to_lowercase(), f * 100.0);
-            self.last = f;
+        if let Some(l) = self.line(what, f, Instant::now()) {
+            println!("{l}");
         }
     }
-    fn done(&mut self) {
-        if self.shown {
-            println!();
-            self.shown = false;
+    fn line(&mut self, what: &str, f: f32, now: Instant) -> Option<String> {
+        let since = *self.since.get_or_insert(now);
+        let f = f.clamp(0.0, 1.0);
+        // back at the start: another step
+        self.last = self.last.min(f);
+        if now.duration_since(since) < BAR_EVERY || f - self.last < BAR_STEP {
+            return None;
         }
-        self.last = -1.0;
+        (self.since, self.last) = (Some(now), f);
+        Some(format!("  {what}: {:.0}%", f * 100.0))
+    }
+    fn done(&mut self) {
+        *self = Bar::new();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Nothing a screen reader reads as noise, or skips.
+    fn spoken(s: &str) {
+        for bad in ["!!!", ">>>", "->", "\u{b7}", "[y/N]", "[ ]", "\r", "###"] {
+            assert!(!s.contains(bad), "{bad:?} in {s:?}");
+        }
+    }
+
+    #[test]
+    fn progress_is_said_now_and_then() {
+        let t0 = Instant::now();
+        let at = |s: f32| t0 + Duration::from_secs_f32(s);
+        // a step that is soon over says nothing
+        let mut b = Bar::new();
+        assert!((0..=100).all(|i| b.line("reading", i as f32 / 100.0, at(i as f32 * 0.05)).is_none()));
+        // ten minutes, an event every tenth of a second: a line every 30 s
+        // or so, going up
+        b.done();
+        let lines: Vec<String> = (0..=6000).filter_map(|i| b.line("card", i as f32 / 6000.0, at(i as f32 / 10.0))).collect();
+        assert!((15..=20).contains(&lines.len()), "{lines:?}");
+        assert_eq!(lines[0], "  card: 5%");
+        lines.iter().for_each(|l| spoken(l));
+        // a second pass from 0 is said again
+        b.done();
+        assert!(b.line("checking", 0.0, at(700.0)).is_none());
+        assert_eq!(b.line("checking", 0.5, at(711.0)).as_deref(), Some("  checking: 50%"));
+    }
+
+    #[test]
+    fn quiz_answers_by_number_or_word() {
+        for (q, qq) in QUESTIONS.iter().enumerate() {
+            let text = question(q);
+            spoken(&text);
+            assert!(text.contains("  0 for NOT SURE"));
+            for (k, a) in qq.answers.iter().enumerate() {
+                assert!(text.contains(&format!("  {} for {}", k + 1, a.label)), "{text}");
+                assert_eq!(quiz_answer(q, &format!(" {}\n", k + 1)), Some(Some(k)));
+                // (a label that is a number, "3", is the answer 3 if there is one)
+                assert_eq!(quiz_answer(q, &a.label.to_lowercase()), Some(Some(k)));
+            }
+            assert_eq!(quiz_answer(q, "0"), Some(None));
+            assert_eq!(quiz_answer(q, "?"), Some(None));
+            assert_eq!(quiz_answer(q, ""), None);
+            assert_eq!(quiz_answer(q, "9"), None);
+        }
+    }
+
+    /// Every model's way to download mode says where its key is, and that
+    /// rockslop says when to let go.
+    #[test]
+    fn keys_are_described_by_touch() {
+        for b in Board::ALL {
+            let how = match b.kind() {
+                Kind::Yp3 => yp3_by_hand(Some(b)),
+                Kind::Yp4 => m_usb(Some(b)),
+                Kind::Ts17 => continue,
+            };
+            assert!((how.contains("edge") || how.contains("round pad")) && how.contains("rockslop says"), "{b:?}: {how}");
+            spoken(&how);
+        }
+        assert!(yp3_by_hand(Some(Board::Yp3T28m)).contains("volume up"));
+        for b in Board::of(Kind::Yp3) {
+            assert!(!feel(b).is_empty(), "{b:?}");
+        }
+        for m in Board::of(Kind::Yp3).filter(|b| *b != Board::Yp3T28m) {
+            assert!(yp3_by_hand(None).contains(&format!("{}, with", m.name())));
+        }
+        (0..KEY_ASK.len()).for_each(|i| spoken(key_place(i)));
+    }
+
+    #[test]
+    fn the_model_question_names_every_answer() {
+        let q = which_model(&[Board::Yp3S, Board::Yp3A], false);
+        spoken(&q);
+        for a in ["1 for the YP3-S", "2 for the YP3-A", "t to test its keys", "l to leave it", "press Enter"] {
+            assert!(q.contains(a), "{q}");
+        }
+        assert!(which_model(&[Board::Yp3], true).starts_with("The key test couldn't tell"));
+    }
+
+    #[test]
+    fn log_lines_and_errors_in_words() {
+        assert_eq!(plain(Lvl::Ok, "flash checksum OK  sha256 0011aabb..ccdd2233").unwrap(), "  flash checksum OK");
+        assert_eq!(plain(Lvl::Ok, "backup -> /b/x.bin").unwrap(), "  backup: /b/x.bin");
+        assert_eq!(plain(Lvl::Ok, "119 files read back: sha256 OK").unwrap(), "  119 files read back: sha256 OK");
+        assert_eq!(plain(Lvl::Warn, "low").unwrap(), "  attention: low");
+        assert_eq!(plain(Lvl::Dim, "x"), None);
+        assert_eq!(finding("CELL", "3.94 V", Some(true)), "  BATTERY: 3.94 V, ok");
+        assert_eq!(finding("CHIP", "?", Some(false)), "  CHIP: ?, FAILED");
+        assert_eq!(finding("FLAG", "none", None), "  FLAG: none");
+        // a repeat right after the request itself, only
+        assert!(said_twice("no USB disk from Rockbox yet: if", true) && !said_twice("no USB disk from Rockbox yet: if", false));
+        assert!(!said_twice("the card at /x is set up for the TS17", true));
+        // no button is named that isn't here
+        for k in [Kind::Yp3, Kind::Ts17] {
+            let e = in_commands(&rockslop::device::not_back(k), k.id());
+            assert!(e.contains(&format!("rockslop-cli sync {}", k.id())) && e.contains(&format!("rockslop-cli restore {}", k.id())), "{e}");
+            assert!(!e.contains("SYNC THE CARD") && !e.contains("RETURN TO STOCK"), "{e}");
+        }
+        assert!(!in_commands(&sdcard::not_fat("exfat"), "yp3").contains("press run"));
+    }
+
+    /// Every command the usage of old listed is in the help.
+    #[test]
+    fn help_has_every_command() {
+        let src = include_str!("rockslop-cli.rs");
+        let body = &src[src.find("match args.first()").unwrap()..src.find("_ => return usage(),\n    };").unwrap()];
+        for c in body.split("Some(\"").skip(1).filter_map(|c| c.split('"').next()).filter(|c| !matches!(*c, "show" | "set" | "clear")) {
+            assert!(HELP.contains(&format!("rockslop-cli {c}")), "{c}");
+        }
+        spoken(HELP);
+        assert!(HELP.lines().all(|l| l.len() < 80));
     }
 }

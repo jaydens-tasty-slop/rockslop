@@ -1,0 +1,111 @@
+//! rockslop-cli's output, as a screen reader gets it: the demo's commands
+//! run whole (`--demo`: nothing touches USB), and nothing in what they
+//! print is redrawn, drawn with symbols, or a page of digits.
+
+use sha2::{Digest, Sha256};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+
+fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
+/// An empty folder of this test's own.
+fn scratch(name: &str) -> PathBuf {
+    let d = std::env::temp_dir().join(format!("rockslop-speech-{}-{name}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+/// A small package for `target`.
+fn package(dir: &Path, target: &str, image: &str) -> PathBuf {
+    let files: [(&str, &[u8]); 2] = [(image, &[7; 4096]), ("card/.rockbox/a", b"a")];
+    let sums: String = files.iter().map(|(n, d)| format!("{}  {n}\n", hex(&Sha256::digest(d)))).collect();
+    let manifest = format!("format=2\ntarget={target}\nversion=test\n");
+    let mut t = tar::Builder::new(Vec::new());
+    for (n, d) in [("MANIFEST", manifest.as_bytes()), ("SHA256SUMS", sums.as_bytes())].into_iter().chain(files) {
+        let mut h = tar::Header::new_gnu();
+        h.set_size(d.len() as u64);
+        h.set_mode(0o644);
+        h.set_cksum();
+        t.append_data(&mut h, n, d).unwrap();
+    }
+    let mut w = lzma_rust2::XzWriter::new(Vec::new(), lzma_rust2::XzOptions::with_preset(1)).unwrap();
+    std::io::Write::write_all(&mut w, &t.into_inner().unwrap()).unwrap();
+    let p = dir.join(format!("{target}.tar.xz"));
+    std::fs::write(&p, w.finish().unwrap()).unwrap();
+    p
+}
+
+/// `rockslop-cli --demo ARGS` with no terminal: whether it succeeded, and
+/// all it printed.
+fn demo(dir: &Path, args: &[&str]) -> (bool, String) {
+    let mut c = Command::new(env!("CARGO_BIN_EXE_rockslop-cli"));
+    for v in ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "HOME", "APPDATA", "LOCALAPPDATA", "TMPDIR", "TEMP", "TMP"] {
+        c.env(v, dir);
+    }
+    let o = c.arg("--demo").args(args).stdin(Stdio::null()).output().unwrap();
+    let all = format!("{}{}", String::from_utf8(o.stdout).unwrap(), String::from_utf8(o.stderr).unwrap());
+    for bad in ["\r", "\x07", "\x1b", "!!!", ">>>", " -> ", "[#", "[ ]", "\u{b7}"] {
+        assert!(!all.contains(bad), "{args:?}: {bad:?} in\n{all}");
+    }
+    for w in all.split_whitespace() {
+        assert!(w.len() < 32 || !w.bytes().all(|b| b.is_ascii_hexdigit()), "{args:?}: a hash, {w}");
+        assert!(w.len() < 200, "{args:?}: {w}");
+    }
+    let lines: Vec<&str> = all.lines().filter(|l| !l.is_empty()).collect();
+    for w in lines.windows(2) {
+        assert_ne!(w[0], w[1], "{args:?}: said twice");
+    }
+    (o.status.success(), all)
+}
+
+#[test]
+fn an_install_reads_as_sentences() {
+    let d = scratch("install");
+    let p = package(&d, "yp3", "flash/0x0000e000.bin");
+    let (ok, out) = demo(&d, &["--yes", "--no-backsies", "flash", p.to_str().unwrap()]);
+    assert!(ok, "{out}");
+    let mut rest = out.as_str();
+    for s in ["1 of 3: ", "put a microSD card in", "let go once", "found in download mode", "Writing to the player's flash", "The player sees no microSD card", "done: unplug the player"] {
+        let i = rest.find(s).unwrap_or_else(|| panic!("no {s:?}, or out of order, in\n{out}"));
+        rest = &rest[i..];
+    }
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn a_yp4_install_says_the_restart_once() {
+    let d = scratch("yp4");
+    let p = package(&d, "yp4", "flash/0x00010000.bin");
+    let (ok, out) = demo(&d, &["--yes", "--no-backsies", "flash", p.to_str().unwrap()]);
+    assert!(ok, "{out}");
+    assert_eq!(out.replace('\n', " ").matches("its card is next").count(), 1, "{out}");
+    assert!(out.contains("above and to the left"), "{out}");
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn looking_at_a_player() {
+    let d = scratch("look");
+    let (ok, out) = demo(&d, &["probe", "yp3"]);
+    assert!(ok && out.contains("  BATTERY: ") && out.contains(", ok"), "{out}");
+    let (ok, out) = demo(&d, &["--yes", "triage"]);
+    assert!(ok && out.contains("Press LEFT: the left side of the round pad."), "{out}");
+    // the filled-in link is in its file, not read out
+    let link = out.lines().find_map(|l| l.split_once("in this file: ")).expect("a link file").1;
+    assert!(std::fs::read_to_string(link).unwrap().contains("&rockslop="));
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn mistakes_are_short() {
+    let d = scratch("mistakes");
+    let (ok, out) = demo(&d, &["flassh"]);
+    assert!(!ok && out.lines().count() <= 5 && out.contains("--help"), "{out}");
+    let (ok, out) = demo(&d, &["--help"]);
+    assert!(ok && out.contains("rockslop-cli flash PLAYER"), "{out}");
+    let (ok, out) = demo(&d, &["flash", "nope.tar.xz"]);
+    assert!(!ok && out.starts_with("E101"), "{out}");
+    std::fs::remove_dir_all(&d).unwrap();
+}
