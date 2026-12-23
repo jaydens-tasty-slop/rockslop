@@ -1921,6 +1921,33 @@ fn fill_card(
     kind: Kind,
     pkg: &Package,
     stock: Option<&Backup>,
+    card: sdcard::Card,
+    reader: bool,
+    forget_lang: bool,
+    ev: &Sink,
+) -> Result<(usize, u64, usize), String> {
+    let was = sdcard::Card { mount: card.mount.clone(), volume: card.volume.clone(), disk: card.disk.clone(), fs: card.fs.clone() };
+    ev.warn("leave it plugged in until the card is ejected");
+    let r = fill(kind, pkg, stock, card, reader, forget_lang, ev);
+    if r.is_err() && !CANCEL.load(std::sync::atomic::Ordering::Relaxed) {
+        // the disk can take a moment to go
+        for _ in 0..10 {
+            if sdcard::gone(&was) {
+                return Err(err!(E542, "the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short"));
+            }
+            if was.volume.is_empty() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
+    }
+    r
+}
+
+fn fill(
+    kind: Kind,
+    pkg: &Package,
+    stock: Option<&Backup>,
     mut card: sdcard::Card,
     reader: bool,
     forget_lang: bool,
@@ -1951,12 +1978,27 @@ fn fill_card(
             return Err(err!(E510, "the card needs {} MiB free; it has {} MiB", need >> 20, (sp.free + old) >> 20));
         }
     }
+    // After one cut short, a file that looks right may share its clusters
+    // with one written now: all of them are read back at the end.
+    let cut_short = start_record(&card.mount);
+    if cut_short {
+        ev.warn("the last copy to this card was cut short: this one puts it right, and checks every file again at the end");
+    }
     if old_boot.as_ref().is_some_and(|p| std::fs::remove_file(p).is_ok()) {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }
     let removed = stale.iter().filter(|p| std::fs::remove_file(p).is_ok()).count();
+    let from: std::collections::BTreeSet<&Path> = stale.iter().chain(&old_boot).filter_map(|p| p.parent()).collect();
+    from.into_iter().for_each(sdcard::sync_dir);
     if removed > 0 {
         ev.dim(format!("removed {removed} stale plugin/codec files"));
+    }
+    // The accessible build's voice file, 2.5 MB no other build can speak.
+    // (Only that build's own: a voice file the user put there stays.)
+    let note = std::fs::read_to_string(card.mount.join(RECORD)).unwrap_or_default();
+    if !keep.contains(VOICE) && note.lines().any(|l| l == "flavour=accessible") && std::fs::remove_file(card.mount.join(VOICE)).is_ok() {
+        sdcard::sync_dir(&card.mount.join(".rockbox/langs"));
+        ev.dim(format!("removed {VOICE}: only the accessible build speaks from it"));
     }
     // a switch to another build: what it can't use goes back to its default
     let reset = match reset_settings(&card.mount, &pkg.reset(), pkg.get("flavour")) {
@@ -1980,14 +2022,14 @@ fn fill_card(
         }
     }
     for dir in &pkg.dirs {
-        let _ = std::fs::create_dir_all(card.mount.join(dir));
+        let _ = make_dirs(&card.mount.join(dir));
     }
     // A file the card already holds as the package has it stays as it is:
     // reading it is much quicker than writing it, and checks it as well.
     // Only the files written are read back afterwards.
     let mut done = 0u64;
     let mut sums: Vec<(String, [u8; 32])> = Vec::new();
-    let (mut same, mut same_bytes) = (0usize, 0u64);
+    let (mut same, mut same_bytes, mut written) = (0usize, 0u64, 0usize);
     let wrote = Rc::new(Cell::new(false));
     let mount = card.mount.clone();
     pkg.for_each_card_file(
@@ -2000,16 +2042,20 @@ fn fill_card(
             done += size;
             ev.progress(done as f32 / total.max(1) as f32 * 0.7);
             if wrote.get() {
+                written += 1;
+            }
+            if wrote.get() || cut_short {
                 sums.push((rel.to_string(), sum));
-            } else {
+            }
+            if !wrote.get() {
                 same += 1;
-                same_bytes += size;
+                same_bytes += if cut_short { 0 } else { size };
                 ev.send(Event::Unchanged(rel.to_string(), size));
             }
             Ok(())
         },
     )?;
-    ev.ok(format!("{} files written", sums.len()));
+    ev.ok(format!("{written} files written"));
     if same > 0 {
         ev.ok(format!("{same} files already on the card match the package: left as they are"));
     }
@@ -2025,7 +2071,7 @@ fn fill_card(
         sdcard::drop_cache(&mut card)?;
     }
     if !sums.is_empty() {
-        ev.info("reading the written files back from the card");
+        ev.info(if cut_short { "reading the files back from the card" } else { "reading the written files back from the card" });
     }
     // the files left as they were are checked already. All the rest are
     // read, a bad one or not: how many are bad tells a card that lost one
@@ -2081,7 +2127,7 @@ fn fill_card(
         // touched, and writes them back when any setting changes
         ev.warn("restart the player before changing any setting: that loads the reset theme");
     }
-    Ok((sums.len() + same, total, reset))
+    Ok((written + same, total, reset))
 }
 
 /// Wait for a card to turn up in a card reader: a volume that wasn't there
@@ -2133,6 +2179,29 @@ fn find_reader(ev: &Sink) -> Result<sdcard::Offer, String> {
 /// The card's note of the package it was last set up from (Rockbox
 /// ignores it): which of a touch player's builds it has.
 const RECORD: &str = ".rockbox/rockslop.txt";
+
+/// The accessible build's voice file (pkg.rs checks that it brings one).
+const VOICE: &str = ".rockbox/langs/english.voice";
+
+/// The note's line while a sync is under way: left there, it was cut short.
+const UNFINISHED: &str = "unfinished=1";
+
+/// Marks the card's note, the rest of it as it was; whether the last sync
+/// was cut short.
+fn start_record(mount: &Path) -> bool {
+    let p = mount.join(RECORD);
+    let note = std::fs::read_to_string(&p).unwrap_or_default();
+    if note.lines().any(|l| l == UNFINISHED) {
+        return true;
+    }
+    let _ = make_dirs(&mount.join(".rockbox"));
+    if let Ok(f) = std::fs::File::create(&p) {
+        let _ = (&f).write_all(format!("{note}{UNFINISHED}\n").as_bytes());
+        sdcard::sync_dir(&mount.join(".rockbox"));
+        let _ = sdcard::sync_file(&f);
+    }
+    false
+}
 
 /// The other family's player a card is set up for, as its `.rockbox` says
 /// (rockslop's note, or Rockbox's rockbox-info.txt). None: this family's,
@@ -2208,6 +2277,20 @@ fn drop_settings(cfg: &[u8], keys: &[String]) -> (Vec<u8>, usize) {
     (out, n)
 }
 
+/// A folder and those above it, as create_dir_all, each new one flushed to
+/// the card.
+fn make_dirs(dir: &Path) -> std::io::Result<()> {
+    if dir.is_dir() {
+        return Ok(());
+    }
+    if let Some(up) = dir.parent() {
+        make_dirs(up)?;
+        std::fs::create_dir_all(dir)?;
+        sdcard::sync_dir(up);
+    }
+    Ok(())
+}
+
 type Chunks = Box<dyn FnMut(&[u8]) -> Result<(), String>>;
 
 /// Where one card file's bytes go. Where the card holds a file of the same
@@ -2215,33 +2298,64 @@ type Chunks = Box<dyn FnMut(&[u8]) -> Result<(), String>>;
 /// first difference on (a rebuilt plugin differs in its first few KiB, so
 /// that costs little); otherwise the file is written whole. `wrote` says
 /// whether anything was written; `writing` runs as the first write starts.
+///
+/// The card can be pulled at any moment, so what it holds has to make sense
+/// at each: a file is never emptied to be written again (its entry can then
+/// outlive its hold on its clusters, and the next file takes them), and one
+/// half written over doesn't pass for a plugin: its first bytes, which name
+/// its build, are blank until the rest is on the card.
 fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnMut() + 'static) -> Result<Chunks, String> {
     use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom};
-    // at 0 the file is made afresh; past 0, written over from there
-    fn open_at(p: &Path, at: u64) -> Result<BufWriter<std::fs::File>, String> {
+    const HEAD: u64 = 512;
+    struct Out {
+        w: BufWriter<std::fs::File>,
+        /// the first bytes, written last, and how many there are to hold
+        head: Vec<u8>,
+        hold: usize,
+        /// the file it writes over is longer
+        cut: bool,
+    }
+    // at 0 the file is made, or written over whole; past 0, from there
+    fn open_at(p: &Path, at: u64, size: u64) -> Result<Out, String> {
+        let old = std::fs::metadata(p).map_or(0, |m| m.len());
+        let over = old > 0 && size > 0;
+        let open = || {
+            if at > 0 || over {
+                let mut f = std::fs::OpenOptions::new().write(true).open(p)?;
+                if at == 0 {
+                    f.write_all(&vec![0; old.min(HEAD) as usize])?;
+                    sdcard::sync_file(&f)?;
+                }
+                f.seek(SeekFrom::Start(if at == 0 { size.min(HEAD) } else { at }))?;
+                return Ok(f);
+            }
+            let f = std::fs::File::create(p)?;
+            // its name goes to the card before its bytes
+            if let Some(parent) = p.parent() {
+                sdcard::sync_dir(parent);
+            }
+            Ok(f)
+        };
         if at == 0 {
             if let Some(parent) = p.parent() {
-                std::fs::create_dir_all(parent).map_err(|e| full(&e).unwrap_or_else(|| err!(E520, "{}: {e}", parent.display())))?;
+                make_dirs(parent).map_err(|e| full(&e).unwrap_or_else(|| err!(E520, "{}: {e}", parent.display())))?;
             }
         }
-        let f = if at == 0 {
-            std::fs::File::create(p)
-        } else {
-            std::fs::OpenOptions::new().write(true).open(p).and_then(|mut f| f.seek(SeekFrom::Start(at)).map(|_| f))
-        };
-        Ok(BufWriter::with_capacity(256 << 10, f.map_err(|e| full(&e).unwrap_or_else(|| err!(E521, "{}: {e}", p.display())))?))
+        let f = open().map_err(|e: std::io::Error| full(&e).unwrap_or_else(|| err!(E521, "{}: {e}", p.display())))?;
+        let hold = if at == 0 && over { size.min(HEAD) as usize } else { 0 };
+        Ok(Out { w: BufWriter::with_capacity(256 << 10, f), head: Vec::new(), hold, cut: over && old > size })
     }
     enum To {
         /// the card's copy, how far it matches, a buffer for its bytes
         Compare(BufReader<std::fs::File>, u64, Vec<u8>),
-        Write(BufWriter<std::fs::File>),
+        Write(Out),
     }
     let same_size = std::fs::metadata(&p).is_ok_and(|m| m.is_file() && m.len() == size);
     let mut to = match same_size.then(|| sdcard::open_back(&p).ok()).flatten() {
         Some(f) => To::Compare(BufReader::with_capacity(256 << 10, f), 0, Vec::new()),
         None => {
             writing();
-            To::Write(open_at(&p, 0)?)
+            To::Write(open_at(&p, 0, size)?)
         }
     };
     wrote.set(matches!(to, To::Write(_)));
@@ -2251,20 +2365,39 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
             buf.resize(chunk.len(), 0);
             if card.read_exact(buf).is_ok() && buf[..] == *chunk {
                 *at += chunk.len() as u64;
+                left = left.saturating_sub(chunk.len() as u64);
             } else {
                 let at = *at;
                 writing();
                 wrote.set(true);
-                to = To::Write(open_at(&p, at)?);
+                to = To::Write(open_at(&p, at, size)?);
             }
         }
-        if let To::Write(w) = &mut to {
+        if let To::Write(o) = &mut to {
             let write_err = |e: std::io::Error| full(&e).unwrap_or_else(|| err!(E522, "card write: {e}"));
-            w.write_all(chunk).map_err(write_err)?;
+            let sync_err = |e: std::io::Error| full(&e).unwrap_or_else(|| err!(E523, "card sync: {e}"));
+            let (head, body) = chunk.split_at(chunk.len().min(o.hold - o.head.len()));
+            o.head.extend_from_slice(head);
+            o.w.write_all(body).map_err(write_err)?;
             left = left.saturating_sub(chunk.len() as u64);
             if left == 0 {
-                w.flush().map_err(write_err)?;
-                sdcard::sync_file(w.get_ref()).map_err(|e| full(&e).unwrap_or_else(|| err!(E523, "card sync: {e}")))?;
+                o.w.flush().map_err(write_err)?;
+                let f = o.w.get_mut();
+                if o.cut {
+                    f.set_len(size).map_err(write_err)?;
+                }
+                // The clusters it took, before its entry that points at
+                // them (Linux flushes a file's entry first, a folder's
+                // last): the other way round, a card pulled in between
+                // holds a file whose clusters are free for the next one.
+                if let Some(parent) = p.parent() {
+                    sdcard::sync_dir(parent);
+                }
+                sdcard::sync_file(f).map_err(sync_err)?;
+                if !o.head.is_empty() {
+                    f.seek(SeekFrom::Start(0)).and_then(|_| f.write_all(&o.head)).map_err(write_err)?;
+                    sdcard::sync_file(f).map_err(sync_err)?;
+                }
             }
         }
         Ok(())
@@ -2628,6 +2761,24 @@ mod tests {
         std::fs::write(&p, b"abcd").unwrap();
         assert_eq!(feed(&p, &chunks), (true, 1));
         assert_eq!(std::fs::read(&p).unwrap(), b"abcdefghij");
+        // past the bytes held back, in chunks that straddle them; over a
+        // longer file, a shorter one, one of the same size, an empty one
+        let long: Vec<u8> = (0..2000u32).map(|i| (i % 251) as u8 + 1).collect();
+        let parts: Vec<&[u8]> = [&long[..300], &long[300..900], &long[900..]].to_vec();
+        for old in [3000, 700, 2000, 40, 0] {
+            std::fs::write(&p, vec![7u8; old]).unwrap();
+            assert_eq!(feed(&p, &parts), (true, 1));
+            assert!(std::fs::read(&p).unwrap() == long, "over {old} bytes");
+        }
+        // cut short, it is no plugin of either build: its head is blank
+        std::fs::write(&p, vec![7u8; 2000]).unwrap();
+        let mut sink = card_file(p.clone(), 2000, Rc::new(Cell::new(false)), || {}).unwrap();
+        sink(parts[0]).unwrap();
+        sink(parts[1]).unwrap();
+        drop(sink);
+        assert_eq!(std::fs::read(&p).unwrap()[..512], [0u8; 512]);
+        assert_eq!(feed(&p, &parts), (true, 1));
+        assert!(std::fs::read(&p).unwrap() == long);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
@@ -2648,12 +2799,100 @@ mod tests {
         let pkg = card_package(Kind::Yp3, &path, &ev).unwrap();
         assert_eq!((pkg.files.len(), pkg.card_bytes()), (2, 10));
         // no volume or disk: nothing for eject to act on
-        let card = sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
-        assert_eq!(fill_card(Kind::Yp3, &pkg, None, card, true, false, &ev).unwrap(), (2, 10, 0));
+        let card = |fs: &str| sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: fs.into() };
+        // Rockbox can't read exFAT: refused with the card as it was
+        let e = fill_card(Kind::Yp3, &pkg, None, card("exfat"), true, false, &ev).unwrap_err();
+        assert!(e.starts_with("E511"), "{e}");
+        assert!(mount.join(".rockbox/rocks/old.rock").exists() && !mount.join(RECORD).exists());
+        assert_eq!(fill_card(Kind::Yp3, &pkg, None, card("vfat"), true, false, &ev).unwrap(), (2, 10, 0));
         let same: Vec<String> = rx.try_iter().filter_map(|e| if let Event::Unchanged(f, _) = e { Some(f) } else { None }).collect();
         assert_eq!(same, [".rockbox/rocks/kept.rock"]);
         assert!(!mount.join(".rockbox/rocks/old.rock").exists());
         assert_eq!(std::fs::read(mount.join(".rockbox/fallback.fnt")).unwrap(), b"font");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Unplugged partway: E542, that says to run it again, and no advice to
+    /// format the card.
+    #[test]
+    fn an_unplugged_card_says_run_it_again() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-gone-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let (path, ev) = (dir.join("p.tar.xz"), Sink(std::sync::mpsc::channel().0));
+        let files: [(&str, &[u8]); 2] = [("flash/0x0000e000.bin", b"core"), ("card/.rockbox/a.txt", b"a")];
+        std::fs::write(&path, crate::pkg::tests::package_of("format=2\ntarget=yp3\nboards=yp3\nversion=x\n", &files)).unwrap();
+        // a mount that isn't there, under a file: nothing can be made in it
+        let card = sdcard::Card { mount: path.join("card"), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+        let e = fill_card(Kind::Yp3, &card_package(Kind::Yp3, &path, &ev).unwrap(), None, card, true, false, &ev).unwrap_err();
+        assert!(e.starts_with("E542") && !sdcard::card_fault(&e), "{e}");
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A sync cut short can leave a file that looks right and shares its
+    /// clusters with one still to be written (a hard link here): the next
+    /// sync reads every file back, and says so.
+    #[test]
+    fn after_a_cut_every_file_is_read_back() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-cut-{}", std::process::id()));
+        let (path, mount) = (dir.join("p.tar.xz"), dir.join("card"));
+        let rocks = mount.join(".rockbox/rocks");
+        std::fs::create_dir_all(&rocks).unwrap();
+        let files: [(&str, &[u8]); 3] =
+            [("flash/0x0000e000.bin", b"core"), ("card/.rockbox/rocks/a.rock", b"plugin a"), ("card/.rockbox/rocks/b.rock", b"plugin b")];
+        std::fs::write(&path, crate::pkg::tests::package_of("format=2\ntarget=yp3\nboards=yp3\nversion=2\n", &files)).unwrap();
+        let ev = Sink(std::sync::mpsc::channel().0);
+        let pkg = card_package(Kind::Yp3, &path, &ev).unwrap();
+        // no volume or disk: nothing for eject to act on
+        let card = || sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+        let sync = || fill_card(Kind::Yp3, &pkg, None, card(), true, false, &ev);
+        let note = || std::fs::read_to_string(mount.join(RECORD)).unwrap();
+        std::fs::write(mount.join(RECORD), "target=yp3\nversion=1\nflavour=x\n").unwrap();
+        assert!(!start_record(&mount), "nothing was cut short before this one");
+        assert_eq!(note(), "target=yp3\nversion=1\nflavour=x\nunfinished=1\n", "what the card had is still known");
+        std::fs::write(rocks.join("a.rock"), b"plugin a").unwrap();
+        std::fs::hard_link(rocks.join("a.rock"), rocks.join("b.rock")).unwrap();
+        let e = sync().unwrap_err();
+        assert!(e.starts_with("E541") && sdcard::card_fault(&e), "{e}");
+        assert!(note().contains(UNFINISHED), "not done yet");
+        // each its own again: repaired, and the note is the new package's
+        std::fs::remove_file(rocks.join("b.rock")).unwrap();
+        assert_eq!(sync().unwrap(), (2, 16, 0));
+        assert!(note().ends_with("\ntarget=yp3\nversion=2\n"), "{}", note());
+        for (n, d) in &files[1..] {
+            assert_eq!(std::fs::read(mount.join(&n[5..])).unwrap(), *d);
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Back from the accessible build, its voice file goes; one the user put
+    /// there, on any other build, stays.
+    #[test]
+    fn the_accessible_voice_goes_with_its_build() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-voice-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("card/.rockbox/langs")).unwrap();
+        let (mount, voice) = (dir.join("card"), dir.join("card").join(VOICE));
+        let ev = Sink(std::sync::mpsc::channel().0);
+        let install = |flavour: &str| {
+            let name = format!("card/{VOICE}");
+            let mut files: Vec<(&str, &[u8])> = vec![("flash/0x0000e000.bin", b"core"), ("card/.rockbox/a.txt", b"a")];
+            if flavour.contains("accessible") {
+                files.push((&name, b"voice"));
+            }
+            let path = dir.join("p.tar.xz");
+            std::fs::write(&path, crate::pkg::tests::package_of(&format!("format=2\ntarget=yp3\nboards=yp3\nversion=x\n{flavour}"), &files)).unwrap();
+            let card = sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+            fill_card(Kind::Yp3, &card_package(Kind::Yp3, &path, &ev).unwrap(), None, card, true, false, &ev).unwrap();
+        };
+        install("");
+        std::fs::write(&voice, b"mine").unwrap();
+        install("");
+        assert_eq!(std::fs::read(&voice).unwrap(), b"mine");
+        install("flavour=accessible\n");
+        assert_eq!(std::fs::read(&voice).unwrap(), b"voice");
+        install("flavour=accessible\n");
+        assert!(voice.exists());
+        install("");
+        assert!(!voice.exists());
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
@@ -2695,6 +2934,35 @@ mod tests {
             println!("only in the new one: {} ({} bytes)", f.path, f.size);
         }
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// One real package's card step on a mounted card (a FAT32 image in a VM,
+    /// say, that can lose its power): `ROCKSLOP_CARD_AT=MOUNT,PACKAGE.tar.xz`.
+    /// Says each file as its writing starts, then how the step ended.
+    #[test]
+    #[ignore]
+    fn real_package_onto_a_card() {
+        let var = std::env::var("ROCKSLOP_CARD_AT").expect("ROCKSLOP_CARD_AT=MOUNT,PACKAGE.tar.xz");
+        let (mount, package) = var.split_once(',').unwrap();
+        let (tx, rx) = std::sync::mpsc::channel();
+        let said = std::thread::spawn(move || {
+            for e in rx {
+                match e {
+                    Event::File(f, _) => println!("WRITING {f}"),
+                    Event::Log(_, s) => println!("LOG {s}"),
+                    _ => {}
+                }
+            }
+        });
+        let r = {
+            let ev = Sink(tx);
+            let pkg = card_package(Kind::Yp3, Path::new(package), &ev).unwrap();
+            // no volume or disk: nothing for eject to act on
+            let card = sdcard::Card { mount: mount.into(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+            fill_card(Kind::Yp3, &pkg, None, card, true, false, &ev)
+        };
+        said.join().unwrap();
+        println!("ENDED {r:?}");
     }
 
     /// A package may not write over the flag's sector; its neighbours are

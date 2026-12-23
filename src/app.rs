@@ -5004,7 +5004,7 @@ impl App {
             &self.g,
             vec2(hr.x + 22.0, hr.y + 26.0),
             hr.w - 44.0,
-            &if syncing { format!("SD:// {}", tr("FILES")) } else { tr("BUS TAP").to_string() },
+            &if syncing { format!("SD:// {}", tr("DON'T UNPLUG IT YET")) } else { tr("BUS TAP").to_string() },
             pal::MAGENTA,
             ha,
             t,

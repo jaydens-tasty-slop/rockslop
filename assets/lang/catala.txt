@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = aquesta compilació accessible no té fitxer de veu: el reproductor quedaria mut
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows encara no té cap controlador per al mode de descàrrega del TS17, i per això no s'ha tocat el reproductor. Instal·leu WinUSB per a l'ID USB 10D6 10D6 amb Zadig (els passos són a la secció de Windows del README) i torneu a connectar el reproductor
+DON'T UNPLUG IT YET
+= NO EL DESCONNECTIS ENCARA
+leave it plugged in until the card is ejected
+= deixa'l connectat fins que s'expulsi la targeta
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= l'última còpia a aquesta targeta es va interrompre: aquesta ho arregla i al final torna a comprovar tots els fitxers
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= la targeta ha desaparegut abans de tenir-hi tots els fitxers (desconnectada?). Torna-la a connectar i repeteix la còpia de la targeta: això arregla el que va quedar a mitges

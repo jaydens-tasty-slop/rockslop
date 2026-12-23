@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = build irisgarri honek ez du ahots-fitxategirik: erreproduzigailua isilik geratuko litzateke
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windowsek oraindik ez du driverrik TS17aren deskarga modurako, beraz erreproduzigailua ez da ukitu. Instalatu WinUSB 10D6 10D6 USB IDrako Zadig erabiliz (urratsak READMEko Windows atalean daude), eta konektatu berriro erreproduzigailua
+DON'T UNPLUG IT YET
+= EZ DESKONEKTATU ORAINDIK
+leave it plugged in until the card is ejected
+= utzi konektatuta txartela extraktatu arte
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= txartel honetarako azken kopia eten egin zen: honek konponduko du, eta amaieran fitxategi guztiak berriro egiaztatuko ditu
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= txartela desagertu da fitxategi guztiak kopiatu aurretik (deskonektatuta?). Konektatu berriro eta egin txartelaren kopia berriz: horrek konponduko du etendakoa

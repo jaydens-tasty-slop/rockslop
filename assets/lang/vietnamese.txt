@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = bản dựng trợ năng này không có tệp giọng nói nên máy nghe nhạc sẽ im lặng
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows chưa có trình điều khiển cho chế độ tải xuống của TS17 nên máy nghe nhạc được giữ nguyên. Hãy cài WinUSB cho USB ID 10D6 10D6 bằng Zadig (các bước ở phần Windows của README), rồi kết nối lại máy nghe nhạc
+DON'T UNPLUG IT YET
+= KHOAN HÃY RÚT CÁP
+leave it plugged in until the card is ejected
+= cứ cắm cho đến khi thẻ được tháo
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= lần chép trước vào thẻ này bị ngắt giữa chừng: lần này sẽ sửa lại, và cuối cùng kiểm tra lại mọi tệp
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= thẻ biến mất trước khi có đủ các tệp (bị rút ra?). Cắm lại rồi chạy lại việc chép vào thẻ: việc này sửa phần bị ngắt

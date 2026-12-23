@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = bu erişilebilir sürümde ses dosyası yok, oynatıcı sessiz kalırdı
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows'ta TS17'nin indirme modu için henüz sürücü yok, bu yüzden oynatıcıya dokunulmadı. Zadig ile 10D6 10D6 USB kimliği için WinUSB'yi kurun (adımlar README'nin Windows bölümünde), sonra oynatıcıyı yeniden bağlayın
+DON'T UNPLUG IT YET
+= HENÜZ ÇIKARMA
+leave it plugged in until the card is ejected
+= kart çıkarılana kadar takılı bırak
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= bu karta yapılan son kopyalama yarıda kesildi: bu kopyalama onu düzeltir ve sonunda her dosyayı yeniden denetler
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= kart, tüm dosyalar üzerine yazılmadan gitti (fişi mi çekildi?). Yeniden tak ve kart kopyalamayı tekrar çalıştır: bu, yarıda kalanı düzeltir

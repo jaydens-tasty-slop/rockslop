@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = questa build accessibile non ha il file della voce: il lettore resterebbe muto
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows non ha ancora un driver per la modalità download del TS17, quindi il lettore non è stato toccato. Installa WinUSB per l'ID USB 10D6 10D6 con Zadig (i passaggi sono nella sezione Windows del README), poi ricollega il lettore
+DON'T UNPLUG IT YET
+= NON SCOLLEGARLO ANCORA
+leave it plugged in until the card is ejected
+= lascialo collegato finché la scheda non è espulsa
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= l'ultima copia su questa scheda è stata interrotta: questa la sistema e alla fine ricontrolla tutti i file
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= la scheda è sparita prima di avere tutti i file (scollegata?). Ricollegala e ripeti la copia della scheda: questo sistema ciò che è stato interrotto

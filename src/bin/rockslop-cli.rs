@@ -1257,7 +1257,14 @@ fn reader(o: &Opts, path: &Path) -> Result<(), String> {
     h.send(Cmd::SyncTo { kind, package: path.to_path_buf(), mount: offer.mount });
     run(&mut h, true, Some(path))?;
     println!("put the card back in the player, then switch it on");
+    same_version(&pkg);
     Ok(())
+}
+
+/// After a copy of only the card: nothing here saw the player's firmware.
+fn same_version(pkg: &Package) {
+    let v = pkg.get("version").unwrap_or("?");
+    say(&format!("The card now holds Rockbox {v}. The player's own firmware must be the same version (rockslop can't see it from here): on the player, look in System, Rockbox Info. If it differs, plugins and music won't open until you install {v} on the player too."));
 }
 
 /// Only the card: Rockbox running, with this package's firmware in flash.
@@ -1272,7 +1279,9 @@ fn sync(o: &Opts, path: &Path) -> Result<(), String> {
     confirm(o, &format!("Update the {}'s card from {}", kind.name(), file_name(path)))?;
     let mut h = hub(o);
     h.send(Cmd::Sync { kind, package: path.to_path_buf() });
-    run(&mut h, true, Some(path))
+    run(&mut h, true, Some(path))?;
+    same_version(&pkg);
+    Ok(())
 }
 
 /// A path's last part: the whole of one is a lot to listen to.
@@ -1432,7 +1441,7 @@ fn stage(p: Phase) -> (&'static str, &'static str) {
         Phase::Write => ("Writing to the player's flash. Leave it plugged in.", "writing"),
         Phase::Check => ("Checking what was written.", "checking"),
         Phase::Reboot => ("Restarting the player.", "restarting"),
-        Phase::Sync => ("The card: Rockbox's files go on the player's microSD card.", "card"),
+        Phase::Sync => ("The card: Rockbox's files go on the player's microSD card. Don't unplug anything until rockslop says it is done.", "card"),
         Phase::Eject => ("Ejecting the card.", "ejecting"),
         Phase::Done => ("", ""),
     }

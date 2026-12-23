@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = šioje pritaikytoje versijoje nėra balso failo, todėl grotuvas tylėtų
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows dar neturi TS17 atsisiuntimo režimo tvarkyklės, todėl grotuvas nebuvo liestas. Su Zadig įdiekite WinUSB USB ID 10D6 10D6 (veiksmai aprašyti README skyriuje apie Windows) ir vėl prijunkite grotuvą
+DON'T UNPLUG IT YET
+= DAR NEATJUNK
+leave it plugged in until the card is ejected
+= palik jį prijungtą, kol kortelė bus atjungta
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= paskutinis kopijavimas į šią kortelę nutrūko: šis tai sutaiso ir pabaigoje dar kartą patikrina visus failus
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= kortelė dingo anksčiau, nei joje atsirado visi failai (atjungta?). Prijunk ją vėl ir paleisk kortelės kopijavimą dar kartą: tai sutaiso, kas nutrūko

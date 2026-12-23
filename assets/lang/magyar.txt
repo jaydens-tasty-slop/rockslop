@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = ebben az akadálymentes buildben nincs hangfájl, a lejátszó néma maradna
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = A Windowsban még nincs illesztő a TS17 letöltési módjához, ezért a lejátszó érintetlen maradt. Telepítsd a WinUSB-t a 10D6 10D6 USB-azonosítóhoz a Zadiggal (a lépések a README Windows részében vannak), majd csatlakoztasd újra a lejátszót
+DON'T UNPLUG IT YET
+= MÉG NE HÚZD KI
+leave it plugged in until the card is ejected
+= hagyd csatlakoztatva, amíg a kártya ki nincs véve
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= a legutóbbi másolás erre a kártyára megszakadt: ez helyrehozza, és a végén újra ellenőriz minden fájlt
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= a kártya eltűnt, mielőtt minden fájl rákerült volna (kihúztad?). Csatlakoztasd újra, és futtasd újra a kártya másolását: ez helyrehozza, ami megszakadt

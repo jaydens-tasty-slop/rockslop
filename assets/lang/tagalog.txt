@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = walang voice file ang accessible na build na ito, kaya magiging tahimik ang player
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Wala pang driver ang Windows para sa download mode ng TS17, kaya hindi ginalaw ang player. I-install ang WinUSB para sa USB ID 10D6 10D6 gamit ang Zadig (nasa seksyong Windows ng README ang mga hakbang), tapos ikonekta muli ang player
+DON'T UNPLUG IT YET
+= HUWAG MUNA TANGGALIN
+leave it plugged in until the card is ejected
+= iwang nakasaksak hanggang ma-eject ang card
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= naputol ang huling pagkopya sa card na ito: inaayos ito ng kopyang ito, at sinusuri ulit ang bawat file sa dulo
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= nawala ang card bago nailagay ang lahat ng file (natanggal?). Isaksak ulit ito at ulitin ang pagkopya sa card: aayusin nito ang naputol

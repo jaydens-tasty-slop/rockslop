@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = ова приступачна изградња нема гласовну датотеку, па би плејер ћутао
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows још нема драјвер за режим преузимања TS17, па плејер није диран. Инсталирајте WinUSB за USB ID 10D6 10D6 помоћу Zadig-а (кораци су у одељку README-а о Windows-у), па поново повежите плејер
+DON'T UNPLUG IT YET
+= НЕ ИСКЉУЧУЈ ЈОШ
+leave it plugged in until the card is ejected
+= остави га укљученог док се картица не извади
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= последње копирање на ову картицу је прекинуто: ово то поправља и на крају поново проверава све датотеке
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= картица је нестала пре него што су све датотеке биле на њој (искључена?). Поново је прикључи и још једном покрени копирање картице: то поправља прекинуто

@@ -1006,3 +1006,8 @@ its partition table isn't the package's: rockslop leaves its language slot alone
 cleared the player's own language setting: it follows the language picked here
 # {0} = an error; Settings > Language is the player's own menu
 could not clear the player's language setting ({0}): pick the language in Settings > Language
+# the card copy is running: the header over its list of files (short)
+DON'T UNPLUG IT YET
+leave it plugged in until the card is ejected
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short

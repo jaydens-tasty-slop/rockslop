@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = בגרסה הנגישה הזו אין קובץ קול, ולכן הנגן יישאר אילם
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = ב-Windows עדיין אין מנהל התקן למצב ההורדה של ה-TS17, ולכן הנגן נשאר כפי שהוא. התקינו את WinUSB עבור מזהה USB ‏10D6 10D6 בעזרת Zadig (השלבים בחלק על Windows ב-README), ואז חברו את הנגן מחדש
+DON'T UNPLUG IT YET
+= עדיין לא לנתק
+leave it plugged in until the card is ejected
+= השאר אותו מחובר עד להוצאת הכרטיס
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= ההעתקה הקודמת לכרטיס הזה נקטעה: ההעתקה הזו מתקנת זאת, ובסוף בודקת שוב את כל הקבצים
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= הכרטיס נעלם לפני שכל הקבצים הועתקו אליו (נותק?). חבר אותו מחדש והפעל שוב את ההעתקה לכרטיס: זה מתקן את מה שנקטע

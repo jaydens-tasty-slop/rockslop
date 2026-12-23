@@ -286,6 +286,17 @@ pub fn sync_file(f: &std::fs::File) -> std::io::Result<()> {
     f.sync_all()
 }
 
+/// Flush a folder's own entries, after making or removing something in it:
+/// flushing a file doesn't, and a long name takes several. A card pulled
+/// with half of one written is damaged, and Linux then won't write to it.
+/// (Windows has no such call; its removable disks aren't cached so.)
+pub fn sync_dir(dir: &Path) {
+    #[cfg(unix)]
+    let _ = std::fs::File::open(dir).and_then(|d| d.sync_all());
+    #[cfg(not(unix))]
+    let _ = dir;
+}
+
 /// Make the next reads come from the card, not the host's cache; returns
 /// the (possibly new) mount point.
 pub fn drop_cache(card: &mut Card) -> Result<(), String> {
@@ -303,6 +314,12 @@ pub fn read_back(path: &Path) -> std::io::Result<Vec<u8>> {
     let mut data = Vec::new();
     std::io::Read::read_to_end(&mut open_back(path)?, &mut data)?;
     Ok(data)
+}
+
+/// The card, or the player it is in, was unplugged: its disk is gone.
+/// (Windows: its drive letter; the mount elsewhere may outlive the disk.)
+pub fn gone(card: &Card) -> bool {
+    !card.mount.is_dir() || cfg!(unix) && !card.volume.is_empty() && !Path::new(&card.volume).exists()
 }
 
 /// The error is a plain reason, without a number: callers only log it.

@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = dette tilgjengelege buildet har inga stemmefil, så spelaren ville vore stum
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows har enno ingen drivar for nedlastingsmodusen til TS17, så spelaren vart ikkje rørt. Installer WinUSB for USB-ID 10D6 10D6 med Zadig (stega står i Windows-delen av README), og kople til spelaren på nytt
+DON'T UNPLUG IT YET
+= IKKJE KOPLE FRÅ ENNO
+leave it plugged in until the card is ejected
+= la han stå tilkopla til kortet er løyst ut
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= den førre kopieringa til dette kortet vart avbroten: denne rettar det opp og kontrollerer alle filene på nytt til slutt
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= kortet forsvann før alle filene var på det (kopla frå?). Kople det til att og køyr kortkopieringa på nytt: det rettar opp det som vart avbrote

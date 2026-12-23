@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = ci build aksessibe ci n' a nou fitchî d' vwès, li djouweu n' direut rén
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows n' a nén co d' pilote pol mode d' aberwetaedje do TS17, dabôr li djouweu n' a nén stî toutchî. Astalez WinUSB po l' ID USB 10D6 10D6 avou Zadig (les etapes sont dins l' pårteye Windows do README), et rloyîz l' djouweu
+DON'T UNPLUG IT YET
+= NÉL DISTCHAEDJÎ NÉN CO
+leave it plugged in until the card is ejected
+= leyîz-l raloyî disk' a tant ki l' carte est sacouwêye
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= li dierinne copeye so cisse carte ci a stî côpêye: ciste-ci l' arindje et rwaite tos les fitchîs co on côp al fén
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= li carte a disparou divant d' aveur tos ses fitchîs (distchaedjeye?). Raloyîz-l et rifjhoz l' copeye del carte: çoula arindje çou k' a stî côpé

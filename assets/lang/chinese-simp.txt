@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = 此语音版本没有语音文件，播放器将不会发声
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows 还没有 TS17 下载模式的驱动，因此未改动播放器。请用 Zadig 为 USB ID 10D6 10D6 安装 WinUSB（步骤见 README 的 Windows 部分），然后重新连接播放器
+DON'T UNPLUG IT YET
+= 先不要拔下
+leave it plugged in until the card is ejected
+= 弹出存储卡之前请保持连接
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= 上次复制到此存储卡时中断：这次会修复，并在最后重新检查所有文件
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= 文件还没有全部复制完，存储卡就消失了（拔下了？）。请重新连接，再复制一次存储卡文件：这样会修复中断的部分

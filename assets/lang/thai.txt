@@ -1361,3 +1361,11 @@ this accessible build has no voice file, so the player would be silent
 = รุ่นสำหรับผู้พิการทางสายตานี้ไม่มีไฟล์เสียงพูด เครื่องเล่นจะเงียบ
 Windows has no driver for the TS17's download mode yet, so the player was left alone. Install WinUSB for USB ID 10D6 10D6 with Zadig (the README's Windows section has the steps), then reconnect the player
 = Windows ยังไม่มีไดรเวอร์สำหรับโหมดดาวน์โหลดของ TS17 จึงไม่ได้แตะต้องเครื่องเล่น ติดตั้ง WinUSB สำหรับ USB ID 10D6 10D6 ด้วย Zadig (ขั้นตอนอยู่ในส่วน Windows ของ README) แล้วต่อเครื่องเล่นใหม่
+DON'T UNPLUG IT YET
+= อย่าเพิ่งถอดสาย
+leave it plugged in until the card is ejected
+= เสียบไว้จนกว่าจะนำการ์ดออกแล้ว
+the last copy to this card was cut short: this one puts it right, and checks every file again at the end
+= การคัดลอกลงการ์ดนี้ครั้งก่อนถูกตัดกลางคัน: ครั้งนี้จะแก้ไขให้ และตรวจทุกไฟล์อีกครั้งในตอนท้าย
+the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
+= การ์ดหายไปก่อนที่ไฟล์จะครบ (ถอดออกหรือ?) เสียบกลับแล้วคัดลอกลงการ์ดอีกครั้ง: จะแก้ไขส่วนที่ถูกตัดกลางคัน
