@@ -56,6 +56,13 @@ setting, as the build running during the sync has the old ones in memory. rocksl
 notes the installed build in `.rockbox/rockslop.txt` on the card, so an
 upgrade of the same build keeps everything.
 
+The YP3 family has an **accessible** build in releases that carry one
+(`rockbox-yp3access-<tag>`): it speaks its menus, in English, on a black
+and white screen. Tick ACCESSIBLE BUILD on the payload panel, or pass
+`--accessible` to the CLI (`--standard` goes back). The choice is
+remembered. The voice is on the card, so the player is silent until the
+card is filled.
+
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
 one. Both are single native binaries for Linux and Windows (x86-64 and
 arm64) and macOS (universal).
@@ -446,7 +453,8 @@ A package is a plain `.tar.xz`:
 ```
 MANIFEST              format=2, target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
-                      flavour=enhanced|vanilla  (a touch player's build),
+                      flavour=enhanced|vanilla  (a touch player's build)
+                      or accessible  (the YP3 family's that speaks),
                       reset=wps,sbs,...  (config.cfg settings dropped on a
                                           switch from another build),
                       usb-reload=yes  (the build loads its settings again

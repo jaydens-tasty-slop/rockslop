@@ -2233,8 +2233,10 @@ impl App {
         }
         self.flavours.insert(t, f);
         if let Some(from) = self.pkg.as_ref().and_then(|p| p.from.clone()) {
-            if let Some(a) = from.rel.asset(t, f).cloned() {
-                self.load_release(from.rel, a);
+            match from.rel.asset(t, f).cloned() {
+                Some(a) => self.load_release(from.rel, a),
+                // this release has no such build: the latest that does
+                None => self.drop_pkg(),
             }
         }
     }
@@ -2358,6 +2360,13 @@ impl App {
     fn auto_release(&mut self) {
         if self.manual || self.to_stock || self.pkg.is_some() || !matches!(self.screen, Screen::Link | Screen::Payload) {
             return;
+        }
+        let Rels::Ready(l) = &self.rels else { return };
+        // picked on this computer before, and no release has it any more:
+        // the box to untick would be gone too
+        if self.flavour() == Flavour::Accessible && !l.accessible(self.target()) {
+            let t = self.target();
+            self.flavours.insert(t, Flavour::default());
         }
         let Rels::Ready(l) = &self.rels else { return };
         if let Some((r, a)) = l.latest(self.target(), self.flavour()) {
@@ -4345,10 +4354,10 @@ impl App {
                     let x0 = inner.x + kw - 10.0;
                     let bw = (inner.x + inner.w - x0 - 8.0) / 2.0;
                     let mut lines = 0;
-                    for (k, f) in Flavour::ALL.into_iter().enumerate() {
+                    for (k, f) in Flavour::TOUCH.into_iter().enumerate() {
                         let (label, what) = match f {
                             Flavour::Enhanced => (tr("ENHANCED"), tr("our gestures and themes, made for this touchscreen")),
-                            Flavour::Vanilla => (tr("VANILLA"), tr("Rockbox's own touch controls and themes, as upstream ships them")),
+                            _ => (tr("VANILLA"), tr("Rockbox's own touch controls and themes, as upstream ships them")),
                         };
                         let r = Rect::new(x0 + k as f32 * (bw + 8.0), y - 18.0, bw, 28.0);
                         let tone = if f == cur { Tone::Primary } else { Tone::Secondary };
@@ -4363,6 +4372,31 @@ impl App {
                         lines = lines.max(w.len().min(3));
                     }
                     y += 18.0 + lines as f32 * 12.0 + 16.0;
+                }
+                // the YP3 family's build that speaks: a box to tick
+                if p.from.is_some() && matches!(&self.rels, Rels::Ready(l) if l.accessible(target)) {
+                    y += 6.0;
+                    let on = self.flavour() == Flavour::Accessible;
+                    let x = inner.x + kw - 10.0;
+                    let label = tr("ACCESSIBLE BUILD");
+                    let b = Rect::new(x + 2.0, y - 14.0, 18.0, 18.0);
+                    let lw = text::draw_fit(&self.g, Face::Semi, label, vec2(b.x + 28.0, y), 13.0, pal::alpha(if on { pal::WHITE } else { pal::ICE }, a), Align::Left, inner.x + inner.w - b.x - 28.0);
+                    let over = a > 0.6 && Rect::new(b.x, b.y - 4.0, 28.0 + lw, 26.0).contains(self.ui.mouse);
+                    let c = pal::alpha(if over { pal::WHITE } else { pal::MAGENTA }, a);
+                    draw_rectangle_lines(b.x, b.y, b.w, b.h, 3.0, c);
+                    if on {
+                        draw_line(b.x + 4.0, b.y + 9.0, b.x + 8.0, b.y + 13.0, 2.5, c);
+                        draw_line(b.x + 8.0, b.y + 13.0, b.x + 14.0, b.y + 5.0, 2.5, c);
+                    }
+                    if self.ui.click(over, Sfx::Click) {
+                        flavour_pick = Some(if on { Flavour::Enhanced } else { Flavour::Accessible });
+                    }
+                    let what = tr("speaks its menus (in English), black and white screen");
+                    let w = ui::wrap(&self.g, Face::Mono, what, 10.0, inner.x + inner.w - b.x - 34.0);
+                    for (n, l) in w.iter().take(2).enumerate() {
+                        text::draw(&self.g, Face::Mono, l, vec2(b.x + 28.0, b.y + b.h + 12.0 + n as f32 * 12.0), 10.0, pal::alpha(if on { pal::ICE } else { pal::DIM }, a), Align::Left);
+                    }
+                    y += 18.0 + w.len().min(2) as f32 * 12.0 + 16.0;
                 }
                 match &p.state {
                     PkgState::Fetching(n, of) => {
@@ -5905,7 +5939,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
-            assets: ["yp3", "ts17", "ts28-enhanced", "ts28-vanilla", "yp4", "m7", "d30-enhanced", "d30-vanilla"]
+            assets: ["yp3", "yp3access", "ts17", "ts28-enhanced", "ts28-vanilla", "yp4", "m7", "d30-enhanced", "d30-vanilla"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })
                 .collect(),

@@ -211,6 +211,10 @@ our gestures and themes, made for this touchscreen
 # Rockbox as its project ships it
 VANILLA
 Rockbox's own touch controls and themes, as upstream ships them
+# a box to tick on the same panel: the YP3's build for blind people, that
+# reads its menus aloud
+ACCESSIBLE BUILD
+speaks its menus (in English), black and white screen
 # done screen, after a switch to the other build: its theme settings were
 # reset, and only a restart loads them (changing a setting first undoes it)
 THEME

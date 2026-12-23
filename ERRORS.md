@@ -33,6 +33,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E134 | The archive holds a file outside `flash/` and `card/`. | The package is broken. Build it again. |
 | E135 | Files listed in SHA256SUMS are missing. | Download it again. |
 | E136 | The package has no flash image. | The package is broken. Build it again. |
+| E137 | The accessible build's package has no voice file: the player would be silent. | The package is broken. Build it again. |
 | E140 | A file passed its checksum, then failed it on a second read. The file changed, or the disk misread. | Leave the package alone while flashing. Copy it elsewhere and retry. |
 | E150 | The package is for the other player. | Use the package for your player. |
 | E151 | CLI: the package names a player rockslop does not know. | Use a yp3 or ts17 package. |
@@ -170,6 +171,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E805 | CLI: the first flash's waiver needs signing, and nobody is at a terminal to type it. | Run it on a terminal, or pass `--no-backsies` to sign. |
 | E806 | CLI: no release with that version has a package for the player. | `rockslop-cli releases` lists them. |
 | E807 | CLI: no release for the player on GitHub yet. | Use a package file: `rockslop-cli flash FILE`. |
+| E808 | CLI: `--accessible` (now, or remembered from last time), and no release has that build for this player. | `--standard` installs the ordinary build, which doesn't speak. |
 | E809 | CLI triage: no new USB device turned up in time. | Plug the player in, switched on; some only show up while a key is held as the cable goes in. `--wait` gives it longer. |
 | E810 | CLI triage: a known chip turned up in its own firmware, and didn't come back in download mode in time. | Switch it off, hold one key and plug the cable in; try each key in turn (the steps it prints). `--wait` gives it longer; `--as-is` triages it in its own firmware (USB only). |
 | E811 | CLI: `board-flag set` was given something that is not a YP3-family model. | Use one of the ids it lists: yp3, yp3-s, yp3-a, yp3-t28m, yp3-v. |

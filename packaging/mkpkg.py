@@ -113,6 +113,9 @@ WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS
 BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE
 
 
+VOICE = ".rockbox/langs/english.voice"   # what the accessible build speaks from
+
+
 def die(msg):
     sys.exit(f"mkpkg: {msg}")
 
@@ -237,9 +240,10 @@ def main():
     p.add_argument("--codecs")
     p.add_argument("--placer")
     p.add_argument("--target", choices=tuple(WRITABLE))
-    p.add_argument("--flavour", choices=("enhanced", "vanilla"),
+    p.add_argument("--flavour", choices=("enhanced", "vanilla", "accessible"),
                    help="a touch player's build: ours (gestures, themes) or Rockbox's own; name the "
-                        "release asset rockbox-<target>-<flavour>-<tag>.tar.xz")
+                        "release asset rockbox-<target>-<flavour>-<tag>.tar.xz. Or the YP3 family's build "
+                        "that speaks (rockbox-yp3access-<tag>.tar.xz)")
     p.add_argument("--reset", metavar="SETTINGS",
                    help="config.cfg settings to drop when the card had another build (comma-separated, "
                         "e.g. 'wps,sbs,ui viewport'): a vanilla build's list of the enhanced themes' settings")
@@ -308,6 +312,11 @@ def main():
         if not boards or any(b not in BOARDS.get(target, ()) for b in boards):
             sys.exit(f"--boards {a.boards}: {target} boards are {', '.join(BOARDS.get(target, ()))}")
         manifest.append("boards=" + ",".join(boards))
+    if a.flavour == "accessible":
+        if target != "yp3":
+            die("--flavour accessible is the YP3 family's")
+        if VOICE not in (rel for rel, _ in card):
+            die(f"--flavour accessible needs {VOICE} in the card tree: without it the player is silent")
     if a.flavour:
         manifest.append(f"flavour={a.flavour}")
     if a.reset:

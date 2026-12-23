@@ -40,7 +40,9 @@
 //! in) and starts the moment it answers. Touch
 //! players have two builds in a release: --enhanced (ours: gestures,
 //! themes; the default) or --vanilla (Rockbox's own). The pick is
-//! remembered, and switching is an ordinary flash: settings stay.
+//! remembered, and switching is an ordinary flash: settings stay. The YP3
+//! family has a build that speaks its menus: --accessible (and --standard
+//! for the ordinary one again), remembered too.
 //!
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
@@ -194,8 +196,9 @@ fn main() -> ExitCode {
                 eprintln!("!!! still comes first.");
                 args.remove(i);
             }
-            "--vanilla" | "--enhanced" => {
-                o.flavour = Flavour::from_id(&args[i][2..]);
+            "--vanilla" | "--enhanced" | "--accessible" | "--standard" => {
+                // (the YP3 family's ordinary build has no name of its own)
+                o.flavour = Some(Flavour::from_id(&args[i][2..]).unwrap_or_default());
                 args.remove(i);
             }
             "--player-lang" if i + 1 < args.len() => {
@@ -902,18 +905,18 @@ fn releases(target: Option<&str>) -> Result<(), String> {
     }
     let targets = target.map_or(vec!["yp3", "yp3t28m", "ts17", "ts28"], |t| vec![t]);
     let mut any = false;
-    // a touch player's two builds: a line each
-    let pairs = targets.into_iter().flat_map(|t| Flavour::ALL.map(|f| (t, f)));
+    // a touch player's two builds, and the YP3's accessible one: a line each
+    let pairs = targets.into_iter().flat_map(|t| [Flavour::Enhanced, Flavour::Vanilla, Flavour::Accessible].map(|f| (t, f)));
     for (t, f) in pairs {
         let latest = list.latest(t, f).map(|(r, _)| r.id);
         for (r, a) in list.for_target(t, f) {
             let two = r.flavours(t);
-            if f != Flavour::Enhanced && !two {
+            if f == Flavour::Vanilla && !two {
                 continue;
             }
             any = true;
             let mut notes = Vec::new();
-            if two {
+            if two || f == Flavour::Accessible {
                 notes.push(f.id());
             }
             if Some(r.id) == latest {
@@ -949,6 +952,9 @@ fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Resul
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
     let found = match version {
+        _ if flavour == Flavour::Accessible && !list.accessible(target) => {
+            return Err(err!(E808, "no {name} release has an accessible build: --standard installs the ordinary one, which doesn't speak"))
+        }
         Some(v) => list.find(target, v, flavour).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
         None => list.latest(target, flavour).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
@@ -956,6 +962,8 @@ fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Resul
     if r.flavours(target) {
         let other = if flavour == Flavour::Enhanced { "--vanilla" } else { "--enhanced" };
         println!("{name} {}, {}, the {} build (the other: {other})", r.tag, r.date, flavour.id());
+    } else if flavour == Flavour::Accessible {
+        println!("{name} {}, {}, the accessible build: it speaks once its card is filled (the ordinary one: --standard)", r.tag, r.date);
     } else {
         println!("{name} {}, {}", r.tag, r.date);
     }

@@ -72,39 +72,46 @@ pub struct Release {
     pub assets: Vec<Asset>,
 }
 
-/// A touch player's two builds: ours (gestures, themes) or Rockbox's own.
+/// Which of a target's builds: a touch player's two are ours (gestures,
+/// themes) or Rockbox's own; the YP3 family's are the ordinary one
+/// (`Enhanced`, unnamed in its assets) and the accessible one, that speaks.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Flavour {
     #[default]
     Enhanced,
     Vanilla,
+    Accessible,
 }
 
 impl Flavour {
-    pub const ALL: [Flavour; 2] = [Flavour::Enhanced, Flavour::Vanilla];
+    /// a touch player's two
+    pub const TOUCH: [Flavour; 2] = [Flavour::Enhanced, Flavour::Vanilla];
 
     /// As asset names and MANIFESTs (`flavour=`) spell it.
     pub fn id(self) -> &'static str {
         match self {
             Flavour::Enhanced => "enhanced",
             Flavour::Vanilla => "vanilla",
+            Flavour::Accessible => "accessible",
         }
     }
 
     pub fn from_id(s: &str) -> Option<Flavour> {
-        Flavour::ALL.into_iter().find(|f| f.id() == s)
+        [Flavour::Enhanced, Flavour::Vanilla, Flavour::Accessible].into_iter().find(|f| f.id() == s)
     }
 }
 
 impl Release {
     /// Its package for `target` (`yp3`, `ts17`): of a touch player's two
-    /// builds the `flavour` one, else its only one.
+    /// builds the `flavour` one, else its only one. The accessible build is
+    /// never swapped for the ordinary one, which would leave a blind user
+    /// with a silent player.
     pub fn asset(&self, target: &str, flavour: Flavour) -> Option<&Asset> {
         let mut plain = None;
         for a in &self.assets {
             match package_for(&a.name, target) {
                 Some(Some(f)) if f == flavour => return Some(a),
-                Some(None) => plain = plain.or(Some(a)),
+                Some(None) if flavour != Flavour::Accessible => plain = plain.or(Some(a)),
                 _ => {}
             }
         }
@@ -113,20 +120,25 @@ impl Release {
 
     /// Whether it has `target`'s two builds to choose from.
     pub fn flavours(&self, target: &str) -> bool {
-        Flavour::ALL.iter().all(|&f| self.assets.iter().any(|a| package_for(&a.name, target) == Some(Some(f))))
+        Flavour::TOUCH.iter().all(|&f| self.assets.iter().any(|a| package_for(&a.name, target) == Some(Some(f))))
     }
 }
 
 /// `rockbox-<target>-<version>.tar.xz`, or a touch player's
 /// `rockbox-<target>-enhanced-<version>.tar.xz` (or `-vanilla-`): the target
 /// exactly (a variant would be `rockbox-yp3dev-...`), and not the `.sha256`
-/// beside it. Its flavour, if it is one of `target`'s packages.
+/// beside it. Its flavour, if it is one of `target`'s packages. The YP3
+/// family's accessible build is `rockbox-yp3access-<version>.tar.xz`, which
+/// a rockslop from before it doesn't take for the ordinary one.
 pub fn package_for(name: &str, target: &str) -> Option<Option<Flavour>> {
+    if target == "yp3" && name.starts_with("rockbox-yp3access-") && name.ends_with(".tar.xz") {
+        return Some(Some(Flavour::Accessible));
+    }
     let rest = name.strip_prefix("rockbox-")?.strip_prefix(target)?.strip_prefix('-')?;
     if !name.ends_with(".tar.xz") {
         return None;
     }
-    Some(Flavour::ALL.into_iter().find(|f| rest.strip_prefix(f.id()).is_some_and(|r| r.starts_with('-'))))
+    Some(Flavour::TOUCH.into_iter().find(|f| rest.strip_prefix(f.id()).is_some_and(|r| r.starts_with('-'))))
 }
 
 pub fn is_for(name: &str, target: &str) -> bool {
@@ -168,6 +180,11 @@ impl List {
         self.releases.iter().filter_map(move |r| Some((r, r.asset(&target, flavour)?)))
     }
 
+    /// Whether any release has an accessible build for `target`.
+    pub fn accessible(&self, target: &str) -> bool {
+        self.for_target(target, Flavour::Accessible).next().is_some()
+    }
+
     /// The one to flash unless told otherwise: the newest that isn't a
     /// prerelease.
     pub fn latest(&self, target: &str, flavour: Flavour) -> Option<(&Release, &Asset)> {
@@ -178,7 +195,7 @@ impl List {
     /// ones are offered on (device::board's `waits`): the newest that isn't
     /// a prerelease, either build.
     pub fn deciding(&self, target: &str) -> Option<(&Release, &Asset)> {
-        self.releases.iter().filter(|r| !r.prerelease).find_map(|r| Some((r, Flavour::ALL.iter().find_map(|&f| r.asset(target, f))?)))
+        self.releases.iter().filter(|r| !r.prerelease).find_map(|r| Some((r, Flavour::TOUCH.iter().find_map(|&f| r.asset(target, f))?)))
     }
 
     /// The release tagged `tag`, with its package for `target`.
@@ -625,5 +642,17 @@ mod tests {
         let one = r("1", &["rockbox-ts28-1.tar.xz"]);
         assert_eq!(one.asset("ts28", Flavour::Vanilla).unwrap().name, "rockbox-ts28-1.tar.xz");
         assert!(!one.flavours("ts28"));
+        // the YP3 family's accessible build: by name only, never in place of
+        // the ordinary one, nor the other way round
+        let access = r("3", &["rockbox-yp3access-3.tar.xz", "rockbox-yp3-3.tar.xz", "rockbox-ts17-3.tar.xz"]);
+        assert_eq!(access.asset("yp3", Flavour::Accessible).unwrap().name, "rockbox-yp3access-3.tar.xz");
+        assert_eq!(access.asset("yp3", Flavour::Enhanced).unwrap().name, "rockbox-yp3-3.tar.xz");
+        assert!(access.asset("ts17", Flavour::Accessible).is_none() && !access.flavours("yp3"));
+        let without = r("4", &["rockbox-yp3-4.tar.xz"]);
+        assert!(without.asset("yp3", Flavour::Accessible).is_none());
+        let l = List { releases: vec![without, access], stale: None };
+        assert!(l.accessible("yp3") && !l.accessible("ts17"));
+        assert_eq!(l.latest("yp3", Flavour::Accessible).unwrap().0.tag, "3");
+        assert_eq!(l.latest("yp3", Flavour::Enhanced).unwrap().0.tag, "4");
     }
 }

@@ -333,7 +333,17 @@ impl Package {
             let name = name.trim_start_matches([' ', '*']).trim_start_matches("./");
             p.sums.insert(name.to_string(), unhex32(h).ok_or_else(|| err!(E123, "bad SHA256SUMS hash"))?);
         }
+        p.check_voice()?;
         Ok(p)
+    }
+
+    /// The accessible build speaks from a voice file made for that build:
+    /// without it the player is silent.
+    fn check_voice(&self) -> Result<(), String> {
+        if self.get("flavour") == Some("accessible") && !self.sums.contains_key("card/.rockbox/langs/english.voice") {
+            return Err(err!(E137, "this accessible build has no voice file, so the player would be silent"));
+        }
+        Ok(())
     }
 
     pub fn get(&self, key: &str) -> Option<&str> {
@@ -596,6 +606,21 @@ mod tests {
         assert_eq!(p.expect_for(Some("yp3")).len(), 2);
         assert_eq!(p.expect_for(None)[0].sha256, [0xaa; 32]);
         assert!(parse_manifest("format=2\ntarget=yp3\nexpect.yp3-v=0x0 0xd000").unwrap_err().starts_with("E112"));
+    }
+
+    #[test]
+    fn an_accessible_build_brings_its_voice() {
+        let path = std::env::temp_dir().join(format!("rockslop-test-voice-{}.tar.xz", std::process::id()));
+        let open = |manifest: &str, files: &[(&str, &[u8])]| {
+            std::fs::write(&path, package_of(manifest, files)).unwrap();
+            Package::open(&path).map(|_| ()).map_err(|e| e[..4].to_string())
+        };
+        let (plain, speaks) = ("format=2\ntarget=yp3\n", "format=2\ntarget=yp3\nflavour=accessible\n");
+        let voice: (&str, &[u8]) = ("card/.rockbox/langs/english.voice", b"voice");
+        assert_eq!(open(plain, &[]), Ok(()));
+        assert_eq!(open(speaks, &[voice]), Ok(()));
+        assert_eq!(open(speaks, &[("card/.rockbox/langs/english.lang", b"x")]), Err("E137".into()));
+        let _ = std::fs::remove_file(&path);
     }
 
     #[test]

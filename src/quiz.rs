@@ -117,7 +117,7 @@ impl Leaf {
 /// doesn't wait is taken as released (a flash says if it isn't); one that
 /// waits isn't.
 pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool {
-    let built = list.is_none_or(|l| Flavour::ALL.iter().any(|&f| l.for_target(b.target(), f).next().is_some()));
+    let built = list.is_none_or(|l| Flavour::TOUCH.iter().any(|&f| l.for_target(b.target(), f).next().is_some()));
     built && b.listed(listed)
 }
 
