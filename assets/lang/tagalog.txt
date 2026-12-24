@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = may ibang data ang sector ng flag, hindi flag: isusulat ang flag sa ibabaw nito (iniingatan ng backup ng install ang data na iyon)
 this player's partition table has no FIRM entry: no model flag was written
 = walang FIRM entry ang partition table ng player na ito: walang naisulat na model flag
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= {0} ang player na ito: hindi para rito ang model flag ng {1}. Walang naisulat
 the key test: it looks like the {0}
 = ang key test: mukhang {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = naputol ang huling pagkopya sa card na ito: inaayos ito ng kopyang ito, at sinusuri ulit ang bawat file sa dulo
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = nawala ang card bago nailagay ang lahat ng file (natanggal?). Isaksak ulit ito at ulitin ang pagkopya sa card: aayusin nito ang naputol
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= May nagbago mula nang pumayag ka, kaya walang isinulat ang rockslop. Tingnan ang screen, tapos pindutin ulit ang button.

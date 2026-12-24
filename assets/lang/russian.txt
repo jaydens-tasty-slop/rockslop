@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = сектор флага содержал другие данные, не флаг: флаг записывается поверх (копия, которую делает установка, сохраняет эти данные)
 this player's partition table has no FIRM entry: no model flag was written
 = в таблице разделов этого плеера нет записи FIRM: флаг модели не записан
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= этот плеер — {0}: флаг модели {1} не для него. Ничего не записано
 the key test: it looks like the {0}
 = тест кнопок: похоже на {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = прошлое копирование на эту карту прервалось: это всё исправит и в конце заново проверит каждый файл
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = карта пропала раньше, чем на ней оказались все файлы (отключена?). Подключи её снова и запусти копирование карты ещё раз: это исправит прерванное
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= После вашего согласия что-то изменилось, поэтому rockslop ничего не записал. Проверьте экран и нажмите кнопку ещё раз.

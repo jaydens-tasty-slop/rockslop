@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = flaggets sektor inneholdt andre data, ikke et flagg: flagget skrives over (backupen en installasjon tar, beholder disse dataene)
 this player's partition table has no FIRM entry: no model flag was written
 = partisjonstabellen til denne spilleren har ingen FIRM-oppføring: ikke noe modellflagg ble skrevet
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= denne spilleren er en {0}: et modellflagg for {1} er ikke for den. Ingenting ble skrevet
 the key test: it looks like the {0}
 = tastetesten: den ser ut som en {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = forrige kopiering til dette kortet ble avbrutt: denne retter det opp og kontrollerer alle filene på nytt til slutt
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kortet forsvant før alle filene var på det (koblet fra?). Koble det til igjen og kjør kortkopieringen på nytt: det retter opp det som ble avbrutt
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Noe har endret seg siden du sa ja, så rockslop skrev ingenting. Se på skjermen og trykk på knappen igjen.

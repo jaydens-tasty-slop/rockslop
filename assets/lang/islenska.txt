@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = svæði merkisins geymdi önnur gögn, ekki merki: merkið er skrifað yfir þau (afritið sem uppsetningin tekur geymir þau gögn)
 this player's partition table has no FIRM entry: no model flag was written
 = disksneiðataflan í þessum spilara hefur enga FIRM færslu: ekkert gerðarmerki var skrifað
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= þessi spilari er {0}: gerðarmerki fyrir {1} er ekki fyrir hann. Engu var skrifað
 the key test: it looks like the {0}
 = hnappaprófið: lítur út eins og {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = síðasta afritun á þetta kort var rofin: þessi lagar það og athugar allar skrár aftur í lokin
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kortið hvarf áður en allar skrárnar voru komnar á það (tekið úr sambandi?). Tengdu það aftur og keyrðu afritunina á kortið aftur: það lagar það sem rofnaði
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Eitthvað breyttist eftir að þú sagðir já, svo rockslop skrifaði ekkert. Skoðaðu skjáinn og ýttu aftur á hnappinn.

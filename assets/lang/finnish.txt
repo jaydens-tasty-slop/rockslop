@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = lipun sektorissa oli muuta dataa, ei lippua: lippu kirjoitetaan sen päälle (asennuksen ottama varmuuskopio säilyttää sen datan)
 this player's partition table has no FIRM entry: no model flag was written
 = tämän soittimen osiotaulussa ei ole FIRM-merkintää: mallilippua ei kirjoitettu
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= tämä soitin on {0}: mallin {1} mallilippu ei ole sille. Mitään ei kirjoitettu
 the key test: it looks like the {0}
 = näppäintesti: se näyttää mallilta {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = edellinen kopiointi tälle kortille keskeytyi: tämä korjaa sen ja tarkistaa lopuksi kaikki tiedostot uudelleen
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kortti katosi ennen kuin kaikki tiedostot olivat sillä (irrotettu?). Kytke se takaisin ja aja kortin kopiointi uudelleen: se korjaa keskeytyneen
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Jokin muuttui hyväksyntäsi jälkeen, joten rockslop ei kirjoittanut mitään. Tarkista näyttö ja paina painiketta uudelleen.

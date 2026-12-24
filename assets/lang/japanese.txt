@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = フラグのセクターにはフラグではない別のデータがありました：フラグはその上に書き込まれます（インストール時のバックアップにそのデータは残ります）
 this player's partition table has no FIRM entry: no model flag was written
 = このプレーヤーのパーティションテーブルに FIRM エントリがありません：型番フラグは書き込まれていません
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= このプレーヤーは {0} です：{1} の型番フラグは使えません。何も書き込まれていません
 the key test: it looks like the {0}
 = キーテスト：{0} のようです
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = このカードへの前回のコピーは中断されました：今回のコピーで修復し、最後にすべてのファイルを確認し直します
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = ファイルをすべてコピーする前にカードが消えました（取り外しましたか？）。接続し直して、カードへのコピーをもう一度実行してください：中断した部分が修復されます
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= 確認の後に変更があったため、rockslop は何も書き込みませんでした。画面を確認して、もう一度ボタンを押してください。

@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = เซกเตอร์ของแฟล็กมีข้อมูลอื่น ไม่ใช่แฟล็ก: แฟล็กจะเขียนทับ (ไฟล์สำรองที่การติดตั้งทำไว้เก็บข้อมูลนั้นไว้)
 this player's partition table has no FIRM entry: no model flag was written
 = ตารางพาร์ทิชันของเครื่องนี้ไม่มีรายการ FIRM: ไม่ได้เขียนแฟล็กรุ่น
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= เครื่องนี้คือ {0}: แฟล็กรุ่นของ {1} ใช้กับเครื่องนี้ไม่ได้ ยังไม่ได้เขียนอะไร
 the key test: it looks like the {0}
 = ทดสอบปุ่ม: ดูเหมือน {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = การคัดลอกลงการ์ดนี้ครั้งก่อนถูกตัดกลางคัน: ครั้งนี้จะแก้ไขให้ และตรวจทุกไฟล์อีกครั้งในตอนท้าย
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = การ์ดหายไปก่อนที่ไฟล์จะครบ (ถอดออกหรือ?) เสียบกลับแล้วคัดลอกลงการ์ดอีกครั้ง: จะแก้ไขส่วนที่ถูกตัดกลางคัน
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= มีบางอย่างเปลี่ยนไปหลังจากที่คุณยืนยัน rockslop จึงไม่ได้เขียนอะไร ตรวจดูหน้าจอ แล้วกดปุ่มอีกครั้ง

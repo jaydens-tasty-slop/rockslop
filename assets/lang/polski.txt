@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = sektor flagi zawierał inne dane, a nie flagę: flaga zostanie zapisana na wierzch (kopia, którą robi instalacja, zachowuje te dane)
 this player's partition table has no FIRM entry: no model flag was written
 = tablica partycji tego odtwarzacza nie ma wpisu FIRM: nie zapisano flagi modelu
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= ten odtwarzacz to {0}: flaga modelu {1} nie jest dla niego. Nic nie zapisano
 the key test: it looks like the {0}
 = test przycisków: wygląda na {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = poprzednie kopiowanie na tę kartę zostało przerwane: to je naprawi i na końcu ponownie sprawdzi wszystkie pliki
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = karta zniknęła, zanim znalazły się na niej wszystkie pliki (odłączona?). Podłącz ją ponownie i jeszcze raz uruchom kopiowanie karty: to naprawi, co przerwano
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Coś się zmieniło od Twojej zgody, więc rockslop niczego nie zapisał. Sprawdź ekran i naciśnij przycisk jeszcze raz.

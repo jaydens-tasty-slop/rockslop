@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = der Sektor des Flags enthielt andere Daten, kein Flag: das Flag wird darüber geschrieben (das Backup, das eine Installation anlegt, behält diese Daten)
 this player's partition table has no FIRM entry: no model flag was written
 = die Partitionstabelle dieses Players hat keinen FIRM-Eintrag: kein Modell-Flag geschrieben
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= dieser Player ist der {0}: ein Modell-Flag für den {1} ist nichts für ihn. Nichts geschrieben
 the key test: it looks like the {0}
 = der Tastentest: es sieht nach einem {0} aus
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = das letzte Kopieren auf diese Karte wurde unterbrochen: dieses bringt es in Ordnung und prüft am Ende alle Dateien noch einmal
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = die Karte verschwand, bevor alle Dateien darauf waren (abgesteckt?). Wieder einstecken und die Karte noch einmal kopieren: das bringt das Unterbrochene in Ordnung
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Seit deiner Zustimmung hat sich etwas geändert, deshalb hat rockslop nichts geschrieben. Sieh auf den Bildschirm und drück den Knopf noch einmal.

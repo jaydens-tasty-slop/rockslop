@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = la sektoro de la marko enhavis aliajn datumojn, ne markon: la marko estas skribata super ili (la sekurkopio, kiun instalo faras, konservas tiujn datumojn)
 this player's partition table has no FIRM entry: no model flag was written
 = la subdiska tabelo de ĉi tiu ludilo ne havas FIRM-eron: neniu modelmarko skribita
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= ĉi tiu ludilo estas la {0}: modelmarko por la {1} ne estas por ĝi. Nenio estis skribita
 the key test: it looks like the {0}
 = la klavotesto: ĝi aspektas kiel {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = la lasta kopiado al ĉi tiu karto estis interrompita: ĉi tiu riparas tion kaj fine rekontrolas ĉiun dosieron
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = la karto foriĝis antaŭ ol ĉiuj dosieroj estis sur ĝi (malkonektita?). Rekonektu ĝin kaj refaru la kopiadon al la karto: tio riparas la interrompitan
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Io ŝanĝiĝis post via jeso, do rockslop skribis nenion. Kontrolu la ekranon kaj premu la butonon denove.

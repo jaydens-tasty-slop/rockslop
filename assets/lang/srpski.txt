@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = сектор ознаке је садржао друге податке, а не ознаку: ознака их преписује (копија при инсталацији задржава те податке)
 this player's partition table has no FIRM entry: no model flag was written
 = табела партиција овог плејера нема унос FIRM: ознака модела није записана
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= овај плејер је {0}: ознака модела за {1} није за њега. Ништа није уписано
 the key test: it looks like the {0}
 = тест тастера: изгледа као {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = последње копирање на ову картицу је прекинуто: ово то поправља и на крају поново проверава све датотеке
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = картица је нестала пре него што су све датотеке биле на њој (искључена?). Поново је прикључи и још једном покрени копирање картице: то поправља прекинуто
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Нешто се променило откад сте потврдили, па rockslop није ништа уписао. Проверите екран и поново притисните дугме.

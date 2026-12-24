@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = 标志所在扇区存有其他数据，并非标志：标志将写入该扇区（安装时所做的备份会保留这些数据）
 this player's partition table has no FIRM entry: no model flag was written
 = 此播放器的分区表中没有 FIRM 条目：未写入型号标志
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= 此播放器是 {0}：{1} 的型号标志不适用于它。未写入任何数据
 the key test: it looks like the {0}
 = 按键测试：看起来像 {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = 上次复制到此存储卡时中断：这次会修复，并在最后重新检查所有文件
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = 文件还没有全部复制完，存储卡就消失了（拔下了？）。请重新连接，再复制一次存储卡文件：这样会修复中断的部分
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= 您确认之后有内容发生了变化，因此 rockslop 未写入任何数据。请查看屏幕，然后再按一次。

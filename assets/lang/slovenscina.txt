@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = sektor oznake je vseboval druge podatke, ne oznake: oznaka jih prepiše (kopija ob namestitvi te podatke ohrani)
 this player's partition table has no FIRM entry: no model flag was written
 = particijska tabela tega predvajalnika nima vnosa FIRM: oznaka modela ni zapisana
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= ta predvajalnik je {0}: oznaka modela {1} ni zanj. Nič ni bilo zapisano
 the key test: it looks like the {0}
 = preizkus tipk: videti je kot {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = zadnje kopiranje na to kartico je bilo prekinjeno: to ga popravi in na koncu znova preveri vse datoteke
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kartica je izginila, preden so bile na njej vse datoteke (odklopljena?). Znova jo priklopi in ponovi kopiranje kartice: to popravi prekinjeno
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Od vaše potrditve se je nekaj spremenilo, zato rockslop ni zapisal ničesar. Preverite zaslon in znova pritisnite gumb.

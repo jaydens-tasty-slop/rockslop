@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = o setor do marcador tinha outros dados, não um marcador: o marcador é gravado por cima (o backup feito pela instalação guarda esses dados)
 this player's partition table has no FIRM entry: no model flag was written
 = a tabela de partições deste player não tem entrada FIRM: nenhum marcador de modelo foi gravado
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= este player é o {0}: um marcador de modelo para o {1} não serve para ele. Nada foi gravado
 the key test: it looks like the {0}
 = o teste de teclas: parece um {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = a última cópia para este cartão foi interrompida: esta conserta isso e no final verifica todos os arquivos de novo
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = o cartão sumiu antes de receber todos os arquivos (desconectado?). Conecte de novo e repita a cópia do cartão: isso conserta o que foi interrompido
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Algo mudou desde que você disse sim, então o rockslop não gravou nada. Confira a tela e aperte o botão de novo.

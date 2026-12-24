@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = o sector da marca tiña outros datos, non unha marca: a marca escríbese por riba (a copia que fai a instalación conserva eses datos)
 this player's partition table has no FIRM entry: no model flag was written
 = a táboa de particións deste reprodutor non ten entrada FIRM: non se escribiu marca de modelo
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= este reprodutor é o {0}: unha marca de modelo para o {1} non é para el. Non se escribiu nada
 the key test: it looks like the {0}
 = a proba de teclas: parece o {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = a última copia a esta tarxeta interrompeuse: esta arránxao e ao final volve comprobar todos os ficheiros
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = a tarxeta desapareceu antes de ter todos os ficheiros (desconectada?). Volve conectala e repite a copia da tarxeta: iso arranxa o que quedou a medias
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Algo cambiou desde que dixeches que si, así que rockslop non escribiu nada. Mira a pantalla e preme o botón outra vez.

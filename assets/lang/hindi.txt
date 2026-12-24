@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = फ़्लैग के सेक्टर में फ़्लैग नहीं, दूसरा डेटा था: फ़्लैग उसके ऊपर लिखा जाता है (इंस्टॉल का लिया बैकअप वह डेटा रखता है)
 this player's partition table has no FIRM entry: no model flag was written
 = इस प्लेयर की पार्टीशन टेबल में FIRM एंट्री नहीं है: कोई मॉडल फ़्लैग नहीं लिखा
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= यह प्लेयर {0} है: {1} का मॉडल फ़्लैग इसके लिए नहीं है। कुछ नहीं लिखा गया
 the key test: it looks like the {0}
 = बटन परीक्षण: यह {0} जैसा दिखता है
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = इस कार्ड पर पिछली कॉपी बीच में रुक गई थी: यह उसे ठीक करती है और अंत में हर फ़ाइल फिर से जाँचती है
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = सभी फ़ाइलें आने से पहले कार्ड गायब हो गया (अनप्लग हुआ?). उसे फिर लगाएँ और कार्ड की कॉपी दोबारा चलाएँ: इससे अधूरा काम ठीक हो जाता है
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= आपके हाँ कहने के बाद कुछ बदल गया, इसलिए rockslop ने कुछ नहीं लिखा। स्क्रीन देखें, फिर बटन दोबारा दबाएँ।

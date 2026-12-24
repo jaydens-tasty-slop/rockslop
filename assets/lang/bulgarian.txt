@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = секторът на флага съдържаше други данни, а не флаг: флагът се записва върху тях (копието, което прави инсталацията, пази тези данни)
 this player's partition table has no FIRM entry: no model flag was written
 = таблицата на дяловете на този плеър няма запис FIRM: не е записан флаг за модела
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= този плейър е {0}: флагът за модел {1} не е за него. Нищо не е записано
 the key test: it looks like the {0}
 = тестът на бутоните: прилича на {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = последното копиране на тази карта прекъсна: това го поправя и накрая проверява всеки файл отново
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = картата изчезна, преди всички файлове да са на нея (изключена?). Включи я пак и пусни копирането на картата отново: това поправя прекъснатото
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Нещо се промени, след като потвърдихте, затова rockslop не записа нищо. Проверете екрана и натиснете бутона отново.

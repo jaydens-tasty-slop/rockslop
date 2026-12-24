@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = sektor příznaku obsahoval jiná data, ne příznak: příznak se zapíše přes ně (záloha, kterou instalace pořizuje, tato data uchová)
 this player's partition table has no FIRM entry: no model flag was written
 = tabulka oddílů tohoto přehrávače nemá položku FIRM: příznak modelu nezapsán
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= tento přehrávač je {0}: příznak modelu {1} pro něj není. Nic nebylo zapsáno
 the key test: it looks like the {0}
 = test tlačítek: vypadá to na {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = poslední kopírování na tuto kartu bylo přerušeno: tohle to napraví a na konci znovu zkontroluje všechny soubory
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = karta zmizela dřív, než na ní byly všechny soubory (odpojená?). Připoj ji znovu a spusť kopírování karty ještě jednou: tím se přerušené napraví
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Od vašeho potvrzení se něco změnilo, proto rockslop nic nezapsal. Zkontrolujte obrazovku a stiskněte tlačítko znovu.

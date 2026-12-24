@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = sectorul marcajului conținea alte date, nu un marcaj: marcajul se scrie peste ele (copia făcută la instalare păstrează acele date)
 this player's partition table has no FIRM entry: no model flag was written
 = tabela de partiții a acestui player nu are intrare FIRM: nu s-a scris niciun marcaj de model
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= acest player este {0}: un marcaj de model pentru {1} nu este pentru el. Nu s-a scris nimic
 the key test: it looks like the {0}
 = testul tastelor: seamănă cu {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = ultima copiere pe acest card a fost întreruptă: aceasta o repară și la final verifică din nou toate fișierele
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = cardul a dispărut înainte să aibă toate fișierele (deconectat?). Conectează-l din nou și repetă copierea pe card: asta repară ce s-a întrerupt
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Ceva s-a schimbat de când ați confirmat, așa că rockslop nu a scris nimic. Verificați ecranul și apăsați din nou butonul.

@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = il settore del flag conteneva altri dati, non un flag: il flag viene scritto sopra (il backup fatto dall'installazione conserva quei dati)
 this player's partition table has no FIRM entry: no model flag was written
 = la tabella delle partizioni di questo lettore non ha una voce FIRM: nessun flag del modello scritto
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= questo lettore è il {0}: un flag del modello per il {1} non fa per lui. Non è stato scritto nulla
 the key test: it looks like the {0}
 = il test dei tasti: sembra il {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = l'ultima copia su questa scheda è stata interrotta: questa la sistema e alla fine ricontrolla tutti i file
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = la scheda è sparita prima di avere tutti i file (scollegata?). Ricollegala e ripeti la copia della scheda: questo sistema ciò che è stato interrotto
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Qualcosa è cambiato da quando hai detto sì, quindi rockslop non ha scritto nulla. Controlla lo schermo e premi di nuovo il pulsante.

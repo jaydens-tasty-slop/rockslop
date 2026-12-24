@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = sector của cờ chứa dữ liệu khác, không phải cờ: cờ sẽ ghi đè lên đó (bản sao lưu khi cài giữ lại dữ liệu này)
 this player's partition table has no FIRM entry: no model flag was written
 = bảng phân vùng của máy này không có mục FIRM: chưa ghi cờ mẫu máy
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= máy này là {0}: cờ mẫu máy của {1} không dành cho nó. Chưa ghi gì cả
 the key test: it looks like the {0}
 = thử phím: trông giống {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = lần chép trước vào thẻ này bị ngắt giữa chừng: lần này sẽ sửa lại, và cuối cùng kiểm tra lại mọi tệp
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = thẻ biến mất trước khi có đủ các tệp (bị rút ra?). Cắm lại rồi chạy lại việc chép vào thẻ: việc này sửa phần bị ngắt
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Có gì đó đã thay đổi sau khi bạn đồng ý, nên rockslop không ghi gì cả. Hãy xem màn hình rồi nhấn nút lần nữa.

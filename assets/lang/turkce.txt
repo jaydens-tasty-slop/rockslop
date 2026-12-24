@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = bayrağın sektöründe bayrak değil başka veri vardı: bayrak üzerine yazılır (kurulumun aldığı yedek bu veriyi saklar)
 this player's partition table has no FIRM entry: no model flag was written
 = bu çaların bölüm tablosunda FIRM girdisi yok: model bayrağı yazılmadı
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= bu çalar {0}: {1} için olan model bayrağı ona uygun değil. Hiçbir şey yazılmadı
 the key test: it looks like the {0}
 = tuş testi: {0} gibi görünüyor
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = bu karta yapılan son kopyalama yarıda kesildi: bu kopyalama onu düzeltir ve sonunda her dosyayı yeniden denetler
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kart, tüm dosyalar üzerine yazılmadan gitti (fişi mi çekildi?). Yeniden tak ve kart kopyalamayı tekrar çalıştır: bu, yarıda kalanı düzeltir
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Onayınızdan sonra bir şey değişti, bu yüzden rockslop hiçbir şey yazmadı. Ekranı kontrol edin, sonra düğmeye yeniden basın.

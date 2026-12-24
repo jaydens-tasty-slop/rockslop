@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = a jelző szektora más adatot tartalmazott, nem jelzőt: a jelző felülírja (a telepítéskor készült mentés megőrzi az adatot)
 this player's partition table has no FIRM entry: no model flag was written
 = a lejátszó partíciós táblájában nincs FIRM bejegyzés: nem íródott modelljelző
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= ez a lejátszó {0}: a(z) {1} modelljelzője nem ehhez való. Semmi sem íródott
 the key test: it looks like the {0}
 = a gombteszt: úgy néz ki, mint a {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = a legutóbbi másolás erre a kártyára megszakadt: ez helyrehozza, és a végén újra ellenőriz minden fájlt
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = a kártya eltűnt, mielőtt minden fájl rákerült volna (kihúztad?). Csatlakoztasd újra, és futtasd újra a kártya másolását: ez helyrehozza, ami megszakadt
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Valami megváltozott, mióta igent mondtál, ezért a rockslop semmit sem írt. Nézd meg a képernyőt, majd nyomd meg újra a gombot.

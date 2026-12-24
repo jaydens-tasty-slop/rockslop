@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = ο τομέας της σημαίας είχε άλλα δεδομένα, όχι σημαία: η σημαία γράφεται από πάνω (το αντίγραφο που κάνει η εγκατάσταση κρατά αυτά τα δεδομένα)
 this player's partition table has no FIRM entry: no model flag was written
 = ο πίνακας διαμερισμάτων της συσκευής δεν έχει εγγραφή FIRM: δεν γράφτηκε σημαία μοντέλου
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= αυτή η συσκευή είναι {0}: η σημαία μοντέλου για το {1} δεν είναι γι' αυτήν. Δεν γράφτηκε τίποτα
 the key test: it looks like the {0}
 = η δοκιμή πλήκτρων: μοιάζει με {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = η τελευταία αντιγραφή σε αυτή την κάρτα διακόπηκε: αυτή το διορθώνει και στο τέλος ελέγχει ξανά όλα τα αρχεία
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = η κάρτα χάθηκε πριν μπουν όλα τα αρχεία της (αποσυνδέθηκε;). Σύνδεσέ την ξανά και επανάλαβε την αντιγραφή της κάρτας: αυτό διορθώνει ό,τι διακόπηκε
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Κάτι άλλαξε αφότου είπες ναι, γι' αυτό το rockslop δεν έγραψε τίποτα. Έλεγξε την οθόνη και πάτησε ξανά το κουμπί.

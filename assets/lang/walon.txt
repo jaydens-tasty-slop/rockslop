@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = li secteur do drapea avou d' ôtes dnêyes, nén on drapea: li drapea ritche pa dzeur (li copeye ki fwait ene astalaedje shape ces dnêyes-la)
 this player's partition table has no FIRM entry: no model flag was written
 = li tåve des pårtixhions di cist aparey n' a nén d' intrêye FIRM: nou drapea do modèle n' a stî scrît
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= cist aparey ci est l' {0}: on drapea do modèle po l' {1} n' est nén por lu. Ri n' a stî scrit
 the key test: it looks like the {0}
 = li saye des bouts: i ravise a on {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = li dierinne copeye so cisse carte ci a stî côpêye: ciste-ci l' arindje et rwaite tos les fitchîs co on côp al fén
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = li carte a disparou divant d' aveur tos ses fitchîs (distchaedjeye?). Raloyîz-l et rifjhoz l' copeye del carte: çoula arindje çou k' a stî côpé
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Ene sacwè a candjî dispu k' vos avoz dit oyi, dabôrd rockslop n' a rén scrit. Loukîz al waitroûle et rtchôkîz sol boton.

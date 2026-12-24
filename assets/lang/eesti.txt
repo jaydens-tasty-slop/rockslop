@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = lipu sektoris olid muud andmed, mitte lipp: lipp kirjutatakse nende peale (paigalduse tehtav varukoopia hoiab need andmed alles)
 this player's partition table has no FIRM entry: no model flag was written
 = selle mängija partitsioonitabelis pole FIRM-kirjet: mudelilippu ei kirjutatud
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= see mängija on {0}: mudeli {1} lipp ei ole selle jaoks. Midagi ei kirjutatud
 the key test: it looks like the {0}
 = nuppude test: see näeb välja nagu {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = eelmine kopeerimine sellele kaardile katkes: see parandab selle ja kontrollib lõpus kõik failid uuesti üle
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kaart kadus enne, kui kõik failid sellel olid (lahti ühendatud?). Ühenda see uuesti ja käivita kaardi kopeerimine uuesti: see parandab katkenu
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Pärast sinu nõusolekut midagi muutus, seega ei kirjutanud rockslop midagi. Vaata ekraani ja vajuta nuppu uuesti.

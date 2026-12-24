@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = قطاع العلم يحوي بيانات أخرى لا علمًا: سيُكتب العلم فوقها (النسخة التي يأخذها التثبيت تحتفظ بتلك البيانات)
 this player's partition table has no FIRM entry: no model flag was written
 = جدول أقسام هذا المشغل لا يحوي مدخل FIRM: لم يُكتب علم الطراز
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= هذا المشغل هو {0}: علم الطراز الخاص بـ {1} ليس له. لم يُكتب شيء
 the key test: it looks like the {0}
 = اختبار المفاتيح: يبدو أنه {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = انقطع النسخ السابق إلى هذه البطاقة: هذا النسخ يصلحها ويفحص كل الملفات من جديد في النهاية
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = اختفت البطاقة قبل نسخ كل ملفاتها (هل فُصلت؟). أعد توصيلها وشغّل نسخ البطاقة مرة أخرى: فهذا يصلح ما انقطع
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= تغيّر شيء ما بعد موافقتك، لذلك لم يكتب rockslop شيئًا. راجع الشاشة ثم اضغط الزر مرة أخرى.

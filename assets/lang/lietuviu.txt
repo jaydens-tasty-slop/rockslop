@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = žymės sektoriuje buvo kiti duomenys, ne žymė: žymė rašoma ant viršaus (diegiant padaryta atsarginė kopija tuos duomenis išsaugo)
 this player's partition table has no FIRM entry: no model flag was written
 = šio grotuvo skaidinių lentelėje nėra FIRM įrašo: modelio žymė neįrašyta
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= šis grotuvas yra {0}: modelio {1} žymė ne jam. Nieko neįrašyta
 the key test: it looks like the {0}
 = klavišų testas: atrodo kaip {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = paskutinis kopijavimas į šią kortelę nutrūko: šis tai sutaiso ir pabaigoje dar kartą patikrina visus failus
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = kortelė dingo anksčiau, nei joje atsirado visi failai (atjungta?). Prijunk ją vėl ir paleisk kortelės kopijavimą dar kartą: tai sutaiso, kas nutrūko
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Po jūsų patvirtinimo kažkas pasikeitė, todėl rockslop nieko neįrašė. Pažiūrėkite į ekraną ir paspauskite mygtuką dar kartą.

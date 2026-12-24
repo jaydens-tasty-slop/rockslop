@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = de sector van de vlag bevatte andere gegevens, geen vlag: de vlag komt erover (de backup van een installatie bewaart die gegevens)
 this player's partition table has no FIRM entry: no model flag was written
 = de partitietabel van deze speler heeft geen FIRM-item: er is geen modelvlag geschreven
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= deze speler is de {0}: een modelvlag voor de {1} is niet voor deze speler. Er is niets geschreven
 the key test: it looks like the {0}
 = de toetstest: het lijkt op de {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = de vorige kopie naar deze kaart werd afgebroken: deze herstelt dat en controleert op het einde alle bestanden opnieuw
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = de kaart verdween voor alle bestanden erop stonden (uitgetrokken?). Steek ze er terug in en voer de kaartkopie opnieuw uit: dat herstelt wat werd afgebroken
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Er is iets veranderd sinds je ja zei, dus rockslop heeft niets geschreven. Kijk op het scherm en druk nog eens op de knop.

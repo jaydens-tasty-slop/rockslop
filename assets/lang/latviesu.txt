@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = karoga sektorā bija citi dati, nevis karogs: karogs tiek ierakstīts pāri (instalēšanas veiktā kopija šos datus saglabā)
 this player's partition table has no FIRM entry: no model flag was written
 = šī atskaņotāja partīciju tabulā nav FIRM ieraksta: modeļa karogs nav ierakstīts
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= šis atskaņotājs ir {0}: modeļa {1} karogs tam neder. Nekas netika rakstīts
 the key test: it looks like the {0}
 = taustiņu tests: izskatās pēc {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = pēdējā kopēšana uz šo karti tika pārtraukta: šī to salabo un beigās vēlreiz pārbauda visus failus
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = karte pazuda, pirms visi faili bija uz tās (atvienota?). Pievieno to atkal un palaid kartes kopēšanu vēlreiz: tas salabo pārtraukto
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Kopš jūsu piekrišanas kaut kas mainījās, tāpēc rockslop neko nerakstīja. Pārbaudiet ekrānu un nospiediet pogu vēlreiz.

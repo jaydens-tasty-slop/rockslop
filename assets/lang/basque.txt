@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = banderaren sektorean beste datu batzuk zeuden, ez bandera: bandera haien gainean idazten da (instalazioak egiten duen babeskopiak datu horiek gordetzen ditu)
 this player's partition table has no FIRM entry: no model flag was written
 = erreproduzitzaile honen partizio-taulak ez du FIRM sarrerarik: ez da eredu-banderarik idatzi
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= erreproduzitzaile hau {0} da: {1} modeloaren bandera ez da harentzat. Ez da ezer idatzi
 the key test: it looks like the {0}
 = teklen proba: {0} dirudi
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = txartel honetarako azken kopia eten egin zen: honek konponduko du, eta amaieran fitxategi guztiak berriro egiaztatuko ditu
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = txartela desagertu da fitxategi guztiak kopiatu aurretik (deskonektatuta?). Konektatu berriro eta egin txartelaren kopia berriz: horrek konponduko du etendakoa
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Zerbait aldatu da baietz esan duzunetik, eta rockslop-ek ez du ezer idatzi. Begiratu pantaila eta sakatu botoia berriro.

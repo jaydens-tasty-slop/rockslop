@@ -1067,6 +1067,8 @@ the flag's sector held other data, not a flag: the flag goes over it (the backup
 = el sector de l'indicador tenia altres dades, no un indicador: l'indicador s'escriu al damunt (la còpia que fa la instal·lació conserva aquestes dades)
 this player's partition table has no FIRM entry: no model flag was written
 = la taula de particions d'aquest reproductor no té cap entrada FIRM: no s'ha escrit cap indicador de model
+this player is the {0}: a model flag for the {1} is not for it. Nothing was written
+= aquest reproductor és el {0}: un indicador de model per al {1} no és per a ell. No s'ha escrit res
 the key test: it looks like the {0}
 = la prova de tecles: sembla un {0}
 the key test couldn't tell
@@ -1369,3 +1371,5 @@ the last copy to this card was cut short: this one puts it right, and checks eve
 = l'última còpia a aquesta targeta es va interrompre: aquesta ho arregla i al final torna a comprovar tots els fitxers
 the card went away before its files were all on it (unplugged?). Plug it back in and run the card copy again: that puts right what was cut short
 = la targeta ha desaparegut abans de tenir-hi tots els fitxers (desconnectada?). Torna-la a connectar i repeteix la còpia de la targeta: això arregla el que va quedar a mitges
+Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+= Alguna cosa ha canviat des que heu dit que sí, i rockslop no ha escrit res. Comproveu la pantalla i torneu a prémer el botó.
