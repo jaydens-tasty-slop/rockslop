@@ -407,6 +407,9 @@ pub enum Event {
     /// which board the player is, as far as its flash tells (at probe, from
     /// the settings sector; again after the backup, from the whole flash)
     Board(board::Ident),
+    /// what else a probe read that a backup of the player has too (before
+    /// its `Board`)
+    Unit(backup::Unit),
     /// the language the player's slot holds, whatever build it was made for
     /// (at probe; none: English, or no Rockbox with a slot)
     Lang(Option<String>),
@@ -433,6 +436,8 @@ pub enum Event {
 pub struct Outcome {
     pub backup: Option<PathBuf>,
     pub restored: bool,
+    /// what a restore wrote is stock firmware, whole
+    pub stock: bool,
     pub files: usize,
     pub bytes: u64,
     pub card: bool,

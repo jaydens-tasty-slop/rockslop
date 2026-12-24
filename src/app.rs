@@ -1295,6 +1295,7 @@ impl App {
                     // would swap another model's itself)
                     self.fit_stock();
                 }
+                Event::Unit(_) => {}
                 Event::Lang(l) => self.lang_had = l,
                 Event::Keys(k) => {
                     // each step's start (a key asked for: a new one): a

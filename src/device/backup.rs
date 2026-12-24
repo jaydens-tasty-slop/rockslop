@@ -90,28 +90,122 @@ pub fn list(kind: Kind) -> Vec<Backup> {
     v
 }
 
+/// The backups on this computer that are stock, newest first, with what they
+/// hold. By their contents: versions before 2026-12-24 also named a flash
+/// `-stock` that an install or a restore had half written.
+pub fn stocks(kind: Kind) -> Vec<(Backup, Vec<u8>)> {
+    let named = list(kind).into_iter().filter(|b| b.stock);
+    let all: Vec<_> = named.filter_map(|b| load(&b.path, kind.geometry().size as usize).ok().filter(|i| is_stock(kind, i)).map(|i| (b, i))).collect();
+    let bad: Vec<bool> = all.iter().map(|(b, i)| altered(kind, i, b.fingerprint, &b.stamp, &all)).collect();
+    all.into_iter().zip(bad).filter(|(_, bad)| !bad).map(|(x, _)| x).collect()
+}
+
 /// A stock backup on this computer for one of `boards` (by its known stock
 /// firmware, or its model text): the unit's own (`fingerprint`) if there is
 /// one.
 pub fn stock_of(kind: Kind, boards: &[Board], fingerprint: u32) -> Option<(Backup, Vec<u8>)> {
-    let mut all = list(kind);
-    all.sort_by_key(|b| b.fingerprint != fingerprint);
-    all.into_iter().filter(|b| b.stock).find_map(|b| {
-        let img = load(&b.path, kind.geometry().size as usize).ok()?;
-        // (a build boards share is each one's stock)
-        super::board::from_image(kind, &img).boards.iter().any(|x| boards.contains(x)).then_some((b, img))
-    })
+    let mut all = stocks(kind);
+    all.sort_by_key(|(b, _)| b.fingerprint != fingerprint);
+    // (a build boards share is each one's stock)
+    all.into_iter().find(|(_, img)| super::board::from_image(kind, img).boards.iter().any(|x| boards.contains(x)))
 }
 
-/// The image to return this unit to stock: its own stock backup if we have
-/// one, else any stock backup of the same player (the per-unit sectors are
-/// never rewritten, so another unit's firmware region is equivalent). In a
-/// family of several boards that may be another board's: the restore then
-/// takes this board's own (stock_of), or refuses.
+/// What a probe reads of the player that a backup of it has too.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Unit {
+    pub kind: Kind,
+    /// `fingerprint`, where a probe can read it (not the TS17 family)
+    pub fingerprint: Option<u32>,
+    /// `table_line`
+    pub table: Option<Vec<u8>>,
+}
+
+/// An image's partition table as far as nothing rewrites it (the TS17
+/// family has none to go by).
+pub fn table_line(kind: Kind, img: &[u8]) -> Option<Vec<u8>> {
+    match kind {
+        Kind::Yp3 => img.get(0xD000..0xD01C).map(<[u8]>::to_vec),
+        Kind::Yp4 => {
+            let (at, parts) = super::sl6806::partitions(img)?;
+            img.get(at as usize..at as usize + 16 + 16 * parts.len()).map(<[u8]>::to_vec)
+        }
+        Kind::Ts17 => None,
+    }
+}
+
+/// The stock backups here that may be the player's own.
+#[derive(Clone, Debug)]
+pub enum Own {
+    None,
+    One(Backup),
+    /// different firmware, and nothing says which is its own: the user picks
+    Several(Vec<Backup>),
+}
+
+/// The stock backups that may be the own one of a player that says it is
+/// one of `boards` (none: it hasn't said) and that `unit` was read from.
+pub fn own(kind: Kind, boards: &[Board], unit: Option<&Unit>) -> Own {
+    let unit = unit.filter(|u| u.kind == kind);
+    let can: Vec<_> = stocks(kind).into_iter().filter(|(_, i)| can_be_own(kind, i, boards, unit)).collect();
+    let fp = unit.and_then(|u| u.fingerprint);
+    let mut left = distinct(kind, can, fp, boards.is_empty() && unit.is_none_or(|u| u.table.is_none()));
+    match left.len() {
+        0 => Own::None,
+        1 => Own::One(left.remove(0).0),
+        _ => Own::Several(left.into_iter().map(|(b, _)| b).collect()),
+    }
+}
+
+/// Of the images a player may take: this unit's (`fp`), if any is, else
+/// all; and of those with the same firmware the newest alone.
+fn distinct(kind: Kind, mut can: Vec<(Backup, Vec<u8>)>, fp: Option<u32>, by_model: bool) -> Vec<(Backup, Vec<u8>)> {
+    if can.iter().any(|(b, _)| Some(b.fingerprint) == fp) {
+        can.retain(|(b, _)| Some(b.fingerprint) == fp);
+    }
+    let mut seen = Vec::new();
+    can.retain(|(_, img)| {
+        let key = (firmware(kind, img), if by_model { models(kind, img) } else { Vec::new() });
+        let new = !seen.contains(&key);
+        seen.push(key);
+        new
+    });
+    can
+}
+
+/// The models an image's boot region is (the TS17 family: its model text);
+/// none if it's none rockslop knows.
+fn models(kind: Kind, img: &[u8]) -> Vec<Board> {
+    match boot(kind, img) {
+        Boot::Is(b) => vec![b],
+        Boot::Shared(bs) => bs,
+        Boot::Unknown => Vec::new(),
+        Boot::Unchecked => super::board::from_image(kind, img).boards,
+    }
+}
+
+/// Whether an image can be the own one of a player that says it is one of
+/// `boards` (none: it hasn't said) and that `unit` was read from. One that
+/// doesn't tell its model can (the unit's own may be a version rockslop
+/// doesn't know); one with another model's boot region or firmware can't.
+pub fn can_be_own(kind: Kind, img: &[u8], boards: &[Board], unit: Option<&Unit>) -> bool {
+    let of = models(kind, img);
+    let table = unit.filter(|u| u.kind == kind).and_then(|u| u.table.as_ref());
+    table.is_none_or(|t| table_line(kind, img).as_ref() == Some(t))
+        && (of.is_empty() || boards.is_empty() || of.iter().any(|b| boards.contains(b)))
+        && (of.is_empty() || known(kind, img).is_none_or(|(b, _)| of.contains(&b)))
+}
+
+/// The newest backup named stock that can't be read, or whose checksum is
+/// wrong: for where there is no other, so that the restore says so.
+pub fn unread(kind: Kind) -> Option<Backup> {
+    list(kind).into_iter().find(|b| b.stock && load(&b.path, kind.geometry().size as usize).is_err())
+}
+
+/// The stock image to offer: this unit's, else the newest.
 pub fn stock_for(kind: Kind, fingerprint: Option<u32>) -> Option<Backup> {
-    let all = list(kind);
-    let mine = all.iter().find(|b| b.stock && Some(b.fingerprint) == fingerprint);
-    mine.or_else(|| all.iter().find(|b| b.stock)).cloned()
+    let all = stocks(kind);
+    let mine = all.iter().find(|(b, _)| Some(b.fingerprint) == fingerprint);
+    mine.or(all.first()).map(|(b, _)| b.clone()).or_else(|| unread(kind))
 }
 
 /// Whether an image may go back onto the player whose flash is `cur`
@@ -130,6 +224,9 @@ pub fn fits(kind: Kind, img: &[u8], cur: &[u8], boards: &[Board]) -> Result<(), 
         // a build boards share: with the same boot region, the unit's
         // own stock whichever of them it is
         Some((b, _)) if !boards.is_empty() && matches!(boot(kind, img), Boot::Shared(ref s) if s.contains(&b) && boards.iter().all(|x| s.contains(x))) => return Ok(()),
+        // half-written firmware names no model, or stock rockslop doesn't
+        // know: the boot region, which nothing writes, does
+        Some((b, _)) if boards.is_empty() && models(kind, cur).contains(&b) => return Ok(()),
         Some((b, v)) => return Err(format!("it is the {}'s firmware ({v}), and this player is the {}", b.name(), label(boards))),
         None => {}
     }
@@ -146,15 +243,12 @@ fn label(boards: &[Board]) -> String {
     }
 }
 
-/// A backup on this computer that `fits` the player: this unit's own first.
-pub fn fitting(kind: Kind, cur: &[u8], boards: &[Board]) -> Option<(Backup, Vec<u8>)> {
-    let fp = fingerprint(kind, cur);
-    let mut all = list(kind);
-    all.sort_by_key(|b| b.fingerprint != fp);
-    all.into_iter().filter(|b| b.stock).find_map(|b| {
-        let img = load(&b.path, kind.geometry().size as usize).ok()?;
-        fits(kind, &img, cur, boards).is_ok().then_some((b, img))
-    })
+/// The stock backups on this computer that `fits` the player: this unit's
+/// own, if there is one, else any. More than one: they differ, and nothing
+/// says which is its own.
+pub fn fitting(kind: Kind, cur: &[u8], boards: &[Board]) -> Vec<(Backup, Vec<u8>)> {
+    let can = stocks(kind).into_iter().filter(|(_, img)| fits(kind, img, cur, boards).is_ok()).collect();
+    distinct(kind, can, Some(fingerprint(kind, cur)), false)
 }
 
 /// What a backup holds, for a list: the model and stock version rockslop
@@ -169,7 +263,7 @@ pub fn what(kind: Kind, b: &Backup) -> String {
         Some((board, v)) => format!("{} stock {v}", board.name()),
         None => {
             let model = super::board::of_image(kind, &img).map_or("model unknown", Board::name);
-            format!("{model}, {}", if is_stock(kind, &img) { "stock" } else { "Rockbox in it" })
+            format!("{model}, {}", if is_stock(kind, &img) { "stock" } else if rockbox_in(kind, &img) { "Rockbox in it" } else { "not whole stock firmware" })
         }
     }
 }
@@ -200,9 +294,91 @@ pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
     }
 }
 
-/// No Rockbox anywhere in it: raw, or (TS17) the firmware window as XIP
-/// reads it.
+/// Whole stock firmware, as far as the image itself tells: known, or with
+/// no Rockbox in it and not half written. (The name "Rockbox" is first some
+/// 18% into an image, so an install cut short can leave a mix without it.)
+/// Rockbox's first sector is in every half-written flash: an install writes
+/// it first, a restore takes it away last (`real::first_last`).
+/// - The YP3 and YP4 families: the first firmware sector is Rockbox's, or
+///   blank. On the YP4 family the partitions' checksums tell too. (Not on
+///   the YP3's: FIRM's doesn't match on any YP3 with its own stock, five of
+///   five; it does on the YP3-S.)
+/// - The TS17 family: the same of the rescue stub.
+///
+/// A restore of a version before 2026-12-24 left no such sign on a YP3:
+/// `altered` finds those by the unit's own backup.
 pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
+    if known(kind, img).is_some() {
+        return true;
+    }
+    let at = match kind {
+        Kind::Ts17 => super::ts17::RESCUE,
+        Kind::Yp3 | Kind::Yp4 => window(kind, img).map_or(kind.geometry().writable.0, |w| w.0),
+    } as usize;
+    let first = img.get(at..at + kind.geometry().sector as usize).unwrap_or_default();
+    !rockbox_in(kind, img) && !marks_unfinished(kind, first) && !(kind == Kind::Yp4 && whole(img) == Some(false))
+}
+
+/// Whether the first sector rockslop writes of a player's firmware is one
+/// that no stock has: blank, the rescue stub (TS17 family), or the start of
+/// a Rockbox image for the YP3 and YP4 families (yp3dev/package.py: the
+/// header's size, zeros where stock has a time; then 0x400 bytes left
+/// blank where stock has its vectors).
+pub fn marks_unfinished(kind: Kind, first: &[u8]) -> bool {
+    first.iter().all(|&b| b == 0xff)
+        || match kind {
+            Kind::Ts17 => super::ts17::has_stub(&Rdm::new(), first),
+            Kind::Yp3 | Kind::Yp4 => first.get(..8) == Some(&[0x30, 0, 0, 0, 0, 0, 0, 0]) && first.get(0x30..0x430).is_some_and(|v| v.iter().all(|&b| b == 0xff)),
+        }
+}
+
+/// YP4 family: whether each partition below the settings matches the CRC-16
+/// its table entry gives (Y4-F-0008: it does on the YP4, M7 and D30). None:
+/// the table gives none for the firmware.
+fn whole(img: &[u8]) -> Option<bool> {
+    let (_, parts) = super::sl6806::partitions(img)?;
+    let sums = parts.iter().filter(|p| p.name != "PSMP" && p.crc != 0);
+    let ok = |p: &super::sl6806::Part| img.get(p.offset as usize..(p.offset + p.length) as usize).is_some_and(|d| super::sl6806::crc16(d) == p.crc);
+    let all: Vec<(bool, bool)> = sums.map(|p| (p.name == "FIRM", ok(p))).collect();
+    all.iter().any(|s| s.0).then(|| all.iter().all(|s| s.1))
+}
+
+/// What tells one firmware from another: the known build, or a digest of
+/// the window (on the YP3 family of what its table's entries cover: some
+/// units hold other data between them).
+fn firmware(kind: Kind, img: &[u8]) -> String {
+    if let Some((b, v)) = known(kind, img) {
+        return format!("{b:?} {v}");
+    }
+    let win = match (kind, window(kind, img)) {
+        (Kind::Yp3, Some(w)) if super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM") => entries_only(img, w),
+        _ => plain_window(kind, img).unwrap_or_default(),
+    };
+    hex(&sha256(&win))
+}
+
+/// Whether `img`, a flash of unit `fp`, isn't the stock its unit came with,
+/// going by a stock backup in `here`: the same unit's, with the same
+/// partition table (the FIRM checksum too, which only a stock update
+/// writes), and other firmware in it. It was altered since, or half
+/// written. A build rockslop knows is whole whatever is here; else the
+/// older of the two is the one from before.
+fn altered(kind: Kind, img: &[u8], fp: u32, stamp: &str, here: &[(Backup, Vec<u8>)]) -> bool {
+    let table = |i: &[u8]| table_line(kind, i).map(|t| (t, i.get(0xD01C..0xD020).filter(|_| kind == Kind::Yp3).map(<[u8]>::to_vec)));
+    let Some(mine) = table(img).filter(|_| known(kind, img).is_none()) else { return false };
+    let this = firmware(kind, img);
+    here.iter().any(|(b, i)| b.fingerprint == fp && (known(kind, i).is_some() || b.stamp.as_str() < stamp) && table(i).as_ref() == Some(&mine) && firmware(kind, i) != this)
+}
+
+/// Whether a flash of unit `fp`, read or picked now, is whole stock: by
+/// itself, and by the unit's own backups here.
+pub fn is_stock_now(kind: Kind, img: &[u8], fp: u32) -> bool {
+    is_stock(kind, img) && !altered(kind, img, fp, "~", &stocks(kind))
+}
+
+/// Rockbox's name anywhere in it: raw, or (TS17) in the firmware window as
+/// XIP reads it.
+pub fn rockbox_in(kind: Kind, img: &[u8]) -> bool {
     let plain = match kind {
         Kind::Yp3 | Kind::Yp4 => None,
         Kind::Ts17 => {
@@ -210,7 +386,7 @@ pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
             Some(Rdm::new().decode(&img[a as usize..b as usize], XIP_RUN))
         }
     };
-    !has_rockbox(img) && !plain.is_some_and(|p| has_rockbox(&p))
+    has_rockbox(img) || plain.is_some_and(|p| has_rockbox(&p))
 }
 
 /// Is the player's partition table where its boot chain keeps it?
@@ -447,15 +623,22 @@ fn entries_only(img: &[u8], (a, b): (u32, u32)) -> Vec<u8> {
     w
 }
 
-/// The known stock firmware an image holds, if any: its board and version.
-pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
+/// `known_window`'s bytes. Stock never carries a model flag: one rockslop
+/// wrote isn't part of it.
+fn plain_window(kind: Kind, img: &[u8]) -> Option<Vec<u8>> {
     let (a, b) = known_window(kind, img)?;
-    let row = |rows: &'static [(Board, &'static str, &'static str)], h: String| rows.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1));
-    // stock never carries a model flag: one rockslop wrote isn't part of it
     let mut win = img.get(a as usize..b as usize)?.to_vec();
     if kind == Kind::Yp3 {
         win[(super::flag::SECTOR - a) as usize..(super::flag::END - a) as usize].fill(0xff);
     }
+    Some(win)
+}
+
+/// The known stock firmware an image holds, if any: its board and version.
+pub fn known(kind: Kind, img: &[u8]) -> Option<(Board, &'static str)> {
+    let (a, b) = known_window(kind, img)?;
+    let win = plain_window(kind, img)?;
+    let row = |rows: &'static [(Board, &'static str, &'static str)], h: String| rows.iter().find(|k| k.0.kind() == kind && k.2 == h).map(|k| (k.0, k.1));
     row(KNOWN, digest(&win))
         .or_else(|| (kind == Kind::Yp3).then(|| row(KNOWN_ENTRIES, digest(&entries_only(img, (a, b))))).flatten())
 }
@@ -483,7 +666,7 @@ pub fn check_image(kind: Kind, path: &Path) -> Result<Checked, String> {
     if w.iter().all(|&b| b == 0xff) || w.iter().all(|&b| b == 0) {
         return Err(err!(E425, "{name} has no firmware in it (that part is blank)"));
     }
-    Ok(Checked { known: known(kind, &img), stock: is_stock(kind, &img), data: img })
+    Ok(Checked { known: known(kind, &img), stock: is_stock_now(kind, &img, fingerprint(kind, &img)), data: img })
 }
 
 /// Take a stock image into the backups folder, or find the backup that
@@ -695,6 +878,8 @@ mod tests {
         img[0xd010..0xd014].copy_from_slice(b"FIRM");
         assert_eq!(check(&img), Err("E425".into()), "blank firmware window");
         img[0x10000..0x10004].copy_from_slice(&[1, 2, 3, 4]);
+        assert_eq!(check(&img), Ok((None, false)), "its first sector blank: half written");
+        img[0xe000..0xe004].copy_from_slice(&[1, 2, 3, 4]);
         assert_eq!(check(&img), Ok((None, true)), "unknown firmware");
         assert_eq!(check(&img[..1 << 20]), Err("E422".into()), "size");
         img[0x20000..0x20007].copy_from_slice(b"Rockbox");

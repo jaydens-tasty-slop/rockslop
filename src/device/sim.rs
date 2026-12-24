@@ -641,10 +641,10 @@ impl Sim {
             self.state = None;
             self.watch = None;
             ev.phase(Phase::Done);
-            ev.send(Event::Done(Outcome { restored: true, replug: true, ..Default::default() }));
+            ev.send(Event::Done(Outcome { restored: true, stock: true, replug: true, ..Default::default() }));
             return Ok(());
         }
-        let mut out = Outcome { restored: restoring, model: self.flag.filter(|_| !restoring), ..Default::default() };
+        let mut out = Outcome { restored: restoring, stock: restoring, model: self.flag.filter(|_| !restoring), ..Default::default() };
         if kind == Kind::Yp4 {
             // rockslop can't restart it: the user does, then its card
             out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));

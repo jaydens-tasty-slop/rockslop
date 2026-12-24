@@ -295,21 +295,29 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
 /// TS17 family has no boot list yet: its model text decides.
 pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     let stock = backup::is_stock(kind, img);
-    let what = if stock { "stock" } else { "Rockbox on it" };
+    let rockbox = !stock && backup::rockbox_in(kind, img);
+    let what = if stock {
+        "stock"
+    } else if rockbox {
+        "Rockbox on it"
+    } else {
+        "firmware that is neither whole stock nor Rockbox"
+    };
+    let unknown = if stock { "stock firmware rockslop doesn't know" } else { what };
     let none = |why: String| Ident { kind, boards: Vec::new(), why };
     match backup::boot(kind, img) {
         Boot::Is(b) => match backup::known(kind, img) {
             Some((s, v)) if s == b => Ident { kind, boards: vec![b], why: format!("stock {v}") },
             Some((s, v)) => none(format!("the {}'s boot loader and partition table, the {}'s firmware ({v})", b.name(), s.name())),
-            None if !stock => Ident { kind, boards: vec![b], why: format!("Rockbox on it, the {}'s boot loader and partition table", b.name()) },
-            None => none(format!("the {}'s boot loader and partition table, stock firmware rockslop doesn't know", b.name())),
+            None if rockbox => Ident { kind, boards: vec![b], why: format!("Rockbox on it, the {}'s boot loader and partition table", b.name()) },
+            None => none(format!("the {}'s boot loader and partition table, {unknown}", b.name())),
         },
         // a build more than one board runs: the unit can't say which
         Boot::Shared(bs) => match backup::known(kind, img) {
             Some((s, v)) if bs.contains(&s) => Ident { kind, boards: bs.clone(), why: format!("stock {v}, which the {} share", names(&bs)) },
             Some((s, v)) => none(format!("the {}'s boot loader and partition table, the {}'s firmware ({v})", names(&bs), s.name())),
-            None if !stock => Ident { kind, boards: bs.clone(), why: format!("Rockbox on it, a boot loader and partition table the {} share", names(&bs)) },
-            None => none(format!("the {}'s boot loader and partition table, stock firmware rockslop doesn't know", names(&bs))),
+            None if rockbox => Ident { kind, boards: bs.clone(), why: format!("Rockbox on it, a boot loader and partition table the {} share", names(&bs)) },
+            None => none(format!("the {}'s boot loader and partition table, {unknown}", names(&bs))),
         },
         Boot::Unknown => none(format!(
             "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",

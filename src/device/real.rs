@@ -538,7 +538,13 @@ impl Real {
                 // sector's record (a hint; the whole flash decides after
                 // the backup)
                 let table = y.read_sector(0xD000)?;
-                let id = board::fake(Kind::Yp3, board::from_probe(Kind::Yp3, &table, &y.read_sector(Kind::Yp3.geometry().unit.0)?));
+                let mut settings = Vec::new();
+                let (lo, hi) = Kind::Yp3.geometry().unit;
+                for a in (lo..hi).step_by(yp3::SECTOR as usize) {
+                    settings.extend(y.read_sector(a)?);
+                }
+                let id = board::fake(Kind::Yp3, board::from_probe(Kind::Yp3, &table, &settings[..yp3::SECTOR as usize]));
+                ev.send(Event::Unit(backup::Unit { kind: Kind::Yp3, fingerprint: Some(crc32(&settings)), table: table.get(..0x1C).map(<[u8]>::to_vec) }));
                 model_line(&id, ev);
                 ev.probe("FLAG", flag::describe(&y.read_sector(flag::SECTOR)?, &table), None);
                 ev.send(Event::Lang(crate::langslot::name_in(&y.read_sector(crate::langslot::YP3_OFFSET)?)));
@@ -611,6 +617,12 @@ impl Real {
                     Some((lo, hi)) => ev.probe("NOR", format!("4 MiB, FIRM @ 0x{lo:X}, PSMP @ 0x{hi:X}"), Some(true)),
                     None => return Err(err!(E268, "NOR check failed: {}", fail("NOR", "no boot header and partition table rockslop knows".into()))),
                 }
+                let mut unit = Vec::new();
+                let (lo, hi) = Kind::Yp4.geometry().unit;
+                for a in (lo..hi).step_by(sl6806::SECTOR as usize) {
+                    unit.extend(r.read(a, sl6806::SECTOR)?);
+                }
+                ev.send(Event::Unit(backup::Unit { kind: Kind::Yp4, fingerprint: Some(crc32(&unit)), table: backup::table_line(Kind::Yp4, &head) }));
                 model_line(&board::sl6806(&head), ev);
                 // its ROM can't read the cell: the user said it's charged
                 ev.probe("CELL", "not readable in download mode", None);
@@ -733,12 +745,13 @@ impl Real {
 
     fn keep_backup(&mut self, kind: Kind, img: &[u8], ev: &Sink) -> Result<Backup, String> {
         let fp = backup::fingerprint(kind, img);
-        let stock = backup::is_stock(kind, img);
+        let stock = backup::is_stock_now(kind, img, fp);
         ev.probe("UNIT", format!("fingerprint {fp:08x}"), None);
         ev.probe("FIRMWARE", if stock { "STOCK" } else { "ROCKBOX / MODIFIED" }, None);
         if let Some(b) = backup::find_same(kind, fp, img) {
             ev.ok(format!("identical backup already on file: {}", b.path.display()));
-            return Ok(b);
+            // (by what it holds, whatever an older version named it)
+            return Ok(Backup { stock, ..b });
         }
         let b = backup::save(kind, fp, stock, img)?;
         ev.ok(format!("backup -> {}", b.path.display()));
@@ -785,6 +798,8 @@ impl Real {
             .collect();
         if kind == Kind::Ts17 {
             stub_last(&self.rdm, want, &mut todo);
+        } else {
+            first_last(kind, win, cur, want, &mut todo);
         }
         ev.phase(Phase::Write);
         ev.info(format!("{} of {} sectors differ", todo.len(), (win.1 - win.0) / g.sector));
@@ -1084,7 +1099,7 @@ impl Real {
         // what goes on the card for the way back
         // (this unit's, or one with its exact boot region: never another
         // model's or version's)
-        let stock = if bk.stock { Some(bk.clone()) } else { backup::fitting(kind, &cur, &id.boards).map(|(b, _)| b) };
+        let stock = if bk.stock { Some(bk.clone()) } else { only(backup::fitting(kind, &cur, &id.boards)).map(|(b, _)| b) };
         match &stock {
             Some(b) => self.stock.insert(kind, b.clone()),
             None => self.stock.remove(&kind),
@@ -1293,7 +1308,11 @@ impl Real {
             // player's own boot loader and table (the same model and stock
             // version). Else another one here that is, or nothing.
             if let Err(why) = backup::fits(kind, &img, &cur, &id.boards) {
-                match backup::fitting(kind, &cur, &id.boards) {
+                let fit = backup::fitting(kind, &cur, &id.boards);
+                if fit.len() > 1 {
+                    return Err(several(&fit.into_iter().map(|(b, _)| b).collect::<Vec<_>>()));
+                }
+                match only(fit) {
                     Some((own, data)) => {
                         ev.warn(format!("that image is not this player's ({why}): taking {} instead", own.path.display()));
                         img = data;
@@ -1316,11 +1335,12 @@ impl Real {
                 }
             }
             // the YP4 family: the window is the unit's own, and the image's
-            // must be the same one
-            if backup::window(kind, &cur) != Some(win) {
+            // must be the same one (the image taken, not the one given)
+            let win = backup::window(kind, &img);
+            if win.is_none() || backup::window(kind, &cur) != win {
                 return Err(err!(E429, "this image's partition table is not this player's: nothing was written"));
             }
-            win
+            win.unwrap_or_default()
         };
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
             ev.info("the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay");
@@ -1328,9 +1348,10 @@ impl Real {
         // only the writable window comes from the backup
         let want = back_to(kind, &cur, &img, win);
         self.program(&mut d, kind, win, &cur, &want, ev)?;
-        self.reboot(d, kind, Some(Mode::Stock), ev)?;
+        let stock = backup::is_stock_now(kind, &img, backup::fingerprint(kind, &img));
+        self.reboot(d, kind, stock.then_some(Mode::Stock), ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { restored: true, replug: kind == Kind::Yp4, ..Default::default() }));
+        ev.send(Event::Done(Outcome { restored: true, stock, replug: kind == Kind::Yp4, ..Default::default() }));
         Ok(())
     }
 }
@@ -1651,6 +1672,18 @@ fn ask(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage:
     }
 }
 
+/// The one backup there is; none of several.
+fn only<T>(mut v: Vec<T>) -> Option<T> {
+    v.pop().filter(|_| v.is_empty())
+}
+
+/// Several stock backups here may be the player's own, and they differ:
+/// the user says which.
+pub fn several(of: &[Backup]) -> String {
+    let each: Vec<String> = of.iter().map(|b| format!("{} ({})", b.path.display(), backup::what(b.kind, b))).collect();
+    err!(E432, "several stock backups here could be this player's, and they differ: {}. Pass its own as IMAGE. Nothing was written", each.join("; "))
+}
+
 /// Which board, from the whole flash. With Rockbox on it a YP3-S and a
 /// YP3-A look the same: this unit's own stock backup, if this computer has
 /// one, says which.
@@ -1667,6 +1700,18 @@ fn identify(kind: Kind, cur: &[u8]) -> board::Ident {
             _ => id,
         },
         None => id,
+    }
+}
+
+/// The YP3 and YP4 families' sectors, in the order to write them: an install
+/// writes the firmware's first one first, and a restore takes Rockbox's away
+/// last. So a flash cut short always has one there that tells
+/// (`backup::marks_unfinished`).
+fn first_last(kind: Kind, win: (u32, u32), cur: &[u8], want: &[u8], todo: &mut [u32]) {
+    let ss = kind.geometry().sector;
+    let marked = |f: &[u8]| backup::marks_unfinished(kind, &f[win.0 as usize..(win.0 + ss) as usize]);
+    if todo.first() == Some(&(win.0 / ss)) && marked(cur) && !marked(want) {
+        todo.rotate_left(1);
     }
 }
 
@@ -2993,7 +3038,8 @@ mod tests {
         let f = flag::Flag { board: board::Board::Yp3A, how: flag::How::Known, firm: 0x178418 };
         let at = flag::SECTOR as usize;
         cur[at..at + 0x1000].copy_from_slice(&f.encode());
-        let stock = vec![0xffu8; g.size as usize];
+        let mut stock = vec![0xffu8; g.size as usize];
+        stock[0xE000..0xF000].fill(0x5a);
         assert_eq!(flag::read(flag::sector_of(&cur)), flag::Reading::Flag(f));
         let back = back_to(Kind::Yp3, &cur, &stock, g.writable);
         assert_eq!(flag::read(flag::sector_of(&back)), flag::Reading::Erased);
