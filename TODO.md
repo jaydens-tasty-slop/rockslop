@@ -199,6 +199,20 @@ its `OPEN` list is what can still lose a boot region, with
 - Keep: E156, E158, E159, E301, E303 on the known layout, E263. The boot
   loader stays, and the backup goes back over download mode.
 
+## Restore: the image written may not be the one agreed to (2026-12-23)
+- Once a restore has read the whole flash and the image doesn't fit, it
+  takes another backup that does, by itself (`backup::fitting`, real.rs).
+  And an image that does fit is written though the unit's own backup is
+  here too. Either can be another stock version of the same model. Never
+  written: the boot region and the unit's own sectors.
+- Fix: after the read, look for the unit's own backup first (fingerprint;
+  on a YP3 that is a CRC of settings that change as it runs, so a match
+  proves it and no match proves nothing). If the image to write isn't the
+  one agreed to, stop with nothing written and name it: the app shows it on
+  the stock panel and asks (a new `Sure` for it), the CLI prints the command
+  to run. Tests: a unit's own and a stranger's backup that both fit; an
+  image that doesn't fit with one here that does.
+
 ## Accessibility (2026-12-22)
 - The accessible build (`rockbox-yp3access-<tag>`, flavour=accessible) is
   offered once a release has it. Still to do: an install of yp3-a's test
