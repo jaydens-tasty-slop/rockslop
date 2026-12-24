@@ -16,7 +16,11 @@ pub(crate) fn is_key_down(_: KeyCode) -> bool {
 
 type Sent = Arc<Mutex<Vec<Cmd>>>;
 
+/// What the player on USB is, and says it is.
+type Plugged = Arc<Mutex<(Kind, Vec<Board>)>>;
+
 thread_local! {
+    static PLUGGED: Plugged = Arc::new(Mutex::new((Kind::Yp3, vec![Board::Yp3S])));
     static DROPPED: RefCell<Vec<PathBuf>> = const { RefCell::new(Vec::new()) };
     static SENT: Sent = Sent::default();
 }
@@ -29,22 +33,23 @@ pub(super) fn release_list() -> Result<List, String> {
     Err("no releases in a test".into())
 }
 
-/// A YP3-S in download mode, for good: it says what it is, every job on
-/// it ends well, and nothing is done.
-struct StandIn(Sent);
+/// The player of `plug` in download mode, for good (a YP3-S at first): it
+/// says what it is, every job on it ends well, and nothing is done.
+struct StandIn(Sent, Plugged);
 
 pub(super) fn real_backend() -> Box<dyn Backend> {
-    Box::new(StandIn(SENT.with(Arc::clone)))
+    Box::new(StandIn(SENT.with(Arc::clone), PLUGGED.with(Arc::clone)))
 }
 
 impl Backend for StandIn {
     fn scan(&mut self, _: &Sink) -> Vec<Seen> {
-        vec![Seen { kind: Kind::Yp3, mode: Mode::Rom, access: true, board: None }]
+        vec![Seen { kind: self.1.lock().unwrap().0, mode: Mode::Rom, access: true, board: None }]
     }
     fn run(&mut self, cmd: Cmd, ev: &Sink) -> Result<(), String> {
         match &cmd {
-            Cmd::Probe(kind) => {
-                ev.send(Event::Board(Ident { kind: *kind, boards: vec![Board::Yp3S], why: "stand-in".into() }));
+            Cmd::Probe(_) => {
+                let (kind, boards) = self.1.lock().unwrap().clone();
+                ev.send(Event::Board(Ident { kind, boards, why: "stand-in".into() }));
                 ev.send(Event::Ready);
             }
             c if writes(c) => ev.send(Event::Done(Outcome::default())),
@@ -68,6 +73,11 @@ fn stock(name: &str) -> PathBuf {
     let p = backup::dir().join(name);
     std::fs::write(&p, b"stock").unwrap();
     p
+}
+
+/// Another player on USB: a model, or a few it can be, as it says.
+fn plug(boards: &[Board]) {
+    PLUGGED.with(|p| *p.lock().unwrap() = (boards.first().map_or(Kind::Yp3, |b| b.kind()), boards.to_vec()));
 }
 
 /// The app, with a data folder of its own. One at a time: the folder's
@@ -97,6 +107,7 @@ impl Bench {
         }
         stock(STOCK);
         SENT.with(|s| s.lock().unwrap().clear());
+        plug(&[Board::Yp3S]);
         let opts = Opts {
             demo,
             auto: false,
@@ -145,7 +156,7 @@ impl Bench {
 
     fn package(&self, name: &str) -> PathBuf {
         let p = self.dir.join(format!("{name}.tar.xz"));
-        std::fs::write(&p, package_of(name)).unwrap();
+        std::fs::write(&p, package_of(name, PLUGGED.with(|p| p.lock().unwrap().0))).unwrap();
         p
     }
 
@@ -153,7 +164,8 @@ impl Bench {
     /// payload screen.
     fn payload(&mut self, package: &Path) {
         self.app.manual = true;
-        self.app.install(Board::Yp3S);
+        let first = PLUGGED.with(|p| p.lock().unwrap().1[0]);
+        self.app.install(first);
         self.until("the payload screen", |a| a.screen == Screen::Payload);
         self.app.picked(package.into());
         self.until("the package, checked", |a| matches!(a.pkg.as_ref().map(|p| &p.state), Some(PkgState::Ok)));
@@ -180,12 +192,13 @@ impl Bench {
     }
 }
 
-fn package_of(version: &str) -> Vec<u8> {
-    let manifest = format!("format=2\ntarget=yp3\nboards=yp3,yp3-s,yp3-a\nversion={version}\n");
+fn package_of(version: &str, kind: Kind) -> Vec<u8> {
+    let (boards, file) = if kind == Kind::Ts17 { ("ts17,ts28", "flash/0x00014000.bin") } else { ("yp3,yp3-s,yp3-a", "flash/0x0000e000.bin") };
+    let manifest = format!("format=2\ntarget={}\nboards={boards}\nversion={version}\n", kind.id());
     let image = [7u8; 64];
-    let sums = format!("{}  flash/0x0000e000.bin\n", rockslop::pkg::hex(&rockslop::pkg::sha256(&image)));
+    let sums = format!("{}  {file}\n", rockslop::pkg::hex(&rockslop::pkg::sha256(&image)));
     let mut t = tar::Builder::new(Vec::new());
-    for (name, data) in [("MANIFEST", manifest.as_bytes()), ("SHA256SUMS", sums.as_bytes()), ("flash/0x0000e000.bin", &image)] {
+    for (name, data) in [("MANIFEST", manifest.as_bytes()), ("SHA256SUMS", sums.as_bytes()), (file, &image)] {
         let mut h = tar::Header::new_gnu();
         h.set_size(data.len() as u64);
         h.set_mode(0o644);
@@ -311,6 +324,182 @@ fn another_stock_backup_meanwhile() {
     b.until("a job, or the payload screen", |a| matches!(a.screen, Screen::Payload | Screen::Execute));
     let sent = b.sent();
     assert!(sent.is_empty(), "{sent:?}");
+    // the stock screen has it: the button there is for it
+    assert!(b.app.screen == Screen::Payload && b.app.to_stock);
+    b.app.return_to_stock();
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { image, .. }] if image.ends_with("yp3-0badf00d-20261207-101500-stock.bin")));
+}
+
+// ------------------------------------------- another player, and once more
+
+const NEXT: fn(&App) -> bool = |a| !matches!(a.screen, Screen::Link);
+
+/// PICK ANOTHER on one player, and another model linked: no flag, and the
+/// list to pick from is there again; the same for one with a few models.
+#[test]
+fn another_player_after_pick_another() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Yp3]);
+    b.installed();
+    b.app.repicked(Board::Yp3A);
+    plug(&[Board::Yp3S]);
+    b.until("a job, or a screen that asks", NEXT);
+    let sent = b.sent();
+    assert!(sent.is_empty(), "{sent:?}");
+    assert!(b.app.screen == Screen::Complete && b.app.repick_open);
+    b.app.repicked(Board::Yp3A);
+    b.until("the flag", |a| a.screen == Screen::Complete);
+    assert!(matches!(&b.sent()[..], [Cmd::Flag(FlagAction::Set(Board::Yp3A, _))]));
+}
+
+/// A player that says less, or nothing, than at the press can be the same:
+/// one press is enough.
+#[test]
+fn a_player_that_tells_less() {
+    for now in [&[Board::Yp3, Board::Yp3S][..], &[Board::Yp3S]] {
+        let mut b = Bench::new(false);
+        plug(&[Board::Yp3S, Board::Yp3A]);
+        b.installed();
+        b.app.repicked(Board::Yp3A);
+        plug(now);
+        b.until("the flag", |a| a.screen == Screen::Complete);
+        assert_eq!(b.sent().len(), 1, "{now:?}");
+    }
+}
+
+/// RETURN TO STOCK on one player, and another model linked.
+#[test]
+fn another_player_after_return_to_stock() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Yp3]);
+    b.installed();
+    b.app.done_to_stock();
+    plug(&[Board::Yp3S]);
+    b.until("a job, or the payload screen", NEXT);
+    let sent = b.sent();
+    assert!(sent.is_empty(), "{sent:?}");
+    // still in RETURN TO STOCK: its button is the one there
+    assert!(b.app.screen == Screen::Payload && b.app.to_stock);
+    b.app.return_to_stock();
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { .. }]));
+}
+
+/// A whole TS17-family flash, saying it is `model`.
+fn lark(model: &str, name: &str) -> PathBuf {
+    use rockslop::device::rdm::{Rdm, XIP_RUN};
+    let mut plain = vec![0x5au8; Kind::Ts17.geometry().size as usize];
+    plain[0x1338..0x1358].fill(0);
+    plain[0x1338..0x1338 + model.len()].copy_from_slice(model.as_bytes());
+    let p = backup::dir().join(name);
+    std::fs::write(&p, Rdm::new().encode(&plain, XIP_RUN)).unwrap();
+    p
+}
+
+/// Two models' whole images here, the newest the other model's. The player
+/// that says what it is gets its own at one press, and a press for the one
+/// isn't one for the other.
+#[test]
+fn another_models_image() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let ts17 = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    let ts28 = lark("xlx_TS28", "ts17-22222222-20261202-000000-stock.bin");
+    let is = |sent: &[Cmd], p: &Path| matches!(sent, [Cmd::Restore { image, .. }] if image == p);
+    b.installed();
+    b.app.done_to_stock();
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    assert!(is(&b.take(), &ts17), "its own, though the other is newer");
+    // it didn't say at the press: the newest was at hand, and is a TS28's
+    b.app.board = None;
+    b.app.stock = backup::stock_for(Kind::Ts17, None);
+    b.app.done_to_stock();
+    b.until("a job, or the payload screen", NEXT);
+    let sent = b.sent();
+    assert!(sent.is_empty(), "{sent:?}");
+    assert_eq!((b.app.screen, b.app.to_stock, b.app.stock.as_ref().map(|s| &s.path)), (Screen::Payload, true, Some(&ts17)));
+    b.app.return_to_stock();
+    assert!(is(&b.take(), &ts17));
+    // and a TS28 after a TS17
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    b.app.done_to_stock();
+    plug(&[Board::Ts28]);
+    b.until("a job, or the payload screen", NEXT);
+    assert!(b.sent().is_empty());
+    assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&ts28));
+}
+
+/// A restore of X fails, with another backup here: RETRY sends X.
+#[test]
+fn retry_restores_the_same_image() {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.restore_anyway("x.bin".into());
+    b.app.go(Screen::Fail);
+    b.take();
+    b.app.retry();
+    b.until("a job, or the payload screen", NEXT);
+    let sent = b.sent();
+    assert!(matches!(&sent[..], [Cmd::Restore { image, .. }] if *image == Path::new("x.bin")), "{sent:?}");
+}
+
+/// A model flag fails: RETRY writes that flag.
+#[test]
+fn retry_writes_the_same_flag() {
+    let mut b = Bench::new(false);
+    b.installed();
+    b.app.repicked(Board::Yp3A);
+    b.until("the flag", |a| a.screen == Screen::Execute);
+    b.app.go(Screen::Fail);
+    b.take();
+    b.app.retry();
+    b.until("a job, or the payload screen", NEXT);
+    let sent = b.sent();
+    assert!(matches!(&sent[..], [Cmd::Flag(FlagAction::Set(Board::Yp3A, _))]), "{sent:?}");
+}
+
+/// Clippy says it each time, GOT IT or not.
+#[test]
+fn the_tip_comes_again() {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.payload(&p);
+    for n in 0..2 {
+        b.app.flash_pressed();
+        b.app.time += 1.0;
+        b.app.load_package(p.clone());
+        b.app.waiver_did(waiver::Out::Done);
+        b.app.waiver = None;
+        assert!(b.sent().is_empty());
+        for _ in 0..40 {
+            let (tip, now) = (b.app.tip(), b.app.time);
+            b.app.clippy.update(now, 0.05, tip);
+        }
+        assert!(b.app.clippy.presence() > 0.5, "refusal {}", n + 1);
+        b.app.clippy.got_it(Tip::Changed);
+        for _ in 0..80 {
+            let now = b.app.time;
+            b.app.clippy.update(now, 0.05, None);
+        }
+        assert_eq!(b.app.clippy.presence(), 0.0);
+    }
+}
+
+/// --auto, and DEMO switched off: nothing is pressed.
+#[test]
+fn auto_is_the_demos() {
+    let mut b = Bench::new(true);
+    b.app.opts.auto = true;
+    b.app.set_demo(false);
+    b.app.waived = true;
+    let p = b.package("a");
+    b.app.opts.package = Some(p.clone());
+    b.payload(&p);
+    for _ in 0..200 {
+        b.app.decide(0.05, vec2(-1.0, -1.0), false, false, false);
+    }
+    let sent = b.sent();
+    assert!(sent.is_empty() && b.app.waiver.is_none(), "{sent:?}");
 }
 
 // ------------------------------------------------------------- the guard
@@ -386,10 +575,27 @@ fn a_word_is_for_its_job() {
             assert_eq!(b.app.is_for(&sure, &cmd), i == k, "{said:?} for {cmd:?}");
             if i != k {
                 b.app.write(cmd, sure);
-                assert_eq!(b.app.screen, Screen::Payload);
+                assert_ne!(b.app.screen, Screen::Execute);
+                b.app.screen = Screen::Payload;
             }
         }
     }
+    // and none of them for a player of another model; one that tells less
+    // or nothing can still be the same
+    let says = |a: &mut App, boards: &[Board]| a.board = Some(Ident { kind: Kind::Yp3, boards: boards.to_vec(), why: String::new() });
+    for i in 0..jobs(&b.app).len() {
+        let flash = i < 5;
+        for (now, same) in [(&[Board::Yp3T28m][..], false), (&[Board::Yp3, Board::Yp3A], false), (&[Board::Yp3S, Board::Yp3A], true), (&[], true)] {
+            says(&mut b.app, &[Board::Yp3S]);
+            let sure = b.app.word(&jobs(&b.app)[i]);
+            says(&mut b.app, now);
+            // (a flash and a card go by the model picked, a YP3-S, where the
+            // player leaves it open)
+            let cmd = jobs(&b.app).swap_remove(i);
+            assert_eq!(b.app.is_for(&sure, &cmd), same, "{cmd:?} on {now:?} (goes by the model: {flash})");
+        }
+    }
+    says(&mut b.app, &[Board::Yp3S]);
     assert!(b.sent().is_empty());
     // the player's language is no other job
     let sure = b.app.word(&b.app.flash_cmd(false).unwrap());
@@ -398,7 +604,7 @@ fn a_word_is_for_its_job() {
 }
 
 /// RETURN TO STOCK with no image here: the file given is the one that goes
-/// back, at once; and so it is after RETRY of a restore of another.
+/// back, at once; and so it is after a failed restore of another.
 #[test]
 fn the_image_given_goes_back() {
     let mut b = Bench::new(true);
@@ -409,19 +615,20 @@ fn the_image_given_goes_back() {
     assert_eq!((b.sent().len(), b.app.screen), (0, Screen::Payload));
     b.app.picked("given.bin".into());
     b.until("the restore", |a| a.screen == Screen::Complete);
-    assert!(matches!(&b.take()[..], [Cmd::Restore { .. }]));
+    // (the demo takes any file for this one)
+    let given = |sent: &[Cmd]| matches!(sent, [Cmd::Restore { image, .. }] if *image == Path::new(STOCK));
+    assert!(given(&b.take()));
     // one that rockslop doesn't know failed; there is still none here
     b.app.go(Screen::Payload);
     b.app.restore_anyway("unknown.bin".into());
     b.app.go(Screen::Fail);
-    b.app.job = Job { restoring: true, image: b.app.job.image.take(), ..Default::default() };
     b.take();
-    b.app.retry();
-    b.until("the payload screen", |a| a.screen == Screen::Payload);
+    b.app.go(Screen::Payload);
+    b.app.return_to_stock();
     assert!(b.app.to_stock && b.sent().is_empty());
     b.app.picked("given.bin".into());
     b.until("the restore", |a| a.screen == Screen::Complete);
-    assert!(matches!(&b.sent()[..], [Cmd::Restore { .. }]));
+    assert!(given(&b.sent()));
 }
 
 /// RETRY of a failed restore is one press.
@@ -438,15 +645,23 @@ fn a_restore_again() {
     assert!(matches!(&b.sent()[..], [Cmd::Restore { image, .. }] if image.ends_with(STOCK)));
 }
 
-/// `App::write` is the one place that sends what writes.
+/// `App::write` is the one place that sends what writes, however the code
+/// is laid out; and the model question's answers come from its own buttons
+/// and the demo's --auto.
 #[test]
 fn only_write_sends_what_writes() {
-    let harmless = ["Cmd::Watch(", "Cmd::Pick(", "Cmd::Kick(", "Cmd::Probe(", "Cmd::Survey(", "Cmd::Triage {", "Cmd::FindCard"];
-    for (name, src) in [("app.rs", include_str!("../app.rs")), ("quiz.rs", include_str!("quiz.rs"))] {
-        for (i, _) in src.match_indices("hub.send(") {
-            let sent = &src[i + "hub.send(".len()..];
-            assert!(harmless.iter().any(|h| sent.starts_with(h)), "{name}: {}", sent.lines().next().unwrap());
+    let harmless = ["send(Cmd::Watch(", "send(Cmd::Pick(", "send(Cmd::Kick(", "send(Cmd::Probe(", "send(Cmd::Survey(", "send(Cmd::Triage{", "send(Cmd::FindCard)"];
+    let other = ["poll()", "seen", "busy", "cancel()", "find(", "key_input(", "model_input("];
+    let bare = |src: &str| src.split_whitespace().collect::<String>();
+    let (app, quiz, guard) = (bare(include_str!("../app.rs")), bare(include_str!("quiz.rs")), bare(include_str!("guard.rs")));
+    for (name, src) in [("app.rs", &app), ("quiz.rs", &quiz)] {
+        for (i, _) in src.match_indices("self.hub") {
+            let (at, uses) = (&src[i..src.len().min(i + 60)], &src[i + "self.hub".len()..]);
+            let ok = uses.strip_prefix('.').is_some_and(|u| harmless.iter().chain(&other).any(|h| u.starts_with(h)));
+            assert!(ok || uses.starts_with("=Hub::start("), "{name}: {at}");
         }
+        assert!(!src.contains("put_model_input"), "{name}");
     }
-    assert_eq!(include_str!("guard.rs").matches("hub.send(").count(), 1);
+    assert_eq!((app.matches(".model_input(").count(), quiz.matches(".model_input(").count()), (2, 0));
+    assert_eq!((guard.matches("self.hub").count(), guard.matches("self.hub.send(cmd)").count()), (1, 1));
 }

@@ -7,17 +7,22 @@ use super::*;
 
 /// What a job writes, and to what.
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct What(String);
+struct What(String);
 
-/// The user's word for one job. Good once, and for that job alone.
+/// The user's word for one job. Good once, and for that job alone, on a
+/// player that can be the one it was given for.
 #[derive(Debug, PartialEq)]
-pub(super) struct Sure(What);
+pub(super) struct Sure {
+    what: What,
+    /// the models the player named itself then (none: it didn't say)
+    models: Vec<Board>,
+}
 
 impl App {
-    /// What `cmd` would write as things are: the action, the player (the
-    /// demo's, or a real one), its model, the package (and which load of it)
-    /// or the image, and FLASH ANYWAY. Not the player's language: that is no
-    /// other job.
+    /// What `cmd` would write as things are: the action, the demo's player
+    /// or a real one, the model it goes by, the package (and which load of
+    /// it) or the image, and FLASH ANYWAY. Not the player's language: that
+    /// is no other job.
     fn what(&self, cmd: &Cmd) -> What {
         let model = self.model();
         let load = self.pkg.as_ref().map(|p| p.t);
@@ -25,27 +30,37 @@ impl App {
             Cmd::Flash { kind, package, any_board, model, pick, .. } => format!("{:?}", ("flash", kind, model, pick, package, load, any_board)),
             Cmd::Sync { kind, package } => format!("{:?}", ("card", kind, model, package, load)),
             Cmd::SyncTo { kind, package, mount } => format!("{:?}", ("card in a reader", kind, model, package, load, mount)),
+            // (a flag's or an image's player: `Sure::models`)
             c => format!("{c:?}"),
         };
         What(format!("demo {}: {job}", self.opts.demo))
     }
 
+    /// The models the player linked last named itself: not the one picked
+    /// here, nor a guess.
+    pub(super) fn named(&self) -> &[Board] {
+        self.board.as_ref().filter(|i| i.kind == self.kind()).map_or(&[], Ident::told)
+    }
+
     /// The user's word for `cmd`: only where the button for it was just
     /// pressed.
     pub(super) fn word(&self, cmd: &Cmd) -> Sure {
-        Sure(self.what(cmd))
+        Sure { what: self.what(cmd), models: self.named().to_vec() }
     }
 
-    /// Whether `sure` is for `cmd`, as things are now.
+    /// Whether `sure` is for `cmd`, as things are now. The player's models
+    /// may be fewer or more than they were (the table, then the whole
+    /// flash), not all others.
     pub(super) fn is_for(&self, sure: &Sure, cmd: &Cmd) -> bool {
-        sure.0 == self.what(cmd)
+        let (then, now) = (&sure.models, self.named());
+        sure.what == self.what(cmd) && (then.is_empty() || now.is_empty() || then.iter().any(|b| now.contains(b)))
     }
 
     /// Send a job that writes, if it is the one `sure` was given for.
     pub(super) fn write(&mut self, cmd: Cmd, sure: Sure) {
         if !self.is_for(&sure, &cmd) {
-            rockslop::log::line("GUARD", &format!("not sent: {:?}; agreed to: {:?}", self.what(&cmd), sure.0));
-            return self.ask_again();
+            rockslop::log::line("GUARD", &format!("not sent: {:?} on {:?}; agreed to: {:?} on {:?}", self.what(&cmd), self.named(), sure.what, sure.models));
+            return self.ask_again(Some(&cmd));
         }
         self.reset_job(matches!(cmd, Cmd::Restore { .. }));
         match &cmd {
@@ -58,16 +73,22 @@ impl App {
         self.go(Screen::Execute);
     }
 
-    /// What was agreed to isn't what would be written: say so, on the screen
-    /// that asks.
-    pub(super) fn ask_again(&mut self) {
+    /// `cmd` isn't what was agreed to: say so, on the screen that asks for
+    /// it (the stock panel; the list of models; the package).
+    pub(super) fn ask_again(&mut self, cmd: Option<&Cmd>) {
         self.forget();
         self.waiver_for = None;
-        self.changed = Some(self.time);
-        self.say(Lvl::Warn, changed());
-        if self.screen == Screen::Link {
+        self.unknown = None;
+        self.to_stock = matches!(cmd, Some(Cmd::Restore { .. }));
+        if matches!(cmd, Some(Cmd::Flag(_))) {
+            self.go(if self.job.error.is_some() { Screen::Fail } else { Screen::Complete });
+            self.repick_open = true;
+        } else if self.screen == Screen::Link {
             self.go(Screen::Payload);
         }
+        self.changed = Some(self.time);
+        self.clippy.anew(Tip::Changed);
+        self.say(Lvl::Warn, changed());
         self.audio.sfx(Sfx::Error);
         self.kick = 0.8;
         self.flash = 0.4;
@@ -78,7 +99,14 @@ impl App {
     pub(super) fn forget(&mut self) {
         self.to_stock = false;
         self.stock_word = None;
-        self.repick = None;
+        self.linked = None;
+    }
+
+    /// `cmd`, agreed to now, as soon as the player is linked.
+    pub(super) fn once_linked(&mut self, cmd: Cmd) {
+        let sure = self.word(&cmd);
+        self.linked = Some((cmd, sure));
+        self.go(Screen::Link);
     }
 
     // ------------------------------------------------ the jobs, as things are
@@ -113,26 +141,69 @@ impl App {
 
     // ------------------------------------------------ the way back to stock
 
-    /// RETURN TO STOCK's job: with no image yet, any that is found (no path
-    /// is empty).
-    fn stock_cmd(&self) -> Cmd {
-        self.restore_cmd(self.stock.as_ref().map(|b| b.path.clone()).unwrap_or_default())
-    }
-
-    /// RETURN TO STOCK was pressed.
+    /// RETURN TO STOCK was pressed: for the image at hand; with none yet,
+    /// for the one that is found or given.
     pub(super) fn want_stock(&mut self) {
         self.to_stock = true;
-        self.stock_word = Some(self.word(&self.stock_cmd()));
+        let image = self.stock.as_ref().map(|b| b.path.clone()).unwrap_or_default();
+        self.stock_word = Some(self.word(&self.restore_cmd(image)));
     }
 
-    /// The image for RETURN TO STOCK found, or this model's own in another's
-    /// place: a word already given is for it.
-    pub(super) fn restock(&mut self, b: Option<Backup>) {
-        let given = self.stock_word.as_ref().is_some_and(|w| self.is_for(w, &self.stock_cmd()));
-        self.stock = b;
-        if given {
-            self.stock_word = Some(self.word(&self.stock_cmd()));
+    /// The user gives a file for RETURN TO STOCK: their word is for that.
+    pub(super) fn give_stock(&mut self) {
+        self.stock_word = Some(self.word(&self.restore_cmd(PathBuf::new())));
+    }
+
+    /// An image for RETURN TO STOCK was found: a word that had none yet is
+    /// for this one, on the player it was given for.
+    pub(super) fn found_stock(&mut self, b: Backup) {
+        let (any, this) = (self.what(&self.restore_cmd(PathBuf::new())), self.what(&self.restore_cmd(b.path.clone())));
+        if let Some(w) = self.stock_word.as_mut().filter(|w| w.what == any) {
+            w.what = this;
         }
+        self.stock = Some(b);
+    }
+
+    /// The models a stock image is of; none where it doesn't tell.
+    fn image_of(&self, b: &Backup) -> Vec<Board> {
+        let img = backup::load(&b.path, b.kind.geometry().size as usize);
+        img.map(|i| board::from_image(b.kind, &i).boards).unwrap_or_default()
+    }
+
+    /// The stock image here for this player: the newest of a model it says
+    /// it is, else the newest that doesn't tell (never another model's);
+    /// the newest of all while the player hasn't said.
+    pub(super) fn own_stock(&self) -> Option<Backup> {
+        let (kind, named) = (self.kind(), self.named());
+        if named.is_empty() {
+            return backup::stock_for(kind, None);
+        }
+        let own = backup::stock_of(kind, named, 0).map(|(b, _)| b);
+        own.or_else(|| backup::list(kind).into_iter().find(|b| b.stock && self.image_of(b).is_empty()))
+    }
+
+    /// The player said what it is: another model's image here gives way to
+    /// its own. No word given for the one is for the other.
+    pub(super) fn fit_stock(&mut self) {
+        let named = self.named();
+        let fits = self.stock.as_ref().is_some_and(|b| self.image_of(b).iter().any(|m| named.contains(m)));
+        if !named.is_empty() && !fits {
+            self.stock = self.own_stock();
+        }
+    }
+
+    // ------------------------------------------------ another model
+
+    /// The models to pick from for the flag alone: those the package
+    /// installed is for, but none whose flag this player can't take.
+    pub(super) fn flag_models(&self) -> Vec<Board> {
+        let all: Vec<String> = Board::of(Kind::Yp3).map(|b| b.id().to_string()).collect();
+        let of = |ids: &[String]| -> Vec<Board> {
+            let v = rockslop::device::model_choices(&[], ids);
+            v.into_iter().filter(|b| flag::foreign(self.named(), *b).is_none()).collect()
+        };
+        let own = self.pkg.as_ref().map(|p| of(&p.boards)).unwrap_or_default();
+        if own.is_empty() { of(&all) } else { own }
     }
 }
 

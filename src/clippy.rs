@@ -102,6 +102,17 @@ impl Clippy {
         popped
     }
 
+    /// GOT IT: that tip is over.
+    pub fn got_it(&mut self, tip: Tip) {
+        self.gone.push(tip);
+        self.out.target = 0.0;
+    }
+
+    /// It happened again: the tip counts again, GOT IT or not.
+    pub fn anew(&mut self, tip: Tip) {
+        self.gone.retain(|t| *t != tip);
+    }
+
     /// How far he's out (0..1): the scene makes room for him.
     pub fn presence(&self) -> f32 {
         if self.shown.is_some() { clamp01(self.out.x) } else { 0.0 }
@@ -155,8 +166,7 @@ impl Clippy {
             let bx = if rtl { rr.x + pad } else { rr.x + rr.w - pad - btn_w };
             let br = Rect::new(bx, rr.y + rr.h - pad - 30.0, btn_w, 30.0);
             if ui::button(ui, g, br, got, Tone::Secondary, ta, ba > 0.9 && self.out.target > 0.0) {
-                self.gone.push(tip);
-                self.out.target = 0.0;
+                self.got_it(tip);
             }
             // the bubble isn't a drag on whatever is under it
             if ba > 0.5 {

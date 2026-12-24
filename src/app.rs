@@ -655,10 +655,11 @@ pub struct App {
     to_stock: bool,
     /// the user's word for that: for the image it was said with
     stock_word: Option<Sure>,
-    /// WRONG MODEL? PICK ANOTHER: choosing (the list is open), then the
-    /// model chosen, waiting for the player in download mode
+    /// WRONG MODEL? PICK ANOTHER: the list is open
     repick_open: bool,
-    repick: Option<(Board, Sure)>,
+    /// a job agreed to (another model's flag, RETRY), for when the player
+    /// is linked
+    linked: Option<(Cmd, Sure)>,
     clippy: Clippy,
     /// when Clippy's encore started (the credits rolled all the way
     /// through), and whether it's the whole show; once it has played he
@@ -856,7 +857,7 @@ impl App {
             to_stock: false,
             stock_word: None,
             repick_open: false,
-            repick: None,
+            linked: None,
             clippy: Clippy::new(),
             encore: None,
             encored: false,
@@ -956,7 +957,7 @@ impl App {
             }
             Screen::Link => {
                 self.link = LinkState::default();
-                self.stock = backup::stock_for(self.kind(), None);
+                self.stock = self.own_stock();
                 // the other player's package goes (its download too); a
                 // list that's old, or wasn't had, is asked for again
                 if self.pkg.as_ref().is_some_and(|p| p.kind != self.kind()) {
@@ -972,7 +973,7 @@ impl App {
                 self.last_cycle = -1;
             }
             Screen::Payload => {
-                self.stock = backup::stock_for(self.kind(), None);
+                self.stock = self.own_stock();
                 if self.pkg.as_ref().is_some_and(|p| p.kind != self.kind()) {
                     self.drop_pkg();
                 }
@@ -983,10 +984,11 @@ impl App {
                 self.flash_col = pal::MAGENTA;
                 self.audio.music(true);
             }
-            Screen::Complete if from == Screen::Credits => {}
+            // back from the credits, or from a flag that wasn't sent
+            Screen::Complete if from == Screen::Credits || from == Screen::Link => {}
             Screen::Complete => {
                 // a first flash has only just made the stock backup
-                self.stock = backup::stock_for(self.kind(), None);
+                self.stock = self.own_stock();
                 self.audio.voice();
                 self.flash = 0.9;
                 self.flash_col = pal::ACID;
@@ -1287,14 +1289,11 @@ impl App {
                     if let [b] = id.boards[..] {
                         // the steps to show next time: this player's own
                         self.link_board = b;
-                        // and the way back: this model's stock (the restore
-                        // would swap another model's itself; say so first)
-                        let other = self.stock.as_ref().and_then(|s| backup::load(&s.path, id.kind.geometry().size as usize).ok()).and_then(|img| board::of_image(id.kind, &img)).is_some_and(|m| m != b);
-                        if other {
-                            self.restock(backup::stock_of(id.kind, &[b], 0).map(|(s, _)| s));
-                        }
                     }
                     self.board = Some(id);
+                    // and the way back: this model's stock (the restore
+                    // would swap another model's itself)
+                    self.fit_stock();
                 }
                 Event::Lang(l) => self.lang_had = l,
                 Event::Keys(k) => {
@@ -1667,14 +1666,15 @@ impl App {
                 }
                 if let Some(t) = self.link.probed_at {
                     if self.time - t > 1.6 && self.link.error.is_none() {
-                        // WRONG MODEL? PICK ANOTHER: only the flag
-                        if let Some((b, sure)) = self.repick.take() {
-                            self.write(self.flag_cmd(b), sure);
+                        // another model's flag alone, or RETRY
+                        if let Some((cmd, sure)) = self.linked.take() {
+                            self.write(cmd, sure);
                             return;
                         }
                         // RETURN TO STOCK: straight on, or (with no stock
-                        // image yet) to the payload panel, which asks for one
-                        if self.to_stock && self.stock.is_some() {
+                        // image yet, or no word for it) to the payload
+                        // panel, which asks
+                        if self.to_stock && self.stock.is_some() && self.stock_word.is_some() {
                             self.start_restore();
                             return;
                         }
@@ -1919,7 +1919,7 @@ impl App {
         let seen = self.seen();
         let cable = tr("Still nothing? Try another cable: some only charge.");
         match self.screen {
-            Screen::Payload | Screen::Fail if self.changed.is_some_and(|t| self.time - t < 20.0) => say(Tip::Changed, 0.0, guard::changed().into()),
+            Screen::Payload | Screen::Fail | Screen::Complete if self.changed.is_some_and(|t| self.time - t < 20.0) => say(Tip::Changed, 0.0, guard::changed().into()),
             // the list, its ID card and WHICH ONE IS MINE? say it all
             Screen::Select => None,
             Screen::Link if self.link.error.is_some() => None,
@@ -2564,8 +2564,7 @@ impl App {
     /// RETURN TO STOCK the stock image.
     fn picked(&mut self, p: PathBuf) {
         if self.to_stock {
-            // given for RETURN TO STOCK: the word is for this one now
-            self.want_stock();
+            self.give_stock();
             self.find_stock(Some(p));
         } else {
             self.manual = true;
@@ -2607,10 +2606,10 @@ impl App {
             Ok(Find::Found(b)) => {
                 let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                 self.say(Lvl::Ok, tf("stock firmware: {0}", &[&name]));
-                self.restock(Some(b));
+                self.found_stock(b);
                 self.stock_note = None;
                 self.audio.sfx(Sfx::Drop);
-                if self.screen == Screen::Payload && self.to_stock {
+                if self.screen == Screen::Payload && self.to_stock && self.stock_word.is_some() {
                     self.start_restore();
                 }
             }
@@ -2712,7 +2711,7 @@ impl App {
     fn start_flash(&mut self, any_board: bool, sure: Sure) {
         match self.flash_cmd(any_board) {
             Some(cmd) => self.write(cmd, sure),
-            None => self.ask_again(),
+            None => self.ask_again(None),
         }
     }
 
@@ -2725,9 +2724,10 @@ impl App {
 
     fn start_restore(&mut self) {
         let Some(b) = self.stock.clone() else { return };
+        let cmd = self.restore_cmd(b.path);
         match self.stock_word.take() {
-            Some(sure) => self.write(self.restore_cmd(b.path), sure),
-            None => self.ask_again(),
+            Some(sure) => self.write(cmd, sure),
+            None => self.ask_again(Some(&cmd)),
         }
     }
 
@@ -4015,8 +4015,12 @@ impl App {
             let pulse = 0.75 + 0.25 * (t * 4.0).sin();
             text::draw_spaced(&self.g, Face::Semi, tr("RETURN TO STOCK"), vec2(panel.x + panel.w, panel.y - 12.0), 11.0, pal::alpha(pal::AMBER, ap * pulse), Align::Right, 2.0);
             // and the image it will take, or where it may be found
-            let (lvl, note) = match (&self.stock, &self.stock_note) {
-                (Some(b), _) => (Lvl::Ok, tf("stock firmware: {0}", &[&b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()])),
+            let again = match &self.linked {
+                Some((Cmd::Restore { image, .. }, _)) => Some(image),
+                _ => None,
+            };
+            let (lvl, note) = match (again.or(self.stock.as_ref().map(|b| &b.path)), &self.stock_note) {
+                (Some(p), _) => (Lvl::Ok, tf("stock firmware: {0}", &[&p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()])),
                 (None, Some((l, n))) => (*l, n.clone()),
                 (None, None) => (Lvl::Warn, tr("no stock backup on this computer").to_string()),
             };
@@ -4654,6 +4658,11 @@ impl App {
             if ui::button(&mut self.ui, &self.g, Rect::new(fb.x + tw + 14.0, fb.y + 9.0, fb.w - tw - 14.0, fb.h - 18.0), tr("FLASH ANYWAY"), Tone::Secondary, ba, true) {
                 self.ask_sure();
             }
+        } else if self.to_stock && self.stock.is_some() && self.stock_rx.is_none() {
+            // the image on the panel: not sent yet, or it had changed
+            if ui::button(&mut self.ui, &self.g, fb, tr("RETURN TO STOCK"), Tone::Primary, ap, true) {
+                self.return_to_stock();
+            }
         } else if !flash_ok {
             ui::panel(fb, pal::DIM, 0.35 * ap);
             text::draw_spaced_fit(
@@ -4934,6 +4943,15 @@ impl App {
                 text::draw(&self.g, Face::Mono, l, vec2(inner.x, y + k as f32 * 17.0), 12.0, pal::alpha(pal::AMBER, a), Align::Left);
             }
             return (pick, Some(path));
+        }
+        // one here, waiting for RETURN TO STOCK
+        if let Some(b) = self.stock.as_ref().filter(|_| self.stock_rx.is_none()) {
+            let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            text::draw_spaced_fit(&self.g, Face::Semi, tr("STOCK FIRMWARE"), vec2(inner.x, inner.y + 22.0), 18.0, pal::alpha(pal::ICE, a), Align::Left, 3.0, inner.w - 120.0);
+            let pick = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, !busy);
+            text::draw_fit(&self.g, Face::Mono, tr("IMAGE"), vec2(inner.x, inner.y + 54.0), 11.0, pal::alpha(pal::DIM, a), Align::Left, 90.0);
+            text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 96.0, inner.y + 54.0), 13.0, pal::alpha(pal::ICE, a), Align::Left, inner.w - 96.0);
+            return (pick, None);
         }
         // drop zone
         dashed(&ui::chamfer(inner, 14.0), pal::alpha(pal::scale(pal::AMBER, 0.7), a), t);
@@ -5601,6 +5619,13 @@ impl App {
     }
 
     fn hud_complete(&mut self) {
+        // the list of models is on top: nothing under it gets the pointer (nor
+        // the list the click that opens it)
+        let listing = self.repick_open;
+        let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
+        if listing {
+            self.ui.hide_pointer();
+        }
         let sz = self.g.size();
         let t = self.time;
         let st = self.screen_t;
@@ -5783,7 +5808,8 @@ impl App {
                 self.repick_open = true;
             }
         }
-        if self.repick_open {
+        if listing {
+            (self.ui.mouse, self.ui.pressed, self.ui.released) = input;
             self.repick_panel(Rect::new(x0, 150.0, w, sz.y - 150.0 - 70.0), window(st, 0.0, 0.3));
         }
     }
@@ -5803,10 +5829,7 @@ impl App {
         }
         y += 8.0;
         let mut chosen = None;
-        // the models the package installed is for
-        let all = || Board::of(Kind::Yp3).map(|b| b.id().to_string()).collect();
-        let boards: Vec<String> = self.pkg.as_ref().map_or_else(all, |p| p.boards.clone());
-        for b in rockslop::device::model_choices(&[], &boards) {
+        for b in self.flag_models() {
             if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), &tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, a, true) {
                 chosen = Some(b);
             }
@@ -5823,8 +5846,7 @@ impl App {
     /// IT'S A ...: only the model flag, once the player is linked.
     fn repicked(&mut self, b: Board) {
         self.repick_open = false;
-        self.repick = Some((b, self.word(&self.flag_cmd(b))));
-        self.go(Screen::Link);
+        self.once_linked(self.flag_cmd(b));
     }
 
     /// RETURN TO STOCK on the complete screen: once the player is linked.
@@ -5833,12 +5855,19 @@ impl App {
         self.go(Screen::Link);
     }
 
-    /// RETRY: the same job again: a failed restore restores, the same
-    /// image.
+    /// RETRY: the same job again: a failed restore restores the same image,
+    /// a failed flag is written; a flash is asked for on the payload screen.
     fn retry(&mut self) {
+        self.forget();
+        self.repick_open = false;
         self.to_stock = self.job.restoring;
-        self.stock_word = self.job.image.clone().map(|i| self.word(&self.restore_cmd(i)));
-        self.go(Screen::Link);
+        if let Some(b) = self.job.flag_only {
+            self.once_linked(self.flag_cmd(b));
+        } else if let Some(i) = self.job.image.clone() {
+            self.once_linked(self.restore_cmd(i));
+        } else {
+            self.go(Screen::Link);
+        }
     }
 
     /// The flash is done and only the card failed: that alone again.
@@ -5847,6 +5876,13 @@ impl App {
     }
 
     fn hud_fail(&mut self) {
+        // the list of models is on top: nothing under it gets the pointer (nor
+        // the list the click that opens it)
+        let listing = self.repick_open;
+        let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
+        if listing {
+            self.ui.hide_pointer();
+        }
         let sz = self.g.size();
         let t = self.time;
         let st = self.screen_t;
@@ -5972,6 +6008,18 @@ impl App {
         let bw = ui::button_width(&self.g, tr("REPORT A BUG"), 38.0).clamp(180.0, (w - 240.0).max(180.0));
         if ui::button(&mut self.ui, &self.g, Rect::new(x0 + 240.0, next_y, bw, 38.0), tr("REPORT A BUG"), Tone::Bright, ba, true) {
             self.report_bug();
+        }
+        // a flag that failed (one this player can't take, say): another
+        if self.job.flag_only.is_some() {
+            let label = tr("WRONG MODEL? PICK ANOTHER");
+            let pw = ui::button_width(&self.g, label, 38.0).clamp(200.0, w);
+            if ui::button(&mut self.ui, &self.g, Rect::new(x0, next_y + 52.0, pw, 38.0), label, Tone::Secondary, ba, !self.repick_open) {
+                self.repick_open = true;
+            }
+        }
+        if listing {
+            (self.ui.mouse, self.ui.pressed, self.ui.released) = input;
+            self.repick_panel(Rect::new(x0, 150.0, w, sz.y - 150.0 - 70.0), window(st, 0.0, 0.3));
         }
     }
 }
