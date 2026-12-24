@@ -395,6 +395,76 @@ fn lark(model: &str, name: &str) -> PathBuf {
     p
 }
 
+/// The same with `at` holding `data` (as the CPU reads it).
+fn lark_with(name: &str, at: usize, data: &[u8]) -> PathBuf {
+    use rockslop::device::rdm::{Rdm, XIP_RUN};
+    let p = lark("xlx_58209_TS17_01", name);
+    let mut plain = Rdm::new().decode(&std::fs::read(&p).unwrap(), XIP_RUN);
+    plain[at..at + data.len()].copy_from_slice(data);
+    std::fs::write(&p, Rdm::new().encode(&plain, XIP_RUN)).unwrap();
+    p
+}
+
+/// A half-written flash an older version kept as stock (the rescue stub
+/// is in it), newer than the stock backup: it is never the one.
+#[test]
+fn a_half_written_backup_is_not_offered() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let k = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    lark_with("ts17-11111111-20261202-000000-stock.bin", 0x14008, b"RBRS");
+    b.installed();
+    b.app.done_to_stock();
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    let sent = b.take();
+    assert!(matches!(&sent[..], [Cmd::Restore { image, .. }] if *image == k), "{sent:?}");
+}
+
+/// Two stock backups that differ, and nothing says which is the player's:
+/// none is sent till the user picks one and presses the button, then that.
+#[test]
+fn the_user_picks_of_several() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let old = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    let new = lark_with("ts17-22222222-20261202-000000-stock.bin", 0x20000, b"another build");
+    b.installed();
+    b.app.done_to_stock();
+    b.until("a job, or the payload screen", NEXT);
+    assert!(b.sent().is_empty());
+    assert_eq!((b.app.screen, b.app.to_stock, b.app.stock.is_none()), (Screen::Payload, true, true));
+    assert_eq!(b.app.stocks.iter().map(|s| &s.path).collect::<Vec<_>>(), [&new, &old]);
+    let pick = b.app.stocks[1].clone();
+    b.app.pick_stock(pick);
+    assert!(b.sent().is_empty(), "a pick isn't the word yet");
+    // the player says again what it is: the pick stands
+    b.app.fit_stock();
+    b.app.return_to_stock();
+    let sent = b.sent();
+    assert!(matches!(&sent[..], [Cmd::Restore { image, .. }] if *image == old), "{sent:?}");
+}
+
+/// What was wrong with a file given in the image's place: said, and gone
+/// once RETURN TO STOCK is pressed.
+#[test]
+fn a_bad_file_is_told_until_the_next_press() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let k = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.to_stock = true;
+    let bad = b.dir.join("bad.bin");
+    std::fs::write(&bad, b"cut short").unwrap();
+    b.app.picked(bad);
+    b.until("the check's end", |a| a.stock_rx.is_none());
+    assert!(matches!(&b.app.stock_note, Some((Lvl::Err, n)) if n.contains("bad.bin")));
+    assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&k), "the image is still there");
+    b.app.return_to_stock();
+    assert!(b.app.stock_note.is_none());
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { image, .. }] if *image == k));
+}
+
 /// Two models' whole images here, the newest the other model's. The player
 /// that says what it is gets its own at one press, and a press for the one
 /// isn't one for the other.
@@ -411,7 +481,7 @@ fn another_models_image() {
     assert!(is(&b.take(), &ts17), "its own, though the other is newer");
     // it didn't say at the press: the newest was at hand, and is a TS28's
     b.app.board = None;
-    b.app.stock = backup::stock_for(Kind::Ts17, None);
+    b.app.stock = backup::stocks(Kind::Ts17).into_iter().map(|(b, _)| b).next();
     b.app.done_to_stock();
     b.until("a job, or the payload screen", NEXT);
     let sent = b.sent();

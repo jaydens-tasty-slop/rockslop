@@ -4,6 +4,7 @@
 //! nothing is sent, and they are asked again.
 
 use super::*;
+use backup::Own;
 
 /// What a job writes, and to what.
 #[derive(Clone, Debug, PartialEq)]
@@ -145,6 +146,8 @@ impl App {
     /// for the one that is found or given.
     pub(super) fn want_stock(&mut self) {
         self.to_stock = true;
+        // (what was wrong with a file given before)
+        self.stock_note = None;
         let image = self.stock.as_ref().map(|b| b.path.clone()).unwrap_or_default();
         self.stock_word = Some(self.word(&self.restore_cmd(image)));
     }
@@ -162,45 +165,46 @@ impl App {
             w.what = this;
         }
         self.stock = Some(b);
+        self.stock_picked = true;
+        self.stocks.clear();
     }
 
-    /// Whether a stock image can be this player's own: of a model it says
-    /// it is, or one that doesn't tell (stock firmware rockslop doesn't
-    /// know: the unit's own backup may be just that). None: it can't be
-    /// read, or its checksum is wrong.
-    fn can_be_own(&self, b: &Backup) -> Option<bool> {
-        let img = backup::load(&b.path, b.kind.geometry().size as usize).ok()?;
-        let of = board::from_image(b.kind, &img).boards;
-        Some(of.is_empty() || of.iter().any(|m| self.named().contains(m)))
+    /// The stock image here for this player: the one that can be its own, by
+    /// what it said of itself; or the list of them, for the user to pick
+    /// from, if they differ and nothing says which is its own. One that
+    /// can't be read only where there is no other: the restore says what's
+    /// wrong with it.
+    pub(super) fn look_for_stock(&mut self) {
+        let own = backup::own(self.kind(), self.named(), self.unit.as_ref());
+        self.stock_picked = false;
+        (self.stock, self.stocks) = match own {
+            Own::One(b) => (Some(b), Vec::new()),
+            Own::Several(v) => (None, v),
+            Own::None => (backup::unread(self.kind()), Vec::new()),
+        };
     }
 
-    /// The stock image here for this player: the newest that can be its
-    /// own, never another model's; the newest of all while the player
-    /// hasn't said what it is. One that can't be read only where there is
-    /// no other: the restore says what's wrong with it.
-    pub(super) fn own_stock(&self) -> Option<Backup> {
-        let kind = self.kind();
-        if self.named().is_empty() {
-            return backup::stock_for(kind, None);
-        }
-        let mut unread = None;
-        for b in backup::list(kind).into_iter().filter(|b| b.stock) {
-            match self.can_be_own(&b) {
-                Some(true) => return Some(b),
-                Some(false) => {}
-                None => unread = unread.or(Some(b)),
-            }
-        }
-        unread
-    }
-
-    /// The player said what it is: another model's image here gives way to
-    /// its own. No word given for the one is for the other.
+    /// The player said what it is: the image here gives way to its own,
+    /// but for one the user picked that can be its own. No word given for
+    /// the one is for the other.
     pub(super) fn fit_stock(&mut self) {
-        let fits = self.stock.as_ref().and_then(|b| self.can_be_own(b)) == Some(true);
-        if !self.named().is_empty() && !fits {
-            self.stock = self.own_stock();
+        let can = |b: &Backup| {
+            let img = backup::load(&b.path, b.kind.geometry().size as usize);
+            img.is_ok_and(|i| backup::can_be_own(b.kind, &i, self.named(), self.unit.as_ref()))
+        };
+        if !(self.stock_picked && self.stock.as_ref().is_some_and(can)) {
+            self.look_for_stock();
         }
+    }
+
+    /// One of `stocks`, clicked: it is on the panel, and its RETURN TO
+    /// STOCK button is the word for it.
+    pub(super) fn pick_stock(&mut self, b: Backup) {
+        self.stock_word = None;
+        self.stock_note = None;
+        self.stock = Some(b);
+        self.stock_picked = true;
+        self.stocks.clear();
     }
 
     // ------------------------------------------------ another model

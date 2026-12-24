@@ -606,6 +606,13 @@ pub struct App {
     stock_rx: Option<Receiver<Result<Find, String>>>,
     /// how the last search came out, when it found nothing
     stock_note: Option<(Lvl, String)>,
+    /// several here may be the player's own, and they differ: the user
+    /// picks one (none is `stock` till then)
+    stocks: Vec<Backup>,
+    /// `stock` is one the user picked or gave
+    stock_picked: bool,
+    /// the player probed last
+    unit: Option<backup::Unit>,
     /// a picked image that passed the checks but isn't a stock firmware
     /// rockslop knows (and whether it has Rockbox in it): the user may
     /// flash it anyway
@@ -830,6 +837,9 @@ impl App {
             stock_rx: None,
             unknown: None,
             stock_note: None,
+            stocks: Vec::new(),
+            stock_picked: false,
+            unit: None,
             job: Job::default(),
             log: Vec::new(),
             plug: Spring::new(0.0, 40.0, 11.0),
@@ -946,6 +956,7 @@ impl App {
                 self.forget();
                 self.repick_open = false;
                 self.board = None;
+                self.unit = None;
                 self.stock_note = None;
                 self.unknown = None;
                 self.hub.send(Cmd::Watch(None));
@@ -957,7 +968,7 @@ impl App {
             }
             Screen::Link => {
                 self.link = LinkState::default();
-                self.stock = self.own_stock();
+                self.look_for_stock();
                 // the other player's package goes (its download too); a
                 // list that's old, or wasn't had, is asked for again
                 if self.pkg.as_ref().is_some_and(|p| p.kind != self.kind()) {
@@ -973,7 +984,7 @@ impl App {
                 self.last_cycle = -1;
             }
             Screen::Payload => {
-                self.stock = self.own_stock();
+                self.look_for_stock();
                 if self.pkg.as_ref().is_some_and(|p| p.kind != self.kind()) {
                     self.drop_pkg();
                 }
@@ -988,7 +999,7 @@ impl App {
             Screen::Complete if from == Screen::Credits || from == Screen::Link => {}
             Screen::Complete => {
                 // a first flash has only just made the stock backup
-                self.stock = self.own_stock();
+                self.look_for_stock();
                 self.audio.voice();
                 self.flash = 0.9;
                 self.flash_col = pal::ACID;
@@ -1285,6 +1296,7 @@ impl App {
                     }
                     self.job.need_card = b;
                 }
+                Event::Unit(u) => self.unit = Some(u),
                 Event::Board(id) => {
                     if let [b] = id.boards[..] {
                         // the steps to show next time: this player's own
@@ -1295,7 +1307,6 @@ impl App {
                     // would swap another model's itself)
                     self.fit_stock();
                 }
-                Event::Unit(_) => {}
                 Event::Lang(l) => self.lang_had = l,
                 Event::Keys(k) => {
                     // each step's start (a key asked for: a new one): a
@@ -1609,7 +1620,7 @@ impl App {
                 }
                 // Rockbox is up: its card may hold the stock backup this
                 // computer lacks (a flash leaves one there)
-                if seen.is_some_and(|s| s.mode == Mode::Rockbox) && self.stock.is_none() && !self.link.card_looked && self.stock_rx.is_none() {
+                if seen.is_some_and(|s| s.mode == Mode::Rockbox) && self.stock.is_none() && self.stocks.is_empty() && !self.link.card_looked && self.stock_rx.is_none() {
                     self.link.card_looked = true;
                     self.find_stock(None);
                 }
@@ -2637,11 +2648,9 @@ impl App {
     /// RETURN TO STOCK: at once with an image in hand, else ask for one.
     fn return_to_stock(&mut self) {
         self.want_stock();
+        self.unknown = None;
         if self.stock.is_some() {
             self.start_restore();
-        } else {
-            self.stock_note = None;
-            self.unknown = None;
         }
     }
 
@@ -4018,14 +4027,17 @@ impl App {
                 Some((Cmd::Restore { image, .. }, _)) => Some(image),
                 _ => None,
             };
+            let name = |p: &PathBuf| p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
             let (lvl, note) = match (again.or(self.stock.as_ref().map(|b| &b.path)), &self.stock_note) {
-                (Some(p), _) => (Lvl::Ok, tf("stock firmware: {0}", &[&p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()])),
+                (Some(p), _) => (Lvl::Ok, tf("stock firmware: {0}", &[&name(p)])),
+                // (picked from once the player is linked)
+                _ if !self.stocks.is_empty() => (Lvl::Info, tf("stock firmware: {0}", &[&self.stocks.iter().map(|b| name(&b.path)).collect::<Vec<_>>().join(", ")])),
                 (None, Some((l, n))) => (*l, n.clone()),
                 (None, None) => (Lvl::Warn, tr("no stock backup on this computer").to_string()),
             };
             let y = panel.y + panel.h + 26.0;
             text::draw_fit(&self.g, Face::Mono, &note, vec2(panel.x + panel.w, y), 12.0, pal::alpha(ui::lvl_color(lvl), ap), Align::Right, panel.w);
-            if self.stock.is_none() && self.stock_rx.is_none() {
+            if self.stock.is_none() && self.stocks.is_empty() && self.stock_rx.is_none() {
                 let hint = tr("Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.");
                 for (k, l) in ui::wrap(&self.g, Face::Mono, hint, 11.0, panel.w).iter().take(2).enumerate() {
                     text::draw(&self.g, Face::Mono, l, vec2(panel.x + panel.w, y + 17.0 + k as f32 * 14.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.65), ap), Align::Right);
@@ -4697,6 +4709,7 @@ impl App {
                 self.forget();
                 self.unknown = None;
                 self.stock_note = None;
+                self.look_for_stock();
             } else {
                 self.go(Screen::Select);
             }
@@ -4919,6 +4932,36 @@ impl App {
         }
     }
 
+    /// The stock backups that may be the player's own, newest first, by date
+    /// and size: a click picks one. Returns whether to open the file dialog.
+    fn stock_list(&mut self, inner: Rect, a: f32, on: bool) -> bool {
+        text::draw_spaced_fit(&self.g, Face::Semi, tr("WHICH ONE?"), vec2(inner.x, inner.y + 22.0), 18.0, pal::alpha(pal::ICE, a), Align::Left, 3.0, inner.w - 120.0);
+        let file = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, on);
+        let mut y = inner.y + 40.0;
+        let mut picked = None;
+        for b in &self.stocks {
+            // (more than fit: CHANGE opens any file)
+            if y + 48.0 > inner.y + inner.h {
+                break;
+            }
+            if ui::button(&mut self.ui, &self.g, Rect::new(inner.x, y, inner.w, 30.0), &stock_line(b), Tone::Secondary, a, on) {
+                picked = Some(b.clone());
+            }
+            let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 4.0, y + 43.0), 11.0, pal::alpha(pal::DIM, a), Align::Left, inner.w - 8.0);
+            y += 54.0;
+        }
+        if let Some((lvl, note)) = &self.stock_note {
+            for (k, l) in ui::wrap(&self.g, Face::Mono, note, 11.0, inner.w).iter().take(2).enumerate() {
+                text::draw(&self.g, Face::Mono, l, vec2(inner.x, inner.y + inner.h + k as f32 * 14.0 - 8.0), 11.0, pal::alpha(ui::lvl_color(*lvl), a), Align::Left);
+            }
+        }
+        if let Some(b) = picked {
+            self.pick_stock(b);
+        }
+        file
+    }
+
     /// The payload panel in RETURN TO STOCK, with no stock backup on this
     /// computer: where the image is, a drop zone to give it, and what the
     /// checks made of one that isn't known stock firmware. Returns whether
@@ -4957,6 +5000,10 @@ impl App {
                 }
             }
             return (pick, None);
+        }
+        // several, and nothing says which is the player's own
+        if !self.stocks.is_empty() && self.stock_rx.is_none() {
+            return (self.stock_list(inner, a, !busy), None);
         }
         // drop zone
         dashed(&ui::chamfer(inner, 14.0), pal::alpha(pal::scale(pal::AMBER, 0.7), a), t);
@@ -5635,11 +5682,12 @@ impl App {
         let t = self.time;
         let st = self.screen_t;
         let restored = self.job.restoring;
+        let stock = self.job.outcome.as_ref().is_some_and(|o| o.stock);
         let flag_only = self.job.flag_only;
         let x0 = sz.x * 0.5;
         let w = (sz.x - x0 - 40.0).min(600.0);
         let ta = window(st, 0.0, 0.6);
-        let title = if restored {
+        let title = if restored && stock {
             tr("STOCK RESTORED")
         } else if flag_only.is_some() {
             tr("MODEL SET")
@@ -5662,7 +5710,9 @@ impl App {
             ts * 0.18,
             sz.x - x0 - 40.0,
         );
-        let sub = if restored {
+        let sub = if restored && !stock {
+            tr("It isn't a stock firmware rockslop knows: a newer version, or not stock at all.")
+        } else if restored {
             tr("the player boots stock firmware again")
         } else if flag_only.is_some() {
             tr("the player starts again as the model you chose")
@@ -6030,6 +6080,13 @@ impl App {
 }
 
 // ---------------------------------------------------------------- bits
+
+/// A backup for a list: its date and time (UTC), and its size.
+fn stock_line(b: &Backup) -> String {
+    let d = |r| b.stamp.get(r).unwrap_or_default();
+    let size = std::fs::metadata(&b.path).map_or(0, |m| m.len());
+    format!("{}-{}-{} {}:{} UTC  \u{b7}  {}", d(0..4), d(4..6), d(6..8), d(9..11), d(11..13), mib(size))
+}
 
 /// A package file opened and every member checked, with progress on `tx`.
 fn check_package(p: &Path, tx: &Sender<PkgMsg>) -> Result<Package, String> {
