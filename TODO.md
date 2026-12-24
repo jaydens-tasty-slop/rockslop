@@ -220,6 +220,11 @@ its `OPEN` list is what can still lose a boot region, with
   backup of one counts as the other's own.
 - `backup::from_card` takes the newest stock image on the card; two there
   that differ aren't asked about.
+- An install cut within its first 18% or so stops the next one at E158. That
+  is safe, but the text could say what happened and what to do.
+- There is no TS28 stock in `KNOWN`: a good TS28 backup always reads "not
+  recognised", and one without its `.sha256` needs the user's yes.
+- The saved release list can show a release that was withdrawn, offline.
 
 ## Accessibility (2026-12-22)
 - The accessible build (`rockbox-yp3access-<tag>`, flavour=accessible) is
