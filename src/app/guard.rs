@@ -164,30 +164,41 @@ impl App {
         self.stock = Some(b);
     }
 
-    /// The models a stock image is of; none where it doesn't tell.
-    fn image_of(&self, b: &Backup) -> Vec<Board> {
-        let img = backup::load(&b.path, b.kind.geometry().size as usize);
-        img.map(|i| board::from_image(b.kind, &i).boards).unwrap_or_default()
+    /// Whether a stock image can be this player's own: of a model it says
+    /// it is, or one that doesn't tell (stock firmware rockslop doesn't
+    /// know: the unit's own backup may be just that). None: it can't be
+    /// read, or its checksum is wrong.
+    fn can_be_own(&self, b: &Backup) -> Option<bool> {
+        let img = backup::load(&b.path, b.kind.geometry().size as usize).ok()?;
+        let of = board::from_image(b.kind, &img).boards;
+        Some(of.is_empty() || of.iter().any(|m| self.named().contains(m)))
     }
 
-    /// The stock image here for this player: the newest of a model it says
-    /// it is, else the newest that doesn't tell (never another model's);
-    /// the newest of all while the player hasn't said.
+    /// The stock image here for this player: the newest that can be its
+    /// own, never another model's; the newest of all while the player
+    /// hasn't said what it is. One that can't be read only where there is
+    /// no other: the restore says what's wrong with it.
     pub(super) fn own_stock(&self) -> Option<Backup> {
-        let (kind, named) = (self.kind(), self.named());
-        if named.is_empty() {
+        let kind = self.kind();
+        if self.named().is_empty() {
             return backup::stock_for(kind, None);
         }
-        let own = backup::stock_of(kind, named, 0).map(|(b, _)| b);
-        own.or_else(|| backup::list(kind).into_iter().find(|b| b.stock && self.image_of(b).is_empty()))
+        let mut unread = None;
+        for b in backup::list(kind).into_iter().filter(|b| b.stock) {
+            match self.can_be_own(&b) {
+                Some(true) => return Some(b),
+                Some(false) => {}
+                None => unread = unread.or(Some(b)),
+            }
+        }
+        unread
     }
 
     /// The player said what it is: another model's image here gives way to
     /// its own. No word given for the one is for the other.
     pub(super) fn fit_stock(&mut self) {
-        let named = self.named();
-        let fits = self.stock.as_ref().is_some_and(|b| self.image_of(b).iter().any(|m| named.contains(m)));
-        if !named.is_empty() && !fits {
+        let fits = self.stock.as_ref().and_then(|b| self.can_be_own(b)) == Some(true);
+        if !self.named().is_empty() && !fits {
             self.stock = self.own_stock();
         }
     }

@@ -4951,6 +4951,12 @@ impl App {
             let pick = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, !busy);
             text::draw_fit(&self.g, Face::Mono, tr("IMAGE"), vec2(inner.x, inner.y + 54.0), 11.0, pal::alpha(pal::DIM, a), Align::Left, 90.0);
             text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 96.0, inner.y + 54.0), 13.0, pal::alpha(pal::ICE, a), Align::Left, inner.w - 96.0);
+            // what was wrong with a file given in its place
+            if let Some((lvl, note)) = &self.stock_note {
+                for (k, l) in ui::wrap(&self.g, Face::Mono, note, 12.0, inner.w).iter().take(4).enumerate() {
+                    text::draw(&self.g, Face::Mono, l, vec2(inner.x, inner.y + 84.0 + k as f32 * 17.0), 12.0, pal::alpha(ui::lvl_color(*lvl), a), Align::Left);
+                }
+            }
             return (pick, None);
         }
         // drop zone

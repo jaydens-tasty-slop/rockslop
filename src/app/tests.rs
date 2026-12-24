@@ -428,6 +428,26 @@ fn another_models_image() {
     assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&ts28));
 }
 
+/// The newest backup is stock that rockslop doesn't know, as a unit's own
+/// may be: an older one that names the player's model doesn't take its
+/// place. One that can't be read does give way.
+#[test]
+fn an_unknown_stock_backup_stays() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let known = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    let own = lark("", "ts17-22222222-20261202-000000-stock.bin");
+    b.installed();
+    assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&own));
+    b.app.done_to_stock();
+    b.until("the restore", |a| a.screen == Screen::Complete);
+    let sent = b.take();
+    assert!(matches!(&sent[..], [Cmd::Restore { image, .. }] if *image == own), "{sent:?}");
+    std::fs::write(&own, b"cut short").unwrap();
+    b.app.fit_stock();
+    assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&known));
+}
+
 /// A restore of X fails, with another backup here: RETRY sends X.
 #[test]
 fn retry_restores_the_same_image() {
