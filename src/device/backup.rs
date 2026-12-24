@@ -766,6 +766,17 @@ fn read_sum(path: &Path) -> Option<[u8; 32]> {
     unhex32(s.split_whitespace().next()?)
 }
 
+/// Whether an image read from `path` matches the checksum file beside it
+/// (none: there is none that can be read).
+pub fn sums(path: &Path, image: &[u8]) -> Option<bool> {
+    read_sum(path).map(|want| sha256(image) == want)
+}
+
+/// An image that isn't what its checksum file says.
+pub fn mismatch(path: &Path) -> String {
+    err!(E423, "{} is damaged (checksum mismatch)", path.display())
+}
+
 pub fn save(kind: Kind, fingerprint: u32, stock: bool, image: &[u8]) -> Result<Backup, String> {
     let (stamp, name) = free_name(|s| format!("{}-{fingerprint:08x}-{s}-{}.bin", kind.id(), if stock { "stock" } else { "other" }));
     let path = store(name, image)?;
@@ -816,10 +827,10 @@ pub fn load_sure(kind: Kind, path: &Path) -> Result<(Vec<u8>, bool), String> {
     if data.len() != size {
         return Err(err!(E422, "{} is {} bytes; a full flash image is {size}", path.display(), data.len()));
     }
-    match read_sum(path) {
-        Some(want) if sha256(&data) == want => Ok((data, true)),
+    match sums(path, &data) {
+        Some(true) => Ok((data, true)),
         sum => match (known(kind, &data).is_some(), sum) {
-            (false, Some(_)) => Err(err!(E423, "{} is damaged (checksum mismatch)", path.display())),
+            (false, Some(_)) => Err(mismatch(path)),
             (sure, _) => Ok((data, sure)),
         },
     }

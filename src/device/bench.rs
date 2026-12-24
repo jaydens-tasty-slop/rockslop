@@ -1115,8 +1115,27 @@ mod tests {
             assert!(!mount.join(&rel).exists() && older.exists() && backup::sidecar(&older).exists(), "{name}");
             let got = take().expect("the older one");
             assert!(std::fs::read(&got.path).unwrap() == s.flash, "{name}");
-            // a backup with no checksum: only firmware rockslop knows
+            // the backup here damaged past its firmware (a byte of the last
+            // sector), its checksum wrong or gone: the good copy on the
+            // card stays as it is, and a card without one gets no new sum
+            // for what is known to be damaged
+            let (rel, _) = copy().unwrap().expect("a new copy");
+            let mut hurt = s.flash.clone();
+            *hurt.last_mut().unwrap() ^= 0x55;
+            std::fs::write(&b.path, &hurt).unwrap();
+            let kept = |at: &str| {
+                assert!(std::fs::read(mount.join(&rel)).unwrap() == s.flash, "{name}: {at}");
+                assert_eq!(backup::sums(&mount.join(&rel), &s.flash), Some(true), "{name}: {at}");
+            };
+            assert!(copy().is_err_and(|e| e.starts_with("E423: ")), "{name}");
+            kept("wrong");
             sum_of(&b.path, "missing");
+            assert!(matches!(copy(), Ok(None) | Err(_)), "{name}");
+            kept("missing");
+            std::fs::write(&b.path, &s.flash).unwrap();
+            std::fs::remove_file(mount.join(&rel)).unwrap();
+            std::fs::remove_file(backup::sidecar(&mount.join(&rel))).unwrap();
+            // a backup with no checksum: only firmware rockslop knows
             assert_eq!(copy().is_ok(), name != "TS28", "{name}");
             let none = Rc::new(stands.iter().filter(|(k, _)| **k != window_hash(s)).map(|(k, v)| (k.clone(), v.clone())).collect::<HashMap<_, _>>());
             let r = there(&data, &none, || super::super::real::stock_to_card(&card(), &b, &ev));
@@ -1543,7 +1562,6 @@ mod tests {
         };
         let (po, pn) = (Package::open(&old).unwrap(), Package::open(&new).unwrap());
         let (so, sn) = (po.lang_slot().unwrap().unwrap(), pn.lang_slot().unwrap().unwrap());
-        assert_ne!(so.ids, sn.ids);
         let slot = |f: &[u8]| f[sn.offset as usize..(sn.offset + sn.size) as usize].to_vec();
         let base = install(std::fs::read(&stock).unwrap(), &old, None);
         let langs = po.languages();

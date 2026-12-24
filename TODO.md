@@ -207,6 +207,11 @@ its `OPEN` list is what can still lose a boot region, with
   it can be another stock build of the same model. The fingerprint could
   tell: on a YP3 it is a CRC of settings that change as it runs, so a match
   proves it and no match proves nothing.
+- The unit's own backup, of a build rockslop doesn't know and without its
+  checksum, beside another unit's good one with the same table and another
+  build: the other one is taken with no word about the own one.
+- A damaged card copy that an older version took from the card got a valid
+  checksum here: nothing in the file tells (the YP4 family's table does).
 - The TS17 family's probe reads no fingerprint: two of its stock backups
   that differ always ask, though one may be the unit's own.
 - `backup::altered` has no partition table to go by on the TS17 family: a

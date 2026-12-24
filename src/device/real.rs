@@ -2552,6 +2552,17 @@ pub(super) fn stock_to_card(card: &sdcard::Card, b: &Backup, ev: &Sink) -> Resul
     if !sure {
         return Err(backup::no_sum(&b.path));
     }
+    // a listed firmware is sure whatever its checksum says of the sectors
+    // outside it (settings, calibration): what is damaged there gets no
+    // new checksum, and takes no sound copy's place
+    match backup::sums(&b.path, &img) {
+        Some(false) => return Err(backup::mismatch(&b.path)),
+        None if std::fs::read(&dst).is_ok_and(|d| backup::sums(&dst, &d) == Some(true)) => {
+            ev.dim(format!("stock firmware already on the card: {rel}"));
+            return Ok(None);
+        }
+        _ => {}
+    }
     let sum = backup::sum_line(&name, &img).into_bytes();
     if std::fs::read(&dst_sum).is_ok_and(|s| s == sum) && std::fs::read(&dst).is_ok_and(|d| d == img) {
         ev.dim(format!("stock firmware already on the card: {rel}"));
