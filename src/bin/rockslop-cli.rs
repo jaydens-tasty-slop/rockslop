@@ -771,6 +771,10 @@ fn terminal(what: &str) -> Result<(), String> {
     Ok(())
 }
 
+fn cancelled() -> String {
+    err!(E801, "cancelled")
+}
+
 fn confirm(o: &Opts, what: &str) -> Result<(), String> {
     if o.yes {
         return Ok(());
@@ -780,7 +784,7 @@ fn confirm(o: &Opts, what: &str) -> Result<(), String> {
     if matches!(ask(&format!("{brakes}{what}? Type y for yes. Just Enter means no: "))?.trim().to_lowercase().as_str(), "y" | "yes") {
         Ok(())
     } else {
-        Err(err!(E801, "cancelled"))
+        Err(cancelled())
     }
 }
 
@@ -1294,6 +1298,29 @@ fn is_image(arg: &str) -> bool {
     Path::new(arg).is_file() && !arg.ends_with(".tar.xz")
 }
 
+/// The stock backup on this computer for the player: the only one it can
+/// be, or, where they differ, the one the user picks from the list.
+fn here(o: &Opts, kind: Kind, model: Option<Board>) -> Result<Option<backup::Backup>, String> {
+    let all = match backup::own(kind, model.as_slice(), None) {
+        backup::Own::None => return Ok(backup::unread(kind)),
+        backup::Own::One(b) => return Ok(Some(b)),
+        backup::Own::Several(v) => v,
+    };
+    if o.yes || !std::io::stdin().is_terminal() {
+        return Err(rockslop::device::real::several(&all));
+    }
+    println!("stock backups that could be this player's (they differ):");
+    for (k, b) in all.iter().enumerate() {
+        let size = std::fs::metadata(&b.path).map_or(0, |m| m.len());
+        println!("  {}. {} UTC, {} KiB, {} ({})", k + 1, b.stamp, size >> 10, b.path.display(), backup::what(kind, b));
+    }
+    let n = ask(&format!("Which one is this player's own? Type its number, 1 to {}. Just Enter stops: ", all.len()))?;
+    match n.trim().parse::<usize>().ok().and_then(|n| all.get(n.wrapping_sub(1))) {
+        Some(b) => Ok(Some(b.clone())),
+        None => Err(cancelled()),
+    }
+}
+
 fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
     let image = match image {
         Some(p) if o.send_it => {
@@ -1306,11 +1333,11 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
             match (c.known, c.stock) {
                 (Some((b, v)), true) => println!("firmware {v} (known {} stock)", b.name()),
                 (_, true) => println!("firmware not a stock version rockslop knows"),
-                (_, false) => println!("firmware has Rockbox in it: not stock"),
+                (_, false) => println!("firmware is not whole stock: Rockbox, or half written"),
             }
             p
         }
-        None => match backup::stock_for(kind, None) {
+        None => match here(o, kind, model)? {
             Some(b) => b.path,
             None => {
                 // a flash leaves a copy on the player's card
@@ -1355,10 +1382,12 @@ fn backups(kind: Option<Kind>) {
         if kind.is_some_and(|x| x != k) {
             continue;
         }
+        // (by what each holds, not by its name)
+        let stocks: Vec<PathBuf> = backup::stocks(k).into_iter().map(|(b, _)| b.path).collect();
         for b in backup::list(k) {
             any = true;
             let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-            println!("  {:5} unit {:08x}  {}  {:5}  {name}  ({})", k.name(), b.fingerprint, b.stamp, if b.stock { "stock" } else { "other" }, backup::what(k, &b));
+            println!("  {:5} unit {:08x}  {}  {:5}  {name}  ({})", k.name(), b.fingerprint, b.stamp, if stocks.contains(&b.path) { "stock" } else { "other" }, backup::what(k, &b));
         }
     }
     if !any {
@@ -1647,7 +1676,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     if out.replug {
                         println!("Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.");
                     }
-                    println!("{}", if out.restored { "done: stock firmware restored" } else { "done: unplug the player" });
+                    println!("{}", if out.stock { "done: stock firmware restored" } else { "done: unplug the player" });
                     return Ok(());
                 }
                 Event::Failed(e) => {

@@ -463,8 +463,11 @@ Backups go in `rockslop/backups/` under the platform's data directory:
 Each file is named `{player}-{unit}-{UTC time}-{stock|other}.bin` and has a
 `.sha256` beside it. `{unit}` is a CRC of the unit's own calibration
 sectors, so a backup is matched to the player it came from. A backup with
-no Rockbox in it is marked `stock`. Return to stock uses the newest stock
-backup of that unit. Whatever the image, its boot loader and partition
+whole stock firmware in it is marked `stock`; one of a player whose install
+or restore was cut short is kept as `other`. (Older versions could mark
+that `stock` too: rockslop goes by what a file holds, not by its name.)
+Return to stock uses the backup of that unit. If several could be its own
+and they differ, it asks which. Whatever the image, its boot loader and partition
 table must be the player's own: the same model, and the stock version it
 came with. Of those, any stock firmware goes back on, and a backup with
 Rockbox in it only onto its own unit. So another model's backup, or a

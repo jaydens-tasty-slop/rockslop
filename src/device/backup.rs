@@ -201,13 +201,6 @@ pub fn unread(kind: Kind) -> Option<Backup> {
     list(kind).into_iter().find(|b| b.stock && load(&b.path, kind.geometry().size as usize).is_err())
 }
 
-/// The stock image to offer: this unit's, else the newest.
-pub fn stock_for(kind: Kind, fingerprint: Option<u32>) -> Option<Backup> {
-    let all = stocks(kind);
-    let mine = all.iter().find(|(b, _)| Some(b.fingerprint) == fingerprint);
-    mine.or(all.first()).map(|(b, _)| b.clone()).or_else(|| unread(kind))
-}
-
 /// Whether an image may go back onto the player whose flash is `cur`
 /// (`boards`: what it was identified as). It must have the player's own
 /// boot region: the same model, and the stock version it came with. Then
