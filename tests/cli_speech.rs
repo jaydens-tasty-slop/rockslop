@@ -146,6 +146,22 @@ fn restore_says_which() {
     std::fs::remove_dir_all(&d).unwrap();
 }
 
+/// The switches for runs on real players are in no ordinary build, and one
+/// that has them says so when they are set.
+#[test]
+fn bench_switches() {
+    let exe = std::fs::read(env!("CARGO_BIN_EXE_rockslop-cli")).unwrap();
+    let there = exe.windows(14).any(|w| w == b"ROCKSLOP_BENCH");
+    let o = Command::new(env!("CARGO_BIN_EXE_rockslop-cli")).arg("--help").env("ROCKSLOP_BENCH_STAY", "1").env("ROCKSLOP_BENCH_STOP", "7").stdin(Stdio::null()).output().unwrap();
+    let said = String::from_utf8(o.stderr).unwrap();
+    assert!(o.status.success());
+    if cfg!(feature = "bench") {
+        assert!(there && said.contains("ROCKSLOP_BENCH_STAY") && said.contains("after 7 sectors"), "{said}");
+    } else {
+        assert!(!there && said.is_empty(), "{said}");
+    }
+}
+
 /// A bench's port that is no port stops the run before it looks at USB.
 #[test]
 fn a_port_that_is_none() {

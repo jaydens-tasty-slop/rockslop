@@ -4,6 +4,8 @@
 pub mod backup;
 #[cfg(test)]
 mod bench;
+#[cfg(feature = "bench")]
+pub mod switches;
 pub mod board;
 pub mod bot;
 pub mod flag;

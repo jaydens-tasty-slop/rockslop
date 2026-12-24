@@ -112,6 +112,9 @@ struct Opts {
     /// --player-lang NAME: the player's language (a package with a
     /// language slot); none keeps the one the player has
     player_lang: Option<String>,
+    /// the switches for runs on real players (never in a release)
+    #[cfg(feature = "bench")]
+    bench: rockslop::device::switches::Switches,
 }
 
 /// What the commands are, the everyday ones first.
@@ -232,6 +235,17 @@ fn main() -> ExitCode {
         eprintln!("{e}");
         return ExitCode::FAILURE;
     }
+    #[cfg(feature = "bench")]
+    let bench = match rockslop::device::switches::Switches::read(|v| std::env::var_os(v).map(|x| x.to_string_lossy().into_owned())) {
+        Ok(b) => {
+            b.say().iter().for_each(|l| eprintln!("{l}"));
+            b
+        }
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::FAILURE;
+        }
+    };
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let mut o = Opts {
         yes: false,
@@ -244,6 +258,8 @@ fn main() -> ExitCode {
         as_is: false,
         new: false,
         player_lang: None,
+        #[cfg(feature = "bench")]
+        bench,
     };
     let mut i = 0;
     while i < args.len() {
@@ -698,7 +714,11 @@ fn hub(o: &Opts) -> Hub {
     if o.demo {
         Hub::start(Box::new(Sim::new(4.0, None)))
     } else {
-        Hub::start(Box::new(Real::new()))
+        #[cfg_attr(not(feature = "bench"), allow(unused_mut))]
+        let mut real = Real::new();
+        #[cfg(feature = "bench")]
+        (real.bench = o.bench);
+        Hub::start(Box::new(real))
     }
 }
 

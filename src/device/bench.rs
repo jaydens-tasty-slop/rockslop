@@ -818,6 +818,60 @@ mod tests {
         }
     }
 
+    /// The switches for runs on real players: they stop a write between two
+    /// sectors, and leave a restored player in download mode.
+    #[cfg(feature = "bench")]
+    #[test]
+    fn the_switches() {
+        use super::super::switches::Switches;
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("switches"));
+        for (name, ids, lo) in FIRM {
+            let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+            let (package, n) = sized(s, ids, lo, &dir);
+            let data = dir.join(name.replace(" (", ""));
+            let go = |f: &[u8], cmd: Cmd, bench: Switches| {
+                let mut real = Real::new();
+                real.bench = bench;
+                run_by(real, Player::new(s.kind, "5-1", f.to_vec()), cmd, false, &data, &stands)
+            };
+            let stop = |n| Switches { stop: Some(n), ..Default::default() };
+            let put = || flash(s.kind, package.clone(), false);
+            let (r, whole, _) = go(&s.flash, put(), Switches::default());
+            assert_eq!(r, Ok(()));
+            for i in [0, 1, 9, n] {
+                let (r, p, _) = go(&s.flash, put(), stop(i));
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("ROCKSLOP_BENCH_STOP")), "{name} {i}: {r:?}");
+                assert!(p.flash == mix(&s.flash, &whole.flash, lo, i, false) && p.mode == Mode::Rom, "{name} {i}");
+            }
+            let image = named_stock(&data).remove(0);
+            let back = Cmd::Restore { kind: s.kind, image, force: false };
+            let (r, p, _) = go(&whole.flash, back.clone(), stop(3));
+            assert!(r.is_err() && p.flash[lo..lo + 0x1000] == whole.flash[lo..lo + 0x1000] && p.flash[lo + 0x1000..lo + 0x4000] == s.flash[lo + 0x1000..lo + 0x4000], "{name}: the first sector is left for last");
+            let (r, p, events) = go(&whole.flash, back, Switches { stay: true, stop: None });
+            assert_eq!(r, Ok(()), "{name}");
+            assert!(p.mode == Mode::Rom && p.flash[lo..] == s.flash[lo..], "{name}: it stays");
+            assert!(events.iter().any(|e| matches!(e, Event::Done(o) if o.restored && o.stock && !o.replug)), "{name}");
+        }
+    }
+
+    /// A default build has neither switch.
+    #[cfg(not(feature = "bench"))]
+    #[test]
+    fn no_switches_in_a_release() {
+        std::env::set_var("ROCKSLOP_BENCH_STAY", "1");
+        std::env::set_var("ROCKSLOP_BENCH_STOP", "1");
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("no-switches"));
+        let (name, ids, lo) = FIRM[0];
+        let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+        let (r, p) = job(s, flash(s.kind, sized(s, ids, lo, &dir).0, false), false, &dir, &stands);
+        assert_eq!((r, p.mode), (Ok(()), Mode::Rockbox));
+        let back = Cmd::Restore { kind: s.kind, image: named_stock(&dir).remove(0), force: false };
+        let (r, p) = job(&Shape { flash: p.flash, ..s.clone() }, back, false, &dir, &stands);
+        assert_eq!((r, p.mode), (Ok(()), Mode::Stock));
+    }
+
     /// Which backup is offered: never one with another model's boot region;
     /// of several that differ this unit's, else none till the user picks.
     #[test]

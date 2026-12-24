@@ -54,6 +54,11 @@ windows-sys = { version = "0.61.2", features = [
 [build-dependencies]
 embed-resource = "3.0.12"
 
+[features]
+# switches for runs on real players, rockslop-cli only (src/device/switches.rs).
+# Never in a release
+bench = []
+
 [profile.release]
 opt-level = "s"
 lto = true

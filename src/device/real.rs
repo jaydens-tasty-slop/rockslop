@@ -95,6 +95,8 @@ pub struct Real {
     /// a player language was picked here and burnt: the card's own `lang:`
     /// setting, which would override it, goes at the next card sync
     lang_picked: std::collections::HashSet<Kind>,
+    #[cfg(feature = "bench")]
+    pub bench: super::switches::Switches,
 }
 
 impl Real {
@@ -107,6 +109,8 @@ impl Real {
             chips: HashMap::new(),
             picked: None,
             lang_picked: Default::default(),
+            #[cfg(feature = "bench")]
+            bench: Default::default(),
         }
     }
 
@@ -822,6 +826,8 @@ impl Real {
             t.nor_setup(true)?;
         }
         for (k, &i) in todo.iter().enumerate() {
+            #[cfg(feature = "bench")]
+            self.bench.stop_at(k)?;
             let addr = i * g.sector;
             let data = &want[i as usize * ss..(i as usize + 1) * ss];
             ev.sector(i, Sect::Erase);
@@ -841,6 +847,8 @@ impl Real {
                 ev.dim(format!("0x{addr:06x} erase / program / verify ok"));
             }
         }
+        #[cfg(feature = "bench")]
+        self.bench.stop_at(todo.len())?;
         ev.phase(Phase::Check);
         let (lo, hi) = (win.0 / g.sector, win.1 / g.sector);
         let mismatch = |a: u32| err!(E321, "checksum mismatch at 0x{a:06x}");
@@ -1368,6 +1376,15 @@ impl Real {
         let want = back_to(kind, &cur, &img, win);
         self.program(&mut d, kind, win, &cur, &want, ev)?;
         let stock = backup::is_stock_now(kind, &img, backup::fingerprint(kind, &img));
+        #[cfg(feature = "bench")]
+        if self.bench.stay {
+            drop(d);
+            charger_safe(kind);
+            ev.warn("ROCKSLOP_BENCH_STAY: the flash is read back and right. The player stays in download mode, not restarted");
+            ev.phase(Phase::Done);
+            ev.send(Event::Done(Outcome { restored: true, stock, ..Default::default() }));
+            return Ok(());
+        }
         self.reboot(d, kind, stock.then_some(Mode::Stock), ev)?;
         ev.phase(Phase::Done);
         ev.send(Event::Done(Outcome { restored: true, stock, replug: kind == Kind::Yp4, ..Default::default() }));
