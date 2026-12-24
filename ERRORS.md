@@ -79,7 +79,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E250 | TS17: the stock firmware gave an unexpected identity. Left alone. | Enter download mode by hand: hold POWER about 4 s while connecting. |
 | E251 | The player did not come back in download mode. | Enter download mode by hand. |
 | E252 | Older versions: the YP3 could not be switched to download mode by software. (Now one running Rockbox is asked to restart in it.) | Unplug it. YP3: power off (hold the centre key), then hold Down. YP3-S: slide the power switch off, then hold Left. YP3-A: slide the power switch off, then hold Right. Keep holding while connecting USB. |
-| E253 | The YP4, M7 and D30 cannot be switched to download mode by software. | Switch it off, then hold M while connecting USB, and keep holding until it links. |
+| E253 | The YP4, M7 and D30 cannot be switched to download mode by software. | Switch it off, then hold its key (YP4: M; M7: Power + Vol-; D30: Vol-) while connecting USB, and keep holding until it links. |
 | E254 | Windows: no driver for the TS17's download mode is installed. The player was left in its stock firmware: download mode closes too soon to install one then. | Install WinUSB for `10D6 10D6` with Zadig before connecting the player (README, Platform setup, Windows). Then reconnect it. |
 | E260 | YP3: the USB device is not a SmartLink boot ROM. Nothing was written. | Check it is a YP3 in download mode. |
 | E261 | TS17: wrong chip ID. Nothing was written. | Check it is a TS17. |
@@ -94,9 +94,9 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E270 | Battery too low to flash. | Charge it, then retry. No brakes: a warning. |
 | E280 | SL6806: the player in download mode is not an SL6806 (its USB serial says otherwise). Nothing was sent. | Check it is a YP4, M7 or D30 in download mode. |
 | E281 | SL6806: rockslop refused to write outside the player's Rockbox area (from its FIRM partition up to PSMP, its settings). An internal check: nothing was written there. | Report it. |
-| E282 | SL6806: a sector did not verify after writing. | Connect it again holding M and flash again: the download mode is in the chip's ROM, so the player always comes back. |
-| E283 | YP4 family: the player is not in download mode (or it closed before rockslop asked). | Switch it off, then hold M while connecting USB, and keep holding until it links. |
-| E284 | YP4 family: download mode did not come back within 5 minutes after rockslop asked for it. Nothing was written. | Switch it off, hold M while connecting USB, then RETRY. |
+| E282 | SL6806: a sector did not verify after writing. | Connect it again holding its key (YP4: M; M7: Power + Vol-; D30: Vol-) and flash again: the download mode is in the chip's ROM, so the player always comes back. |
+| E283 | YP4 family: the player is not in download mode (or it closed before rockslop asked). | Switch it off, then hold its key (YP4: M; M7: Power + Vol-; D30: Vol-) while connecting USB, and keep holding until it links. |
+| E284 | YP4 family: download mode did not come back within 5 minutes after rockslop asked for it. Nothing was written. | Switch it off, hold its key (YP4: M; M7: Power + Vol-; D30: Vol-) while connecting USB, then RETRY. |
 | E301 | The player's boot loader is not the one the package was built for. Nothing was written. | Use a package for this player. Report it if it should match (TRIAGE IT). No brakes: a warning. |
 | E302 | FLASH ANYWAY on a player whose partition table differs from the package's (E303), but the package would write past the player's own firmware partition (FIRM, as its table gives it), or rockslop can't read where that ends. Nothing was written. | Report it (TRIAGE IT). No brakes: a warning. |
 | E303 | The player's boot loader is a known one, but its partition table is not the one the package was built for: a model or stock version rockslop hasn't seen. It may well work. Nothing was written. | TRIAGE IT, so it can be supported. To flash it anyway: FLASH ANYWAY (or `--any-board`), which goes ahead only if every write lies inside the player's own firmware partition (else E302). The backup comes first. |
@@ -116,7 +116,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E334 | YP3 family, after an install: as E333. | As E333, with the YP3 family's download keys (YP3 Down, YP3-S Left, YP3-A Right, YP3-V VOL+). |
 | E401 | YP3: a sector read differently twice during the backup. Nothing was written. | Reconnect and retry. |
 | E402 | TS17: two reads of the flash disagree during the backup. Nothing was written. | Reconnect and retry. |
-| E403 | YP4 family: a sector read during the backup did not match the ROM's own CRC of it. Nothing was written. | Reconnect (hold M) and retry. |
+| E403 | YP4 family: a sector read during the backup did not match the ROM's own CRC of it. Nothing was written. | Reconnect (hold its key: YP4: M; M7: Power + Vol-; D30: Vol-) and retry. |
 | E410 | The backup folder could not be created. | Check disk space and permissions. |
 | E411 | The backup could not be written. | Check disk space and permissions. |
 | E412 | The backup read back wrong from disk. Nothing was written to the player. | Check the disk. |
