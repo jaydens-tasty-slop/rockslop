@@ -548,14 +548,28 @@ fn read_sum(path: &Path) -> Option<[u8; 32]> {
 }
 
 pub fn save(kind: Kind, fingerprint: u32, stock: bool, image: &[u8]) -> Result<Backup, String> {
-    let path = store(format!("{}-{fingerprint:08x}-{}-{}.bin", kind.id(), stamp_now(), if stock { "stock" } else { "other" }), image)?;
-    Ok(Backup { path, kind, fingerprint, stamp: stamp_now(), stock })
+    let (stamp, name) = free_name(|s| format!("{}-{fingerprint:08x}-{s}-{}.bin", kind.id(), if stock { "stock" } else { "other" }));
+    let path = store(name, image)?;
+    Ok(Backup { path, kind, fingerprint, stamp, stock })
+}
+
+/// A stamp, and the name with it that no file in the backup folder has: a
+/// backup is never written over (two in one second, or a clock set back).
+fn free_name(name: impl Fn(&str) -> String) -> (String, String) {
+    loop {
+        let s = stamp_now();
+        let n = name(&s);
+        if !dir().join(&n).exists() {
+            return (s, n);
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
 }
 
 /// Keep one sector of a player's flash, where no whole backup is taken.
 /// (Its name is not a backup's: `list` passes it over.)
 pub fn save_sector(kind: Kind, at: u32, data: &[u8]) -> Result<PathBuf, String> {
-    store(format!("sector-0x{at:x}-{}-{}.bin", kind.id(), stamp_now()), data)
+    store(free_name(|s| format!("sector-0x{at:x}-{}-{s}.bin", kind.id())).1, data)
 }
 
 /// A file in the backup folder, read back, with its checksum beside it.
