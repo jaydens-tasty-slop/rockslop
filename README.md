@@ -348,7 +348,7 @@ takes another's. It holds that port's lock (auto-rockbox's) for the whole
 job, and shares the family's with tools on other ports.
 
 To try the question on a player rockslop knows, `ROCKSLOP_FAKE_BOARDS`
-fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`
+(only in a build with `--features bench`, never in a release) fakes what a YP3-family build names: `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a`
 makes it one those models share, and an empty value one rockslop doesn't
 know. The probe's MODEL line says it's faked; the demo takes it too. It
 changes what is asked and offered, never what the flag vouches for: a

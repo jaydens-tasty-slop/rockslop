@@ -241,21 +241,26 @@ pub fn sl6806(img: &[u8]) -> Ident {
     Ident { kind, boards, why }
 }
 
-/// For trying the model question on a player rockslop knows (testing; the
-/// demo's player too): `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a` says a
+/// For trying the model question on a player rockslop knows (cargo feature
+/// `bench`, never in a release; the demo's player too): `ROCKSLOP_FAKE_BOARDS=yp3-s,yp3-a` says a
 /// YP3-family build is one those models share, and an empty value that
 /// rockslop doesn't know it. It steers what is asked and offered, never
 /// what is vouched for: only the flash makes a flag a known build's
 /// (`flag::vouch`), and RETURN TO STOCK's checks never see it.
+#[cfg(feature = "bench")]
 pub fn faked(kind: Kind) -> Option<Vec<Board>> {
     let v = std::env::var("ROCKSLOP_FAKE_BOARDS").ok()?;
     (kind == Kind::Yp3).then(|| v.split(',').map(str::trim).filter_map(Board::from_id).filter(|b| b.kind() == kind).collect())
+}
+#[cfg(not(feature = "bench"))]
+pub fn faked(_: Kind) -> Option<Vec<Board>> {
+    None
 }
 
 /// `id` as `faked` has it, saying so.
 pub fn fake(kind: Kind, id: Ident) -> Ident {
     match faked(kind) {
-        Some(boards) => Ident { boards, why: format!("{}; faked by ROCKSLOP_FAKE_BOARDS", id.why), ..id },
+        Some(boards) => Ident { boards, why: format!("{}; faked, as asked", id.why), ..id },
         None => id,
     }
 }

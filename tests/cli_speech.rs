@@ -190,6 +190,12 @@ fn restore_says_which() {
 /// that has them says so when they are set.
 #[test]
 fn bench_switches() {
+    // (the model question's: in the window's program too)
+    for exe in [env!("CARGO_BIN_EXE_rockslop-cli"), env!("CARGO_BIN_EXE_rockslop")] {
+        let has = |what: &[u8]| std::fs::read(exe).unwrap().windows(what.len()).any(|w| w == what);
+        assert_eq!(has(b"ROCKSLOP_FAKE_BOARDS"), cfg!(feature = "bench"), "{exe}");
+        assert!(cfg!(feature = "bench") || !has(b"ROCKSLOP_BENCH"), "{exe}");
+    }
     let exe = std::fs::read(env!("CARGO_BIN_EXE_rockslop-cli")).unwrap();
     let there = exe.windows(14).any(|w| w == b"ROCKSLOP_BENCH");
     let o = Command::new(env!("CARGO_BIN_EXE_rockslop-cli")).arg("--help").env("ROCKSLOP_BENCH_STAY", "1").env("ROCKSLOP_BENCH_STOP", "7").stdin(Stdio::null()).output().unwrap();
