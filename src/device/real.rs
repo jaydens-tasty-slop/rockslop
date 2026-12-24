@@ -907,7 +907,10 @@ impl Real {
                 // a build known for this model alone is recorded as known,
                 // as an install would
                 let named = backup::boards_of_table(kind, &table);
-                if let Some(e) = flag::foreign(&named, b) {
+                // (its device record tells the YP3-T28M where the table is
+                // one rockslop doesn't know)
+                let id = board::from_probe(kind, &table, &y.read_sector(kind.geometry().unit.0)?);
+                if let Some(e) = flag::foreign(id.told(), b) {
                     ev.past(e)?;
                 }
                 let known = board::faked(kind).unwrap_or_else(|| named.clone());
@@ -927,7 +930,6 @@ impl Real {
                     // no backup of the whole flash is taken here
                     let kept = backup::save_sector(kind, flag::SECTOR, &sector)?;
                     ev.ok(format!("backup -> {}", kept.display()));
-                    ev.warn("the flag's sector held other data, not a flag: the flag goes over it (the backup an install takes keeps that data)");
                 }
                 // only the flag's sector is read and written: the rest of
                 // the image is a blank for `program`, which looks at that

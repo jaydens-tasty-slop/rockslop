@@ -186,7 +186,16 @@ pub struct Ident {
     pub why: String,
 }
 
+/// `Ident::why` of a guess: nothing on the player said it.
+pub(crate) const NO_RECORD: &str = "no device record";
+
 impl Ident {
+    /// The models the player's own flash names (its partition table, device
+    /// record or model text). None for a guess made for want of any.
+    pub fn told(&self) -> &[Board] {
+        if self.why.starts_with(NO_RECORD) { &[] } else { &self.boards }
+    }
+
     pub fn known(&self) -> bool {
         !self.boards.is_empty()
     }
@@ -272,7 +281,7 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
             Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
             Some("T90008") => Ident { kind, boards: vec![Board::Yp3T28m], why: "device record T90008".into() },
             Some(t) => Ident { kind, boards: Vec::new(), why: format!("device record {t}") },
-            None => Ident { kind, boards: vec![Board::Yp3S, Board::Yp3A], why: "no device record".into() },
+            None => Ident { kind, boards: vec![Board::Yp3S, Board::Yp3A], why: NO_RECORD.into() },
         },
     }
 }

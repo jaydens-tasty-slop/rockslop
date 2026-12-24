@@ -770,6 +770,12 @@ mod tests {
             assert_eq!(written, None, "{s}, {b:?}");
             assert_eq!(set(s, b, true), (Ok(()), Some(b)), "{s}, {b:?}, no brakes");
         }
+        // its table is one rockslop doesn't know: its device record tells it
+        let mut t28m = all.iter().find(|x| x.name == "unknown build").unwrap().clone();
+        let record = b"CBKJ01MP3---MP3-------T90008----------D5B1C1000EEF999684\0";
+        lay(&mut t28m.flash, Kind::Yp3.geometry().unit.0 as usize, record);
+        let (r, p) = job(&t28m, Cmd::Flag(FlagAction::Set(Board::Yp3, flag::How::Gui)), false, &dir, &stands);
+        assert!(r.as_ref().is_err_and(|e| e.starts_with("E162")) && p.writes.is_empty(), "by its record: {r:?}");
         for (s, b) in [("YP3-T28M", Board::Yp3T28m), ("YP3-S", Board::Yp3A), ("YP3 ", Board::Yp3S), ("unknown build", Board::Yp3), ("unknown build", Board::Yp3T28m)] {
             assert_eq!(set(s, b, false), (Ok(()), Some(b)), "{s}, {b:?}");
         }

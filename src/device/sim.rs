@@ -161,7 +161,7 @@ impl Sim {
         // what its partition table names, as the real one reads it
         let known = self.boards(Kind::Yp3).unwrap_or(vec![board::Board::Yp3]);
         if let FlagAction::Set(b, how) = action {
-            if let Some(e) = flag::foreign(&self.named(Kind::Yp3).unwrap_or_default(), b) {
+            if let Some(e) = flag::foreign(self.ident(Kind::Yp3, false).told(), b) {
                 ev.past(e)?;
             }
             if let Some(w) = flag::against(&known, b, how) {
@@ -284,7 +284,7 @@ impl Sim {
             (_, [board::Board::Yp3T28m]) => "device record T90008",
             (_, []) if self.odd_record && !dumped => "device record T90099",
             (_, []) if self.odd_record => "unknown stock firmware, device record T90099",
-            _ if !dumped => "no device record",
+            _ if !dumped => board::NO_RECORD,
             (_, []) => "unknown stock firmware, no device record",
             _ => "stock yp3_2.0.43",
         };
