@@ -2219,15 +2219,7 @@ fn fill(
         ev.ok(format!("{} files read back: sha256 OK", sums.len()));
     }
     if let Some((rel, img)) = stock_copy {
-        let p = card.mount.join(&rel);
-        if sdcard::read_back(&p).is_ok_and(|d| d == img) {
-            ev.send(Event::ReadBack(rel.clone(), img.len() as u64));
-            ev.ok(format!("stock firmware copied to the card: {rel}"));
-        } else {
-            // without its checksum file, nothing takes the copy for good
-            let _ = std::fs::remove_file(backup::sidecar(&p));
-            ev.warn("the stock firmware did not read back correctly from the card");
-        }
+        stock_read_back(&card.mount, &rel, &img, ev);
     } else if stock.is_none() {
         if let Some(b) = backup::on_card(kind, &card.mount).iter().find_map(|p| backup::import(kind, p).ok()) {
             ev.ok(format!("stock firmware found on the card: {}", b.path.display()));
@@ -2527,18 +2519,41 @@ fn card_file(p: PathBuf, size: u64, wrote: Rc<Cell<bool>>, mut writing: impl FnM
     }))
 }
 
+/// Read the stock backup's copy back from the card. One that isn't right
+/// goes, so that nothing takes it for good; its checksum file stays if the
+/// copy can't be removed, and says what it is.
+pub(super) fn stock_read_back(mount: &Path, rel: &str, img: &[u8], ev: &Sink) {
+    let p = mount.join(rel);
+    if sdcard::read_back(&p).is_ok_and(|d| d == img) {
+        ev.send(Event::ReadBack(rel.to_string(), img.len() as u64));
+        ev.ok(format!("stock firmware copied to the card: {rel}"));
+        return;
+    }
+    drop_copy(&p);
+    ev.warn("the stock firmware did not read back correctly from the card");
+}
+
+/// Remove a copy just written, then its checksum file.
+fn drop_copy(p: &Path) {
+    if sdcard::remove(p).is_ok() || !p.exists() {
+        let _ = sdcard::remove(&backup::sidecar(p));
+    }
+}
+
 /// Write a copy of the stock backup to the card (`.rockbox/<its name>`,
 /// with its checksum file), where another computer can find it: the path
 /// and image to read back, or None when it is there already. Errors are
 /// plain reasons: a failure here only warns.
-fn stock_to_card(card: &sdcard::Card, b: &Backup, ev: &Sink) -> Result<Option<(String, Vec<u8>)>, String> {
+pub(super) fn stock_to_card(card: &sdcard::Card, b: &Backup, ev: &Sink) -> Result<Option<(String, Vec<u8>)>, String> {
     let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let rel = format!(".rockbox/{name}");
     let (dst, dst_sum) = (card.mount.join(&rel), backup::sidecar(&card.mount.join(&rel)));
-    let img = std::fs::read(&b.path).map_err(|e| e.to_string())?;
-    let sum = std::fs::read(backup::sidecar(&b.path)).map_err(|e| e.to_string())?;
-    let len = std::fs::metadata(&dst).map(|m| m.len()).ok();
-    if len == Some(img.len() as u64) && std::fs::read(&dst_sum).is_ok_and(|s| s == sum) {
+    let (img, sure) = backup::load_sure(b.kind, &b.path)?;
+    if !sure {
+        return Err(backup::no_sum(&b.path));
+    }
+    let sum = backup::sum_line(&name, &img).into_bytes();
+    if std::fs::read(&dst_sum).is_ok_and(|s| s == sum) && std::fs::read(&dst).is_ok_and(|d| d == img) {
         ev.dim(format!("stock firmware already on the card: {rel}"));
         return Ok(None);
     }
@@ -2547,10 +2562,12 @@ fn stock_to_card(card: &sdcard::Card, b: &Backup, ev: &Sink) -> Result<Option<(S
         return Ok(None);
     }
     ev.send(Event::File(rel.clone(), img.len() as u64));
-    for (p, data) in [(&dst, &img), (&dst_sum, &sum)] {
-        let mut f = std::fs::File::create(p).map_err(|e| e.to_string())?;
-        f.write_all(data).map_err(|e| e.to_string())?;
-        sdcard::sync_file(&f).map_err(|e| e.to_string())?;
+    // (an old checksum there goes first: a copy cut short has none)
+    let _ = std::fs::remove_file(&dst_sum);
+    let write = |p: &Path, data: &[u8]| std::fs::File::create(p).and_then(|mut f| f.write_all(data).and_then(|_| sdcard::sync_file(&f)));
+    if let Err(e) = write(&dst, &img).and_then(|_| write(&dst_sum, &sum)) {
+        drop_copy(&dst);
+        return Err(e.to_string());
     }
     Ok(Some((rel, img)))
 }

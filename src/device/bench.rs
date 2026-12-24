@@ -959,6 +959,171 @@ mod tests {
         assert_eq!(std::fs::read(&two[0]).unwrap(), [1; 16]);
     }
 
+    /// A checksum file as `state` has it, for the image `p`.
+    fn sum_of(p: &Path, state: &str) {
+        let side = backup::sidecar(p);
+        let _ = std::fs::remove_file(&side);
+        match state {
+            "right" => std::fs::write(side, backup::sum_line("x", &std::fs::read(p).unwrap())),
+            "wrong" => std::fs::write(side, backup::sum_line("x", b"what it was before")),
+            "malformed" => std::fs::write(side, "3fa9c21e  x\n"),
+            "not text" => std::fs::write(side, [0xffu8; 80]),
+            "empty" => std::fs::write(side, ""),
+            _ => Ok(()),
+        }
+        .unwrap();
+    }
+
+    /// An image with no checksum to check it by, whole or with a sector
+    /// zeroed, on the card and on this computer: only firmware rockslop
+    /// knows is taken, chosen or given a checksum. The rest go on only with
+    /// the user's yes, and not at all if the checksum says they changed.
+    #[test]
+    fn no_checksum_no_stock() {
+        let (all, listed_stands) = shapes();
+        let (listed_stands, dir) = (Rc::new(listed_stands), scratch("no-sum"));
+        for (name, kind, lo) in [("YP3-S (", Kind::Yp3, 0xE000), ("YP3-A (", Kind::Yp3, 0xE000), ("YP4 (", Kind::Yp4, 0x10000), ("M7 (", Kind::Yp4, 0xC000), ("TS17", Kind::Ts17, 0x14000), ("TS28", Kind::Ts17, 0x14000)] {
+            let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+            // the player as an install left it: on a TS17 the rescue stub is in it
+            let package = if kind == Kind::Ts17 { packages(kind, &all, &dir).remove(0).1 } else { sized(s, FIRM.iter().find(|f| f.0 == name).unwrap().1, lo, &dir).0 };
+            let (r, on) = job(s, flash(kind, package, true), false, &dir.join("first"), &listed_stands);
+            assert_eq!(r, Ok(()), "{name}");
+            let on = Shape { flash: on.flash, ..s.clone() };
+            for listed in [true, false] {
+                // (no TS28 stock is in the table)
+                if listed && name == "TS28" {
+                    continue;
+                }
+                let stands = if listed || name == "TS28" { listed_stands.clone() } else { unlisted(s, &listed_stands) };
+                for damaged in [false, true] {
+                    let mut img = s.flash.clone();
+                    if damaged {
+                        img[lo + 0x5000..lo + 0x6000].fill(0);
+                    }
+                    for state in ["right", "missing", "empty", "malformed", "not text", "wrong"] {
+                        // (rockslop kept no damaged one with a right checksum)
+                        if damaged && state == "right" {
+                            continue;
+                        }
+                        let at = format!("{name}..), listed {listed}, damaged {damaged}, checksum {state}");
+                        let data = dir.join("data");
+                        let _ = std::fs::remove_dir_all(&data);
+                        std::fs::create_dir_all(data.join("backups")).unwrap();
+                        let good = state == "right" || listed && !damaged;
+                        let code = if state == "wrong" { "E423: " } else { "E433: " };
+                        let file = format!("{}-0a0a0a0a-20261201-000000-stock.bin", kind.id());
+                        // from the card
+                        let card = dir.join("card/.rockbox").join(&file);
+                        std::fs::create_dir_all(card.parent().unwrap()).unwrap();
+                        std::fs::write(&card, &img).unwrap();
+                        sum_of(&card, state);
+                        let got = there(&data, &stands, || backup::import(kind, &card));
+                        assert_eq!(got.is_ok(), good, "{at}: {got:?}");
+                        // (a YP4's own table tells too)
+                        assert!(got.as_ref().err().is_none_or(|e| e.starts_with(code) || kind == Kind::Yp4 && e.starts_with("E426: ")), "{at}: {got:?}");
+                        assert_eq!(named_stock(&data).len(), good as usize, "{at}: none kept, nor given a checksum");
+                        // on this computer
+                        for old in std::fs::read_dir(data.join("backups")).unwrap() {
+                            std::fs::remove_file(old.unwrap().path()).unwrap();
+                        }
+                        let here = data.join("backups").join(&file);
+                        std::fs::write(&here, &img).unwrap();
+                        sum_of(&here, state);
+                        let own = there(&data, &stands, || backup::own(kind, &[], None));
+                        assert_eq!(matches!(own, backup::Own::One(_)), good, "{at}: {own:?}");
+                        let (r, p, fit) = run_fit(&on, Cmd::FindStock(kind), &data, &stands);
+                        assert_eq!((r.is_ok(), fit.len(), p.writes.len()), (good, good as usize, 0), "{at}: {r:?}");
+                        let whole = there(&data, &stands, || backup::is_stock(kind, &img));
+                        let asked = there(&data, &stands, || backup::unsummed(kind, &[], None));
+                        assert_eq!(asked.is_some(), !good && state != "wrong" && whole, "{at}: {asked:?}");
+                        if !good && state != "wrong" && whole {
+                            let what = there(&data, &stands, || backup::what(kind, &asked.unwrap()));
+                            assert!(what.contains("no readable checksum file"), "{at}: {what}");
+                        }
+                        // sent all the same, without the yes and with it
+                        let back = |unsummed| Cmd::Restore { kind, image: here.clone(), force: false, unsummed };
+                        let (r, p, o) = run_told(Player::new(kind, "5-1", on.flash.clone()), back(false), false, &data, &stands);
+                        if good {
+                            assert_eq!((r, o.map(|o| o.stock)), (Ok(()), Some(true)), "{at}");
+                            assert!(p.flash[lo..lo + 0x8000] == s.flash[lo..lo + 0x8000], "{at}");
+                            continue;
+                        }
+                        assert!(r.as_ref().is_err_and(|e| e.starts_with(code)) && p.flash == on.flash && p.writes.is_empty(), "{at}: {r:?}");
+                        if !["missing", "wrong"].contains(&state) {
+                            continue;
+                        }
+                        let (r, p, o) = run_told(Player::new(kind, "5-1", on.flash.clone()), back(true), false, &data, &stands);
+                        if state == "wrong" {
+                            assert!(r.as_ref().is_err_and(|e| e.starts_with(code)) && p.writes.is_empty(), "{at}: {r:?}");
+                        } else if whole {
+                            assert_eq!((r, o.map(|o| (o.restored, o.stock))), (Ok(()), Some((true, false))), "{at}");
+                            assert!(p.flash[lo..lo + 0x8000] == img[lo..lo + 0x8000], "{at}");
+                        }
+                        assert!(!backup::sidecar(&here).exists() || state == "wrong", "{at}: it was given no checksum");
+                    }
+                }
+            }
+        }
+    }
+
+    /// The stock copy on the card doesn't read back: it goes with its
+    /// checksum file, an older copy stays, and another computer takes the
+    /// older one, or none. A backup nothing vouches for isn't copied.
+    #[test]
+    fn a_bad_copy_on_the_card_goes() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("bad-copy"));
+        for name in ["YP3-S (", "YP4 (", "M7 (", "TS17", "TS28"] {
+            let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+            let (kind, data, other) = (s.kind, dir.join("data"), dir.join("other"));
+            for d in [&data, &other, &dir.join("card")] {
+                let _ = std::fs::remove_dir_all(d);
+            }
+            std::fs::create_dir_all(data.join("backups")).unwrap();
+            std::fs::create_dir_all(other.join("backups")).unwrap();
+            let mount = dir.join("card");
+            std::fs::create_dir_all(mount.join(".rockbox")).unwrap();
+            let card = || crate::device::sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+            let ev = Sink(std::sync::mpsc::channel().0);
+            let b = there(&data, &stands, || backup::save(kind, 0x0a0a_0a0a, true, &s.flash).unwrap());
+            let copy = || there(&data, &stands, || super::super::real::stock_to_card(&card(), &b, &ev));
+            let take = || there(&other, &stands, || backup::on_card(kind, &mount).iter().find_map(|p| backup::import(kind, p).ok()));
+            let spoil = |rel: &str| {
+                let mut img = s.flash.clone();
+                img[0x15000..0x16000].fill(0);
+                std::fs::write(mount.join(rel), img).unwrap();
+            };
+            let (rel, img) = copy().unwrap().expect("a new copy");
+            spoil(&rel);
+            super::super::real::stock_read_back(&mount, &rel, &img, &ev);
+            assert_eq!(std::fs::read_dir(mount.join(".rockbox")).unwrap().count(), 0, "{name}: the copy and its checksum");
+            assert!(take().is_none(), "{name}");
+            // what the published version left: the copy without its checksum
+            spoil(&rel);
+            assert!(take().is_none() && named_stock(&other).is_empty(), "{name}: an older version's bad copy");
+            // the next sync puts a good one in its place, and leaves that be
+            let (rel, img) = copy().unwrap().expect("a new copy");
+            super::super::real::stock_read_back(&mount, &rel, &img, &ev);
+            assert!(copy().unwrap().is_none(), "{name}: there already");
+            // an older copy stays when a newer one goes bad
+            let older = mount.join(".rockbox").join(format!("{}-0a0a0a0a-20251201-000000-stock.bin", kind.id()));
+            keep(&older, &s.flash);
+            std::fs::remove_file(mount.join(&rel)).unwrap();
+            let (rel, img) = copy().unwrap().expect("a new copy");
+            spoil(&rel);
+            super::super::real::stock_read_back(&mount, &rel, &img, &ev);
+            assert!(!mount.join(&rel).exists() && older.exists() && backup::sidecar(&older).exists(), "{name}");
+            let got = take().expect("the older one");
+            assert!(std::fs::read(&got.path).unwrap() == s.flash, "{name}");
+            // a backup with no checksum: only firmware rockslop knows
+            sum_of(&b.path, "missing");
+            assert_eq!(copy().is_ok(), name != "TS28", "{name}");
+            let none = Rc::new(stands.iter().filter(|(k, _)| **k != window_hash(s)).map(|(k, v)| (k.clone(), v.clone())).collect::<HashMap<_, _>>());
+            let r = there(&data, &none, || super::super::real::stock_to_card(&card(), &b, &ev));
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E433: ")), "{name}: {r:?}");
+        }
+    }
+
     /// The backups on this computer, before a release: which count as stock
     /// (yes or no each, nothing of what they hold).
     /// ROCKSLOP_BACKUPS=folder, --ignored --nocapture.
