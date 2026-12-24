@@ -781,7 +781,7 @@ pub fn load(path: &Path, size: usize) -> Result<Vec<u8>, String> {
 
 /// Does the image carry Rockbox anywhere (plain, or TS17 cells decoded)?
 pub fn has_rockbox(plain: &[u8]) -> bool {
-    plain.windows(7).any(|w| w == b"Rockbox")
+    plain.windows(7).any(|w| w[0] == b'R' && w == b"Rockbox")
 }
 
 #[cfg(test)]

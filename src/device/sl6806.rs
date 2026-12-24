@@ -54,11 +54,22 @@ fn cdb(op: Op, len: u32, addr: u32) -> [u8; 16] {
 
 /// The ROM's flash checksum: CRC-16, polynomial 0x1021, from 0xffff.
 pub fn crc16(d: &[u8]) -> u16 {
-    d.iter().fold(0xffffu16, |crc, &b| {
-        let mut t = (crc >> 8) ^ b as u16;
-        t ^= t >> 4;
-        (crc << 8) ^ t ^ (t << 5) ^ (t << 12)
-    })
+    const TABLE: [u16; 256] = {
+        let mut table = [0; 256];
+        let mut i = 0;
+        while i < 256 {
+            let mut t = i as u16;
+            t ^= t >> 4;
+            table[i] = t ^ (t << 5) ^ (t << 12);
+            i += 1;
+        }
+        table
+    };
+    let mut crc = 0xffffu16;
+    for &b in d {
+        crc = (crc << 8) ^ TABLE[((crc >> 8) as u8 ^ b) as usize];
+    }
+    crc
 }
 
 /// What a sector needs to hold `new`: nothing, or erasing, then
