@@ -177,11 +177,41 @@ impl App {
     pub(super) fn look_for_stock(&mut self) {
         let own = backup::own(self.kind(), self.named(), self.unit.as_ref());
         self.stock_picked = false;
+        self.stocks_at = 0;
+        self.no_stock = match own {
+            Own::None => self.why_no_stock(),
+            _ => String::new(),
+        };
         (self.stock, self.stocks) = match own {
             Own::One(b) => (Some(b), Vec::new()),
             Own::Several(v) => (None, v),
             Own::None => (backup::unread(self.kind()), Vec::new()),
         };
+    }
+
+    /// Why no backup here is offered: there is none, or it isn't whole stock,
+    /// or it is another model's.
+    fn why_no_stock(&self) -> String {
+        let named = |b: &Backup| b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        match backup::left_out(self.kind()).first() {
+            Some(b) => tf("not whole stock firmware, so not used: {0}", &[&named(b)]),
+            None if backup::list(self.kind()).iter().any(|b| b.stock) => tr("no stock backup on this computer is this player's").to_string(),
+            None => tr("no stock backup on this computer").to_string(),
+        }
+    }
+
+    /// The image agreed to isn't the player's, but these of the job's are:
+    /// they are on the panel, to pick one and press the button again.
+    pub(super) fn offer_stocks(&mut self) {
+        let fit = std::mem::take(&mut self.job.fit);
+        self.forget();
+        self.unknown = None;
+        self.to_stock = true;
+        self.go(Screen::Payload);
+        (self.stock, self.stocks, self.stocks_at, self.stock_picked) = (None, fit, 0, false);
+        self.stock_note = Some((Lvl::Warn, tr("That image isn't this player's, so rockslop wrote nothing. These here can be its own.").to_string()));
+        self.audio.sfx(Sfx::Error);
+        self.kick = 0.8;
     }
 
     /// The player said what it is: the image here gives way to its own,

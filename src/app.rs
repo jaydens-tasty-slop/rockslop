@@ -319,9 +319,37 @@ enum PkgState {
 /// What a search for a stock image turned up.
 enum Find {
     Found(Backup),
-    /// a picked image that isn't known stock firmware; has Rockbox in it
-    Unknown(PathBuf, bool),
+    /// a picked image that isn't known stock firmware
+    Unknown(PathBuf, Doubt),
     Nothing,
+}
+
+/// What is known of an image that isn't known stock firmware.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Doubt {
+    Rockbox,
+    /// half written, or changed since
+    NotWhole,
+    /// nothing: maybe a newer stock
+    Unlisted,
+}
+
+impl Doubt {
+    fn of(c: &backup::Checked) -> Doubt {
+        match (c.rockbox, c.stock) {
+            (true, _) => Doubt::Rockbox,
+            (false, false) => Doubt::NotWhole,
+            (false, true) => Doubt::Unlisted,
+        }
+    }
+
+    fn text(self) -> &'static str {
+        match self {
+            Doubt::Rockbox => tr("It has Rockbox in it, so it isn't stock firmware."),
+            Doubt::NotWhole => tr("It isn't whole stock firmware: an install or a restore was cut short, or something changed it."),
+            Doubt::Unlisted => tr("It isn't a stock firmware rockslop knows: a newer version, or not stock at all."),
+        }
+    }
 }
 
 /// GitHub's releases, as far as they are known.
@@ -383,6 +411,9 @@ enum PkgMsg {
 #[derive(Default)]
 struct Job {
     restoring: bool,
+    /// the stock backups here that fit the player, for a restore whose
+    /// image doesn't
+    fit: Vec<Backup>,
     phase: Option<Phase>,
     phase_t: f32,
     progress: f32,
@@ -609,6 +640,10 @@ pub struct App {
     /// several here may be the player's own, and they differ: the user
     /// picks one (none is `stock` till then)
     stocks: Vec<Backup>,
+    /// the first of `stocks` on the panel, where not all fit
+    stocks_at: usize,
+    /// with neither `stock` nor `stocks`: why there is none
+    no_stock: String,
     /// `stock` is one the user picked or gave
     stock_picked: bool,
     /// the player probed last
@@ -616,7 +651,7 @@ pub struct App {
     /// a picked image that passed the checks but isn't a stock firmware
     /// rockslop knows (and whether it has Rockbox in it): the user may
     /// flash it anyway
-    unknown: Option<(PathBuf, bool)>,
+    unknown: Option<(PathBuf, Doubt)>,
     job: Job,
     log: Vec<(f32, Lvl, String)>,
     plug: Spring,
@@ -838,6 +873,8 @@ impl App {
             unknown: None,
             stock_note: None,
             stocks: Vec::new(),
+            stocks_at: 0,
+            no_stock: String::new(),
             stock_picked: false,
             unit: None,
             job: Job::default(),
@@ -1297,7 +1334,7 @@ impl App {
                     self.job.need_card = b;
                 }
                 Event::Unit(u) => self.unit = Some(u),
-                Event::Stocks(_) => {}
+                Event::Stocks(v) => self.job.fit = v,
                 Event::Board(id) => {
                     if let [b] = id.boards[..] {
                         // the steps to show next time: this player's own
@@ -1425,6 +1462,12 @@ impl App {
                     let e = i18n::msg(&e);
                     self.say(Lvl::Err, e.clone());
                     self.triage_failed(e);
+                }
+                // the image isn't the player's, and others here are: the
+                // user picks one of those (nothing was written)
+                Event::Failed(e) if self.screen == Screen::Execute && self.job.restoring && !self.job.fit.is_empty() => {
+                    self.say(Lvl::Err, i18n::msg(&e));
+                    self.offer_stocks();
                 }
                 Event::Failed(e) => {
                     let e = i18n::msg(&e);
@@ -2604,7 +2647,7 @@ impl App {
                 let r = match file {
                     Some(p) => backup::check_image(kind, &p).and_then(|c| match c.known {
                         Some(_) if c.stock => backup::import(kind, &p).map(Find::Found),
-                        _ => Ok(Find::Unknown(p, !c.stock)),
+                        _ => Ok(Find::Unknown(p, Doubt::of(&c))),
                     }),
                     None => backup::from_card(kind).map(|b| b.map_or(Find::Nothing, Find::Found)),
                 };
@@ -2626,9 +2669,9 @@ impl App {
                     self.start_restore();
                 }
             }
-            Ok(Find::Unknown(p, rockbox)) => {
+            Ok(Find::Unknown(p, doubt)) => {
                 self.stock_note = None;
-                self.unknown = Some((p, rockbox));
+                self.unknown = Some((p, doubt));
                 self.audio.sfx(Sfx::Error);
                 self.kick = 0.5;
             }
@@ -4034,7 +4077,7 @@ impl App {
                 // (picked from once the player is linked)
                 _ if !self.stocks.is_empty() => (Lvl::Info, tf("stock firmware: {0}", &[&self.stocks.iter().map(|b| name(&b.path)).collect::<Vec<_>>().join(", ")])),
                 (None, Some((l, n))) => (*l, n.clone()),
-                (None, None) => (Lvl::Warn, tr("no stock backup on this computer").to_string()),
+                (None, None) => (Lvl::Warn, self.no_stock.clone()),
             };
             let y = panel.y + panel.h + 26.0;
             text::draw_fit(&self.g, Face::Mono, &note, vec2(panel.x + panel.w, y), 12.0, pal::alpha(ui::lvl_color(lvl), ap), Align::Right, panel.w);
@@ -4940,17 +4983,19 @@ impl App {
         let file = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, on);
         let mut y = inner.y + 40.0;
         let mut picked = None;
-        for b in &self.stocks {
-            // (more than fit: CHANGE opens any file)
-            if y + 48.0 > inner.y + inner.h {
-                break;
-            }
+        let note = if self.stock_note.is_some() { 24.0 } else { 0.0 };
+        let (shown, more) = stock_page(self.stocks.len(), ((inner.h - 34.0 - note) / 54.0) as usize, self.stocks_at);
+        for b in &self.stocks[shown.clone()] {
             if ui::button(&mut self.ui, &self.g, Rect::new(inner.x, y, inner.w, 30.0), &stock_line(b), Tone::Secondary, a, on) {
                 picked = Some(b.clone());
             }
             let name = b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
             text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 4.0, y + 43.0), 11.0, pal::alpha(pal::DIM, a), Align::Left, inner.w - 8.0);
             y += 54.0;
+        }
+        // the rest, a page at a time and round again
+        if more > 0 && ui::button(&mut self.ui, &self.g, Rect::new(inner.x, y, inner.w, 30.0), &tf("{0} MORE", &[&more]), Tone::Bright, a, on) {
+            self.stocks_at = if shown.end < self.stocks.len() { shown.end } else { 0 };
         }
         if let Some((lvl, note)) = &self.stock_note {
             for (k, l) in ui::wrap(&self.g, Face::Mono, note, 11.0, inner.w).iter().take(2).enumerate() {
@@ -4971,7 +5016,7 @@ impl App {
         let t = self.time;
         let a = window(st, 0.3, 0.5);
         let busy = self.stock_rx.is_some() || self.pick_rx.is_some();
-        if let Some((path, rockbox)) = self.unknown.clone() {
+        if let Some((path, doubt)) = self.unknown.clone() {
             let mut y = inner.y + 14.0;
             text::glitch_title(&self.g, tr("UNKNOWN FIRMWARE"), vec2(inner.x, y + 8.0), 20.0, pal::AMBER, Align::Left, 0.15, t, 4.0, inner.w - 120.0);
             let pick = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, !busy);
@@ -4980,7 +5025,7 @@ impl App {
             text::draw_fit(&self.g, Face::Mono, tr("IMAGE"), vec2(inner.x, y), 11.0, pal::alpha(pal::DIM, a), Align::Left, 90.0);
             text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 96.0, y), 13.0, pal::alpha(pal::ICE, a), Align::Left, inner.w - 96.0);
             y += 30.0;
-            let why = if rockbox { tr("It has Rockbox in it, so it isn't stock firmware.") } else { tr("It isn't a stock firmware rockslop knows: a newer version, or not stock at all.") };
+            let why = doubt.text();
             let sure = tf("Flash it only if you're sure it came from a {0}.", &[&self.player_name()]);
             for (k, l) in ui::wrap(&self.g, Face::Mono, &format!("{why} {sure}"), 12.0, inner.w).iter().take(6).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(inner.x, y + k as f32 * 17.0), 12.0, pal::alpha(pal::AMBER, a), Align::Left);
@@ -5010,7 +5055,7 @@ impl App {
         dashed(&ui::chamfer(inner, 14.0), pal::alpha(pal::scale(pal::AMBER, 0.7), a), t);
         let cx = inner.x + inner.w / 2.0;
         let tw = inner.w - 40.0;
-        let (lvl, note) = self.stock_note.clone().unwrap_or((Lvl::Warn, tr("no stock backup on this computer").to_string()));
+        let (lvl, note) = self.stock_note.clone().unwrap_or((Lvl::Warn, self.no_stock.clone()));
         let note = ui::wrap(&self.g, Face::Mono, &note, 11.0, tw);
         let pattern = format!("{}-*-stock.bin", self.kind().id());
         let mut prose = ui::wrap(
@@ -6081,6 +6126,18 @@ impl App {
 }
 
 // ---------------------------------------------------------------- bits
+
+/// Which of `len` rows a panel with room for `fit` shows, from `at` on, and
+/// how many it doesn't: those take a row to say so.
+fn stock_page(len: usize, fit: usize, at: usize) -> (std::ops::Range<usize>, usize) {
+    if len <= fit.max(1) {
+        return (0..len, 0);
+    }
+    let per = fit.saturating_sub(1).max(1);
+    let at = if at < len { at } else { 0 };
+    let end = (at + per).min(len);
+    (at..end, len - (end - at))
+}
 
 /// A backup for a list: its date and time (UTC), and its size.
 fn stock_line(b: &Backup) -> String {

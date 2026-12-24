@@ -271,6 +271,14 @@ ALL RELEASES
 ## Return to stock with no stock backup on this computer: the payload panel
 ## asks for the image (a whole-flash backup file, .bin) instead
 no stock backup on this computer
+# there are some, but another model's
+no stock backup on this computer is this player's
+# {0} = a file name: a backup that an install or a restore cut short left half written
+not whole stock firmware, so not used: {0}
+# above a list of backups to pick from
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+# a button under a list that doesn't fit; {0} = how many aren't shown
+{0} MORE
 # {0} = a file name pattern such as "yp3-…-stock.bin"; .rockbox is a folder
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -283,6 +291,7 @@ stock firmware: {0}
 UNKNOWN FIRMWARE
 It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 It has Rockbox in it, so it isn't stock firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
 # {0} = a player name
 Flash it only if you're sure it came from a {0}.
 FLASH ANYWAY
@@ -628,6 +637,7 @@ backup did not read back from disk
 {0} is not a {1} flash backup (no partition table)
 {0} has no firmware in it (that part is blank)
 {0} has Rockbox in it: it is not stock firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 not a tar.xz release: {0}
 # {0} = a number; {1} = rockslop's version, such as 0.1.0
 this package (format {0}) needs a newer rockslop than {1}: update rockslop

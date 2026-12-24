@@ -19,10 +19,14 @@ type Sent = Arc<Mutex<Vec<Cmd>>>;
 /// What the player on USB is, and says it is.
 type Plugged = Arc<Mutex<(Kind, Vec<Board>)>>;
 
+/// The next restore's image isn't the player's: these are.
+type Fit = Arc<Mutex<Vec<Backup>>>;
+
 thread_local! {
     static PLUGGED: Plugged = Arc::new(Mutex::new((Kind::Yp3, vec![Board::Yp3S])));
     static DROPPED: RefCell<Vec<PathBuf>> = const { RefCell::new(Vec::new()) };
     static SENT: Sent = Sent::default();
+    static FIT: Fit = Fit::default();
 }
 
 pub(super) fn get_dropped_files() -> Vec<macroquad::DroppedFile> {
@@ -35,10 +39,10 @@ pub(super) fn release_list() -> Result<List, String> {
 
 /// The player of `plug` in download mode, for good (a YP3-S at first): it
 /// says what it is, every job on it ends well, and nothing is done.
-struct StandIn(Sent, Plugged);
+struct StandIn(Sent, Plugged, Fit);
 
 pub(super) fn real_backend() -> Box<dyn Backend> {
-    Box::new(StandIn(SENT.with(Arc::clone), PLUGGED.with(Arc::clone)))
+    Box::new(StandIn(SENT.with(Arc::clone), PLUGGED.with(Arc::clone), FIT.with(Arc::clone)))
 }
 
 impl Backend for StandIn {
@@ -51,6 +55,11 @@ impl Backend for StandIn {
                 let (kind, boards) = self.1.lock().unwrap().clone();
                 ev.send(Event::Board(Ident { kind, boards, why: "stand-in".into() }));
                 ev.send(Event::Ready);
+            }
+            Cmd::Restore { .. } if !self.2.lock().unwrap().is_empty() => {
+                ev.send(Event::Stocks(std::mem::take(&mut self.2.lock().unwrap())));
+                self.0.lock().unwrap().push(cmd);
+                return Err("E432: this image is not this player's".into());
             }
             c if writes(c) => ev.send(Event::Done(Outcome::default())),
             _ => {}
@@ -442,6 +451,61 @@ fn the_user_picks_of_several() {
     b.app.return_to_stock();
     let sent = b.sent();
     assert!(matches!(&sent[..], [Cmd::Restore { image, .. }] if *image == old), "{sent:?}");
+}
+
+/// The restore says the image isn't the player's, and which here are: they
+/// are on the panel, none picked, and the next press is for the one picked.
+#[test]
+fn the_restore_offers_those_that_fit() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let k = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    b.installed();
+    let one = backup::list(Kind::Ts17);
+    FIT.with(|f| *f.lock().unwrap() = one.clone());
+    b.app.done_to_stock();
+    b.until("the restore", |a| a.screen == Screen::Execute);
+    b.until("the list", |a| a.screen != Screen::Execute);
+    b.take();
+    assert_eq!((b.app.screen, b.app.to_stock, b.app.stock.is_none()), (Screen::Payload, true, true));
+    assert_eq!(b.app.stocks.iter().map(|s| &s.path).collect::<Vec<_>>(), [&k]);
+    assert!(b.app.stock_note.is_some());
+    b.app.return_to_stock();
+    assert!(b.sent().is_empty(), "none is picked yet");
+    b.app.pick_stock(one[0].clone());
+    b.app.return_to_stock();
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { image, .. }] if *image == k));
+}
+
+/// Every backup in the list can be reached, however few fit.
+#[test]
+fn every_page_of_the_list() {
+    assert_eq!(stock_page(3, 3, 0), (0..3, 0));
+    for (len, fit) in [(4, 3), (9, 3), (5, 1), (2, 0), (7, 2)] {
+        let (mut at, mut seen) = (0, vec![false; len]);
+        for _ in 0..len {
+            let (r, more) = stock_page(len, fit, at);
+            assert_eq!(more, len - r.len());
+            seen[r.clone()].fill(true);
+            at = if r.end < len { r.end } else { 0 };
+        }
+        assert!(seen.iter().all(|s| *s), "{len} in {fit}");
+    }
+}
+
+/// Why there is no stock backup to offer.
+#[test]
+fn why_there_is_none() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let none = |b: &mut Bench| {
+        b.app.sel = idx(Kind::Ts17);
+        b.app.look_for_stock();
+        b.app.no_stock.clone()
+    };
+    assert_eq!(none(&mut b), "no stock backup on this computer");
+    lark_with("ts17-11111111-20261202-000000-stock.bin", 0x14008, b"RBRS");
+    assert_eq!(none(&mut b), "not whole stock firmware, so not used: ts17-11111111-20261202-000000-stock.bin");
 }
 
 /// What was wrong with a file given in the image's place: said, and gone
