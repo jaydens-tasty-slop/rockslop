@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = geen backup van de originele firmware op deze computer
+no stock backup on this computer is this player's
+= geen enkele backup van originele firmware op deze computer is van deze speler
+not whole stock firmware, so not used: {0}
+= geen volledige originele firmware, dus niet gebruikt: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Die image is niet van deze speler, dus rockslop heeft niets geschreven. Deze hier kunnen wel van deze speler zijn.
+{0} MORE
+= NOG {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Als rockslop een speler flasht, zet het een kopie van de originele firmware op de microSD-kaart van de speler: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Dit is geen originele firmware die rockslop kent: een nieuwere versie, of helemaal niet origineel.
 It has Rockbox in it, so it isn't stock firmware.
 = Er zit Rockbox in, dus het is geen originele firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Dit is geen volledige originele firmware: een installatie of herstel werd afgebroken, of iets heeft de firmware veranderd.
 Flash it only if you're sure it came from a {0}.
 = Flash het enkel als je zeker weet dat het van een {0} komt.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} bevat geen firmware (dat deel is leeg)
 {0} has Rockbox in it: it is not stock firmware
 = {0} bevat Rockbox: het is geen originele firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} is geen volledige originele firmware: een installatie of herstel werd afgebroken, of iets heeft de firmware veranderd
 BEFORE THE FIRST FLASH
 = VOOR DE EERSTE FLASH
 POINT OF NO RETURN

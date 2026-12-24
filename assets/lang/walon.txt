@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = nou copeye do firmware d' oridjine so ç' copiutrece-ci
+no stock backup on this computer is this player's
+= nole copeye do firmware d' oridjine so ç' copiutrece-ci n' est da cist aparey ci
+not whole stock firmware, so not used: {0}
+= nén èn firmware d' oridjine conplet, dabôrd nén eployî: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Cisse imådje la n' est nén da cist aparey ci, dabôrd rockslop n' a rén scrit. Les cenes ki sont ci polèt esse da sinne.
+{0} MORE
+= CO {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Cwand rockslop flashe èn aparey, i mete ene copeye do firmware d' oridjine so l' carte microSD di l' aparey: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = C' n' est nén èn firmware d' oridjine ki rockslop conoxhe: ene pus nové modêye, ou nén d' oridjine do tout.
 It has Rockbox in it, so it isn't stock firmware.
 = Il a Rockbox dvins, don ç' n' est nén do firmware d' oridjine.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= C' n' est nén èn firmware d' oridjine conplet: ene astalaedje ou on rienondaedje a stî côpé, ou ene sacwè l' a candjî.
 Flash it only if you're sure it came from a {0}.
 = Ni flashîz-le ki si vos estoz seur k' il vént d' on {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} n' a nén di firmware dvins (ç' tchén-la est vude)
 {0} has Rockbox in it: it is not stock firmware
 = {0} a Rockbox dvins: ç' n' est nén do firmware d' oridjine
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} n' est nén èn firmware d' oridjine conplet: ene astalaedje ou on rienondaedje a stî côpé, ou ene sacwè l' a candjî
 BEFORE THE FIRST FLASH
 = DIVANT L' PRUMÎ FLASH
 POINT OF NO RETURN

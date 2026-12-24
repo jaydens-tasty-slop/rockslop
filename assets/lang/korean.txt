@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = 이 컴퓨터에 정품 펌웨어 백업 없음
+no stock backup on this computer is this player's
+= 이 컴퓨터의 정품 펌웨어 백업 중 이 플레이어의 것이 없음
+not whole stock firmware, so not used: {0}
+= 온전한 정품 펌웨어가 아니어서 사용하지 않음: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= 그 이미지는 이 플레이어의 것이 아니어서 rockslop이 아무것도 기록하지 않았습니다. 여기 있는 백업은 이 플레이어의 것일 수 있습니다.
+{0} MORE
+= {0}개 더
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = rockslop이 플레이어를 플래시할 때, 플레이어의 microSD 카드에 정품 펌웨어 사본을 넣어 둡니다: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = rockslop이 아는 정품 펌웨어가 아닙니다: 더 새로운 버전이거나 아예 정품이 아닙니다.
 It has Rockbox in it, so it isn't stock firmware.
 = Rockbox가 들어 있으므로 정품 펌웨어가 아닙니다.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= 온전한 정품 펌웨어가 아닙니다: 설치나 복원이 중간에 중단되었거나 무언가가 변경했습니다.
 Flash it only if you're sure it came from a {0}.
 = {0}에서 나온 것이 확실할 때만 플래시하세요.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0}에 펌웨어가 들어 있지 않음 (그 부분이 비어 있음)
 {0} has Rockbox in it: it is not stock firmware
 = {0}에 Rockbox가 들어 있음: 정품 펌웨어가 아님
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0}: 온전한 정품 펌웨어가 아님. 설치나 복원이 중간에 중단되었거나 무언가가 변경함
 BEFORE THE FIRST FLASH
 = 첫 플래시 전에
 POINT OF NO RETURN

@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = bu bilgisayarda orijinal firmware yedeği yok
+no stock backup on this computer is this player's
+= bu bilgisayardaki orijinal firmware yedeklerinin hiçbiri bu çalara ait değil
+not whole stock firmware, so not used: {0}
+= tam bir orijinal firmware değil, bu yüzden kullanılmadı: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= O imaj bu çalara ait değil, bu yüzden rockslop hiçbir şey yazmadı. Buradakiler ona ait olabilir.
+{0} MORE
+= {0} TANE DAHA
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = rockslop bir çaları flashladığında, çaların microSD kartına orijinal firmware'in bir kopyasını koyar: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Bu, rockslop'un tanıdığı bir orijinal firmware değil: daha yeni bir sürüm ya da hiç orijinal değil.
 It has Rockbox in it, so it isn't stock firmware.
 = İçinde Rockbox var, yani orijinal firmware değil.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Bu, tam bir orijinal firmware değil: bir kurulum ya da geri yükleme yarıda kesildi veya bir şey onu değiştirdi.
 Flash it only if you're sure it came from a {0}.
 = Yalnızca bir {0} cihazından geldiğinden eminsen flashla.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} içinde firmware yok (o kısım boş)
 {0} has Rockbox in it: it is not stock firmware
 = {0} içinde Rockbox var: orijinal firmware değil
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} tam bir orijinal firmware değil: bir kurulum ya da geri yükleme yarıda kesildi veya bir şey onu değiştirdi
 BEFORE THE FIRST FLASH
 = İLK FLASH'TAN ÖNCE
 POINT OF NO RETURN

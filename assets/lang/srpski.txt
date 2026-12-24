@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = на овом рачунару нема резервне копије фабричког фирмвера
+no stock backup on this computer is this player's
+= ниједна резервна копија фабричког фирмвера на овом рачунару није са овог плејера
+not whole stock firmware, so not used: {0}
+= није потпун фабрички фирмвер, па се не користи: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Та слика није са овог плејера, па rockslop није ништа уписао. Ове овде могу бити његове.
+{0} MORE
+= ЈОШ {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Кад rockslop флешује плејер, ставља копију фабричког фирмвера на microSD картицу плејера: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Ово није фабрички фирмвер који rockslop познаје: новија верзија или уопште није фабрички.
 It has Rockbox in it, so it isn't stock firmware.
 = Садржи Rockbox, па није фабрички фирмвер.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Ово није потпун фабрички фирмвер: инсталација или враћање је прекинуто, или га је нешто променило.
 Flash it only if you're sure it came from a {0}.
 = Флешуј га само ако си сигуран да потиче са {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} нема фирмвера (тај део је празан)
 {0} has Rockbox in it: it is not stock firmware
 = {0} садржи Rockbox: није фабрички фирмвер
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} није потпун фабрички фирмвер: инсталација или враћање је прекинуто, или га је нешто променило
 BEFORE THE FIRST FLASH
 = ПРЕ ПРВОГ ФЛЕШОВАЊА
 POINT OF NO RETURN

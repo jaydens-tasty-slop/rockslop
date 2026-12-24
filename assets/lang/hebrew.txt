@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = אין גיבוי של הקושחה המקורית במחשב הזה
+no stock backup on this computer is this player's
+= אף גיבוי של קושחה מקורית במחשב הזה לא שייך לנגן הזה
+not whole stock firmware, so not used: {0}
+= לא קושחה מקורית שלמה, ולכן לא בשימוש: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= התמונה הזו לא שייכת לנגן הזה, ולכן rockslop לא כתב דבר. הגיבויים שכאן יכולים להיות שלו.
+{0} MORE
+= עוד {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = כש-rockslop צורב נגן, הוא מניח עותק של הקושחה המקורית בכרטיס ה-microSD של הנגן: ‎.rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = זו לא קושחה מקורית ש-rockslop מכיר: גרסה חדשה יותר, או בכלל לא מקורית.
 It has Rockbox in it, so it isn't stock firmware.
 = יש בה Rockbox, ולכן היא לא קושחה מקורית.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= זו לא קושחה מקורית שלמה: התקנה או שחזור נקטעו באמצע, או שמשהו שינה אותה.
 Flash it only if you're sure it came from a {0}.
 = צרוב אותה רק אם אתה בטוח שהיא מגיעה מ-{0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = אין קושחה ב-{0} (החלק הזה ריק)
 {0} has Rockbox in it: it is not stock firmware
 = יש Rockbox ב-{0}: זו לא קושחה מקורית
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= אין ב-{0} קושחה מקורית שלמה: התקנה או שחזור נקטעו באמצע, או שמשהו שינה אותה
 BEFORE THE FIRST FLASH
 = לפני הצריבה הראשונה
 POINT OF NO RETURN

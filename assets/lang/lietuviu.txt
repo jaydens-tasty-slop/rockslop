@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = šiame kompiuteryje nėra gamyklinio firmware kopijos
+no stock backup on this computer is this player's
+= nė viena gamyklinio firmware kopija šiame kompiuteryje nėra šio grotuvo
+not whole stock firmware, so not used: {0}
+= nepilnas gamyklinis firmware, todėl nenaudojamas: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Tas vaizdas ne šio grotuvo, todėl rockslop nieko neįrašė. Čia esančios kopijos gali būti jo.
+{0} MORE
+= DAR {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Kai rockslop įrašo grotuvą, jis į grotuvo microSD kortelę padeda gamyklinio firmware kopiją: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Tai ne gamyklinis firmware, kurį rockslop pažįsta: arba naujesnė versija, arba išvis ne gamyklinis.
 It has Rockbox in it, so it isn't stock firmware.
 = Jame yra Rockbox, todėl tai ne gamyklinis firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Tai nepilnas gamyklinis firmware: diegimas ar atstatymas nutrūko, arba kažkas jį pakeitė.
 Flash it only if you're sure it came from a {0}.
 = Įrašyk jį tik jei tikrai žinai, kad jis iš {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} viduje nėra firmware (ta dalis tuščia)
 {0} has Rockbox in it: it is not stock firmware
 = {0} viduje yra Rockbox: tai ne gamyklinis firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} yra nepilnas gamyklinis firmware: diegimas ar atstatymas nutrūko, arba kažkas jį pakeitė
 BEFORE THE FIRST FLASH
 = PRIEŠ PIRMĄ ĮRAŠYMĄ
 POINT OF NO RETURN

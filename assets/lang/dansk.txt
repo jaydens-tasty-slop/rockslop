@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = ingen original firmware-backup på denne computer
+no stock backup on this computer is this player's
+= ingen original firmware-backup på denne computer hører til denne afspiller
+not whole stock firmware, so not used: {0}
+= ikke komplet original firmware, så den bruges ikke: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Det billede hører ikke til denne afspiller, så rockslop skrev intet. Dem her kan være dens egne.
+{0} MORE
+= {0} MERE
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Når rockslop flasher en afspiller, lægger den en kopi af den originale firmware på afspillerens microSD-kort: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Det er ikke en original firmware, som rockslop kender: en nyere version, eller slet ikke original.
 It has Rockbox in it, so it isn't stock firmware.
 = Der er Rockbox i den, så den er ikke original firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Det er ikke komplet original firmware: en installation eller gendannelse blev afbrudt, eller noget har ændret den.
 Flash it only if you're sure it came from a {0}.
 = Flash den kun, hvis du er sikker på, at den stammer fra en {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} har ingen firmware i sig (den del er tom)
 {0} has Rockbox in it: it is not stock firmware
 = {0} har Rockbox i sig: det er ikke original firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} er ikke komplet original firmware: en installation eller gendannelse blev afbrudt, eller noget har ændret den
 BEFORE THE FIRST FLASH
 = FØR FØRSTE FLASH
 POINT OF NO RETURN

@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = inga backup av original firmware på denne datamaskina
+no stock backup on this computer is this player's
+= ingen backup av original firmware på denne datamaskina høyrer til denne spelaren
+not whole stock firmware, so not used: {0}
+= ikkje komplett original firmware, så han blir ikkje brukt: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Den biletfila høyrer ikkje til denne spelaren, så rockslop skreiv ingenting. Desse her kan vere hans eigne.
+{0} MORE
+= {0} TIL
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Når rockslop flashar ein spelar, legg han ein kopi av original firmware på microSD-kortet til spelaren: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Dette er ikkje ein original firmware som rockslop kjenner: ein nyare versjon, eller ikkje original i det heile.
 It has Rockbox in it, so it isn't stock firmware.
 = Han har Rockbox i seg, så han er ikkje original firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Dette er ikkje komplett original firmware: ein installasjon eller ei gjenoppretting vart avbroten, eller noko har endra han.
 Flash it only if you're sure it came from a {0}.
 = Flash han berre viss du er sikker på at han kom frå ein {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} har ingen firmware i seg (den delen er tom)
 {0} has Rockbox in it: it is not stock firmware
 = {0} har Rockbox i seg: det er ikkje original firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} er ikkje komplett original firmware: ein installasjon eller ei gjenoppretting vart avbroten, eller noko har endra han
 BEFORE THE FIRST FLASH
 = FØR FØRSTE FLASH
 POINT OF NO RETURN

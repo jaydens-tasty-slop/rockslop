@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = на этом компьютере нет копии штатной прошивки
+no stock backup on this computer is this player's
+= ни одна копия штатной прошивки на этом компьютере не от этого плеера
+not whole stock firmware, so not used: {0}
+= это неполная штатная прошивка, поэтому не используется: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Этот образ не от этого плеера, поэтому rockslop ничего не записал. Эти копии могут быть от него.
+{0} MORE
+= ЕЩЁ {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Когда rockslop прошивает плеер, он кладёт копию штатной прошивки на microSD-карту плеера: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Это не штатная прошивка, которую знает rockslop: либо более новая версия, либо вообще не штатная.
 It has Rockbox in it, so it isn't stock firmware.
 = В ней есть Rockbox, так что это не штатная прошивка.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Это неполная штатная прошивка: установка или восстановление прервались, либо что-то её изменило.
 Flash it only if you're sure it came from a {0}.
 = Прошивай, только если уверен, что она от {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = в {0} нет прошивки (эта часть пустая)
 {0} has Rockbox in it: it is not stock firmware
 = в {0} есть Rockbox: это не штатная прошивка
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= в {0} неполная штатная прошивка: установка или восстановление прервались, либо что-то её изменило
 BEFORE THE FIRST FLASH
 = ПЕРЕД ПЕРВОЙ ПРОШИВКОЙ
 POINT OF NO RETURN

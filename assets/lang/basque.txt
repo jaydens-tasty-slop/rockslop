@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = ez dago firmware jatorrizkoaren babeskopiarik ordenagailu honetan
+no stock backup on this computer is this player's
+= ordenagailu honetako firmware jatorrizkoaren babeskopia bat ere ez da erreproduzitzaile honena
+not whole stock firmware, so not used: {0}
+= ez da firmware jatorrizko osoa, beraz ez da erabili: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Irudi hori ez da erreproduzitzaile honena, eta rockslop-ek ez du ezer idatzi. Hemengo hauek harenak izan daitezke.
+{0} MORE
+= BESTE {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = rockslop-ek erreproduzitzaile bat flashatzen duenean, firmware jatorrizkoaren kopia bat uzten du erreproduzitzailearen microSD txartelean: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Hau ez da rockslop-ek ezagutzen duen firmware jatorrizkoa: bertsio berriago bat, edo jatorrizkoa ez dena.
 It has Rockbox in it, so it isn't stock firmware.
 = Rockbox du barruan, beraz ez da firmware jatorrizkoa.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Ez da firmware jatorrizko osoa: instalazio edo leheneratze bat eten egin zen, edo zerbaitek aldatu du.
 Flash it only if you're sure it came from a {0}.
 = Flashatu soilik {0} batetik datorrela ziur bazaude.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0}(e)k ez du firmwarerik barruan (zati hori hutsik dago)
 {0} has Rockbox in it: it is not stock firmware
 = {0}(e)k Rockbox du barruan: ez da firmware jatorrizkoa
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ez da firmware jatorrizko osoa: instalazio edo leheneratze bat eten egin zen, edo zerbaitek aldatu du
 BEFORE THE FIRST FLASH
 = LEHENENGOZ FLASHATU AURRETIK
 POINT OF NO RETURN

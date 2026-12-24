@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = na tomto počítači není záloha originálního firmwaru
+no stock backup on this computer is this player's
+= žádná záloha originálního firmwaru na tomto počítači není z tohoto přehrávače
+not whole stock firmware, so not used: {0}
+= není to úplný originální firmware, proto se nepoužije: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Tento obraz není z tohoto přehrávače, proto rockslop nic nezapsal. Zálohy zde mohou být jeho.
+{0} MORE
+= DALŠÍ: {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Když rockslop nahrává firmware do přehrávače, uloží kopii originálního firmwaru na microSD kartu v přehrávači: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Tohle není originální firmware, který rockslop zná: novější verze, nebo vůbec ne originální.
 It has Rockbox in it, so it isn't stock firmware.
 = Obsahuje Rockbox, takže to není originální firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Není to úplný originální firmware: instalace nebo obnovení se přerušilo, nebo ho něco změnilo.
 Flash it only if you're sure it came from a {0}.
 = Nahraj ho jen tehdy, když jsi si jistý, že pochází z {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} neobsahuje firmware (tato část je prázdná)
 {0} has Rockbox in it: it is not stock firmware
 = {0} obsahuje Rockbox: není to originální firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} není úplný originální firmware: instalace nebo obnovení se přerušilo, nebo ho něco změnilo
 BEFORE THE FIRST FLASH
 = PŘED PRVNÍM NAHRÁNÍM
 POINT OF NO RETURN

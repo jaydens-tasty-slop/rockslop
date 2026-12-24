@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = no hi ha cap còpia del firmware original en aquest ordinador
+no stock backup on this computer is this player's
+= cap còpia del firmware original en aquest ordinador és d'aquest reproductor
+not whole stock firmware, so not used: {0}
+= no és un firmware original complet, així que no s'utilitza: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Aquesta imatge no és d'aquest reproductor, i rockslop no ha escrit res. Aquestes d'aquí poden ser les seves.
+{0} MORE
+= {0} MÉS
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Quan rockslop grava el firmware en un reproductor, deixa una còpia del firmware original a la targeta microSD del reproductor: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = No és un firmware original que rockslop conegui: una versió més nova, o no és original.
 It has Rockbox in it, so it isn't stock firmware.
 = Porta Rockbox a dins, així que no és firmware original.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= No és un firmware original complet: una instal·lació o una restauració es va interrompre, o alguna cosa l'ha canviat.
 Flash it only if you're sure it came from a {0}.
 = Grava'l només si estàs segur que ve d'un {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} no té cap firmware a dins (aquesta part és en blanc)
 {0} has Rockbox in it: it is not stock firmware
 = {0} porta Rockbox a dins: no és firmware original
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} no és un firmware original complet: una instal·lació o una restauració es va interrompre, o alguna cosa l'ha canviat
 BEFORE THE FIRST FLASH
 = ABANS DE LA PRIMERA GRAVACIÓ
 POINT OF NO RETURN

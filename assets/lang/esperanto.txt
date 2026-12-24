@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = neniu sekurkopio de la fabrika programaro en ĉi tiu komputilo
+no stock backup on this computer is this player's
+= neniu sekurkopio de fabrika programaro en ĉi tiu komputilo estas de ĉi tiu ludilo
+not whole stock firmware, so not used: {0}
+= ne kompleta fabrika programaro, do ne uzata: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Tiu bildo ne estas de ĉi tiu ludilo, do rockslop skribis nenion. Ĉi tiuj povas esti ĝiaj propraj.
+{0} MORE
+= {0} PLIAJ
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Kiam rockslop flash-skribas ludilon, ĝi metas kopion de la fabrika programaro sur la microSD-karton de la ludilo: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Ĝi ne estas fabrika programaro, kiun rockslop konas: pli nova versio, aŭ tute ne fabrika.
 It has Rockbox in it, so it isn't stock firmware.
 = Ĝi enhavas Rockbox, do ĝi ne estas fabrika programaro.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Ĝi ne estas kompleta fabrika programaro: instalo aŭ restarigo estis interrompita, aŭ io ŝanĝis ĝin.
 Flash it only if you're sure it came from a {0}.
 = Flash-skribu ĝin nur se vi certas, ke ĝi venis de {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} ne enhavas programaron (tiu parto estas malplena)
 {0} has Rockbox in it: it is not stock firmware
 = {0} enhavas Rockbox: ĝi ne estas fabrika programaro
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ne estas kompleta fabrika programaro: instalo aŭ restarigo estis interrompita, aŭ io ŝanĝis ĝin
 BEFORE THE FIRST FLASH
 = ANTAŬ LA UNUA FLASH-SKRIBO
 POINT OF NO RETURN

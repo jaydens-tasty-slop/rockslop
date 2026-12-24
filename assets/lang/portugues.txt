@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = nenhuma cópia do firmware original neste computador
+no stock backup on this computer is this player's
+= nenhuma cópia do firmware original neste computador é deste leitor
+not whole stock firmware, so not used: {0}
+= não é um firmware original completo, por isso não é usado: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Essa imagem não é deste leitor, por isso o rockslop não escreveu nada. Estas cópias aqui podem ser dele.
+{0} MORE
+= MAIS {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Quando o rockslop grava um leitor, coloca uma cópia do firmware original no cartão microSD do leitor: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Não é um firmware original que o rockslop conheça: uma versão mais recente, ou nem sequer original.
 It has Rockbox in it, so it isn't stock firmware.
 = Tem Rockbox lá dentro, por isso não é firmware original.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Não é um firmware original completo: uma instalação ou um restauro foi interrompido, ou algo o alterou.
 Flash it only if you're sure it came from a {0}.
 = Grave-o só se tiver a certeza de que veio de um {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} não tem firmware lá dentro (essa parte está vazia)
 {0} has Rockbox in it: it is not stock firmware
 = {0} tem Rockbox lá dentro: não é firmware original
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} não é um firmware original completo: uma instalação ou um restauro foi interrompido, ou algo o alterou
 BEFORE THE FIRST FLASH
 = ANTES DA PRIMEIRA GRAVAÇÃO
 POINT OF NO RETURN

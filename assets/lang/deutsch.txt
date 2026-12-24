@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = kein Original-Firmware-Backup auf diesem Computer
+no stock backup on this computer is this player's
+= kein Original-Firmware-Backup auf diesem Computer gehört zu diesem Player
+not whole stock firmware, so not used: {0}
+= keine vollständige Original-Firmware, daher nicht verwendet: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Dieses Abbild gehört nicht zu diesem Player, deshalb hat rockslop nichts geschrieben. Diese hier können seine eigenen sein.
+{0} MORE
+= {0} WEITERE
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Wenn rockslop einen Player flasht, legt es eine Kopie der Original-Firmware auf der microSD-Karte des Players ab: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Das ist keine Original-Firmware, die rockslop kennt: eine neuere Version oder gar keine Original-Firmware.
 It has Rockbox in it, so it isn't stock firmware.
 = Sie enthält Rockbox, also ist es keine Original-Firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Das ist keine vollständige Original-Firmware: eine Installation oder Wiederherstellung wurde unterbrochen, oder etwas hat sie verändert.
 Flash it only if you're sure it came from a {0}.
 = Flashen Sie sie nur, wenn Sie sicher sind, dass sie von einem {0} stammt.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} enthält keine Firmware (dieser Teil ist leer)
 {0} has Rockbox in it: it is not stock firmware
 = {0} enthält Rockbox: das ist keine Original-Firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ist keine vollständige Original-Firmware: eine Installation oder Wiederherstellung wurde unterbrochen, oder etwas hat sie verändert
 BEFORE THE FIRST FLASH
 = VOR DEM ERSTEN FLASHEN
 POINT OF NO RETURN

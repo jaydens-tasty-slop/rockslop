@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = sellel arvutil pole tehase firmware'i varukoopiat
+no stock backup on this computer is this player's
+= ükski tehase firmware'i varukoopia sellel arvutil pole selle mängija oma
+not whole stock firmware, so not used: {0}
+= pole täielik tehase firmware, seega ei kasutata: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= See kujutis pole selle mängija oma, seega ei kirjutanud rockslop midagi. Siinsed võivad olla tema omad.
+{0} MORE
+= VEEL {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Kui rockslop mängijat flashib, paneb ta tehase firmware'i koopia mängija microSD-kaardile: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = See pole tehase firmware, mida rockslop tunneb: uuem versioon või üldse mitte tehase oma.
 It has Rockbox in it, so it isn't stock firmware.
 = Selles on Rockbox, seega pole see tehase firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= See pole täielik tehase firmware: paigaldus või taastamine katkes või miski muutis seda.
 Flash it only if you're sure it came from a {0}.
 = Flashi seda ainult siis, kui oled kindel, et see pärineb mängijalt {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} sees pole firmware'i (see osa on tühi)
 {0} has Rockbox in it: it is not stock firmware
 = {0} sees on Rockbox: see pole tehase firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} pole täielik tehase firmware: paigaldus või taastamine katkes või miski muutis seda
 BEFORE THE FIRST FLASH
 = ENNE ESIMEST FLASHIMIST
 POINT OF NO RETURN

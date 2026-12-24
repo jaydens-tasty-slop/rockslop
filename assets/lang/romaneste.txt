@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = nicio copie a firmware-ului original pe acest calculator
+no stock backup on this computer is this player's
+= nicio copie a firmware-ului original de pe acest calculator nu este a acestui player
+not whole stock firmware, so not used: {0}
+= nu este un firmware original complet, deci nu se folosește: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Imaginea aceea nu este a acestui player, așa că rockslop nu a scris nimic. Cele de aici pot fi ale lui.
+{0} MORE
+= ÎNCĂ {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Când rockslop flashează un player, pune o copie a firmware-ului original pe cardul microSD al playerului: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Nu este un firmware original pe care rockslop îl cunoaște: o versiune mai nouă sau deloc original.
 It has Rockbox in it, so it isn't stock firmware.
 = Conține Rockbox, deci nu este firmware original.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Nu este un firmware original complet: o instalare sau o restaurare a fost întreruptă sau ceva l-a modificat.
 Flash it only if you're sure it came from a {0}.
 = Flashează-l doar dacă ești sigur că provine de la un {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} nu are firmware (partea aceea e goală)
 {0} has Rockbox in it: it is not stock firmware
 = {0} conține Rockbox: nu este firmware original
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} nu este un firmware original complet: o instalare sau o restaurare a fost întreruptă sau ceva l-a modificat
 BEFORE THE FIRST FLASH
 = ÎNAINTE DE PRIMUL FLASH
 POINT OF NO RETURN

@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = δεν υπάρχει αντίγραφο του εργοστασιακού firmware σε αυτόν τον υπολογιστή
+no stock backup on this computer is this player's
+= κανένα αντίγραφο εργοστασιακού firmware σε αυτόν τον υπολογιστή δεν είναι αυτής της συσκευής
+not whole stock firmware, so not used: {0}
+= δεν είναι πλήρες εργοστασιακό firmware, γι' αυτό δεν χρησιμοποιείται: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Αυτή η εικόνα δεν είναι αυτής της συσκευής, γι' αυτό το rockslop δεν έγραψε τίποτα. Αυτά εδώ τα αντίγραφα μπορεί να είναι δικά της.
+{0} MORE
+= {0} ΑΚΟΜΑ
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Όταν το rockslop κάνει flash σε μια συσκευή, αφήνει ένα αντίγραφο του εργοστασιακού firmware στην κάρτα microSD της συσκευής: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Δεν είναι εργοστασιακό firmware που γνωρίζει το rockslop: νεότερη έκδοση ή καθόλου εργοστασιακό.
 It has Rockbox in it, so it isn't stock firmware.
 = Περιέχει Rockbox, άρα δεν είναι εργοστασιακό firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Δεν είναι πλήρες εργοστασιακό firmware: μια εγκατάσταση ή μια επαναφορά διακόπηκε, ή κάτι το άλλαξε.
 Flash it only if you're sure it came from a {0}.
 = Κάνε flash μόνο αν είσαι σίγουρος ότι προέρχεται από {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = το {0} δεν περιέχει firmware (αυτό το τμήμα είναι κενό)
 {0} has Rockbox in it: it is not stock firmware
 = το {0} περιέχει Rockbox: δεν είναι εργοστασιακό firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= το {0} δεν είναι πλήρες εργοστασιακό firmware: μια εγκατάσταση ή μια επαναφορά διακόπηκε, ή κάτι το άλλαξε
 BEFORE THE FIRST FLASH
 = ΠΡΙΝ ΤΟ ΠΡΩΤΟ FLASH
 POINT OF NO RETURN

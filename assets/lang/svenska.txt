@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = ingen backup av originalfirmware på den här datorn
+no stock backup on this computer is this player's
+= ingen backup av originalfirmware på den här datorn hör till den här spelaren
+not whole stock firmware, so not used: {0}
+= inte komplett originalfirmware, så den används inte: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Den avbilden hör inte till den här spelaren, så rockslop skrev inget. De här kan vara dess egna.
+{0} MORE
+= {0} TILL
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = När rockslop flashar en spelare lägger den en kopia av originalfirmware på spelarens microSD-kort: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Det är inte en originalfirmware som rockslop känner till: en nyare version, eller inte original alls.
 It has Rockbox in it, so it isn't stock firmware.
 = Den innehåller Rockbox, så det är inte originalfirmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Det är inte komplett originalfirmware: en installation eller återställning avbröts, eller så har något ändrat den.
 Flash it only if you're sure it came from a {0}.
 = Flasha den bara om du är säker på att den kommer från en {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} har ingen firmware i sig (den delen är tom)
 {0} has Rockbox in it: it is not stock firmware
 = {0} innehåller Rockbox: det är inte originalfirmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} är inte komplett originalfirmware: en installation eller återställning avbröts, eller så har något ändrat den
 BEFORE THE FIRST FLASH
 = INNAN FÖRSTA FLASHEN
 POINT OF NO RETURN

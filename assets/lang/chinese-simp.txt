@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = 此电脑上没有原厂固件备份
+no stock backup on this computer is this player's
+= 此电脑上的原厂固件备份都不属于此播放器
+not whole stock firmware, so not used: {0}
+= 不是完整的原厂固件，因此未使用：{0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= 该镜像不属于此播放器，因此 rockslop 未写入任何数据。这里列出的备份可能是它自己的。
+{0} MORE
+= 还有 {0} 个
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = rockslop 刷写播放器时，会在播放器的 microSD 卡上留一份原厂固件副本：.rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = 这不是 rockslop 认识的原厂固件：可能是更新的版本，或者根本不是原厂的。
 It has Rockbox in it, so it isn't stock firmware.
 = 其中含有 Rockbox，所以不是原厂固件。
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= 这不是完整的原厂固件：安装或恢复中途中断，或者内容被更改过。
 Flash it only if you're sure it came from a {0}.
 = 只有确定它来自 {0} 时才刷写。
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} 中没有固件（该部分是空白的）
 {0} has Rockbox in it: it is not stock firmware
 = {0} 中含有 Rockbox：不是原厂固件
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} 不是完整的原厂固件：安装或恢复中途中断，或者内容被更改过
 BEFORE THE FIRST FLASH
 = 首次刷写之前
 POINT OF NO RETURN

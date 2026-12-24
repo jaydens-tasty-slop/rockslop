@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = nessun backup del firmware originale su questo computer
+no stock backup on this computer is this player's
+= nessun backup del firmware originale su questo computer è di questo lettore
+not whole stock firmware, so not used: {0}
+= non è un firmware originale completo, quindi non viene usato: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Quell'immagine non è di questo lettore, quindi rockslop non ha scritto nulla. Questi backup possono essere i suoi.
+{0} MORE
+= ALTRI {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Quando rockslop flasha un lettore, lascia una copia del firmware originale sulla scheda microSD del lettore: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Non è un firmware originale che rockslop conosce: una versione più recente, o proprio non originale.
 It has Rockbox in it, so it isn't stock firmware.
 = Contiene Rockbox, quindi non è un firmware originale.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Non è un firmware originale completo: un'installazione o un ripristino è stato interrotto, o qualcosa lo ha modificato.
 Flash it only if you're sure it came from a {0}.
 = Flashalo solo se sei sicuro che provenga da un {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} non contiene alcun firmware (quella parte è vuota)
 {0} has Rockbox in it: it is not stock firmware
 = {0} contiene Rockbox: non è un firmware originale
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} non è un firmware originale completo: un'installazione o un ripristino è stato interrotto, o qualcosa lo ha modificato
 BEFORE THE FIRST FLASH
 = PRIMA DEL PRIMO FLASH
 POINT OF NO RETURN

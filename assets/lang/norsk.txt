@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = ingen backup av original firmware på denne datamaskinen
+no stock backup on this computer is this player's
+= ingen backup av original firmware på denne datamaskinen hører til denne spilleren
+not whole stock firmware, so not used: {0}
+= ikke komplett original firmware, så den blir ikke brukt: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Den bildefilen hører ikke til denne spilleren, så rockslop skrev ingenting. Disse her kan være dens egne.
+{0} MORE
+= {0} TIL
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Når rockslop flasher en spiller, legger den en kopi av original firmware på spillerens microSD-kort: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Dette er ikke en original firmware som rockslop kjenner: en nyere versjon, eller ikke original i det hele tatt.
 It has Rockbox in it, so it isn't stock firmware.
 = Den har Rockbox i seg, så den er ikke original firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Dette er ikke komplett original firmware: en installasjon eller gjenoppretting ble avbrutt, eller noe har endret den.
 Flash it only if you're sure it came from a {0}.
 = Flash den bare hvis du er sikker på at den kom fra en {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} har ingen firmware i seg (den delen er tom)
 {0} has Rockbox in it: it is not stock firmware
 = {0} har Rockbox i seg: det er ikke original firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} er ikke komplett original firmware: en installasjon eller gjenoppretting ble avbrutt, eller noe har endret den
 BEFORE THE FIRST FLASH
 = FØR FØRSTE FLASH
 POINT OF NO RETURN

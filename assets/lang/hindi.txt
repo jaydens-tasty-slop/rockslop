@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = इस कंप्यूटर पर स्टॉक फ़र्मवेयर का बैकअप नहीं है
+no stock backup on this computer is this player's
+= इस कंप्यूटर पर स्टॉक फ़र्मवेयर का कोई भी बैकअप इस प्लेयर का नहीं है
+not whole stock firmware, so not used: {0}
+= पूरा स्टॉक फ़र्मवेयर नहीं है, इसलिए इस्तेमाल नहीं किया: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= वह इमेज इस प्लेयर की नहीं है, इसलिए rockslop ने कुछ नहीं लिखा। यहाँ दिए गए बैकअप इसके अपने हो सकते हैं।
+{0} MORE
+= {0} और
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = जब rockslop किसी प्लेयर को फ़्लैश करता है, तो वह प्लेयर के microSD कार्ड पर स्टॉक फ़र्मवेयर की एक कॉपी रख देता है: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = यह rockslop का जाना-पहचाना स्टॉक फ़र्मवेयर नहीं है: कोई नया संस्करण, या स्टॉक है ही नहीं।
 It has Rockbox in it, so it isn't stock firmware.
 = इसमें Rockbox है, इसलिए यह स्टॉक फ़र्मवेयर नहीं है।
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= यह पूरा स्टॉक फ़र्मवेयर नहीं है: कोई इंस्टॉल या बहाली बीच में रुक गई थी, या किसी चीज़ ने इसे बदल दिया।
 Flash it only if you're sure it came from a {0}.
 = इसे तभी फ़्लैश करें जब आपको पक्का यक़ीन हो कि यह {0} से आया है।
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} में कोई फ़र्मवेयर नहीं है (वह हिस्सा ख़ाली है)
 {0} has Rockbox in it: it is not stock firmware
 = {0} में Rockbox है: यह स्टॉक फ़र्मवेयर नहीं है
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} पूरा स्टॉक फ़र्मवेयर नहीं है: कोई इंस्टॉल या बहाली बीच में रुक गई थी, या किसी चीज़ ने इसे बदल दिया
 BEFORE THE FIRST FLASH
 = पहली बार फ़्लैश करने से पहले
 POINT OF NO RETURN

@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = ไม่มีไฟล์สำรองเฟิร์มแวร์ต้นฉบับในคอมพิวเตอร์เครื่องนี้
+no stock backup on this computer is this player's
+= ไฟล์สำรองเฟิร์มแวร์ต้นฉบับในคอมพิวเตอร์เครื่องนี้ไม่มีไฟล์ใดเป็นของเครื่องเล่นนี้
+not whole stock firmware, so not used: {0}
+= ไม่ใช่เฟิร์มแวร์ต้นฉบับที่สมบูรณ์ จึงไม่ได้ใช้: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= อิมเมจนั้นไม่ใช่ของเครื่องเล่นนี้ rockslop จึงไม่ได้เขียนอะไร ไฟล์สำรองที่แสดงตรงนี้อาจเป็นของเครื่องนี้
+{0} MORE
+= อีก {0} ไฟล์
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = เมื่อ rockslop แฟลชเครื่องเล่น มันจะวางสำเนาเฟิร์มแวร์ต้นฉบับไว้ในการ์ด microSD ของเครื่องเล่น: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = นี่ไม่ใช่เฟิร์มแวร์ต้นฉบับที่ rockslop รู้จัก อาจเป็นเวอร์ชันใหม่กว่า หรือไม่ใช่ของต้นฉบับเลย
 It has Rockbox in it, so it isn't stock firmware.
 = มี Rockbox อยู่ข้างใน จึงไม่ใช่เฟิร์มแวร์ต้นฉบับ
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= นี่ไม่ใช่เฟิร์มแวร์ต้นฉบับที่สมบูรณ์ การติดตั้งหรือการคืนค่าถูกตัดกลางคัน หรือมีบางอย่างเปลี่ยนแปลงมัน
 Flash it only if you're sure it came from a {0}.
 = แฟลชก็ต่อเมื่อมั่นใจว่ามาจาก {0} จริงๆ
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} ไม่มีเฟิร์มแวร์อยู่ข้างใน (ส่วนนั้นว่างเปล่า)
 {0} has Rockbox in it: it is not stock firmware
 = {0} มี Rockbox อยู่ข้างใน: ไม่ใช่เฟิร์มแวร์ต้นฉบับ
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ไม่ใช่เฟิร์มแวร์ต้นฉบับที่สมบูรณ์: การติดตั้งหรือการคืนค่าถูกตัดกลางคัน หรือมีบางอย่างเปลี่ยนแปลงมัน
 BEFORE THE FIRST FLASH
 = ก่อนแฟลชครั้งแรก
 POINT OF NO RETURN

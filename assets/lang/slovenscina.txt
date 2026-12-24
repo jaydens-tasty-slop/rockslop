@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = na tem računalniku ni varnostne kopije tovarniškega firmwara
+no stock backup on this computer is this player's
+= nobena varnostna kopija tovarniškega firmwara na tem računalniku ni s tega predvajalnika
+not whole stock firmware, so not used: {0}
+= ni celoten tovarniški firmware, zato se ne uporabi: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Ta slika ni s tega predvajalnika, zato rockslop ni zapisal ničesar. Kopije tukaj so lahko njegove.
+{0} MORE
+= ŠE {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Ko rockslop flasha predvajalnik, na njegovo kartico microSD shrani kopijo tovarniškega firmwara: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = To ni tovarniški firmware, ki ga rockslop pozna: novejša različica ali sploh ni tovarniški.
 It has Rockbox in it, so it isn't stock firmware.
 = Vsebuje Rockbox, zato ni tovarniški firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= To ni celoten tovarniški firmware: namestitev ali obnovitev je bila prekinjena ali pa ga je nekaj spremenilo.
 Flash it only if you're sure it came from a {0}.
 = Flashaj ga le, če si prepričan, da je iz {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} nima firmwara (ta del je prazen)
 {0} has Rockbox in it: it is not stock firmware
 = {0} vsebuje Rockbox: ni tovarniški firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ni celoten tovarniški firmware: namestitev ali obnovitev je bila prekinjena ali pa ga je nekaj spremenilo
 BEFORE THE FIRST FLASH
 = PRED PRVIM FLASHANJEM
 POINT OF NO RETURN

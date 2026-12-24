@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = nincs gyári firmware mentés ezen a számítógépen
+no stock backup on this computer is this player's
+= ezen a számítógépen egyik gyári firmware mentés sem ehhez a lejátszóhoz tartozik
+not whole stock firmware, so not used: {0}
+= nem teljes gyári firmware, ezért kimarad: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Az a kép nem ehhez a lejátszóhoz tartozik, ezért a rockslop semmit sem írt. Az itteni mentések lehetnek a sajátjai.
+{0} MORE
+= MÉG {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Amikor a rockslop felír egy lejátszót, a gyári firmware másolatát a lejátszó microSD kártyájára teszi: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Ez nem olyan gyári firmware, amelyet a rockslop ismer: újabb verzió, vagy egyáltalán nem gyári.
 It has Rockbox in it, so it isn't stock firmware.
 = Rockbox van benne, ezért nem gyári firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Ez nem teljes gyári firmware: egy telepítés vagy visszaállítás megszakadt, vagy valami megváltoztatta.
 Flash it only if you're sure it came from a {0}.
 = Csak akkor told fel, ha biztos vagy benne, hogy {0} lejátszóból származik.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} nem tartalmaz firmware-t (ez a rész üres)
 {0} has Rockbox in it: it is not stock firmware
 = {0} Rockboxot tartalmaz: nem gyári firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} nem teljes gyári firmware: egy telepítés vagy visszaállítás megszakadt, vagy valami megváltoztatta
 BEFORE THE FIRST FLASH
 = AZ ELSŐ FELÍRÁS ELŐTT
 POINT OF NO RETURN

@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = tällä tietokoneella ei ole tehdasfirmwaren varmuuskopiota
+no stock backup on this computer is this player's
+= mikään tämän tietokoneen tehdasfirmwaren varmuuskopio ei ole tästä soittimesta
+not whole stock firmware, so not used: {0}
+= ei kokonainen tehdasfirmware, joten ei käytetä: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Tuo levykuva ei ole tästä soittimesta, joten rockslop ei kirjoittanut mitään. Nämä voivat olla sen omia.
+{0} MORE
+= {0} LISÄÄ
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Kun rockslop flashaa soittimen, se jättää kopion tehdasfirmwaresta soittimen microSD-kortille: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Tämä ei ole tehdasfirmware, jonka rockslop tuntee: uudempi versio tai ei lainkaan tehdasfirmware.
 It has Rockbox in it, so it isn't stock firmware.
 = Siinä on Rockbox, joten se ei ole tehdasfirmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Se ei ole kokonainen tehdasfirmware: asennus tai palautus keskeytyi, tai jokin muutti sitä.
 Flash it only if you're sure it came from a {0}.
 = Flashaa se vain, jos olet varma, että se on peräisin laitteesta {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} ei sisällä firmwarea (se osa on tyhjä)
 {0} has Rockbox in it: it is not stock firmware
 = {0} sisältää Rockboxin: se ei ole tehdasfirmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} ei ole kokonainen tehdasfirmware: asennus tai palautus keskeytyi, tai jokin muutti sitä
 BEFORE THE FIRST FLASH
 = ENNEN ENSIMMÄISTÄ FLASHAUSTA
 POINT OF NO RETURN

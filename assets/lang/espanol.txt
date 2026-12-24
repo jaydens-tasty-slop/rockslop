@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = no hay copia del firmware original en este ordenador
+no stock backup on this computer is this player's
+= ninguna copia del firmware original en este ordenador es de este reproductor
+not whole stock firmware, so not used: {0}
+= no es un firmware original completo, así que no se usa: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Esa imagen no es de este reproductor, así que rockslop no escribió nada. Estas de aquí pueden ser las suyas.
+{0} MORE
+= {0} MÁS
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Cuando rockslop flashea un reproductor, deja una copia del firmware original en la tarjeta microSD del reproductor: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = No es un firmware original que rockslop conozca: una versión más nueva, o directamente no es original.
 It has Rockbox in it, so it isn't stock firmware.
 = Lleva Rockbox dentro, así que no es firmware original.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= No es un firmware original completo: una instalación o una restauración se interrumpió, o algo lo cambió.
 Flash it only if you're sure it came from a {0}.
 = Flashéalo solo si estás seguro de que viene de un {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} no tiene firmware dentro (esa parte está en blanco)
 {0} has Rockbox in it: it is not stock firmware
 = {0} lleva Rockbox dentro: no es firmware original
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} no es un firmware original completo: una instalación o una restauración se interrumpió, o algo lo cambió
 BEFORE THE FIRST FLASH
 = ANTES DEL PRIMER FLASHEO
 POINT OF NO RETURN

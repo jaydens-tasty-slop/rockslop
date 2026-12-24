@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = na tomto počítači nie je záloha pôvodného firmware
+no stock backup on this computer is this player's
+= žiadna záloha pôvodného firmware na tomto počítači nie je z tohto prehrávača
+not whole stock firmware, so not used: {0}
+= nie je to úplný pôvodný firmware, preto sa nepoužije: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Tento obraz nie je z tohto prehrávača, preto rockslop nič nezapísal. Zálohy tu môžu byť jeho.
+{0} MORE
+= ĎALŠIE: {0}
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Keď rockslop flashuje prehrávač, uloží kópiu pôvodného firmware na microSD kartu prehrávača: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Nie je to pôvodný firmware, ktorý rockslop pozná: novšia verzia, alebo vôbec nie pôvodný.
 It has Rockbox in it, so it isn't stock firmware.
 = Je v ňom Rockbox, takže to nie je pôvodný firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Nie je to úplný pôvodný firmware: inštalácia alebo obnovenie sa prerušilo, alebo ho niečo zmenilo.
 Flash it only if you're sure it came from a {0}.
 = Flashuj ho, len ak si si istý, že pochádza z {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = {0} neobsahuje firmware (táto časť je prázdna)
 {0} has Rockbox in it: it is not stock firmware
 = {0} obsahuje Rockbox: nie je to pôvodný firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= {0} nie je úplný pôvodný firmware: inštalácia alebo obnovenie sa prerušilo, alebo ho niečo zmenilo
 BEFORE THE FIRST FLASH
 = PRED PRVÝM FLASHOVANÍM
 POINT OF NO RETURN

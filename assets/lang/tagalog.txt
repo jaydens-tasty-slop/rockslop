@@ -1190,6 +1190,14 @@ DEAL WITH IT
 # return to stock without a backup on this computer
 no stock backup on this computer
 = walang backup ng stock firmware sa computer na ito
+no stock backup on this computer is this player's
+= walang backup ng stock firmware sa computer na ito ang galing sa player na ito
+not whole stock firmware, so not used: {0}
+= hindi buong stock firmware, kaya hindi ginamit: {0}
+That image isn't this player's, so rockslop wrote nothing. These here can be its own.
+= Hindi sa player na ito ang image na iyon, kaya walang isinulat ang rockslop. Maaaring sa kanya ang mga narito.
+{0} MORE
+= {0} PA
 When rockslop flashes a player, it puts a copy of the stock firmware on the player's microSD card: .rockbox/{0}
 = Kapag nagfa-flash ng player ang rockslop, naglalagay ito ng kopya ng stock firmware sa microSD card ng player: .rockbox/{0}
 Start the player in Rockbox and plug it in, and rockslop looks there itself. Or find the file and select it.
@@ -1208,6 +1216,8 @@ It isn't a stock firmware rockslop knows: a newer version, or not stock at all.
 = Hindi ito stock firmware na kilala ni rockslop: mas bagong bersyon, o hindi talaga stock.
 It has Rockbox in it, so it isn't stock firmware.
 = May Rockbox ito, kaya hindi ito stock firmware.
+It isn't whole stock firmware: an install or a restore was cut short, or something changed it.
+= Hindi ito buong stock firmware: naputol ang isang install o restore, o may nagbago rito.
 Flash it only if you're sure it came from a {0}.
 = I-flash lang ito kung sigurado kang galing ito sa isang {0}.
 FLASH ANYWAY
@@ -1240,6 +1250,8 @@ rockslop does not recognise this firmware
 = walang firmware ang {0} (blangko ang bahaging iyon)
 {0} has Rockbox in it: it is not stock firmware
 = may Rockbox ang {0}: hindi ito stock firmware
+{0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+= hindi buong stock firmware ang {0}: naputol ang isang install o restore, o may nagbago rito
 BEFORE THE FIRST FLASH
 = BAGO ANG UNANG FLASH
 POINT OF NO RETURN
