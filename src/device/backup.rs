@@ -292,8 +292,8 @@ pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
 /// 18% into an image, so an install cut short can leave a mix without it.)
 /// Rockbox's first sector is in every half-written flash: an install writes
 /// it first, a restore takes it away last (`real::first_last`).
-/// - The YP3 and YP4 families: the first firmware sector is Rockbox's, or
-///   blank. On the YP4 family the partitions' checksums tell too. (Not on
+/// - The YP3 and YP4 families: `marks_unfinished` of the first firmware
+///   sector. On the YP4 family the partitions' checksums tell too. (Not on
 ///   the YP3's: FIRM's doesn't match on any YP3 with its own stock, five of
 ///   five; it does on the YP3-S.)
 /// - The TS17 family: the same of the rescue stub.
@@ -313,15 +313,15 @@ pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
 }
 
 /// Whether the first sector rockslop writes of a player's firmware is one
-/// that no stock has: blank, the rescue stub (TS17 family), or the start of
-/// a Rockbox image for the YP3 and YP4 families (yp3dev/package.py: the
-/// header's size, zeros where stock has a time; then 0x400 bytes left
-/// blank where stock has its vectors).
+/// that no stock has: blank, the rescue stub (TS17 family), or on the YP3
+/// and YP4 families no build time in the image's header, the word at 4.
+/// Rockbox's images have 0 there, and every stock on file has a time
+/// (SL6801: F-0289; the YP4's, M7's and D30's too).
 pub fn marks_unfinished(kind: Kind, first: &[u8]) -> bool {
     first.iter().all(|&b| b == 0xff)
         || match kind {
             Kind::Ts17 => super::ts17::has_stub(&Rdm::new(), first),
-            Kind::Yp3 | Kind::Yp4 => first.get(..8) == Some(&[0x30, 0, 0, 0, 0, 0, 0, 0]) && first.get(0x30..0x430).is_some_and(|v| v.iter().all(|&b| b == 0xff)),
+            Kind::Yp3 | Kind::Yp4 => matches!(first.get(4..8), Some([0, 0, 0, 0] | [0xff, 0xff, 0xff, 0xff])),
         }
 }
 
@@ -872,7 +872,7 @@ mod tests {
         assert_eq!(check(&img), Err("E425".into()), "blank firmware window");
         img[0x10000..0x10004].copy_from_slice(&[1, 2, 3, 4]);
         assert_eq!(check(&img), Ok((None, false)), "its first sector blank: half written");
-        img[0xe000..0xe004].copy_from_slice(&[1, 2, 3, 4]);
+        img[0xe000..0xe008].copy_from_slice(&[1, 2, 3, 4, 5, 6, 7, 8]);
         assert_eq!(check(&img), Ok((None, true)), "unknown firmware");
         assert_eq!(check(&img[..1 << 20]), Err("E422".into()), "size");
         img[0x20000..0x20007].copy_from_slice(b"Rockbox");

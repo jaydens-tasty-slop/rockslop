@@ -370,7 +370,7 @@ mod tests {
     }
 
     fn sl6806(name: &str, loader: u32, magic: &[u8; 4], table: u32, firm: u32, font: u32) -> Shape {
-        hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)])
+        hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)])
     }
 
     /// An Actions flash: `parts` is its partition table (None: none), and
@@ -535,14 +535,20 @@ mod tests {
     /// its name, its package's `boards` and where that goes.
     const FIRM: [(&str, &str, usize); 4] = [("YP3-S (", "yp3,yp3-s,yp3-a", 0xE000), ("YP3-A (", "yp3,yp3-s,yp3-a", 0xE000), ("YP4 (", "yp4", 0x10000), ("M7 (", "m7", 0xC000)];
 
-    /// A package as large as the released ones, "Rockbox" where theirs have
-    /// it first and last (rockbox-yp3-9854544914-261215).
+    /// A package laid out as the released ones (rockbox-yp3-1b111abc55's
+    /// images, and the YP4's and M7's of the same day): their size, header,
+    /// what follows it, and where "Rockbox" is first and last.
     fn sized(s: &Shape, ids: &str, lo: usize, dir: &Path) -> (PathBuf, usize) {
-        let mut fw = noise(500, 0x142000);
-        fw[..0x430].fill(0xff);
-        words(&mut fw, 0, &[0x30, 0, 0, 0, 0x804c00, 0x804c01, 0x1000, 0x1234, 0, 0, 0, 0]);
-        lay(&mut fw, 0x3ad80, b"Rockbox");
-        lay(&mut fw, 0x91e98, b"Rockbox");
+        let (len, fill, sum, first, last) = match ids {
+            "yp4" => (0x230000, 0, 0x6279, 0x3607a, 0x4ff34),
+            "m7" => (0x234000, 0, 0x2579, 0x359ea, 0x478f4),
+            _ => (0x142000, 0xff, 0x73df, 0x3820a, 0x9cb14),
+        };
+        let mut fw = noise(500, len);
+        fw[..0x430].fill(fill);
+        words(&mut fw, 0, &[0x30, 0, 0, 0, 0x804c00, 0x804c01, 0x1000, sum, 0, 0, 0, 0]);
+        lay(&mut fw, first, b"Rockbox");
+        lay(&mut fw, last, b"Rockbox");
         let target = if s.kind == Kind::Yp3 { "yp3" } else { ids };
         let pins = if s.kind == Kind::Yp3 { vec![(0, 0xD000), (0xD000, 0xD018)] } else { vec![(0, lo)] };
         let mut m = format!("format=2\ntarget={target}\nboards={ids}\nversion=bench\n");
@@ -551,7 +557,7 @@ mod tests {
         }
         let p = dir.join(format!("{}-sized.tar.xz", ids.replace(',', "-")));
         std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{lo:08x}.bin"), &fw)])).unwrap();
-        (p, fw.len() / 0x1000)
+        (p, len / 0x1000)
     }
 
     /// `from` with its first `n` sectors from `lo` as `to` has them, and the
@@ -668,6 +674,22 @@ mod tests {
                 assert_eq!(r, Ok(()));
                 assert!(p.flash[lo..] == s.flash[lo..], "{name} {i}");
             }
+        }
+    }
+
+    /// The first sector of the released images (yp3, yp4 and m7, as laid
+    /// out), and of stock.
+    #[test]
+    fn the_half_written_sign() {
+        for (kind, fill) in [(Kind::Yp3, 0xff), (Kind::Yp4, 0)] {
+            let mut first = vec![fill; 0x1000];
+            words(&mut first, 0, &[0x30, 0, 0, 0, 0x804c00, 0x804c01, 0x1000, 0x1234, 0, 0, 0, 0]);
+            assert!(backup::marks_unfinished(kind, &first));
+            words(&mut first, 4, &[0x9524_43b4]);
+            assert!(!backup::marks_unfinished(kind, &first), "a build time");
+            words(&mut first, 4, &[u32::MAX]);
+            assert!(backup::marks_unfinished(kind, &first));
+            assert!(backup::marks_unfinished(kind, &[0xff; 0x1000]));
         }
     }
 
