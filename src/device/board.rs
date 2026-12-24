@@ -417,8 +417,10 @@ mod tests {
             (0x174190, Board::Yp3S),
             (0x174270, Board::Yp3S),
             (0x1713A8, Board::Yp3S), // rockslop#6
+            (0x174158, Board::Yp3S), // rockbox issue 55
             (0x1B9550, Board::Yp3A),
             (0x1B1A00, Board::Yp3A),
+            (0x1B1D40, Board::Yp3A), // rockbox issue 56
             (0x1C7450, Board::Yp3T28m),
             (0x17B6F8, Board::Yp3V),
         ] {

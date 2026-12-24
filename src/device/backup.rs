@@ -272,6 +272,11 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // runs it), stock yp3_2.0.43 2308151638: FIRM length 0x1713a8
     // (rockslop#6, from the owner's posted table bytes and hashes)
     (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "18a014b952364fa1731a034609ff250cc03befcd30ffa0e94089d036f1c8562c")]),
+    // an S board (all four keys at the S's ladder levels, GPIO3.12 idle high,
+    // Left for download mode, no device record) that calls itself YP3_40,
+    // stock yp3_2.0.43 2306261109: FIRM length 0x174158 (rockbox issue 55's
+    // triage kit; the S's board and charge setting: F-0312)
+    (Board::Yp3S, &[SL6801_BOOT, (0xD000, 0xD01C, "610a0be8d82cbbf61059b239f121a408b8fea997602916a76936a9d8d54d47d7")]),
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "045cf3956f8f58ff92726816e47fbf25b0d474d3f8f2c5420c310dc586a2ea0d")]),
     // a YP3-A board (its key levels, Right for download mode, no device
     // record) in the black YP3-S's case, stock yp3_2.0.0 2604221652: FIRM
@@ -279,6 +284,11 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // PHONEPACE M200's rebuild of it, yp3_2.0.0 2604271504, has the same
     // header (rockbox issue 33; yp3-a's clean-room facts F-0287..F-0291)
     (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "bbcf0cf97d87ac887815dfe574896ac6f2ff5731676bd13cb7d0ee9d61a4140d")]),
+    // the Junglee JNG-5007MP: an A board (its ladder levels, GPIO3.12 low
+    // though pulled up, Right for download mode, no device record), stock
+    // yp3_2.0.0 2409131252: FIRM length 0x1b1d40 (rockbox issue 56's
+    // kit; the A's board and charge setting: F-0313)
+    (Board::Yp3A, &[SL6801_BOOT, (0xD000, 0xD01C, "07e8192f7a1ccea8557e92a0098e1f4a8328abf9df342dfd1c7825abd958990b")]),
     (Board::Yp3T28m, &[SL6801_BOOT, (0xD000, 0xD01C, "17e88783fc0261f5bff665adc5dd5d466b1fe14939247d851fcb08e8f5e1b110")]),
     // the YP3-V's boot loader is the others' but for its header word 0x1c
     // (0x500, not 0x400) and that header's CRC16 (yp3-a, clean-room facts;
@@ -369,11 +379,13 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3S, "yp3_2.0.43", "c5a3e26f050372be223dbdbf9adbfacaf7d84e457d95b4cd1914ccbd4dded338"),
     (Board::Yp3S, "yp3_2.0.43 2412061556 (black)", "45dad81483a8e69de03b7a532d19211ab51b10d6a2da5331e4696d6e53920e7c"),
     (Board::Yp3S, "yp3_2.0.43 2308151638", "64f25714b2b9d9d51b90dfcf548d3d9fddfaa82152d22c2fd3b68ec917b6b1b0"),
+    (Board::Yp3S, "yp3_2.0.43 2306261109", "4ef060a3ed71fb0179ae1622a048f487a03181dd96c0fcc885d92778ec56eeee"),
     (Board::Yp3A, "yp3_2.0.0", "bd9e351bae0d1424166807ec8e82ef19c91c81274c8d8c4fbca8376efb7668c4"),
     // rockbox#24's unit (an A board in the black YP3-S's case), from its
     // owner's stock backup
     (Board::Yp3A, "yp3_2.0.0 2604221652", "0e27abc980d4229c09c8380eb1bb19de0cd30cf8c9a23e8370051023ab9e700f"),
     (Board::Yp3A, "yp3_2.0.0 2604271504 (PHONEPACE M200)", "0badf41ef20a5007708ea275104b00515ed0faea7fe4c4ec3c564e43ca94437f"),
+    (Board::Yp3A, "yp3_2.0.0 2409131252 (Junglee JNG-5007MP)", "e5ed28facb3b2011b0850906a2743c86e378cf025ade403f062350b95097ac39"),
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "553dab0ec90f54f89a9521d6de9b6f7fdd352c40b10385d8bd758a651ac01d00"),
@@ -412,9 +424,11 @@ const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3, "yp3_2.0.43 (Genai GN-408)", "867fd0fc668296fce7c675eff36081cf3156b6897b5ef1b59731581e844141ff"),
     (Board::Yp3, "FIRM 0x178418 build", "aaaadcfbae55b8b5471d5f550471ca18edb053417f362e32c8dc8e6baf289313"),
     (Board::Yp3S, "yp3_2.0.43", "24dbe877648aba80a58014d632fa297baa01a6ed75fbb88cd5c448fa491336b3"),
+    (Board::Yp3S, "yp3_2.0.43 2306261109", "a2d49096b66f65ba16fea930a05e15cb570c9aff011ad7a3b3103fcfda074352"),
     (Board::Yp3A, "yp3_2.0.0", "c9a34ac2105e99fc6385ced571e3b5c75a1346a2e1f7e4a3a14ebf7740ccdc38"),
     (Board::Yp3A, "yp3_2.0.0 2604221652", "2e0471690219ae50622925a0db56473037d87a8eaa6495a04757eef4b46e661c"),
     (Board::Yp3A, "yp3_2.0.0 2604271504 (PHONEPACE M200)", "74fb5692179499d59dec77df907b3b8f9f16ea0cda206e3c68667039f93edb97"),
+    (Board::Yp3A, "yp3_2.0.0 2409131252 (Junglee JNG-5007MP)", "2a76042828e83896b75257367c1ca11cafff4a688522cbd0cf215d931af3cec2"),
     (Board::Yp3T28m, "yp3_2.0.43", "45aac8e06f524f0280c577caaf4a26a6d4bdb743e04c465f538cc520464a90b3"),
     (Board::Yp3V, "rockbox#22's unit", "3880a4be8b5ba9ea178a05dfcc3bc658714e054b7c865bed5520ef30f634935b"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "046e53c16cbe198aab99bead24e4cc380d7c1bd49aaf4406de7eb798aa817d56"),
