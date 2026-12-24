@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = יש Rockbox ב-{0}: זו לא קושחה מקורית
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = אין ב-{0} קושחה מקורית שלמה: התקנה או שחזור נקטעו באמצע, או שמשהו שינה אותה
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= אין ליד {0} קובץ סכום ביקורת (.sha256) קריא, ולכן rockslop לא יכול לדעת אם הוא פגום
 BEFORE THE FIRST FLASH
 = לפני הצריבה הראשונה
 POINT OF NO RETURN

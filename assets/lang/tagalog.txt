@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = may Rockbox ang {0}: hindi ito stock firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = hindi buong stock firmware ang {0}: naputol ang isang install o restore, o may nagbago rito
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= walang nababasang checksum file (.sha256) sa tabi ng {0}, kaya hindi matukoy ng rockslop kung sira ito
 BEFORE THE FIRST FLASH
 = BAGO ANG UNANG FLASH
 POINT OF NO RETURN

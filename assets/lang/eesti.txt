@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} sees on Rockbox: see pole tehase firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} pole täielik tehase firmware: paigaldus või taastamine katkes või miski muutis seda
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= faili {0} kõrval pole loetavat kontrollsumma faili (.sha256), seega ei saa rockslop teada, kas see on rikutud
 BEFORE THE FIRST FLASH
 = ENNE ESIMEST FLASHIMIST
 POINT OF NO RETURN

@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} enhavas Rockbox: ĝi ne estas fabrika programaro
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} ne estas kompleta fabrika programaro: instalo aŭ restarigo estis interrompita, aŭ io ŝanĝis ĝin
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= apud {0} ne estas legebla dosiero kun kontrolsumo (.sha256), do rockslop ne povas scii, ĉu ĝi estas difektita
 BEFORE THE FIRST FLASH
 = ANTAŬ LA UNUA FLASH-SKRIBO
 POINT OF NO RETURN

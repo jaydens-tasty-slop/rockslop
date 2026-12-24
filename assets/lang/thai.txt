@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} มี Rockbox อยู่ข้างใน: ไม่ใช่เฟิร์มแวร์ต้นฉบับ
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} ไม่ใช่เฟิร์มแวร์ต้นฉบับที่สมบูรณ์: การติดตั้งหรือการคืนค่าถูกตัดกลางคัน หรือมีบางอย่างเปลี่ยนแปลงมัน
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} ไม่มีไฟล์เช็กซัม (.sha256) ที่อ่านได้อยู่คู่กัน rockslop จึงบอกไม่ได้ว่าไฟล์นี้เสียหายหรือไม่
 BEFORE THE FIRST FLASH
 = ก่อนแฟลชครั้งแรก
 POINT OF NO RETURN

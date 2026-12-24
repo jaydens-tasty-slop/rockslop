@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} obsahuje Rockbox: není to originální firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} není úplný originální firmware: instalace nebo obnovení se přerušilo, nebo ho něco změnilo
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= vedle {0} není čitelný soubor s kontrolním součtem (.sha256), takže rockslop nepozná, jestli je poškozen
 BEFORE THE FIRST FLASH
 = PŘED PRVNÍM NAHRÁNÍM
 POINT OF NO RETURN

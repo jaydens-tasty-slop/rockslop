@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} には Rockbox が入っています：標準ファームウェアではありません
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} は完全な標準ファームウェアではありません：インストールか復元が途中で中断されたか、何かに変更されています
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} と同じ場所に読み取れるチェックサムファイル（.sha256）がないため、破損しているかどうか rockslop には判断できません
 BEFORE THE FIRST FLASH
 = 初回書き込みの前に
 POINT OF NO RETURN

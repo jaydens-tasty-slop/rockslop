@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = у {0} є Rockbox: це не штатна прошивка
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = у {0} неповна штатна прошивка: встановлення або відновлення перервалося, або щось її змінило
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= поруч із {0} немає читабельного файлу контрольної суми (.sha256), тому rockslop не може дізнатися, чи його пошкоджено
 BEFORE THE FIRST FLASH
 = ПЕРЕД ПЕРШОЮ ПРОШИВКОЮ
 POINT OF NO RETURN

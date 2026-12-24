@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} में Rockbox है: यह स्टॉक फ़र्मवेयर नहीं है
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} पूरा स्टॉक फ़र्मवेयर नहीं है: कोई इंस्टॉल या बहाली बीच में रुक गई थी, या किसी चीज़ ने इसे बदल दिया
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} के साथ पढ़ने लायक चेकसम फ़ाइल (.sha256) नहीं है, इसलिए rockslop नहीं बता सकता कि यह खराब है या नहीं
 BEFORE THE FIRST FLASH
 = पहली बार फ़्लैश करने से पहले
 POINT OF NO RETURN

@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} er með Rockbox í sér: það er ekki upprunalegt firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} er ekki heilt upprunalegt firmware: uppsetning eða endurheimt var rofin, eða eitthvað breytti því
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= engin læsileg tékksummuskrá (.sha256) er við hliðina á {0}, svo rockslop getur ekki vitað hvort skráin er skemmd
 BEFORE THE FIRST FLASH
 = FYRIR FYRSTA FLASHIÐ
 POINT OF NO RETURN

@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0}(e)k Rockbox du barruan: ez da firmware jatorrizkoa
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} ez da firmware jatorrizko osoa: instalazio edo leheneratze bat eten egin zen, edo zerbaitek aldatu du
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} fitxategiak ez du ondoan kontrol-batukariaren fitxategi irakurgarririk (.sha256), beraz rockslop-ek ezin du jakin hondatuta dagoen
 BEFORE THE FIRST FLASH
 = LEHENENGOZ FLASHATU AURRETIK
 POINT OF NO RETURN

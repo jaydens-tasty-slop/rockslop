@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} satur Rockbox: tas nav rūpnīcas firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} nav pilns rūpnīcas firmware: instalēšana vai atjaunošana tika pārtraukta, vai kaut kas to mainīja
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= blakus {0} nav nolasāma kontrolsummas faila (.sha256), tāpēc rockslop nevar zināt, vai tas ir bojāts
 BEFORE THE FIRST FLASH
 = PIRMS PIRMĀS IEFLEŠOŠANAS
 POINT OF NO RETURN

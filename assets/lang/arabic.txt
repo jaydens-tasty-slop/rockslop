@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} يحتوي على Rockbox: ليس برنامجًا أصليًا
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} ليس برنامجًا أصليًا كاملًا: انقطع تثبيت أو استعادة قبل النهاية، أو غيّره شيء ما
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= لا يوجد بجانب {0} ملف مجموع تحقق (.sha256) قابل للقراءة، لذلك لا يستطيع rockslop معرفة إن كان تالفًا
 BEFORE THE FIRST FLASH
 = قبل أول فلاش
 POINT OF NO RETURN

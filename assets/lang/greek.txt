@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = το {0} περιέχει Rockbox: δεν είναι εργοστασιακό firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = το {0} δεν είναι πλήρες εργοστασιακό firmware: μια εγκατάσταση ή μια επαναφορά διακόπηκε, ή κάτι το άλλαξε
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= δίπλα στο {0} δεν υπάρχει αναγνώσιμο αρχείο αθροίσματος ελέγχου (.sha256), γι' αυτό το rockslop δεν μπορεί να ξέρει αν είναι κατεστραμμένο
 BEFORE THE FIRST FLASH
 = ΠΡΙΝ ΤΟ ΠΡΩΤΟ FLASH
 POINT OF NO RETURN

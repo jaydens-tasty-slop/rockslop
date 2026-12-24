@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} a Rockbox dvins: ç' n' est nén do firmware d' oridjine
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} n' est nén èn firmware d' oridjine conplet: ene astalaedje ou on rienondaedje a stî côpé, ou ene sacwè l' a candjî
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} n' a nou fitchî d' checksum (.sha256) lijhåve ådlé lu, dabôrd rockslop n' pout nén saveur s' il est abimé
 BEFORE THE FIRST FLASH
 = DIVANT L' PRUMÎ FLASH
 POINT OF NO RETURN

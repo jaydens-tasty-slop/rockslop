@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} садржи Rockbox: није фабрички фирмвер
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} није потпун фабрички фирмвер: инсталација или враћање је прекинуто, или га је нешто променило
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= поред {0} нема читљиве датотеке са контролном сумом (.sha256), па rockslop не може да зна да ли је оштећен
 BEFORE THE FIRST FLASH
 = ПРЕ ПРВОГ ФЛЕШОВАЊА
 POINT OF NO RETURN

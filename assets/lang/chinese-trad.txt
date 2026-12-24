@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} 中含有 Rockbox：不是原廠韌體
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} 不是完整的原廠韌體：安裝或還原中途中斷，或者內容被更改過
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= {0} 旁邊沒有可讀取的檢查碼檔案（.sha256），因此 rockslop 無法判斷它是否已損毀
 BEFORE THE FIRST FLASH
 = 首次刷寫之前
 POINT OF NO RETURN

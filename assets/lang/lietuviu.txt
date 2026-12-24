@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} viduje yra Rockbox: tai ne gamyklinis firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} yra nepilnas gamyklinis firmware: diegimas ar atstatymas nutrūko, arba kažkas jį pakeitė
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= šalia {0} nėra nuskaitomo kontrolinės sumos failo (.sha256), todėl rockslop negali žinoti, ar jis sugadintas
 BEFORE THE FIRST FLASH
 = PRIEŠ PIRMĄ ĮRAŠYMĄ
 POINT OF NO RETURN

@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} vsebuje Rockbox: ni tovarniški firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} ni celoten tovarniški firmware: namestitev ali obnovitev je bila prekinjena ali pa ga je nekaj spremenilo
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= ob {0} ni berljive datoteke s kontrolno vsoto (.sha256), zato rockslop ne more vedeti, ali je poškodovan
 BEFORE THE FIRST FLASH
 = PRED PRVIM FLASHANJEM
 POINT OF NO RETURN

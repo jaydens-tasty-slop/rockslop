@@ -1252,6 +1252,8 @@ rockslop does not recognise this firmware
 = {0} có Rockbox bên trong: không phải firmware gốc
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
 = {0} không phải firmware gốc đầy đủ: một lần cài hoặc khôi phục bị ngắt giữa chừng, hoặc có gì đó đã thay đổi nó
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
+= bên cạnh {0} không có tệp checksum (.sha256) đọc được, nên rockslop không thể biết nó có bị hỏng hay không
 BEFORE THE FIRST FLASH
 = TRƯỚC LẦN FLASH ĐẦU TIÊN
 POINT OF NO RETURN
