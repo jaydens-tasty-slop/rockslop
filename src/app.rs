@@ -914,6 +914,12 @@ impl App {
         kind_of(self.sel)
     }
 
+    /// --auto clicks through the demo, never a real player's flow (DEMO
+    /// can be switched off meanwhile).
+    fn auto(&self) -> bool {
+        self.opts.demo && self.opts.auto
+    }
+
     fn go(&mut self, s: Screen) {
         if s == self.screen {
             return;
@@ -1527,7 +1533,7 @@ impl App {
         }
         if let Some((t0, offer)) = &self.reader {
             // the demo's auto pilot takes the card it's offered
-            let auto = self.opts.demo && self.opts.auto && offer.as_ref().is_some_and(|(_, t)| self.time - t > 2.4);
+            let auto = self.auto() && offer.as_ref().is_some_and(|(_, t)| self.time - t > 2.4);
             if is_key_pressed(KeyCode::Escape) {
                 self.reader_answer(None);
             } else if auto && self.time - t0 > 0.0 {
@@ -1564,7 +1570,7 @@ impl App {
             Screen::Select => {
                 if self.opts.quiz.is_some() && self.screen_t > 1.6 {
                     self.open_quiz();
-                } else if self.opts.auto && self.screen_t > 1.6 {
+                } else if self.auto() && self.screen_t > 1.6 {
                     // --kind and --board: that family, that model
                     self.install(self.link_board);
                     return;
@@ -1685,7 +1691,7 @@ impl App {
                     self.go(Screen::Select);
                     return;
                 }
-                if self.opts.auto && !self.to_stock {
+                if self.auto() && !self.to_stock {
                     if self.pkg.is_none() && self.screen_t > 1.2 {
                         let p = self.opts.package.clone().unwrap_or_else(|| self.demo_package());
                         self.picked(p);
@@ -1719,7 +1725,7 @@ impl App {
                 }
                 // the demo's --auto answers the question about the model:
                 // its keys tested, the guess taken
-                if let (true, None, Some(t0)) = (self.opts.demo && self.opts.auto, self.job.keys, self.job.model_t) {
+                if let (true, None, Some(t0)) = (self.auto(), self.job.keys, self.job.model_t) {
                     let answer = match self.job.model {
                         Some(ModelStep::Ask { failed: false, .. }) if self.time - t0 > 4.0 => Some(ModelInput::Test),
                         Some(ModelStep::Ask { failed: true, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Leave),
@@ -2655,7 +2661,7 @@ impl App {
     fn flash_agreed(&mut self, any_board: bool, sure: Sure) {
         if self.opts.demo || !(self.waived || consent::signed()) {
             // --auto signs it only for the simulated player: never for real
-            self.waiver = Some(Waiver::open(self.time, self.player_name(), self.opts.demo, self.opts.auto && self.opts.demo));
+            self.waiver = Some(Waiver::open(self.time, self.player_name(), self.opts.demo, self.auto()));
             self.kick = self.kick.max(0.6);
             self.flash = 0.35;
             self.flash_col = pal::RED;
