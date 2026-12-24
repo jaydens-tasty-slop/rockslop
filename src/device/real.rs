@@ -845,10 +845,10 @@ impl Real {
                 }
             }
             Dev::Yp4(r) => {
-                ev.info("CRC-16 of every sector in the window, computed by the player's ROM");
+                ev.info("reading the writable window back");
                 for i in lo..hi {
                     let a = i * g.sector;
-                    if r.crc(a, g.sector)? != sl6806::crc16(&want[a as usize..a as usize + ss]) {
+                    if r.read(a, g.sector)? != want[a as usize..a as usize + ss] {
                         ev.sector(i, Sect::Bad);
                         return Err(mismatch(a));
                     }
