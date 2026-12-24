@@ -2889,9 +2889,7 @@ impl App {
                     let o = pts_xf(vec3(v.normal.x, v.normal.y, v.normal.z));
                     v.normal = vec4(o.x, o.y, o.z, v.normal.w);
                 }
-                let off = b.verts.len() as u16;
-                b.verts.extend(tmp.verts);
-                b.idx.extend(tmp.idx.iter().map(|x| x + off));
+                b.append(&tmp);
                 // plug-in spark
                 if self.usb_hot > 0.02 {
                     for r in 0..3 {

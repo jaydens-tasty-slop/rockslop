@@ -93,6 +93,15 @@ impl LineBatch {
         }
     }
 
+    /// The segments of `o` too.
+    pub fn append(&mut self, o: &LineBatch) {
+        for seg in o.verts.chunks_exact(4) {
+            let i = self.base();
+            self.verts.extend_from_slice(seg);
+            self.idx.extend_from_slice(&[i, i + 1, i + 2, i, i + 2, i + 3]);
+        }
+    }
+
     /// Draw with whatever line material is active.
     pub fn draw(&self) {
         for (k, &(v0, i0)) in self.chunks.iter().enumerate() {
@@ -123,5 +132,32 @@ impl TriBatch {
     }
     pub fn mesh(&self) -> Mesh {
         Mesh { vertices: self.verts.clone(), indices: self.idx.clone(), texture: None }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The cable's lines go into the player's, which has none yet when it
+    /// has just come on the screen; and past the end of a mesh's 16 bits.
+    #[test]
+    fn lines_added_to_lines() {
+        let some = |n: usize| {
+            let mut b = LineBatch::new();
+            (0..n).for_each(|k| b.point(vec3(k as f32, 0.0, 0.0), WHITE, 1.0));
+            b
+        };
+        for (first, more) in [(0, 5), (3, 5), (MAX_SEGS - 2, 5), (MAX_SEGS, MAX_SEGS + 1)] {
+            let mut b = some(first);
+            b.append(&some(more));
+            b.point(Vec3::ZERO, WHITE, 1.0);
+            assert_eq!((b.verts.len(), b.idx.len()), ((first + more + 1) * 4, (first + more + 1) * 6));
+            assert_eq!((b.chunks.first(), b.chunks.len()), (Some(&(0, 0)), (first + more + 1).div_ceil(MAX_SEGS)));
+            for (k, idx) in b.idx.chunks(6).enumerate() {
+                let i = (k % MAX_SEGS * 4) as u16;
+                assert_eq!(idx, [i, i + 1, i + 2, i, i + 2, i + 3]);
+            }
+        }
     }
 }
