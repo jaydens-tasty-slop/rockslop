@@ -3,7 +3,8 @@
 //! - ROCKSLOP_BENCH_STAY=1: a restore, once read back and checked, leaves
 //!   the player in download mode.
 //! - ROCKSLOP_BENCH_STOP=N: a write stops after N whole sectors, between
-//!   two commands, and fails as any write that fails does.
+//!   two commands, and fails as any write that fails does. With fewer
+//!   sectors to write nothing is written.
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Switches {
@@ -31,6 +32,15 @@ impl Switches {
         let stay = self.stay.then(|| "test switch ROCKSLOP_BENCH_STAY: after a restore the player stays in download mode".to_string());
         let stop = self.stop.map(|n| format!("test switch ROCKSLOP_BENCH_STOP: a write stops after {n} sectors"));
         stay.into_iter().chain(stop).collect()
+    }
+
+    /// Before the first sector of a write of `n`: a stop that would never
+    /// come lets the player restart, so it is refused.
+    pub fn stops_in(&self, n: usize) -> Result<(), String> {
+        match self.stop {
+            Some(s) if s > n => Err(format!("ROCKSLOP_BENCH_STOP={s}: only {n} sectors differ. Nothing was written")),
+            _ => Ok(()),
+        }
     }
 
     /// Before the next sector of a write, `done` of them written.

@@ -825,6 +825,8 @@ impl Real {
         if let Dev::Ts17(t) = d {
             t.nor_setup(true)?;
         }
+        #[cfg(feature = "bench")]
+        self.bench.stops_in(todo.len())?;
         for (k, &i) in todo.iter().enumerate() {
             #[cfg(feature = "bench")]
             self.bench.stop_at(k)?;

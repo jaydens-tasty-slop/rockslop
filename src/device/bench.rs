@@ -844,6 +844,9 @@ mod tests {
                 assert!(r.as_ref().is_err_and(|e| e.starts_with("ROCKSLOP_BENCH_STOP")), "{name} {i}: {r:?}");
                 assert!(p.flash == mix(&s.flash, &whole.flash, lo, i, false) && p.mode == Mode::Rom, "{name} {i}");
             }
+            // one past the end would let it restart: refused, nothing written
+            let (r, p, _) = go(&s.flash, put(), stop(n + 1));
+            assert!(r.is_err() && p.flash == s.flash && p.mode == Mode::Rom, "{name}: {r:?}");
             let image = named_stock(&data).remove(0);
             let back = Cmd::Restore { kind: s.kind, image, force: false };
             let (r, p, _) = go(&whole.flash, back.clone(), stop(3));
