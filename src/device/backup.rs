@@ -96,8 +96,15 @@ pub fn list(kind: Kind) -> Vec<Backup> {
 pub fn stocks(kind: Kind) -> Vec<(Backup, Vec<u8>)> {
     let named = list(kind).into_iter().filter(|b| b.stock);
     let all: Vec<_> = named.filter_map(|b| load(&b.path, kind.geometry().size as usize).ok().filter(|i| is_stock(kind, i)).map(|i| (b, i))).collect();
-    let bad: Vec<bool> = all.iter().map(|(b, i)| altered(kind, i, b.fingerprint, &b.stamp, &all)).collect();
+    let bad: Vec<bool> = all.iter().map(|(b, i)| altered(kind, i, b.fingerprint, &all)).collect();
     all.into_iter().zip(bad).filter(|(_, bad)| !bad).map(|(x, _)| x).collect()
+}
+
+/// The backups named stock that aren't among `stocks`: half written,
+/// altered since, or not readable.
+pub fn left_out(kind: Kind) -> Vec<Backup> {
+    let good: Vec<PathBuf> = stocks(kind).into_iter().map(|(b, _)| b.path).collect();
+    list(kind).into_iter().filter(|b| b.stock && !good.contains(&b.path)).collect()
 }
 
 /// A stock backup on this computer for one of `boards` (by its known stock
@@ -226,7 +233,8 @@ pub fn fits(kind: Kind, img: &[u8], cur: &[u8], boards: &[Board]) -> Result<(), 
     if is_stock(kind, img) || fingerprint(kind, img) == fingerprint(kind, cur) {
         return Ok(());
     }
-    Err("it has Rockbox in it, and it is another unit's".into())
+    let what = if rockbox_in(kind, img) { "it has Rockbox in it" } else { "it is not whole stock firmware" };
+    Err(format!("{what}, and it is another unit's"))
 }
 
 fn label(boards: &[Board]) -> String {
@@ -256,7 +264,7 @@ pub fn what(kind: Kind, b: &Backup) -> String {
         Some((board, v)) => format!("{} stock {v}", board.name()),
         None => {
             let model = super::board::of_image(kind, &img).map_or("model unknown", Board::name);
-            format!("{model}, {}", if is_stock(kind, &img) { "stock" } else if rockbox_in(kind, &img) { "Rockbox in it" } else { "not whole stock firmware" })
+            format!("{model}, {}", if is_stock_now(kind, &img, b.fingerprint) { "stock" } else if rockbox_in(kind, &img) { "Rockbox in it" } else { "not whole stock firmware" })
         }
     }
 }
@@ -299,7 +307,8 @@ pub fn fingerprint(kind: Kind, img: &[u8]) -> u32 {
 /// - The TS17 family: the same of the rescue stub.
 ///
 /// A restore of a version before 2026-12-24 left no such sign on a YP3:
-/// `altered` finds those by the unit's own backup.
+/// `altered` finds those by the unit's own backup, if that is a build
+/// rockslop knows; else the user picks (`own`).
 pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
     if known(kind, img).is_some() {
         return true;
@@ -353,20 +362,20 @@ fn firmware(kind: Kind, img: &[u8]) -> String {
 /// Whether `img`, a flash of unit `fp`, isn't the stock its unit came with,
 /// going by a stock backup in `here`: the same unit's, with the same
 /// partition table (the FIRM checksum too, which only a stock update
-/// writes), and other firmware in it. It was altered since, or half
-/// written. A build rockslop knows is whole whatever is here; else the
-/// older of the two is the one from before.
-fn altered(kind: Kind, img: &[u8], fp: u32, stamp: &str, here: &[(Backup, Vec<u8>)]) -> bool {
+/// writes), and a build rockslop knows, which `img` is not. It was altered
+/// since, or half written. Two that rockslop doesn't know prove nothing of
+/// each other, and their dates don't either (the computer's clock may have
+/// been wrong): the user picks.
+fn altered(kind: Kind, img: &[u8], fp: u32, here: &[(Backup, Vec<u8>)]) -> bool {
     let table = |i: &[u8]| table_line(kind, i).map(|t| (t, i.get(0xD01C..0xD020).filter(|_| kind == Kind::Yp3).map(<[u8]>::to_vec)));
     let Some(mine) = table(img).filter(|_| known(kind, img).is_none()) else { return false };
-    let this = firmware(kind, img);
-    here.iter().any(|(b, i)| b.fingerprint == fp && (known(kind, i).is_some() || b.stamp.as_str() < stamp) && table(i).as_ref() == Some(&mine) && firmware(kind, i) != this)
+    here.iter().any(|(b, i)| b.fingerprint == fp && known(kind, i).is_some() && table(i).as_ref() == Some(&mine))
 }
 
 /// Whether a flash of unit `fp`, read or picked now, is whole stock: by
 /// itself, and by the unit's own backups here.
 pub fn is_stock_now(kind: Kind, img: &[u8], fp: u32) -> bool {
-    is_stock(kind, img) && !altered(kind, img, fp, "~", &stocks(kind))
+    known(kind, img).is_some() || is_stock(kind, img) && !altered(kind, img, fp, &stocks(kind))
 }
 
 /// Rockbox's name anywhere in it: raw, or (TS17) in the firmware window as
@@ -642,6 +651,8 @@ pub struct Checked {
     /// the known stock firmware it holds: its board and version
     pub known: Option<(Board, &'static str)>,
     pub stock: bool,
+    /// it has Rockbox's name in it
+    pub rockbox: bool,
 }
 
 /// The checks an image from outside the backups folder (the player's card,
@@ -659,7 +670,7 @@ pub fn check_image(kind: Kind, path: &Path) -> Result<Checked, String> {
     if w.iter().all(|&b| b == 0xff) || w.iter().all(|&b| b == 0) {
         return Err(err!(E425, "{name} has no firmware in it (that part is blank)"));
     }
-    Ok(Checked { known: known(kind, &img), stock: is_stock_now(kind, &img, fingerprint(kind, &img)), data: img })
+    Ok(Checked { rockbox: rockbox_in(kind, &img), known: known(kind, &img), stock: is_stock_now(kind, &img, fingerprint(kind, &img)), data: img })
 }
 
 /// Take a stock image into the backups folder, or find the backup that
@@ -668,7 +679,11 @@ pub fn import(kind: Kind, path: &Path) -> Result<Backup, String> {
     let c = check_image(kind, path)?;
     if !c.stock {
         let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        return Err(err!(E426, "{name} has Rockbox in it: it is not stock firmware"));
+        return Err(err!(
+            E426,
+            "{name} {}",
+            if c.rockbox { "has Rockbox in it: it is not stock firmware" } else { "is not whole stock firmware: an install or a restore was cut short, or something changed it" }
+        ));
     }
     let fp = fingerprint(kind, &c.data);
     match find_same(kind, fp, &c.data) {

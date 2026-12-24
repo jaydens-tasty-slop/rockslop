@@ -407,6 +407,10 @@ pub enum Event {
     /// which board the player is, as far as its flash tells (at probe, from
     /// the settings sector; again after the backup, from the whole flash)
     Board(board::Ident),
+    /// the stock backups here that fit the player, from its whole flash:
+    /// the user picks (the end of `Cmd::FindStock`, or before the E432 of a
+    /// restore whose image isn't the player's)
+    Stocks(Vec<backup::Backup>),
     /// what else a probe read that a backup of the player has too (before
     /// its `Board`)
     Unit(backup::Unit),
@@ -507,6 +511,9 @@ pub enum Cmd {
         /// unit or boot-region checks, only the player's own window
         force: bool,
     },
+    /// Which of the stock backups here fit the player, from its whole flash
+    /// (`Event::Stocks`); writes nothing
+    FindStock(Kind),
     /// Only the card: the player runs Rockbox, its flash already holding
     /// this package's firmware (a flash whose card step failed)
     Sync {

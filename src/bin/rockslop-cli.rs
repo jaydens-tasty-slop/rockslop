@@ -233,7 +233,18 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let mut o = Opts { yes: false, wait: Duration::from_secs(300), demo: false, no_backsies: false, any_board: false, send_it: false, flavour: None, as_is: false, new: false, player_lang: None };
+    let mut o = Opts {
+        yes: false,
+        wait: Duration::from_secs(300),
+        demo: false,
+        no_backsies: false,
+        any_board: false,
+        send_it: false,
+        flavour: None,
+        as_is: false,
+        new: false,
+        player_lang: None,
+    };
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -1298,34 +1309,38 @@ fn is_image(arg: &str) -> bool {
     Path::new(arg).is_file() && !arg.ends_with(".tar.xz")
 }
 
-/// The stock backup on this computer for the player: the only one it can
-/// be, or, where they differ, the one the user picks from the list.
-fn here(o: &Opts, kind: Kind, model: Option<Board>) -> Result<Option<backup::Backup>, String> {
-    let all = match backup::own(kind, model.as_slice(), None) {
-        backup::Own::None => return Ok(backup::unread(kind)),
-        backup::Own::One(b) => return Ok(Some(b)),
-        backup::Own::Several(v) => v,
-    };
-    if o.yes || !std::io::stdin().is_terminal() {
-        return Err(rockslop::device::real::several(&all));
+/// The stock backup for the player, of those that fit it (`fit`): the only
+/// one, or the one the user picks. `why`: the image given doesn't fit, so
+/// even one alone is asked about.
+fn pick(o: &Opts, kind: Kind, fit: &[backup::Backup], why: Option<String>) -> Result<PathBuf, String> {
+    if let ([one], None) = (fit, &why) {
+        println!("image    {}", one.path.display());
+        confirm(o, &format!("Restore {} from this image", kind.name()))?;
+        return Ok(one.path.clone());
     }
-    println!("stock backups that could be this player's (they differ):");
-    for (k, b) in all.iter().enumerate() {
+    let one_given = why.is_some();
+    let e = why.unwrap_or_else(|| rockslop::device::real::which(None, fit));
+    if o.yes || !std::io::stdin().is_terminal() {
+        return Err(format!("{e}\nto restore one of them, give its file:\n  rockslop-cli restore {} FILE", kind.id()));
+    }
+    println!("{}", if one_given { "that image is not this player's, and nothing was written. These stock backups fit it:" } else { "these stock backups fit this player, and they differ:" });
+    for (k, b) in fit.iter().enumerate() {
         let size = std::fs::metadata(&b.path).map_or(0, |m| m.len());
         println!("  {}. {} UTC, {} KiB, {} ({})", k + 1, b.stamp, size >> 10, b.path.display(), backup::what(kind, b));
     }
-    let n = ask(&format!("Which one is this player's own? Type its number, 1 to {}. Just Enter stops: ", all.len()))?;
-    match n.trim().parse::<usize>().ok().and_then(|n| all.get(n.wrapping_sub(1))) {
-        Some(b) => Ok(Some(b.clone())),
+    let n = ask(&format!("Which one is this player's own? Type its number, 1 to {}. Just Enter stops: ", fit.len()))?;
+    match n.trim().parse::<usize>().ok().and_then(|n| fit.get(n.wrapping_sub(1))) {
+        Some(b) => Ok(b.path.clone()),
         None => Err(cancelled()),
     }
 }
 
 fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
-    let image = match image {
+    // (none: several here could be the player's; which, it tells once read)
+    let mut image = match image {
         Some(p) if o.send_it => {
             say(&format!("--effing-send-it: {} goes on as it is. No checks on what it is: model, unit, stock or not, boot loader. The player's flash is backed up first, and only its firmware window is written (never the boot loader, table or settings). If it doesn't start, the way back is its backup, from download mode.", p.display()));
-            p
+            Some(p)
         }
         Some(p) => {
             // any image will do (an older Rockbox, say), once it passes the checks
@@ -1333,13 +1348,20 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
             match (c.known, c.stock) {
                 (Some((b, v)), true) => println!("firmware {v} (known {} stock)", b.name()),
                 (_, true) => println!("firmware not a stock version rockslop knows"),
-                (_, false) => println!("firmware is not whole stock: Rockbox, or half written"),
+                (_, false) if c.rockbox => println!("firmware has Rockbox in it: not stock"),
+                (_, false) => println!("firmware is not whole stock: half written, or changed since"),
             }
-            p
+            Some(p)
         }
-        None => match here(o, kind, model)? {
-            Some(b) => b.path,
-            None => {
+        None => match backup::own(kind, model.as_slice(), None) {
+            backup::Own::One(b) => Some(b.path),
+            backup::Own::Several(_) => None,
+            backup::Own::None => {
+                // why each one here isn't taken: another model's, half
+                // written, damaged
+                for b in backup::list(kind).iter().filter(|b| b.stock) {
+                    println!("not used {} ({})", b.path.display(), backup::what(kind, b));
+                }
                 // a flash leaves a copy on the player's card
                 if !o.demo && !matches!(sdcard::look(Some(kind)), Look::Absent) {
                     println!("no stock backup in {}: looking on Rockbox's card", backup::dir().display());
@@ -1347,7 +1369,7 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
                 match if o.demo { None } else { backup::from_card(kind)? } {
                     Some(b) => {
                         println!("found    {} (taken from the card)", b.path.display());
-                        b.path
+                        Some(b.path)
                     }
                     None => {
                         return Err(err!(
@@ -1362,17 +1384,45 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
             }
         },
     };
-    println!("image    {}", image.display());
+    let what = |name: &str| match &image {
+        Some(p) => {
+            println!("image    {}", p.display());
+            format!("Restore the {name} from this image")
+        }
+        None => {
+            println!("several stock backups here could be this player's: rockslop reads the player first, to see which fit it");
+            format!("Return the {name} to stock")
+        }
+    };
+    let what = what(if kind == Kind::Yp4 { model.map_or(kind.name(), Board::name) } else { kind.name() });
     let mut h = hub(o);
     if kind == Kind::Yp4 {
-        let name = model.map_or(kind.name(), Board::name);
-        arm_yp4(o, &mut h, model, &format!("Restore the {name} from this image"))?;
+        arm_yp4(o, &mut h, model, &what)?;
     } else {
         wait_rom(o, &mut h, kind, model)?;
-        confirm(o, &format!("Restore {} from this image", kind.name()))?;
+        // (which image is asked about once the player is read)
+        if image.is_some() {
+            confirm(o, &what)?;
+        }
     }
-    h.send(Cmd::Restore { kind, image, force: o.send_it });
-    run(&mut h, true, None)
+    loop {
+        let mut fit = Vec::new();
+        image = Some(match &image {
+            None => {
+                h.send(Cmd::FindStock(kind));
+                run_for(&mut h, false, None, &mut fit)?;
+                pick(o, kind, &fit, None)?
+            }
+            Some(p) => {
+                h.send(Cmd::Restore { kind, image: p.clone(), force: o.send_it });
+                match run_for(&mut h, true, None, &mut fit) {
+                    // the image isn't the player's, and others here are
+                    Err(e) if !fit.is_empty() => pick(o, kind, &fit, Some(e))?,
+                    r => return r,
+                }
+            }
+        });
+    }
 }
 
 fn backups(kind: Option<Kind>) {
@@ -1518,6 +1568,12 @@ fn key_place(i: usize) -> &'static str {
 /// Print a job's events until it finishes. A job that fails at the card
 /// says how to finish just the card, with `package`.
 fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
+    run_for(h, job, package, &mut Vec::new())
+}
+
+/// `run`, and the stock backups that fit the player into `fit`, if the job
+/// says which do (`Event::Stocks`).
+fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup::Backup>) -> Result<(), String> {
     let mut bar = Bar::new();
     // triage's key capture: the user's answers, a line at a time (read
     // from the terminal once it starts), and the step they answer
@@ -1568,6 +1624,7 @@ fn run(h: &mut Hub, job: bool, package: Option<&Path>) -> Result<(), String> {
                     said = true;
                     your_turn("Rockbox shows no USB disk. It may be set to charge only. Unplug the player, hold any key, and plug it back in. To change it for good, on the player: Settings, General Settings, System, USB, USB Mode, Mass Storage.");
                 }
+                Event::Stocks(v) => *fit = v,
                 Event::Ready if !job => return Ok(()),
                 // the install's question about the model: the user's part
                 Event::Model(m) => {

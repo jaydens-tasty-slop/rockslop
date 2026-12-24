@@ -110,6 +110,42 @@ fn mistakes_are_short() {
     std::fs::remove_dir_all(&d).unwrap();
 }
 
+/// A YP3's whole flash with stock firmware rockslop doesn't know, kept as
+/// a backup.
+fn yp3_backup(dir: &Path, name: &str, byte: u8) -> PathBuf {
+    let mut img = vec![byte; 2 << 20];
+    img[0xD010..0xD014].copy_from_slice(b"FIRM");
+    img[0xD014..0xD018].copy_from_slice(&0xE000u32.to_le_bytes());
+    img[0xD018..0xD01C].copy_from_slice(&0x17_0000u32.to_le_bytes());
+    let d = dir.join("rockslop/backups");
+    std::fs::create_dir_all(&d).unwrap();
+    let p = d.join(name);
+    std::fs::write(&p, img).unwrap();
+    p
+}
+
+/// `restore` with no image: of several backups the player is read first,
+/// then it asks, or stops with the list; one alone is taken; and one that
+/// is damaged is said, and no reason to give up looking.
+#[cfg(target_os = "linux")]
+#[test]
+fn restore_says_which() {
+    let d = scratch("restore");
+    let a = yp3_backup(&d, "yp3-11111111-20261201-000000-stock.bin", 1);
+    let (ok, out) = demo(&d, &["--yes", "restore", "yp3"]);
+    assert!(ok && out.contains(a.to_str().unwrap()) && out.contains("done: stock firmware restored"), "{out}");
+    let b = yp3_backup(&d, "yp3-22222222-20261202-000000-stock.bin", 2);
+    let (ok, out) = demo(&d, &["--yes", "restore", "yp3"]);
+    let (read, list) = (out.find("found in download mode").expect("the player is read first"), out.find("E432: ").expect("then the list"));
+    assert!(!ok && read < list && out.contains("rockslop-cli restore yp3 FILE"), "{out}");
+    assert!([&a, &b].iter().all(|p| out.contains(p.to_str().unwrap())), "{out}");
+    std::fs::remove_file(&a).unwrap();
+    std::fs::write(&b, b"cut short").unwrap();
+    let (ok, out) = demo(&d, &["--yes", "restore", "yp3"]);
+    assert!(!ok && out.contains("not used ") && out.contains("unreadable: E422") && out.contains("E420: "), "{out}");
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
 /// A bench's port that is no port stops the run before it looks at USB.
 #[test]
 fn a_port_that_is_none() {

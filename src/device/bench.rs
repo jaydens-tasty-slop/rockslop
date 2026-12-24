@@ -513,14 +513,26 @@ mod tests {
 
     /// `run`, and how the job said it ended.
     fn run_told(p: Player, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Option<Outcome>) {
+        let (r, p, events) = run_by(Real::new(), p, cmd, brakes_off, data, stands);
+        (r, p, events.into_iter().filter_map(|e| if let Event::Done(o) = e { Some(o) } else { None }).last())
+    }
+
+    /// `run`, and the stock backups the job said fit the player.
+    fn run_fit(s: &Shape, cmd: Cmd, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<PathBuf>) {
+        let (r, p, events) = run_by(Real::new(), Player::new(s.kind, "5-1", s.flash.clone()), cmd, false, data, stands);
+        let fit = events.into_iter().filter_map(|e| if let Event::Stocks(v) = e { Some(v) } else { None }).flatten().map(|b| b.path).collect();
+        (r, p, fit)
+    }
+
+    /// One job by `real`, and all it said.
+    fn run_by(mut real: Real, p: Player, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<Event>) {
         let p = Rc::new(RefCell::new(p));
         let bench = Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() };
         BENCH.with(|b| *b.borrow_mut() = Some(bench));
         let (tx, rx) = std::sync::mpsc::channel();
-        let r = Real::new().run(cmd, &Sink(tx));
+        let r = real.run(cmd, &Sink(tx));
         BENCH.with(|b| *b.borrow_mut() = None);
-        let done = rx.try_iter().filter_map(|e| if let Event::Done(o) = e { Some(o) } else { None }).last();
-        (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner(), done)
+        (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner(), rx.try_iter().collect())
     }
 
     /// `f` with the data folder and the made-up tables of a bench.
@@ -560,6 +572,14 @@ mod tests {
         (p, len / 0x1000)
     }
 
+    /// The tables without `s`'s stock build: rockslop knows its boot region,
+    /// not its firmware.
+    fn unlisted(s: &Shape, stands: &HashMap<String, String>) -> Rc<HashMap<String, String>> {
+        let mut t = stands.clone();
+        assert!(t.remove(&window_hash(s)).is_some());
+        Rc::new(t)
+    }
+
     /// `from` with its first `n` sectors from `lo` as `to` has them, and the
     /// next one erased or not: a write in that order, cut short.
     fn mix(from: &[u8], to: &[u8], lo: usize, n: usize, erased: bool) -> Vec<u8> {
@@ -578,101 +598,206 @@ mod tests {
         v
     }
 
-    /// An install cut short at `cuts`, on each of `FIRM`: RETURN TO STOCK at
-    /// once, after an install that went through, and with the half-written
-    /// flash here as an older version kept it, `-stock` and newer.
-    #[test]
-    fn a_cut_install_goes_back_to_stock() {
+    /// An install cut short, on each of `FIRM`, with stock rockslop knows and
+    /// stock it doesn't: RETURN TO STOCK at once, after an install that went
+    /// through, and with the half-written flash here as an older version
+    /// kept it, `-stock` and newer.
+    fn cut_installs((name, ids, lo): (&str, &str, usize), listed: bool) {
         let (all, stands) = shapes();
-        let (stands, dir) = (Rc::new(stands), scratch("cut-install"));
-        for (name, ids, lo) in FIRM {
+        let dir = scratch(&format!("cut-install-{}-{listed}", name.replace(" (", "")));
+        let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+        let stands = if listed { Rc::new(stands) } else { unlisted(s, &stands) };
+        let (package, n) = sized(s, ids, lo, &dir);
+        let hi = if s.kind == Kind::Yp3 { 0x1FC000 } else { 0x3fc000 };
+        let on = |f: &[u8]| Shape { flash: f.to_vec(), ..s.clone() };
+        // the first "Rockbox" is in the 54th to 57th sector
+        for (i, erased) in [(0, false), (0, true), (1, false), (53, false), (n / 2, false), (n / 2, true), (n - 1, true), (n - 1, false)] {
+            let at = format!("{name}..), listed {listed}, cut at sector {i} of {n}, erased {erased}");
+            let data = dir.join(format!("{i}-{erased}"));
+            std::fs::create_dir_all(&data).unwrap();
+            // (a stock build rockslop doesn't know needs FLASH ANYWAY)
+            let (r, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
+            assert_eq!(r, Ok(()), "{at}");
+            let half = mix(&s.flash, &whole.flash, lo, i, erased);
+            let k = named_stock(&data).remove(0);
+            let board = [Board::ALL.into_iter().find(|b| name.trim_end_matches(" (") == b.name()).unwrap()];
+            let back = |f: &[u8], image: &Path, what: &str| {
+                let p = Player::new(s.kind, "5-1", f.to_vec());
+                let (r, p, o) = run_told(p, Cmd::Restore { kind: s.kind, image: image.into(), force: false }, false, &data, &stands);
+                assert_eq!(r, Ok(()), "{at}: {what}");
+                assert!(p.flash[lo..hi] == s.flash[lo..hi], "{at}: {what}: its original firmware");
+                assert!(o.is_some_and(|o| o.restored && o.stock), "{at}: {what}: said so");
+            };
+            // RETURN TO STOCK takes K whatever is known of the player
+            let chosen = |what: &str| {
+                for boards in [&[][..], &board] {
+                    let own = there(&data, &stands, || backup::own(s.kind, boards, None));
+                    assert!(matches!(&own, backup::Own::One(b) if b.path == k), "{at}: {what}: {own:?}");
+                }
+            };
+            back(&half, &k, "at once");
+            let (r, p) = job(&on(&half), flash(s.kind, package.clone(), true), false, &data, &stands);
+            assert_eq!(r, Ok(()), "{at}: FLASH ANYWAY");
+            assert!(p.flash[lo..lo + n * 0x1000] == whole.flash[lo..lo + n * 0x1000], "{at}: Rockbox is whole");
+            assert_eq!(named_stock(&data), [k.clone()], "{at}: the half-written flash isn't kept as stock");
+            chosen("after another install");
+            back(&p.flash, &k, "after another install");
+            // another model's image, picked: nothing is written, and K offered
+            let other = all.iter().find(|x| x.kind == s.kind && x.name.contains("(table row") && !x.name.starts_with(name)).unwrap();
+            let foreign = data.join("foreign.img");
+            std::fs::write(&foreign, &other.flash).unwrap();
+            let (r, p, fit) = run_fit(&on(&half), Cmd::Restore { kind: s.kind, image: foreign, force: false }, &data, &stands);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E432: this image is not")) && p.writes.is_empty(), "{at}: another model's: {r:?}");
+            assert_eq!(fit, [k.clone()], "{at}");
+            let (r, p, fit) = run_fit(&on(&half), Cmd::FindStock(s.kind), &data, &stands);
+            assert_eq!((r, p.writes.is_empty(), fit), (Ok(()), true, vec![k.clone()]), "{at}");
+            if (i, erased) == (0, false) {
+                assert!(half == s.flash, "nothing was written");
+                continue;
+            }
+            // as an older version left it
+            let old = k.with_file_name(k.file_name().unwrap().to_string_lossy().replace("-20", "-21"));
+            std::fs::write(&old, &half).unwrap();
+            std::fs::write(backup::sidecar(&old), format!("{}  x\n", hex(&sha256(&half)))).unwrap();
+            chosen("an older version's file");
+            back(&half, &k, "K, with an older version's file here");
+            back(&whole.flash, &k, "K onto Rockbox, with an older version's file here");
+            assert!(there(&data, &stands, || backup::import(s.kind, &old)).is_err(), "{at}: taken from a card as stock");
+            // the same flash again finds that file: still not stock
+            let _ = job(&on(&half), flash(s.kind, package.clone(), false), false, &data, &stands);
+            assert_eq!(named_stock(&data), [k.clone(), old.clone()]);
+            assert!(std::fs::read(&old).unwrap() == half && std::fs::read(&k).unwrap() == s.flash, "{at}: no backup changed");
+            std::fs::remove_dir_all(&data).unwrap();
+        }
+    }
+
+    /// (a test each, so they run side by side)
+    #[test]
+    fn a_cut_install_on_a_yp3s() {
+        cut_installs(FIRM[0], true);
+        cut_installs(FIRM[0], false);
+    }
+    #[test]
+    fn a_cut_install_on_a_yp3a() {
+        cut_installs(FIRM[1], true);
+    }
+    #[test]
+    fn a_cut_install_on_a_yp4() {
+        cut_installs(FIRM[2], true);
+    }
+    #[test]
+    fn a_cut_install_on_an_unlisted_yp4() {
+        cut_installs(FIRM[2], false);
+    }
+    #[test]
+    fn a_cut_install_on_an_m7() {
+        cut_installs(FIRM[3], true);
+    }
+    #[test]
+    fn a_cut_install_on_an_unlisted_m7() {
+        cut_installs(FIRM[3], false);
+    }
+
+    /// The way back cut short, then an install: what the restore left isn't
+    /// kept as stock, though no "Rockbox" may be left in it, and K still
+    /// goes on.
+    fn cut_restores((name, ids, lo): (&str, &str, usize)) {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch(&format!("cut-restore-{}", name.replace(" (", ""))));
+        for listed in [true, false] {
             let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
-            let (package, n) = sized(s, ids, lo, &dir);
-            let hi = if s.kind == Kind::Yp3 { 0x1FC000 } else { 0x3fc000 };
-            let on = |f: &[u8]| Shape { flash: f.to_vec(), ..s.clone() };
-            for (i, erased) in [(0, true), (1, false), (n * 5 / 100, false), (n * 18 / 100, false), (n * 18 / 100, true), (n / 2, false), (n - 1, true), (n - 1, false)] {
-                let at = format!("{name}..), cut at sector {i} of {n}, erased {erased}");
-                let data = dir.join(format!("{}-{i}-{erased}", name.replace(" (", "")));
-                std::fs::create_dir_all(&data).unwrap();
-                let (r, whole) = job(s, flash(s.kind, package.clone(), false), false, &data, &stands);
-                assert_eq!(r, Ok(()), "{at}");
-                let half = mix(&s.flash, &whole.flash, lo, i, erased);
+            let stands = if listed { stands.clone() } else { unlisted(s, &stands) };
+            let (package, _) = sized(s, ids, lo, &dir);
+            // (the SL6806's erase and program count one each)
+            let step = if s.kind == Kind::Yp4 { 2 } else { 1 };
+            let all = {
+                let data = dir.join(format!("{}-{listed}-whole", name.replace(" (", "")));
+                let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
                 let k = named_stock(&data).remove(0);
-                let board = [Board::ALL.into_iter().find(|b| name.trim_end_matches(" (") == b.name()).unwrap()];
-                let back = |f: &[u8], image: &Path, what: &str| {
-                    let p = Player::new(s.kind, "5-1", f.to_vec());
-                    let (r, p, o) = run_told(p, Cmd::Restore { kind: s.kind, image: image.into(), force: false }, false, &data, &stands);
-                    assert_eq!(r, Ok(()), "{at}: {what}");
-                    assert!(p.flash[lo..hi] == s.flash[lo..hi], "{at}: {what}: its original firmware");
-                    assert!(o.is_some_and(|o| o.restored && o.stock), "{at}: {what}: said so");
-                };
-                // RETURN TO STOCK takes K whatever is known of the player
-                let chosen = |what: &str| {
-                    for boards in [&[][..], &board] {
-                        let own = there(&data, &stands, || backup::own(s.kind, boards, None));
-                        assert!(matches!(&own, backup::Own::One(b) if b.path == k), "{at}: {what}: {own:?}");
-                    }
-                };
-                back(&half, &k, "at once");
-                let (r, p) = job(&on(&half), flash(s.kind, package.clone(), true), false, &data, &stands);
-                assert_eq!(r, Ok(()), "{at}: FLASH ANYWAY");
-                assert!(p.flash[lo..lo + n * 0x1000] == whole.flash[lo..lo + n * 0x1000], "{at}: Rockbox is whole");
-                assert_eq!(named_stock(&data), [k.clone()], "{at}: the half-written flash isn't kept as stock");
-                chosen("after another install");
-                back(&p.flash, &k, "after another install");
-                // as an older version left it
-                let old = k.with_file_name(k.file_name().unwrap().to_string_lossy().replace("-20", "-21"));
-                std::fs::write(&old, &half).unwrap();
-                std::fs::write(backup::sidecar(&old), format!("{}  x\n", hex(&sha256(&half)))).unwrap();
-                chosen("an older version's file");
-                back(&half, &k, "K, with an older version's file here");
-                back(&p.flash, &k, "K onto Rockbox, with an older version's file here");
-                // another model's image, picked: the one taken instead is K
-                let other = all.iter().find(|x| x.kind == s.kind && x.name.contains("(table row") && !x.name.starts_with(name)).unwrap();
-                let foreign = data.join("foreign.img");
-                std::fs::write(&foreign, &other.flash).unwrap();
-                back(&half, &foreign, "another model's picked");
-                assert!(there(&data, &stands, || backup::import(s.kind, &old)).is_err(), "{at}: taken from a card as stock");
-                // the same flash again finds that file: still not stock
-                let _ = job(&on(&half), flash(s.kind, package.clone(), false), false, &data, &stands);
-                assert_eq!(named_stock(&data), [k.clone(), old.clone()]);
-                assert!(std::fs::read(&old).unwrap() == half && std::fs::read(&k).unwrap() == s.flash, "{at}: no backup changed");
+                job(&Shape { flash: whole.flash, ..s.clone() }, Cmd::Restore { kind: s.kind, image: k, force: false }, false, &data, &stands).1.writes
+            };
+            assert_eq!(all.last().unwrap().0 as usize, lo, "{name}: the first sector comes last");
+            let all = all.len();
+            // (cut before the first write, Rockbox is whole)
+            let rockbox = job(s, flash(s.kind, package.clone(), !listed), false, &dir.join(format!("rockbox-{listed}")), &stands).1.flash;
+            assert!(!there(&dir, &stands, || backup::is_stock(s.kind, &rockbox)), "{name}");
+            for cut in [step, 53 * step, all / 2, all - step, all - 1] {
+                let at = format!("{name}..), listed {listed}, cut after {cut} writes of {all}");
+                let data = dir.join(format!("{}-{listed}-{cut}", name.replace(" (", "")));
+                std::fs::create_dir_all(&data).unwrap();
+                let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
+                let k = named_stock(&data).remove(0);
+                let on = |f: &[u8]| Shape { flash: f.to_vec(), ..s.clone() };
+                let back = Cmd::Restore { kind: s.kind, image: k.clone(), force: false };
+                let (r, now) = job_cut(&on(&whole.flash), back.clone(), Some(cut), &data, &stands);
+                assert!(r.is_err() && now.flash[lo..] != s.flash[lo..], "{at}");
+                assert!(!there(&dir, &stands, || backup::is_stock(s.kind, &now.flash)), "{at}: with no other backup here");
+                let _ = job(&on(&now.flash), flash(s.kind, package.clone(), true), false, &data, &stands);
+                assert_eq!(named_stock(&data), [k.clone()], "{at}");
+                let (r, p) = job(&on(&now.flash), back, false, &data, &stands);
+                assert_eq!(r, Ok(()), "{at}");
+                assert!(p.flash[lo..] == s.flash[lo..], "{at}");
                 std::fs::remove_dir_all(&data).unwrap();
             }
         }
     }
 
-    /// The way back cut short, then an install: what the restore left isn't
-    /// kept as stock, though no "Rockbox" is left in it, and K still goes on.
     #[test]
-    fn a_cut_restore_is_not_stock() {
+    fn a_cut_restore_is_not_stock_on_a_yp3s() {
+        cut_restores(FIRM[0]);
+    }
+    #[test]
+    fn a_cut_restore_is_not_stock_on_a_yp4() {
+        cut_restores(FIRM[2]);
+    }
+    #[test]
+    fn a_cut_restore_is_not_stock_on_an_m7() {
+        cut_restores(FIRM[3]);
+    }
+
+    /// A restore an older version left cut short: Rockbox's first sector
+    /// went first, so on a YP3 only the unit's own known stock tells. With
+    /// stock rockslop doesn't know the user picks, whatever the dates say.
+    #[test]
+    fn an_older_versions_cut_restore() {
         let (all, stands) = shapes();
-        let (stands, dir) = (Rc::new(stands), scratch("cut-restore"));
-        for (name, ids, lo) in FIRM {
+        let (stands, dir) = (Rc::new(stands), scratch("old-cut-restore"));
+        for ((name, ids, lo), listed) in FIRM.into_iter().flat_map(|f| [(f, true), (f, false)]) {
             let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+            let stands = if listed { stands.clone() } else { unlisted(s, &stands) };
             let (package, n) = sized(s, ids, lo, &dir);
-            for i in [1, n / 2, n - 1] {
-                let data = dir.join(format!("{}-{i}", name.replace(" (", "")));
+            // (past the last "Rockbox")
+            for (i, stamp) in [(n / 2, "-2100"), (n / 2, "-1999"), (n - 1, "-2100")] {
+                let at = format!("{name}..), listed {listed}, {i} of {n}, {stamp}");
+                let data = dir.join(format!("{}-{listed}-{i}{stamp}", name.replace(" (", "")));
                 std::fs::create_dir_all(&data).unwrap();
-                let (_, whole) = job(s, flash(s.kind, package.clone(), false), false, &data, &stands);
-                let half = mix(&whole.flash, &s.flash, lo, i, false);
-                // (as older versions wrote it, first sector first; and as now)
-                assert!(!there(&data, &stands, || backup::is_stock_now(s.kind, &half, backup::fingerprint(s.kind, &half))), "{name} {i}");
-                let given = data.join("half.img");
-                std::fs::write(&given, &half).unwrap();
-                assert!(there(&data, &stands, || backup::import(s.kind, &given)).is_err(), "{name} {i}: taken as stock");
+                let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
                 let k = named_stock(&data).remove(0);
+                let half = mix(&whole.flash, &s.flash, lo, i, false);
+                let year = k.file_name().unwrap().to_string_lossy().split('-').nth(2).unwrap()[..4].to_string();
+                let old = k.with_file_name(k.file_name().unwrap().to_string_lossy().replace(&format!("-{year}"), stamp));
+                std::fs::write(&old, &half).unwrap();
+                let own = there(&data, &stands, || backup::own(s.kind, &[], None));
                 let on = Shape { flash: whole.flash.clone(), ..s.clone() };
-                let (r, now) = job_cut(&on, Cmd::Restore { kind: s.kind, image: k, force: false }, Some(if s.kind == Kind::Yp4 { 2 * i } else { i }), &data, &stands);
-                assert!(r.is_err() && now.flash[lo..] != s.flash[lo..], "{name} {i}");
-                assert!(!there(&dir, &stands, || backup::is_stock(s.kind, &now.flash)), "{name} {i}: with no other backup here");
-                let on = Shape { flash: half, ..s.clone() };
-                let _ = job(&on, flash(s.kind, package.clone(), true), false, &data, &stands);
-                let k = named_stock(&data);
-                assert_eq!(k.len(), 1, "{name} {i}");
-                let (r, p) = job(&on, Cmd::Restore { kind: s.kind, image: k[0].clone(), force: false }, false, &data, &stands);
-                assert_eq!(r, Ok(()));
-                assert!(p.flash[lo..] == s.flash[lo..], "{name} {i}");
+                let (r, p, mut fit) = run_fit(&on, Cmd::FindStock(s.kind), &data, &stands);
+                fit.sort();
+                assert_eq!((r, p.writes.len()), (Ok(()), 0), "{at}");
+                if listed || s.kind == Kind::Yp4 {
+                    assert!(matches!(&own, backup::Own::One(b) if b.path == k), "{at}: {own:?}");
+                    assert_eq!(fit, [k.clone()], "{at}");
+                    let given = data.join("half.img");
+                    std::fs::write(&given, &half).unwrap();
+                    assert!(there(&data, &stands, || backup::import(s.kind, &given)).is_err(), "{at}: taken as stock");
+                } else {
+                    let mut both = vec![k.clone(), old.clone()];
+                    both.sort();
+                    assert!(matches!(&own, backup::Own::Several(v) if v.len() == 2), "{at}: {own:?}");
+                    assert_eq!(fit, both, "{at}");
+                }
+                let (r, p) = job(&on, Cmd::Restore { kind: s.kind, image: k, force: false }, false, &data, &stands);
+                assert_eq!(r, Ok(()), "{at}");
+                assert!(p.flash[lo..] == s.flash[lo..], "{at}: the one agreed to");
+                std::fs::remove_dir_all(&data).unwrap();
             }
         }
     }

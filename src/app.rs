@@ -1297,6 +1297,7 @@ impl App {
                     self.job.need_card = b;
                 }
                 Event::Unit(u) => self.unit = Some(u),
+                Event::Stocks(_) => {}
                 Event::Board(id) => {
                     if let [b] = id.boards[..] {
                         // the steps to show next time: this player's own

@@ -446,6 +446,17 @@ impl Backend for Sim {
             }
             Cmd::Flash { kind, package, any_board, model, pick, ask, lang } => self.flash(kind, Some(package), any_board, model, pick, ask, lang, ev),
             Cmd::Flag(action) => self.flag_only(action, ev),
+            Cmd::FindStock(kind) => {
+                ev.phase(Phase::Connect);
+                self.probe(kind, ev);
+                ev.send(Event::Stocks(match backup::own(kind, &[], None) {
+                    backup::Own::None => Vec::new(),
+                    backup::Own::One(b) => vec![b],
+                    backup::Own::Several(v) => v,
+                }));
+                ev.send(Event::Ready);
+                Ok(())
+            }
             Cmd::Restore { kind, .. } => self.flash(kind, None, false, None, None, None, None, ev),
             Cmd::Sync { kind, package } => self.sync_only(kind, package, ev),
             Cmd::FindCard => {

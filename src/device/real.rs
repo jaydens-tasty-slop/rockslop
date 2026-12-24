@@ -99,7 +99,15 @@ pub struct Real {
 
 impl Real {
     pub fn new() -> Real {
-        Real { guarded: HashMap::new(), rdm: Rdm::new(), stock: HashMap::new(), survey: None, chips: HashMap::new(), picked: None, lang_picked: Default::default() }
+        Real {
+            guarded: HashMap::new(),
+            rdm: Rdm::new(),
+            stock: HashMap::new(),
+            survey: None,
+            chips: HashMap::new(),
+            picked: None,
+            lang_picked: Default::default(),
+        }
     }
 
     /// Every device on the bus, when it changed; an Actions download mode
@@ -317,6 +325,13 @@ impl Backend for Real {
                 if r.is_err() {
                     charger_safe(kind);
                 }
+                r
+            }
+            Cmd::FindStock(kind) => {
+                let _l = dev_lock(kind)?;
+                let r = self.find_stock(kind, ev);
+                // (it stays in download mode while the user picks)
+                charger_safe(kind);
                 r
             }
             Cmd::Sync { kind, package } => {
@@ -1099,7 +1114,9 @@ impl Real {
         // what goes on the card for the way back
         // (this unit's, or one with its exact boot region: never another
         // model's or version's)
-        let stock = if bk.stock { Some(bk.clone()) } else { only(backup::fitting(kind, &cur, &id.boards)).map(|(b, _)| b) };
+        // (none of several that differ: which is its own, nothing says)
+        let fit = backup::fitting(kind, &cur, &id.boards);
+        let stock = if bk.stock && fit.len() < 2 { Some(bk.clone()) } else { only(fit).map(|(b, _)| b) };
         match &stock {
             Some(b) => self.stock.insert(kind, b.clone()),
             None => self.stock.remove(&kind),
@@ -1272,9 +1289,29 @@ impl Real {
         Ok(())
     }
 
+    /// Which of the stock backups here fit the player, from its whole flash
+    /// (`Event::Stocks`). Nothing is written.
+    fn find_stock(&mut self, kind: Kind, ev: &Sink) -> Result<(), String> {
+        let g = kind.geometry();
+        ev.phase(Phase::Connect);
+        let mut d = self.connect(kind, true, ev)?;
+        ev.send(Event::Layout { sectors: g.size / g.sector, sector_size: g.sector });
+        self.probe(&mut d, ev)?;
+        let cur = self.dump(&mut d, ev)?;
+        let id = identify(kind, &cur);
+        model_line(&id, ev);
+        let fit = backup::fitting(kind, &cur, &id.boards);
+        if fit.is_empty() {
+            return Err(none_fits(kind, &id, None));
+        }
+        ev.send(Event::Stocks(fit.into_iter().map(|(b, _)| b).collect()));
+        ev.send(Event::Ready);
+        Ok(())
+    }
+
     fn restore(&mut self, kind: Kind, image: &Path, force: bool, ev: &Sink) -> Result<(), String> {
         let g = kind.geometry();
-        let mut img = backup::load(image, g.size as usize)?;
+        let img = backup::load(image, g.size as usize)?;
         let win = backup::window(kind, &img).ok_or_else(|| err!(E428, "this image has no partition table rockslop knows: nothing was written"))?;
         ev.phase(Phase::Connect);
         let mut d = self.connect(kind, true, ev)?;
@@ -1306,41 +1343,23 @@ impl Real {
             // the way back writes only what is this player's: a backup of
             // this unit, or this model's known stock, and either with the
             // player's own boot loader and table (the same model and stock
-            // version). Else another one here that is, or nothing.
+            // version). Nothing else is written in its place: the user
+            // agreed to this one.
             if let Err(why) = backup::fits(kind, &img, &cur, &id.boards) {
-                let fit = backup::fitting(kind, &cur, &id.boards);
-                if fit.len() > 1 {
-                    return Err(several(&fit.into_iter().map(|(b, _)| b).collect::<Vec<_>>()));
+                let fit: Vec<Backup> = backup::fitting(kind, &cur, &id.boards).into_iter().map(|(b, _)| b).collect();
+                if fit.is_empty() {
+                    return Err(none_fits(kind, &id, Some(&why)));
                 }
-                match only(fit) {
-                    Some((own, data)) => {
-                        ev.warn(format!("that image is not this player's ({why}): taking {} instead", own.path.display()));
-                        img = data;
-                    }
-                    None => {
-                        // what is here, to pick from (or to see that none is)
-                        let here: Vec<String> = backup::list(kind)
-                            .into_iter()
-                            .filter(|b| b.stock)
-                            .map(|b| format!("{} ({})", b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), backup::what(kind, &b)))
-                            .collect();
-                        let model = if id.boards.is_empty() { "a model rockslop doesn't know".to_string() } else { id.boards.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or ") };
-                        return Err(err!(
-                            E427,
-                            "this image is not this player's: {why}. No stock backup on this computer is this player's ({model}); the stock ones here: {}. Its own may be on its card, .rockbox/{}-...-stock.bin, left there when rockslop flashed it: pass that as IMAGE. Nothing was written",
-                            if here.is_empty() { "none".to_string() } else { here.join("; ") },
-                            kind.id()
-                        ));
-                    }
-                }
+                let e = which(Some(&why), &fit);
+                ev.send(Event::Stocks(fit));
+                return Err(e);
             }
             // the YP4 family: the window is the unit's own, and the image's
-            // must be the same one (the image taken, not the one given)
-            let win = backup::window(kind, &img);
-            if win.is_none() || backup::window(kind, &cur) != win {
+            // must be the same one
+            if backup::window(kind, &cur) != Some(win) {
                 return Err(err!(E429, "this image's partition table is not this player's: nothing was written"));
             }
-            win.unwrap_or_default()
+            win
         };
         if backup::fingerprint(kind, &cur) != backup::fingerprint(kind, &img) {
             ev.info("the image's settings and calibration sectors differ from the player's (another unit, or settings saved since): the player's stay");
@@ -1677,11 +1696,33 @@ fn only<T>(mut v: Vec<T>) -> Option<T> {
     v.pop().filter(|_| v.is_empty())
 }
 
-/// Several stock backups here may be the player's own, and they differ:
-/// the user says which.
-pub fn several(of: &[Backup]) -> String {
+/// The user says which of the stock backups `of` goes on: the image given
+/// isn't the player's (`why`), or none was, and these differ.
+pub fn which(why: Option<&str>, of: &[Backup]) -> String {
     let each: Vec<String> = of.iter().map(|b| format!("{} ({})", b.path.display(), backup::what(b.kind, b))).collect();
-    err!(E432, "several stock backups here could be this player's, and they differ: {}. Pass its own as IMAGE. Nothing was written", each.join("; "))
+    let head = match why {
+        Some(w) => format!("this image is not this player's: {w}. The stock backups on this computer that fit it"),
+        None => "several stock backups on this computer could be this player's, and they differ".into(),
+    };
+    err!(E432, "{head}: {}. Nothing was written", each.join("; "))
+}
+
+/// No stock backup here is the player's (`why`: nor is the image given).
+fn none_fits(kind: Kind, id: &board::Ident, why: Option<&str>) -> String {
+    // what is here, to pick from (or to see that none is)
+    let here: Vec<String> = backup::list(kind)
+        .into_iter()
+        .filter(|b| b.stock)
+        .map(|b| format!("{} ({})", b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), backup::what(kind, &b)))
+        .collect();
+    let model = if id.boards.is_empty() { "a model rockslop doesn't know".to_string() } else { id.boards.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or ") };
+    err!(
+        E427,
+        "{}No stock backup on this computer is this player's ({model}); the stock ones here: {}. Its own may be on its card, .rockbox/{}-...-stock.bin, left there when rockslop flashed it: use that file. Nothing was written",
+        why.map_or(String::new(), |w| format!("this image is not this player's: {w}. ")),
+        if here.is_empty() { "none".to_string() } else { here.join("; ") },
+        kind.id()
+    )
 }
 
 /// Which board, from the whole flash. With Rockbox on it a YP3-S and a
