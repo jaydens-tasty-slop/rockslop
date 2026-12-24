@@ -65,7 +65,7 @@ impl App {
         }
         self.reset_job(matches!(cmd, Cmd::Restore { .. }));
         match &cmd {
-            Cmd::Restore { image, .. } => self.job.image = Some(image.clone()),
+            Cmd::Restore { image, unsummed, .. } => (self.job.image, self.job.unsummed) = (Some(image.clone()), *unsummed),
             Cmd::Flag(FlagAction::Set(b, _)) => self.job.flag_only = Some(*b),
             Cmd::SyncTo { .. } => self.job.reader = true,
             _ => {}
@@ -132,7 +132,12 @@ impl App {
     }
 
     pub(super) fn restore_cmd(&self, image: PathBuf) -> Cmd {
-        Cmd::Restore { kind: self.kind(), image, force: false }
+        self.restore_as(image, false)
+    }
+
+    /// `unsummed`: the user was told it has no checksum, and agreed.
+    pub(super) fn restore_as(&self, image: PathBuf, unsummed: bool) -> Cmd {
+        Cmd::Restore { kind: self.kind(), image, force: false, unsummed }
     }
 
     /// Only the model flag, to `b`: the player in download mode already.
@@ -178,6 +183,10 @@ impl App {
         let own = backup::own(self.kind(), self.named(), self.unit.as_ref());
         self.stock_picked = false;
         self.stocks_at = 0;
+        self.unsummed = match own {
+            Own::None => backup::unsummed(self.kind(), self.named(), self.unit.as_ref()).map(|b| b.path),
+            _ => None,
+        };
         self.no_stock = match own {
             Own::None => self.why_no_stock(),
             _ => String::new(),
@@ -185,15 +194,28 @@ impl App {
         (self.stock, self.stocks) = match own {
             Own::One(b) => (Some(b), Vec::new()),
             Own::Several(v) => (None, v),
+            Own::None if self.unsummed.is_some() => (None, Vec::new()),
             Own::None => (backup::unread(self.kind()), Vec::new()),
         };
     }
 
-    /// Why no backup here is offered: there is none, or it isn't whole stock,
-    /// or it is another model's.
+    /// The image on the panel that only FLASH ANYWAY writes: one the user
+    /// gave, or a backup here with no checksum where there is no other.
+    pub(super) fn unsure(&self) -> Option<Unsure> {
+        let here = || self.unsummed.clone().filter(|_| self.stock.is_none() && self.stocks.is_empty() && self.stock_rx.is_none());
+        self.unknown.clone().or_else(|| here().map(|path| Unsure { path, doubt: Doubt::Unlisted, no_sum: true }))
+    }
+
+    /// Why no backup here is offered: there is none, or it has no checksum,
+    /// or it isn't whole stock, or it is another model's.
     fn why_no_stock(&self) -> String {
+        if let Some(p) = &self.unsummed {
+            return i18n::msg(&backup::no_sum(p));
+        }
+        // (one of another model's, with no checksum either, is no such file)
+        let summed = |b: &&Backup| !backup::load_sure(b.kind, &b.path).is_ok_and(|(i, sure)| !sure && backup::is_stock_now(b.kind, &i, b.fingerprint));
         let named = |b: &Backup| b.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        match backup::left_out(self.kind()).first() {
+        match backup::left_out(self.kind()).iter().find(summed) {
             Some(b) => tf("not whole stock firmware, so not used: {0}", &[&named(b)]),
             None if backup::list(self.kind()).iter().any(|b| b.stock) => tr("no stock backup on this computer is this player's").to_string(),
             None => tr("no stock backup on this computer").to_string(),
@@ -219,8 +241,8 @@ impl App {
     /// the one is for the other.
     pub(super) fn fit_stock(&mut self) {
         let can = |b: &Backup| {
-            let img = backup::load(&b.path, b.kind.geometry().size as usize);
-            img.is_ok_and(|i| backup::can_be_own(b.kind, &i, self.named(), self.unit.as_ref()))
+            let img = backup::load_sure(b.kind, &b.path);
+            img.is_ok_and(|(i, sure)| sure && backup::can_be_own(b.kind, &i, self.named(), self.unit.as_ref()))
         };
         if !(self.stock_picked && self.stock.as_ref().is_some_and(can)) {
             self.look_for_stock();

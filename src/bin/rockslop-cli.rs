@@ -1355,7 +1355,20 @@ fn pick(o: &Opts, kind: Kind, fit: &[backup::Backup], why: Option<String>) -> Re
     }
 }
 
+/// An image with no checksum to check it by goes on only if someone at the
+/// terminal says so to this question (`--yes` doesn't), or as
+/// --effing-send-it.
+fn agree_unsummed(o: &Opts, kind: Kind, p: &Path) -> Result<(), String> {
+    let e = backup::no_sum(p);
+    if o.yes || !std::io::stdin().is_terminal() {
+        return Err(format!("{e}\nto write it all the same, with no checks on what it is:\n  rockslop-cli flash {} FILE --effing-send-it", kind.id()));
+    }
+    println!("{e}. If it is damaged, the player may not start again.");
+    confirm(o, "Restore it all the same")
+}
+
 fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -> Result<(), String> {
+    let mut unsummed = false;
     // (none: several here could be the player's; which, it tells once read)
     let mut image = match image {
         Some(p) if o.send_it => {
@@ -1370,6 +1383,10 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
                 (_, true) => println!("firmware not a stock version rockslop knows"),
                 (_, false) if c.rockbox => println!("firmware has Rockbox in it: not stock"),
                 (_, false) => println!("firmware is not whole stock: half written, or changed since"),
+            }
+            if !c.sure {
+                agree_unsummed(o, kind, &p)?;
+                unsummed = true;
             }
             Some(p)
         }
@@ -1386,12 +1403,19 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
                 if !o.demo && !matches!(sdcard::look(Some(kind)), Look::Absent) {
                     println!("no stock backup in {}: looking on Rockbox's card", backup::dir().display());
                 }
-                match if o.demo { None } else { backup::from_card(kind)? } {
-                    Some(b) => {
+                let card = if o.demo { Ok(None) } else { backup::from_card(kind) };
+                match (card, backup::unsummed(kind, model.as_slice(), None)) {
+                    (Ok(Some(b)), _) => {
                         println!("found    {} (taken from the card)", b.path.display());
                         Some(b.path)
                     }
-                    None => {
+                    (_, Some(b)) => {
+                        agree_unsummed(o, kind, &b.path)?;
+                        unsummed = true;
+                        Some(b.path)
+                    }
+                    (Err(e), None) => return Err(e),
+                    (Ok(None), None) => {
                         return Err(err!(
                             E420,
                             "no stock {} backup in {}. rockslop leaves one on the player's card when it flashes: .rockbox/{}-...-stock.bin. Start the player in Rockbox and plug it in to have it found, or pass that file as IMAGE",
@@ -1434,10 +1458,13 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
                 pick(o, kind, &fit, None)?
             }
             Some(p) => {
-                h.send(Cmd::Restore { kind, image: p.clone(), force: o.send_it });
+                h.send(Cmd::Restore { kind, image: p.clone(), force: o.send_it, unsummed });
                 match run_for(&mut h, true, None, &mut fit) {
                     // the image isn't the player's, and others here are
-                    Err(e) if !fit.is_empty() => pick(o, kind, &fit, Some(e))?,
+                    Err(e) if !fit.is_empty() => {
+                        unsummed = false;
+                        pick(o, kind, &fit, Some(e))?
+                    }
                     r => return r,
                 }
             }

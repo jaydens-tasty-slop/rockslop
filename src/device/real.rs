@@ -323,9 +323,9 @@ impl Backend for Real {
                 ev.send(Event::Done(Outcome { replug: kind == Kind::Yp4, ..Default::default() }));
                 Ok(())
             }
-            Cmd::Restore { kind, image, force } => {
+            Cmd::Restore { kind, image, force, unsummed } => {
                 let _l = dev_lock(kind)?;
-                let r = self.restore(kind, &image, force, ev);
+                let r = self.restore(kind, &image, force, unsummed, ev);
                 if r.is_err() {
                     charger_safe(kind);
                 }
@@ -1319,9 +1319,12 @@ impl Real {
         Ok(())
     }
 
-    fn restore(&mut self, kind: Kind, image: &Path, force: bool, ev: &Sink) -> Result<(), String> {
+    fn restore(&mut self, kind: Kind, image: &Path, force: bool, unsummed: bool, ev: &Sink) -> Result<(), String> {
         let g = kind.geometry();
-        let img = backup::load(image, g.size as usize)?;
+        let (img, sure) = backup::load_sure(kind, image)?;
+        if !sure && !force && !unsummed {
+            ev.past(backup::no_sum(image))?;
+        }
         let win = backup::window(kind, &img).ok_or_else(|| err!(E428, "this image has no partition table rockslop knows: nothing was written"))?;
         ev.phase(Phase::Connect);
         let mut d = self.connect(kind, true, ev)?;
@@ -1334,7 +1337,11 @@ impl Real {
         }
         self.probe(&mut d, ev)?;
         ev.phase(Phase::Verify);
-        ev.ok(format!("{} loaded, checksum OK", image.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
+        if sure {
+            ev.ok(format!("{} loaded, checksum OK", image.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
+        } else {
+            ev.warn(format!("no checksum to check it by, as agreed: {}", image.display()));
+        }
         match backup::known(kind, &img) {
             Some((_, v)) => ev.ok(format!("known stock firmware: {v}")),
             None => ev.warn("rockslop does not recognise this firmware"),
@@ -1377,7 +1384,7 @@ impl Real {
         // only the writable window comes from the backup
         let want = back_to(kind, &cur, &img, win);
         self.program(&mut d, kind, win, &cur, &want, ev)?;
-        let stock = backup::is_stock_now(kind, &img, backup::fingerprint(kind, &img));
+        let stock = sure && backup::is_stock_now(kind, &img, backup::fingerprint(kind, &img));
         #[cfg(feature = "bench")]
         if self.bench.stay {
             drop(d);

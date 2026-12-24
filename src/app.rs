@@ -320,7 +320,7 @@ enum PkgState {
 enum Find {
     Found(Backup),
     /// a picked image that isn't known stock firmware
-    Unknown(PathBuf, Doubt),
+    Unknown(Unsure),
     Nothing,
 }
 
@@ -332,6 +332,27 @@ enum Doubt {
     NotWhole,
     /// nothing: maybe a newer stock
     Unlisted,
+}
+
+/// An image the user may flash anyway, and why it isn't taken as stock.
+#[derive(Clone, Debug, PartialEq)]
+struct Unsure {
+    path: PathBuf,
+    doubt: Doubt,
+    /// no checksum says whether it is damaged
+    no_sum: bool,
+}
+
+impl Unsure {
+    fn text(&self) -> String {
+        let no_sum = i18n::msg(&backup::no_sum(&self.path));
+        // (what it is, a checksum missing says nothing of)
+        match self.doubt {
+            Doubt::Unlisted if self.no_sum => format!("{no_sum}."),
+            d if self.no_sum => format!("{} {no_sum}.", d.text()),
+            d => d.text().to_string(),
+        }
+    }
 }
 
 impl Doubt {
@@ -414,6 +435,8 @@ struct Job {
     /// the stock backups here that fit the player, for a restore whose
     /// image doesn't
     fit: Vec<Backup>,
+    /// the user agreed to an image with no checksum
+    unsummed: bool,
     phase: Option<Phase>,
     phase_t: f32,
     progress: f32,
@@ -651,7 +674,10 @@ pub struct App {
     /// a picked image that passed the checks but isn't a stock firmware
     /// rockslop knows (and whether it has Rockbox in it): the user may
     /// flash it anyway
-    unknown: Option<(PathBuf, Doubt)>,
+    unknown: Option<Unsure>,
+    /// with neither `stock` nor `stocks`: a backup here that may be the
+    /// player's own, but has no checksum
+    unsummed: Option<PathBuf>,
     job: Job,
     log: Vec<(f32, Lvl, String)>,
     plug: Spring,
@@ -871,6 +897,7 @@ impl App {
             stock: None,
             stock_rx: None,
             unknown: None,
+            unsummed: None,
             stock_note: None,
             stocks: Vec::new(),
             stocks_at: 0,
@@ -2647,7 +2674,7 @@ impl App {
                 let r = match file {
                     Some(p) => backup::check_image(kind, &p).and_then(|c| match c.known {
                         Some(_) if c.stock => backup::import(kind, &p).map(Find::Found),
-                        _ => Ok(Find::Unknown(p, Doubt::of(&c))),
+                        _ => Ok(Find::Unknown(Unsure { path: p, doubt: Doubt::of(&c), no_sum: !c.sure })),
                     }),
                     None => backup::from_card(kind).map(|b| b.map_or(Find::Nothing, Find::Found)),
                 };
@@ -2669,9 +2696,9 @@ impl App {
                     self.start_restore();
                 }
             }
-            Ok(Find::Unknown(p, doubt)) => {
+            Ok(Find::Unknown(u)) => {
                 self.stock_note = None;
-                self.unknown = Some((p, doubt));
+                self.unknown = Some(u);
                 self.audio.sfx(Sfx::Error);
                 self.kick = 0.5;
             }
@@ -2788,7 +2815,8 @@ impl App {
     /// FLASH ANYWAY, for the image on the screen that isn't stock rockslop
     /// knows.
     fn restore_anyway(&mut self, image: PathBuf) {
-        let cmd = self.restore_cmd(image);
+        let unsummed = self.unsure().is_some_and(|u| u.no_sum && u.path == image);
+        let cmd = self.restore_as(image, unsummed);
         let sure = self.word(&cmd);
         self.write(cmd, sure);
     }
@@ -5016,21 +5044,21 @@ impl App {
         let t = self.time;
         let a = window(st, 0.3, 0.5);
         let busy = self.stock_rx.is_some() || self.pick_rx.is_some();
-        if let Some((path, doubt)) = self.unknown.clone() {
+        if let Some(u) = self.unsure() {
             let mut y = inner.y + 14.0;
             text::glitch_title(&self.g, tr("UNKNOWN FIRMWARE"), vec2(inner.x, y + 8.0), 20.0, pal::AMBER, Align::Left, 0.15, t, 4.0, inner.w - 120.0);
             let pick = ui::button(&mut self.ui, &self.g, Rect::new(inner.x + inner.w - 104.0, inner.y - 6.0, 104.0, 28.0), tr("CHANGE"), Tone::Secondary, a, !busy);
             y += 40.0;
-            let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            let name = u.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
             text::draw_fit(&self.g, Face::Mono, tr("IMAGE"), vec2(inner.x, y), 11.0, pal::alpha(pal::DIM, a), Align::Left, 90.0);
             text::draw_fit(&self.g, Face::Mono, &name, vec2(inner.x + 96.0, y), 13.0, pal::alpha(pal::ICE, a), Align::Left, inner.w - 96.0);
             y += 30.0;
-            let why = doubt.text();
+            let why = u.text();
             let sure = tf("Flash it only if you're sure it came from a {0}.", &[&self.player_name()]);
-            for (k, l) in ui::wrap(&self.g, Face::Mono, &format!("{why} {sure}"), 12.0, inner.w).iter().take(6).enumerate() {
+            for (k, l) in ui::wrap(&self.g, Face::Mono, &format!("{why} {sure}"), 12.0, inner.w).iter().take(8).enumerate() {
                 text::draw(&self.g, Face::Mono, l, vec2(inner.x, y + k as f32 * 17.0), 12.0, pal::alpha(pal::AMBER, a), Align::Left);
             }
-            return (pick, Some(path));
+            return (pick, Some(u.path));
         }
         // one here, waiting for RETURN TO STOCK
         if let Some(b) = self.stock.as_ref().filter(|_| self.stock_rx.is_none()) {
@@ -5965,7 +5993,7 @@ impl App {
         if let Some(b) = self.job.flag_only {
             self.once_linked(self.flag_cmd(b));
         } else if let Some(i) = self.job.image.clone() {
-            self.once_linked(self.restore_cmd(i));
+            self.once_linked(self.restore_as(i, self.job.unsummed));
         } else {
             self.go(Screen::Link);
         }

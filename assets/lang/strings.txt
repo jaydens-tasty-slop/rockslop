@@ -638,6 +638,8 @@ backup did not read back from disk
 {0} has no firmware in it (that part is blank)
 {0} has Rockbox in it: it is not stock firmware
 {0} is not whole stock firmware: an install or a restore was cut short, or something changed it
+# {0} = a file name; its checksum is in a file of the same name and .sha256
+{0} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged
 not a tar.xz release: {0}
 # {0} = a number; {1} = rockslop's version, such as 0.1.0
 this package (format {0}) needs a newer rockslop than {1}: update rockslop

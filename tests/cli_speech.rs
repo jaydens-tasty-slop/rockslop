@@ -120,8 +120,48 @@ fn yp3_backup(dir: &Path, name: &str, byte: u8) -> PathBuf {
     let d = dir.join("rockslop/backups");
     std::fs::create_dir_all(&d).unwrap();
     let p = d.join(name);
+    std::fs::write(sum_file(&p), format!("{}  {name}\n", hex(&Sha256::digest(&img)))).unwrap();
     std::fs::write(&p, img).unwrap();
     p
+}
+
+/// The checksum file of a backup.
+fn sum_file(p: &Path) -> PathBuf {
+    PathBuf::from(format!("{}.sha256", p.display()))
+}
+
+/// A backup with no checksum that can be read: `restore` doesn't take it
+/// by itself nor when it is named, and says why; --effing-send-it does.
+/// One whose checksum is wrong is called damaged.
+#[cfg(target_os = "linux")]
+#[test]
+fn restore_wants_a_checksum() {
+    let d = scratch("sum");
+    let name = "yp3-11111111-20261201-000000-stock.bin";
+    let a = yp3_backup(&d, name, 1);
+    let img = std::fs::read(&a).unwrap();
+    for state in ["missing", "empty", "malformed", "wrong"] {
+        match state {
+            "missing" => std::fs::remove_file(sum_file(&a)).unwrap(),
+            "empty" => std::fs::write(sum_file(&a), "").unwrap(),
+            "malformed" => std::fs::write(sum_file(&a), "3fa9c21e").unwrap(),
+            _ => std::fs::write(sum_file(&a), format!("{}  {name}\n", hex(&Sha256::digest(b"other")))).unwrap(),
+        }
+        let code = if state == "wrong" { "E423: " } else { "E433: " };
+        for args in [vec!["--yes", "restore", "yp3"], vec!["--yes", "restore", "yp3", a.to_str().unwrap()]] {
+            let (ok, out) = demo(&d, &args);
+            assert!(!ok && out.contains(code) && !out.contains("done: "), "{state}: {out}");
+            assert_eq!(out.contains("--effing-send-it"), state != "wrong", "{state}: {out}");
+        }
+        let (_, out) = demo(&d, &["backups"]);
+        assert!(out.contains(if state == "wrong" { "E423: " } else { "no readable checksum file" }), "{state}: {out}");
+    }
+    std::fs::remove_file(sum_file(&a)).unwrap();
+    let (ok, out) = demo(&d, &["--yes", "--effing-send-it", "restore", "yp3", a.to_str().unwrap()]);
+    assert!(!ok || out.contains("done: "), "{out}");
+    assert!(!out.contains("E433"), "{out}");
+    assert!(std::fs::read(&a).unwrap() == img && !sum_file(&a).exists(), "it is given no checksum");
+    std::fs::remove_dir_all(&d).unwrap();
 }
 
 /// `restore` with no image: of several backups the player is read first,

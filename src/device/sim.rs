@@ -1041,7 +1041,7 @@ mod tests {
         assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3A, flag::How::Gui)));
         sim.run(flash(Some((board::Board::Yp3S, flag::How::Cli))), &ev).unwrap();
         assert_eq!(sim.flag.map(|f| (f.board, f.how)), Some((board::Board::Yp3S, flag::How::Cli)));
-        sim.run(Cmd::Restore { kind: Kind::Yp3, image: PathBuf::new(), force: false }, &ev).unwrap();
+        sim.run(Cmd::Restore { kind: Kind::Yp3, image: PathBuf::new(), force: false, unsummed: false }, &ev).unwrap();
         assert_eq!(sim.flag, None);
         // a build known for one model: that one, as known, and set as known
         // too; once the build is known as shared, that flag goes

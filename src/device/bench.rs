@@ -591,6 +591,12 @@ mod tests {
         f
     }
 
+    /// An image and its checksum file, as rockslop keeps one.
+    fn keep(p: &Path, img: &[u8]) {
+        std::fs::write(p, img).unwrap();
+        std::fs::write(backup::sidecar(p), backup::sum_line("x", img)).unwrap();
+    }
+
     fn named_stock(data: &Path) -> Vec<PathBuf> {
         let all = std::fs::read_dir(data.join("backups")).unwrap().map(|e| e.unwrap().path());
         let mut v: Vec<PathBuf> = all.filter(|p| p.to_string_lossy().ends_with("-stock.bin")).collect();
@@ -623,7 +629,7 @@ mod tests {
             let board = [Board::ALL.into_iter().find(|b| name.trim_end_matches(" (") == b.name()).unwrap()];
             let back = |f: &[u8], image: &Path, what: &str| {
                 let p = Player::new(s.kind, "5-1", f.to_vec());
-                let (r, p, o) = run_told(p, Cmd::Restore { kind: s.kind, image: image.into(), force: false }, false, &data, &stands);
+                let (r, p, o) = run_told(p, Cmd::Restore { kind: s.kind, image: image.into(), force: false, unsummed: false }, false, &data, &stands);
                 assert_eq!(r, Ok(()), "{at}: {what}");
                 assert!(p.flash[lo..hi] == s.flash[lo..hi], "{at}: {what}: its original firmware");
                 assert!(o.is_some_and(|o| o.restored && o.stock), "{at}: {what}: said so");
@@ -645,8 +651,8 @@ mod tests {
             // another model's image, picked: nothing is written, and K offered
             let other = all.iter().find(|x| x.kind == s.kind && x.name.contains("(table row") && !x.name.starts_with(name)).unwrap();
             let foreign = data.join("foreign.img");
-            std::fs::write(&foreign, &other.flash).unwrap();
-            let (r, p, fit) = run_fit(&on(&half), Cmd::Restore { kind: s.kind, image: foreign, force: false }, &data, &stands);
+            keep(&foreign, &other.flash);
+            let (r, p, fit) = run_fit(&on(&half), Cmd::Restore { kind: s.kind, image: foreign, force: false, unsummed: false }, &data, &stands);
             assert!(r.as_ref().is_err_and(|e| e.starts_with("E432: this image is not")) && p.writes.is_empty(), "{at}: another model's: {r:?}");
             assert_eq!(fit, [k.clone()], "{at}");
             let (r, p, fit) = run_fit(&on(&half), Cmd::FindStock(s.kind), &data, &stands);
@@ -657,8 +663,7 @@ mod tests {
             }
             // as an older version left it
             let old = k.with_file_name(k.file_name().unwrap().to_string_lossy().replace("-20", "-21"));
-            std::fs::write(&old, &half).unwrap();
-            std::fs::write(backup::sidecar(&old), format!("{}  x\n", hex(&sha256(&half)))).unwrap();
+            keep(&old, &half);
             chosen("an older version's file");
             back(&half, &k, "K, with an older version's file here");
             back(&whole.flash, &k, "K onto Rockbox, with an older version's file here");
@@ -714,7 +719,7 @@ mod tests {
                 let data = dir.join(format!("{}-{listed}-whole", name.replace(" (", "")));
                 let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
                 let k = named_stock(&data).remove(0);
-                job(&Shape { flash: whole.flash, ..s.clone() }, Cmd::Restore { kind: s.kind, image: k, force: false }, false, &data, &stands).1.writes
+                job(&Shape { flash: whole.flash, ..s.clone() }, Cmd::Restore { kind: s.kind, image: k, force: false, unsummed: false }, false, &data, &stands).1.writes
             };
             assert_eq!(all.last().unwrap().0 as usize, lo, "{name}: the first sector comes last");
             let all = all.len();
@@ -728,7 +733,7 @@ mod tests {
                 let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
                 let k = named_stock(&data).remove(0);
                 let on = |f: &[u8]| Shape { flash: f.to_vec(), ..s.clone() };
-                let back = Cmd::Restore { kind: s.kind, image: k.clone(), force: false };
+                let back = Cmd::Restore { kind: s.kind, image: k.clone(), force: false, unsummed: false };
                 let (r, now) = job_cut(&on(&whole.flash), back.clone(), Some(cut), &data, &stands);
                 assert!(r.is_err() && now.flash[lo..] != s.flash[lo..], "{at}");
                 assert!(!there(&dir, &stands, || backup::is_stock(s.kind, &now.flash)), "{at}: with no other backup here");
@@ -776,7 +781,7 @@ mod tests {
                 let half = mix(&whole.flash, &s.flash, lo, i, false);
                 let year = k.file_name().unwrap().to_string_lossy().split('-').nth(2).unwrap()[..4].to_string();
                 let old = k.with_file_name(k.file_name().unwrap().to_string_lossy().replace(&format!("-{year}"), stamp));
-                std::fs::write(&old, &half).unwrap();
+                keep(&old, &half);
                 let own = there(&data, &stands, || backup::own(s.kind, &[], None));
                 let on = Shape { flash: whole.flash.clone(), ..s.clone() };
                 let (r, p, mut fit) = run_fit(&on, Cmd::FindStock(s.kind), &data, &stands);
@@ -786,7 +791,7 @@ mod tests {
                     assert!(matches!(&own, backup::Own::One(b) if b.path == k), "{at}: {own:?}");
                     assert_eq!(fit, [k.clone()], "{at}");
                     let given = data.join("half.img");
-                    std::fs::write(&given, &half).unwrap();
+                    keep(&given, &half);
                     assert!(there(&data, &stands, || backup::import(s.kind, &given)).is_err(), "{at}: taken as stock");
                 } else {
                     let mut both = vec![k.clone(), old.clone()];
@@ -794,7 +799,7 @@ mod tests {
                     assert!(matches!(&own, backup::Own::Several(v) if v.len() == 2), "{at}: {own:?}");
                     assert_eq!(fit, both, "{at}");
                 }
-                let (r, p) = job(&on, Cmd::Restore { kind: s.kind, image: k, force: false }, false, &data, &stands);
+                let (r, p) = job(&on, Cmd::Restore { kind: s.kind, image: k, force: false, unsummed: false }, false, &data, &stands);
                 assert_eq!(r, Ok(()), "{at}");
                 assert!(p.flash[lo..] == s.flash[lo..], "{at}: the one agreed to");
                 std::fs::remove_dir_all(&data).unwrap();
@@ -848,7 +853,7 @@ mod tests {
             let (r, p, _) = go(&s.flash, put(), stop(n + 1));
             assert!(r.is_err() && p.flash == s.flash && p.mode == Mode::Rom, "{name}: {r:?}");
             let image = named_stock(&data).remove(0);
-            let back = Cmd::Restore { kind: s.kind, image, force: false };
+            let back = Cmd::Restore { kind: s.kind, image, force: false, unsummed: false };
             let (r, p, _) = go(&whole.flash, back.clone(), stop(3));
             assert!(r.is_err() && p.flash[lo..lo + 0x1000] == whole.flash[lo..lo + 0x1000] && p.flash[lo + 0x1000..lo + 0x4000] == s.flash[lo + 0x1000..lo + 0x4000], "{name}: the first sector is left for last");
             let (r, p, events) = go(&whole.flash, back, Switches { stay: true, stop: None });
@@ -870,7 +875,7 @@ mod tests {
         let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
         let (r, p) = job(s, flash(s.kind, sized(s, ids, lo, &dir).0, false), false, &dir, &stands);
         assert_eq!((r, p.mode), (Ok(()), Mode::Rockbox));
-        let back = Cmd::Restore { kind: s.kind, image: named_stock(&dir).remove(0), force: false };
+        let back = Cmd::Restore { kind: s.kind, image: named_stock(&dir).remove(0), force: false, unsummed: false };
         let (r, p) = job(&Shape { flash: p.flash, ..s.clone() }, back, false, &dir, &stands);
         assert_eq!((r, p.mode), (Ok(()), Mode::Stock));
     }
@@ -893,9 +898,9 @@ mod tests {
             lay(&mut f, 0xD01C, &crc.to_le_bytes());
             f
         };
-        let keep = |name: &str, f: &[u8]| {
+        let kept = |name: &str, f: &[u8]| {
             let p = dir.join("backups").join(name);
-            std::fs::write(&p, f).unwrap();
+            keep(&p, f);
             p
         };
         let own = |unit: Option<&backup::Unit>| {
@@ -906,14 +911,14 @@ mod tests {
             })
         };
         let unit = |fp: u32, f: &[u8]| backup::Unit { kind: Kind::Yp3, fingerprint: Some(fp), table: backup::table_line(Kind::Yp3, f) };
-        keep("yp3-0a0a0a0a-20261209-000000-stock.bin", &build(&a, 1));
+        kept("yp3-0a0a0a0a-20261209-000000-stock.bin", &build(&a, 1));
         assert!(own(None).is_empty(), "the YP3-A's");
-        let k = keep("yp3-11111111-20261201-000000-stock.bin", &s);
+        let k = kept("yp3-11111111-20261201-000000-stock.bin", &s);
         assert_eq!(own(None), [k.clone()], "not the YP3-A's, though it is newer");
         // the same firmware twice is no question
-        let k2 = keep("yp3-33333333-20261202-000000-stock.bin", &s);
+        let k2 = kept("yp3-33333333-20261202-000000-stock.bin", &s);
         assert_eq!(own(None), [k2.clone()]);
-        let u = keep("yp3-22222222-20261203-000000-stock.bin", &build(&s, 2));
+        let u = kept("yp3-22222222-20261203-000000-stock.bin", &build(&s, 2));
         assert_eq!(own(None), [u.clone(), k2.clone()], "the user says");
         assert_eq!(own(Some(&unit(0x2222_2222, &s))), [u.clone()]);
         assert_eq!(own(Some(&unit(0x1111_1111, &s))), [k]);
@@ -921,7 +926,7 @@ mod tests {
         assert!(own(Some(&unit(0x2222_2222, &a))).is_empty(), "another partition table");
         // and a restore that has to take another image stops
         let (r, p) = job(&Shape { flash: { let mut f = s.clone(); f[0x1FC010] ^= 1; f }, ..all.iter().find(|x| x.name.starts_with("YP3-S (")).unwrap().clone() },
-            Cmd::Restore { kind: Kind::Yp3, image: dir.join("backups/yp3-0a0a0a0a-20261209-000000-stock.bin"), force: false }, false, &dir, &stands);
+            Cmd::Restore { kind: Kind::Yp3, image: dir.join("backups/yp3-0a0a0a0a-20261209-000000-stock.bin"), force: false, unsummed: false }, false, &dir, &stands);
         assert!(r.as_ref().is_err_and(|e| e.starts_with("E432")) && p.writes.is_empty(), "{r:?}");
     }
 
@@ -938,7 +943,7 @@ mod tests {
             }
             let p = dir.join("x.img");
             std::fs::write(&p, &img).unwrap();
-            let (r, p, o) = run_told(Player::new(s.kind, "5-1", s.flash.clone()), Cmd::Restore { kind: s.kind, image: p, force: true }, false, &dir, &stands);
+            let (r, p, o) = run_told(Player::new(s.kind, "5-1", s.flash.clone()), Cmd::Restore { kind: s.kind, image: p, force: true, unsummed: false }, false, &dir, &stands);
             assert_eq!(r, Ok(()), "{what}");
             assert!(p.flash[0xE000..0x1FB000] == img[0xE000..0x1FB000], "{what}");
             assert_eq!(o.map(|o| (o.restored, o.stock)), Some((true, stock)), "{what}");
@@ -966,11 +971,11 @@ mod tests {
             let name = p.file_name().unwrap().to_string_lossy().to_string();
             let Some(kind) = [Kind::Yp3, Kind::Ts17, Kind::Yp4].into_iter().find(|k| name.starts_with(k.id()) && name.ends_with(".bin")) else { continue };
             let yes = |b: bool| if b { "yes" } else { "no" };
-            match backup::load(&p, kind.geometry().size as usize) {
-                Ok(i) => {
+            match backup::load_sure(kind, &p) {
+                Ok((i, sure)) => {
                     // (and as it would be if rockslop didn't know the build)
                     let at = if kind == Kind::Ts17 { ts17::RESCUE } else { backup::window(kind, &i).map_or(0, |w| w.0) } as usize;
-                    println!("{name}: stock {}, listed {}, half-written sign {}, \"Rockbox\" {}", yes(backup::is_stock(kind, &i)), yes(backup::known(kind, &i).is_some()), yes(backup::marks_unfinished(kind, &i[at..at + 0x1000])), yes(backup::rockbox_in(kind, &i)));
+                    println!("{name}: sure {}, stock {}, listed {}, half-written sign {}, \"Rockbox\" {}", yes(sure), yes(backup::is_stock(kind, &i)), yes(backup::known(kind, &i).is_some()), yes(backup::marks_unfinished(kind, &i[at..at + 0x1000])), yes(backup::rockbox_in(kind, &i)));
                 }
                 Err(_) => println!("{name}: can't be read"),
             }
@@ -1000,10 +1005,10 @@ mod tests {
     /// error screens say, puts back every byte.
     fn comes_back(s: &Shape, hurt: Player, dir: &Path, stands: &Rc<HashMap<String, String>>) {
         let own = dir.join("own.img");
-        std::fs::write(&own, &s.flash).unwrap();
+        keep(&own, &s.flash);
         let now = Shape { flash: hurt.flash, ..s.clone() };
         // (a Lark table rockslop doesn't know is refused with the brakes on)
-        let (r, p) = job(&now, Cmd::Restore { kind: s.kind, image: own, force: false }, s.kind == Kind::Ts17, &dir.join("data"), stands);
+        let (r, p) = job(&now, Cmd::Restore { kind: s.kind, image: own, force: false, unsummed: false }, s.kind == Kind::Ts17, &dir.join("data"), stands);
         assert_eq!(r, Ok(()), "{}: its own backup goes back", s.name);
         assert!(p.flash == s.flash, "{}: as it was", s.name);
     }
@@ -1028,10 +1033,10 @@ mod tests {
         });
         for o in images {
             let p = dir.join(format!("{}.img", o.name.replace([' ', ',', '(', ')'], "_")));
-            std::fs::write(&p, &o.flash).unwrap();
+            keep(&p, &o.flash);
             for force in [false, true] {
                 let p = p.clone();
-                jobs.push((format!("restore [{}]{}", o.name, if force { ", send it" } else { "" }), Box::new(move || Cmd::Restore { kind: s.kind, image: p.clone(), force })));
+                jobs.push((format!("restore [{}]{}", o.name, if force { ", send it" } else { "" }), Box::new(move || Cmd::Restore { kind: s.kind, image: p.clone(), force, unsummed: false })));
             }
         }
         if s.kind == Kind::Yp3 {
@@ -1180,9 +1185,9 @@ mod tests {
             std::fs::create_dir_all(&data).unwrap();
             let package = packages(Kind::Ts17, &all, &data).remove(0).1;
             let own = data.join("own.img");
-            std::fs::write(&own, &stock.flash).unwrap();
+            keep(&own, &stock.flash);
             let install = || flash(Kind::Ts17, package.clone(), false);
-            let back = || Cmd::Restore { kind: Kind::Ts17, image: own.clone(), force: false };
+            let back = || Cmd::Restore { kind: Kind::Ts17, image: own.clone(), force: false, unsummed: false };
             let (r, p) = job(stock, install(), false, &data, &stands);
             assert_eq!(r, Ok(()));
             let rockbox = Shape { flash: p.flash, ..stock.clone() };
@@ -1432,7 +1437,7 @@ mod tests {
         for (name, id) in [("YP4 ", "yp4"), ("M7 ", "m7"), ("D30", "d30")] {
             let s = all.iter().find(|s| s.name.starts_with(name)).unwrap();
             let image = dir.join(format!("{id}.img"));
-            std::fs::write(&image, &s.flash).unwrap();
+            keep(&image, &s.flash);
             let firm = s.boot_end.max(0xc000) as usize;
             let mut core = noise(600, 0x240000 - firm);
             words(&mut core, 0, &[0x0100_1000, 0x1000_1001]);
@@ -1449,7 +1454,7 @@ mod tests {
                 assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
                 assert!(p.flash[..firm] == s.flash[..firm] && p.flash[0x240000..] == s.flash[0x240000..], "{name}: past the image");
             }
-            let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp4, image, force: false }, false, &dir.join("data"), &stands);
+            let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp4, image, force: false, unsummed: false }, false, &dir.join("data"), &stands);
             assert!(r.is_ok(), "{name}: {r:?}");
             assert!(p.flash == s.flash, "{name}: the whole flash is stock's again");
         }

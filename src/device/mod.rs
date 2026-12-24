@@ -512,6 +512,9 @@ pub enum Cmd {
         /// write it whatever it is (the CLI's --effing-send-it): no model,
         /// unit or boot-region checks, only the player's own window
         force: bool,
+        /// the user agreed to an image with no checksum to check it by
+        /// (`backup::load_sure`)
+        unsummed: bool,
     },
     /// Which of the stock backups here fit the player, from its whole flash
     /// (`Event::Stocks`); writes nothing

@@ -468,7 +468,16 @@ or restore was cut short is kept as `other`. (Older versions could mark
 that `stock` too: rockslop goes by what a file holds, not by its name.)
 Return to stock uses the backup of that unit. If several could be its own
 and they differ, it asks which. It never writes another image than the one
-you agreed to. Whatever the image, its boot loader and partition
+you agreed to.
+
+A backup is only taken for good if it matches its `.sha256`, or if its
+firmware is a stock version rockslop knows. One that doesn't match is
+refused (E423). One with no `.sha256` that can be read may be damaged: it is
+never used by itself nor copied anywhere, on this computer or from a card.
+rockslop says so (E433), and restores it only if you agree to that: FLASH
+ANYWAY, or a question in `rockslop-cli` that `--yes` doesn't answer.
+
+Whatever the image, its boot loader and partition
 table must be the player's own: the same model, and the stock version it
 came with. Of those, any stock firmware goes back on, and a backup with
 Rockbox in it only onto its own unit. So another model's backup, or a

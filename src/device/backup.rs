@@ -92,19 +92,29 @@ pub fn list(kind: Kind) -> Vec<Backup> {
 
 /// The backups on this computer that are stock, newest first, with what they
 /// hold. By their contents: versions before 2026-12-24 also named a flash
-/// `-stock` that an install or a restore had half written.
+/// `-stock` that an install or a restore had half written. And only those
+/// that are what they were (`load_sure`).
 pub fn stocks(kind: Kind) -> Vec<(Backup, Vec<u8>)> {
     let named = list(kind).into_iter().filter(|b| b.stock);
-    let all: Vec<_> = named.filter_map(|b| load(&b.path, kind.geometry().size as usize).ok().filter(|i| is_stock(kind, i)).map(|i| (b, i))).collect();
+    let all: Vec<_> = named.filter_map(|b| load_sure(kind, &b.path).ok().filter(|(i, sure)| *sure && is_stock(kind, i)).map(|(i, _)| (b, i))).collect();
     let bad: Vec<bool> = all.iter().map(|(b, i)| altered(kind, i, b.fingerprint, &all)).collect();
     all.into_iter().zip(bad).filter(|(_, bad)| !bad).map(|(x, _)| x).collect()
 }
 
 /// The backups named stock that aren't among `stocks`: half written,
-/// altered since, or not readable.
+/// altered since, without a checksum, or not readable.
 pub fn left_out(kind: Kind) -> Vec<Backup> {
     let good: Vec<PathBuf> = stocks(kind).into_iter().map(|(b, _)| b.path).collect();
     list(kind).into_iter().filter(|b| b.stock && !good.contains(&b.path)).collect()
+}
+
+/// The newest backup here that may be the player's own stock (as `own`
+/// has it) but for its checksum, which can't be read: never taken unless
+/// the user says so.
+pub fn unsummed(kind: Kind, boards: &[Board], unit: Option<&Unit>) -> Option<Backup> {
+    list(kind).into_iter().filter(|b| b.stock).find(|b| {
+        load_sure(kind, &b.path).is_ok_and(|(i, sure)| !sure && is_stock_now(kind, &i, b.fingerprint) && can_be_own(kind, &i, boards, unit.filter(|u| u.kind == kind)))
+    })
 }
 
 /// A stock backup on this computer for one of `boards` (by its known stock
@@ -205,7 +215,7 @@ pub fn can_be_own(kind: Kind, img: &[u8], boards: &[Board], unit: Option<&Unit>)
 /// The newest backup named stock that can't be read, or whose checksum is
 /// wrong: for where there is no other, so that the restore says so.
 pub fn unread(kind: Kind) -> Option<Backup> {
-    list(kind).into_iter().find(|b| b.stock && load(&b.path, kind.geometry().size as usize).is_err())
+    list(kind).into_iter().find(|b| b.stock && load_sure(kind, &b.path).is_err())
 }
 
 /// Whether an image may go back onto the player whose flash is `cur`
@@ -256,7 +266,7 @@ pub fn fitting(kind: Kind, cur: &[u8], boards: &[Board]) -> Vec<(Backup, Vec<u8>
 /// knows it as, else the model its boot region says, and whether it has
 /// Rockbox in it.
 pub fn what(kind: Kind, b: &Backup) -> String {
-    let img = match load(&b.path, kind.geometry().size as usize) {
+    let (img, sure) = match load_sure(kind, &b.path) {
         Ok(i) => i,
         Err(e) => return format!("unreadable: {e}"),
     };
@@ -264,15 +274,22 @@ pub fn what(kind: Kind, b: &Backup) -> String {
         Some((board, v)) => format!("{} stock {v}", board.name()),
         None => {
             let model = super::board::of_image(kind, &img).map_or("model unknown", Board::name);
-            format!("{model}, {}", if is_stock_now(kind, &img, b.fingerprint) { "stock" } else if rockbox_in(kind, &img) { "Rockbox in it" } else { "not whole stock firmware" })
+            let holds = match is_stock_now(kind, &img, b.fingerprint) {
+                true if sure => "stock",
+                true => "no readable checksum file",
+                false if rockbox_in(kind, &img) => "Rockbox in it",
+                false => "not whole stock firmware",
+            };
+            format!("{model}, {holds}")
         }
     }
 }
 
-/// An existing backup with exactly this content, if any.
+/// An existing backup with exactly this content, if any: its file read,
+/// not only its checksum (the file may have been damaged since).
 pub fn find_same(kind: Kind, fingerprint: u32, image: &[u8]) -> Option<Backup> {
     let want = sha256(image);
-    list(kind).into_iter().filter(|b| b.fingerprint == fingerprint).find(|b| read_sum(&b.path) == Some(want))
+    list(kind).into_iter().filter(|b| b.fingerprint == fingerprint).find(|b| read_sum(&b.path) == Some(want) && std::fs::read(&b.path).is_ok_and(|d| d == image))
 }
 
 /// Which unit an image is from: its per-unit sectors' CRC32. The TS17
@@ -653,6 +670,8 @@ pub struct Checked {
     pub stock: bool,
     /// it has Rockbox's name in it
     pub rockbox: bool,
+    /// it is what it was when it was taken (`load_sure`)
+    pub sure: bool,
 }
 
 /// The checks an image from outside the backups folder (the player's card,
@@ -661,7 +680,7 @@ pub struct Checked {
 /// firmware goes. What firmware it is is the caller's call.
 pub fn check_image(kind: Kind, path: &Path) -> Result<Checked, String> {
     let g = kind.geometry();
-    let img = load(path, g.size as usize)?;
+    let (img, sure) = load_sure(kind, path)?;
     let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     if !has_table(kind, &img) {
         return Err(err!(E424, "{name} is not a {} flash backup (no partition table)", kind.name()));
@@ -670,11 +689,12 @@ pub fn check_image(kind: Kind, path: &Path) -> Result<Checked, String> {
     if w.iter().all(|&b| b == 0xff) || w.iter().all(|&b| b == 0) {
         return Err(err!(E425, "{name} has no firmware in it (that part is blank)"));
     }
-    Ok(Checked { rockbox: rockbox_in(kind, &img), known: known(kind, &img), stock: is_stock_now(kind, &img, fingerprint(kind, &img)), data: img })
+    Ok(Checked { sure, rockbox: rockbox_in(kind, &img), known: known(kind, &img), stock: is_stock_now(kind, &img, fingerprint(kind, &img)), data: img })
 }
 
 /// Take a stock image into the backups folder, or find the backup that
-/// already holds it.
+/// already holds it. It gets a checksum there, so one that has none it can
+/// be checked by is refused, unless rockslop knows the firmware.
 pub fn import(kind: Kind, path: &Path) -> Result<Backup, String> {
     let c = check_image(kind, path)?;
     if !c.stock {
@@ -684,6 +704,9 @@ pub fn import(kind: Kind, path: &Path) -> Result<Backup, String> {
             "{name} {}",
             if c.rockbox { "has Rockbox in it: it is not stock firmware" } else { "is not whole stock firmware: an install or a restore was cut short, or something changed it" }
         ));
+    }
+    if !c.sure {
+        return Err(no_sum(path));
     }
     let fp = fingerprint(kind, &c.data);
     match find_same(kind, fp, &c.data) {
@@ -733,6 +756,11 @@ pub fn sidecar(path: &Path) -> PathBuf {
     PathBuf::from(s)
 }
 
+/// What a checksum file says of `image`, as sha256sum has it.
+pub fn sum_line(name: &str, image: &[u8]) -> String {
+    format!("{}  {name}\n", hex(&sha256(image)))
+}
+
 fn read_sum(path: &Path) -> Option<[u8; 32]> {
     let s = std::fs::read_to_string(sidecar(path)).ok()?;
     unhex32(s.split_whitespace().next()?)
@@ -775,23 +803,32 @@ fn store(name: String, image: &[u8]) -> Result<PathBuf, String> {
         return Err(err!(E412, "backup did not read back from disk"));
     }
     std::fs::rename(&tmp, &path).map_err(|e| err!(E413, "backup: {e}"))?;
-    std::fs::write(sidecar(&path), format!("{}  {name}\n", hex(&sha256(image)))).map_err(|e| err!(E414, "backup checksum: {e}"))?;
+    std::fs::write(sidecar(&path), sum_line(&name, image)).map_err(|e| err!(E414, "backup checksum: {e}"))?;
     Ok(path)
 }
 
-/// Load a backup (or any image the user picked) and check it against its
-/// sidecar when there is one.
-pub fn load(path: &Path, size: usize) -> Result<Vec<u8>, String> {
-    let data = std::fs::read(path).map_err(|e| err!(E421, "{}: {e}", path.display()))?;
+/// Load a backup (or any image the user picked), and whether it is sure to
+/// be what it was when it was taken: it matches its checksum file, or its
+/// firmware is a stock build rockslop knows. Without a checksum file that
+/// can be read nothing tells; one that says otherwise is an error.
+pub fn load_sure(kind: Kind, path: &Path) -> Result<(Vec<u8>, bool), String> {
+    let (data, size) = (std::fs::read(path).map_err(|e| err!(E421, "{}: {e}", path.display()))?, kind.geometry().size as usize);
     if data.len() != size {
         return Err(err!(E422, "{} is {} bytes; a full flash image is {size}", path.display(), data.len()));
     }
-    if let Some(want) = read_sum(path) {
-        if sha256(&data) != want {
-            return Err(err!(E423, "{} is damaged (checksum mismatch)", path.display()));
-        }
+    match read_sum(path) {
+        Some(want) if sha256(&data) == want => Ok((data, true)),
+        sum => match (known(kind, &data).is_some(), sum) {
+            (false, Some(_)) => Err(err!(E423, "{} is damaged (checksum mismatch)", path.display())),
+            (sure, _) => Ok((data, sure)),
+        },
     }
-    Ok(data)
+}
+
+/// An image nothing says is undamaged (`load_sure`).
+pub fn no_sum(path: &Path) -> String {
+    let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    err!(E433, "{name} has no readable checksum file (.sha256) beside it, so rockslop can't tell whether it is damaged")
 }
 
 /// Does the image carry Rockbox anywhere (plain, or TS17 cells decoded)?

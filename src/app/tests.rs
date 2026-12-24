@@ -268,7 +268,7 @@ fn the_way_back_and_another_model() {
     b.installed();
     b.app.done_to_stock();
     b.until("the restore", |a| a.screen == Screen::Complete);
-    assert!(matches!(&b.take()[..], [Cmd::Restore { kind: Kind::Yp3, image, force: false }] if image.ends_with(STOCK)));
+    assert!(matches!(&b.take()[..], [Cmd::Restore { kind: Kind::Yp3, image, force: false, .. }] if image.ends_with(STOCK)));
     b.app.repicked(Board::Yp3A);
     b.until("the flag", |a| a.screen == Screen::Complete);
     assert!(matches!(&b.sent()[..], [Cmd::Flag(FlagAction::Set(Board::Yp3A, _))]));
@@ -393,14 +393,32 @@ fn another_player_after_return_to_stock() {
     assert!(matches!(&b.sent()[..], [Cmd::Restore { .. }]));
 }
 
+/// An image and its checksum file, as rockslop keeps one.
+fn keep(p: &Path, img: &[u8]) {
+    std::fs::write(p, img).unwrap();
+    std::fs::write(backup::sidecar(p), backup::sum_line("x", img)).unwrap();
+}
+
+/// A whole YP3 flash with stock firmware rockslop doesn't know.
+fn yp3(name: &str) -> PathBuf {
+    let mut img = vec![0x5au8; Kind::Yp3.geometry().size as usize];
+    img[0xD010..0xD014].copy_from_slice(b"FIRM");
+    img[0xD014..0xD018].copy_from_slice(&0xE000u32.to_le_bytes());
+    img[0xD018..0xD01C].copy_from_slice(&0x17_0000u32.to_le_bytes());
+    let p = backup::dir().join(name);
+    keep(&p, &img);
+    p
+}
+
 /// A whole TS17-family flash, saying it is `model`.
 fn lark(model: &str, name: &str) -> PathBuf {
     use rockslop::device::rdm::{Rdm, XIP_RUN};
     let mut plain = vec![0x5au8; Kind::Ts17.geometry().size as usize];
+    plain[0x1000..0x1004].copy_from_slice(b"ACPT");
     plain[0x1338..0x1358].fill(0);
     plain[0x1338..0x1338 + model.len()].copy_from_slice(model.as_bytes());
     let p = backup::dir().join(name);
-    std::fs::write(&p, Rdm::new().encode(&plain, XIP_RUN)).unwrap();
+    keep(&p, &Rdm::new().encode(&plain, XIP_RUN));
     p
 }
 
@@ -410,7 +428,7 @@ fn lark_with(name: &str, at: usize, data: &[u8]) -> PathBuf {
     let p = lark("xlx_58209_TS17_01", name);
     let mut plain = Rdm::new().decode(&std::fs::read(&p).unwrap(), XIP_RUN);
     plain[at..at + data.len()].copy_from_slice(data);
-    std::fs::write(&p, Rdm::new().encode(&plain, XIP_RUN)).unwrap();
+    keep(&p, &Rdm::new().encode(&plain, XIP_RUN));
     p
 }
 
@@ -506,6 +524,83 @@ fn why_there_is_none() {
     assert_eq!(none(&mut b), "no stock backup on this computer");
     lark_with("ts17-11111111-20261202-000000-stock.bin", 0x14008, b"RBRS");
     assert_eq!(none(&mut b), "not whole stock firmware, so not used: ts17-11111111-20261202-000000-stock.bin");
+}
+
+/// The only backup here has no checksum that can be read: never sent by
+/// RETURN TO STOCK. It is on the UNKNOWN FIRMWARE panel, that says what is
+/// missing, and FLASH ANYWAY sends it with the user's yes, RETRY too. One
+/// whose checksum is wrong has no such button.
+#[test]
+fn a_backup_without_a_checksum() {
+    for (board, name) in [(Board::Ts17, "ts17-11111111-20261201-000000-stock.bin"), (Board::Yp3S, "yp3-11111111-20261201-000000-stock.bin")] {
+        for sum in [None, Some(""), Some("3fa9c21e  x\n"), Some("wrong")] {
+            let mut b = Bench::new(false);
+            std::fs::remove_file(backup::dir().join(STOCK)).unwrap();
+            plug(&[board]);
+            let k = if board == Board::Ts17 { lark("xlx_58209_TS17_01", name) } else { yp3(name) };
+            let side = backup::sidecar(&k);
+            match sum {
+                None => std::fs::remove_file(&side).unwrap(),
+                Some("wrong") => std::fs::write(&side, backup::sum_line("x", b"what it was before")).unwrap(),
+                Some(s) => std::fs::write(&side, s).unwrap(),
+            }
+            b.installed();
+            b.app.done_to_stock();
+            if sum == Some("wrong") {
+                // it is sent, for the restore to say what is wrong with it
+                b.until("the restore", |a| a.screen == Screen::Complete);
+                assert!(matches!(&b.take()[..], [Cmd::Restore { image, unsummed: false, .. }] if *image == k));
+                assert!(b.app.unsure().is_none());
+                continue;
+            }
+            b.until("a job, or the payload screen", NEXT);
+            assert!(b.sent().is_empty(), "{sum:?}");
+            assert_eq!((b.app.screen, b.app.to_stock, b.app.stock.is_none()), (Screen::Payload, true, true));
+            b.app.return_to_stock();
+            assert!(b.sent().is_empty(), "{sum:?}: that button is no yes to it");
+            let u = b.app.unsure().expect("on the panel");
+            assert_eq!((&u.path, u.no_sum), (&k, true));
+            assert!(u.text().contains(".sha256") && !u.text().contains(Doubt::Unlisted.text()), "{}", u.text());
+            assert!(b.app.no_stock.contains(".sha256"), "{}", b.app.no_stock);
+            b.app.restore_anyway(u.path);
+            assert!(matches!(&b.take()[..], [Cmd::Restore { image, force: false, unsummed: true, .. }] if *image == k), "{sum:?}");
+            b.app.go(Screen::Fail);
+            b.app.retry();
+            b.until("a job, or the payload screen", NEXT);
+            assert!(matches!(&b.take()[..], [Cmd::Restore { image, unsummed: true, .. }] if *image == k), "{sum:?}: RETRY");
+        }
+    }
+}
+
+/// With a whole backup here too, that one is it, whichever is newer; and a
+/// file given with no checksum waits for FLASH ANYWAY, not in the backups.
+#[test]
+fn a_file_without_a_checksum() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    let k = lark("xlx_58209_TS17_01", "ts17-11111111-20261201-000000-stock.bin");
+    let bare = lark_with("ts17-11111111-20261202-000000-stock.bin", 0x20000, b"another build");
+    std::fs::remove_file(backup::sidecar(&bare)).unwrap();
+    let p = b.package("a");
+    b.payload(&p);
+    b.app.to_stock = true;
+    assert_eq!(b.app.stock.as_ref().map(|s| &s.path), Some(&k));
+    assert!(b.app.unsure().is_none());
+    let given = b.dir.join("given.bin");
+    let _ = std::fs::remove_file(backup::sidecar(&given));
+    std::fs::copy(&bare, &given).unwrap();
+    let here = backup::list(Kind::Ts17).len();
+    b.app.picked(given.clone());
+    b.until("the check's end", |a| a.stock_rx.is_none());
+    assert!(b.app.unsure().is_some_and(|u| u.no_sum && u.path == given));
+    assert!(b.sent().is_empty() && backup::list(Kind::Ts17).len() == here && !backup::sidecar(&given).exists());
+    // the same with its checksum: only not a firmware rockslop knows
+    keep(&given, &std::fs::read(&bare).unwrap());
+    b.app.picked(given.clone());
+    b.until("the check's end", |a| a.stock_rx.is_none());
+    assert!(b.app.unsure().is_some_and(|u| !u.no_sum && u.text() == Doubt::Unlisted.text()));
+    b.app.restore_anyway(given.clone());
+    assert!(matches!(&b.sent()[..], [Cmd::Restore { image, unsummed: false, .. }] if *image == given));
 }
 
 /// What was wrong with a file given in the image's place: said, and gone
