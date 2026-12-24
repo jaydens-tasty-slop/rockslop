@@ -201,22 +201,25 @@ its `OPEN` list is what can still lose a boot region, with
 
 ## Restore: the image written may not be the one agreed to (2026-12-23)
 - Done 2026-12-24: half-written flashes and other models' images aren't
-  offered, and of several backups that differ the user picks one.
-- Once a restore has read the whole flash and the image doesn't fit, it
-  takes the one backup that does, by itself, with only a warning
-  (`backup::fitting`, real.rs; more than one stops, E432). And an image that
-  does fit is written though the unit's own backup is here too. Either can
-  be another stock version of the same model. Never written: the boot
-  region and the unit's own sectors.
-- Fix: if the image to write isn't the one agreed to, stop with nothing
-  written and name it: the app shows it on the stock panel and asks (a new
-  `Sure` for it), the CLI prints the command to run. The fingerprint: on a
-  YP3 it is a CRC of settings that change as it runs, so a match proves it
-  and no match proves nothing.
+  offered; of several backups that differ the user picks one; and a restore
+  writes the image agreed to or nothing (E432 names those that fit).
+- An image that fits is written though the unit's own backup is here too:
+  it can be another stock build of the same model. The fingerprint could
+  tell: on a YP3 it is a CRC of settings that change as it runs, so a match
+  proves it and no match proves nothing.
 - The TS17 family's probe reads no fingerprint: two of its stock backups
   that differ always ask, though one may be the unit's own.
-- The half-written sign (`backup::marks_unfinished`) was checked against no
-  YP4 or T28M package yet.
+- `backup::altered` has no partition table to go by on the TS17 family: a
+  stock there altered with no rescue stub in it counts as stock.
+- A YP4-family pick from the list carries over to another player of the same
+  model plugged in next (its probe names the model, and the table is the
+  same); the restore's own checks let it through.
+- A backup named `-other` that is really stock isn't offered: only those
+  named `-stock` are looked at.
+- Two units with the same settings sector have the same fingerprint: the
+  backup of one counts as the other's own.
+- `backup::from_card` takes the newest stock image on the card; two there
+  that differ aren't asked about.
 
 ## Accessibility (2026-12-22)
 - The accessible build (`rockbox-yp3access-<tag>`, flavour=accessible) is
