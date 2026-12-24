@@ -2040,7 +2040,13 @@ fn fill(
     if old_boot.as_ref().is_some_and(|p| sdcard::remove(p).is_ok()) {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }
-    let removed = stale.iter().filter(|p| sdcard::remove(p).is_ok()).count();
+    let mut removed = 0;
+    for p in &stale {
+        match sdcard::remove(p) {
+            Ok(()) => removed += 1,
+            Err(e) => ev.warn(format!("could not remove {} from the card ({e}): it is from another build, and won't start", p.strip_prefix(&card.mount).unwrap_or(p).display())),
+        }
+    }
     if removed > 0 {
         ev.dim(format!("removed {removed} stale plugin/codec files"));
     }
@@ -2859,6 +2865,21 @@ mod tests {
         assert_eq!(same, [".rockbox/rocks/kept.rock"]);
         assert!(!mount.join(".rockbox/rocks/old.rock").exists());
         assert_eq!(std::fs::read(mount.join(".rockbox/fallback.fnt")).unwrap(), b"font");
+        // one that can't be removed is told
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let held = mount.join(".rockbox/rocks/held");
+            std::fs::create_dir_all(&held).unwrap();
+            std::fs::write(held.join("old.rock"), b"stale").unwrap();
+            let mode = |m| std::fs::set_permissions(&held, std::fs::Permissions::from_mode(m)).unwrap();
+            mode(0o555);
+            let r = fill_card(Kind::Yp3, &pkg, None, card("vfat"), true, false, &ev);
+            mode(0o755);
+            assert!(r.is_ok(), "{r:?}");
+            let told = rx.try_iter().any(|e| matches!(e, Event::Log(super::super::Lvl::Warn, s) if s.starts_with("could not remove .rockbox/rocks/held/old.rock")));
+            assert!(told || !held.join("old.rock").exists(), "said, or (as root) gone");
+        }
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
