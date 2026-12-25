@@ -1,0 +1,5 @@
+# The one Rust version for tests, `make`'s containers and CI: what is tested
+# is what ships. To change it, change it here, then build and test again.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"

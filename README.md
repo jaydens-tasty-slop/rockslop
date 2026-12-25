@@ -626,6 +626,10 @@ On a Linux host the build needs a Rust toolchain plus the ALSA headers
 (`libasound2-dev` or `alsa-lib`). libusb is vendored and linked in
 statically.
 
+`rust-toolchain.toml` names the one Rust version for the tests, the
+containers and CI. rustup follows it by itself; a distribution's own Rust
+doesn't, so test in the container before a release.
+
 CI (`.github/workflows/build.yml`) runs the tests and the same container
 builds for Linux, Windows and the flatpak, and publishes the release. It
 can't build for macOS (Apple's SDK can't go there): run `make macos` and

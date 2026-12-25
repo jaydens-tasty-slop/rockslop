@@ -1,7 +1,8 @@
 # Portable Linux arm64 build, cross-compiled from x86_64 on Debian bookworm
 # (glibc 2.36) like Containerfile.linux. libasound comes from the arm64
 # multiarch package; GL and X11 are loaded at run time.
-FROM docker.io/library/rust:1-bookworm
+ARG RUST
+FROM docker.io/library/rust:$RUST-bookworm
 RUN dpkg --add-architecture arm64 && apt-get update \
     && apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu libc6-dev-arm64-cross \
         libasound2-dev:arm64 pkg-config \

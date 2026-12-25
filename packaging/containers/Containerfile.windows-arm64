@@ -1,7 +1,8 @@
 # Windows arm64 cross build with llvm-mingw (aarch64-pc-windows-gnullvm).
 # crt-static links libunwind into the .exe; otherwise it needs llvm-mingw's
 # libunwind.dll next to it.
-FROM docker.io/library/rust:1-bookworm
+ARG RUST
+FROM docker.io/library/rust:$RUST-bookworm
 ARG LLVM_MINGW=llvm-mingw-20261020-ucrt-ubuntu-22.04-x86_64
 ARG LLVM_MINGW_SHA256=55064b60b991a1e1e8090b8c2f84e82b22cfe5903d12c159d65064cf5e8ae335
 # GitHub's release download link sometimes answers 504 for minutes at a

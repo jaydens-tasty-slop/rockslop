@@ -1,5 +1,6 @@
 # Windows x86_64 cross build with MinGW-w64.
-FROM docker.io/library/rust:1-bookworm
+ARG RUST
+FROM docker.io/library/rust:$RUST-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 \
     && rm -rf /var/lib/apt/lists/* \
     && rustup target add x86_64-pc-windows-gnu

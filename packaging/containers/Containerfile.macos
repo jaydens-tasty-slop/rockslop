@@ -1,7 +1,8 @@
 # macOS cross build with osxcross. Apple's SDK cannot be redistributed:
 # put MacOSX<ver>.sdk.tar.xz (packed from Xcode, see osxcross's README)
 # in packaging/containers/sdk/ before building this image.
-FROM docker.io/library/rust:1-bookworm
+ARG RUST
+FROM docker.io/library/rust:$RUST-bookworm
 # A new SDK's libc++ needs a new clang (SDK 27's: clang 20.1 or later), newer
 # than Debian's, so clang comes from LLVM's own repository.
 ARG LLVM=21

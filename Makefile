@@ -16,6 +16,8 @@
 #   make package        a release package, see packaging/mkpkg.py --help
 
 PODMAN       ?= podman
+# the version the containers are built with, the same as everywhere else
+RUST         := $(shell sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
 CARGO_VOL     = -v rockslop-cargo:/usr/local/cargo/registry
 # git inside the container reads the version (build.rs) from a checkout
 # owned by another uid
@@ -42,7 +44,7 @@ test:
 	cargo test
 
 image-%:
-	$(PODMAN) build -t rockslop-$* -f packaging/containers/Containerfile.$* packaging/containers
+	$(PODMAN) build --build-arg RUST=$(RUST) -t rockslop-$* -f packaging/containers/Containerfile.$* packaging/containers
 
 linux: image-linux
 	$(RUN) rockslop-linux cargo build --release --target-dir target/linux
