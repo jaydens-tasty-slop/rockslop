@@ -19,7 +19,8 @@ Usage (run from anywhere; paths are ordinary paths):
     The ELF is placed into an erased image by yp3dev/package.py (found next
     to this checkout, or pass --placer), so no stock byte goes in the
     package. Its expect= lines are YP3_BOOT: the flasher refuses a player
-    whose bootloader or partition table differs. --base FILE (a 2 MiB flash
+    whose bootloader or partition table differs. Where the codecs go is
+    read from the ELF. --base FILE (a 2 MiB flash
     image) is optional and only checked against YP3_BOOT.
 
   TS17, from a flat binary (objcopy -O binary of rockbox.elf) or the ELF:
@@ -72,8 +73,12 @@ FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x150
 BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-t28m"), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
-YP3_REGION = (0xE000, 0x150000)     # release firmware + XIP codecs
-YP3_CODECS = 0xE0000                # XIP_CODEC_AREA_START - 0xC00000
+YP3_FIRM = 0xE000                   # release firmware, then the XIP codecs
+YP3_XIP = 0xC00000                  # flash as the CPU reads it
+# The codec area, start and end: the ELF's __xip_codec_area and
+# __xip_codec_area_end. This is for an ELF without the second, from before
+# the YP3-T28M's area moved.
+YP3_CODECS = (0xE0000, 0x150000)
 # What a YP3 package expects of the player's flash: the stock bootloader,
 # and the partition table's header and FIRM entry's name and offset, the
 # same on the YP3, YP3-S and YP3-A. Not the FIRM length after them, which
@@ -155,6 +160,43 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def elf_symbols(path, names):
+    """The values of the ELF32 little-endian file's symbols called `names`."""
+    b = Path(path).read_bytes()
+    if b[:6] != b"\x7fELF\x01\x01":
+        die(f"{path} is not a 32-bit little-endian ELF file")
+    got = {}
+    try:
+        shoff, size, count = *struct.unpack_from("<I", b, 0x20), *struct.unpack_from("<HH", b, 0x2E)
+        heads = [struct.unpack_from("<10I", b, shoff + i * size) for i in range(count)]
+        for h in heads:
+            if h[1] != 2:       # SHT_SYMTAB; h[6] is its string table
+                continue
+            text = heads[h[6]][4]
+            for at in range(h[4], h[4] + h[5], 16):
+                name, value = struct.unpack_from("<II", b, at)
+                name = b[text + name:b.index(0, text + name)].decode("ascii", "replace")
+                if name in names:
+                    got[name] = value
+    except (struct.error, IndexError, ValueError):
+        die(f"{path}: its symbol table can't be read")
+    return got
+
+
+def yp3_codecs(elf):
+    """Where the build's codecs go in flash, and where their area ends."""
+    names = ("__xip_codec_area", "__xip_codec_area_end")
+    got = elf_symbols(elf, names)
+    if names[1] not in got:
+        return YP3_CODECS
+    if names[0] not in got:
+        die(f"{elf} has {names[1]} but no {names[0]}")
+    lo, hi = (got[n] - YP3_XIP for n in names)
+    if not YP3_FIRM < lo < hi <= WRITABLE["yp3"][1] or lo % 4096 or hi % 4096:
+        die(f"{elf}: its codec area {lo:#x}..{hi:#x} can't be one in this flash")
+    return lo, hi
+
+
 def yp3_flash(a):
     placer = Path(a.placer) if a.placer else HERE.parent.parent / "yp3dev" / "package.py"
     if not placer.exists():
@@ -173,17 +215,22 @@ def yp3_flash(a):
         subprocess.run([sys.executable, str(placer), a.elf, str(erased), str(out)], check=True)
         img = bytearray(out.read_bytes())
     # an older placer kept the base's header, and an erased one has none
-    if struct.unpack_from("<I", img, YP3_REGION[0])[0] != YP3_FIRM_HEADER:
-        die(f"{placer} wrote no FIRM header at {YP3_REGION[0]:#x}: it predates erased bases")
+    if struct.unpack_from("<I", img, YP3_FIRM)[0] != YP3_FIRM_HEADER:
+        die(f"{placer} wrote no FIRM header at {YP3_FIRM:#x}: it predates erased bases")
+    codecs, end = yp3_codecs(a.elf)
+    for lo, hi in ((0, YP3_FIRM), (end, len(img))):
+        if img[lo:hi].strip(b"\xff"):
+            die(f"{placer} wrote outside {YP3_FIRM:#x}..{end:#x}, where a release's image goes")
     if a.codecs:
         c = Path(a.codecs).read_bytes()
-        if YP3_CODECS + len(c) > YP3_REGION[1]:
-            die("codecs.flash does not fit below 0x150000")
-        img[YP3_CODECS:YP3_CODECS + len(c)] = c
-    lo, hi = YP3_REGION
-    region = bytes(img[lo:hi]).rstrip(b"\xff")
+        if codecs + len(c) > end:
+            die(f"codecs.flash does not fit below {end:#x}")
+        if img[codecs:end].strip(b"\xff"):
+            die(f"Rockbox runs into its codecs' area at {codecs:#x}")
+        img[codecs:codecs + len(c)] = c
+    region = bytes(img[YP3_FIRM:end]).rstrip(b"\xff")
     region += b"\xff" * (-len(region) % 4096)
-    return [(lo, region)], YP3_BOOT
+    return [(YP3_FIRM, region)], YP3_BOOT
 
 
 def ts17_flash(a):
