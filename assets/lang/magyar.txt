@@ -149,16 +149,6 @@ MODEL
 = MODELL
 {0}: not in this release
 = {0}: nincs ebben a kiadásban
-FLAVOUR
-= VÁLTOZAT
-ENHANCED
-= FEJLESZTETT
-our gestures and themes, made for this touchscreen
-= saját gesztusaink és témáink, ehhez az érintőképernyőhöz
-VANILLA
-= STANDARD
-Rockbox's own touch controls and themes, as upstream ships them
-= a Rockbox saját érintős vezérlése és témái, ahogy a projekt kiadja
 THEME
 = TÉMA
 reset: restart the player before changing any setting

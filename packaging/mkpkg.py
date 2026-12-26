@@ -35,11 +35,6 @@ Usage (run from anywhere; paths are ordinary paths):
   checks it against each unit's own table before writing:
     mkpkg.py yp4 --bin rockbox.bin --card CARD --version V -o out.tar.xz
 
-  Touch players ship two builds per release, --flavour enhanced (ours) and
-  --flavour vanilla (Rockbox's own), as rockbox-<target>-<flavour>-<tag>.tar.xz.
-  The vanilla one names the enhanced themes' settings with --reset: they are
-  dropped from config.cfg when a card switches to it.
-
     The image's first sector is the rescue stub, frozen for good: it must
     hash to TS17_RESCUE_SHA256, and is left out (rockslop carries its own
     copy and writes it once, where a player has none). The package holds
@@ -240,13 +235,12 @@ def main():
     p.add_argument("--codecs")
     p.add_argument("--placer")
     p.add_argument("--target", choices=tuple(WRITABLE))
-    p.add_argument("--flavour", choices=("enhanced", "vanilla", "accessible"),
-                   help="a touch player's build: ours (gestures, themes) or Rockbox's own; name the "
-                        "release asset rockbox-<target>-<flavour>-<tag>.tar.xz. Or the YP3 family's build "
-                        "that speaks (rockbox-yp3access-<tag>.tar.xz)")
+    p.add_argument("--flavour", choices=("accessible",),
+                   help="the YP3 family's build that speaks: name the release asset "
+                        "rockbox-yp3access-<tag>.tar.xz. Every other build has no flavour")
     p.add_argument("--reset", metavar="SETTINGS",
                    help="config.cfg settings to drop when the card had another build (comma-separated, "
-                        "e.g. 'wps,sbs,ui viewport'): a vanilla build's list of the enhanced themes' settings")
+                        "e.g. 'wps,sbs,ui viewport'): those of themes this one can't load")
     p.add_argument("--usb-reload", action="store_true",
                    help="the build loads its settings again when a USB session ends "
                         "(HAVE_USB_SETTINGS_RELOAD): a --reset needs no restart")

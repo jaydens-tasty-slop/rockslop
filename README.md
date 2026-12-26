@@ -41,27 +41,24 @@ stock:
   (`rockslop-cli reader`, or USE A CARD READER after a failed card step,
   does the card in a card reader instead.)
 
-Touch players (the TS28 and the D30) ship two builds in each release:
-**enhanced** (our gestures and themes; the default) and **vanilla**
-(Rockbox's own touch controls and themes). rockslop offers the choice on
-the payload panel (`--vanilla` / `--enhanced` in the CLI) and remembers it.
-Switching is an ordinary flash: the firmware is rewritten, and on the card
-only stale plugins and codecs are removed, so settings, themes and
-playlists stay. One exception: vanilla can't load the enhanced themes, so
-a switch to it drops the theme settings its package names (`reset=`) from
-`config.cfg` (and Rockbox's pending `config.cfg.new`). A build that loads
-its settings again when USB lets go (`usb-reload=yes`) shows the new look
-at once; with an older one, restart the player before changing any
-setting, as the build running during the sync has the old ones in memory. rockslop
-notes the installed build in `.rockbox/rockslop.txt` on the card, so an
-upgrade of the same build keeps everything.
-
 The YP3 family has an **accessible** build in releases that carry one
 (`rockbox-yp3access-<tag>`): it speaks its menus, in English, on a black
 and white screen. Tick ACCESSIBLE BUILD on the payload panel, or pass
 `--accessible` to the CLI (`--standard` goes back). The choice is
 remembered. The voice is on the card, so the player is silent until the
 card is filled.
+
+Switching between the two is an ordinary flash: the firmware is rewritten,
+and on the card only stale plugins and codecs are removed, so settings,
+themes and playlists stay. One exception: a build that can't load the
+other's themes names their settings in its package (`reset=`), and a
+switch to it drops them from `config.cfg` (and Rockbox's pending
+`config.cfg.new`). A build that loads its settings again when USB lets go
+(`usb-reload=yes`) shows the new look at once; with an older one, restart
+the player before changing any setting, as the build running during the
+sync has the old ones in memory. rockslop notes the installed build in
+`.rockbox/rockslop.txt` on the card, so an upgrade of the same build keeps
+everything.
 
 `rockslop` is the graphical flasher and `rockslop-cli` is the command-line
 one. Both are single native binaries for Linux and Windows (x86-64 and
@@ -447,8 +444,7 @@ newest release that isn't a pre-release is for it: its package's MANIFEST
 names it in `boards=`. rockslop reads that from the start of the package
 (a few KiB). So a pre-release can carry a new model for testers
 (`--pre-release`), and publishing the release offers it to everyone.
-The YP3-T28M's builds are its own assets, `rockbox-yp3t28m-enhanced-<tag>`
-and `-vanilla-`.
+The YP3-T28M's build is its own asset, `rockbox-yp3t28m-<tag>`.
 
 ### Backups
 
@@ -554,8 +550,7 @@ A package is a plain `.tar.xz`:
 ```
 MANIFEST              format=2, target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
-                      flavour=enhanced|vanilla  (a touch player's build)
-                      or accessible  (the YP3 family's that speaks),
+                      flavour=accessible  (the YP3 family's build that speaks),
                       reset=wps,sbs,...  (config.cfg settings dropped on a
                                           switch from another build),
                       usb-reload=yes  (the build loads its settings again
@@ -585,8 +580,7 @@ and gives reproducible output under `SOURCE_DATE_EPOCH`:
 packaging/mkpkg.py yp3 --elf rockbox.elf \
     --codecs codecs.flash --card CARD --version 4.0-yp3 -o rockbox-yp3-4.0.tar.xz
 packaging/mkpkg.py ts17 --bin rockbox.bin --card CARD --version 4.0-ts17 -o rockbox-ts17-4.0.tar.xz
-packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 --flavour enhanced \
-    -o rockbox-ts28-enhanced-4.0.tar.xz      # and --flavour vanilla: rockbox-ts28-vanilla-4.0.tar.xz
+packaging/mkpkg.py ts28 --bin rockbox.bin --card CARD --version 4.0-ts28 -o rockbox-ts28-4.0.tar.xz
 packaging/mkpkg.py yp4 --bin rockbox.bin --card CARD --version 4.0-yp4 -o rockbox-yp4-4.0.tar.xz   # or m7, d30
 packaging/mkpkg.py --help
 ```

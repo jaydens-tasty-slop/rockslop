@@ -72,73 +72,53 @@ pub struct Release {
     pub assets: Vec<Asset>,
 }
 
-/// Which of a target's builds: a touch player's two are ours (gestures,
-/// themes) or Rockbox's own; the YP3 family's are the ordinary one
-/// (`Enhanced`, unnamed in its assets) and the accessible one, that speaks.
+/// Which of a target's builds: the ordinary one, or the YP3 family's
+/// accessible one, that speaks.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Flavour {
     #[default]
-    Enhanced,
-    Vanilla,
+    Standard,
     Accessible,
 }
 
 impl Flavour {
-    /// a touch player's two
-    pub const TOUCH: [Flavour; 2] = [Flavour::Enhanced, Flavour::Vanilla];
-
-    /// As asset names and MANIFESTs (`flavour=`) spell it.
+    /// As the CLI's options and the remembered pick spell it (and the
+    /// accessible build's MANIFEST, `flavour=`).
     pub fn id(self) -> &'static str {
         match self {
-            Flavour::Enhanced => "enhanced",
-            Flavour::Vanilla => "vanilla",
+            Flavour::Standard => "standard",
             Flavour::Accessible => "accessible",
         }
     }
 
     pub fn from_id(s: &str) -> Option<Flavour> {
-        [Flavour::Enhanced, Flavour::Vanilla, Flavour::Accessible].into_iter().find(|f| f.id() == s)
+        [Flavour::Standard, Flavour::Accessible].into_iter().find(|f| f.id() == s)
     }
 }
 
 impl Release {
-    /// Its package for `target` (`yp3`, `ts17`): of a touch player's two
-    /// builds the `flavour` one, else its only one. The accessible build is
-    /// never swapped for the ordinary one, which would leave a blind user
-    /// with a silent player.
+    /// Its `flavour` package for `target` (`yp3`, `ts17`). The accessible
+    /// build is never swapped for the ordinary one, which would leave a
+    /// blind user with a silent player.
     pub fn asset(&self, target: &str, flavour: Flavour) -> Option<&Asset> {
-        let mut plain = None;
-        for a in &self.assets {
-            match package_for(&a.name, target) {
-                Some(Some(f)) if f == flavour => return Some(a),
-                Some(None) if flavour != Flavour::Accessible => plain = plain.or(Some(a)),
-                _ => {}
-            }
-        }
-        plain
-    }
-
-    /// Whether it has `target`'s two builds to choose from.
-    pub fn flavours(&self, target: &str) -> bool {
-        Flavour::TOUCH.iter().all(|&f| self.assets.iter().any(|a| package_for(&a.name, target) == Some(Some(f))))
+        self.assets.iter().find(|a| package_for(&a.name, target) == Some(flavour))
     }
 }
 
-/// `rockbox-<target>-<version>.tar.xz`, or a touch player's
-/// `rockbox-<target>-enhanced-<version>.tar.xz` (or `-vanilla-`): the target
-/// exactly (a variant would be `rockbox-yp3dev-...`), and not the `.sha256`
-/// beside it. Its flavour, if it is one of `target`'s packages. The YP3
-/// family's accessible build is `rockbox-yp3access-<version>.tar.xz`, which
-/// a rockslop from before it doesn't take for the ordinary one.
-pub fn package_for(name: &str, target: &str) -> Option<Option<Flavour>> {
-    if target == "yp3" && name.starts_with("rockbox-yp3access-") && name.ends_with(".tar.xz") {
-        return Some(Some(Flavour::Accessible));
-    }
-    let rest = name.strip_prefix("rockbox-")?.strip_prefix(target)?.strip_prefix('-')?;
+/// `rockbox-<target>-<version>.tar.xz`: the target exactly (a variant would
+/// be `rockbox-yp3dev-...`), and not the `.sha256` beside it. Which build it
+/// is, if it is one of `target`'s packages. The YP3 family's accessible one
+/// is `rockbox-yp3access-<version>.tar.xz`, which a rockslop from before it
+/// doesn't take for the ordinary one.
+pub fn package_for(name: &str, target: &str) -> Option<Flavour> {
     if !name.ends_with(".tar.xz") {
         return None;
     }
-    Some(Flavour::TOUCH.into_iter().find(|f| rest.strip_prefix(f.id()).is_some_and(|r| r.starts_with('-'))))
+    if target == "yp3" && name.starts_with("rockbox-yp3access-") {
+        return Some(Flavour::Accessible);
+    }
+    name.strip_prefix("rockbox-")?.strip_prefix(target)?.strip_prefix('-')?;
+    Some(Flavour::Standard)
 }
 
 pub fn is_for(name: &str, target: &str) -> bool {
@@ -149,8 +129,8 @@ fn flavour_file(target: &str) -> PathBuf {
     crate::device::backup::data_dir().join(format!("flavour-{target}"))
 }
 
-/// The build last picked for `target` on this computer (enhanced unless
-/// the user said otherwise).
+/// The build last picked for `target` on this computer (the ordinary one
+/// unless the user said otherwise).
 pub fn chosen_flavour(target: &str) -> Flavour {
     std::fs::read_to_string(flavour_file(target)).ok().and_then(|s| Flavour::from_id(s.trim())).unwrap_or_default()
 }
@@ -173,8 +153,8 @@ pub struct List {
 }
 
 impl List {
-    /// The releases with a package for `target` (the `flavour` build, of
-    /// two), newest first.
+    /// The releases with a package for `target` (the `flavour`
+    /// build), newest first.
     pub fn for_target(&self, target: &str, flavour: Flavour) -> impl Iterator<Item = (&Release, &Asset)> {
         let target = target.to_string();
         self.releases.iter().filter_map(move |r| Some((r, r.asset(&target, flavour)?)))
@@ -193,9 +173,9 @@ impl List {
 
     /// The release whose package says which models `target`'s waiting
     /// ones are offered on (device::board's `waits`): the newest that isn't
-    /// a prerelease, either build.
+    /// a prerelease.
     pub fn deciding(&self, target: &str) -> Option<(&Release, &Asset)> {
-        self.releases.iter().filter(|r| !r.prerelease).find_map(|r| Some((r, Flavour::TOUCH.iter().find_map(|&f| r.asset(target, f))?)))
+        self.latest(target, Flavour::Standard)
     }
 
     /// The release tagged `tag`, with its package for `target`.
@@ -548,11 +528,11 @@ mod tests {
         assert!(!is_for("rockbox-yp3dev-d0ca50f732-261121.tar.xz", "yp3"));
         assert!(!is_for("rockbox-yp3-d0ca50f732-261121.tar.xz", "ts17"));
         assert!(!is_for("yp3-assets-1.tar.xz", "yp3"));
-        // a touch player's two builds
-        assert_eq!(package_for("rockbox-ts28-enhanced-d0ca50f732-261121.tar.xz", "ts28"), Some(Some(Flavour::Enhanced)));
-        assert_eq!(package_for("rockbox-ts28-vanilla-d0ca50f732-261121.tar.xz", "ts28"), Some(Some(Flavour::Vanilla)));
-        assert_eq!(package_for("rockbox-ts28-d0ca50f732-261121.tar.xz", "ts28"), Some(None));
-        assert_eq!(package_for("rockbox-ts28-vanillax-1.tar.xz", "ts28"), Some(None), "a tag, not a flavour");
+        assert_eq!(package_for("rockbox-ts28-d0ca50f732-261121.tar.xz", "ts28"), Some(Flavour::Standard));
+        // the T28M's is its own, not the YP3's
+        assert_eq!(package_for("rockbox-yp3t28m-d0ca50f732-261121.tar.xz", "yp3t28m"), Some(Flavour::Standard));
+        assert_eq!(package_for("rockbox-yp3t28m-d0ca50f732-261121.tar.xz", "yp3"), None);
+        assert_eq!(package_for("rockbox-yp3access-d0ca50f732-261121.tar.xz", "yp3"), Some(Flavour::Accessible));
         assert!(safe_name("rockbox-yp3-d0ca50f732-261121.tar.xz"));
         assert!(!safe_name("../x.tar.xz") && !safe_name("a/b.tar.xz") && !safe_name(".hidden") && !safe_name("a\\b"));
     }
@@ -583,15 +563,15 @@ mod tests {
         ]"#;
         let l = List { releases: parse(body).unwrap(), stale: None };
         assert_eq!(l.releases.len(), 3);
-        let (r, a) = l.latest("yp3", Flavour::Enhanced).unwrap();
+        let (r, a) = l.latest("yp3", Flavour::Standard).unwrap();
         assert_eq!((r.tag.as_str(), r.date.as_str(), a.size), ("d0ca50f732-261121", "2026-11-21", 34000000));
         assert_eq!(a.sha256.map(|s| hex(&s)).as_deref(), Some("47fe9ad6074d83b8d2a0619bdfb66a021bd94ba4e86abdfaeda574952ed038af"));
         // the build inputs aren't firmware; an asset still uploading isn't there
-        assert_eq!(l.for_target("yp3", Flavour::Vanilla).count(), 1);
+        assert_eq!(l.for_target("yp3", Flavour::Standard).count(), 1);
         assert_eq!(l.releases[2].date, "2026-11-19");
-        assert!(l.latest("ts17", Flavour::Enhanced).is_none());
+        assert!(l.latest("ts17", Flavour::Standard).is_none());
         // hidden on GitHub, in the notes or the title: not there
-        assert!(l.find("yp3", "5555555555-261122", Flavour::Enhanced).is_none() && l.find("yp3", "4444444444-261122", Flavour::Enhanced).is_none());
+        assert!(l.find("yp3", "5555555555-261122", Flavour::Standard).is_none() && l.find("yp3", "4444444444-261122", Flavour::Standard).is_none());
         assert!(parse("{\"message\": \"Not Found\"}").is_err());
     }
 
@@ -615,7 +595,7 @@ mod tests {
         let l = List { releases: parse(&body).unwrap(), stale: None };
         let tags: Vec<&str> = l.releases.iter().map(|r| r.tag.as_str()).collect();
         assert_eq!(tags, ["20d91b34e2-261217", "5306a79df3-261217", "b9143f3144-261217", "c5c08b7998-261216"]);
-        assert_eq!(l.latest("yp3", Flavour::Enhanced).unwrap().0.tag, "5306a79df3-261217");
+        assert_eq!(l.latest("yp3", Flavour::Standard).unwrap().0.tag, "5306a79df3-261217");
         assert_eq!(l.deciding("yp3").unwrap().0.tag, "5306a79df3-261217");
     }
 
@@ -632,27 +612,17 @@ mod tests {
     fn flavours() {
         let asset = |n: &str| Asset { name: n.into(), url: String::new(), size: 1, sha256: None };
         let r = |tag: &str, names: &[&str]| Release { id: 1, tag: tag.into(), date: String::new(), prerelease: false, assets: names.iter().map(|n| asset(n)).collect() };
-        let both = r("2", &["rockbox-ts28-enhanced-2.tar.xz", "rockbox-ts28-vanilla-2.tar.xz", "rockbox-ts17-2.tar.xz"]);
-        assert!(both.flavours("ts28") && !both.flavours("ts17"));
-        assert_eq!(both.asset("ts28", Flavour::Vanilla).unwrap().name, "rockbox-ts28-vanilla-2.tar.xz");
-        assert_eq!(both.asset("ts28", Flavour::Enhanced).unwrap().name, "rockbox-ts28-enhanced-2.tar.xz");
-        // a button player's only build, whatever was picked
-        assert_eq!(both.asset("ts17", Flavour::Vanilla).unwrap().name, "rockbox-ts17-2.tar.xz");
-        // before the split: the one build
-        let one = r("1", &["rockbox-ts28-1.tar.xz"]);
-        assert_eq!(one.asset("ts28", Flavour::Vanilla).unwrap().name, "rockbox-ts28-1.tar.xz");
-        assert!(!one.flavours("ts28"));
         // the YP3 family's accessible build: by name only, never in place of
         // the ordinary one, nor the other way round
         let access = r("3", &["rockbox-yp3access-3.tar.xz", "rockbox-yp3-3.tar.xz", "rockbox-ts17-3.tar.xz"]);
         assert_eq!(access.asset("yp3", Flavour::Accessible).unwrap().name, "rockbox-yp3access-3.tar.xz");
-        assert_eq!(access.asset("yp3", Flavour::Enhanced).unwrap().name, "rockbox-yp3-3.tar.xz");
-        assert!(access.asset("ts17", Flavour::Accessible).is_none() && !access.flavours("yp3"));
+        assert_eq!(access.asset("yp3", Flavour::Standard).unwrap().name, "rockbox-yp3-3.tar.xz");
+        assert!(access.asset("ts17", Flavour::Accessible).is_none());
         let without = r("4", &["rockbox-yp3-4.tar.xz"]);
         assert!(without.asset("yp3", Flavour::Accessible).is_none());
         let l = List { releases: vec![without, access], stale: None };
         assert!(l.accessible("yp3") && !l.accessible("ts17"));
         assert_eq!(l.latest("yp3", Flavour::Accessible).unwrap().0.tag, "3");
-        assert_eq!(l.latest("yp3", Flavour::Enhanced).unwrap().0.tag, "4");
+        assert_eq!(l.latest("yp3", Flavour::Standard).unwrap().0.tag, "4");
     }
 }

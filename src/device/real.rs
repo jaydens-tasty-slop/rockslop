@@ -2843,31 +2843,53 @@ mod tests {
         let set_up = |f: Option<&'static str>| write_record(&dir, move |k| if k == "flavour" { f } else { Some("x") }).unwrap();
         std::fs::write(&cfg, themed).unwrap();
         // no note (a card from before): reset
-        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        assert_eq!(reset_settings(&dir, &keys, Some("accessible")).unwrap(), 1);
         assert_eq!(std::fs::read_to_string(&cfg).unwrap(), "volume: -20\n");
-        set_up(Some("vanilla"));
-        // vanilla again (an upgrade): kept
+        set_up(Some("accessible"));
+        // accessible again (an upgrade): kept
         std::fs::write(&cfg, themed).unwrap();
-        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 0);
+        assert_eq!(reset_settings(&dir, &keys, Some("accessible")).unwrap(), 0);
         assert_eq!(std::fs::read_to_string(&cfg).unwrap(), themed);
-        // enhanced has no list: kept
-        assert_eq!(reset_settings(&dir, &[], Some("enhanced")).unwrap(), 0);
-        set_up(Some("enhanced"));
-        // and back to vanilla: reset
-        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        // one without a list: kept
+        assert_eq!(reset_settings(&dir, &[], Some("other")).unwrap(), 0);
+        set_up(Some("other"));
+        // and back to accessible: reset
+        assert_eq!(reset_settings(&dir, &keys, Some("accessible")).unwrap(), 1);
         // a setting changed since boot: Rockbox's config.cfg.new, which
         // the next boot renames over config.cfg, is reset as well
-        set_up(Some("enhanced"));
+        set_up(Some("other"));
         let new = dir.join(".rockbox/config.cfg.new");
         std::fs::write(&cfg, themed).unwrap();
         std::fs::write(&new, "wps: /.rockbox/wps/Rock You.wps\nvolume: -12\n").unwrap();
-        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 1);
+        assert_eq!(reset_settings(&dir, &keys, Some("accessible")).unwrap(), 1);
         assert_eq!(std::fs::read_to_string(&new).unwrap(), "volume: -12\n");
         assert_eq!(std::fs::read_to_string(&cfg).unwrap(), "volume: -20\n");
         // no config.cfg at all (a fresh card): nothing to do
         std::fs::remove_file(&cfg).unwrap();
         std::fs::remove_file(&new).unwrap();
-        assert_eq!(reset_settings(&dir, &keys, Some("vanilla")).unwrap(), 0);
+        assert_eq!(reset_settings(&dir, &keys, Some("accessible")).unwrap(), 0);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A package from when the touch players had two builds still installs,
+    /// theme reset included: its MANIFEST's `flavour=` is only a word now.
+    #[test]
+    fn a_package_that_names_an_old_flavour() {
+        let dir = std::env::temp_dir().join(format!("rockslop-test-flavour-{}", std::process::id()));
+        let mount = dir.join("card");
+        std::fs::create_dir_all(mount.join(".rockbox")).unwrap();
+        let ev = Sink(std::sync::mpsc::channel().0);
+        let cfg = mount.join(".rockbox/config.cfg");
+        for (lines, left) in [("flavour=enhanced\n", "wps: x\nvolume: -20\n"), ("flavour=vanilla\nreset=wps\n", "volume: -20\n"), ("", "wps: x\nvolume: -20\n")] {
+            std::fs::write(&cfg, "wps: x\nvolume: -20\n").unwrap();
+            let path = dir.join("p.tar.xz");
+            let files: [(&str, &[u8]); 2] = [("flash/0x00015000.bin", b"core"), ("card/.rockbox/a.txt", b"a")];
+            std::fs::write(&path, crate::pkg::tests::package_of(&format!("format=2\ntarget=ts28\nversion=x\n{lines}"), &files)).unwrap();
+            let pkg = card_package(Kind::Ts17, &path, &ev).unwrap();
+            let card = sdcard::Card { mount: mount.clone(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+            fill_card(Kind::Ts17, &pkg, None, card, true, false, &ev).unwrap();
+            assert_eq!(std::fs::read_to_string(&cfg).unwrap(), left, "{lines:?}");
+        }
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

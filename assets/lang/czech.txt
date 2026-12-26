@@ -149,16 +149,6 @@ MODEL
 = MODEL
 {0}: not in this release
 = {0}: není v tomto vydání
-FLAVOUR
-= VARIANTA
-ENHANCED
-= VYLEPŠENÁ
-our gestures and themes, made for this touchscreen
-= naše gesta a motivy, vytvořené pro tento dotykový displej
-VANILLA
-= STANDARDNÍ
-Rockbox's own touch controls and themes, as upstream ships them
-= dotykové ovládání a motivy samotného Rockboxu, jak je vydává projekt
 THEME
 = MOTIV
 reset: restart the player before changing any setting

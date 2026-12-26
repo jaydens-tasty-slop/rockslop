@@ -146,7 +146,7 @@ waiting for the card
 CANCEL
 # a card with no name of its own
 a card
-# {0} = what rockslop put on it last time, such as "yp4 4.0 enhanced"
+# {0} = what rockslop put on it last time, such as "yp3 4.0 accessible"
 rockslop set this card up before: {0}
 # {0} = the player's name, such as "YP4"
 Copy the {0}'s card files onto this card?
@@ -202,15 +202,6 @@ BUILD
 MODEL
 # {0} = a player model, or "YP3-S or YP3-A": this release doesn't run on it
 {0}: not in this release
-# touch players come in two builds; the user picks one (like ice cream: the
-# plain one, or one with extras)
-FLAVOUR
-# ours: extra touch gestures and themes
-ENHANCED
-our gestures and themes, made for this touchscreen
-# Rockbox as its project ships it
-VANILLA
-Rockbox's own touch controls and themes, as upstream ships them
 # a box to tick on the same panel: the YP3's build for blind people, that
 # reads its menus aloud
 ACCESSIBLE BUILD

@@ -117,7 +117,7 @@ impl Leaf {
 /// doesn't wait is taken as released (a flash says if it isn't); one that
 /// waits isn't.
 pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool {
-    let built = list.is_none_or(|l| Flavour::TOUCH.iter().any(|&f| l.for_target(b.target(), f).next().is_some()));
+    let built = list.is_none_or(|l| l.for_target(b.target(), Flavour::Standard).next().is_some());
     built && b.listed(listed)
 }
 
@@ -457,7 +457,7 @@ mod tests {
     }
 
     /// Releases, newest first: tag, prerelease, the targets it has
-    /// packages for (`ts28-enhanced`: one of a touch player's two).
+    /// packages for.
     fn rels(r: &[(&str, bool, &[&str])]) -> List {
         use crate::releases::{Asset, Release};
         let releases = r
@@ -498,11 +498,11 @@ mod tests {
             assert!(offered(b, Some(&l), None) && offered(b, None, None), "{b:?}");
         }
         assert!(!offered(Board::Ts28, Some(&l), None), "no TS28 build");
-        // the T28M's builds are its own, not the YP3's
-        let l = rels(&[("c0ffee0001-261220", false, &["yp3t28m-enhanced", "yp3t28m-vanilla"]), ("b9143f3144-261217", false, &["yp3"])]);
+        // the T28M's build is its own, not the YP3's
+        let l = rels(&[("c0ffee0001-261220", false, &["yp3t28m"]), ("b9143f3144-261217", false, &["yp3"])]);
         assert_eq!(l.deciding("yp3").map(|(r, _)| r.tag.as_str()), Some("b9143f3144-261217"));
         let (r, a) = l.deciding("yp3t28m").unwrap();
-        assert_eq!((r.tag.as_str(), a.name.as_str()), ("c0ffee0001-261220", "rockbox-yp3t28m-enhanced-c0ffee0001-261220.tar.xz"));
+        assert_eq!((r.tag.as_str(), a.name.as_str()), ("c0ffee0001-261220", "rockbox-yp3t28m-c0ffee0001-261220.tar.xz"));
         assert!(offered(Board::Yp3T28m, Some(&l), Some(&ids(&["yp3-t28m"]))));
         assert!(!offered(Board::Yp3T28m, Some(&l), Some(&with_v)));
         assert!(!offered(Board::Yp3T28m, Some(&rels(&[("b9143f3144-261217", false, &["yp3"])])), Some(&ids(&["yp3-t28m"]))));

@@ -41,12 +41,10 @@
 //! yp3-a) works too. The YP4, M7 and D30 can't report their battery in
 //! download mode, and theirs may close soon after it opens: rockslop asks
 //! first, then waits for the player (switched off, M held while USB goes
-//! in) and starts the moment it answers. Touch
-//! players have two builds in a release: --enhanced (ours: gestures,
-//! themes; the default) or --vanilla (Rockbox's own). The pick is
-//! remembered, and switching is an ordinary flash: settings stay. The YP3
+//! in) and starts the moment it answers. The YP3
 //! family has a build that speaks its menus: --accessible (and --standard
-//! for the ordinary one again), remembered too.
+//! for the ordinary one again). The pick is remembered, and switching is an
+//! ordinary flash: settings stay.
 //!
 //! Options: --yes (don't ask), --wait SECS (how long to wait for the
 //! player, default 300), --demo (a simulated player; touches nothing),
@@ -175,7 +173,6 @@ Options:
   --player-lang NAME    The language of Rockbox's menus.
   --accessible          The YP3 family's build that speaks its menus (English).
                         Remembered. --standard goes back to the ordinary one.
-  --vanilla, --enhanced Which build a touch player gets.
   --no-backsies         Sign the first flash's waiver without typing it.
   --as-is               triage: don't go through download mode.
   --new                 triage: only a player plugged in after the start.
@@ -305,9 +302,8 @@ fn main() -> ExitCode {
                 eprintln!("still comes first.");
                 args.remove(i);
             }
-            "--vanilla" | "--enhanced" | "--accessible" | "--standard" => {
-                // (the YP3 family's ordinary build has no name of its own)
-                o.flavour = Some(Flavour::from_id(&args[i][2..]).unwrap_or_default());
+            "--accessible" | "--standard" => {
+                o.flavour = Flavour::from_id(&args[i][2..]);
                 args.remove(i);
             }
             "--player-lang" if i + 1 < args.len() => {
@@ -1088,18 +1084,14 @@ fn releases(target: Option<&str>) -> Result<(), String> {
     }
     let targets = target.map_or(vec!["yp3", "yp3t28m", "ts17", "ts28"], |t| vec![t]);
     let mut any = false;
-    // a touch player's two builds, and the YP3's accessible one: a line each
-    let pairs = targets.into_iter().flat_map(|t| [Flavour::Enhanced, Flavour::Vanilla, Flavour::Accessible].map(|f| (t, f)));
+    // the YP3 family's accessible build has lines of its own
+    let pairs = targets.into_iter().flat_map(|t| [Flavour::Standard, Flavour::Accessible].map(|f| (t, f)));
     for (t, f) in pairs {
         let latest = list.latest(t, f).map(|(r, _)| r.id);
         for (r, a) in list.for_target(t, f) {
-            let two = r.flavours(t);
-            if f == Flavour::Vanilla && !two {
-                continue;
-            }
             any = true;
             let mut notes = Vec::new();
-            if two || f == Flavour::Accessible {
+            if f == Flavour::Accessible {
                 notes.push(f.id());
             }
             if Some(r.id) == latest {
@@ -1122,8 +1114,8 @@ fn releases(target: Option<&str>) -> Result<(), String> {
 
 /// Release `version` (the latest without one) of `kind`'s package,
 /// downloaded unless it is here already.
-/// `flavour`: a touch player's build, if named (remembered then); else the
-/// one picked last time, enhanced at first.
+/// `flavour`: the build, if named (remembered then); else the one picked
+/// last time, the ordinary one at first.
 fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Result<PathBuf, String> {
     let name = target_name(target);
     if let Some(f) = flavour {
@@ -1142,10 +1134,7 @@ fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Resul
         None => list.latest(target, flavour).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
     let (r, a) = found;
-    if r.flavours(target) {
-        let other = if flavour == Flavour::Enhanced { "--vanilla" } else { "--enhanced" };
-        println!("{name} {}, {}, the {} build (the other: {other})", r.tag, r.date, flavour.id());
-    } else if flavour == Flavour::Accessible {
+    if flavour == Flavour::Accessible {
         println!("{name} {}, {}, the accessible build: it speaks once its card is filled (the ordinary one: --standard)", r.tag, r.date);
     } else {
         println!("{name} {}, {}", r.tag, r.date);

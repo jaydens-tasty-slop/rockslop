@@ -202,7 +202,7 @@ pub struct Offer {
     pub size: u64,
     pub fs: String,
     /// what rockslop last put on it, from its `.rockbox/rockslop.txt`
-    /// ("yp4 4.0 enhanced"): a card rockslop has set up before
+    /// ("yp3 4.0 accessible"): a card rockslop has set up before
     pub record: Option<String>,
 }
 

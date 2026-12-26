@@ -358,8 +358,8 @@ impl Package {
     }
 
     /// The config.cfg settings to drop when the card had another build of
-    /// this player (MANIFEST `reset=wps,sbs,ui viewport`): a touch player's
-    /// vanilla build can't load the enhanced one's themes.
+    /// this player (MANIFEST `reset=wps,sbs,ui viewport`), whose themes it
+    /// can't load.
     pub fn reset(&self) -> Vec<String> {
         self.get("reset").map(|v| v.split(',').map(str::trim).filter(|k| !k.is_empty()).map(String::from).collect()).unwrap_or_default()
     }

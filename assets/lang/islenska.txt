@@ -149,16 +149,6 @@ MODEL
 = GERÐ
 {0}: not in this release
 = {0}: ekki í þessari útgáfu
-FLAVOUR
-= AFBRIGÐI
-ENHANCED
-= BÆTT
-our gestures and themes, made for this touchscreen
-= okkar bendingar og þemu, gerð fyrir þennan snertiskjá
-VANILLA
-= STÖÐLUÐ
-Rockbox's own touch controls and themes, as upstream ships them
-= snertistýringar og þemu Rockbox sjálfs, eins og verkefnið sendir þau frá sér
 THEME
 = ÞEMA
 reset: restart the player before changing any setting

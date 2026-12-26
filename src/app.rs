@@ -72,7 +72,7 @@ pub struct Opts {
     pub kind: Kind,
     /// the YP3 model whose steps to show first (the demo's `--board`)
     pub board: Option<Board>,
-    /// the touch build picked to start with (the demo's `--flavour`)
+    /// the build picked to start with (the demo's `--flavour accessible`)
     pub flavour: Option<Flavour>,
     pub package: Option<PathBuf>,
     /// a fixed pointer position (screenshots)
@@ -2355,7 +2355,7 @@ impl App {
         langslot::choose(&self.pkg.as_ref()?.langs, self.lang_pick.as_deref(), self.lang_had.as_deref(), ui)
     }
 
-    /// The build picked for this target, of a touch player's two.
+    /// The build picked for this target: the ordinary or the accessible one.
     fn flavour(&self) -> Flavour {
         self.flavours.get(self.target()).copied().unwrap_or_default()
     }
@@ -2369,7 +2369,7 @@ impl App {
         }
     }
 
-    /// The user picked a touch player's other build: remembered, and this
+    /// The user picked the target's other build: remembered, and this
     /// release's package of it fetched instead.
     fn pick_flavour(&mut self, f: Flavour) {
         let t = self.target();
@@ -4489,35 +4489,7 @@ impl App {
                     }
                 }
                 y += 26.0;
-                // a touch player's two builds: which one (enhanced unless
-                // the user said otherwise)
                 let target = self.target();
-                if p.from.as_ref().is_some_and(|f| f.rel.flavours(target)) {
-                    y += 6.0;
-                    let cur = self.flavour();
-                    text::draw_fit(&self.g, Face::Mono, tr("FLAVOUR"), vec2(inner.x, y), 11.0, pal::alpha(pal::DIM, a), Align::Left, kw - 8.0);
-                    let x0 = inner.x + kw - 10.0;
-                    let bw = (inner.x + inner.w - x0 - 8.0) / 2.0;
-                    let mut lines = 0;
-                    for (k, f) in Flavour::TOUCH.into_iter().enumerate() {
-                        let (label, what) = match f {
-                            Flavour::Enhanced => (tr("ENHANCED"), tr("our gestures and themes, made for this touchscreen")),
-                            _ => (tr("VANILLA"), tr("Rockbox's own touch controls and themes, as upstream ships them")),
-                        };
-                        let r = Rect::new(x0 + k as f32 * (bw + 8.0), y - 18.0, bw, 28.0);
-                        let tone = if f == cur { Tone::Primary } else { Tone::Secondary };
-                        if ui::button(&mut self.ui, &self.g, r, label, tone, a, true) && f != cur {
-                            flavour_pick = Some(f);
-                        }
-                        let w = ui::wrap(&self.g, Face::Mono, what, 10.0, bw - 6.0);
-                        for (n, l) in w.iter().take(3).enumerate() {
-                            let c = if f == cur { pal::ICE } else { pal::DIM };
-                            text::draw(&self.g, Face::Mono, l, vec2(r.x + 3.0, r.y + r.h + 14.0 + n as f32 * 12.0), 10.0, pal::alpha(c, a), Align::Left);
-                        }
-                        lines = lines.max(w.len().min(3));
-                    }
-                    y += 18.0 + lines as f32 * 12.0 + 16.0;
-                }
                 // the YP3 family's build that speaks: a box to tick
                 if p.from.is_some() && matches!(&self.rels, Rels::Ready(l) if l.accessible(target)) {
                     y += 6.0;
@@ -4534,7 +4506,7 @@ impl App {
                         draw_line(b.x + 8.0, b.y + 13.0, b.x + 14.0, b.y + 5.0, 2.5, c);
                     }
                     if self.ui.click(over, Sfx::Click) {
-                        flavour_pick = Some(if on { Flavour::Enhanced } else { Flavour::Accessible });
+                        flavour_pick = Some(if on { Flavour::Standard } else { Flavour::Accessible });
                     }
                     let what = tr("speaks its menus (in English), black and white screen");
                     let w = ui::wrap(&self.g, Face::Mono, what, 10.0, inner.x + inner.w - b.x - 34.0);
@@ -6204,7 +6176,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
-            assets: ["yp3", "yp3access", "ts17", "ts28-enhanced", "ts28-vanilla", "yp4", "m7", "d30-enhanced", "d30-vanilla"]
+            assets: ["yp3", "yp3access", "ts17", "ts28", "yp4", "m7", "d30"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })
                 .collect(),
