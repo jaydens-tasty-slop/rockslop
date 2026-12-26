@@ -304,8 +304,19 @@ struct Body {
 }
 
 /// A model under construction.
+/// Straight pieces a bowed edge is drawn in.
+const BOW_STEPS: usize = 12;
+
+/// How far in from its middle a bowed edge is, `x` of the way to the side.
+fn sag(bow: f32, x: f32) -> f32 {
+    bow * x * x
+}
+
 struct Build {
     half: Vec3,
+    /// how much lower the top edge (and higher the bottom one) is at the
+    /// sides than in the middle: a slab's
+    bow: f32,
     shape: Shape,
     polys: Vec<Poly>,
     fill: TriBatch,
@@ -316,8 +327,12 @@ struct Build {
 }
 
 impl Build {
-    /// The shell, the glass and the panel's frame.
     fn new(body: &Body) -> Build {
+        Build::bowed(body, 0.0)
+    }
+
+    /// The shell, the glass and the panel's frame.
+    fn bowed(body: &Body, bow: f32) -> Build {
         let half = body.size / 2.0;
         let shape = match body.shape {
             Shape::Slab { corner, front, back } => Shape::Slab { corner, front: front.min(half.z), back: back.min(half.z) },
@@ -325,7 +340,7 @@ impl Build {
         };
         let split = body.split.map(|f| half.y - f * body.size.y);
         let mut b =
-            Build { half, shape, polys: Vec::new(), fill: TriBatch::default(), anchors: Vec::new(), lcd_center: Vec3::ZERO, lcd_size: body.lcd.1, split };
+            Build { half, bow, shape, polys: Vec::new(), fill: TriBatch::default(), anchors: Vec::new(), lcd_center: Vec3::ZERO, lcd_size: body.lcd.1, split };
         match shape {
             Shape::Slab { corner, front, back } => b.slab(corner, front, back),
             Shape::Tube { n } => b.tube(n),
@@ -333,7 +348,15 @@ impl Build {
 
         // --- the glass, and the panel's frame, laid on the front
         let (gc, gh, gr) = body.glass;
-        let glass: Vec<Vec2> = rrect(gh.x, gh.y, gr, 4).into_iter().map(|(p, _)| p).collect();
+        // (its top follows the body's)
+        let mut glass: Vec<Vec2> = rrect(gh.x, gh.y, gr, 4).into_iter().map(|(p, _)| p).collect();
+        if bow > 0.0 {
+            let (r, l) = (glass[4], glass[5]);
+            glass.splice(5..5, (1..BOW_STEPS).map(|k| r.lerp(l, k as f32 / BOW_STEPS as f32)));
+            for p in glass.iter_mut().filter(|p| p.y > 0.0) {
+                p.y -= sag(bow, (p.x + gc.x) / half.x);
+            }
+        }
         b.trace(b.at(Side::Front, gc.x, gc.y), &glass, 0.004, true, Part::Face);
         let (lc, size) = body.lcd;
         let s = b.at(Side::Front, lc.x, lc.y);
@@ -362,7 +385,17 @@ impl Build {
         let last = if front + back >= 2.0 * hd - 1e-4 { steps - 1 } else { steps };
         cross.extend((0..=last).rev().map(|i| quarter(i, -1.0, back)));
         let seg = 7;
-        let loop_at = |o: f32| -> Vec<(Vec2, Vec2)> { rrect(hw + o, hh + o, corner + o, seg) };
+        let bent = if self.bow > 0.0 { BOW_STEPS - 1 } else { 0 };
+        let bow = self.bow;
+        let loop_at = |o: f32| -> Vec<(Vec2, Vec2)> {
+            let mut l = rrect(hw + o, hh + o, corner + o, seg);
+            // points along the bottom and top edges, for the bow
+            for i in [3 * (seg + 1), seg + 1] {
+                let (a, b) = (l[i - 1], l[i]);
+                l.splice(i..i, (1..=bent).map(|k| (a.0.lerp(b.0, k as f32 / BOW_STEPS as f32), a.1)));
+            }
+            l.into_iter().map(|(p, n)| (vec2(p.x, p.y - p.y.signum() * sag(bow, p.x / hw)), n)).collect()
+        };
         let loops: Vec<Vec<(Vec2, Vec2)>> = cross.iter().map(|&(o, ..)| loop_at(o)).collect();
         let mut rings: Vec<Vec<u16>> = Vec::new();
         for (ring, &(_, z, n2, i, r)) in loops.iter().zip(&cross) {
@@ -394,11 +427,12 @@ impl Build {
             }
         }
         // longitudinal wires at corner arc samples and edge midpoints
-        for i in 0..loops[0].len() {
+        for i in 0..4 * (seg + 1) {
             let in_corner = i % (seg + 1);
             if !(in_corner == 0 || in_corner == seg || in_corner == seg / 2 + 1) {
                 continue;
             }
+            let i = i + if i > seg { bent } else { 0 } + if i >= 3 * (seg + 1) { bent } else { 0 };
             let pts = loops.iter().zip(&cross).map(|(l, &(_, z, ..))| vec3(l[i].0.x, l[i].0.y, z)).collect();
             self.line(pts, false, Part::Minor);
         }
@@ -490,7 +524,7 @@ impl Build {
                 let r = (corner - i).max(0.0);
                 let (along, across, a) = if axis == 0 { (h.x, h.y, q.y) } else { (h.y, h.x, q.x) };
                 let k = (a.abs() - (across - i - r)).max(0.0);
-                along - i - r + (r * r - k * k).max(0.0).sqrt()
+                along - i - r + (r * r - k * k).max(0.0).sqrt() - if axis == 1 { sag(self.bow, q.x / h.x) } else { 0.0 }
             }
             Shape::Tube { n } => {
                 let round = |a: f32, ha: f32, hb: f32| hb * (1.0 - (a.abs() / ha).min(1.0).powf(n)).powf(1.0 / n);
@@ -940,15 +974,15 @@ fn yp3_v() -> Build {
 /// round and its power key; the volume keys and M down the right edge,
 /// microSD and the reset pinhole on the left, the jack on top, USB-C on
 /// the bottom, a clip down the back and the speaker beside its hinge.
-/// Scaled by its 1.8" panel.
+/// The top and bottom edges bow outwards. Scaled by its 1.8" panel.
 fn yp3_c() -> Build {
-    let mut b = Build::new(&Body {
+    let mut b = Build::bowed(&Body {
         size: vec3(3.8, 6.3, 1.2),
         shape: Shape::Slab { corner: 0.4, front: 0.15, back: 0.3 },
         glass: (vec2(0.0, 0.88), vec2(1.72, 2.1), 0.2),
         lcd: (vec2(0.0, 0.98), vec2(2.8, 3.5)),
         split: None,
-    });
+    }, 0.29);
     let y = b.down(0.855);
     b.box_key(vec2(-1.12, y), vec2(0.38, 0.33), Feature::Left, Mark::Sym(PREV));
     b.front_key(vec2(0.0, y), 0.4, Feature::Select, Mark::Sym(PLAY_PAUSE));
