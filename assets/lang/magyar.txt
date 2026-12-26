@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Vannak hangerőgombok oldalt?
 keys you press on an edge
 = az élen nyomható gombok
+Is there a clip on the back?
+= Van csipesz a hátoldalán?
+to wear it on a belt or a pocket
+= övre vagy zsebre csíptetéshez
 Are there separate M and Back keys next to the round pad?
 = Van külön M és Back gomb a kerek pad mellett?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = bekapcsoló- és hangerőgombok oldalt
 calls itself MP3-01F
 = MP3-01F-nek nevezi magát
+a clip on the back
+= csipesz a hátoldalán
+three keys in a row under the screen
+= három gomb egy sorban a képernyő alatt
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- és M a jobb szélen
+USB-C port on the bottom, headphones on top
+= USB-C csatlakozó alul, fejhallgató felül
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Próbáld először: Le (keréken VOL), aztán Bal (előző), aztán Jobb (következő), aztán VOL+, ha oldalt vannak hangerőgombjai, aztán a többit.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

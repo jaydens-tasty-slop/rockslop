@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Finns det volymknappar på sidan?
 keys you press on an edge
 = knappar du trycker på en kant
+Is there a clip on the back?
+= Finns det en klämma på baksidan?
+to wear it on a belt or a pocket
+= för att bära den i bältet eller på fickan
 Are there separate M and Back keys next to the round pad?
 = Finns det separata M- och Bakåt-knappar vid den runda plattan?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = ström- och volymknappar på sidan
 calls itself MP3-01F
 = kallar sig MP3-01F
+a clip on the back
+= en klämma på baksidan
+three keys in a row under the screen
+= tre knappar i rad under skärmen
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- och M på högra kanten
+USB-C port on the bottom, headphones on top
+= USB-C-port nertill, hörlurar upptill
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prova först Ner (VOL på ett hjul), sedan Vänster (föregående), sedan Höger (nästa), sedan VOL+ om den har volymknappar på sidan, sedan de andra.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

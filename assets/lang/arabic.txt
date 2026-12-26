@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = هل توجد مفاتيح صوت على الجانب؟
 keys you press on an edge
 = مفاتيح تضغطها على الحافة
+Is there a clip on the back?
+= هل يوجد مشبك في الخلف؟
+to wear it on a belt or a pocket
+= لتعليقه على حزام أو جيب
 Are there separate M and Back keys next to the round pad?
 = هل يوجد مفتاحا M ورجوع منفصلان بجانب اللوحة المستديرة؟
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = مفتاح التشغيل ومفاتيح الصوت على الجانب
 calls itself MP3-01F
 = يسمّي نفسه MP3-01F
+a clip on the back
+= مشبك في الخلف
+three keys in a row under the screen
+= ثلاثة أزرار في صف تحت الشاشة
+Vol+, Vol- and M on the right edge
+= أزرار Vol+ و Vol- و M على الحافة اليمنى
+USB-C port on the bottom, headphones on top
+= منفذ USB-C في الأسفل، والسماعات في الأعلى
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = جرّب أسفل أولًا (VOL في العجلة)، ثم يسار (السابق)، ثم يمين (التالي)، ثم VOL+ إن كانت له مفاتيح صوت على الجانب، ثم البقية.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

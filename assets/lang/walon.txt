@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Nia-t-i des bouts di sonoré so l' costé?
 keys you press on an edge
 = bouts ki vos clitchîz so on bwérd
+Is there a clip on the back?
+= Nia-t-i on clip padrî?
+to wear it on a belt or a pocket
+= po l' mete al cingue ou al potche
 Are there separate M and Back keys next to the round pad?
 = Nia-t-i des bouts M et Rivenu a pårt di costé do rond?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = bouts d' alumaedje et di sonoré so l' costé
 calls itself MP3-01F
 = si lome MP3-01F
+a clip on the back
+= on clip padrî
+three keys in a row under the screen
+= troes botons e roye pa dzo l' waitroûle
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- eyet M so l' bwérd droet
+USB-C port on the bottom, headphones on top
+= pôrt USB-C dizo, casse audio dizeu
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Sayîz d' abord Bas (VOL so ene roye), pwis Gåche (di dvant), pwis Drwat (shuvant), pwis VOL+ s' il a des bouts di sonoré so l' costé, pwis les ôtes.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

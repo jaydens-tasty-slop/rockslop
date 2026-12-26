@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Ar šone yra garsumo klavišai?
 keys you press on an edge
 = klavišai, spaudžiami krašte
+Is there a clip on the back?
+= Ar gale yra spaustukas?
+to wear it on a belt or a pocket
+= nešioti prie diržo ar kišenės
 Are there separate M and Back keys next to the round pad?
 = Ar šalia apvalaus kilimėlio yra atskiri M ir Back klavišai?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = maitinimo ir garsumo klavišai šone
 calls itself MP3-01F
 = vadina save MP3-01F
+a clip on the back
+= spaustukas gale
+three keys in a row under the screen
+= trys mygtukai eilėje po ekranu
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- ir M dešiniajame krašte
+USB-C port on the bottom, headphones on top
+= USB-C lizdas apačioje, ausinės viršuje
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Pirma bandyk Žemyn (VOL ant ratuko), tada Kairė (ankstesnis), tada Dešinė (kitas), tada VOL+, jei šone yra garsumo klavišai, tada likusius.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

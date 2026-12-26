@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Vai sānos ir skaļuma taustiņi?
 keys you press on an edge
 = taustiņi, ko spiež malā
+Is there a clip on the back?
+= Vai aizmugurē ir klipsis?
+to wear it on a belt or a pocket
+= nēsāšanai pie jostas vai kabatas
 Are there separate M and Back keys next to the round pad?
 = Vai blakus apaļajam padam ir atsevišķi M un Back taustiņi?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = barošanas un skaļuma taustiņi sānos
 calls itself MP3-01F
 = sevi sauc par MP3-01F
+a clip on the back
+= klipsis aizmugurē
+three keys in a row under the screen
+= trīs taustiņi rindā zem ekrāna
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- un M labajā malā
+USB-C port on the bottom, headphones on top
+= USB-C ports apakšā, austiņas augšā
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Vispirms mēģini Lejup (VOL uz riteņa), tad Pa kreisi (iepriekšējais), tad Pa labi (nākamais), tad VOL+, ja tam sānos ir skaļuma taustiņi, tad pārējos.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

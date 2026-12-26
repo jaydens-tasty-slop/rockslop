@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Υπάρχουν πλήκτρα έντασης στο πλάι;
 keys you press on an edge
 = πλήκτρα που πατάς σε μια άκρη
+Is there a clip on the back?
+= Υπάρχει κλιπ στο πίσω μέρος;
+to wear it on a belt or a pocket
+= για να το φοράτε στη ζώνη ή στην τσέπη
 Are there separate M and Back keys next to the round pad?
 = Υπάρχουν ξεχωριστά πλήκτρα M και Back δίπλα στο στρογγυλό pad;
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = πλήκτρα τροφοδοσίας και έντασης στο πλάι
 calls itself MP3-01F
 = αυτοαποκαλείται MP3-01F
+a clip on the back
+= ένα κλιπ στο πίσω μέρος
+three keys in a row under the screen
+= τρία πλήκτρα στη σειρά κάτω από την οθόνη
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- και M στη δεξιά άκρη
+USB-C port on the bottom, headphones on top
+= θύρα USB-C κάτω, ακουστικά πάνω
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Δοκίμασε πρώτα Κάτω (VOL σε τροχό), μετά Αριστερά (προηγούμενο), μετά Δεξιά (επόμενο), μετά VOL+ αν έχει πλήκτρα έντασης στο πλάι, μετά τα υπόλοιπα.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

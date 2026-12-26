@@ -1591,7 +1591,7 @@ mod tests {
 
     /// Real packages one after the other on a real stock image: the model
     /// flag the first install leaves is there after each, and says STOCK's
-    /// model. `ROCKSLOP_MODEL=STOCK.bin,PACKAGE.tar.xz,... cargo test --release
+    /// model; then back to stock. `ROCKSLOP_MODEL=STOCK.bin,PACKAGE.tar.xz,... cargo test --release
     /// --lib real_packages_keep_the_model -- --ignored --nocapture`
     /// `ROCKSLOP_MODEL_OUT=FILE` keeps the flash at the end, for an emulator.
     #[test]
@@ -1616,6 +1616,12 @@ mod tests {
         if let Some(out) = std::env::var_os("ROCKSLOP_MODEL_OUT") {
             std::fs::write(out, &s.flash).unwrap();
         }
+        // and the way back, from the backup the first install made itself
+        let own = named_stock(&dir).remove(0);
+        let (r, p) = job(&s, Cmd::Restore { kind: Kind::Yp3, image: own, force: false, unsummed: false }, false, &dir, &stands);
+        assert!(r.is_ok(), "{r:?}");
+        assert!(p.flash == std::fs::read(&stock).unwrap(), "every byte is the stock's again");
+        println!("back to stock: every byte as it was");
     }
 
     /// The YP4 family: a Rockbox from its FIRM up to 0x240000, codecs and

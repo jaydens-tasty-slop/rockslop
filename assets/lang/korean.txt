@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = 옆면에 볼륨 키가 있나요?
 keys you press on an edge
 = 가장자리에서 누르는 키
+Is there a clip on the back?
+= 뒷면에 클립이 있나요?
+to wear it on a belt or a pocket
+= 벨트나 주머니에 끼우는 용도
 Are there separate M and Back keys next to the round pad?
 = 둥근 패드 옆에 M과 Back 키가 따로 있나요?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = 옆면에 전원 키와 볼륨 키
 calls itself MP3-01F
 = 자신을 MP3-01F로 표시
+a clip on the back
+= 뒷면에 클립
+three keys in a row under the screen
+= 화면 아래에 한 줄로 놓인 버튼 세 개
+Vol+, Vol- and M on the right edge
+= 오른쪽 가장자리에 Vol+, Vol-, M
+USB-C port on the bottom, headphones on top
+= 아래쪽에 USB-C 포트, 위쪽에 헤드폰
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = 먼저 아래(휠은 VOL), 그다음 왼쪽(이전), 그다음 오른쪽(다음), 옆면에 볼륨 키가 있으면 VOL+, 이후 나머지 키를 시도하세요.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

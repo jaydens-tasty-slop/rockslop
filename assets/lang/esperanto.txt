@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Ĉu estas laŭtecaj klavoj sur la flanko?
 keys you press on an edge
 = klavoj, kiujn vi premas sur rando
+Is there a clip on the back?
+= Ĉu estas klipo malantaŭe?
+to wear it on a belt or a pocket
+= por porti ĝin sur zono aŭ poŝo
 Are there separate M and Back keys next to the round pad?
 = Ĉu estas apartaj M- kaj Reen-klavoj apud la ronda plato?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = ŝaltoklavo kaj laŭtecaj klavoj sur la flanko
 calls itself MP3-01F
 = nomas sin MP3-01F
+a clip on the back
+= klipo malantaŭe
+three keys in a row under the screen
+= tri klavoj en vico sub la ekrano
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- kaj M sur la dekstra rando
+USB-C port on the bottom, headphones on top
+= USB-C-pordo malsupre, aŭdiloj supre
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Provu unue Suben (VOL sur rado), poste Maldekstren (antaŭa), poste Dekstren (sekva), poste VOL+ se ĝi havas laŭtecajn klavojn sur la flanko, poste la aliajn.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Có phím âm lượng ở bên hông không?
 keys you press on an edge
 = phím bấm ở một cạnh
+Is there a clip on the back?
+= Có kẹp ở mặt sau không?
+to wear it on a belt or a pocket
+= để đeo vào thắt lưng hoặc túi
 Are there separate M and Back keys next to the round pad?
 = Có phím M và Quay lại riêng cạnh vòng tròn không?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = phím nguồn và âm lượng ở bên hông
 calls itself MP3-01F
 = tự xưng là MP3-01F
+a clip on the back
+= kẹp ở mặt sau
+three keys in a row under the screen
+= ba phím xếp hàng dưới màn hình
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- và M ở cạnh phải
+USB-C port on the bottom, headphones on top
+= cổng USB-C ở dưới, tai nghe ở trên
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Thử Xuống trước (VOL trên bánh xe), rồi Trái (bài trước), rồi Phải (bài sau), rồi VOL+ nếu máy có phím âm lượng bên hông, rồi các phím khác.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

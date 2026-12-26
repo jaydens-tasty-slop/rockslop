@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Bolumen-teklak daude alboan?
 keys you press on an edge
 = ertz batean sakatzen diren teklak
+Is there a clip on the back?
+= Klip bat dago atzealdean?
+to wear it on a belt or a pocket
+= gerrikoan edo poltsikoan eramateko
 Are there separate M and Back keys next to the round pad?
 = M eta Atzera tekla bereiziak daude pad borobilaren ondoan?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = pizteko eta bolumen-teklak alboan
 calls itself MP3-01F
 = MP3-01F gisa identifikatzen da
+a clip on the back
+= klip bat atzealdean
+three keys in a row under the screen
+= hiru tekla ilaran pantailaren azpian
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- eta M eskuineko ertzean
+USB-C port on the bottom, headphones on top
+= USB-C ataka behean, entzungailuak goian
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Probatu lehenik Behera (VOL gurpilean), gero Ezkerra (aurrekoa), gero Eskuina (hurrengoa), gero VOL+ alboan bolumen-teklak baditu, gero besteak.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

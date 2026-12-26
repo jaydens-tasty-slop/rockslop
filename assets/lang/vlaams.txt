@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Zijn er volumetoetsen op de zijkant?
 keys you press on an edge
 = toetsen die je op een rand indrukt
+Is there a clip on the back?
+= Zit er een clip aan de achterkant?
+to wear it on a belt or a pocket
+= om hem aan een riem of zak te dragen
 Are there separate M and Back keys next to the round pad?
 = Zijn er aparte M- en Terug-toetsen naast het ronde pad?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = aan/uit- en volumetoetsen op de zijkant
 calls itself MP3-01F
 = noemt zichzelf MP3-01F
+a clip on the back
+= een clip aan de achterkant
+three keys in a row under the screen
+= drie toetsen op een rij onder het scherm
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- en M op de rechterrand
+USB-C port on the bottom, headphones on top
+= USB-C-poort onderaan, koptelefoon bovenaan
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Probeer eerst Omlaag (VOL op een wiel), dan Links (vorige), dan Rechts (volgende), dan VOL+ als hij volumetoetsen op de zijkant heeft, dan de rest.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

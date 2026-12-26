@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = May volume key ba sa gilid?
 keys you press on an edge
 = mga key na pinipindot sa gilid
+Is there a clip on the back?
+= May clip ba sa likod?
+to wear it on a belt or a pocket
+= para isabit sa sinturon o bulsa
 Are there separate M and Back keys next to the round pad?
 = May hiwalay bang M at Back key sa tabi ng bilog na pad?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = power at volume key sa gilid
 calls itself MP3-01F
 = MP3-01F ang tawag nito sa sarili
+a clip on the back
+= may clip sa likod
+three keys in a row under the screen
+= tatlong button na magkakahanay sa ilalim ng screen
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- at M sa kanang gilid
+USB-C port on the bottom, headphones on top
+= USB-C port sa ilalim, headphones sa itaas
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Subukan muna ang Pababa (VOL sa wheel), tapos Kaliwa (nakaraan), tapos Kanan (susunod), tapos VOL+ kung may volume key sa gilid, tapos ang iba.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

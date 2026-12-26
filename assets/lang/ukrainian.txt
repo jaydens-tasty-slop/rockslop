@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Чи є збоку кнопки гучності?
 keys you press on an edge
 = кнопки, що натискаються на краї
+Is there a clip on the back?
+= Чи є кліпса ззаду?
+to wear it on a belt or a pocket
+= щоб носити на ремені чи кишені
 Are there separate M and Back keys next to the round pad?
 = Чи є окремі кнопки M і Назад біля круглого пада?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = кнопки живлення й гучності збоку
 calls itself MP3-01F
 = називає себе MP3-01F
+a clip on the back
+= кліпса ззаду
+three keys in a row under the screen
+= три кнопки в ряд під екраном
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- і M на правому краї
+USB-C port on the bottom, headphones on top
+= порт USB-C знизу, навушники зверху
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Спершу спробуй «вниз» (VOL на колесі), потім «вліво» (назад), потім «вправо» (вперед), потім VOL+, якщо збоку є кнопки гучності, потім інші.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

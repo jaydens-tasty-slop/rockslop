@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Hi ha tecles de volum al lateral?
 keys you press on an edge
 = tecles que es premen en una vora
+Is there a clip on the back?
+= Hi ha una pinça al darrere?
+to wear it on a belt or a pocket
+= per portar-lo al cinturó o a la butxaca
 Are there separate M and Back keys next to the round pad?
 = Hi ha tecles M i Enrere separades al costat del pad rodó?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = tecles d'engegada i de volum al lateral
 calls itself MP3-01F
 = s'identifica com a MP3-01F
+a clip on the back
+= una pinça al darrere
+three keys in a row under the screen
+= tres tecles en fila sota la pantalla
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- i M a la vora dreta
+USB-C port on the bottom, headphones on top
+= port USB-C a baix, auriculars a dalt
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prova primer Avall (VOL en una roda), després Esquerra (anterior), després Dreta (següent), després VOL+ si té tecles de volum al lateral, després les altres.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

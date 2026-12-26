@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Eru hljóðstyrkstakkar á hliðinni?
 keys you press on an edge
 = takkar sem ýtt er á á kanti
+Is there a clip on the back?
+= Er klemma á bakinu?
+to wear it on a belt or a pocket
+= til að bera hann á belti eða vasa
 Are there separate M and Back keys next to the round pad?
 = Eru sérstakir M og Back takkar við kringlótta flötinn?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = afl- og hljóðstyrkstakkar á hliðinni
 calls itself MP3-01F
 = kallar sig MP3-01F
+a clip on the back
+= klemma á bakinu
+three keys in a row under the screen
+= þrír takkar í röð undir skjánum
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- og M á hægri kanti
+USB-C port on the bottom, headphones on top
+= USB-C tengi að neðan, heyrnartól að ofan
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prófaðu fyrst Niður (VOL á hjóli), svo Vinstri (fyrra), svo Hægri (næsta), svo VOL+ ef hann er með hljóðstyrkstakka á hliðinni, svo hina.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

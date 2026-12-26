@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = האם יש כפתורי עוצמה בצד?
 keys you press on an edge
 = כפתורים שלוחצים בצד
+Is there a clip on the back?
+= האם יש קליפס מאחור?
+to wear it on a belt or a pocket
+= לנשיאה על חגורה או כיס
 Are there separate M and Back keys next to the round pad?
 = האם יש כפתורי M וחזרה נפרדים ליד הלוח העגול?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = כפתורי הפעלה ועוצמה בצד
 calls itself MP3-01F
 = מציג את עצמו כ-MP3-01F
+a clip on the back
+= קליפס מאחור
+three keys in a row under the screen
+= שלושה מקשים בשורה מתחת למסך
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- ו-M בצד ימין
+USB-C port on the bottom, headphones on top
+= חיבור USB-C למטה, אוזניות למעלה
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = נסו קודם את מקש למטה (VOL בגלגל), אחר כך שמאל (הקודם), אחר כך ימין (הבא), אחר כך VOL+ אם יש לו כפתורי עוצמה בצד, ואז את השאר.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

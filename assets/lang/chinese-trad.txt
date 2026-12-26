@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = 側面有音量鍵嗎？
 keys you press on an edge
 = 在邊緣按的鍵
+Is there a clip on the back?
+= 背面有夾子嗎？
+to wear it on a belt or a pocket
+= 可以夾在腰帶或口袋上
 Are there separate M and Back keys next to the round pad?
 = 圓形按鍵盤旁有獨立的 M 鍵和返回鍵嗎？
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = 側面有電源鍵和音量鍵
 calls itself MP3-01F
 = 自稱 MP3-01F
+a clip on the back
+= 背面有夾子
+three keys in a row under the screen
+= 螢幕下方有一排三個按鍵
+Vol+, Vol- and M on the right edge
+= 右邊緣有 Vol+、Vol- 和 M
+USB-C port on the bottom, headphones on top
+= USB-C 連接埠在底部，耳機孔在頂部
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = 先試下鍵（滾輪上的 VOL），再試左鍵（上一首），再試右鍵（下一首），如果側面有音量鍵再試 VOL+，然後試其他鍵。
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = มีปุ่มเสียงด้านข้างไหม?
 keys you press on an edge
 = ปุ่มที่กดตรงขอบ
+Is there a clip on the back?
+= มีคลิปหนีบด้านหลังไหม?
+to wear it on a belt or a pocket
+= ไว้หนีบกับเข็มขัดหรือกระเป๋า
 Are there separate M and Back keys next to the round pad?
 = มีปุ่ม M และย้อนกลับแยกข้างแผ่นกลมไหม?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = ปุ่มเปิดเครื่องและปุ่มเสียงที่ด้านข้าง
 calls itself MP3-01F
 = เรียกตัวเองว่า MP3-01F
+a clip on the back
+= คลิปหนีบด้านหลัง
+three keys in a row under the screen
+= ปุ่มสามปุ่มเรียงกันใต้หน้าจอ
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- และ M ที่ขอบขวา
+USB-C port on the bottom, headphones on top
+= พอร์ต USB-C ด้านล่าง หูฟังด้านบน
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = ลองปุ่มลงก่อน (VOL บนวีล) แล้วปุ่มซ้าย (ก่อนหน้า) แล้วปุ่มขวา (ถัดไป) แล้ว VOL+ ถ้ามีปุ่มเสียงด้านข้าง แล้วปุ่มอื่น ๆ
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

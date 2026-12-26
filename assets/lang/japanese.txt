@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = 側面に音量キーはありますか？
 keys you press on an edge
 = 側面にある押すキー
+Is there a clip on the back?
+= 背面にクリップはありますか？
+to wear it on a belt or a pocket
+= ベルトやポケットに付けるためのもの
 Are there separate M and Back keys next to the round pad?
 = 丸いパッドの横にMキーとBackキーは別にありますか？
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = 側面に電源キーと音量キー
 calls itself MP3-01F
 = MP3-01F と名乗る
+a clip on the back
+= 背面にクリップ
+three keys in a row under the screen
+= 画面の下に 3 つのキーが一列
+Vol+, Vol- and M on the right edge
+= 右側面に Vol+、Vol-、M
+USB-C port on the bottom, headphones on top
+= USB-C ポートは下、ヘッドホンは上
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = まず下（ホイールでは VOL）、次に左（前へ）、次に右（次へ）、側面に音量キーがあれば VOL+、その後ほかのキーを試す。
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

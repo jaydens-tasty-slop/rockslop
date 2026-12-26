@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Há teclas de volume na lateral?
 keys you press on an edge
 = teclas que aperta numa aresta
+Is there a clip on the back?
+= Há um clipe atrás?
+to wear it on a belt or a pocket
+= para o usar no cinto ou no bolso
 Are there separate M and Back keys next to the round pad?
 = Há teclas M e Back separadas ao lado do pad redondo?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = teclas de energia e de volume na lateral
 calls itself MP3-01F
 = identifica-se como MP3-01F
+a clip on the back
+= um clipe atrás
+three keys in a row under the screen
+= três teclas em fila por baixo do ecrã
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- e M na lateral direita
+USB-C port on the bottom, headphones on top
+= porta USB-C em baixo, auscultadores em cima
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Tente primeiro Baixo (VOL numa roda), depois Esquerda (anterior), depois Direita (seguinte), depois VOL+ se tiver teclas de volume na lateral, depois as outras.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

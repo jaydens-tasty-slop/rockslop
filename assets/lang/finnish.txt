@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Onko sivulla äänenvoimakkuusnäppäimet?
 keys you press on an edge
 = reunalla olevat painettavat näppäimet
+Is there a clip on the back?
+= Onko takana klipsi?
+to wear it on a belt or a pocket
+= vyöhön tai taskuun kiinnittämistä varten
 Are there separate M and Back keys next to the round pad?
 = Onko pyöreän alustan vieressä erilliset M- ja Back-näppäimet?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = virta- ja äänenvoimakkuusnäppäimet sivulla
 calls itself MP3-01F
 = kutsuu itseään nimellä MP3-01F
+a clip on the back
+= klipsi takana
+three keys in a row under the screen
+= kolme painiketta rivissä näytön alla
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- ja M oikeassa reunassa
+USB-C port on the bottom, headphones on top
+= USB-C-portti alhaalla, kuulokkeet ylhäällä
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Kokeile ensin Alas (VOL pyörässä), sitten Vasen (edellinen), sitten Oikea (seuraava), sitten VOL+, jos sivulla on äänenvoimakkuusnäppäimet, sitten muita.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

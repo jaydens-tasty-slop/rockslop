@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Sú na boku tlačidlá hlasitosti?
 keys you press on an edge
 = tlačidlá, ktoré stláčaš na okraji
+Is there a clip on the back?
+= Je vzadu klip?
+to wear it on a belt or a pocket
+= na nosenie na opasku alebo vrecku
 Are there separate M and Back keys next to the round pad?
 = Sú vedľa okrúhleho ovládača samostatné tlačidlá M a Späť?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = tlačidlá napájania a hlasitosti na boku
 calls itself MP3-01F
 = hlási sa ako MP3-01F
+a clip on the back
+= vzadu klip
+three keys in a row under the screen
+= tri tlačidlá v rade pod displejom
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- a M na pravom okraji
+USB-C port on the bottom, headphones on top
+= port USB-C dole, slúchadlá hore
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Skús najprv Dole (VOL na koliesku), potom Vľavo (predchádzajúci), potom Vpravo (ďalší), potom VOL+, ak má na boku tlačidlá hlasitosti, potom ostatné.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Er der lydstyrketaster på siden?
 keys you press on an edge
 = taster, du trykker på en kant
+Is there a clip on the back?
+= Er der en klips bagpå?
+to wear it on a belt or a pocket
+= til at bære den på et bælte eller en lomme
 Are there separate M and Back keys next to the round pad?
 = Er der separate M- og Tilbage-taster ved siden af den runde pad?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = tænd- og lydstyrketaster på siden
 calls itself MP3-01F
 = kalder sig selv MP3-01F
+a clip on the back
+= en klips bagpå
+three keys in a row under the screen
+= tre taster på række under skærmen
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- og M på højre kant
+USB-C port on the bottom, headphones on top
+= USB-C-port i bunden, hovedtelefoner i toppen
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prøv først Ned (VOL på et hjul), så Venstre (forrige), så Højre (næste), så VOL+, hvis den har lydstyrketaster på siden, så de andre.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

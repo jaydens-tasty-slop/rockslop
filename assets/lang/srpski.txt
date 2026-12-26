@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Да ли има тастера за јачину звука са стране?
 keys you press on an edge
 = тастери које притискаш на ивици
+Is there a clip on the back?
+= Да ли има штипаљка позади?
+to wear it on a belt or a pocket
+= за ношење на каишу или џепу
 Are there separate M and Back keys next to the round pad?
 = Да ли су поред округлог пада одвојени тастери M и Назад?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = тастери за напајање и јачину звука са стране
 calls itself MP3-01F
 = представља се као MP3-01F
+a clip on the back
+= штипаљка позади
+three keys in a row under the screen
+= три тастера у низу испод екрана
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- и M на десној ивици
+USB-C port on the bottom, headphones on top
+= USB-C порт доле, слушалице горе
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Прво пробај Доле (VOL на точкићу), па Лево (претходни), па Десно (следећи), па VOL+ ако има тастере за јачину са стране, па остале.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

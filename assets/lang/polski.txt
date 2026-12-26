@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Czy z boku są przyciski głośności?
 keys you press on an edge
 = przyciski wciskane na krawędzi
+Is there a clip on the back?
+= Czy z tyłu jest klips?
+to wear it on a belt or a pocket
+= do noszenia na pasku lub kieszeni
 Are there separate M and Back keys next to the round pad?
 = Czy obok okrągłego pada są osobne przyciski M i Back?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = przyciski zasilania i głośności z boku
 calls itself MP3-01F
 = przedstawia się jako MP3-01F
+a clip on the back
+= klips z tyłu
+three keys in a row under the screen
+= trzy klawisze w rzędzie pod ekranem
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- i M na prawej krawędzi
+USB-C port on the bottom, headphones on top
+= port USB-C na dole, słuchawki na górze
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Najpierw spróbuj Dół (VOL na kółku), potem Lewo (poprzedni), potem Prawo (następny), potem VOL+, jeśli ma przyciski głośności z boku, potem pozostałych.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

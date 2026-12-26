@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = क्या बगल में वॉल्यूम बटन हैं?
 keys you press on an edge
 = किनारे पर दबाने वाले बटन
+Is there a clip on the back?
+= क्या पीछे क्लिप है?
+to wear it on a belt or a pocket
+= बेल्ट या जेब पर लगाने के लिए
 Are there separate M and Back keys next to the round pad?
 = क्या गोल पैड के पास अलग M और Back बटन हैं?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = बगल में पावर और वॉल्यूम बटन
 calls itself MP3-01F
 = खुद को MP3-01F बताता है
+a clip on the back
+= पीछे क्लिप
+three keys in a row under the screen
+= स्क्रीन के नीचे एक पंक्ति में तीन बटन
+Vol+, Vol- and M on the right edge
+= दाएँ किनारे पर Vol+, Vol- और M
+USB-C port on the bottom, headphones on top
+= नीचे USB-C पोर्ट, ऊपर हेडफ़ोन
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = पहले नीचे (व्हील पर VOL), फिर बाएँ (पिछला), फिर दाएँ (अगला), फिर VOL+ (अगर बगल में वॉल्यूम बटन हों), फिर बाकी आज़माएँ।
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

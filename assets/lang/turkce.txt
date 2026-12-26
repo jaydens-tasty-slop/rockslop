@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Yanda ses tuşları var mı?
 keys you press on an edge
 = kenara basılan tuşlar
+Is there a clip on the back?
+= Arkada klips var mı?
+to wear it on a belt or a pocket
+= kemere veya cebe takmak için
 Are there separate M and Back keys next to the round pad?
 = Yuvarlak pedin yanında ayrı M ve Geri tuşları var mı?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = yanda güç ve ses tuşları
 calls itself MP3-01F
 = kendini MP3-01F olarak tanıtır
+a clip on the back
+= arkada bir klips
+three keys in a row under the screen
+= ekranın altında yan yana üç tuş
+Vol+, Vol- and M on the right edge
+= sağ kenarda Vol+, Vol- ve M
+USB-C port on the bottom, headphones on top
+= USB-C girişi altta, kulaklık üstte
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Önce Aşağı'yı dene (çarkta VOL), sonra Sol'u (önceki), sonra Sağ'ı (sonraki), yanda ses tuşları varsa sonra VOL+ tuşunu, sonra da diğerlerini.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

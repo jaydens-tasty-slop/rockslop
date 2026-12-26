@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Are taste de volum pe lateral?
 keys you press on an edge
 = taste pe care le apeși pe o margine
+Is there a clip on the back?
+= Are clemă pe spate?
+to wear it on a belt or a pocket
+= pentru a-l purta la curea sau la buzunar
 Are there separate M and Back keys next to the round pad?
 = Are taste separate M și Back lângă padul rotund?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = taste de pornire și de volum pe lateral
 calls itself MP3-01F
 = se prezintă ca MP3-01F
+a clip on the back
+= o clemă pe spate
+three keys in a row under the screen
+= trei taste în rând sub ecran
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- și M pe marginea dreaptă
+USB-C port on the bottom, headphones on top
+= port USB-C jos, căști sus
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Încearcă întâi Jos (VOL pe rotiță), apoi Stânga (anterioară), apoi Dreapta (următoare), apoi VOL+ dacă are taste de volum pe lateral, apoi celelalte.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

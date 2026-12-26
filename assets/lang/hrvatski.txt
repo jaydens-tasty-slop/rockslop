@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Ima li tipki za glasnoću sa strane?
 keys you press on an edge
 = tipke koje pritišćete na rubu
+Is there a clip on the back?
+= Ima li kopču straga?
+to wear it on a belt or a pocket
+= za nošenje na remenu ili džepu
 Are there separate M and Back keys next to the round pad?
 = Ima li odvojenih tipki M i Back pokraj okruglog pada?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = tipke za napajanje i glasnoću sa strane
 calls itself MP3-01F
 = predstavlja se kao MP3-01F
+a clip on the back
+= kopča straga
+three keys in a row under the screen
+= tri tipke u nizu ispod zaslona
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- i M na desnom rubu
+USB-C port on the bottom, headphones on top
+= USB-C priključak dolje, slušalice gore
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prvo probaj Dolje (VOL na kotačiću), zatim Lijevo (prethodna), zatim Desno (sljedeća), zatim VOL+ ako ima tipke za glasnoću sa strane, zatim ostale.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

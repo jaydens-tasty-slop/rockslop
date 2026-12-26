@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Y a-t-il des touches de volume sur le côté ?
 keys you press on an edge
 = des touches sur une tranche
+Is there a clip on the back?
+= Y a-t-il un clip au dos ?
+to wear it on a belt or a pocket
+= pour le porter à la ceinture ou à une poche
 Are there separate M and Back keys next to the round pad?
 = Y a-t-il des touches M et Retour distinctes près du pavé rond ?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = touches marche et volume sur le côté
 calls itself MP3-01F
 = se présente comme MP3-01F
+a clip on the back
+= un clip au dos
+three keys in a row under the screen
+= trois touches alignées sous l'écran
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- et M sur la tranche droite
+USB-C port on the bottom, headphones on top
+= port USB-C en bas, casque en haut
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Essayez d'abord Bas (VOL sur une molette), puis Gauche (précédent), puis Droite (suivant), puis VOL+ s'il a des touches de volume sur le côté, puis les autres.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.

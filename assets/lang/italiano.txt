@@ -659,6 +659,10 @@ Are there volume keys on the side?
 = Ci sono tasti volume sul lato?
 keys you press on an edge
 = tasti che premi su un bordo
+Is there a clip on the back?
+= C'è una clip sul retro?
+to wear it on a belt or a pocket
+= per portarlo alla cintura o in tasca
 Are there separate M and Back keys next to the round pad?
 = Ci sono tasti M e Back separati accanto al pad tondo?
 two keys of their own, above the pad
@@ -1339,6 +1343,14 @@ power and volume keys on the side
 = tasti di accensione e volume sul lato
 calls itself MP3-01F
 = si presenta come MP3-01F
+a clip on the back
+= una clip sul retro
+three keys in a row under the screen
+= tre tasti in fila sotto lo schermo
+Vol+, Vol- and M on the right edge
+= Vol+, Vol- e M sul bordo destro
+USB-C port on the bottom, headphones on top
+= porta USB-C in basso, cuffie in alto
 Try Down first (VOL on a wheel), then Left (previous), then Right (next), then VOL+ if it has volume keys on the side, then the others.
 = Prova prima Giù (VOL su una rotella), poi Sinistra (precedente), poi Destra (successivo), poi VOL+ se ha i tasti volume sul lato, poi gli altri.
 rockslop knows this player: it's a {0}, and the list shows whether Rockbox is ready for it. Something not working? REPORT A BUG starts a bug report: attach this file to it.
