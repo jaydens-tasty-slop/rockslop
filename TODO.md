@@ -174,6 +174,25 @@ changes nothing on the player; Rockbox guesses at every start.
   own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
   known; waits for its owner's flash image.
+- Rockbox issue 61 (Kmart's Anko JLR-80852, stock yp3_2.0.46 2511171203,
+  FIRM 0x194880): the YP3's keys and idle level, but the YP3-V's boot
+  loader byte for byte (header word 0x500), and no device record. Rockbox
+  without a model flag starts there as a YP3-V, so its FIRM length has to
+  go in the firmware's list too. No rows until the clean room has the
+  board and charge setting (IQ-036, Q-098; F-0314). Issue 57 (Sounce, the
+  same stock version and keys) may be the same: no kit yet.
+- Rockbox issue 60 (no brand, stock 2312051634, FIRM 0x192868, device record
+  T90209): M, Vol+, Vol-, Left and Right all on the one ladder, at levels no
+  board on file has, idle 0xfff; no Up or Down. Probably a board of its own
+  (Q-099).
+- "It looks like the YP3-S or YP3-A: no device record" was wrong for issue
+  61, on the payload screen too: say no more than the flash shows. Goes with
+  the rows above.
+- Triage asks for "power" where the side key may be M (issue 60's owner
+  pressed M for it): name M in the question.
+- Triage on Windows: the serial now comes from Windows where libusb can't
+  open the player (issue 61). To run once with a player on Windows. A
+  TS17's download mode without WinUSB still says NOT YET there (no chip id).
 - At ship: translate E137, E254, ACCESSIBLE BUILD and its line under
   it, and check the wording of the errors as strings.txt keys. Hands: a TS17 on stock on Windows, with
   and without WinUSB for 10D6 10D6 (rockslop issue 18).

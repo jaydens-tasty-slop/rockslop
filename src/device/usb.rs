@@ -197,15 +197,39 @@ pub fn list() -> Vec<Attached> {
             .collect(),
         Err(_) => Vec::new(),
     };
-    for (id, (vid, pid)) in windows_ids().iter().filter_map(|id| Some((id, device_ids(id)?))).filter(|(_, (v, _))| ours(*v)) {
-        // Windows: the instance ID ends in the serial, where there is one
-        let serial = id.rsplit('\\').next().filter(|s| !s.contains('&')).map(str::to_string);
+    for (vid, pid, serial) in from_windows(&windows_ids()) {
         match out.iter_mut().find(|o| (o.vid, o.pid) == (vid, pid) && (serial.is_none() || o.serial.is_none() || o.serial == serial)) {
             Some(o) => o.serial = o.serial.take().or(serial),
             None => out.push(Attached { vid, pid, ok: false, serial }),
         }
     }
     out
+}
+
+/// Our devices among Windows' instance IDs: (vid, pid, serial). The ID ends
+/// in the serial, where there is one.
+fn from_windows(ids: &[String]) -> Vec<(u16, u16, Option<String>)> {
+    ids.iter()
+        .filter_map(|id| {
+            let (vid, pid) = device_ids(id).filter(|(v, _)| ours(*v))?;
+            Some((vid, pid, id.rsplit('\\').next().filter(|s| !s.contains('&')).map(str::to_string)))
+        })
+        .collect()
+}
+
+/// The serials libusb couldn't read, from Windows' instance IDs: it can't
+/// open a player on Windows' own disk driver, and only the serial tells its
+/// chip and mode. Two with the same ids get one each.
+fn fill_serials(all: &mut [Plugged], ids: &[String]) {
+    for (vid, pid, serial) in from_windows(ids) {
+        let alike = |p: &&mut Plugged| (p.vid, p.pid) == (vid, pid);
+        if serial.is_none() || all.iter_mut().filter(alike).any(|p| p.serial == serial) {
+            continue;
+        }
+        if let Some(p) = all.iter_mut().filter(alike).find(|p| p.serial.is_none()) {
+            p.serial = serial;
+        }
+    }
 }
 
 /// Any device on the bus, ours or not (the unknown-player path): its ids,
@@ -280,7 +304,8 @@ fn names_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> (Option
 /// Every device on the bus but hubs.
 pub fn all() -> Vec<Plugged> {
     let Ok(devs) = devices() else { return Vec::new() };
-    devs.into_iter()
+    let mut all: Vec<Plugged> = devs
+        .into_iter()
         .filter_map(|d| {
             let desc = d.device_descriptor().ok()?;
             if desc.class_code() == 0x09 {
@@ -297,7 +322,9 @@ pub fn all() -> Vec<Plugged> {
                 chip: None,
             })
         })
-        .collect()
+        .collect();
+    fill_serials(&mut all, &windows_ids());
+    all
 }
 
 pub fn present(vid: u16, pid: u16) -> bool {
@@ -398,6 +425,31 @@ mod tests {
         assert_eq!(super::device_ids(r"USB\VID_1209&PID_0001&MI_00\6&65CFE5F&0&0000"), None);
         assert_eq!(super::device_ids(r"USB\ROOT_HUB30\4&1"), None);
         assert_eq!(super::device_ids(""), None);
+    }
+
+    /// Windows, its own disk driver on a player in download mode: libusb
+    /// lists it and can't open it, so it comes without a serial (rockbox
+    /// issue 61: triage said NOT YET).
+    #[test]
+    fn download_mode_libusb_cannot_open() {
+        use crate::triage::{pick_family, Class, Family};
+        let dev = |at, vid, pid, serial: Option<&str>| super::Plugged { at: (1, at), vid, pid, serial: serial.map(str::to_string), ..Default::default() };
+        let ids = |l: &[&str]| l.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let mouse = dev(2, 0x046d, 0xc52b, None);
+        let mut bus = vec![mouse.clone(), dev(5, 0x301a, 0x2800, None)];
+        assert_eq!(Class::of(&bus[1]), Class::Unknown);
+        super::fill_serials(&mut bus, &ids(&[r"USB\ROOT_HUB30\4&1", r"USB\VID_046D&PID_C52B\5&1", r"USB\VID_301A&PID_2800\20201111000001"]));
+        assert_eq!(pick_family(&[mouse.clone()], &bus, Family::Sl6801), Some(&bus[1]));
+        assert_eq!(Class::of(&bus[1]), Class::Known { family: Family::Sl6801, rom: true });
+        assert_eq!(bus[0].serial, None, "only a player's");
+        // one of each chip, the same ids: each serial once
+        let mut two = vec![dev(5, 0x301a, 0x2800, Some("20201111000001")), dev(6, 0x301a, 0x2800, None)];
+        super::fill_serials(&mut two, &ids(&[r"USB\VID_301A&PID_2800\20201111000001", r"USB\VID_301A&PID_2800\20220320000001"]));
+        assert_eq!(Class::of(&two[1]).family(), Some(Family::Sl6806));
+        // no serial in the ID: none made up
+        let mut none = vec![dev(5, 0x301a, 0x2800, None)];
+        super::fill_serials(&mut none, &ids(&[r"USB\VID_301A&PID_2800\5&E57B0DF&0&7"]));
+        assert_eq!(none[0].serial, None);
     }
 
     #[test]
