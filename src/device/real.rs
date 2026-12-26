@@ -1158,7 +1158,9 @@ impl Real {
             if table_pin(kind, e.offset) {
                 table_differs = true;
             } else {
-                ev.past(err!(E301, "this player's boot loader (0x{a:06x}) is not the one the package was built for; nothing was written"))?;
+                // (known by its flash: it's the package that is too old)
+                let newer = if one.is_some() { ". Get a newer Rockbox release" } else { "" };
+                ev.past(err!(E301, "this player's boot loader (0x{a:06x}) is not the one the package was built for; nothing was written{newer}"))?;
             }
         }
         // a known boot loader with another table: FLASH ANYWAY goes ahead
