@@ -914,3 +914,48 @@ fn only_write_sends_what_writes() {
     assert_eq!((app.matches(".model_input(").count(), quiz.matches(".model_input(").count()), (2, 0));
     assert_eq!((guard.matches("self.hub").count(), guard.matches("self.hub.send(cmd)").count()), (1, 1));
 }
+
+/// The YP3-C's test build in the release list: loaded by itself for that
+/// model, picked or found on USB, and gone the moment it is another.
+#[test]
+fn a_test_build_stays_with_its_model() {
+    let mut b = Bench::new(false);
+    let release = |id: u64, tag: &str, only: Option<&str>| Release {
+        id,
+        tag: tag.into(),
+        date: "2026-12-28".into(),
+        prerelease: only.is_some(),
+        only: only.map(String::from),
+        // (nothing answers there: only which one it asks for counts)
+        assets: vec![Asset { name: format!("rockbox-yp3-{tag}.tar.xz"), url: "https://127.0.0.1:1/x".into(), size: 1, sha256: None }],
+    };
+    let a = &mut b.app;
+    a.rels = Rels::Ready(List { releases: vec![release(2, "test", Some("yp3-c")), release(1, "new", None)], stale: None });
+    a.manual = false;
+    let mut loads = |boards: &[Board]| {
+        a.board = Some(Ident { kind: Kind::Yp3, boards: boards.to_vec(), why: String::new() });
+        a.screen = Screen::Payload;
+        a.retarget();
+        a.auto_release();
+        let f = a.pkg.as_ref().and_then(|p| p.from.as_ref()).expect("a release");
+        assert!(f.latest);
+        f.rel.tag.clone()
+    };
+    for other in [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3V] {
+        assert_eq!(loads(&[other]), "new", "{other:?}");
+        assert_eq!(loads(&[Board::Yp3C]), "test", "after a {other:?}");
+    }
+    // one that could be either: not a test build
+    a.link_board = Board::Yp3;
+    assert_eq!(loads_any(a), "new");
+    // offered by name, though no release is for it
+    assert!(a.shown(Board::Yp3C) && a.offered(Board::Yp3C) && !a.shown(Board::Yp3V));
+}
+
+/// The release loaded when the probe can't tell the YP3 from the YP3-C.
+fn loads_any(a: &mut App) -> String {
+    a.board = Some(Ident { kind: Kind::Yp3, boards: vec![Board::Yp3, Board::Yp3C], why: String::new() });
+    a.retarget();
+    a.auto_release();
+    a.pkg.as_ref().and_then(|p| p.from.as_ref()).expect("a release").rel.tag.clone()
+}

@@ -440,6 +440,13 @@ whose title or notes say `rockslop: hide` isn't listed at all (a broken
 build, say); taking the line out brings it back. rockslop sees the change
 the next time it asks for the list.
 
+A pre-release can be a test build for one model: `rockslop: only yp3-c` on
+a line of its notes (an HTML comment will do). It is picked by itself on
+that model, marked PRE, until the newest release is for it too, and no
+other model sees it. Put `rockslop: hide` on another line, which keeps it
+from a rockslop too old to know `only`, and build its package with
+`--boards yp3-c`, so that any other player refuses the file itself.
+
 A model with a new port (the YP3-V, the YP3-C, the YP3-T28M) is offered once the
 newest release that isn't a pre-release is for it: its package's MANIFEST
 names it in `boards=`. rockslop reads that from the start of the package
