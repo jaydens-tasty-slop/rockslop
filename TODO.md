@@ -174,16 +174,8 @@ changes nothing on the player; Rockbox guesses at every start.
   own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not
   known; waits for its owner's flash image.
-- Rockbox issue 61 (Kmart's Anko JLR-80852, stock yp3_2.0.46 2511171203,
-  FIRM 0x194880): the YP3's keys and idle level, but the YP3-V's boot
-  loader byte for byte (header word 0x500), and no device record. Rockbox
-  without a model flag starts there as a YP3-V, so its FIRM length has to
-  go in the firmware's list too. No rows until the clean room has the
-  board and charge setting (IQ-036, Q-098; F-0314). Then rows for the YP3
-  alone, so an install writes the flag "yp3", how 1, by itself
-  (`flag::choose`); test that with this boot loader. Releases before
-  26720b08c9-261221 don't read the flag: not for this player. Issue 57 (Sounce, the
-  same stock version and keys) may be the same: no kit yet.
+- Rockbox issue 57 (Sounce) may be issue 61's player (a YP3 with the YP3-V's
+  boot loader, listed): the same stock version and keys. No kit yet.
 - Rockbox issue 60 (no brand, stock 2312051634, FIRM 0x192868, device record
   T90209): M, Vol+, Vol-, Left and Right all on the one ladder, at levels no
   board on file has, idle 0xfff; no Up or Down. Probably a board of its own

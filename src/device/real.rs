@@ -1142,12 +1142,13 @@ impl Real {
         // what the package expects of the player's flash: its boot loader,
         // and the partition table's start
         let mut table_differs = false;
-        // a model whose boot loader is another's has pins of its own
+        // a model whose boot loader is another's has pins of its own, and a
+        // unit known by its flash may have any the package is built for
         let one = match id.boards.as_slice() {
             [b] => Some(b.id()),
             _ => None,
         };
-        for e in &pkg.expect_for(one) {
+        for e in &pkg.expect_of(one, &cur) {
             let (a, b) = (e.offset as usize, e.offset as usize + e.size as usize);
             if b <= cur.len() && sha256(&cur[a..b]) == e.sha256 {
                 ev.probe("BOOTLOADER", format!("sha256 {}..{} KNOWN", &hex(&e.sha256)[..4], &hex(&e.sha256)[60..]), Some(true));

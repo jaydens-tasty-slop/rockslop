@@ -283,6 +283,23 @@ impl Package {
         }
     }
 
+    /// The same for a player whose `flash` is read. One known as `board`
+    /// may have the boot loader the package pins for another of its models
+    /// (a YP3 with the YP3-V's, rockbox issue 61): the package is built for
+    /// that loader too, so pins of another model that all match do as well.
+    pub fn expect_of(&self, board: Option<&str>, flash: &[u8]) -> Vec<Seg> {
+        let ours = self.expect_for(board);
+        let holds = |pins: &[Seg]| {
+            !pins.is_empty()
+                && pins.iter().all(|s| flash.get(s.offset as usize..(s.offset + s.size) as usize).is_some_and(|b| sha256(b) == s.sha256))
+        };
+        if board.is_none() || holds(&ours) {
+            return ours;
+        }
+        let others = self.own.iter().map(|(m, _)| self.expect_for(Some(m.as_str())));
+        others.chain([self.expect.clone()]).find(|p| holds(p)).unwrap_or(ours)
+    }
+
     /// Read MANIFEST and SHA256SUMS (the first two members): cheap.
     pub fn open(path: &Path) -> Result<Package, String> {
         let r = Self::open_head(path);
@@ -605,6 +622,18 @@ pub(crate) mod tests {
         assert_eq!((v.len(), v[0].sha256), (1, [0xbb; 32]));
         assert_eq!(p.expect_for(Some("yp3")).len(), 2);
         assert_eq!(p.expect_for(None)[0].sha256, [0xaa; 32]);
+        // a YP3 with the YP3-V's boot loader, by the YP3-V's pins; nobody
+        // else's loader, nor an unknown player's
+        let (yp3, v, other) = (vec![1u8; 0x20], vec![2u8; 0x20], vec![3u8; 0x20]);
+        let pins = |f: &[u8]| format!("0x0 0x10 {}", hex(&sha256(&f[..0x10])));
+        let (_, expect, own) = parse_manifest(&format!("format=2\ntarget=yp3\nexpect={}\nexpect.yp3-v={}\n", pins(&yp3), pins(&v))).unwrap();
+        let p = Package { path: PathBuf::new(), meta: Vec::new(), expect, own, sums: HashMap::new(), flash: Vec::new(), files: Vec::new(), dirs: Vec::new(), total: 0 };
+        let (plain, vs) = (p.expect[0].sha256, p.own[0].1.sha256);
+        assert_eq!(p.expect_of(Some("yp3"), &yp3)[0].sha256, plain);
+        assert_eq!(p.expect_of(Some("yp3"), &v)[0].sha256, vs);
+        assert_eq!(p.expect_of(Some("yp3-v"), &v)[0].sha256, vs);
+        assert_eq!(p.expect_of(Some("yp3"), &other)[0].sha256, plain, "refused by its own pins");
+        assert_eq!(p.expect_of(None, &v)[0].sha256, plain, "a player rockslop doesn't know");
         assert!(parse_manifest("format=2\ntarget=yp3\nexpect.yp3-v=0x0 0xd000").unwrap_err().starts_with("E112"));
     }
 

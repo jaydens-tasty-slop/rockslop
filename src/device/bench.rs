@@ -1604,8 +1604,8 @@ mod tests {
             let (r, p) = job(&s, flash(Kind::Yp3, package.clone(), false), false, &dir, &stands);
             assert_eq!(r, Err("no card on the bench".into()), "the flash is in, and the card step is all that is left");
             let f = flag::on(&p.flash).expect("a flag that holds");
-            println!("{}: flag {}", package.display(), f.board.name());
-            assert_eq!(f.board, known.0);
+            println!("{}: flag {} ({:?}, FIRM {:#x})", package.display(), f.board.name(), f.how, f.firm);
+            assert_eq!((f.board, f.how), (known.0, flag::How::Known));
             s.flash = p.flash;
         }
     }

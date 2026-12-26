@@ -427,6 +427,7 @@ mod tests {
         for (len, b) in [
             (0x192B18, Board::Yp3),
             (0x192570, Board::Yp3), // the Genai GN-408
+            (0x194880, Board::Yp3), // rockbox issue 61
             (0x174190, Board::Yp3S),
             (0x174270, Board::Yp3S),
             (0x1713A8, Board::Yp3S), // rockslop#6
