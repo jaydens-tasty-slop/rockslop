@@ -217,3 +217,20 @@ fn a_port_that_is_none() {
         assert!(String::from_utf8(o.stderr).unwrap().starts_with("E812: "), "{p:?}");
     }
 }
+
+/// An install goes on to its end when nobody reads its output any more
+/// (`| head`): it must not stop in the middle of a write.
+#[test]
+fn a_closed_output_does_not_stop_an_install() {
+    let d = scratch("closed");
+    let mut c = Command::new(env!("CARGO_BIN_EXE_rockslop-cli"));
+    for v in ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "HOME", "APPDATA", "LOCALAPPDATA"] {
+        c.env(v, &d);
+    }
+    c.arg("flash").arg(package(&d, "yp3", "flash/0x0000e000.bin")).args(["--demo", "--yes", "--no-backsies"]);
+    let mut p = c.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+    drop((p.stdout.take(), p.stderr.take()));
+    let r = p.wait().unwrap();
+    std::fs::remove_dir_all(&d).unwrap();
+    assert!(r.success(), "{r}");
+}

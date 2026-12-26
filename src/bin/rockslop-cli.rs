@@ -74,6 +74,18 @@
 //! needs it signed: NO BACKSIES typed at the prompt, or --no-backsies. The
 //! GUI shares the signature.
 
+// A closed output (`| head`) must not stop a job:
+// the standard macros panic on it, which could end a flash mid-write.
+macro_rules! println {
+    ($($t:tt)*) => {{ let _ = { use std::io::Write as _; writeln!(std::io::stdout(), $($t)*) }; }};
+}
+macro_rules! print {
+    ($($t:tt)*) => {{ let _ = { use std::io::Write as _; write!(std::io::stdout(), $($t)*) }; }};
+}
+macro_rules! eprintln {
+    ($($t:tt)*) => {{ let _ = { use std::io::Write as _; writeln!(std::io::stderr(), $($t)*) }; }};
+}
+
 use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
