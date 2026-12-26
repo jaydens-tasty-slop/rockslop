@@ -3972,6 +3972,8 @@ impl App {
         let mut y = list.y;
         let mut n = 0;
         let mut chosen = None;
+        // closer together where they'd push the box below into the bottom row
+        let pitch = ((sz.y - 56.0 - list.y - 3.0 * 32.0 - 148.0) / Board::ALL.len() as f32).clamp(28.0, 38.0);
         for f in 0..3 {
             let kind = kind_of(f);
             let fa = window(st, 0.2 + f as f32 * 0.12, 0.5);
@@ -3981,7 +3983,7 @@ impl App {
             y += 24.0;
             for b in Board::of(kind) {
                 let ra = window(st, 0.3 + n as f32 * 0.05, 0.4);
-                let r = Rect::new(list.x, y, list.w, 34.0);
+                let r = Rect::new(list.x, y, list.w, pitch - 4.0);
                 let over = ra > 0.5 && self.ui.over(r);
                 if over && self.focus != b {
                     self.focus_on(b);
@@ -3998,17 +4000,17 @@ impl App {
                     draw_rectangle(r.x, r.y + 4.0, 3.0, (r.h - 8.0) * hot, pal::alpha(pal::MAGENTA, ra));
                 }
                 let tc = pal::mix(pal::ICE, pal::WHITE, hot);
-                let nw = text::draw_reveal(&self.g, Face::Display, b.name(), ra * 1.4, t, n as u32 + 60, vec2(r.x + 16.0 + hot * 4.0, r.y + 24.0), 16.0, pal::alpha(tc, ra), Align::Left, 2.0, r.w * 0.5);
+                let nw = text::draw_reveal(&self.g, Face::Display, b.name(), ra * 1.4, t, n as u32 + 60, vec2(r.x + 16.0 + hot * 4.0, r.y + r.h / 2.0 + 7.0), 16.0, pal::alpha(tc, ra), Align::Left, 2.0, r.w * 0.5);
                 let status = if ready { tr("READY") } else { tr("COMING SOON") };
-                let sw = text::draw_spaced(&self.g, Face::Semi, status, vec2(r.x + r.w - 14.0, r.y + 22.0), 10.0, pal::alpha(c, ra), Align::Right, 2.0);
+                let sw = text::draw_spaced(&self.g, Face::Semi, status, vec2(r.x + r.w - 14.0, r.y + r.h / 2.0 + 5.0), 10.0, pal::alpha(c, ra), Align::Right, 2.0);
                 if let Some(brand) = b.brand() {
                     let bx = r.x + 16.0 + hot * 4.0 + nw + 12.0;
-                    text::draw_fit(&self.g, Face::Mono, &format!("\u{b7} {brand}"), vec2(bx, r.y + 22.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.65), ra), Align::Left, (r.x + r.w - 26.0 - sw - bx).max(0.0));
+                    text::draw_fit(&self.g, Face::Mono, &format!("\u{b7} {brand}"), vec2(bx, r.y + r.h / 2.0 + 5.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.65), ra), Align::Left, (r.x + r.w - 26.0 - sw - bx).max(0.0));
                 }
                 if self.ui.click(over, Sfx::Click) {
                     chosen = Some(b);
                 }
-                y += 38.0;
+                y += pitch;
                 n += 1;
             }
             y += 8.0;
