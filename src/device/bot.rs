@@ -69,6 +69,23 @@ impl Bot {
         }
     }
 
+    /// Back in step with a player that stopped answering: a USB reset, and
+    /// whatever was on its way dropped. Err: the player is gone.
+    pub fn revive(&mut self, want: impl Fn(Option<&str>) -> bool) -> Result<(), String> {
+        match &mut self.pipe {
+            Pipe::Usb(link) => link.revive(want)?,
+            // (Windows' disk driver resets a disk that doesn't answer itself)
+            #[cfg(windows)]
+            Pipe::Disk(_) => drop(want),
+            #[cfg(test)]
+            Pipe::Bench(w) => {
+                drop(want);
+                w.revive()?;
+            }
+        }
+        Ok(())
+    }
+
     pub fn serial(&self) -> Option<String> {
         match &self.pipe {
             Pipe::Usb(link) => link.serial(),

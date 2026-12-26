@@ -541,6 +541,10 @@ impl Link {
     /// the first interface that has a bulk IN/OUT pair.
     pub fn open_with(vid: u16, pid: u16, want: impl Fn(Option<&str>) -> bool) -> Result<Link, String> {
         let (dev, port) = pick(vid, pid, want)?;
+        Link::claim(dev, port)
+    }
+
+    fn claim(dev: rusb::Device<Context>, port: Option<std::sync::Arc<port_lock::Held>>) -> Result<Link, String> {
         let cfg = dev.active_config_descriptor().or_else(|_| dev.config_descriptor(0)).map_err(|e| usb_err("descriptor", e))?;
         let mut found = None;
         for intf in cfg.interfaces() {
@@ -577,6 +581,35 @@ impl Link {
         }
         h.claim_interface(iface).map_err(|e| usb_err("claim", e))?;
         Ok(Link { h, iface, ep_in, ep_out, mps: mps.max(64), pending: Vec::new(), _port: port })
+    }
+
+    /// A USB reset, for a device that stopped answering. If it comes back as
+    /// a new device it is opened again, but only on the port it was on, with
+    /// a serial `want` takes. Err: it isn't there any more.
+    pub fn revive(&mut self, want: impl Fn(Option<&str>) -> bool) -> Result<(), String> {
+        self.pending.clear();
+        if self.h.reset().is_ok() {
+            return Ok(());
+        }
+        let was = self.h.device();
+        let (d, at) = (was.device_descriptor().map_err(|e| usb_err("descriptor", e))?, port_name(&was));
+        let gone = || usb_err("usb reset", rusb::Error::NoDevice);
+        let at = at.ok_or_else(gone)?;
+        let t0 = Instant::now();
+        loop {
+            let back = devices().unwrap_or_default().into_iter().find(|n| {
+                port_name(n).as_ref() == Some(&at)
+                    && n.device_descriptor().is_ok_and(|x| (x.vendor_id(), x.product_id()) == (d.vendor_id(), d.product_id()) && want(serial_of(n, &x).as_deref()))
+            });
+            if let Some(l) = back.and_then(|n| Link::claim(n, self._port.clone()).ok()) {
+                *self = l;
+                return Ok(());
+            }
+            if t0.elapsed() > Duration::from_secs(5) {
+                return Err(gone());
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
     }
 
     pub fn serial(&self) -> Option<String> {

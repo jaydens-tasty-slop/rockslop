@@ -92,6 +92,30 @@ pub fn plan(old: &[u8], new: &[u8]) -> Plan {
 pub struct Rom {
     bot: Bot,
     ready: bool,
+    /// how often a step is tried in all (`TRIES`; fewer until it answers)
+    tries: u32,
+    /// how often it stopped answering, and was reset
+    pub silences: u32,
+}
+
+/// On some units the ROM stops answering now and then in the middle of a
+/// write, or answers out of step (measured by yp4: 8 times in one image). A
+/// USB reset brings it back, though its first command after that may fail
+/// too: hence so many.
+const TRIES: u32 = 16;
+
+/// A step that failed.
+enum Fail {
+    /// no answer, or a wrong one: worth a reset and another try
+    Silent(String),
+    /// the ROM answers, and the result is bad
+    Bad(String),
+}
+
+impl From<String> for Fail {
+    fn from(e: String) -> Fail {
+        Fail::Silent(e)
+    }
 }
 
 impl Rom {
@@ -100,13 +124,41 @@ impl Rom {
         let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| s == Some(SERIAL_SL6806))?, false, true);
         bot.drain();
         match bot.serial() {
-            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false }),
+            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false, tries: 2, silences: 0 }),
             s => Err(err!(E280, "the player in download mode is not an SL6806 (serial {}): nothing was sent to it", s.unwrap_or_else(|| "unknown".into()))),
         }
     }
 
     pub fn serial(&self) -> Option<String> {
         self.bot.serial()
+    }
+
+    /// It answers: from here on it is worth all the tries.
+    pub fn answers(&mut self) {
+        self.tries = TRIES;
+    }
+
+    /// `step`, from its start again after a USB reset each time the ROM
+    /// goes silent in it.
+    fn steady<T>(&mut self, mut step: impl FnMut(&mut Rom) -> Result<T, Fail>) -> Result<T, String> {
+        let mut n = 1;
+        loop {
+            let e = match step(self) {
+                Ok(v) => return Ok(v),
+                Err(Fail::Bad(e)) => return Err(e),
+                Err(Fail::Silent(e)) if n >= self.tries => return Err(e),
+                Err(Fail::Silent(e)) => e,
+            };
+            crate::log::line("ROM", &format!("{e}: USB reset, try {} of {}", n + 1, self.tries));
+            // (unplugged: the first error says more)
+            self.bot.revive(|s| s == Some(SERIAL_SL6806)).map_err(|_| e)?;
+            // the kernel's disk driver may ask it something first
+            super::pause(Duration::from_millis(if n == 1 { 300 } else { 2000 }));
+            self.bot.drain();
+            self.ready = false;
+            self.silences += 1;
+            n += 1;
+        }
     }
 
     fn exec(&mut self, op: Op, len: u32, addr: u32, data: Data, timeout: Duration) -> Result<Vec<u8>, String> {
@@ -121,6 +173,10 @@ impl Rom {
 
     /// Up to a sector from `addr`.
     pub fn read(&mut self, addr: u32, n: u32) -> Result<Vec<u8>, String> {
+        self.steady(|r| Ok(r.read_once(addr, n)?))
+    }
+
+    fn read_once(&mut self, addr: u32, n: u32) -> Result<Vec<u8>, String> {
         let n = n.min(SECTOR);
         self.exec(Op::Read, n, addr, Data::In(n as usize), Duration::from_secs(2))
     }
@@ -149,31 +205,44 @@ impl Rom {
 
     /// The ROM's CRC-16 of `n` bytes from `addr`.
     pub fn crc(&mut self, addr: u32, n: u32) -> Result<u16, String> {
+        self.steady(|r| Ok(r.crc_once(addr, n)?))
+    }
+
+    fn crc_once(&mut self, addr: u32, n: u32) -> Result<u16, String> {
         let d = self.exec(Op::Crc, n, addr, Data::In(2), Duration::from_secs(5))?;
         Ok(u16::from_le_bytes([d[0], d[1]]))
     }
 
     /// One sector to `data`: left as it is if it holds it already, else
     /// erased, programmed and checked by the ROM's CRC. Only inside the
-    /// unit's window (`window`). Says whether it wrote.
+    /// unit's window (`window`). Says whether it wrote. If the ROM goes
+    /// silent, the whole sector is done again from its read: an erase or a
+    /// program cut short leaves anything in it.
     pub fn write_sector(&mut self, addr: u32, data: &[u8], win: (u32, u32)) -> Result<bool, String> {
         let sane = win.0 >= 2 * SECTOR && win.1 <= FLASH_SIZE - SECTOR;
         if !sane || data.len() != SECTOR as usize || addr % SECTOR != 0 || addr < win.0 || addr + SECTOR > win.1 {
             return Err(err!(E281, "refused a write of {} bytes at 0x{addr:06x}: outside 0x{:06x}..0x{:06x}", data.len(), win.0, win.1));
         }
-        let old = self.read(addr, SECTOR)?;
-        let Plan::Rewrite { program } = plan(&old, data) else { return Ok(false) };
+        let mut wrote = false;
+        self.steady(|r| r.write_once(addr, data, &mut wrote))?;
+        Ok(wrote)
+    }
+
+    fn write_once(&mut self, addr: u32, data: &[u8], wrote: &mut bool) -> Result<(), Fail> {
+        let old = self.read_once(addr, SECTOR)?;
+        let Plan::Rewrite { program } = plan(&old, data) else { return Ok(()) };
+        *wrote = true;
         self.exec(Op::Erase4k, SECTOR, addr, Data::None, Duration::from_secs(3))?;
         super::pause(Duration::from_millis(2));
         if program {
             self.exec(Op::Program, SECTOR, addr, Data::Out(data), Duration::from_secs(3))?;
             super::pause(Duration::from_millis(50));
         }
-        let (got, want) = (self.crc(addr, SECTOR)?, crc16(data));
+        let (got, want) = (self.crc_once(addr, SECTOR)?, crc16(data));
         if got != want {
-            return Err(err!(E282, "sector 0x{addr:06x} did not verify (CRC {got:04x}, expected {want:04x})"));
+            return Err(Fail::Bad(err!(E282, "sector 0x{addr:06x} did not verify (CRC {got:04x}, expected {want:04x})")));
         }
-        Ok(true)
+        Ok(())
     }
 }
 

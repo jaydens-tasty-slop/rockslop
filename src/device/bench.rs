@@ -25,6 +25,15 @@ pub struct Player {
     pub cut: Option<usize>,
     /// commands it was sent
     pub heard: usize,
+    /// an SL6806's ROM that goes silent at every so manieth command, until
+    /// a USB reset (0: never), and how often it did
+    pub silent_every: usize,
+    pub silences: usize,
+    /// silent for good after so many commands: no reset helps
+    pub deaf_after: usize,
+    silent: bool,
+    /// INIT since the last reset
+    init: bool,
     ram: Vec<u8>,
     regs: HashMap<u32, u32>,
 }
@@ -38,7 +47,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, ram: vec![0; 0x40000], regs }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, silent: false, init: false, ram: vec![0; 0x40000], regs }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -144,8 +153,25 @@ impl Player {
     fn sl6806(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
         let (len, addr) = (le(c, 2), le(c, 6));
         let r = addr as usize..(addr + len) as usize;
+        assert!(self.init || self.silent || self.heard > self.deaf_after || c[1] == 0x81, "INIT comes first, after a reset too");
+        if !self.silent && self.silent_every > 0 && self.heard % self.silent_every == 0 {
+            self.silent = true;
+            self.silences += 1;
+            // the command was lost, or done and its answer lost, or cut short
+            match (self.silences % 3, c[1], data) {
+                (1, 2, Data::Out(d)) => self.write(addr, d),
+                (2, 2, Data::Out(d)) => self.write(addr, &d[..d.len() / 2]),
+                (1, 3, _) => self.write(addr, &[0xff; 0x1000]),
+                (2, 3, _) => self.write(addr, &[0xff; 0x700]),
+                _ => {}
+            }
+            return Err("no answer".into());
+        }
+        if self.silent || self.heard > self.deaf_after {
+            return Err("no answer".into());
+        }
         match (c[1], data) {
-            (0x81, _) => {}
+            (0x81, _) => self.init = true,
             (2, Data::Out(d)) => self.write(addr, d),
             (3, _) => self.write(addr, &[0xff; 0x1000]),
             (7, Data::In(_)) => return Ok(self.flash[r].to_vec()),
@@ -294,6 +320,14 @@ pub fn open(vid: u16, pid: u16, want: &dyn Fn(Option<&str>) -> bool) -> Option<R
 impl Wire {
     pub fn serial(&self) -> Option<String> {
         self.0.borrow().ids().2.map(str::to_string)
+    }
+    pub fn revive(&mut self) -> Result<(), String> {
+        let mut p = self.0.borrow_mut();
+        if p.mode != Mode::Rom || p.cut == Some(p.writes.len()) {
+            return Err("the device went away".into());
+        }
+        (p.silent, p.init) = (false, false);
+        Ok(())
     }
     pub fn exec(&mut self, cdb: &[u8], data: Data) -> Result<Vec<u8>, String> {
         self.0.borrow_mut().exec(cdb, data)
@@ -1623,6 +1657,53 @@ mod tests {
         assert!(r.is_ok(), "{r:?}");
         assert!(p.flash == std::fs::read(&stock).unwrap(), "every byte is the stock's again");
         println!("back to stock: every byte as it was");
+    }
+
+    /// A YP4 whose download mode keeps going silent (every few commands, in
+    /// any of them, the flash left as it may be) takes an install and the
+    /// way back all the same, to the byte; one that goes silent for good
+    /// ends with an error, nothing outside the window touched.
+    #[test]
+    fn a_silent_rom_is_reset_and_asked_again() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("silent"));
+        for (name, id, firm) in [("YP4 ", "yp4", 0x10000usize), ("M7 ", "m7", 0xc000)] {
+            let s = all.iter().find(|s| s.name.starts_with(name)).unwrap();
+            let image = dir.join(format!("{id}.img"));
+            keep(&image, &s.flash);
+            let mut core = noise(610, 0x40000);
+            words(&mut core, 0, &[0x0100_1000, 0x1000_1001]);
+            lay(&mut core, 0x40, b"Rockbox");
+            core[0x20000..0x23000].fill(0xff);
+            let m = format!("format=2\ntarget={id}\nboards={id}\nversion=bench\nexpect=0x0 {firm:#x} {}\n", hex(&sha256(&s.flash[..firm])));
+            let package = dir.join(format!("{id}.tar.xz"));
+            std::fs::write(&package, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
+            let mut want = s.flash.clone();
+            want[firm..firm + core.len()].copy_from_slice(&core);
+            let install = || flash(Kind::Yp4, package.clone(), false);
+            let data = dir.join("data");
+            let steady = job(s, install(), false, &data, &stands).0;
+            for silent_every in [7, 11, 23, 1000] {
+                let at = format!("{name}every {silent_every}");
+                let shaky = |f: &[u8]| Player { silent_every, ..Player::new(Kind::Yp4, "5-1", f.to_vec()) };
+                let (r, p) = run(shaky(&s.flash), install(), false, &data, &stands);
+                assert_eq!(r, steady, "{at}");
+                assert!(p.flash == want, "{at}: the install to the byte");
+                assert!(p.silences > 0, "{at}");
+                let (r, p) = run(shaky(&want), Cmd::Restore { kind: Kind::Yp4, image: image.clone(), force: false, unsummed: false }, false, &data, &stands);
+                assert_eq!(r, Ok(()), "{at}: back");
+                assert!(p.flash == s.flash, "{at}: stock to the byte");
+            }
+            // for good, in the middle of the write
+            // (the check at the end is a command a sector)
+            let dies = job(s, install(), false, &data, &stands).1.heard - (0x3fc000 - firm) / 0x1000 - 100;
+            let p = Player { deaf_after: dies, ..Player::new(Kind::Yp4, "5-1", s.flash.clone()) };
+            let (r, p) = run(p, install(), false, &data, &stands);
+            assert_eq!(r, Err("no answer".into()), "{name}: an end to it");
+            assert!(p.writes.len() > 2 && p.flash != want, "{name}: it was in the middle ({} writes)", p.writes.len());
+            assert!(p.heard - dies < 40, "{name}: {} commands after", p.heard - dies);
+            assert!(p.writes.iter().all(|&(a, b)| a as usize >= firm && b as usize <= firm + core.len()), "{name}: only the image's sectors");
+        }
     }
 
     /// The YP4 family: a Rockbox from its FIRM up to 0x240000, codecs and

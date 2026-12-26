@@ -464,7 +464,11 @@ fn recovery_request(pid: u16, ev: &Sink) -> Result<(), String> {
 /// user has pressed FLASH; if it doesn't answer, the user connects again
 /// holding its `key` (`wait`), and the job goes on the moment it does.
 fn rom_session(ev: &Sink, wait: bool, key: &str) -> Result<Rom, String> {
-    let answering = || Rom::open().and_then(|mut r| r.header().map(|_| r));
+    let answering = || Rom::open().and_then(|mut r| {
+        r.header()?;
+        r.answers();
+        Ok(r)
+    });
     let t0 = Instant::now();
     let limit = Duration::from_secs(300);
     let mut asked = false;
@@ -837,7 +841,14 @@ impl Real {
             let r = match d {
                 Dev::Yp3(y) => y.write_sector(addr, data).map(|_| ()),
                 Dev::Ts17(t) => t.write_sector(addr, data),
-                Dev::Yp4(r) => r.write_sector(addr, data, win).map(|_| ()),
+                Dev::Yp4(r) => {
+                    let was = r.silences;
+                    let done = r.write_sector(addr, data, win).map(|_| ());
+                    if done.is_ok() && r.silences > was {
+                        ev.dim(format!("0x{addr:06x} download mode stopped answering: USB reset, sector written again, ok"));
+                    }
+                    done
+                }
             };
             if let Err(e) = r {
                 ev.sector(i, Sect::Bad);
