@@ -448,6 +448,11 @@ fn accent(c: char) -> char {
     FROM.chars().position(|x| x == c).and_then(|i| TO.chars().nth(i)).unwrap_or(c)
 }
 
+/// The language is one for the whole program: a test that sets it holds
+/// this meanwhile (cargo runs them side by side).
+#[cfg(test)]
+pub static ONE_LANG: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -585,6 +590,7 @@ mod tests {
 
     #[test]
     fn values_that_are_keys_translate_too() {
+        let _one = ONE_LANG.lock().unwrap_or_else(|e| e.into_inner());
         set("deutsch");
         let hint = "Install the udev rule (see README) or run as root.";
         let line = format!("E212: usb open: permission denied. {hint}");

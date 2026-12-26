@@ -782,6 +782,7 @@ mod tests {
     /// the chain (no tofu), and every font file parses.
     #[test]
     fn every_translation_has_glyphs() {
+        let _one = i18n::ONE_LANG.lock().unwrap_or_else(|e| e.into_inner());
         let f = fonts();
         for (i, file) in f.files.iter().enumerate() {
             assert!(file.get().is_some(), "font {i} does not parse");
