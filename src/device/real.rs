@@ -3084,6 +3084,11 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    /// The player a real package is for.
+    fn kind_of(p: &Path) -> Kind {
+        board::Board::kind_of_target(Package::open(p).unwrap().get("target").unwrap()).unwrap()
+    }
+
     /// Two real packages' card files, on a folder: the old one's on an empty
     /// card, the new one's over them, and the new one's again.
     /// `ROCKSLOP_CARD=OLD.tar.xz,NEW.tar.xz cargo test --release --lib real_packages_fill -- --ignored --nocapture`
@@ -3091,7 +3096,7 @@ mod tests {
     #[ignore]
     fn real_packages_fill_a_card() {
         let var = std::env::var("ROCKSLOP_CARD").expect("ROCKSLOP_CARD=OLD.tar.xz,NEW.tar.xz");
-        let [old, new] = var.split(',').map(|p| card_package(Kind::Yp3, Path::new(p), &Sink(std::sync::mpsc::channel().0)).unwrap()).collect::<Vec<_>>().try_into().ok().unwrap();
+        let [old, new] = var.split(',').map(|p| card_package(kind_of(Path::new(p)), Path::new(p), &Sink(std::sync::mpsc::channel().0)).unwrap()).collect::<Vec<_>>().try_into().ok().unwrap();
         // (named as the bench's: it clears away what a killed run leaves)
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("target/bench-scratch/card-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -3103,7 +3108,7 @@ mod tests {
             let (need, had) = room(&dir, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &[], &sp);
             assert!(need >= pkg.card_bytes());
             let (tx, rx) = std::sync::mpsc::channel();
-            let (files, bytes, _) = fill_card(Kind::Yp3, pkg, None, card, true, false, &Sink(tx)).unwrap();
+            let (files, bytes, _) = fill_card(kind_of(&pkg.path), pkg, None, card, true, false, &Sink(tx)).unwrap();
             assert_eq!((files, bytes), (pkg.files.len(), pkg.card_bytes()));
             let same = rx.try_iter().filter(|e| matches!(e, Event::Unchanged(..))).count();
             pkg.for_each_card_file(
@@ -3144,10 +3149,11 @@ mod tests {
         });
         let r = {
             let ev = Sink(tx);
-            let pkg = card_package(Kind::Yp3, Path::new(package), &ev).unwrap();
+            let kind = kind_of(Path::new(package));
+            let pkg = card_package(kind, Path::new(package), &ev).unwrap();
             // no volume or disk: nothing for eject to act on
             let card = sdcard::Card { mount: mount.into(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
-            fill_card(Kind::Yp3, &pkg, None, card, true, false, &ev)
+            fill_card(kind, &pkg, None, card, true, false, &ev)
         };
         said.join().unwrap();
         println!("ENDED {r:?}");
