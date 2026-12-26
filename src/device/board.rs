@@ -30,6 +30,10 @@ pub enum Board {
     /// a YP3 look-alike with power and volume keys on the side (sold as the
     /// MP3-01F): known, not supported yet (rockbox#16)
     Yp3V,
+    /// the YP3's board with a clip on the back, M and volume keys on the
+    /// side and three keys on the front: its own keys and card detect
+    /// (F-0317, F-0318; rockbox issue 60), not supported yet
+    Yp3C,
     Ts17,
     Ts28,
     Yp4,
@@ -55,7 +59,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 10] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
+    pub const ALL: [Board; 11] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -65,6 +69,7 @@ impl Board {
             Board::Yp3A => "yp3-a",
             Board::Yp3T28m => "yp3-t28m",
             Board::Yp3V => "yp3-v",
+            Board::Yp3C => "yp3-c",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -81,7 +86,7 @@ impl Board {
     pub fn target(self) -> &'static str {
         match self {
             Board::Yp3T28m => "yp3t28m",
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V => "yp3",
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -106,6 +111,7 @@ impl Board {
             Board::Yp3A => "YP3-A",
             Board::Yp3T28m => "YP3-T28M",
             Board::Yp3V => "YP3-V",
+            Board::Yp3C => "YP3-C",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -123,13 +129,13 @@ impl Board {
             Board::M7 => Some("AGPTEK M7"),
             Board::D30 => Some("NVPONE A30"),
             Board::Yp3A => Some("ZYZY"),
-            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp4 => None,
+            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp4 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V | Board::Yp3C => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 => Kind::Yp4,
         }
@@ -144,7 +150,7 @@ impl Board {
     /// release's package for its target names it (MANIFEST `boards=`). Its
     /// port is new, so its family's packages before that weren't.
     pub fn waits(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3V)
+        matches!(self, Board::Yp3T28m | Board::Yp3V | Board::Yp3C)
     }
 
     /// Whether rockslop offers it (on the select and link screens, in the
@@ -161,6 +167,7 @@ impl Board {
     pub fn port_issue(self) -> Option<u32> {
         match self {
             Board::Yp3V => Some(16),
+            Board::Yp3C => Some(60),
             _ => None,
         }
     }
@@ -285,6 +292,7 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
         Kind::Yp3 => match device_record(settings).as_deref() {
             Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
             Some("T90008") => Ident { kind, boards: vec![Board::Yp3T28m], why: "device record T90008".into() },
+            Some("T90209") => Ident { kind, boards: vec![Board::Yp3C], why: "device record T90209".into() },
             Some(t) => Ident { kind, boards: Vec::new(), why: format!("device record {t}") },
             None => Ident { kind, boards: vec![Board::Yp3S, Board::Yp3A], why: NO_RECORD.into() },
         },
@@ -437,6 +445,7 @@ mod tests {
             (0x1B1D40, Board::Yp3A), // rockbox issue 56
             (0x1C7450, Board::Yp3T28m),
             (0x17B6F8, Board::Yp3V),
+            (0x192868, Board::Yp3C), // rockbox issue 60
         ] {
             let id = from_probe(Kind::Yp3, &table(len), &none);
             assert_eq!(id.boards, [b], "FIRM length 0x{len:x}");

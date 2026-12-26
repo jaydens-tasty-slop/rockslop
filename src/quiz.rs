@@ -25,6 +25,8 @@ pub enum Part {
     Slide,
     /// separate M and Back keys
     Menu,
+    /// a clip on the back
+    Clip,
 }
 
 /// Where an answer leads.
@@ -186,6 +188,18 @@ pub static YP3_V: Leaf = board(
         "calls itself MP3-01F",
     ],
 );
+pub static YP3_C: Leaf = board(
+    Board::Yp3C,
+    "yp3-c",
+    "YP3-C",
+    &[
+        "a clip on the back",
+        "three keys in a row under the screen",
+        "Vol+, Vol- and M on the right edge",
+        "USB-C port on the bottom, headphones on top",
+        "microSD slot on the left edge",
+    ],
+);
 pub static TS17: Leaf = board(
     Board::Ts17,
     "ts17",
@@ -275,7 +289,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 13] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
+pub static LEAVES: [&Leaf; 14] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -293,7 +307,7 @@ const USB_ASK: &str = "Which USB port does it have?";
 const USB_HINT: &str = "look at the end of the cable that goes in the player";
 
 /// The tree: the first question is the start.
-pub static QUESTIONS: [Question; 11] = [
+pub static QUESTIONS: [Question; 12] = [
     // 0
     Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
     // 1
@@ -334,7 +348,7 @@ pub static QUESTIONS: [Question; 11] = [
     // 7
     Question { ask: USB_ASK, hint: USB_HINT, part: Part::Usb, answers: &usb(Next::Is(&YP3_S), Next::Is(&YP3_A), Next::Is(&YP3_A_LOOKALIKE)) },
     // 8
-    Question { ask: "Are there volume keys on the side?", hint: "keys you press on an edge", part: Part::Edge, answers: &yes_no(Next::Ask(10), Next::Ask(9)) },
+    Question { ask: "Are there volume keys on the side?", hint: "keys you press on an edge", part: Part::Edge, answers: &yes_no(Next::Ask(11), Next::Ask(9)) },
     // 9
     Question {
         ask: "Are there separate M and Back keys next to the round pad?",
@@ -350,6 +364,8 @@ pub static QUESTIONS: [Question; 11] = [
         part: Part::Edge,
         answers: &yes_no(Next::Is(&YP3_V), Next::Is(&TS17)),
     },
+    // 11
+    Question { ask: "Is there a clip on the back?", hint: "to wear it on a belt or a pocket", part: Part::Clip, answers: &yes_no(Next::Is(&YP3_C), Next::Ask(10)) },
 ];
 
 /// A board's leaf: its name, brand and what to check it against.

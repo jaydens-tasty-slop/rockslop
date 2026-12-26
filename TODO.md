@@ -176,10 +176,10 @@ changes nothing on the player; Rockbox guesses at every start.
   known; waits for its owner's flash image.
 - Rockbox issue 57 (Sounce) may be issue 61's player (a YP3 with the YP3-V's
   boot loader, listed): the same stock version and keys. No kit yet.
-- Rockbox issue 60 (no brand, stock 2312051634, FIRM 0x192868, device record
-  T90209): M, Vol+, Vol-, Left and Right all on the one ladder, at levels no
-  board on file has, idle 0xfff; no Up or Down. Probably a board of its own
-  (Q-099).
+- YP3-C (rockbox issue 60): known, refused (E159) until a package lists
+  `yp3-c` in its `boards=`. When yp3-a's build has it: `port_issue` goes, and
+  the site needs its page (SEE PICTURES links there). Hands: the
+  owner's first install; the kit gave no other unit.
 - "It looks like the YP3-S or YP3-A: no device record" was wrong for issue
   61, on the payload screen too: say no more than the flash shows. Goes with
   the rows above.

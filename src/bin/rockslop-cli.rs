@@ -147,7 +147,8 @@ Everyday commands:
   rockslop-cli triage
       Look at a player rockslop doesn't know, for a bug report. Writes nothing.
 
-PLAYER is one of: yp3, yp3-s, yp3-a, yp3-v, yp3-t28m, ts17, ts28, yp4, m7, d30.
+PLAYER is one of: yp3, yp3-s, yp3-a, yp3-v, yp3-c, yp3-t28m, ts17, ts28, yp4,
+m7, d30.
 
 If the card was not finished:
   rockslop-cli sync PLAYER
@@ -993,6 +994,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
         Some(Board::Yp3S) => format!("{held} Unplug it, and slide its power switch, on the bottom edge, to off. Then hold Left, the left side of the round pad. {tail}"),
         Some(Board::Yp3A) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Right, the right side of the round pad. {tail}"),
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
+        Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
         Some(Board::Yp3T28m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(_) => format!(
             "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
@@ -1003,6 +1005,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
              YP3-S, with a slide switch on the bottom edge: slide it to off, then hold Left, the left side of the pad.\n\
              YP3-A, with a slide switch on the top edge: slide it to off, then hold Right, the right side of the pad.\n\
              YP3-V, with power and volume keys on the right edge: hold Power to switch it off, then hold volume up.\n\
+             YP3-C, with a clip on the back and three keys under the screen: hold the centre key to switch it off, then hold M, the lowest key on the right edge.\n\
              {tail}"
         ),
     }
@@ -1581,6 +1584,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3S => "a slide switch on the bottom edge",
         Board::Yp3A => "a slide switch on the top edge, and an aluminum case",
         Board::Yp3V => "a round pad on the front, and power and volume keys on the right edge",
+        Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
         Board::Yp3T28m => "a smooth front, all touchscreen, and three keys on the right edge",
         _ => "",
     }

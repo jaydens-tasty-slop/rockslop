@@ -1924,6 +1924,8 @@ impl App {
                     Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
                     // Vol+ on the side, and Power above it
                     Board::Yp3V => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
+                    // on the side, under the volume keys
+                    Board::Yp3C => (tr("HOLD M"), tr("keep holding"), Feature::Menu),
                     // a look-alike with volume keys on the side (the YP3-V,
                     // when the model isn't known) takes Vol+
                     _ => (tr("HOLD DOWN"), tr("bottom of the wheel (volume keys on the side? hold VOL+)"), Feature::Down),
@@ -4120,20 +4122,19 @@ impl App {
         // YP4's is told from the D30 by the user
         if kind != Kind::Ts17 {
             let ta = window(st, 0.25, 0.5);
-            text::draw_spaced(
-                &self.g,
-                Face::Semi,
-                tr("WHICH ONE?"),
-                vec2(panel.x, panel.y - 22.0),
-                10.0,
-                pal::alpha(pal::DIM, ta),
-                Align::Left,
-                2.0,
-            );
-            let mut x = panel.x + text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
             let shown: Vec<Board> = Board::of(kind).filter(|&b| self.shown(b)).collect();
+            let wide = |b: Board| ui::button_width(&self.g, b.name(), 28.0).max(72.0);
+            let head = text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
+            let row = shown.iter().map(|&b| wide(b) + 8.0).sum::<f32>() + 6.0;
+            // many models: no label, and the row ends where the panel does
+            let mut x = if head + row + 94.0 <= panel.w {
+                text::draw_spaced(&self.g, Face::Semi, tr("WHICH ONE?"), vec2(panel.x, panel.y - 22.0), 10.0, pal::alpha(pal::DIM, ta), Align::Left, 2.0);
+                panel.x + head
+            } else {
+                (panel.x + panel.w - row - ui::button_width(&self.g, tr("NOT SURE?"), 28.0)).min(panel.x)
+            };
             for b in shown {
-                let w = ui::button_width(&self.g, b.name(), 28.0).max(72.0);
+                let w = wide(b);
                 let tone = if b == self.link_board { Tone::Primary } else { Tone::Secondary };
                 if ui::button(&mut self.ui, &self.g, Rect::new(x, panel.y - 40.0, w, 28.0), b.name(), tone, ta, true) {
                     self.link_board = b;

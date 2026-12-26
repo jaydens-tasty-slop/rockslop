@@ -8,7 +8,8 @@
 //! apart by what Right and Left read; the YP3 idles lower with a card in
 //! (about 0xe80) and as high as they do without (0xfd3..0xfe7, F-0315),
 //! and has its Left and Right on the key pad instead; the YP3-T28M has
-//! neither Right nor Left, only Vol+ and Vol-. The YP3-V's keys are on
+//! neither Right nor Left, only Vol+ and Vol-; the YP3-C's five keys are
+//! all on the ladder (F-0318). The YP3-V's keys are on
 //! another ADC channel, which download mode doesn't read here: its boot
 //! loader names it.
 
@@ -39,6 +40,8 @@ pub fn looks_like(k: &Keys) -> Option<Board> {
     let fits: Vec<Board> = [
         (Board::Yp3S, high && on_ladder(&k.right).is_some_and(|v| (0x3ec..=0x5a0).contains(&v)) && on_ladder(&k.left).is_some_and(|v| v < 0x150)),
         (Board::Yp3A, high && on_ladder(&k.right).is_some_and(|v| v < 0x050) && on_ladder(&k.left).is_some_and(|v| (0x330..=0x410).contains(&v))),
+        // (stock's bands; it has Vol+ and Vol- too, but Right is asked first)
+        (Board::Yp3C, high && on_ladder(&k.right).is_some_and(|v| (0xb90..0xe00).contains(&v)) && on_ladder(&k.left).is_some_and(|v| (0x900..0xb90).contains(&v))),
         // Right to ground, Left to the supply, the ladder untouched
         (Board::Yp3, (low_idle || high) && k.right.is_some_and(|p| p.pad_up && p.ladder.is_none()) && k.left.is_some_and(|p| p.pad_dn && p.ladder.is_none())),
         (Board::Yp3T28m, low_idle && k.right.is_none() && k.left.is_none() && on_ladder(&k.vol_up).is_some_and(|v| v <= 0x38f) && on_ladder(&k.vol_down).is_some_and(|v| (0x390..=0xc8f).contains(&v))),
@@ -74,6 +77,7 @@ mod tests {
         assert_eq!(looks_like(&k(0xfd3, pad(true), pad(false))), Some(Board::Yp3));
         assert_eq!(looks_like(&k(0xfd9, ladder(0x433), ladder(0x01d))), Some(Board::Yp3S));
         assert_eq!(looks_like(&k(0xfda, ladder(0x000), ladder(0x3a8))), Some(Board::Yp3A));
+        assert_eq!(looks_like(&k(0xfff, ladder(0xd74), ladder(0xabb))), Some(Board::Yp3C));
         let t28m = Keys { idle: 0xe90, vol_up: ladder(0x010), vol_down: ladder(0xa20), ..Keys::default() };
         assert_eq!(looks_like(&t28m), Some(Board::Yp3T28m));
     }

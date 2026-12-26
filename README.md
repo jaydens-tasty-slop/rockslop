@@ -253,6 +253,7 @@ power button about 7 seconds restarts the player.
 |---|---|
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-V | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
+| YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
@@ -439,7 +440,7 @@ whose title or notes say `rockslop: hide` isn't listed at all (a broken
 build, say); taking the line out brings it back. rockslop sees the change
 the next time it asks for the list.
 
-A model with a new port (the YP3-V, the YP3-T28M) is offered once the
+A model with a new port (the YP3-V, the YP3-C, the YP3-T28M) is offered once the
 newest release that isn't a pre-release is for it: its package's MANIFEST
 names it in `boards=`. rockslop reads that from the start of the package
 (a few KiB). So a pre-release can carry a new model for testers

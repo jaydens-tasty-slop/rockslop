@@ -509,6 +509,11 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
         (0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"),
         (0xD000, 0xD01C, "ca4001fd3f6ffc4ea09337f82a08396586bdf1dcd08cb062b42e6ac7bb552eb6"),
     ]),
+    // the YP3-C, a clip-on player without a name: the YP3's board and boot
+    // loader with keys and a card detect of its own (F-0317, F-0318), stock
+    // yp3_2.0.43 2312051634: FIRM length 0x192868, TONE at 0x1a1000, device
+    // record T90209 (rockbox issue 60's kit)
+    (Board::Yp3C, &[SL6801_BOOT, (0xD000, 0xD01C, "799b41dee30bea9f87826073434e44e1800ff6c6f2587c93f3bb85a4bd1d1033")]),
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
@@ -595,6 +600,7 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3T28m, "yp3_2.0.43", "0e625c689ef465a3d5b4e41b6665e61869e28d9f5223316585108f77e142d891"),
     (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "553dab0ec90f54f89a9521d6de9b6f7fdd352c40b10385d8bd758a651ac01d00"),
+    (Board::Yp3C, "yp3_2.0.43 2312051634", "a199807e43ccbd0f943d237460f785e1e4c6b7d890d14c56a347284fa7443027"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
     // SL6806: FIRM up to the staging sector (`known_window`)
     (Board::Yp4, "YP4 1.3.3", "0d1f283f36f949fb5ce42e6ceda2820703b30920885ae62acb20dca9d4a5a4d1"),
@@ -639,6 +645,7 @@ const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3T28m, "yp3_2.0.43", "45aac8e06f524f0280c577caaf4a26a6d4bdb743e04c465f538cc520464a90b3"),
     (Board::Yp3V, "rockbox#22's unit", "3880a4be8b5ba9ea178a05dfcc3bc658714e054b7c865bed5520ef30f634935b"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "046e53c16cbe198aab99bead24e4cc380d7c1bd49aaf4406de7eb798aa817d56"),
+    (Board::Yp3C, "yp3_2.0.43 2312051634", "541b650c741cb9dce48b114ea2884088be394c93ca463ba308656c551f9e4cd3"),
 ];
 
 /// The window `(a, b)` with only its partition table's entries kept, the

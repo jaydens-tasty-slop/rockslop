@@ -717,7 +717,10 @@ Are there volume keys on the side?
 keys you press on an edge
 Are there separate M and Back keys next to the round pad?
 two keys of their own, above the pad
-# after YES to volume keys on the side: the YP3-V's power key is beside them,
+# after YES to volume keys on the side: the YP3-C has one
+Is there a clip on the back?
+to wear it on a belt or a pocket
+# after NO to that: the YP3-V's power key is beside them,
 # the TS17's on its bottom edge
 Is the power key on the side too, with the volume keys?
 not on the bottom edge
@@ -770,6 +773,11 @@ plastic case, white or black
 a round pad with a centre key on the front
 power and volume keys on the side
 calls itself MP3-01F
+# the YP3-C's checklist: a small player worn by a clip on its back
+a clip on the back
+three keys in a row under the screen
+Vol+, Vol- and M on the right edge
+USB-C port on the bottom, headphones on top
 plastic case, often in two colours
 a ring of keys: M, Back and the track keys, with play in the centre
 volume up and down on the right edge

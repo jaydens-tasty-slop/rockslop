@@ -32,7 +32,7 @@ pub enum Feature {
     Slide,
     /// a camera on the back (D30)
     Camera,
-    /// separate M and Back keys (YP4, M7, TS28, US212D)
+    /// separate M and Back keys (YP3-C: M alone; YP4, M7, TS28, US212D)
     Menu,
     Back,
 }
@@ -824,6 +824,14 @@ impl Build {
         self.anchor(f, s.p, s.n);
     }
 
+    /// A key with corners on the front, `half` its size, with its mark.
+    fn box_key(&mut self, c: Vec2, half: Vec2, f: Feature, m: Mark) {
+        let s = self.at(Side::Front, c.x, c.y);
+        self.trace(s, &rbox(half, 0.1), 0.004, true, Part::Button(f));
+        self.mark(s, Vec2::ZERO, m);
+        self.anchor(f, s.p, s.n);
+    }
+
     /// A touch key: only its icon, which lights.
     fn touch_key(&mut self, c: Vec2, st: Strokes, f: Feature) {
         let s = self.at(Side::Front, c.x, c.y);
@@ -924,6 +932,40 @@ fn yp3_v() -> Build {
         b.trace(s, &[vec2(-x0, 0.0), vec2(-x1, 0.0)], 0.004, false, Part::Minor);
     }
     b.strokes(b.at(Side::Back, -0.96, b.down(0.93)), 0.1, HEADPHONE, Part::Glyph);
+    b
+}
+
+/// YP3-C (no name on it; the owner's photos on rockbox issue 60): a small
+/// black slab with three keys in a row under the glass, the middle one
+/// round and its power key; the volume keys and M down the right edge,
+/// microSD and the reset pinhole on the left, the jack on top, USB-C on
+/// the bottom, a clip down the back and the speaker beside its hinge.
+/// Scaled by its 1.8" panel.
+fn yp3_c() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(3.8, 6.3, 1.2),
+        shape: Shape::Slab { corner: 0.4, front: 0.15, back: 0.3 },
+        glass: (vec2(0.0, 0.88), vec2(1.72, 2.1), 0.2),
+        lcd: (vec2(0.0, 0.98), vec2(2.8, 3.5)),
+        split: None,
+    });
+    let y = b.down(0.855);
+    b.box_key(vec2(-1.12, y), vec2(0.38, 0.33), Feature::Left, Mark::Sym(PREV));
+    b.front_key(vec2(0.0, y), 0.4, Feature::Select, Mark::Sym(PLAY_PAUSE));
+    b.centre_power(vec2(0.0, y), 0.34);
+    b.box_key(vec2(1.12, y), vec2(0.38, 0.33), Feature::Right, Mark::Sym(NEXT));
+    let (r, len) = (b.at(Side::Right, b.down(0.38), 0.0), 1.75);
+    b.rocker(r, len, 0.32);
+    b.raised(r.shift(len / 4.0, 0.0), 0.08, PLUS);
+    b.raised(r.shift(-len / 4.0, 0.0), 0.08, MINUS);
+    let m = b.at(Side::Right, b.down(0.645), 0.0);
+    b.key(m, 0.62, 0.32, Feature::Menu);
+    b.sd(b.at(Side::Left, b.down(0.55), 0.0), 1.2);
+    b.pinhole(b.at(Side::Left, b.down(0.84), 0.0));
+    b.jack(b.at(Side::Top, 1.1, 0.0));
+    b.usb_c(b.at(Side::Bottom, 0.0, 0.0));
+    b.clip(3.0, 3.0);
+    b.grill(b.at(Side::Back, 1.1, b.down(0.1)), 4, 3, 0.15, false);
     b
 }
 
@@ -1256,6 +1298,7 @@ fn build(board: Board) -> Build {
         Board::Yp3A => yp3_a(),
         Board::Yp3T28m => yp3_t28m(),
         Board::Yp3V => yp3_v(),
+        Board::Yp3C => yp3_c(),
         Board::Ts17 => ts17(),
         Board::Ts28 => ts28(),
         Board::Yp4 => yp4(),
@@ -1527,6 +1570,8 @@ mod tests {
         let v = Board::Yp3V;
         check(v.id(), &build(v), &Player::of(v), &[Power, Vol, Reset, Speaker, Select, Up, Down, Left, Right]);
         assert!(Player::of(v).dims != Player::of(Board::Yp3).dims);
+        let c = Board::Yp3C;
+        check(c.id(), &build(c), &Player::of(c), &[Power, Vol, Menu, Reset, Speaker, Select, Left, Right]);
         for (id, needs) in [
             ("s5", &[Usb, Headphone, Sd, Screen, Vol, Power][..]),
             ("us212d", &[Usb, Headphone, Screen, Speaker, Slide, Menu, Back, Select]),

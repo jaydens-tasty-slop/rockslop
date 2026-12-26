@@ -309,7 +309,7 @@ mod tests {
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
 
-    const YP3S: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V];
+    const YP3S: [Board; 6] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C];
 
     /// Bytes that are nobody's firmware.
     fn noise(seed: u32, n: usize) -> Vec<u8> {
@@ -478,6 +478,10 @@ mod tests {
             let mut m = format!("format=2\ntarget={target}\nboards={ids}\nversion=bench\n");
             for (a, b) in pins {
                 m += &format!("expect={a:#x} {:#x} {}\n", b - a, hex(&sha256(&like.flash[*a as usize..*b as usize])));
+            }
+            if kind == Kind::Yp3 {
+                // (a release since the model flag)
+                m += "lang_ids=0x1\nlang_slot=0x1e3000,0x10000,0xde3000\n";
             }
             // the YP3-V's boot loader is its own, and so are its pins
             let v = shapes.iter().find(|s| s.name.starts_with("YP3-V")).filter(|_| kind == Kind::Yp3);
