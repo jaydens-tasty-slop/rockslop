@@ -4,8 +4,9 @@
 //! alone: the YP3's idle moves with the card.
 //!
 //! The bands (12-bit ladder readings) are the Rockbox side's, measured on
-//! each board: the YP3-S and YP3-A idle high (0xfe9..0xfff) and tell
-//! apart by what Right and Left read; the YP3 idles lower (0xd00..0xf50)
+//! each board: the YP3-S and YP3-A idle high (0xfd9..0xff5) and tell
+//! apart by what Right and Left read; the YP3 idles lower with a card in
+//! (about 0xe80) and as high as they do without (0xfd3..0xfe7, F-0315),
 //! and has its Left and Right on the key pad instead; the YP3-T28M has
 //! neither Right nor Left, only Vol+ and Vol-. The YP3-V's keys are on
 //! another ADC channel, which download mode doesn't read here: its boot
@@ -33,13 +34,13 @@ fn on_ladder(p: &Option<Press>) -> Option<u32> {
 
 /// The one model these presses fit, if exactly one does.
 pub fn looks_like(k: &Keys) -> Option<Board> {
-    let high = (0xfe9..=0xfff).contains(&k.idle);
+    let high = (0xfc0..=0xfff).contains(&k.idle);
     let low_idle = (0xd00..=0xf50).contains(&k.idle);
     let fits: Vec<Board> = [
         (Board::Yp3S, high && on_ladder(&k.right).is_some_and(|v| (0x3ec..=0x5a0).contains(&v)) && on_ladder(&k.left).is_some_and(|v| v < 0x150)),
         (Board::Yp3A, high && on_ladder(&k.right).is_some_and(|v| v < 0x050) && on_ladder(&k.left).is_some_and(|v| (0x330..=0x410).contains(&v))),
         // Right to ground, Left to the supply, the ladder untouched
-        (Board::Yp3, low_idle && k.right.is_some_and(|p| p.pad_up && p.ladder.is_none()) && k.left.is_some_and(|p| p.pad_dn && p.ladder.is_none())),
+        (Board::Yp3, (low_idle || high) && k.right.is_some_and(|p| p.pad_up && p.ladder.is_none()) && k.left.is_some_and(|p| p.pad_dn && p.ladder.is_none())),
         (Board::Yp3T28m, low_idle && k.right.is_none() && k.left.is_none() && on_ladder(&k.vol_up).is_some_and(|v| v <= 0x38f) && on_ladder(&k.vol_down).is_some_and(|v| (0x390..=0xc8f).contains(&v))),
     ]
     .into_iter()
@@ -69,6 +70,10 @@ mod tests {
         assert_eq!(looks_like(&k(0xff0, ladder(0x480), ladder(0x0f0))), Some(Board::Yp3S));
         assert_eq!(looks_like(&k(0xfff, ladder(0x010), ladder(0x3a0))), Some(Board::Yp3A));
         assert_eq!(looks_like(&k(0xe00, pad(true), pad(false))), Some(Board::Yp3));
+        // a YP3 without a card, and the lowest S and A so far
+        assert_eq!(looks_like(&k(0xfd3, pad(true), pad(false))), Some(Board::Yp3));
+        assert_eq!(looks_like(&k(0xfd9, ladder(0x433), ladder(0x01d))), Some(Board::Yp3S));
+        assert_eq!(looks_like(&k(0xfda, ladder(0x000), ladder(0x3a8))), Some(Board::Yp3A));
         let t28m = Keys { idle: 0xe90, vol_up: ladder(0x010), vol_down: ladder(0xa20), ..Keys::default() };
         assert_eq!(looks_like(&t28m), Some(Board::Yp3T28m));
     }
@@ -83,9 +88,11 @@ mod tests {
         // an idle level alone, whatever it is
         assert_eq!(looks_like(&k(0xff0, None, None)), None);
         assert_eq!(looks_like(&k(0xe00, None, None)), None);
-        // a YP3's idle with an S's presses, and the reverse
+        assert_eq!(looks_like(&k(0xfe0, None, None)), None);
+        // a YP3's idle with an S's presses
         assert_eq!(looks_like(&k(0xe00, ladder(0x480), ladder(0x0f0))), None);
-        assert_eq!(looks_like(&k(0xff0, pad(true), pad(false))), None);
+        // one key on the pad, the other on the ladder
+        assert_eq!(looks_like(&k(0xfe0, pad(true), ladder(0x01d))), None);
         // T28M: both Vol keys, in their bands
         let vols = |up, down| Keys { idle: 0xe90, vol_up: ladder(up), vol_down: ladder(down), ..Keys::default() };
         assert_eq!(looks_like(&vols(0x010, 0x010)), None);
