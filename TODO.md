@@ -180,6 +180,10 @@ changes nothing on the player; Rockbox guesses at every start.
   `yp3-c` in its `boards=`. When yp3-a's build has it: `port_issue` goes, and
   the site needs its page (SEE PICTURES links there). Hands: the
   owner's first install; the kit gave no other unit.
+- `rockslop-cli flash` and `fetch` for a model no release lists yet download
+  the family's newest package without a word; `flash` refuses it (E159) only
+  after reading the player. Say it before the download, as the quiz does. The
+  demo doesn't refuse at all: it installs that package on a YP3-C.
 - "It looks like the YP3-S or YP3-A: no device record" was wrong for issue
   61, on the payload screen too: say no more than the flash shows. Goes with
   the rows above.

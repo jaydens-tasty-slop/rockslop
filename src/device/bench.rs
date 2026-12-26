@@ -1607,7 +1607,8 @@ mod tests {
         println!("{} ({}), flag before: {:?}", known.0.name(), known.1, flag::on(&s.flash).map(|f| f.board.name()));
         for package in files {
             let (r, p) = job(&s, flash(Kind::Yp3, package.clone(), false), false, &dir, &stands);
-            assert_eq!(r, Err("no card on the bench".into()), "the flash is in, and the card step is all that is left");
+            // (a package without card files is done with the flash)
+            assert!(r.is_ok() || r == Err("no card on the bench".into()), "the flash is in, and the card step is all that is left: {r:?}");
             let f = flag::on(&p.flash).expect("a flag that holds");
             println!("{}: flag {} ({:?}, FIRM {:#x})", package.display(), f.board.name(), f.how, f.firm);
             assert_eq!((f.board, f.how), (known.0, flag::How::Known));
