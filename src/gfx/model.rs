@@ -1557,6 +1557,33 @@ mod tests {
         }
     }
 
+    /// A model's lines as pictures for the website, front, right and back:
+    /// `ROCKSLOP_SVG=yp3-c,DIR cargo test --bin rockslop svg_of_a_model -- --ignored`
+    #[test]
+    #[ignore]
+    fn svg_of_a_model() {
+        let var = std::env::var("ROCKSLOP_SVG").expect("ROCKSLOP_SVG=yp3-c,DIR");
+        let (id, dir) = var.split_once(',').unwrap();
+        let p = Player::of(Board::from_id(id).unwrap());
+        for (name, turn) in [("front", -0.35f32), ("right", -1.2), ("back", PI - 0.35)] {
+            let q = Quat::from_rotation_x(0.12) * Quat::from_rotation_y(turn);
+            let at = |v: Vec3| q * v * 100.0;
+            let all: Vec<Vec3> = p.polys.iter().flat_map(|l| l.pts.iter().map(|&v| at(v))).collect();
+            let far = all.iter().fold((Vec3::MAX, Vec3::MIN), |(a, b), v| (a.min(*v), b.max(*v)));
+            let (lo, size) = (far.0 - 8.0, far.1 - far.0 + 16.0);
+            let mut svg = format!("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {:.1} {:.1}\" height=\"1000\" fill=\"none\" stroke=\"#3df\" stroke-linejoin=\"round\">\n", size.x, size.y);
+            for l in &p.polys {
+                let pts: Vec<Vec3> = l.pts.iter().map(|&v| at(v)).collect();
+                let near = (pts.iter().map(|v| v.z).sum::<f32>() / pts.len() as f32 - far.0.z) / (far.1.z - far.0.z).max(0.01);
+                let line: Vec<String> = pts.iter().map(|v| format!("{:.1},{:.1}", v.x - lo.x, size.y - (v.y - lo.y))).collect();
+                let tag = if l.closed { "polygon" } else { "polyline" };
+                let faint = if matches!(l.part, Part::Minor) { 0.4 } else { 1.0 };
+                svg += &format!("<{tag} points=\"{}\" stroke-width=\"1.4\" opacity=\"{:.2}\"/>\n", line.join(" "), (0.15 + 0.85 * near) * faint);
+            }
+            std::fs::write(std::path::Path::new(dir).join(format!("{id}-{name}.svg")), svg + "</svg>\n").unwrap();
+        }
+    }
+
     #[test]
     fn boards_point_at_what_they_have() {
         for b in Board::ALL {

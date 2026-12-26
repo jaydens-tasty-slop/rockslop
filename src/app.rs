@@ -2258,7 +2258,7 @@ impl App {
     fn load_release(&mut self, rel: Release, asset: Asset) {
         self.drop_pkg();
         let kind = self.kind();
-        let latest = matches!(&self.rels, Rels::Ready(l) if l.latest(self.target(), self.flavour()).is_some_and(|(r, _)| r.id == rel.id));
+        let latest = self.best().is_some_and(|(r, _)| r.id == rel.id);
         let stop = Arc::new(AtomicBool::new(false));
         self.fetch_stop = stop.clone();
         let (tx, rx) = channel();
@@ -2366,7 +2366,13 @@ impl App {
     /// other model's goes, and this one's latest comes instead.
     fn retarget(&mut self) {
         let t = self.target();
-        if !self.manual && self.pkg.as_ref().and_then(|p| p.from.as_ref()).is_some_and(|f| !releases::is_for(&f.asset.name, t)) {
+        let Some(f) = self.pkg.as_ref().and_then(|p| p.from.as_ref()) else { return };
+        // a test build is one model's only, and that model's own pick
+        let test = match &f.rel.only {
+            Some(id) => self.model().is_none_or(|b| b.id() != id),
+            None => f.latest && self.best().is_some_and(|(r, _)| r.only.is_some()),
+        };
+        if !self.manual && (test || !releases::is_for(&f.asset.name, t)) {
             self.drop_pkg();
         }
     }
@@ -2499,7 +2505,14 @@ impl App {
     /// Whether model `b` is shown by name, built yet or not: a model that
     /// waits for its release (device::board) isn't until it's out.
     fn shown(&self, b: Board) -> bool {
-        self.opts.pre_release || b.listed(self.listed_for(b))
+        self.opts.pre_release || b.listed(self.listed_for(b)) || matches!(&self.rels, Rels::Ready(l) if l.test_build(b, Flavour::Standard).is_some())
+    }
+
+    /// The release to flash on this player unless told otherwise.
+    fn best(&self) -> Option<(&Release, &Asset)> {
+        let Rels::Ready(l) = &self.rels else { return None };
+        let b = self.model();
+        l.pick(self.target(), b, self.flavour(), b.and_then(|b| self.listed_for(b)))
     }
 
     /// The latest release for the chosen player, fetched as soon as it is
@@ -2515,8 +2528,7 @@ impl App {
             let t = self.target();
             self.flavours.insert(t, Flavour::default());
         }
-        let Rels::Ready(l) = &self.rels else { return };
-        if let Some((r, a)) = l.latest(self.target(), self.flavour()) {
+        if let Some((r, a)) = self.best() {
             let (r, a) = (r.clone(), a.clone());
             self.load_release(r, a);
         }
@@ -4461,7 +4473,7 @@ impl App {
                         let mut x = chip.x + 10.0;
                         x += text::draw(&self.g, Face::Mono, &f.rel.tag, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left) + 12.0;
                         x += text::draw(&self.g, Face::Mono, &f.rel.date, vec2(x, y), 11.0, pal::alpha(pal::DIM, a), Align::Left) + 12.0;
-                        let badge = if f.latest { Some((tr("LATEST"), pal::ACID)) } else if f.rel.prerelease { Some((tr("PRE"), pal::AMBER)) } else { None };
+                        let badge = if f.latest && !f.rel.prerelease { Some((tr("LATEST"), pal::ACID)) } else if f.rel.prerelease { Some((tr("PRE"), pal::AMBER)) } else { None };
                         if let Some((b, c)) = badge {
                             text::draw_fit(&self.g, Face::Semi, b, vec2(x, y), 10.0, pal::alpha(c, a), Align::Left, (chip.x + chip.w - 26.0 - x).max(0.0));
                         }
@@ -4858,7 +4870,7 @@ impl App {
         let target = self.target();
         let a = window(st, 0.3, 0.5);
         match &self.rels {
-            Rels::Ready(l) if l.latest(target, self.flavour()).is_none() => {
+            Rels::Ready(_) if self.best().is_none() => {
                 let note = tf("no {0} release on GitHub yet: use a package file", &[&Board::from_id(target).map_or("?", Board::name)]);
                 (self.drop_zone(inner, st, Some((Lvl::Warn, note))), false)
             }
@@ -4896,7 +4908,7 @@ impl App {
             return;
         };
         let flavour = self.flavour();
-        let rows: Vec<(Release, Asset)> = l.for_target(target, flavour).map(|(r, a)| (r.clone(), a.clone())).collect();
+        let rows: Vec<(Release, Asset)> = self.model().and_then(|b| l.test_build(b, flavour)).into_iter().chain(l.for_target(target, flavour)).map(|(r, a)| (r.clone(), a.clone())).collect();
         let latest = l.latest(target, flavour).map(|(r, _)| r.id);
         let cur = self.pkg.as_ref().and_then(|p| p.from.as_ref()).map(|f| f.rel.id);
         let Some(v) = &mut self.versions else { return };
@@ -4946,7 +4958,7 @@ impl App {
                 check(vec2(right - 6.0, y - 4.0), pal::CYAN, a);
                 right -= 22.0;
             }
-            let badge = if Some(rel.id) == latest { Some((tr("LATEST"), pal::ACID)) } else if rel.prerelease { Some((tr("PRE"), pal::AMBER)) } else { None };
+            let badge = if Some(rel.id) == latest && !rel.prerelease { Some((tr("LATEST"), pal::ACID)) } else if rel.prerelease { Some((tr("PRE"), pal::AMBER)) } else { None };
             if let Some((b, c)) = badge {
                 text::draw_fit(&self.g, Face::Semi, b, vec2(x, y), 10.0, pal::alpha(c, a), Align::Left, (right - x).max(0.0));
             }
@@ -6177,6 +6189,7 @@ fn demo_releases() -> List {
             tag: tag.into(),
             date: date.into(),
             prerelease,
+            only: None,
             assets: ["yp3", "yp3access", "ts17", "ts28", "yp4", "m7", "d30"]
                 .iter()
                 .map(|k| Asset { name: format!("rockbox-{k}-{tag}.tar.xz"), url: String::new(), size: 34_212_864 - i as u64 * 411_000, sha256: None })

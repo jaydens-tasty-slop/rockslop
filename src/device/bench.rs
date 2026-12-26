@@ -1593,6 +1593,7 @@ mod tests {
     /// flag the first install leaves is there after each, and says STOCK's
     /// model. `ROCKSLOP_MODEL=STOCK.bin,PACKAGE.tar.xz,... cargo test --release
     /// --lib real_packages_keep_the_model -- --ignored --nocapture`
+    /// `ROCKSLOP_MODEL_OUT=FILE` keeps the flash at the end, for an emulator.
     #[test]
     #[ignore]
     fn real_packages_keep_the_model() {
@@ -1611,6 +1612,9 @@ mod tests {
             println!("{}: flag {} ({:?}, FIRM {:#x})", package.display(), f.board.name(), f.how, f.firm);
             assert_eq!((f.board, f.how), (known.0, flag::How::Known));
             s.flash = p.flash;
+        }
+        if let Some(out) = std::env::var_os("ROCKSLOP_MODEL_OUT") {
+            std::fs::write(out, &s.flash).unwrap();
         }
     }
 

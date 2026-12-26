@@ -119,6 +119,10 @@ impl Leaf {
 /// doesn't wait is taken as released (a flash says if it isn't); one that
 /// waits isn't.
 pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool {
+    // (or it has a test build of its own)
+    if list.is_some_and(|l| l.test_build(b, Flavour::Standard).is_some()) {
+        return true;
+    }
     let built = list.is_none_or(|l| l.for_target(b.target(), Flavour::Standard).next().is_some());
     built && b.listed(listed)
 }
@@ -484,6 +488,7 @@ mod tests {
                 tag: tag.into(),
                 date: String::new(),
                 prerelease,
+                only: None,
                 assets: targets
                     .iter()
                     .map(|t| Asset { name: format!("rockbox-{t}-{tag}.tar.xz"), url: String::new(), size: 1, sha256: None })

@@ -378,17 +378,17 @@ fn main() -> ExitCode {
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
             let named = Board::from_id(&args[1].to_ascii_lowercase());
-            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p, named))
+            fetch(target, named, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p, named))
         }
         Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1]), None),
         Some("sync") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
-            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
+            fetch(target, Board::from_id(&args[1].to_ascii_lowercase()), args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
         }
         Some("sync") if args.len() == 2 => sync(&o, Path::new(&args[1])),
         Some("reader") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             let target = target_arg(args.get(1)).unwrap();
-            fetch(target, args.get(2).map(String::as_str), o.flavour).and_then(|p| reader(&o, &p))
+            fetch(target, Board::from_id(&args[1].to_ascii_lowercase()), args.get(2).map(String::as_str), o.flavour).and_then(|p| reader(&o, &p))
         }
         Some("reader") if args.len() == 2 => reader(&o, Path::new(&args[1])),
         Some("releases") if args.len() == 1 => releases(None),
@@ -397,7 +397,7 @@ fn main() -> ExitCode {
             None => return usage(),
         },
         Some("fetch") if args.len() <= 3 => match target_arg(args.get(1)) {
-            Some(t) => fetch(t, args.get(2).map(String::as_str), o.flavour).map(|p| println!("{}", p.display())),
+            Some(t) => fetch(t, Board::from_id(&args[1].to_ascii_lowercase()), args.get(2).map(String::as_str), o.flavour).map(|p| println!("{}", p.display())),
             None => return usage(),
         },
         Some("boot") => match kind_arg(args.get(1)) {
@@ -1121,6 +1121,10 @@ fn releases(target: Option<&str>) -> Result<(), String> {
             println!("{:8} {:24} {}  {:5.1} MiB  {}", target_name(t), r.tag, r.date, a.size as f64 / 1048576.0, notes.join(", "));
         }
     }
+    for (b, r, a) in Board::ALL.into_iter().filter(|b| target.is_none_or(|t| t == b.target())).filter_map(|b| list.test_build(b, Flavour::Standard).map(|(r, a)| (b, r, a))) {
+        any = true;
+        println!("{:8} {:24} {}  {:5.1} MiB  test build: rockslop-cli flash {}", b.name(), r.tag, r.date, a.size as f64 / 1048576.0, b.id());
+    }
     if !any {
         println!("no releases yet: {}", rockslop::releases::page());
     }
@@ -1130,8 +1134,9 @@ fn releases(target: Option<&str>) -> Result<(), String> {
 /// Release `version` (the latest without one) of `kind`'s package,
 /// downloaded unless it is here already.
 /// `flavour`: the build, if named (remembered then); else the one picked
-/// last time, the ordinary one at first.
-fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Result<PathBuf, String> {
+/// last time, the ordinary one at first. `model`: the one named, which may
+/// have a test build of its own.
+fn fetch(target: &str, model: Option<Board>, version: Option<&str>, flavour: Option<Flavour>) -> Result<PathBuf, String> {
     let name = target_name(target);
     if let Some(f) = flavour {
         rockslop::releases::choose_flavour(target, f);
@@ -1141,14 +1146,20 @@ fn fetch(target: &str, version: Option<&str>, flavour: Option<Flavour>) -> Resul
     if let Some(e) = &list.stale {
         eprintln!("GitHub can't be asked ({e}): the list from last time");
     }
+    // a model with a test build: is the newest release for it by now?
+    let test = model.and_then(|b| list.test_build(b, flavour));
+    let listed = test.and(list.deciding(target)).and_then(|(r, a)| rockslop::releases::boards(r, a).ok());
     let found = match version {
         _ if flavour == Flavour::Accessible && !list.accessible(target) => {
             return Err(err!(E808, "no {name} release has an accessible build: --standard installs the ordinary one, which doesn't speak"))
         }
-        Some(v) => list.find(target, v, flavour).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
-        None => list.latest(target, flavour).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
+        Some(v) => list.find(target, v, flavour).or_else(|| test.filter(|(r, _)| r.tag == v)).ok_or_else(|| err!(E806, "no release {v} with a {name} package: see rockslop-cli releases"))?,
+        None => list.pick(target, model, flavour, listed.as_deref()).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
     let (r, a) = found;
+    if let (Some(_), Some(b)) = (&r.only, model) {
+        println!("a test build, for the {} only: no release is for it yet", b.name());
+    }
     if flavour == Flavour::Accessible {
         println!("{name} {}, {}, the accessible build: it speaks once its card is filled (the ordinary one: --standard)", r.tag, r.date);
     } else {
@@ -1219,6 +1230,10 @@ fn target(pkg: &Package) -> Result<Kind, String> {
     }
 }
 
+fn has_test_build(b: Board) -> bool {
+    rockslop::releases::list().is_ok_and(|l| l.test_build(b, Flavour::Standard).is_some())
+}
+
 /// `named`: the model named on the command line (`flash yp3-v TAG`), if any.
 fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let pkg = check(path)?;
@@ -1251,6 +1266,8 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
+        } else if let Some(b) = Board::ALL.into_iter().find(|b| e.starts_with("E159") && e.contains(&format!("the {} isn't", b.name())) && has_test_build(*b)) {
+            format!("{e}\nthere is a test build for it: rockslop-cli flash {}", b.id())
         } else {
             e
         }

@@ -13,7 +13,10 @@
 //!
 //! Editing a release on GitHub steers rockslop: a pre-release is listed
 //! but never picked by itself, and one whose title or notes say
-//! `rockslop: hide` isn't listed at all (a bad build, say). A model with a
+//! `rockslop: hide` isn't listed at all (a bad build, say). One that says
+//! `rockslop: only yp3-c` is a test build for that model: picked by itself
+//! there while no release is for it, and shown nowhere else (`hide` beside
+//! it keeps it from a rockslop too old to know `only`). A model with a
 //! new port (device::board's `waits`) is offered once the newest release
 //! that isn't a pre-release names it: its package's MANIFEST, read from
 //! the start of the download.
@@ -24,6 +27,7 @@
 //! <cache>/rockslop/models/rockbox-yp3-....tar.xz.<size>  its boards= line
 //! ```
 
+use crate::device::board::Board;
 use crate::err;
 use crate::pkg::{hex, unhex32};
 use sha2::{Digest, Sha256};
@@ -69,6 +73,8 @@ pub struct Release {
     /// YYYY-MM-DD
     pub date: String,
     pub prerelease: bool,
+    /// the one model (its id) it is a test build for
+    pub only: Option<String>,
     pub assets: Vec<Asset>,
 }
 
@@ -154,10 +160,10 @@ pub struct List {
 
 impl List {
     /// The releases with a package for `target` (the `flavour`
-    /// build), newest first.
+    /// build), newest first; not the test builds for one model.
     pub fn for_target(&self, target: &str, flavour: Flavour) -> impl Iterator<Item = (&Release, &Asset)> {
         let target = target.to_string();
-        self.releases.iter().filter_map(move |r| Some((r, r.asset(&target, flavour)?)))
+        self.releases.iter().filter(|r| r.only.is_none()).filter_map(move |r| Some((r, r.asset(&target, flavour)?)))
     }
 
     /// Whether any release has an accessible build for `target`.
@@ -169,6 +175,18 @@ impl List {
     /// prerelease.
     pub fn latest(&self, target: &str, flavour: Flavour) -> Option<(&Release, &Asset)> {
         self.for_target(target, flavour).find(|(r, _)| !r.prerelease)
+    }
+
+    /// The newest test build for model `b` alone.
+    pub fn test_build(&self, b: Board, flavour: Flavour) -> Option<(&Release, &Asset)> {
+        self.releases.iter().filter(|r| r.only.as_deref() == Some(b.id())).find_map(|r| Some((r, r.asset(b.target(), flavour)?)))
+    }
+
+    /// The one to flash on model `b`, if it's known: its test build while
+    /// the newest release isn't for it (`listed`: the models that one is
+    /// for), else `latest`.
+    pub fn pick(&self, target: &str, b: Option<Board>, flavour: Flavour, listed: Option<&[String]>) -> Option<(&Release, &Asset)> {
+        b.filter(|b| !b.listed(listed)).and_then(|b| self.test_build(b, flavour)).or_else(|| self.latest(target, flavour))
     }
 
     /// The release whose package says which models `target`'s waiting
@@ -317,7 +335,8 @@ pub fn parse(body: &str) -> Result<Vec<Release>, String> {
     let v: serde_json::Value = serde_json::from_str(body).map_err(|e| bad(&e.to_string()))?;
     let mut out = Vec::new();
     for r in v.as_array().ok_or_else(|| bad("not a list"))? {
-        if r["draft"].as_bool() == Some(true) || hidden(r) {
+        let only = only_for(r);
+        if r["draft"].as_bool() == Some(true) || (hidden(r) && only.is_none()) {
             continue;
         }
         let (Some(id), Some(tag)) = (r["id"].as_u64(), r["tag_name"].as_str()) else { continue };
@@ -340,11 +359,22 @@ pub fn parse(body: &str) -> Result<Vec<Release>, String> {
                     .collect()
             })
             .unwrap_or_default();
-        out.push((when, Release { id, tag: tag.to_string(), date, prerelease: r["prerelease"].as_bool() == Some(true), assets }));
+        out.push((when, Release { id, tag: tag.to_string(), date, prerelease: r["prerelease"].as_bool() == Some(true), only, assets }));
     }
     // stable: releases published at the same moment keep GitHub's order
     out.sort_by(|a, b| b.0.cmp(&a.0));
     Ok(out.into_iter().map(|(_, r)| r).collect())
+}
+
+/// The model a release is a test build for: `rockslop: only yp3-c` in its
+/// notes, on a line (any case, any spacing).
+fn only_for(r: &serde_json::Value) -> Option<String> {
+    r["body"].as_str()?.lines().find_map(|l| {
+        let l: String = l.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_lowercase();
+        let (_, id) = l.split_once("rockslop:only")?;
+        let end = id.find(|c: char| !c.is_ascii_alphanumeric() && c != '-').unwrap_or(id.len());
+        Some(id[..end].trim_end_matches('-').to_string())
+    })
 }
 
 /// Hidden from rockslop on GitHub: `rockslop: hide` in the release's title
@@ -608,10 +638,42 @@ mod tests {
         assert!(join_pages("[]", "{}").is_err());
     }
 
+    /// A test build for one model: that model's pick while no release is for
+    /// it, and nobody else's; hidden from a rockslop that doesn't know it.
+    #[test]
+    fn a_test_build_for_one_model() {
+        let one = |id: u32, tag: &str, at: &str, pre: bool, body: &str| {
+            serde_json::json!({"id": id, "tag_name": tag, "prerelease": pre, "published_at": at, "body": body,
+                "assets": [{"name": format!("rockbox-yp3-{tag}.tar.xz"), "size": 1, "browser_download_url": "https://x/y"}]})
+        };
+        let note = "A first test.\r\n<!-- Rockslop: hide -->\r\n<!-- rockslop: only YP3-C -->\r\nThanks";
+        let body = serde_json::json!([one(3, "test", "2026-12-28T10:00:00Z", true, note), one(2, "new", "2026-12-24T10:00:00Z", false, "rockslop works")]);
+        assert!(hidden(&body[0]) && !hidden(&body[1]), "an older rockslop doesn't list it");
+        let l = List { releases: parse(&body.to_string()).unwrap(), stale: None };
+        assert_eq!(l.releases[0].only.as_deref(), Some("yp3-c"));
+        let family = ["yp3".to_string(), "yp3-v".to_string()];
+        let pick = |b, listed| l.pick("yp3", b, Flavour::Standard, listed).unwrap().0.tag.as_str();
+        for listed in [None, Some(&family[..])] {
+            assert_eq!(pick(Some(Board::Yp3C), listed), "test");
+            for b in Board::ALL.into_iter().filter(|b| *b != Board::Yp3C) {
+                assert_eq!(pick(Some(b), listed), "new", "{b:?}");
+            }
+            assert_eq!(pick(None, listed), "new");
+        }
+        // the first release for the model takes over
+        assert_eq!(pick(Some(Board::Yp3C), Some(&["yp3-c".to_string()])), "new");
+        // in no list, by no tag, and it doesn't say what the others are for
+        assert_eq!(l.for_target("yp3", Flavour::Standard).count(), 1);
+        assert!(l.find("yp3", "test", Flavour::Standard).is_none());
+        assert_eq!(l.deciding("yp3").unwrap().0.tag, "new");
+        // it has no accessible build: not swapped for one that doesn't speak
+        assert!(l.test_build(Board::Yp3C, Flavour::Accessible).is_none());
+    }
+
     #[test]
     fn flavours() {
         let asset = |n: &str| Asset { name: n.into(), url: String::new(), size: 1, sha256: None };
-        let r = |tag: &str, names: &[&str]| Release { id: 1, tag: tag.into(), date: String::new(), prerelease: false, assets: names.iter().map(|n| asset(n)).collect() };
+        let r = |tag: &str, names: &[&str]| Release { id: 1, tag: tag.into(), date: String::new(), prerelease: false, only: None, assets: names.iter().map(|n| asset(n)).collect() };
         // the YP3 family's accessible build: by name only, never in place of
         // the ordinary one, nor the other way round
         let access = r("3", &["rockbox-yp3access-3.tar.xz", "rockbox-yp3-3.tar.xz", "rockbox-ts17-3.tar.xz"]);
