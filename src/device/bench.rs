@@ -1683,6 +1683,13 @@ mod tests {
         assert_eq!(run(&s, t28m(), vec![Pick(Board::Yp3T28m)], false).3, Some((Board::Yp3T28m, How::Gui)));
         refused(run(&s, t28m(), vec![Pick(Board::Yp3T24m)], false), "E159");
         refused(run(&s, t28m(), vec![Other], false), "E165");
+        // and a T24M's package, on its own length: the T24M, not the T28M
+        let (small, _) = sized(like("YP3 "), "yp3-t24m", 0xE000, &dir);
+        let t24m = || Cmd::Flash { kind: Kind::Yp3, package: small.clone(), any_board: false, model: None, pick: None, ask: Some(How::Gui), lang: None };
+        let s24 = new((0xE000, 0x1c7488), Some("T90008"));
+        assert_eq!(run(&s24, t24m(), vec![Pick(Board::Yp3T24m)], false).3, Some((Board::Yp3T24m, How::Gui)));
+        refused(run(&s24, t24m(), vec![Pick(Board::Yp3T28m)], false), "E156");
+        refused(run(like("YP3-T28M"), t24m(), vec![], false), "E156");
         // a device record of another model: not only a new version
         refused(run(&new((0xE000, 0x1b0000), Some("T90123")), gui(Board::Yp3, false), vec![], false), "E158");
 
