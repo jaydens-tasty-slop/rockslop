@@ -108,7 +108,8 @@ TS17_APP_BASE = 0x10001000          # TS17_APP as XIP maps it
 # SL6806 boards: where FIRM starts (the boot loader runs it; below it the
 # loader and its table, never written), and TONE, which stays
 SL6806_FIRM = {"yp4": 0x10000, "d30": 0x10000, "m7": 0xC000}
-SL6806_END = 0x3E0000
+SL6806_END = 0x3E0000               # the image's end: the language slot
+SL6806_SLOT_END = 0x3F0000          # the slot's own; the model flag is past it
 WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000),
             **{t: (f, SL6806_END) for t, f in SL6806_FIRM.items()}}
 BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE
@@ -140,6 +141,8 @@ def lang_lines(a, target, segs):
     except (KeyError, ValueError):
         die(f"{info}: Language IDs and Language slot must both be there, as 0x... and OFFSET,SIZE,XIP ({got})")
     lo, hi = WRITABLE[target]
+    if target in SL6806_FIRM:
+        hi = SL6806_SLOT_END
     if not 0 <= ids <= 0xFFFFFFFF or size < 64 or off % 4096 or size % 4096 or off < lo or off + size > hi:
         die(f"{info}: language slot {off:#x}+{size:#x} (ids {ids:#x}) is outside {lo:#x}..{hi:#x} or unaligned")
     for o, data in segs:

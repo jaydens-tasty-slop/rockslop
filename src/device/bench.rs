@@ -2342,6 +2342,38 @@ mod tests {
         }
     }
 
+    /// The language slot of the YP4 family, past where its images end and
+    /// below the model flag: mkpkg.py packs one there, and an install puts
+    /// it there, over blank flash and over the one before.
+    #[test]
+    fn the_yp4_familys_language_slot() {
+        use crate::langslot::{self, tests::lng};
+        let py = include_str!("../../packaging/mkpkg.py");
+        assert!(py.contains("\nSL6806_END = 0x3E0000 ") && py.contains("\nSL6806_SLOT_END = 0x3F0000 "));
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("yp4-slot"));
+        let mut core = noise(650, 0x20000);
+        words(&mut core, 0, &[0x0100_1000, 0x1000_1001]);
+        lay(&mut core, 0x40, b"Rockbox");
+        let (en, de) = (lng(0, &[(0, "Yes")], 1), lng(0, &[(0, "Ja")], 1));
+        for (name, id, firm) in [("YP4 ", "yp4", 0x10000), ("M7 ", "m7", 0xc000), ("D30", "d30", 0x10000)] {
+            let stock = &all.iter().find(|s| s.name.starts_with(name)).unwrap().flash;
+            let m = format!("format=2\ntarget={id}\nboards={id}\nversion=bench\nlang_ids=0x1\nlang_slot=0x3e0000,0x10000,0x103e0000\nexpect=0x0 {firm:#x} {}\n", hex(&sha256(&stock[..firm])));
+            let p = dir.join(format!("{id}.tar.xz"));
+            std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core), ("card/.rockbox/langs/english.lng", &en), ("card/.rockbox/langs/deutsch.lng", &de)])).unwrap();
+            let slot = crate::pkg::Package::open(&p).unwrap().lang_slot().unwrap().unwrap();
+            let mut cur = stock.clone();
+            for lang in ["english", "deutsch"] {
+                let c = Cmd::Flash { kind: Kind::Yp4, package: p.clone(), any_board: false, model: Board::from_id(id), pick: None, ask: None, lang: Some(lang.into()) };
+                let (r, q) = run(Player::new(Kind::Yp4, "5-1", cur.clone()), c, false, &dir.join("data"), &stands);
+                let img = langslot::image(&crate::pkg::Package::open(&p).unwrap(), lang, slot).unwrap();
+                assert!(q.flash[0x3e0000..0x3f0000] == img[..], "{name}, {lang}: {r:?}");
+                assert!(q.flash[0x3f0000..] == cur[0x3f0000..] && q.flash[firm + core.len()..0x3e0000] == cur[firm + core.len()..0x3e0000], "{name}, {lang}: past it");
+                cur = q.flash;
+            }
+        }
+    }
+
     /// The flag of a player that could be a YP4 or a D30.
     #[test]
     fn a_yp4_or_a_d30() {
