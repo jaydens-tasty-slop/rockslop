@@ -5,11 +5,24 @@
 //! - ROCKSLOP_BENCH_STOP=N: a write stops after N whole sectors, between
 //!   two commands, and fails as any write that fails does. With fewer
 //!   sectors to write nothing is written.
+//! - ROCKSLOP_BENCH_KEYS=RIGHT=0x446,LEFT=0x01c: the key test takes these
+//!   for presses of those keys on the ladder, and asks nobody; the keys at
+//!   rest are still read from the player.
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Switches {
     pub stay: bool,
     pub stop: Option<usize>,
+}
+
+/// ROCKSLOP_BENCH_KEYS' ladder reading of `key`.
+pub fn fed_key(key: &str) -> Option<u32> {
+    fed(&std::env::var("ROCKSLOP_BENCH_KEYS").ok()?, key)
+}
+
+fn fed(all: &str, key: &str) -> Option<u32> {
+    let v = all.split(',').find_map(|p| p.trim().strip_prefix(key)?.strip_prefix("=0x"))?;
+    u32::from_str_radix(v, 16).ok().filter(|v| *v <= 0xfff)
 }
 
 impl Switches {
@@ -55,6 +68,12 @@ impl Switches {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keys_fed() {
+        let all = "RIGHT=0x446, LEFT=0x01c";
+        assert_eq!((fed(all, "RIGHT"), fed(all, "LEFT"), fed(all, "VOL+"), fed("RIGHT=5", "RIGHT")), (Some(0x446), Some(0x01c), None, None));
+    }
 
     #[test]
     fn the_environment() {

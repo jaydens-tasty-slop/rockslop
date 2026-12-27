@@ -1794,6 +1794,11 @@ fn at_rest(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) ->
 /// no answer.
 fn one_key(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls, idle: &sl6801_triage::Idle, name: &str) -> Result<Option<Option<sl6801_triage::Press>>, String> {
     let k = KEY_ASK.iter().position(|k| *k == name).unwrap_or(0);
+    #[cfg(feature = "bench")]
+    if let Some(l) = super::switches::fed_key(name) {
+        ev.warn(format!("test switch ROCKSLOP_BENCH_KEYS: {name} taken as 0x{l:03x}, not pressed (at rest 0x{:03x}, read)", idle.at.ladder));
+        return Ok(Some(Some(sl6801_triage::Press { ladder: Some(l), pad_up: false, pad_dn: false })));
+    }
     let (said, samples) = ask(y, ev, t0, true, pulls, idle, &|s| KeyStep::Ask(k, s))?;
     let got = match said {
         Said::Got(KeyGot::NotOnPlayer) => Some(None),
