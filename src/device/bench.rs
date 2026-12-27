@@ -1988,6 +1988,40 @@ mod tests {
         println!("back to stock: every byte as it was");
     }
 
+    /// A real package on a real player's flash, a YP3's or the YP4
+    /// family's, as `rockslop-cli flash MODEL PACKAGE` does it: what
+    /// changes, and the flag. `ROCKSLOP_DRY=MODEL,FLASH.bin,PACKAGE.tar.xz[,OUT.bin]
+    /// cargo test --release --lib a_dry_run -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn a_dry_run_on_a_real_flash() {
+        let var = std::env::var("ROCKSLOP_DRY").expect("ROCKSLOP_DRY=MODEL,FLASH.bin,PACKAGE.tar.xz[,OUT.bin]");
+        let v: Vec<&str> = var.split(',').collect();
+        let (board, was) = (Board::from_id(v[0]).unwrap(), std::fs::read(v[1]).unwrap());
+        let kind = board.kind();
+        let (a, b) = flag::place(kind).expect("a family with a model flag");
+        let on = |flash: &[u8]| {
+            let there = &flash[a as usize..b as usize];
+            println!("{a:#x}: {}, FF after it: {}", hex(&there[..0x24]), there[0x24..].iter().all(|&b| b == 0xff));
+            println!("{:?}", flag::on(kind, flash).map(|f| (f.board.id(), f.how, f.firm)));
+        };
+        // (`yp3` names the family as often as the model: no pick, as the CLI)
+        let pick = (board != Board::Yp3).then_some((board, How::Cli));
+        let c = Cmd::Flash { kind, package: v[2].into(), any_board: false, model: Some(board), pick, ask: None, lang: None };
+        on(&was);
+        let (r, p) = run(Player::new(kind, "5-1", was.clone()), c, false, &scratch("dry"), &Rc::new(HashMap::new()));
+        println!("{r:?}");
+        let differ: Vec<usize> = (0..was.len() / 0x1000).filter(|i| was[i * 0x1000..][..0x1000] != p.flash[i * 0x1000..][..0x1000]).collect();
+        for run in differ.chunk_by(|a, b| a + 1 == *b) {
+            println!("changed: {:#x}..{:#x}", run[0] * 0x1000, (run[run.len() - 1] + 1) * 0x1000);
+        }
+        println!("changed sectors: {}", differ.len());
+        on(&p.flash);
+        if let Some(out) = v.get(3) {
+            std::fs::write(out, &p.flash).unwrap();
+        }
+    }
+
     /// Another maker's Actions player (their stock firmwares share one USB
     /// id) under a TS17 install: what stops it, and that nothing is written
     /// before. (The released TS17 packages pin no boot loader: rockslop
