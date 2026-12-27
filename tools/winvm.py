@@ -186,6 +186,9 @@ def desk(command):
     ps = f"$a = New-ScheduledTaskAction -Execute {q(exe)}"
     if rest:
         ps += f" -Argument {q(rest)}"
+    # (one left from before may still count as running, and then the next waits)
+    ps = ("Get-ScheduledTask winvm -ErrorAction SilentlyContinue | ForEach-Object "
+          "{ Stop-ScheduledTask winvm; Unregister-ScheduledTask winvm -Confirm:$false }; ") + ps
     ps += ("; $p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive"
            "; Register-ScheduledTask -Force -TaskName winvm -Action $a -Principal $p | Out-Null"
            "; Start-ScheduledTask -TaskName winvm")
