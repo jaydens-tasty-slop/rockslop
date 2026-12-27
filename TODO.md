@@ -176,6 +176,8 @@ changes nothing on the player; Rockbox guesses at every start.
   known; waits for its owner's flash image.
 - Rockbox issue 57 (Sounce) may be issue 61's player (a YP3 with the YP3-V's
   boot loader, listed): the same stock version and keys. No kit yet.
+- `rockslop-cli releases yp3-c` lists only the normal releases (7e61c5ca10 as
+  "latest"), not the model's own test build; `fetch` and `flash` pick it.
 - YP3-C (rockbox issue 60): known, refused (E159) until a package lists
   `yp3-c` in its `boards=`. When yp3-a's build has it: `port_issue` goes, and
   the site needs its page (SEE PICTURES links there). Hands: the
