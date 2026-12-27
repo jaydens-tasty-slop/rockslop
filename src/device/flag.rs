@@ -253,6 +253,23 @@ pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option
     }
 }
 
+/// Whether an install writes the flag on this family. Not yet on the YP4
+/// family: that has only run on simulated players, and a real one comes
+/// first. One that is there is read all the same.
+pub fn writes(kind: Kind) -> bool {
+    #[cfg(test)]
+    if YP4_TOO.get() {
+        return true;
+    }
+    kind != Kind::Yp4
+}
+
+#[cfg(test)]
+thread_local! {
+    /// For the tests of the YP4 family's flag as it will be.
+    pub static YP4_TOO: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 /// The flag an install writes on a YP4, M7 or D30: the one model it is
 /// (`boards`), as a known one where its own flash names it (`named`), else
 /// as its flag had it or as it was picked. On a player rockslop doesn't

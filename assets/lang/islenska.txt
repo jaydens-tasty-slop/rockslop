@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Keyrir eigin fastbúnað. Spilarar frá mörgum framleiðendum líta svona út á USB: haltu aðeins áfram ef þinn er {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Fyrst, hvernig þú kemst aftur út. rockslop þekkir ekki spilarann þinn og getur því ekki lofað að þetta virki.
+How big is the screen?
+= Hversu stór er skjárinn?
+measure the lit part, from corner to corner
+= mældu upplýsta hlutann, horn í horn
+about 71 mm
+= um 71 mm
+about 61 mm
+= um 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" snertiskjár: um 61 mm horn í horn
+metal case
+= málmhulstur
+power, Vol+ and Vol- keys
+= takkar fyrir afl, Vol+ og Vol-
+sold as the Jolike M4
+= seldur sem Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop hefur ekki séð upprunalegu útgáfu þessa spilara. Hvaða gerð er hann? Bentu á eina til að sjá hana eða láttu rockslop prófa hnappana.
+IT HAS A TOUCHSCREEN
+= HANN ER MEÐ SNERTISKJÁ
+NONE OF THESE
+= ENGIN ÞESSARA
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox í þessum spilara er stillt á {0}, en þú valdir {1}. Hvort er það?
+WHAT DOES ITS SCREEN SHOW?
+= HVAÐ SÝNIR SKJÁRINN?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Aftengdu spilarann og skoðaðu aðalvalmyndina. Dimmt? Ýttu á takka. Ef þú getur ekki skoðað núna skaltu slökkva á honum þar til þú getur það.
+WHITE TEXT
+= HVÍTUR TEXTI
+on black, one line golden
+= á svörtu, ein lína gyllt
+BLACK TEXT
+= SVARTUR TEXTI
+on white, one line dark
+= á hvítu, ein lína dökk
+GARBLED
+= BRENGLAÐ
+noise, or slanted lines
+= suð eða skáar línur
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox er stillt á ranga gerð. Veldu gerð spilarans þíns: sú líklegasta er fyrst. Aðeins gerðin breytist og til þess þarf rockslop spilarann í niðurhalshami.
+THIS VERSION IS NEW TO US
+= VIÐ ÞEKKJUM EKKI ÞESSA ÚTGÁFU
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Læturðu okkur vita að hún virki? Aðeins þetta er sent, á GitHub, þar sem allir geta lesið það. Þú þarft aðgang þar og getur breytt textanum áður en þú sendir hann.
+OPEN THE FORM
+= OPNA EYÐUBLAÐIÐ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Gera örvatakkarnir rangt? Þá er þetta {0}: veldu þá gerð.
+HOLD ITS KEY
+= HALTU TAKKA HANS
+NO MODEL FITS
+= ENGIN GERÐ PASSAR
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Engin gerð sem rockslop þekkir gefur réttan skjá á þessum spilara: hann er annar spilari. Gerðu TRIAGE svo hann geti fengið eigið Rockbox og settu hann aftur í uppruna.

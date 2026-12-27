@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Đang chạy firmware gốc của máy. Máy của nhiều hãng trông như thế này trên USB: chỉ tiếp tục nếu máy của bạn là {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Trước hết là cách thoát ra. rockslop không biết máy của bạn, nên không thể hứa rằng cách này sẽ hiệu quả.
+How big is the screen?
+= Màn hình lớn cỡ nào?
+measure the lit part, from corner to corner
+= đo phần sáng, từ góc này sang góc đối diện
+about 71 mm
+= khoảng 71 mm
+about 61 mm
+= khoảng 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= màn hình cảm ứng 2.4": khoảng 61 mm từ góc đến góc
+metal case
+= vỏ kim loại
+power, Vol+ and Vol- keys
+= các phím nguồn, Vol+ và Vol-
+sold as the Jolike M4
+= được bán với tên Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop chưa từng thấy phiên bản gốc của máy này. Đây là mẫu nào? Trỏ chuột vào một mẫu để xem, hoặc để rockslop thử các phím.
+IT HAS A TOUCHSCREEN
+= MÁY CÓ MÀN HÌNH CẢM ỨNG
+NONE OF THESE
+= KHÔNG CÓ MẪU NÀO
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox trên máy này đang đặt là {0}, nhưng bạn đã chọn {1}. Mẫu nào đúng?
+WHAT DOES ITS SCREEN SHOW?
+= MÀN HÌNH HIỆN GÌ?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Rút máy ra và nhìn menu chính. Tối? Nhấn một phím. Nếu giờ chưa xem được, hãy tắt máy cho đến khi xem được.
+WHITE TEXT
+= CHỮ TRẮNG
+on black, one line golden
+= trên nền đen, một dòng vàng kim
+BLACK TEXT
+= CHỮ ĐEN
+on white, one line dark
+= trên nền trắng, một dòng sẫm
+GARBLED
+= HÌNH LỖI
+noise, or slanted lines
+= nhiễu, hoặc các vạch xiên
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox đang đặt sai mẫu. Chọn đúng mẫu máy của bạn: mẫu có khả năng nhất đứng đầu. Chỉ mẫu máy thay đổi, và rockslop cần máy ở chế độ tải xuống để làm việc đó.
+THIS VERSION IS NEW TO US
+= PHIÊN BẢN NÀY CÒN MỚI VỚI CHÚNG TÔI
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Báo cho chúng tôi là nó chạy được nhé? Chỉ chừng này được gửi, lên GitHub, nơi ai cũng đọc được. Bạn cần tài khoản ở đó và có thể sửa nội dung trước khi gửi.
+OPEN THE FORM
+= MỞ BIỂU MẪU
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Các phím mũi tên hoạt động sai? Vậy đó là {0}: hãy chọn mẫu đó.
+HOLD ITS KEY
+= GIỮ PHÍM CỦA MÁY
+NO MODEL FITS
+= KHÔNG MẪU NÀO KHỚP
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Không mẫu nào rockslop biết cho máy này màn hình đúng: đây là một máy khác. Hãy phân tích máy để nó có thể có Rockbox riêng, rồi đưa máy về firmware gốc.

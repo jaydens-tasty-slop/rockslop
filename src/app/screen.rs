@@ -91,7 +91,7 @@ impl App {
         }
         let bw = (w - 2.0 * 12.0) / 3.0;
         let copied = if self.time - self.copied < 2.0 { tr("REPORT COPIED") } else { tr("COPY REPORT") };
-        let labels = [(tr("OPEN THE FORM"), Tone::Primary), (copied, Tone::Secondary), (tr("NO THANKS"), Tone::Secondary)];
+        let labels = [(tr("OPEN THE FORM"), Tone::Primary), (copied, Tone::Secondary), (tr("NOT NOW"), Tone::Secondary)];
         let mut pressed = None;
         for (k, (label, tone)) in labels.into_iter().enumerate() {
             if ui::button(&mut self.ui, &self.g, Rect::new(x + k as f32 * (bw + 12.0), r.y + r.h - 54.0, bw, 36.0), label, tone, a, true) {
@@ -181,7 +181,7 @@ impl App {
             }
             text::draw_fit(&self.g, Face::Mono, sub, vec2(cx + cw / 2.0, y + ph + 64.0), 11.0, pal::alpha(pal::ICE, a), Align::Center, cw);
         }
-        let label = tr("SKIP");
+        let label = tr("NOT NOW");
         if ui::button(&mut self.ui, &self.g, Rect::new(x, y + ph + 78.0, ui::button_width(&self.g, label, 30.0).max(120.0), 30.0), label, Tone::Secondary, a, true) {
             self.screen_ask = ScreenAsk::Off;
         }

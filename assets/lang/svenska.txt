@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Kör sin egen firmware. Spelare från många tillverkare ser ut så här via USB: fortsätt bara om din är en {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Först, hur du tar dig ut igen. rockslop känner inte till din spelare och kan därför inte lova att det fungerar.
+How big is the screen?
+= Hur stor är skärmen?
+measure the lit part, from corner to corner
+= mät den upplysta delen, från hörn till hörn
+about 71 mm
+= cirka 71 mm
+about 61 mm
+= cirka 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" pekskärm: cirka 61 mm från hörn till hörn
+metal case
+= metallskal
+power, Vol+ and Vol- keys
+= knappar för ström, Vol+ och Vol-
+sold as the Jolike M4
+= säljs som Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop har inte sett den här spelarens originalversion. Vilken modell är det? Peka på en för att se den, eller låt rockslop testa knapparna.
+IT HAS A TOUCHSCREEN
+= DEN HAR PEKSKÄRM
+NONE OF THESE
+= INGEN AV DESSA
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox på den här spelaren är inställt på {0}, men du valde {1}. Vilken är det?
+WHAT DOES ITS SCREEN SHOW?
+= VAD VISAR SKÄRMEN?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Koppla ur spelaren och titta på huvudmenyn. Mörk? Tryck på en knapp. Om du inte kan titta nu, stäng av den tills du kan.
+WHITE TEXT
+= VIT TEXT
+on black, one line golden
+= på svart, en rad gyllene
+BLACK TEXT
+= SVART TEXT
+on white, one line dark
+= på vitt, en rad mörk
+GARBLED
+= FÖRVRÄNGD
+noise, or slanted lines
+= brus eller sneda linjer
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox är inställt på fel modell. Välj den modell din spelare är: den troligaste står först. Bara modellen ändras, och för det behöver rockslop spelaren i nedladdningsläge.
+THIS VERSION IS NEW TO US
+= DEN HÄR VERSIONEN ÄR NY FÖR OSS
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Berätta att den fungerar? Bara detta skickas, på GitHub, där alla kan läsa det. Du behöver ett konto där och kan ändra texten innan du skickar.
+OPEN THE FORM
+= ÖPPNA FORMULÄRET
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Gör piltangenterna fel saker? Då är det en {0}: välj den.
+HOLD ITS KEY
+= HÅLL IN DESS KNAPP
+NO MODEL FITS
+= INGEN MODELL PASSAR
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ingen modell som rockslop känner till ger spelaren en riktig skärmbild: det är en annan spelare. Gör en triage, så att den kan få en egen Rockbox, och återställ den till original.

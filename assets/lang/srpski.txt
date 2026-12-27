@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Ради на сопственом фирмверу. Плејери многих произвођача овако изгледају преко USB-а: наставите само ако је ваш {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Прво, како поново изаћи. rockslop не познаје ваш плејер, па не може да обећа да ће ово успети.
+How big is the screen?
+= Колики је екран?
+measure the lit part, from corner to corner
+= измерите осветљени део, од угла до угла
+about 71 mm
+= око 71 mm
+about 61 mm
+= око 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" екран осетљив на додир: око 61 mm од угла до угла
+metal case
+= метално кућиште
+power, Vol+ and Vol- keys
+= тастери за напајање, Vol+ и Vol-
+sold as the Jolike M4
+= продаје се као Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop још није видео фабричку верзију овог плејера. Који је то модел? Пређите мишем преко њега да га видите или нека rockslop испроба тастере.
+IT HAS A TOUCHSCREEN
+= ИМА ЕКРАН ОСЕТЉИВ НА ДОДИР
+NONE OF THESE
+= НИЈЕДАН ОД ОВИХ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox на овом плејеру подешен је на {0}, а ви сте изабрали {1}. Који је тачан?
+WHAT DOES ITS SCREEN SHOW?
+= ШТА ПРИКАЗУЈЕ ЊЕГОВ ЕКРАН?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Искључите плејер из кабла и погледајте главни мени. Мрак? Притисните тастер. Ако сада не можете да погледате, угасите га док не будете могли.
+WHITE TEXT
+= БЕЛИ ТЕКСТ
+on black, one line golden
+= на црном, један ред златан
+BLACK TEXT
+= ЦРНИ ТЕКСТ
+on white, one line dark
+= на белом, један ред таман
+GARBLED
+= НЕЧИТЉИВО
+noise, or slanted lines
+= шум или косе линије
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox је подешен на погрешан модел. Изаберите модел свог плејера: највероватнији је први. Мења се само модел, а rockslop за то треба плејер у режиму преузимања.
+THIS VERSION IS NEW TO US
+= ОВА ВЕРЗИЈА НАМ ЈЕ НОВА
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Јавите нам да ради? Шаље се само ово, на GitHub, где свако може да прочита. Тамо вам треба налог, а текст можете изменити пре слања.
+OPEN THE FORM
+= ОТВОРИ ОБРАЗАЦ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Да ли стрелице раде погрешно? Онда је то {0}: изаберите тај.
+HOLD ITS KEY
+= ДРЖИТЕ ЊЕГОВ ТАСТЕР
+NO MODEL FITS
+= НИЈЕДАН МОДЕЛ НЕ ОДГОВАРА
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ниједан модел који rockslop познаје не даје овом плејеру исправну слику: то је други плејер. Урадите тријажу, да би могао добити свој Rockbox, и вратите га на фабричко.

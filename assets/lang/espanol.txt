@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Funciona con su propio firmware. Los reproductores de muchos fabricantes se ven así por USB: sigue solo si el tuyo es un {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Primero, cómo volver a salir. rockslop no conoce tu reproductor, así que no puede prometer que esto funcione.
+How big is the screen?
+= ¿Qué tamaño tiene la pantalla?
+measure the lit part, from corner to corner
+= mide la parte iluminada, de esquina a esquina
+about 71 mm
+= unos 71 mm
+about 61 mm
+= unos 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= pantalla táctil de 2.4": unos 61 mm de esquina a esquina
+metal case
+= carcasa metálica
+power, Vol+ and Vol- keys
+= teclas de encendido, Vol+ y Vol-
+sold as the Jolike M4
+= vendido como Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop no ha visto la versión original de este reproductor. ¿Qué modelo es? Pasa el ratón sobre uno para verlo, o deja que rockslop pruebe sus teclas.
+IT HAS A TOUCHSCREEN
+= TIENE PANTALLA TÁCTIL
+NONE OF THESE
+= NINGUNO DE ESTOS
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox en este reproductor está configurado como {0}, pero elegiste {1}. ¿Cuál es?
+WHAT DOES ITS SCREEN SHOW?
+= ¿QUÉ MUESTRA SU PANTALLA?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Desenchufa el reproductor y mira su menú principal. ¿Oscura? Pulsa una tecla. Si no puedes mirar ahora, apágalo hasta que puedas.
+WHITE TEXT
+= TEXTO BLANCO
+on black, one line golden
+= sobre negro, una línea dorada
+BLACK TEXT
+= TEXTO NEGRO
+on white, one line dark
+= sobre blanco, una línea oscura
+GARBLED
+= ILEGIBLE
+noise, or slanted lines
+= ruido o líneas inclinadas
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox tiene un modelo equivocado. Elige el de tu reproductor: el más probable va primero. Solo cambia el modelo, y rockslop necesita el modo descarga para eso.
+THIS VERSION IS NEW TO US
+= ESTA VERSIÓN ES NUEVA PARA NOSOTROS
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= ¿Nos dices que funciona? Solo se envía esto, en GitHub, donde todos pueden leerlo. Necesitas una cuenta allí y puedes cambiar el texto antes de enviarlo.
+OPEN THE FORM
+= ABRIR EL FORMULARIO
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= ¿Las flechas hacen lo que no deben? Entonces es un {0}: elige ese.
+HOLD ITS KEY
+= MANTÉN SU TECLA
+NO MODEL FITS
+= NINGÚN MODELO ENCAJA
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ningún modelo que rockslop conoce da una pantalla correcta: es otro reproductor. Diagnostícalo para que tenga su propio Rockbox, y vuélvelo al original.

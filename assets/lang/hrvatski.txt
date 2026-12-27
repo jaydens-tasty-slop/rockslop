@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Radi na vlastitom firmveru. Uređaji mnogih proizvođača ovako izgledaju preko USB-a: nastavite samo ako je vaš {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Prvo, kako opet izaći. rockslop ne poznaje vaš uređaj, pa ne može obećati da će ovo uspjeti.
+How big is the screen?
+= Koliki je zaslon?
+measure the lit part, from corner to corner
+= izmjeri osvijetljeni dio, od kuta do kuta
+about 71 mm
+= oko 71 mm
+about 61 mm
+= oko 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" dodirni zaslon: oko 61 mm od kuta do kuta
+metal case
+= metalno kućište
+power, Vol+ and Vol- keys
+= tipke za napajanje, Vol+ i Vol-
+sold as the Jolike M4
+= prodaje se kao Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop nije vidio tvorničku verziju ovog uređaja. Koji je to model? Prijeđi mišem preko nekog da ga vidiš ili neka rockslop testira tipke.
+IT HAS A TOUCHSCREEN
+= IMA DODIRNI ZASLON
+NONE OF THESE
+= NIJEDAN OD OVIH
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox je na ovom uređaju postavljen na {0}, a ti si odabrao {1}. Koji je točan?
+WHAT DOES ITS SCREEN SHOW?
+= ŠTO PRIKAZUJE ZASLON?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Odspoji uređaj i pogledaj glavni izbornik. Taman je? Pritisni tipku. Ako sada ne možeš pogledati, isključi ga dok ne budeš mogao.
+WHITE TEXT
+= BIJELI TEKST
+on black, one line golden
+= na crnom, jedan redak zlatan
+BLACK TEXT
+= CRNI TEKST
+on white, one line dark
+= na bijelom, jedan redak taman
+GARBLED
+= NEČITLJIVO
+noise, or slanted lines
+= šum ili kose crte
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox je postavljen na krivi model. Odaberi model svog uređaja: najvjerojatniji je prvi. Mijenja se samo model, a za to rockslop treba uređaj u načinu preuzimanja.
+THIS VERSION IS NEW TO US
+= OVA VERZIJA NAM JE NOVA
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Javiš li nam da radi? Šalje se samo ovo, na GitHub, gdje to svatko može pročitati. Tamo ti treba račun, a tekst možeš promijeniti prije slanja.
+OPEN THE FORM
+= OTVORI OBRAZAC
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Rade li tipke sa strelicama krivu stvar? Onda je to {0}: odaberi taj.
+HOLD ITS KEY
+= DRŽI NJEGOVU TIPKU
+NO MODEL FITS
+= NIJEDAN MODEL NE ODGOVARA
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ni s jednim modelom koji rockslop poznaje zaslon ovog uređaja nije ispravan: to je drugi uređaj. Napravi TRIAGE, da može dobiti svoj Rockbox, i vrati ga na tvornički.

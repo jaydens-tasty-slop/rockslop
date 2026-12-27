@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Kendi yazılımıyla çalışıyor. Birçok üreticinin çaları USB'de böyle görünür: yalnızca sizinki {0} ise devam edin.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Önce, yeniden nasıl çıkılacağı. rockslop çalarınızı tanımıyor, bu yüzden bunun işe yarayacağına söz veremez.
+How big is the screen?
+= Ekran ne kadar büyük?
+measure the lit part, from corner to corner
+= ışıklı kısmı köşeden köşeye ölçün
+about 71 mm
+= yaklaşık 71 mm
+about 61 mm
+= yaklaşık 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" dokunmatik ekran: köşeden köşeye yaklaşık 61 mm
+metal case
+= metal kasa
+power, Vol+ and Vol- keys
+= güç, Vol+ ve Vol- tuşları
+sold as the Jolike M4
+= Jolike M4 adıyla satılır
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop bu çaların orijinal sürümünü hiç görmedi. Hangi model? Görmek için birinin üzerine gelin ya da rockslop tuşlarını denesin.
+IT HAS A TOUCHSCREEN
+= DOKUNMATİK EKRANI VAR
+NONE OF THESE
+= HİÇBİRİ DEĞİL
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Bu çalardaki Rockbox {0} olarak ayarlı, ama siz {1} seçtiniz. Hangisi?
+WHAT DOES ITS SCREEN SHOW?
+= EKRANINDA NE GÖRÜNÜYOR?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Çaların kablosunu çıkarıp ana menüsüne bakın. Karanlık mı? Bir tuşa basın. Şimdi bakamıyorsanız, bakabilene kadar kapatın.
+WHITE TEXT
+= BEYAZ YAZI
+on black, one line golden
+= siyah üstünde, bir satır altın
+BLACK TEXT
+= SİYAH YAZI
+on white, one line dark
+= beyaz üstünde, bir satır koyu
+GARBLED
+= BOZUK
+noise, or slanted lines
+= parazit ya da eğik çizgiler
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox yanlış modele ayarlı. Çalarınızın modelini seçin: en olası olan ilk sırada. Yalnızca model değişir ve rockslop bunun için çaların indirme modunda olmasını ister.
+THIS VERSION IS NEW TO US
+= BU SÜRÜM BİZİM İÇİN YENİ
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Çalıştığını bize bildirir misiniz? Yalnızca bu, herkesin okuyabildiği GitHub'a gönderilir. Orada hesap gerekir; göndermeden önce metni değiştirebilirsiniz.
+OPEN THE FORM
+= FORMU AÇ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Ok tuşları yanlış şey mi yapıyor? O halde bu bir {0}: onu seçin.
+HOLD ITS KEY
+= TUŞUNU BASILI TUTUN
+NO MODEL FITS
+= HİÇBİR MODEL UYMUYOR
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop'un bildiği modellerin hiçbiri bu çalarda doğru görüntü vermiyor: bu başka bir çalar. Kendi Rockbox'ı olabilmesi için triyaj yapın ve onu orijinaline döndürün.

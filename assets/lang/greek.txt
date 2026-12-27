@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Τρέχει το δικό της firmware. Συσκευές πολλών κατασκευαστών φαίνονται έτσι στο USB: συνέχισε μόνο αν η δική σου είναι {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Πρώτα, πώς βγαίνεις ξανά. Το rockslop δεν γνωρίζει τη συσκευή σου, γι' αυτό δεν μπορεί να υποσχεθεί ότι αυτό θα πετύχει.
+How big is the screen?
+= Πόσο μεγάλη είναι η οθόνη;
+measure the lit part, from corner to corner
+= μέτρα το φωτισμένο μέρος, από γωνία σε γωνία
+about 71 mm
+= περίπου 71 mm
+about 61 mm
+= περίπου 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= οθόνη αφής 2.4": περίπου 61 mm από γωνία σε γωνία
+metal case
+= μεταλλική θήκη
+power, Vol+ and Vol- keys
+= πλήκτρα τροφοδοσίας, Vol+ και Vol-
+sold as the Jolike M4
+= πωλείται ως Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= Το rockslop δεν έχει δει την εργοστασιακή έκδοση αυτής της συσκευής. Ποιο μοντέλο είναι; Δείξε ένα με το ποντίκι για να το δεις ή άσε το rockslop να δοκιμάσει τα πλήκτρα.
+IT HAS A TOUCHSCREEN
+= ΕΧΕΙ ΟΘΟΝΗ ΑΦΗΣ
+NONE OF THESE
+= ΚΑΝΕΝΑ ΑΠΟ ΑΥΤΑ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Το Rockbox σε αυτή τη συσκευή είναι ρυθμισμένο για το {0}, αλλά διάλεξες το {1}. Ποιο είναι;
+WHAT DOES ITS SCREEN SHOW?
+= ΤΙ ΔΕΙΧΝΕΙ Η ΟΘΟΝΗ ΤΗΣ;
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Αποσύνδεσε τη συσκευή και δες το κύριο μενού της. Σκοτεινή; Πάτα ένα πλήκτρο. Αν δεν μπορείς να δεις τώρα, σβήσε την ώσπου να μπορέσεις.
+WHITE TEXT
+= ΛΕΥΚΟ ΚΕΙΜΕΝΟ
+on black, one line golden
+= σε μαύρο, μία γραμμή χρυσή
+BLACK TEXT
+= ΜΑΥΡΟ ΚΕΙΜΕΝΟ
+on white, one line dark
+= σε λευκό, μία γραμμή σκούρα
+GARBLED
+= ΑΛΛΟΙΩΜΕΝΗ
+noise, or slanted lines
+= θόρυβος ή λοξές γραμμές
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Το Rockbox είναι ρυθμισμένο σε λάθος μοντέλο. Διάλεξε αυτό της συσκευής σου: το πιθανότερο είναι πρώτο. Αλλάζει μόνο το μοντέλο, και γι' αυτό το rockslop χρειάζεται τη συσκευή σε λειτουργία λήψης.
+THIS VERSION IS NEW TO US
+= Η ΕΚΔΟΣΗ ΑΥΤΗ ΜΑΣ ΕΙΝΑΙ ΝΕΑ
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Μας λες αν δουλεύει; Μόνο αυτό στέλνεται, στο GitHub, όπου μπορούν όλοι να το διαβάσουν. Χρειάζεσαι λογαριασμό εκεί και μπορείς να αλλάξεις το κείμενο πριν το στείλεις.
+OPEN THE FORM
+= ΑΝΟΙΓΜΑ ΦΟΡΜΑΣ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Τα πλήκτρα με τα βέλη κάνουν λάθος πράγμα; Τότε είναι {0}: διάλεξε αυτό.
+HOLD ITS KEY
+= ΚΡΑΤΑ ΤΟ ΠΛΗΚΤΡΟ
+NO MODEL FITS
+= ΔΕΝ ΤΑΙΡΙΑΖΕΙ ΜΟΝΤΕΛΟ
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Κανένα μοντέλο που ξέρει το rockslop δεν δίνει σωστή οθόνη σε αυτή τη συσκευή: είναι άλλη. Κάνε TRIAGE, για να αποκτήσει δικό της Rockbox, και επίστρεψέ τη στο εργοστασιακό.

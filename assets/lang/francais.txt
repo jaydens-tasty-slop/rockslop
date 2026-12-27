@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Il tourne sous son propre firmware. Les lecteurs de nombreux fabricants se présentent ainsi en USB : ne continuez que si le vôtre est un {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = D'abord, comment en ressortir. rockslop ne connaît pas votre lecteur et ne peut donc pas promettre que cela fonctionne.
+How big is the screen?
+= Quelle est la taille de l'écran ?
+measure the lit part, from corner to corner
+= mesurez la partie allumée, d'un coin à l'autre
+about 71 mm
+= environ 71 mm
+about 61 mm
+= environ 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= écran tactile 2.4" : environ 61 mm d'un coin à l'autre
+metal case
+= boîtier métallique
+power, Vol+ and Vol- keys
+= touches marche, Vol+ et Vol-
+sold as the Jolike M4
+= vendu comme le Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop n'a jamais vu la version d'origine de ce lecteur. Quel modèle est-ce ? Survolez-en un pour le voir, ou laissez rockslop tester ses touches.
+IT HAS A TOUCHSCREEN
+= IL A UN ÉCRAN TACTILE
+NONE OF THESE
+= AUCUN DE CEUX-CI
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox sur ce lecteur est réglé sur le {0}, mais vous avez choisi le {1}. Lequel est-ce ?
+WHAT DOES ITS SCREEN SHOW?
+= QU'AFFICHE SON ÉCRAN ?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Débranchez le lecteur et regardez son menu principal. Écran noir ? Appuyez sur une touche. Si vous ne pouvez pas regarder, éteignez-le en attendant.
+WHITE TEXT
+= TEXTE BLANC
+on black, one line golden
+= sur noir, une ligne dorée
+BLACK TEXT
+= TEXTE NOIR
+on white, one line dark
+= sur blanc, une ligne sombre
+GARBLED
+= BROUILLÉ
+noise, or slanted lines
+= parasites ou lignes obliques
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox est réglé sur le mauvais modèle. Choisissez celui de votre lecteur : le plus probable est en premier. Seul le modèle change, et rockslop a besoin pour cela du lecteur en mode téléchargement.
+THIS VERSION IS NEW TO US
+= CETTE VERSION EST NOUVELLE
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ça marche ? Dites-le-nous. Seul ceci est envoyé, sur GitHub, où tout le monde peut le lire. Il vous faut un compte, et vous pouvez modifier le texte avant l'envoi.
+OPEN THE FORM
+= OUVRIR LE FORMULAIRE
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Les flèches font-elles la mauvaise action ? Alors c'est un {0} : choisissez-le.
+HOLD ITS KEY
+= MAINTENEZ SA TOUCHE
+NO MODEL FITS
+= AUCUN MODÈLE NE CONVIENT
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Aucun modèle connu de rockslop ne donne un écran correct à ce lecteur : c'en est un autre. Faites son TRIAGE, pour qu'il puisse avoir son propre Rockbox, et remettez-le à l'origine.

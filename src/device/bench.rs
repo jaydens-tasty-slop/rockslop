@@ -2110,7 +2110,9 @@ mod tests {
             std::fs::write(&package, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
             let mut want = s.flash.clone();
             want[firm..firm + core.len()].copy_from_slice(&core);
-            flagged(&mut want, Board::from_id(id).unwrap(), Known);
+            if flag::writes(Kind::Yp4) {
+                flagged(&mut want, Board::from_id(id).unwrap(), Known);
+            }
             let install = || flash(Kind::Yp4, package.clone(), false);
             let data = dir.join("data");
             let steady = job(s, install(), false, &data, &stands).0;
@@ -2239,6 +2241,7 @@ mod tests {
     /// over other data, nor on a player rockslop doesn't know.
     #[test]
     fn the_yp4_familys_flag() {
+        flag::YP4_TOO.set(true);
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("yp4-flag"));
         let data = dir.join("data");
@@ -2296,6 +2299,47 @@ mod tests {
         assert!(r.unwrap_err().starts_with("E156") && q.writes.is_empty());
         let (_, q) = run(Player::new(Kind::Yp4, "5-1", new.clone()), Cmd::Flash { kind: Kind::Yp4, package: p, any_board: true, model: None, pick: None, ask: None, lang: None }, false, &data, &stands);
         assert_eq!(on(&q.flash), Some((Board::Yp4, Gui)));
+        flag::YP4_TOO.set(false);
+    }
+
+    /// Until a real player has had it (flag::writes), no install on the YP4
+    /// family writes that sector, whatever it holds and whoever is picked.
+    #[test]
+    fn no_flag_on_the_yp4_family_yet() {
+        assert!(flag::writes(Kind::Yp3) && !flag::writes(Kind::Yp4));
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("yp4-no-flag"));
+        let data = dir.join("data");
+        let mut core = noise(640, 0x20000);
+        words(&mut core, 0, &[0x0100_1000, 0x1000_1001]);
+        lay(&mut core, 0x40, b"Rockbox");
+        for (name, id, firm) in [("YP4 ", "yp4", 0x10000), ("M7 ", "m7", 0xc000), ("D30", "d30", 0x10000)] {
+            let board = Board::from_id(id).unwrap();
+            let stock = &all.iter().find(|s| s.name.starts_with(name)).unwrap().flash;
+            let m = format!("format=2\ntarget={id}\nboards={id}\nversion=bench\nexpect=0x0 {firm:#x} {}\n", hex(&sha256(&stock[..firm])));
+            let p = dir.join(format!("{id}.tar.xz"));
+            std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
+            // (stock with something else there is no stock rockslop knows:
+            // those have an older Rockbox on)
+            let mut old = stock.clone();
+            old[firm..firm + core.len()].copy_from_slice(&core);
+            old[firm + 0x8000..firm + 0x9000].copy_from_slice(&noise(641, 0x1000));
+            let (zeros, mut blank, mut data_there, mut flag_there) = (stock.clone(), old.clone(), old.clone(), old);
+            assert!(zeros[0x3F7000..0x3F8000].iter().all(|&b| b == 0), "{name}");
+            blank[0x3F7000..0x3F8000].fill(0xff);
+            data_there[0x3F7000..0x3F8000].fill(0x33);
+            flagged(&mut flag_there, board, Gui);
+            for (what, cur) in [("zeros", zeros), ("blank", blank), ("data", data_there), ("a flag", flag_there)] {
+                for (model, any_board) in [(None, false), (Some(board), false), (Some(board), true)] {
+                    let c = Cmd::Flash { kind: Kind::Yp4, package: p.clone(), any_board, model, pick: model.map(|m| (m, How::Gui)), ask: None, lang: None };
+                    let (r, q) = run(Player::new(Kind::Yp4, "5-1", cur.clone()), c, false, &data, &stands);
+                    let mut want = cur.clone();
+                    want[firm..firm + core.len()].copy_from_slice(&core);
+                    assert!(q.flash == want && !q.writes.is_empty(), "{name}, {what}, {model:?}, {any_board}: {r:?}");
+                    assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || w.0 >= 0x3F8000), "{name}, {what}: {:x?}", q.writes);
+                }
+            }
+        }
     }
 
     /// The flag of a player that could be a YP4 or a D30.
@@ -2451,7 +2495,9 @@ mod tests {
                 assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
                 assert!(p.flash[..firm] == s.flash[..firm] && {
                     let mut rest = s.flash.clone();
-                    flagged(&mut rest, Board::from_id(id).unwrap(), Known);
+                    if flag::writes(Kind::Yp4) {
+                        flagged(&mut rest, Board::from_id(id).unwrap(), Known);
+                    }
                     p.flash[0x240000..] == rest[0x240000..]
                 }, "{name}: past the image");
             }

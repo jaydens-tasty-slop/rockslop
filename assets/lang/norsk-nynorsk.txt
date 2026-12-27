@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Køyrer si eiga fastvare. Spelarar frå mange produsentar ser slik ut på USB: hald berre fram om din er ein {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Først, korleis du kjem ut att. rockslop kjenner ikkje spelaren din og kan difor ikkje love at dette verkar.
+How big is the screen?
+= Kor stor er skjermen?
+measure the lit part, from corner to corner
+= mål den opplyste delen, frå hjørne til hjørne
+about 71 mm
+= omtrent 71 mm
+about 61 mm
+= omtrent 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" berøringsskjerm: omtrent 61 mm frå hjørne til hjørne
+metal case
+= metallkabinett
+power, Vol+ and Vol- keys
+= av/på-, Vol+- og Vol--tastar
+sold as the Jolike M4
+= blir seld som Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop har ikkje sett den originale versjonen på denne spelaren. Kva modell er det? Peik på ein for å sjå han, eller la rockslop teste tastane.
+IT HAS A TOUCHSCREEN
+= HAN HAR BERØRINGSSKJERM
+NONE OF THESE
+= INGEN AV DESSE
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox på denne spelaren er sett til {0}, men du valde {1}. Kva for ein er det?
+WHAT DOES ITS SCREEN SHOW?
+= KVA VISER SKJERMEN?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Kople frå spelaren og sjå på hovudmenyen. Mørk? Trykk på ein tast. Kan du ikkje sjå no, så slå han av til du kan.
+WHITE TEXT
+= KVIT TEKST
+on black, one line golden
+= på svart, éi gyllen linje
+BLACK TEXT
+= SVART TEKST
+on white, one line dark
+= på kvitt, éi mørk linje
+GARBLED
+= ULESELEG
+noise, or slanted lines
+= støy eller skrå strekar
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox er sett til feil modell. Vel den spelaren din er: den mest sannsynlege står først. Berre modellen blir endra, og til det treng rockslop spelaren i nedlastingsmodus.
+THIS VERSION IS NEW TO US
+= DENNE VERSJONEN ER NY FOR OSS
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Vil du seie frå at han verkar? Berre dette blir sendt, på GitHub, der alle kan lese det. Du treng ein konto der, og kan endre teksten før du sender han.
+OPEN THE FORM
+= OPNE SKJEMAET
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Gjer piltastane feil ting? Då er det ein {0}: vel den.
+HOLD ITS KEY
+= HALD INNE TASTEN
+NO MODEL FITS
+= INGEN MODELL PASSAR
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ingen av modellane rockslop kjenner, gir denne spelaren rett skjerm: det er ein annan spelar. Køyr triage, så han kan få sin eigen Rockbox, og set han tilbake til original.

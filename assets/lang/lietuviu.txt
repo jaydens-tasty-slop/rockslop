@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Veikia su savo programine įranga. Daugelio gamintojų grotuvai per USB atrodo taip: tęskite tik jei jūsų yra {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Pirmiausia, kaip vėl iš jo išeiti. rockslop nepažįsta jūsų grotuvo, todėl negali pažadėti, kad tai pavyks.
+How big is the screen?
+= Kokio dydžio ekranas?
+measure the lit part, from corner to corner
+= išmatuokite šviečiančią dalį nuo kampo iki kampo
+about 71 mm
+= apie 71 mm
+about 61 mm
+= apie 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" jutiklinis ekranas: apie 61 mm nuo kampo iki kampo
+metal case
+= metalinis korpusas
+power, Vol+ and Vol- keys
+= maitinimo, Vol+ ir Vol- klavišai
+sold as the Jolike M4
+= parduodamas kaip Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop nematė šio grotuvo gamyklinės versijos. Koks tai modelis? Užveskite pelę ant modelio, kad jį pamatytumėte, arba leiskite rockslop išbandyti klavišus.
+IT HAS A TOUCHSCREEN
+= JIS TURI JUTIKLINĮ EKRANĄ
+NONE OF THESE
+= NĖ VIENAS IŠ ŠIŲ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Šio grotuvo Rockbox nustatytas modeliui {0}, bet pasirinkote {1}. Kuris teisingas?
+WHAT DOES ITS SCREEN SHOW?
+= KĄ RODO JO EKRANAS?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Atjunkite grotuvą ir pažiūrėkite į pagrindinį meniu. Ekranas tamsus? Paspauskite klavišą. Jei dabar negalite pažiūrėti, išjunkite jį, kol galėsite.
+WHITE TEXT
+= BALTAS TEKSTAS
+on black, one line golden
+= juodame fone, viena eilutė auksinė
+BLACK TEXT
+= JUODAS TEKSTAS
+on white, one line dark
+= baltame fone, viena eilutė tamsi
+GARBLED
+= IŠKRAIPYTA
+noise, or slanted lines
+= triukšmas arba įstrižos linijos
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox nustatytas ne tam modeliui. Pasirinkite, koks yra jūsų grotuvas: labiausiai tikėtinas yra pirmas. Keičiasi tik modelis, o tam rockslop reikia, kad grotuvas būtų atsisiuntimo režime.
+THIS VERSION IS NEW TO US
+= ŠI VERSIJA MUMS NAUJA
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Gal praneštumėte, kad ji veikia? Siunčiama tik tai, į GitHub, kur tai gali skaityti visi. Ten reikia paskyros, o tekstą prieš siųsdami galite pakeisti.
+OPEN THE FORM
+= ATIDARYTI FORMĄ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Ar rodyklių klavišai veikia ne taip? Tada tai {0}: pasirinkite jį.
+HOLD ITS KEY
+= LAIKYKITE KLAVIŠĄ
+NO MODEL FITS
+= NETINKA JOKS MODELIS
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Nė vienas rockslop žinomas modelis neduoda šiam grotuvui teisingo vaizdo: tai kitas grotuvas. Diagnozuokite jį, kad jis gautų savą Rockbox, ir grąžinkite gamyklinį firmware.

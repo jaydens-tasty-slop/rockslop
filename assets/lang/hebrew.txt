@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = הנגן פועל בקושחה שלו. נגנים של יצרנים רבים נראים כך ב-USB: יש להמשיך רק אם שלך הוא {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = קודם כול, איך יוצאים משם. rockslop לא מכיר את הנגן שלך, ולכן אינו יכול להבטיח שזה יעבוד.
+How big is the screen?
+= מה גודל המסך?
+measure the lit part, from corner to corner
+= מדוד את החלק המואר, מפינה לפינה
+about 71 mm
+= כ-71 מ"מ
+about 61 mm
+= כ-61 מ"מ
+2.4" touchscreen: about 61 mm from corner to corner
+= מסך מגע 2.4": כ-61 מ"מ מפינה לפינה
+metal case
+= גוף מתכת
+power, Vol+ and Vol- keys
+= מקשי הפעלה, Vol+ ו-Vol-
+sold as the Jolike M4
+= נמכר בשם Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop לא ראה את גרסת הקושחה המקורית של הנגן הזה. איזה דגם זה? הצבע על דגם כדי לראות אותו, או תן ל-rockslop לבדוק את המקשים.
+IT HAS A TOUCHSCREEN
+= יש לו מסך מגע
+NONE OF THESE
+= אף אחד מאלה
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox בנגן הזה מוגדר ל-{0}, אבל בחרת ב-{1}. מה מהם נכון?
+WHAT DOES ITS SCREEN SHOW?
+= מה מוצג על המסך שלו?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= נתק את הנגן והבט בתפריט הראשי שלו. חשוך? לחץ על מקש. אם אינך יכול להסתכל עכשיו, כבה אותו עד שתוכל.
+WHITE TEXT
+= טקסט לבן
+on black, one line golden
+= על שחור, שורה אחת זהובה
+BLACK TEXT
+= טקסט שחור
+on white, one line dark
+= על לבן, שורה אחת כהה
+GARBLED
+= משובש
+noise, or slanted lines
+= רעש או קווים אלכסוניים
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox מוגדר לדגם שגוי. בחר את הדגם של הנגן שלך: הסביר ביותר מופיע ראשון. רק הדגם משתנה, ולשם כך rockslop צריך את הנגן במצב הורדה.
+THIS VERSION IS NEW TO US
+= הגרסה הזו חדשה לנו
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= תספר לנו שזה עובד? רק זה נשלח, ל-GitHub, שם כולם יכולים לקרוא. צריך חשבון שם, ואפשר לשנות את הטקסט לפני השליחה.
+OPEN THE FORM
+= פתח את הטופס
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= מקשי החצים עושים את הדבר הלא נכון? אז זה {0}: בחר בו.
+HOLD ITS KEY
+= החזק את המקש שלו
+NO MODEL FITS
+= אף דגם לא מתאים
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= אף דגם ש-rockslop מכיר לא נותן לנגן הזה תצוגה תקינה: זה נגן אחר. בצע TRIAGE, כדי שיוכל לקבל Rockbox משלו, והחזר אותו לקושחה המקורית.

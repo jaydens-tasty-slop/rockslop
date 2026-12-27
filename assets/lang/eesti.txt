@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Töötab oma püsivaraga. Paljude tootjate mängijad näevad USB kaudu sellised välja: jätka ainult siis, kui sinu oma on {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Kõigepealt, kuidas sealt jälle välja saada. rockslop ei tunne sinu mängijat, seega ei saa ta lubada, et see toimib.
+How big is the screen?
+= Kui suur on ekraan?
+measure the lit part, from corner to corner
+= mõõda helendav osa, nurgast nurgani
+about 71 mm
+= umbes 71 mm
+about 61 mm
+= umbes 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" puuteekraan: umbes 61 mm nurgast nurgani
+metal case
+= metallkorpus
+power, Vol+ and Vol- keys
+= toite-, Vol+ ja Vol- nupud
+sold as the Jolike M4
+= müüakse nime all Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop pole selle mängija tehaseversiooni näinud. Mis mudel see on? Näitamiseks vii hiir mudelile või lase rockslopil nuppe testida.
+IT HAS A TOUCHSCREEN
+= SELLEL ON PUUTEEKRAAN
+NONE OF THESE
+= MITTE ÜKSKI NEIST
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox on selles mängijas seatud mudelile {0}, aga sina valisid {1}. Kumb see on?
+WHAT DOES ITS SCREEN SHOW?
+= MIDA SELLE EKRAAN NÄITAB?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Eemalda mängija kaablist ja vaata peamenüüd. Pime? Vajuta nuppu. Kui praegu vaadata ei saa, lülita see välja, kuni saad.
+WHITE TEXT
+= VALGE TEKST
+on black, one line golden
+= mustal, üks rida kuldne
+BLACK TEXT
+= MUST TEKST
+on white, one line dark
+= valgel, üks rida tume
+GARBLED
+= LOETAMATU
+noise, or slanted lines
+= müra või kaldus jooned
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox on seatud valele mudelile. Vali oma mängija mudel: tõenäoseim on esimene. Muutub ainult mudel ja rockslop vajab selleks laadimisrežiimi.
+THIS VERSION IS NEW TO US
+= SEE VERSIOON ON MEILE UUS
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Kas annad teada, et see töötab? Saadetakse ainult see, GitHubi, kus kõik saavad seda lugeda. Sul on seal kontot vaja ja teksti saad enne saatmist muuta.
+OPEN THE FORM
+= AVA VORM
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Kas nooleklahvid teevad valet asja? Siis on see {0}: vali see.
+HOLD ITS KEY
+= HOIA SELLE NUPPU
+NO MODEL FITS
+= ÜKSKI MUDEL EI SOBI
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ükski rockslopile tuntud mudel ei anna õiget ekraanipilti: see on teine mängija. Diagnoosi see, et see saaks oma Rockboxi, ja vii tagasi tehasesse.

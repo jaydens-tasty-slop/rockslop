@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Работает на своей прошивке. Плееры многих производителей выглядят так по USB: продолжайте, только если у вас {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Сначала о том, как из него выйти. rockslop не знает ваш плеер, поэтому не может обещать, что это сработает.
+How big is the screen?
+= Какого размера экран?
+measure the lit part, from corner to corner
+= измерьте светящуюся часть от угла до угла
+about 71 mm
+= около 71 мм
+about 61 mm
+= около 61 мм
+2.4" touchscreen: about 61 mm from corner to corner
+= сенсорный экран 2,4": около 61 мм от угла до угла
+metal case
+= металлический корпус
+power, Vol+ and Vol- keys
+= кнопки питания, Vol+ и Vol-
+sold as the Jolike M4
+= продаётся как Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop не встречал штатную версию этого плеера. Какая это модель? Наведите на модель, чтобы увидеть её, или пусть rockslop проверит кнопки плеера.
+IT HAS A TOUCHSCREEN
+= У НЕГО СЕНСОРНЫЙ ЭКРАН
+NONE OF THESE
+= НИ ОДНА ИЗ ЭТИХ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox на этом плеере настроен на {0}, а вы выбрали {1}. Что верно?
+WHAT DOES ITS SCREEN SHOW?
+= ЧТО НА ЕГО ЭКРАНЕ?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Отключите плеер и посмотрите на главное меню. Темно? Нажмите кнопку. Если сейчас не можете посмотреть, выключите плеер до тех пор, пока не сможете.
+WHITE TEXT
+= БЕЛЫЙ ТЕКСТ
+on black, one line golden
+= на чёрном, одна строка золотая
+BLACK TEXT
+= ЧЁРНЫЙ ТЕКСТ
+on white, one line dark
+= на белом, одна строка тёмная
+GARBLED
+= ИСКАЖЕНИЯ
+noise, or slanted lines
+= шум или косые линии
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= В Rockbox задана не та модель. Выберите модель вашего плеера: самая вероятная идёт первой. Меняется только модель, и для этого rockslop нужен плеер в режиме загрузки.
+THIS VERSION IS NEW TO US
+= ЭТА ВЕРСИЯ НАМ ЕЩЁ НЕ ЗНАКОМА
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Сообщите нам, что она работает? Отправляется только это, на GitHub, где прочесть может каждый. Там нужна учётная запись; текст перед отправкой можно изменить.
+OPEN THE FORM
+= ОТКРЫТЬ ФОРМУ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Кнопки со стрелками делают не то? Значит, это {0}: выберите эту модель.
+HOLD ITS KEY
+= ДЕРЖИТЕ ЕГО КНОПКУ
+NO MODEL FITS
+= НЕТ ПОДХОДЯЩЕЙ МОДЕЛИ
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Ни одна известная rockslop модель не даёт на этом плеере верного изображения: это другой плеер. Проведите диагностику, чтобы у него был свой Rockbox, и верните штатную прошивку.

@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Rulează cu firmware-ul propriu. Aparatele multor producători arată așa pe USB: continuați numai dacă al dumneavoastră este un {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Mai întâi, cum se iese din el. rockslop nu vă cunoaște aparatul, așa că nu poate promite că va merge.
+How big is the screen?
+= Cât de mare este ecranul?
+measure the lit part, from corner to corner
+= măsurați partea luminată, din colț în colț
+about 71 mm
+= circa 71 mm
+about 61 mm
+= circa 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= ecran tactil de 2,4": circa 61 mm din colț în colț
+metal case
+= carcasă de metal
+power, Vol+ and Vol- keys
+= taste de pornire, Vol+ și Vol-
+sold as the Jolike M4
+= vândut ca Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop nu a mai văzut versiunea originală a acestui player. Ce model este? Indicați unul ca să-l vedeți sau lăsați rockslop să-i testeze tastele.
+IT HAS A TOUCHSCREEN
+= ARE ECRAN TACTIL
+NONE OF THESE
+= NICIUNUL DINTRE ACESTEA
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox de pe acest player este setat pentru {0}, dar ați ales {1}. Care este?
+WHAT DOES ITS SCREEN SHOW?
+= CE ARATĂ ECRANUL LUI?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Deconectați playerul și priviți meniul principal. E întunecat? Apăsați o tastă. Dacă nu vă puteți uita acum, opriți-l până când puteți.
+WHITE TEXT
+= TEXT ALB
+on black, one line golden
+= pe negru, un rând auriu
+BLACK TEXT
+= TEXT NEGRU
+on white, one line dark
+= pe alb, un rând închis
+GARBLED
+= NELIZIBIL
+noise, or slanted lines
+= purici sau linii oblice
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox este setat pe modelul greșit. Alegeți modelul playerului dvs.: cel mai probabil este primul. Se schimbă doar modelul, iar pentru asta rockslop are nevoie ca playerul să fie în mod download.
+THIS VERSION IS NEW TO US
+= VERSIUNEA ASTA E NOUĂ PENTRU NOI
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ne spuneți că merge? Doar atât se trimite, pe GitHub, unde oricine poate citi. Aveți nevoie de un cont acolo și puteți schimba textul înainte de trimitere.
+OPEN THE FORM
+= DESCHIDE FORMULARUL
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Tastele săgeți fac ce nu trebuie? Atunci este un {0}: alegeți-l pe acela.
+HOLD ITS KEY
+= ȚINEȚI-I TASTA
+NO MODEL FITS
+= NU MERGE NICIUN MODEL
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Niciun model cunoscut de rockslop nu dă acestui player un ecran corect: este alt player. Diagnosticați-l, ca să poată primi un Rockbox al lui, și readuceți-l la original.

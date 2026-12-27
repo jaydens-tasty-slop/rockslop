@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = กำลังทำงานด้วยเฟิร์มแวร์ของตัวเอง เครื่องจากหลายผู้ผลิตดูเหมือนกันบน USB ทำต่อเฉพาะเมื่อเครื่องของคุณคือ {0}
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = ก่อนอื่น วิธีออกจากโหมดนี้ rockslop ไม่รู้จักเครื่องของคุณ จึงรับรองไม่ได้ว่าวิธีนี้จะได้ผล
+How big is the screen?
+= หน้าจอใหญ่แค่ไหน?
+measure the lit part, from corner to corner
+= วัดส่วนที่สว่าง จากมุมหนึ่งไปอีกมุมตรงข้าม
+about 71 mm
+= ประมาณ 71 มม.
+about 61 mm
+= ประมาณ 61 มม.
+2.4" touchscreen: about 61 mm from corner to corner
+= หน้าจอสัมผัส 2.4": ประมาณ 61 มม. จากมุมถึงมุม
+metal case
+= ตัวเครื่องโลหะ
+power, Vol+ and Vol- keys
+= ปุ่มเปิดเครื่อง Vol+ และ Vol-
+sold as the Jolike M4
+= ขายในชื่อ Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop ไม่เคยเห็นเวอร์ชันต้นฉบับของเครื่องนี้ เป็นรุ่นไหน? ชี้เมาส์ที่รุ่นเพื่อดูรูป หรือให้ rockslop ทดสอบปุ่มของเครื่อง
+IT HAS A TOUCHSCREEN
+= มีหน้าจอสัมผัส
+NONE OF THESE
+= ไม่มีในนี้
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox ในเครื่องนี้ตั้งเป็น {0} แต่คุณเลือก {1} รุ่นไหนถูกต้อง?
+WHAT DOES ITS SCREEN SHOW?
+= หน้าจอแสดงอะไร?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= ถอดสายเครื่องแล้วดูที่เมนูหลัก จอมืด? กดปุ่มใดก็ได้ ถ้ายังดูตอนนี้ไม่ได้ ให้ปิดเครื่องไว้จนกว่าจะดูได้
+WHITE TEXT
+= ตัวอักษรสีขาว
+on black, one line golden
+= บนพื้นดำ มีหนึ่งบรรทัดสีทอง
+BLACK TEXT
+= ตัวอักษรสีดำ
+on white, one line dark
+= บนพื้นขาว มีหนึ่งบรรทัดสีเข้ม
+GARBLED
+= ภาพเพี้ยน
+noise, or slanted lines
+= สัญญาณรบกวน หรือเส้นเฉียง
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox ตั้งเป็นรุ่นที่ผิด เลือกรุ่นที่ตรงกับเครื่องของคุณ: รุ่นที่น่าจะใช่ที่สุดอยู่แรก เปลี่ยนแค่รุ่นเท่านั้น และ rockslop ต้องให้เครื่องอยู่ในโหมดดาวน์โหลด
+THIS VERSION IS NEW TO US
+= เรายังไม่รู้จักเวอร์ชันนี้
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= ช่วยบอกเราว่าใช้ได้ไหม? ส่งเฉพาะข้อมูลนี้ไปที่ GitHub ซึ่งทุกคนอ่านได้ คุณต้องมีบัญชีที่นั่น และแก้ข้อความก่อนส่งได้
+OPEN THE FORM
+= เปิดแบบฟอร์ม
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= ปุ่มลูกศรทำงานผิดใช่ไหม? ถ้าใช่ เครื่องนี้คือ {0}: เลือกรุ่นนั้น
+HOLD ITS KEY
+= กดปุ่มของเครื่องค้างไว้
+NO MODEL FITS
+= ไม่มีรุ่นที่ตรง
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= ไม่มีรุ่นใดที่ rockslop รู้จักแสดงหน้าจอของเครื่องนี้ได้ถูกต้อง: เป็นเครื่องรุ่นอื่น ให้คัดกรอง เพื่อให้มี Rockbox ของตัวเอง แล้วคืนเครื่องเป็นต้นฉบับ

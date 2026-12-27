@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = यह अपने ही फ़र्मवेयर पर चल रहा है। कई निर्माताओं के प्लेयर USB पर ऐसे ही दिखते हैं: तभी आगे बढ़ें जब आपका प्लेयर {0} हो।
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = पहले, इससे वापस बाहर कैसे निकलें। rockslop आपके प्लेयर को नहीं जानता, इसलिए वादा नहीं कर सकता कि यह काम करेगा।
+How big is the screen?
+= स्क्रीन कितनी बड़ी है?
+measure the lit part, from corner to corner
+= रोशनी वाला हिस्सा एक कोने से दूसरे कोने तक नापें
+about 71 mm
+= लगभग 71 mm
+about 61 mm
+= लगभग 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" टचस्क्रीन: कोने से कोने तक लगभग 61 mm
+metal case
+= धातु का केस
+power, Vol+ and Vol- keys
+= पावर, Vol+ और Vol- बटन
+sold as the Jolike M4
+= Jolike M4 नाम से बिकता है
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop ने इस प्लेयर का स्टॉक वर्शन नहीं देखा है। यह कौन-सा मॉडल है? देखने के लिए किसी पर माउस ले जाएँ, या rockslop से इसके बटन परखवाएँ।
+IT HAS A TOUCHSCREEN
+= इसमें टचस्क्रीन है
+NONE OF THESE
+= इनमें से कोई नहीं
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= इस प्लेयर पर Rockbox {0} पर सेट है, पर आपने {1} चुना। सही कौन-सा है?
+WHAT DOES ITS SCREEN SHOW?
+= इसकी स्क्रीन पर क्या दिखता है?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= प्लेयर निकालें और उसका मुख्य मेनू देखें। अँधेरा है? कोई बटन दबाएँ। अगर अभी नहीं देख सकते, तो देख पाने तक उसे बंद रखें।
+WHITE TEXT
+= सफ़ेद अक्षर
+on black, one line golden
+= काले पर, एक पंक्ति सुनहरी
+BLACK TEXT
+= काले अक्षर
+on white, one line dark
+= सफ़ेद पर, एक पंक्ति गहरी
+GARBLED
+= बिगड़ी हुई
+noise, or slanted lines
+= शोर, या तिरछी रेखाएँ
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox गलत मॉडल पर सेट है। अपने प्लेयर वाला मॉडल चुनें: सबसे संभावित पहले है। बस मॉडल बदलता है, और इसके लिए rockslop को प्लेयर डाउनलोड मोड में चाहिए।
+THIS VERSION IS NEW TO US
+= यह वर्शन हमारे लिए नया है
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= यह चलता है तो बताएँगे? बस यही GitHub पर भेजा जाता है, जहाँ सब पढ़ सकते हैं। वहाँ खाता चाहिए, और भेजने से पहले आप टेक्स्ट बदल सकते हैं।
+OPEN THE FORM
+= फ़ॉर्म खोलें
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= क्या तीर वाले बटन गलत काम करते हैं? तो यह {0} है: वही चुनें।
+HOLD ITS KEY
+= इसका बटन दबाए रखें
+NO MODEL FITS
+= कोई मॉडल फ़िट नहीं
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop के जाने किसी भी मॉडल पर इस प्लेयर की स्क्रीन सही नहीं आती: यह कोई और प्लेयर है। इसका TRIAGE करें, ताकि इसे अपना Rockbox मिल सके, और इसे स्टॉक पर लौटाएँ।

@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = 자체 펌웨어로 실행 중입니다. 여러 제조사의 플레이어가 USB에서 이렇게 보입니다. 사용 중인 플레이어가 {0}인 경우에만 계속하세요.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = 먼저, 다시 나오는 방법입니다. rockslop은 이 플레이어를 알지 못하므로 이 방법이 통한다고 약속할 수 없습니다.
+How big is the screen?
+= 화면 크기는 얼마인가요?
+measure the lit part, from corner to corner
+= 켜지는 부분을 모서리에서 모서리까지 재세요
+about 71 mm
+= 약 71 mm
+about 61 mm
+= 약 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" 터치스크린: 대각선 약 61 mm
+metal case
+= 금속 케이스
+power, Vol+ and Vol- keys
+= 전원, Vol+, Vol- 키
+sold as the Jolike M4
+= Jolike M4로 판매됨
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop은 이 플레이어의 정품 버전을 본 적이 없습니다. 어떤 모델인가요? 모델에 마우스를 올려 확인하거나 rockslop이 키를 테스트하게 하세요.
+IT HAS A TOUCHSCREEN
+= 터치스크린 있음
+NONE OF THESE
+= 해당 없음
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= 이 플레이어의 Rockbox는 {0}(으)로 설정되어 있는데 {1}을(를) 고르셨습니다. 어느 쪽인가요?
+WHAT DOES ITS SCREEN SHOW?
+= 화면에 무엇이 보이나요?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= 플레이어를 분리하고 메인 메뉴를 보세요. 화면이 어둡나요? 키를 누르세요. 지금 볼 수 없다면 볼 수 있을 때까지 전원을 꺼 두세요.
+WHITE TEXT
+= 흰색 글자
+on black, one line golden
+= 검은 바탕, 한 줄은 금색
+BLACK TEXT
+= 검은색 글자
+on white, one line dark
+= 흰 바탕, 한 줄은 어두움
+GARBLED
+= 깨진 화면
+noise, or slanted lines
+= 노이즈 또는 비스듬한 줄
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox가 잘못된 모델로 설정되어 있습니다. 플레이어의 모델을 고르세요. 가장 유력한 것이 맨 앞입니다. 모델만 바뀌며, 이를 위해 rockslop은 플레이어가 다운로드 모드여야 합니다.
+THIS VERSION IS NEW TO US
+= 처음 보는 버전입니다
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 작동하는지 알려 주시겠어요? 누구나 읽을 수 있는 GitHub에 이 내용만 보냅니다. GitHub 계정이 필요하며, 보내기 전에 글을 고칠 수 있습니다.
+OPEN THE FORM
+= 양식 열기
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= 화살표 키가 엉뚱하게 작동하나요? 그렇다면 {0}이니 그것을 고르세요.
+HOLD ITS KEY
+= 키 길게 누르기
+NO MODEL FITS
+= 맞는 모델 없음
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop이 아는 어떤 모델로도 화면이 제대로 나오지 않으니 다른 플레이어입니다. 전용 Rockbox가 생길 수 있게 트리아지하고, 정품으로 복원하세요.

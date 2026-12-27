@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = يعمل ببرنامجه الأصلي. مشغلات كثير من المصنّعين تبدو هكذا على USB: تابع فقط إن كان مشغلك {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = أولًا، كيفية الخروج منه. rockslop لا يعرف مشغلك، لذلك لا يمكنه أن يعد بأن هذا سينجح.
+How big is the screen?
+= ما حجم الشاشة؟
+measure the lit part, from corner to corner
+= قِس الجزء المضيء، من الزاوية إلى الزاوية
+about 71 mm
+= نحو 71 مم
+about 61 mm
+= نحو 61 مم
+2.4" touchscreen: about 61 mm from corner to corner
+= شاشة لمس 2.4": نحو 61 مم من الزاوية إلى الزاوية
+metal case
+= هيكل معدني
+power, Vol+ and Vol- keys
+= أزرار التشغيل وVol+ وVol-
+sold as the Jolike M4
+= يُباع باسم Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= لم يرَ rockslop الإصدار الأصلي لهذا المشغل. أي طراز هو؟ أشر إلى طراز لتراه، أو دع rockslop يختبر مفاتيحه.
+IT HAS A TOUCHSCREEN
+= له شاشة لمس
+NONE OF THESE
+= ليس أيًا من هذه
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox في هذا المشغل مضبوط على {0}، لكنك اخترت {1}. أيهما هو؟
+WHAT DOES ITS SCREEN SHOW?
+= ماذا تعرض شاشته؟
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= افصل المشغل وانظر إلى قائمته الرئيسية. مظلمة؟ اضغط زرًا. إن تعذر النظر الآن، فأطفئه حتى يمكنك ذلك.
+WHITE TEXT
+= نص أبيض
+on black, one line golden
+= على أسود، وسطر ذهبي
+BLACK TEXT
+= نص أسود
+on white, one line dark
+= على أبيض، وسطر داكن
+GARBLED
+= مشوشة
+noise, or slanted lines
+= تشويش أو خطوط مائلة
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox مضبوط على طراز خاطئ. اختر طراز مشغلك: الأرجح في الأعلى. يتغير الطراز فقط، ويحتاج rockslop لذلك إلى المشغل في وضع التنزيل.
+THIS VERSION IS NEW TO US
+= هذا الإصدار جديد علينا
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= أخبرنا أنه يعمل؟ هذا كل ما يُرسل، على GitHub، حيث يمكن للجميع قراءته. تحتاج إلى حساب هناك، ويمكنك تعديل النص قبل إرساله.
+OPEN THE FORM
+= افتح النموذج
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= هل تعمل مفاتيح الأسهم بشكل خاطئ؟ إذن هو {0}: اختر ذلك الطراز.
+HOLD ITS KEY
+= اضغط مطولًا على زره
+NO MODEL FITS
+= لا طراز يناسب
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= لا يعطي أي طراز يعرفه rockslop هذا المشغل شاشة سليمة: إنه مشغل آخر. افحصه ليحصل على Rockbox خاص به، ثم أعده للأصلي.

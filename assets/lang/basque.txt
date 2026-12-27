@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Bere firmwarearekin dabil. Fabrikatzaile askoren erreproduzitzaileek itxura hau dute USBn: jarraitu zurea {0} bada bakarrik.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Lehenik, nola irten berriro. rockslop-ek ez du zure erreproduzitzailea ezagutzen, beraz ezin du agindu honek balioko duenik.
+How big is the screen?
+= Zer tamaina du pantailak?
+measure the lit part, from corner to corner
+= neurtu argitzen den zatia, izkinatik izkinara
+about 71 mm
+= 71 mm inguru
+about 61 mm
+= 61 mm inguru
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" ukimen-pantaila: 61 mm inguru izkinatik izkinara
+metal case
+= metalezko kaxa
+power, Vol+ and Vol- keys
+= pizteko, Vol+ eta Vol- teklak
+sold as the Jolike M4
+= Jolike M4 gisa saltzen dena
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop-ek ez du erreproduzitzaile honen jatorrizko bertsioa ikusi. Zein eredu da? Jarri sagua gainean ikusteko, edo utzi rockslop-i teklak probatzen.
+IT HAS A TOUCHSCREEN
+= UKIMEN-PANTAILA DU
+NONE OF THESE
+= HAUETAKO BAT ERE EZ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Erreproduzitzaile honetako Rockbox {0} eredura ezarrita dago, baina zuk {1} aukeratu duzu. Zein da?
+WHAT DOES ITS SCREEN SHOW?
+= ZER ERAKUSTEN DU PANTAILAK?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Deskonektatu eta begiratu menu nagusia. Ilun? Sakatu tekla bat. Orain ezin baduzu begiratu, itzali ahal duzun arte.
+WHITE TEXT
+= TESTU ZURIA
+on black, one line golden
+= beltzean, lerro bat urre-kolorez
+BLACK TEXT
+= TESTU BELTZA
+on white, one line dark
+= zurian, lerro bat ilun
+GARBLED
+= NAHASIA
+noise, or slanted lines
+= zarata edo marra okertuak
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox eredu okerrera ezarrita dago. Aukeratu zurea: litekeena lehena da. Eredua baino ez da aldatzen, eta rockslop-ek erreproduzitzailea deskarga moduan behar du.
+THIS VERSION IS NEW TO US
+= BERTSIO BERRIA DA GURETZAT
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Badabilela esango diguzu? Hau baino ez da bidaltzen, GitHub-en, edonork irakur dezake. Han kontua behar duzu, eta testua alda dezakezu bidali aurretik.
+OPEN THE FORM
+= IREKI FORMULARIOA
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Gezi-teklek okerreko gauza egiten dute? Orduan {0} bat da: aukeratu hori.
+HOLD ITS KEY
+= EUTSI BERE TEKLARI
+NO MODEL FITS
+= EREDURIK EZ DATOR BAT
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop-ek ezagutzen dituen ereduek ez dute pantaila zuzena ematen: beste erreproduzitzaile bat da. Aztertu, bere Rockbox izan dezan, eta itzuli jatorrizkora.

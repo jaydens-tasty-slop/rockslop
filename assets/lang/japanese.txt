@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = 元のファームウェアで動作中です。多くのメーカーのプレーヤーが USB では同じように見えます。お使いの機種が {0} の場合だけ進めてください。
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = 先に、元に戻る方法です。rockslop はこのプレーヤーを知らないため、この方法でうまくいくとは約束できません。
+How big is the screen?
+= 画面の大きさは？
+measure the lit part, from corner to corner
+= 点灯部分を角から角まで測ります
+about 71 mm
+= 約 71 mm
+about 61 mm
+= 約 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4インチタッチスクリーン：対角約 61 mm
+metal case
+= 金属筐体
+power, Vol+ and Vol- keys
+= 電源、Vol+、Vol- キー
+sold as the Jolike M4
+= Jolike M4 の名で販売
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop はこのプレーヤーの標準版をまだ知りません。どの型番ですか？ 型番にマウスを重ねると写真が出ます。rockslop にキーを調べさせることもできます。
+IT HAS A TOUCHSCREEN
+= タッチスクリーンあり
+NONE OF THESE
+= どれでもない
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= このプレーヤーの Rockbox は {0} に設定されていますが、選んだのは {1} です。どちらですか？
+WHAT DOES ITS SCREEN SHOW?
+= 画面には何が出ますか？
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= プレーヤーを外してメインメニューを見てください。画面が暗ければキーを押します。今見られない場合は、見られるときまで電源を切ってください。
+WHITE TEXT
+= 白い文字
+on black, one line golden
+= 黒地、1 行が金色
+BLACK TEXT
+= 黒い文字
+on white, one line dark
+= 白地、1 行が濃色
+GARBLED
+= 乱れた画面
+noise, or slanted lines
+= ノイズや斜めの線
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox の型番設定が違います。お使いの型番を選んでください。可能性が高い順です。変わるのは型番だけで、そのため rockslop はプレーヤーがダウンロード モードである必要があります。
+THIS VERSION IS NEW TO US
+= 初めて見るバージョンです
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 動いたら教えてください。送るのはこの内容だけで、誰でも読める GitHub に送ります。GitHub のアカウントが必要で、送る前に文章を変更できます。
+OPEN THE FORM
+= フォームを開く
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= 矢印キーの動きがおかしいですか？ それなら {0} なので、そちらを選んでください。
+HOLD ITS KEY
+= キーを長押し
+NO MODEL FITS
+= 合う型番がない
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop が知るどの型番でも画面が正しく出ないので、別のプレーヤーです。専用の Rockbox を作れるようトリアージして、標準に戻してください。

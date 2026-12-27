@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Darbojas ar savu programmaparatūru. Daudzu ražotāju atskaņotāji USB izskatās šādi: turpiniet tikai tad, ja jūsējais ir {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Vispirms, kā no tā atkal iziet. rockslop nepazīst jūsu atskaņotāju, tāpēc nevar apsolīt, ka tas izdosies.
+How big is the screen?
+= Cik liels ir ekrāns?
+measure the lit part, from corner to corner
+= izmēri izgaismoto daļu no stūra līdz stūrim
+about 71 mm
+= apmēram 71 mm
+about 61 mm
+= apmēram 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" skārienekrāns: ap 61 mm no stūra līdz stūrim
+metal case
+= metāla korpuss
+power, Vol+ and Vol- keys
+= barošanas, Vol+ un Vol- taustiņi
+sold as the Jolike M4
+= tiek pārdots kā Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop nav redzējis šī atskaņotāja rūpnīcas versiju. Kurš modelis tas ir? Uzved peli uz modeļa, lai to redzētu, vai ļauj rockslop pārbaudīt taustiņus.
+IT HAS A TOUCHSCREEN
+= TAM IR SKĀRIENEKRĀNS
+NONE OF THESE
+= NEVIENS NO ŠIEM
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Šī atskaņotāja Rockbox ir iestatīts uz {0}, bet tu izvēlējies {1}. Kurš tas ir?
+WHAT DOES ITS SCREEN SHOW?
+= KO RĀDA TĀ EKRĀNS?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Atvieno atskaņotāju un apskati galveno izvēlni. Tumšs? Nospied taustiņu. Ja tagad nevari paskatīties, izslēdz to, līdz varēsi.
+WHITE TEXT
+= BALTS TEKSTS
+on black, one line golden
+= uz melna, viena rinda zeltaina
+BLACK TEXT
+= MELNS TEKSTS
+on white, one line dark
+= uz balta, viena rinda tumša
+GARBLED
+= SAJAUKTS ATTĒLS
+noise, or slanted lines
+= troksnis vai slīpas līnijas
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox ir iestatīts uz nepareizu modeli. Izvēlies sava atskaņotāja modeli: ticamākais ir pirmais. Mainās tikai modelis, un tam rockslop vajag atskaņotāju lejupielādes režīmā.
+THIS VERSION IS NEW TO US
+= ŠĪ VERSIJA MUMS IR JAUNA
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Pasaki mums, ka darbojas? Tiek nosūtīts tikai šis, uz GitHub, kur to var lasīt visi. Tur vajag kontu, un pirms sūtīšanas vari mainīt tekstu.
+OPEN THE FORM
+= ATVĒRT VEIDLAPU
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Vai bulttaustiņi dara nepareizo? Tad tas ir {0}: izvēlies to.
+HOLD ITS KEY
+= TURI TĀ TAUSTIŅU
+NO MODEL FITS
+= NEVIENS MODELIS NEDER
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Neviens rockslop zināms modelis šim atskaņotājam nedod pareizu ekrānu: tas ir cits atskaņotājs. Veic TRIAGE, lai tas var iegūt savu Rockbox, un atgriez to rūpnīcas stāvoklī.

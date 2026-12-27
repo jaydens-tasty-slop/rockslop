@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Funkcias per sia propra firmvaro. Ludiloj de multaj fabrikantoj aspektas tiel per USB: daŭrigu nur se via estas {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Unue, kiel eliri denove. rockslop ne konas vian ludilon, do ĝi ne povas promesi, ke tio funkcios.
+How big is the screen?
+= Kiom granda estas la ekrano?
+measure the lit part, from corner to corner
+= mezuru la lumantan parton, de angulo al angulo
+about 71 mm
+= ĉirkaŭ 71 mm
+about 61 mm
+= ĉirkaŭ 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" tuŝekrano: ĉirkaŭ 61 mm de angulo al angulo
+metal case
+= metala kesto
+power, Vol+ and Vol- keys
+= klavoj ŝalto, Vol+ kaj Vol-
+sold as the Jolike M4
+= vendata kiel Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop ne vidis la fabrikan version de ĉi tiu ludilo. Kiu modelo ĝi estas? Montru unu per la muso por vidi ĝin, aŭ lasu rockslop testi ĝiajn klavojn.
+IT HAS A TOUCHSCREEN
+= ĜI HAVAS TUŜEKRANON
+NONE OF THESE
+= NENIU EL ĈI TIUJ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox en ĉi tiu ludilo estas agordita al {0}, sed vi elektis {1}. Kiu ĝi estas?
+WHAT DOES ITS SCREEN SHOW?
+= KION MONTRAS ĜIA EKRANO?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Malkonektu la ludilon kaj rigardu ĝian ĉefmenuon. Malluma? Premu klavon. Se vi ne povas rigardi nun, malŝaltu ĝin ĝis vi povos.
+WHITE TEXT
+= BLANKA TEKSTO
+on black, one line golden
+= sur nigro, unu linio ora
+BLACK TEXT
+= NIGRA TEKSTO
+on white, one line dark
+= sur blanko, unu linio malhela
+GARBLED
+= NELEGEBLA
+noise, or slanted lines
+= bruo aŭ oblikvaj linioj
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox estas agordita al malĝusta modelo. Elektu tiun de via ludilo: la plej verŝajna estas unua. Ŝanĝiĝas nur la modelo, kaj rockslop bezonas por tio elŝutan modon.
+THIS VERSION IS NEW TO US
+= ĈI TIU VERSIO ESTAS NOVA POR NI
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ĉu vi diros al ni, ke ĝi funkcias? Sendiĝas nur ĉi tio, ĉe GitHub, kie ĉiuj povas legi ĝin. Vi bezonas konton tie, kaj povas ŝanĝi la tekston antaŭ ol sendi.
+OPEN THE FORM
+= MALFERMI LA FORMULARON
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Ĉu la sagoklavoj faras la malĝustan aferon? Do ĝi estas {0}: elektu tiun.
+HOLD ITS KEY
+= TENU ĜIAN KLAVON
+NO MODEL FITS
+= NENIU MODELO KONGRUAS
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Neniu modelo konata de rockslop donas ĝustan ekranon: ĝi estas alia ludilo. Diagnozu ĝin, por ke ĝi ricevu sian Rockbox, kaj revenigu ĝin al fabrika.

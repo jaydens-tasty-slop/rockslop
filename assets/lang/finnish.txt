@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Käynnissä omalla laiteohjelmistollaan. Monen valmistajan soittimet näyttävät USB:ssä tältä: jatka vain, jos sinun on {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Ensin se, miten siitä pääsee taas pois. rockslop ei tunne soitintasi, joten se ei voi luvata, että tämä toimii.
+How big is the screen?
+= Kuinka suuri näyttö on?
+measure the lit part, from corner to corner
+= mittaa valaistu osa kulmasta kulmaan
+about 71 mm
+= noin 71 mm
+about 61 mm
+= noin 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" kosketusnäyttö: noin 61 mm kulmasta kulmaan
+metal case
+= metallikuori
+power, Vol+ and Vol- keys
+= painikkeet: virta, Vol+ ja Vol-
+sold as the Jolike M4
+= myydään nimellä Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop ei ole nähnyt tämän soittimen tehdasversiota. Mikä malli se on? Näet mallin viemällä osoittimen sen päälle, tai anna rockslopin testata näppäimet.
+IT HAS A TOUCHSCREEN
+= SIINÄ ON KOSKETUSNÄYTTÖ
+NONE OF THESE
+= EI MIKÄÄN NÄISTÄ
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Tämän soittimen Rockboxiin on asetettu {0}, mutta valitsit mallin {1}. Kumpi se on?
+WHAT DOES ITS SCREEN SHOW?
+= MITÄ NÄYTÖLLÄ NÄKYY?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Irrota soitin ja katso sen päävalikkoa. Pimeä? Paina näppäintä. Jos et voi katsoa nyt, sammuta soitin, kunnes voit.
+WHITE TEXT
+= VALKOINEN TEKSTI
+on black, one line golden
+= mustalla, yksi rivi kullanvärinen
+BLACK TEXT
+= MUSTA TEKSTI
+on white, one line dark
+= valkoisella, yksi rivi tumma
+GARBLED
+= SEKAVA KUVA
+noise, or slanted lines
+= kohinaa tai vinoja viivoja
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockboxiin on asetettu väärä malli. Valitse soittimesi malli: todennäköisin on ensimmäisenä. Vain malli muuttuu, ja rockslop tarvitsee siihen soittimen lataustilassa.
+THIS VERSION IS NEW TO US
+= TÄMÄ VERSIO ON MEILLE UUSI
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Kerrotko, että se toimii? Vain tämä lähetetään GitHubiin, jossa kaikki voivat lukea sen. Tarvitset sinne tilin, ja voit muokata tekstiä ennen lähettämistä.
+OPEN THE FORM
+= AVAA LOMAKE
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Toimivatko nuolinäppäimet väärin? Silloin se on {0}: valitse se.
+HOLD ITS KEY
+= PIDÄ NÄPPÄINTÄ
+NO MODEL FITS
+= MIKÄÄN MALLI EI SOVI
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Millään rockslopin tuntemalla mallilla näyttö ei näy oikein: se on jokin muu soitin. Tee sille TRIAGE, jotta se voi saada oman Rockboxin, ja palauta se tehdastilaan.

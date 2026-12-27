@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = 正在執行原廠韌體。許多廠商的播放器在 USB 上看起來都一樣：只有您的確實是 {0} 時才繼續。
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = 首先說明如何退出。rockslop 不認識您的播放器，因此無法保證此方法有效。
+How big is the screen?
+= 螢幕有多大？
+measure the lit part, from corner to corner
+= 測量發光部分的對角線長度
+about 71 mm
+= 約 71 公釐
+about 61 mm
+= 約 61 公釐
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4 吋觸控螢幕：對角線約 61 公釐
+metal case
+= 金屬外殼
+power, Vol+ and Vol- keys
+= 電源、Vol+ 和 Vol- 鍵
+sold as the Jolike M4
+= 以 Jolike M4 名稱販售
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop 沒見過這台播放器的原廠版本。它是哪個型號？將滑鼠指向型號可查看圖片，或讓 rockslop 測試按鍵。
+IT HAS A TOUCHSCREEN
+= 它有觸控螢幕
+NONE OF THESE
+= 都不是
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= 這台播放器上的 Rockbox 設為 {0}，但你選了 {1}。到底是哪個？
+WHAT DOES ITS SCREEN SHOW?
+= 它的螢幕顯示什麼？
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= 拔下播放器，查看主選單。螢幕是黑的？按任意鍵。如果現在不方便看，請先關機，等方便時再看。
+WHITE TEXT
+= 白字
+on black, one line golden
+= 黑底，一行金色
+BLACK TEXT
+= 黑字
+on white, one line dark
+= 白底，一行深色
+GARBLED
+= 花屏
+noise, or slanted lines
+= 雜訊或斜線
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox 設定的型號不對。請選擇你的播放器型號：最可能的排在最前。只變更型號，為此 rockslop 需要播放器處於下載模式。
+THIS VERSION IS NEW TO US
+= 這個版本我們還沒見過
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 告訴我們它能用嗎？傳送的只有這些內容，傳到 GitHub，所有人都能看到。你需要有那裡的帳號，傳送前可以修改文字。
+OPEN THE FORM
+= 開啟表單
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= 方向鍵的功能不對？那它是 {0}：請選這個。
+HOLD ITS KEY
+= 按住它的按鍵
+NO MODEL FITS
+= 沒有符合的型號
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= rockslop 已知的型號都無法讓這台播放器正常顯示：它是另一種播放器。請診斷它，讓它能有自己的 Rockbox，然後還原原廠。

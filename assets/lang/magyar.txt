@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = A saját firmware-ével fut. Sok gyártó lejátszója így látszik USB-n: csak akkor folytasd, ha a tiéd {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Először is, hogyan lehet belőle kilépni. A rockslop nem ismeri a lejátszódat, ezért nem ígérheti, hogy ez működik.
+How big is the screen?
+= Mekkora a képernyő?
+measure the lit part, from corner to corner
+= a világító részt mérd, saroktól sarokig
+about 71 mm
+= kb. 71 mm
+about 61 mm
+= kb. 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4"-es érintőképernyő: kb. 61 mm saroktól sarokig
+metal case
+= fém ház
+power, Vol+ and Vol- keys
+= bekapcsoló, Vol+ és Vol- gombok
+sold as the Jolike M4
+= Jolike M4 néven árulják
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= A rockslop még nem látta ennek a lejátszónak a gyári verzióját. Melyik modell ez? Mutass rá egyre, hogy lásd, vagy teszteltesd a gombjait a rockslop-pal.
+IT HAS A TOUCHSCREEN
+= VAN ÉRINTŐKÉPERNYŐJE
+NONE OF THESE
+= EGYIK SEM EZEK KÖZÜL
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= A lejátszón a Rockbox {0} modellre van állítva, de te ezt választottad: {1}. Melyik az?
+WHAT DOES ITS SCREEN SHOW?
+= MIT MUTAT A KÉPERNYŐJE?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Húzd ki a lejátszót, és nézd meg a főmenüjét. Sötét? Nyomj meg egy gombot. Ha most nem tudod megnézni, kapcsold ki, amíg nem tudod.
+WHITE TEXT
+= FEHÉR SZÖVEG
+on black, one line golden
+= feketén, egy sor aranyszínű
+BLACK TEXT
+= FEKETE SZÖVEG
+on white, one line dark
+= fehéren, egy sor sötét
+GARBLED
+= OLVASHATATLAN
+noise, or slanted lines
+= zaj vagy ferde vonalak
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= A Rockbox rossz modellre van állítva. Válaszd azt, ami a lejátszód: a legvalószínűbb az első. Csak a modell változik, és ehhez a rockslop-nak letöltő módban kell látnia a lejátszót.
+THIS VERSION IS NEW TO US
+= EZ A VERZIÓ ÚJ NEKÜNK
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Megírod, hogy működik? Csak ennyi megy el, a GitHub-ra, ahol bárki elolvashatja. Fiók kell hozzá, és küldés előtt átírhatod a szöveget.
+OPEN THE FORM
+= ŰRLAP MEGNYITÁSA
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= A nyílgombok rosszul működnek? Akkor ez egy {0}: azt válaszd.
+HOLD ITS KEY
+= TARTSD A GOMBJÁT
+NO MODEL FITS
+= EGY MODELL SEM JÓ
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= A rockslop által ismert modellek egyikével sem jó a képernyő: ez egy másik lejátszó. Végezz rajta triázst, hogy saját Rockbox-ot kaphasson, és állítsd vissza a gyárira.

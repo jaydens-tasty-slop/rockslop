@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Draait op zijn eigen firmware. Spelers van veel fabrikanten zien er via USB zo uit: ga alleen verder als die van jou een {0} is.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Eerst, hoe je er weer uit komt. rockslop kent je speler niet en kan dus niet beloven dat dit werkt.
+How big is the screen?
+= Hoe groot is het scherm?
+measure the lit part, from corner to corner
+= meet het verlichte deel, van hoek tot hoek
+about 71 mm
+= ongeveer 71 mm
+about 61 mm
+= ongeveer 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2,4" touchscreen: ongeveer 61 mm van hoek tot hoek
+metal case
+= metalen behuizing
+power, Vol+ and Vol- keys
+= aan/uit-, Vol+- en Vol--toetsen
+sold as the Jolike M4
+= verkocht als de Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop heeft de originele versie van deze speler nog niet gezien. Welk model is het? Wijs er een aan om het te zien, of laat rockslop de toetsen testen.
+IT HAS A TOUCHSCREEN
+= HIJ HEEFT EEN TOUCHSCREEN
+NONE OF THESE
+= GEEN VAN DEZE
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox op deze speler staat ingesteld op de {0}, maar je koos de {1}. Welke is het?
+WHAT DOES ITS SCREEN SHOW?
+= WAT TOONT HET SCHERM?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Koppel de speler los en kijk naar het hoofdmenu. Donker? Druk op een toets. Kun je nu niet kijken, zet hem dan uit tot het wel kan.
+WHITE TEXT
+= WITTE TEKST
+on black, one line golden
+= op zwart, één regel goudkleurig
+BLACK TEXT
+= ZWARTE TEKST
+on white, one line dark
+= op wit, één regel donker
+GARBLED
+= ONLEESBAAR
+noise, or slanted lines
+= ruis, of schuine lijnen
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox staat op het verkeerde model. Kies wat jouw speler is: het waarschijnlijkste staat bovenaan. Alleen het model verandert, en daarvoor moet de speler voor rockslop in downloadmodus staan.
+THIS VERSION IS NEW TO US
+= DEZE VERSIE IS NIEUW VOOR ONS
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Laat je weten dat hij werkt? Alleen dit wordt verzonden, op GitHub, waar iedereen het kan lezen. Je hebt daar een account nodig en kunt de tekst vóór verzending wijzigen.
+OPEN THE FORM
+= FORMULIER OPENEN
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Doen de pijltoetsen het verkeerde? Dan is het een {0}: kies die.
+HOLD ITS KEY
+= HOUD DE TOETS VAST
+NO MODEL FITS
+= GEEN MODEL PAST
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Geen enkel model dat rockslop kent geeft deze speler een goed beeld: het is een andere speler. Doe de triage, zodat hij een eigen Rockbox kan krijgen, en zet hem terug naar origineel.

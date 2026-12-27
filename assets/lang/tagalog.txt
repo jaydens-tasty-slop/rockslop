@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Tumatakbo sa sarili nitong firmware. Ganito ang itsura sa USB ng mga player ng maraming gumagawa: magpatuloy lang kung {0} ang sa iyo.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Una, kung paano makalabas ulit. Hindi kilala ng rockslop ang player mo, kaya hindi nito maipapangakong gagana ito.
+How big is the screen?
+= Gaano kalaki ang screen?
+measure the lit part, from corner to corner
+= sukatin ang umiilaw na bahagi, mula kanto hanggang kanto
+about 71 mm
+= mga 71 mm
+about 61 mm
+= mga 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= 2.4" touchscreen: mga 61 mm mula kanto hanggang kanto
+metal case
+= metal na case
+power, Vol+ and Vol- keys
+= mga key na power, Vol+ at Vol-
+sold as the Jolike M4
+= ibinebenta bilang Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= Hindi pa nakita ng rockslop ang stock na bersyon ng player na ito. Anong modelo ito? Itapat ang mouse sa isa para makita, o ipasubok sa rockslop ang mga key.
+IT HAS A TOUCHSCREEN
+= MAY TOUCHSCREEN ITO
+NONE OF THESE
+= WALA SA MGA ITO
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Nakatakda ang Rockbox sa player na ito sa {0}, pero {1} ang pinili mo. Alin ito?
+WHAT DOES ITS SCREEN SHOW?
+= ANO ANG NASA SCREEN NITO?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Bunutin ang player at tingnan ang main menu. Madilim? Pumindot ng key. Kung hindi ka makatingin ngayon, patayin muna ito hanggang kaya mo na.
+WHITE TEXT
+= PUTING TEKSTO
+on black, one line golden
+= sa itim, isang linyang ginto
+BLACK TEXT
+= ITIM NA TEKSTO
+on white, one line dark
+= sa puti, isang linyang madilim
+GARBLED
+= MAGULO
+noise, or slanted lines
+= ingay o pahilig na mga guhit
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Mali ang modelong nakatakda sa Rockbox. Piliin ang modelo ng player mo: nasa una ang pinakamalamang. Modelo lang ang nagbabago, at kailangan ng rockslop ang player sa download mode para dito.
+THIS VERSION IS NEW TO US
+= BAGO SA AMIN ANG BERSYONG ITO
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Sabihin mo sa amin kung gumagana? Ito lang ang ipinapadala, sa GitHub, kung saan mababasa ng lahat. Kailangan mo ng account doon, at mababago mo ang teksto bago ipadala.
+OPEN THE FORM
+= BUKSAN ANG FORM
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Mali ba ang ginagawa ng mga arrow key? Kung gayon, {0} ito: iyon ang piliin.
+HOLD ITS KEY
+= HAWAKAN ANG KEY NITO
+NO MODEL FITS
+= WALANG MODELONG TUGMA
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Wala sa mga modelong kilala ng rockslop ang nagbibigay ng tamang screen sa player na ito: ibang player ito. I-triage ito para magkaroon ng sariling Rockbox, at ibalik ito sa stock.

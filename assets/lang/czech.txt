@@ -1393,3 +1393,59 @@ In its own firmware. Many makers' players look like this on USB: go on only if y
 = Běží na vlastním firmwaru. Přehrávače mnoha výrobců vypadají přes USB takto: pokračujte, jen pokud je váš {0}.
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
 = Nejdřív, jak se z něj zase dostat. rockslop váš přehrávač nezná, takže nemůže slíbit, že to bude fungovat.
+How big is the screen?
+= Jak velký je displej?
+measure the lit part, from corner to corner
+= změř svítící část, od rohu k rohu
+about 71 mm
+= asi 71 mm
+about 61 mm
+= asi 61 mm
+2.4" touchscreen: about 61 mm from corner to corner
+= dotykový displej 2.4": asi 61 mm od rohu k rohu
+metal case
+= kovové tělo
+power, Vol+ and Vol- keys
+= tlačítka napájení, Vol+ a Vol-
+sold as the Jolike M4
+= prodává se jako Jolike M4
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+= rockslop originální verzi tohoto přehrávače nezná. Který je to model? Najeď na model a uvidíš ho, nebo nech rockslop otestovat tlačítka.
+IT HAS A TOUCHSCREEN
+= MÁ DOTYKOVÝ DISPLEJ
+NONE OF THESE
+= ŽÁDNÝ Z NICH
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
+= Rockbox je v tomto přehrávači nastaven na {0}, ale vybral sis {1}. Který to je?
+WHAT DOES ITS SCREEN SHOW?
+= CO UKAZUJE JEHO DISPLEJ?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+= Odpoj přehrávač a podívej se na hlavní menu. Je tma? Stiskni tlačítko. Pokud se teď nemůžeš podívat, vypni ho, dokud nebudeš moct.
+WHITE TEXT
+= BÍLÝ TEXT
+on black, one line golden
+= na černé, jeden řádek zlatý
+BLACK TEXT
+= ČERNÝ TEXT
+on white, one line dark
+= na bílé, jeden řádek tmavý
+GARBLED
+= NEČITELNÉ
+noise, or slanted lines
+= šum nebo šikmé čáry
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+= Rockbox má nastaven špatný model. Vyber model svého přehrávače: nejpravděpodobnější je první. Mění se jen model a rockslop k tomu potřebuje režim stahování.
+THIS VERSION IS NEW TO US
+= TUTO VERZI JEŠTĚ NEZNÁME
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Dáš nám vědět, že funguje? Odesílá se jen toto, na GitHub, kde si to může přečíst každý. Potřebuješ tam účet a text můžeš před odesláním upravit.
+OPEN THE FORM
+= OTEVŘÍT FORMULÁŘ
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
+= Dělají šipky něco jiného, než mají? Pak je to {0}: vyber ten.
+HOLD ITS KEY
+= DRŽ JEHO TLAČÍTKO
+NO MODEL FITS
+= ŽÁDNÝ MODEL NESEDÍ
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
+= Žádný model, který rockslop zná, nedává správný obraz: je to jiný přehrávač. Spusť diagnostiku, ať může dostat vlastní Rockbox, a vrať ho na originál.

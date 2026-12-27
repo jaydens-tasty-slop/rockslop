@@ -1385,7 +1385,7 @@ impl Real {
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
         // (only over blank flash or another flag: nothing else there is ours)
-        if kind == Kind::Yp4 && flag::read(kind, flag::sector_of(kind, &want)) != flag::Reading::Other {
+        if kind == Kind::Yp4 && flag::writes(kind) && flag::read(kind, flag::sector_of(kind, &want)) != flag::Reading::Other {
             let f = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose_yp4(&id.boards, &named.boards, had, picked, &pkg.boards(), firm));
             self.put_flag(&mut d, kind, &want, f, ev)?;
         }
