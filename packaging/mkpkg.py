@@ -183,6 +183,8 @@ def yp3_codecs(elf):
     names = ("__xip_codec_area", "__xip_codec_area_end")
     got = elf_symbols(elf, names)
     if names[1] not in got:
+        if got.get(names[0], YP3_XIP + YP3_CODECS[0]) != YP3_XIP + YP3_CODECS[0]:
+            die(f"{elf}: its codec area is at {got[names[0]] - YP3_XIP:#x}, and it doesn't say where that ends ({names[1]})")
         return YP3_CODECS
     if names[0] not in got:
         die(f"{elf} has {names[1]} but no {names[0]}")

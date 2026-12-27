@@ -1776,6 +1776,60 @@ mod tests {
         }
     }
 
+    /// A real package of the YP3 family on the made-up player of each model
+    /// it is for (no stock image needed): every byte of its images lands,
+    /// what is past them and below stays, and the way back is exact; any
+    /// other model of the family refuses it. `ROCKSLOP_PACKAGE=FILE cargo
+    /// test --release --lib a_real_package_on_made_up -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn a_real_package_on_made_up_players() {
+        let file = PathBuf::from(std::env::var("ROCKSLOP_PACKAGE").expect("ROCKSLOP_PACKAGE=FILE"));
+        let pkg = crate::pkg::Package::open(&file).unwrap();
+        let (images, boards) = (pkg.read_flash().unwrap(), pkg.boards());
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("made-up"));
+        let mut on = 0;
+        for s in all.iter().filter(|s| s.kind == Kind::Yp3 && s.name.contains("(table row") && !s.name.contains("Rockbox on it")) {
+            let data = dir.join(format!("{}", s.name.replace(['(', ')', ' '], "")));
+            // (the same images, for the made-up boot loader)
+            std::fs::create_dir_all(&data).unwrap();
+            let mut m = format!("expect=0x0 0xd000 {}\n", hex(&sha256(&s.flash[..0xd000])));
+            for k in ["format", "target", "boards", "version", "lang_ids", "lang_slot"] {
+                m += &pkg.get(k).map(|v| format!("{k}={v}\n")).unwrap_or_default();
+            }
+            let members: Vec<_> = images.iter().map(|(seg, d)| (format!("flash/0x{:08x}.bin", seg.offset), d)).collect();
+            let file = data.join("package.tar.xz");
+            std::fs::write(&file, package_of(&m, &members.iter().map(|(n, d)| (n.as_str(), &d[..])).collect::<Vec<_>>())).unwrap();
+            let (r, p) = job(s, flash(Kind::Yp3, file, false), false, &data, &stands);
+            let its = boards.iter().any(|b| s.name.starts_with(&format!("{} (", Board::from_id(b).unwrap().name())));
+            if !its {
+                assert!(p.writes.is_empty() && r.as_ref().is_err_and(|e| e.starts_with("E156") || e.starts_with("E159")), "{}: {r:?}", s.name);
+                println!("{}: refused, {}", s.name, &r.unwrap_err()[..4]);
+                continue;
+            }
+            on += 1;
+            assert!(r.is_ok() || r == Err("no card on the bench".into()), "{}: {r:?}", s.name);
+            let mut end = 0;
+            for (seg, d) in &images {
+                let at = seg.offset as usize;
+                assert!(p.flash[at..at + d.len()] == d[..], "{}: the image at {at:#x}", s.name);
+                end = end.max(at + d.len());
+                println!("{}: image {at:#x}..{:#x} is in", s.name, at + d.len());
+            }
+            assert!(p.flash[..0xe000] == s.flash[..0xe000] && p.flash[0x1fc000..] == s.flash[0x1fc000..], "{}", s.name);
+            let other: Vec<_> = p.writes.iter().filter(|w| w.0 as usize >= end).map(|w| format!("{:#x}", w.0)).collect();
+            println!("{}: sectors written past it: {}", s.name, other.join(" "));
+            let own = named_stock(&data).remove(0);
+            let on = Shape { flash: p.flash, ..s.clone() };
+            let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp3, image: own, force: false, unsummed: false }, false, &data, &stands);
+            assert_eq!(r, Ok(()), "{}", s.name);
+            assert!(p.flash == s.flash, "{}: every byte is the stock's again", s.name);
+            println!("{}: back to stock, every byte", s.name);
+        }
+        assert!(on > 0, "a model of {boards:?} is on the bench");
+    }
+
     /// The YP4 family: a Rockbox from its FIRM up to 0x240000, codecs and
     /// the sector it saves to itself with it, goes in whole; the way back
     /// writes everything the backup had there.
