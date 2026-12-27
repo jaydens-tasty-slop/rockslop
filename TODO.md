@@ -263,3 +263,14 @@ its `OPEN` list is what can still lose a boot region, with
   lines: hooks in the vendored miniquad (Windows and macOS attach before the
   window shows), keyboard focus for every button, a description of each
   screen, and spoken progress. Not started.
+
+## From players (2026-12-27)
+- A backup read that fails once with E224 (Windows error 31) ends the job.
+  Nothing is written yet at that point: read the same sectors once more
+  before giving up.
+- The card copy can take 12 minutes for 113 MB on a slow card: say so, with
+  what is left, so nobody unplugs it.
+- The YP3-T24M is shown with the YP3-T28M's picture: it needs its own.
+- The key test and the screen question have only run in simulation, or with
+  key readings fed in: a real press of a right and a wrong pick is due.
+- `port_issue` of the YP3-C goes once a normal release lists it.
