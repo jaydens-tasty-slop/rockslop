@@ -439,7 +439,8 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             // the error's number leads, as in the GUI
-            let said = in_commands(&e, args.get(1).filter(|a| kind_arg(Some(a)).is_some()).map_or("PLAYER", |a| a));
+            let named = args.get(1).filter(|a| kind_arg(Some(a)).is_some()).map_or("PLAYER", |a| a);
+            let said = in_commands(&e, MODEL_SAID.lock().ok().and_then(|m| *m).map_or(named, |b| b.id()));
             if std::io::stderr().is_terminal() {
                 said.lines().flat_map(|l| wrap(l, 78)).for_each(|l| eprintln!("{l}"));
             } else {
@@ -460,6 +461,10 @@ fn main() -> ExitCode {
         }
     }
 }
+
+/// The model the user settled on when asked, which may not be the one named
+/// on the command line: what an error tells them to run next is for it.
+static MODEL_SAID: std::sync::Mutex<Option<Board>> = std::sync::Mutex::new(None);
 
 /// An error that names the GUI's buttons, in this program's commands for
 /// `player`.
@@ -1954,6 +1959,14 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     (_, "l") => Some(ModelInput::Leave),
                     _ => named.map(ModelInput::Pick),
                 };
+                let said = match (&input, &model) {
+                    (Some(ModelInput::Pick(b)), _) => Some(*b),
+                    (Some(ModelInput::Yes), Some(ModelStep::Looks { like, .. })) => Some(*like),
+                    _ => None,
+                };
+                if let (Some(b), Ok(mut m)) = (said, MODEL_SAID.lock()) {
+                    *m = Some(b);
+                }
                 match input {
                     Some(i) => h.model_input(i),
                     None => println!("Not one of the choices. Type one of those above, then press Enter."),
