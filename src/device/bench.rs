@@ -33,6 +33,12 @@ pub struct Player {
     pub deaf_after: usize,
     /// USB resets it got
     pub revived: usize,
+    /// the chip id an Actions ROM answers
+    pub chip: u16,
+    /// writes to an Actions player's RAM and jumps into it, and restarts of
+    /// its stock firmware into download mode
+    pub loaded: usize,
+    pub kicks: usize,
     silent: bool,
     /// INIT since the last reset
     init: bool,
@@ -49,7 +55,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, silent: false, init: false, ram: vec![0; 0x40000], regs }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -91,6 +97,20 @@ impl Player {
 
     fn exec(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
         self.heard += 1;
+        // an Actions player's own firmware: a disk that says who it is
+        if (self.kind, self.mode) == (Kind::Ts17, Mode::Stock) {
+            return match c[0] {
+                0xcc => Ok(b"ACTIONSUSBD".to_vec()),
+                0xcb => {
+                    self.kicks += 1;
+                    self.mode = Mode::Rom;
+                    Ok(vec![0; 2])
+                }
+                0x12 => Ok(b"\0\x80\x02\x02\x1f\0\0\0ACTIONS MADE-UP PLAYER  1.00".to_vec()),
+                0x25 => Ok(vec![0, 0, 0x0f, 0xff, 0, 0, 2, 0]),
+                _ => Err("a command its firmware doesn't know".into()),
+            };
+        }
         if self.mode != Mode::Rom || self.cut == Some(self.writes.len()) {
             return Err("the device went away".into());
         }
@@ -195,19 +215,20 @@ impl Player {
         if c[0] == 0xcc {
             let mut d = vec![0u8; 0x12];
             d[..7].copy_from_slice(b"\0CADFUD");
-            d[7..9].copy_from_slice(&ts17::CHIP.to_be_bytes());
+            d[7..9].copy_from_slice(&self.chip.to_be_bytes());
             return Ok(d);
         }
         let addr = le(c, 9);
         match (le(c, 1), data) {
             (ts17::CMD_READRAM, Data::In(n)) => return Ok(self.ram(addr, n).to_vec()),
             (ts17::CMD_WRITERAM, Data::Out(d)) => {
+                self.loaded += 1;
                 self.ram(addr, d.len()).copy_from_slice(d);
                 if addr == ts17::HOOK_CTL && d == ts17::HOOK_ARM.to_le_bytes() {
                     self.gadget();
                 }
             }
-            _ => {}
+            _ => self.loaded += 1,
         }
         Ok(Vec::new())
     }
@@ -312,6 +333,18 @@ pub fn list() -> Option<Vec<Attached>> {
                 Attached { vid, pid, ok: true, serial: serial.map(str::to_string) }
             })
             .collect()
+    })
+}
+
+/// The bus as triage sees it.
+pub fn all() -> Option<Vec<usb::Plugged>> {
+    there().map(|v| {
+        let each = v.iter().enumerate();
+        each.map(|(i, p)| {
+            let (vid, pid, serial) = p.borrow().ids();
+            usb::Plugged { at: (1, i as u8 + 1), vid, pid, serial: serial.map(str::to_string), ..Default::default() }
+        })
+        .collect()
     })
 }
 
@@ -480,6 +513,7 @@ mod tests {
         }
         let ts17 = lark("TS17", "xlx_58209_TS17_01", Some((0x14000, 0x1a7000)), 0x14000);
         stands.insert(window_hash(&ts17), backup::KNOWN.iter().find(|k| k.0 == Board::Ts17).unwrap().2.to_string());
+        stands.insert(hex(&sha256(&ts17.flash[..0x1000])), ts17::LOADER_FOR_TESTS.to_string());
         out.push(ts17);
         out.push(lark("TS28", "xlx_TS28", Some((0x14000, 0x1a7000)), 0x14000));
         // each of those with Rockbox on it
@@ -1667,6 +1701,127 @@ mod tests {
         assert!(r.is_ok(), "{r:?}");
         assert!(p.flash == std::fs::read(&stock).unwrap(), "every byte is the stock's again");
         println!("back to stock: every byte as it was");
+    }
+
+    /// Another maker's Actions player (their stock firmwares share one USB
+    /// id) under a TS17 install: what stops it, and that nothing is written
+    /// before. (The released TS17 packages pin no boot loader: rockslop
+    /// looks at it itself.) `ROCKSLOP_PACKAGE=FILE`: with a real package.
+    #[test]
+    fn a_foreign_actions_player_is_refused() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("foreign-lark"));
+        let ours = all.iter().find(|s| s.name == "TS17").unwrap();
+        let made = |pins: &str| {
+            let mut data = noise(500, 0x5000);
+            words(&mut data, 0, &[0x0100_1000, 0x1000_1001]);
+            let p = dir.join(format!("ts17-{}.tar.xz", pins.len()));
+            std::fs::write(&p, package_of(&format!("format=2\ntarget=ts17\nversion=bench\n{pins}"), &[("flash/0x00015000.bin", &data)])).unwrap();
+            p
+        };
+        let released = std::env::var_os("ROCKSLOP_PACKAGE").map_or_else(|| made(""), PathBuf::from);
+        let pinned = made(&format!("expect=0x0 0x1000 {}\n", hex(&sha256(&ours.flash[..0x1000]))));
+        // its boot loader another one, below the version block and the table
+        let foreign = |s: Shape| {
+            let mut s = s;
+            let other = noise(4242, 0x1000);
+            lay(&mut s.flash, 0, &other);
+            s
+        };
+        let sys = Some((0x14000, 0x1a7000));
+        let try_on = |s: &Shape, chip: u16, package: &Path, any: bool| {
+            let p = Player { chip, ..Player::new(Kind::Ts17, "5-1", s.flash.clone()) };
+            let (r, p) = run(p, flash(Kind::Ts17, package.to_path_buf(), any), false, &dir.join("data"), &stands);
+            let code = r.as_ref().err().map(|e| e.chars().take(4).collect::<String>());
+            println!("{:<32} chip {chip:#06x} {:<8} {:<13} -> {}, {} writes", s.name, if package == released { "released" } else { "pinned" }, if any { "FLASH ANYWAY" } else { "" }, code.as_deref().unwrap_or("written"), p.writes.len());
+            (code, p.writes.len())
+        };
+        let refused = |code: &str| (Some(code.to_string()), 0);
+        let other = foreign(lark("another model", "xlx_TS99", sys, 0x14000));
+        for any in [false, true] {
+            assert_eq!(try_on(&other, 0x3051, &released, any), refused("E261"), "another chip");
+            assert_eq!(try_on(&foreign(lark("another table", "xlx_TS99", Some((0x18000, 0x1a3000)), 0x18000)), ts17::CHIP, &released, any), refused("E265"));
+            assert_eq!(try_on(&foreign(lark("no table", "xlx_TS99", None, 0x18000)), ts17::CHIP, &released, any), refused("E264"));
+            // the TS17's chip and table: its own flash doesn't name a TS17
+            for s in [&other, &lark("another model, the TS17's loader", "xlx_TS99", sys, 0x14000), &foreign(lark("no name", "", sys, 0x14000))] {
+                for p in [&released, &pinned] {
+                    assert_eq!(try_on(s, ts17::CHIP, p, any), refused("E163"));
+                }
+            }
+        }
+        // nor with no brakes
+        let p = run(Player::new(Kind::Ts17, "5-1", other.flash.clone()), flash(Kind::Ts17, released.clone(), true), true, &dir.join("data"), &stands);
+        assert!(p.0.unwrap_err().starts_with("E163") && p.1.writes.is_empty());
+        // named a TS17, with a boot loader no TS17 seen has: asked first
+        let named = foreign(lark("another loader, the TS17's name", "xlx_58209_TS17_01", sys, 0x14000));
+        assert_eq!(try_on(&named, ts17::CHIP, &released, false), refused("E158"));
+        assert_eq!(try_on(&named, ts17::CHIP, &pinned, true), refused("E301"));
+        // the real ones go in as ever
+        for name in ["TS17", "TS28"] {
+            let s = all.iter().find(|s| s.name == name).unwrap();
+            let (_, writes) = try_on(s, ts17::CHIP, &released, false);
+            assert_eq!(writes > 0, name == "TS17", "a TS17 package");
+        }
+    }
+
+    /// Triage of an Actions player rockslop doesn't know: with another chip
+    /// nothing is loaded into it or run, whatever goes on around it; with
+    /// the TS17's its flash is read and never written; in its own firmware
+    /// it is asked what it is, and not restarted.
+    #[test]
+    fn triage_of_an_unknown_actions_player() {
+        let (_, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("triage-lark"));
+        let s = lark("another model", "xlx_TS99", Some((0x14000, 0x1a7000)), 0x14000);
+        let kit = |p: Player, chip: Option<u16>| {
+            let (vid, pid, _) = p.ids();
+            let usb = usb::Plugged { at: (1, 1), vid, pid, chip, ..Default::default() };
+            let (r, p, ev) = run_by(Real::new(), p, Cmd::Triage { usb, answers: Vec::new() }, false, &dir, &stands);
+            assert_eq!(r, Ok(()));
+            let report = ev.into_iter().find_map(|e| if let Event::Triaged(r) = e { Some(r) } else { None }).expect("a report");
+            (p, report)
+        };
+        let new = |chip, mode| Player { chip, mode, ..Player::new(Kind::Ts17, "5-1", s.flash.clone()) };
+
+        let (p, r) = kit(new(0x3051, Mode::Rom), Some(0x3051));
+        assert_eq!((p.loaded, p.kicks, p.writes.len()), (0, 0, 0), "another chip: nothing loaded, nothing run");
+        assert!(r.body.contains("CHIP: 0x3051") && !r.firmware && r.body.contains("usb.txt"), "{}", r.body);
+
+        let (p, r) = kit(new(ts17::CHIP, Mode::Rom), Some(ts17::CHIP));
+        assert!(p.writes.is_empty() && p.flash == s.flash, "the flash is only read");
+        assert!(r.firmware && r.known.is_none() && r.body.contains("flash.bin"), "{}", r.body);
+
+        let (p, r) = kit(new(0x3051, Mode::Stock), None);
+        assert_eq!((p.mode, p.loaded, p.kicks), (Mode::Stock, 0, 0), "left in its own firmware");
+        for has in ["STOCK: ACTIONSUSBD", "DISK: ACTIONS / MADE-UP PLAYER / 1.00", "DISK SIZE: 4096 blocks of 512 bytes", "Actions, in its own firmware"] {
+            assert!(r.body.contains(has), "{has}: {}", r.body);
+        }
+        assert!(!r.firmware && !r.body.contains("TS17"), "{}", r.body);
+    }
+
+    /// The charger guard, which looks at every player left in download
+    /// mode, and the other jobs: nothing is loaded into another chip.
+    #[test]
+    fn nothing_runs_on_another_actions_chip() {
+        let (_, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("other-chip"));
+        let s = lark("another model", "xlx_TS99", Some((0x14000, 0x1a7000)), 0x14000);
+        for cmd in [Cmd::Probe(Kind::Ts17), Cmd::Boot(Kind::Ts17), Cmd::FindStock(Kind::Ts17)] {
+            let what = format!("{cmd:?}");
+            let p = Player { chip: 0x3051, ..Player::new(Kind::Ts17, "5-1", s.flash.clone()) };
+            let (r, p) = run(p, cmd, false, &dir, &stands);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E261")), "{what}: {r:?}");
+            assert_eq!((p.loaded, p.writes.len()), (0, 0), "{what}");
+        }
+        for (chip, loads) in [(0x3051, false), (ts17::CHIP, true)] {
+            let p = Rc::new(RefCell::new(Player { chip, ..Player::new(Kind::Ts17, "5-1", s.flash.clone()) }));
+            BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off: false, port: None, data: dir.to_path_buf(), stands: stands.clone() }));
+            let (tx, _rx) = std::sync::mpsc::channel();
+            Real::new().scan(&Sink(tx));
+            BENCH.with(|b| *b.borrow_mut() = None);
+            assert_eq!(p.borrow().loaded > 0, loads, "chip {chip:#x}");
+            assert!(p.borrow().writes.is_empty());
+        }
     }
 
     /// A YP4 whose download mode keeps going silent (every few commands, in

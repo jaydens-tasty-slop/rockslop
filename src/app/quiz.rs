@@ -122,6 +122,7 @@ fn screen_glow(p: &Player, b: &mut LineBatch, t: f32) {
 /// colour.
 fn class_title(c: Class) -> (&'static str, Color) {
     match c {
+        Class::Known { family: Family::Lark, rom: false } => (tr("ACTIONS CHIP"), pal::AMBER),
         Class::Known { .. } => (tr("KNOWN CHIP"), pal::ACID),
         Class::Actions => (tr("ACTIONS CHIP"), pal::AMBER),
         Class::Rockbox(_) => ("ROCKBOX", pal::CYAN),
@@ -647,7 +648,9 @@ impl App {
     /// The family whose chip turned up on the unknown path.
     pub(super) fn hunt_family(&self) -> Option<Kind> {
         let h = self.hunt.as_ref().filter(|_| self.screen == Screen::Unknown)?;
-        h.found.as_ref().and_then(|(p, _)| Class::of(p).family()).map(|f| f.kind())
+        // (an Actions player in its own firmware may have any of their chips)
+        let class = Class::of(&h.found.as_ref()?.0);
+        class.family().filter(|f| class.chip() == Some(f.chip())).map(|f| f.kind())
     }
 
     /// The bus, while the unknown path watches it: a device that turned up
@@ -824,7 +827,7 @@ impl App {
             .to_string(),
             (Some((p, _)), Some(c)) => {
                 let what = match c {
-                    Class::Known { family, rom } => format!("{}  \u{b7}  {}", family.chip(), if rom { tr("DOWNLOAD MODE") } else { tr("STOCK FIRMWARE") }),
+                    Class::Known { rom, .. } => format!("{}  \u{b7}  {}", c.chip().unwrap_or(""), if rom { tr("DOWNLOAD MODE") } else { tr("STOCK FIRMWARE") }),
                     _ => p.names(" \u{b7} "),
                 };
                 format!("{}  {}", p.id(), what)
@@ -845,7 +848,10 @@ impl App {
             (Triage::Idle, _) if coach.is_some() => {
                 if !there {
                     let f = coach.unwrap();
+                    // (how it gets out again, before it goes there)
+                    let way_out = if f == Family::Lark { format!("{} {}", tr(triage::ACTIONS_FIRST), tr(triage::WAY_OUT[3])) } else { String::new() };
                     let steps = [
+                        way_out.as_str(),
                         tr("Triage reads the most in download mode. To get there:"),
                         tr("1. Unplug the player and switch it off."),
                         tr("2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go."),
@@ -853,7 +859,10 @@ impl App {
                         download_keys(f),
                     ];
                     for (k, s) in steps.iter().enumerate() {
-                        let c = if k == steps.len() - 1 { pal::ACID } else { pal::ICE };
+                        if s.is_empty() {
+                            continue;
+                        }
+                        let c = if k == steps.len() - 1 { pal::ACID } else if k == 0 { pal::AMBER } else { pal::ICE };
                         for l in ui::wrap(&self.g, Face::Mono, s, 13.0, tw) {
                             if y > fb.y - 12.0 {
                                 break;

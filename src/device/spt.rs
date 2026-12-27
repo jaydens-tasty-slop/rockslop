@@ -128,6 +128,19 @@ fn disk_of(vid: u16, pid: u16) -> Option<((u32, u32), Option<String>)> {
     Some((n, serial))
 }
 
+/// What Windows calls the disks on the USB device (vid, pid), for triage:
+/// their ids without the last part, which has the serial number.
+pub fn disk_names(vid: u16, pid: u16) -> Vec<String> {
+    let mut dev = 0u32;
+    let Some(id) = super::usb::windows_ids().into_iter().find(|id| super::usb::device_ids(id) == Some((vid, pid))) else { return Vec::new() };
+    if unsafe { CM_Locate_DevNodeW(&mut dev, wide(&id).as_ptr(), CM_LOCATE_DEVNODE_NORMAL) } != CR_SUCCESS {
+        return Vec::new();
+    }
+    let near = children(dev);
+    let all = near.iter().copied().chain(near.iter().flat_map(|&c| children(c)));
+    all.filter_map(device_id).filter_map(|d| d.rsplit_once('\\').map(|x| x.0.to_string())).collect()
+}
+
 /// The volume (`\\?\Volume{...}`) on the disk (type, number).
 fn volume_on(disk: (u32, u32)) -> Option<String> {
     let mut b = [0u16; 64];

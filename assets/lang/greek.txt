@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = η κάρτα χάθηκε πριν μπουν όλα τα αρχεία της (αποσυνδέθηκε;). Σύνδεσέ την ξανά και επανάλαβε την αντιγραφή της κάρτας: αυτό διορθώνει ό,τι διακόπηκε
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Κάτι άλλαξε αφότου είπες ναι, γι' αυτό το rockslop δεν έγραψε τίποτα. Έλεγξε την οθόνη και πάτησε ξανά το κουμπί.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Τρέχει το δικό της firmware. Συσκευές πολλών κατασκευαστών φαίνονται έτσι στο USB: συνέχισε μόνο αν η δική σου είναι {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Πρώτα, πώς βγαίνεις ξανά. Το rockslop δεν γνωρίζει τη συσκευή σου, γι' αυτό δεν μπορεί να υποσχεθεί ότι αυτό θα πετύχει.

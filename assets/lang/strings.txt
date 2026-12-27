@@ -1027,3 +1027,8 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 # a flash, restore or card copy that was held back: the package, the player or
 # the image is not the one the user confirmed
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
+# an Actions player in its own firmware on the link screen ({0}: TS17 or TS28):
+# every maker's look the same on USB.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+# before an unknown player goes to download mode; the way out follows it
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.

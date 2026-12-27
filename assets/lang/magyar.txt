@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = a kártya eltűnt, mielőtt minden fájl rákerült volna (kihúztad?). Csatlakoztasd újra, és futtasd újra a kártya másolását: ez helyrehozza, ami megszakadt
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Valami megváltozott, mióta igent mondtál, ezért a rockslop semmit sem írt. Nézd meg a képernyőt, majd nyomd meg újra a gombot.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= A saját firmware-ével fut. Sok gyártó lejátszója így látszik USB-n: csak akkor folytasd, ha a tiéd {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Először is, hogyan lehet belőle kilépni. A rockslop nem ismeri a lejátszódat, ezért nem ígérheti, hogy ez működik.

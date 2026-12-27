@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = nawala ang card bago nailagay ang lahat ng file (natanggal?). Isaksak ulit ito at ulitin ang pagkopya sa card: aayusin nito ang naputol
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = May nagbago mula nang pumayag ka, kaya walang isinulat ang rockslop. Tingnan ang screen, tapos pindutin ulit ang button.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Tumatakbo sa sarili nitong firmware. Ganito ang itsura sa USB ng mga player ng maraming gumagawa: magpatuloy lang kung {0} ang sa iyo.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Una, kung paano makalabas ulit. Hindi kilala ng rockslop ang player mo, kaya hindi nito maipapangakong gagana ito.

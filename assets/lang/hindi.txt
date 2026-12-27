@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = सभी फ़ाइलें आने से पहले कार्ड गायब हो गया (अनप्लग हुआ?). उसे फिर लगाएँ और कार्ड की कॉपी दोबारा चलाएँ: इससे अधूरा काम ठीक हो जाता है
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = आपके हाँ कहने के बाद कुछ बदल गया, इसलिए rockslop ने कुछ नहीं लिखा। स्क्रीन देखें, फिर बटन दोबारा दबाएँ।
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= यह अपने ही फ़र्मवेयर पर चल रहा है। कई निर्माताओं के प्लेयर USB पर ऐसे ही दिखते हैं: तभी आगे बढ़ें जब आपका प्लेयर {0} हो।
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= पहले, इससे वापस बाहर कैसे निकलें। rockslop आपके प्लेयर को नहीं जानता, इसलिए वादा नहीं कर सकता कि यह काम करेगा।

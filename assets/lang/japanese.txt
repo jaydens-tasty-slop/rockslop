@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = ファイルをすべてコピーする前にカードが消えました（取り外しましたか？）。接続し直して、カードへのコピーをもう一度実行してください：中断した部分が修復されます
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = 確認の後に変更があったため、rockslop は何も書き込みませんでした。画面を確認して、もう一度ボタンを押してください。
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= 元のファームウェアで動作中です。多くのメーカーのプレーヤーが USB では同じように見えます。お使いの機種が {0} の場合だけ進めてください。
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= 先に、元に戻る方法です。rockslop はこのプレーヤーを知らないため、この方法でうまくいくとは約束できません。

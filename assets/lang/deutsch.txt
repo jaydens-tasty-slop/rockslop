@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = die Karte verschwand, bevor alle Dateien darauf waren (abgesteckt?). Wieder einstecken und die Karte noch einmal kopieren: das bringt das Unterbrochene in Ordnung
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Seit deiner Zustimmung hat sich etwas geändert, deshalb hat rockslop nichts geschrieben. Sieh auf den Bildschirm und drück den Knopf noch einmal.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Läuft mit eigener Firmware. Player vieler Hersteller sehen über USB so aus: Mach nur weiter, wenn deiner ein {0} ist.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Zuerst, wie du wieder herauskommst. rockslop kennt deinen Player nicht und kann deshalb nicht versprechen, dass es klappt.

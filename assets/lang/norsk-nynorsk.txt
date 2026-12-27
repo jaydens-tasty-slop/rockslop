@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kortet forsvann før alle filene var på det (kopla frå?). Kople det til att og køyr kortkopieringa på nytt: det rettar opp det som vart avbrote
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Noko har endra seg sidan du sa ja, så rockslop skreiv ingenting. Sjå på skjermen og trykk på knappen igjen.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Køyrer si eiga fastvare. Spelarar frå mange produsentar ser slik ut på USB: hald berre fram om din er ein {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Først, korleis du kjem ut att. rockslop kjenner ikkje spelaren din og kan difor ikkje love at dette verkar.

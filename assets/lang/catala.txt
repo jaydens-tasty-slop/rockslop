@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = la targeta ha desaparegut abans de tenir-hi tots els fitxers (desconnectada?). Torna-la a connectar i repeteix la còpia de la targeta: això arregla el que va quedar a mitges
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Alguna cosa ha canviat des que heu dit que sí, i rockslop no ha escrit res. Comproveu la pantalla i torneu a prémer el botó.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Funciona amb el seu propi firmware. Reproductors de molts fabricants es veuen així per USB: continueu només si el vostre és un {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Primer, com tornar-ne a sortir. rockslop no coneix el vostre reproductor i no pot prometre que això funcioni.

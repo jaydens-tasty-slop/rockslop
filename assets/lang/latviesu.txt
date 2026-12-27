@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = karte pazuda, pirms visi faili bija uz tās (atvienota?). Pievieno to atkal un palaid kartes kopēšanu vēlreiz: tas salabo pārtraukto
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Kopš jūsu piekrišanas kaut kas mainījās, tāpēc rockslop neko nerakstīja. Pārbaudiet ekrānu un nospiediet pogu vēlreiz.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Darbojas ar savu programmaparatūru. Daudzu ražotāju atskaņotāji USB izskatās šādi: turpiniet tikai tad, ja jūsējais ir {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Vispirms, kā no tā atkal iziet. rockslop nepazīst jūsu atskaņotāju, tāpēc nevar apsolīt, ka tas izdosies.

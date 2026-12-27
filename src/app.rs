@@ -297,6 +297,9 @@ struct LinkState {
     probing: bool,
     probed_at: Option<f32>,
     kicked: bool,
+    /// the user said it's a TS17 (every maker's Actions player looks like
+    /// its stock firmware on USB): rockslop may restart it
+    is_ts17: bool,
     lines: Vec<ProbeLine>,
     error: Option<String>,
     seen_at: Option<f32>,
@@ -1701,6 +1704,8 @@ impl App {
                     self.kick = 0.5;
                 } else if seen.is_none() {
                     self.link.seen_at = None;
+                    // the next one plugged in may be another player
+                    self.link.is_ts17 &= self.link.kicked;
                 }
                 if let Some(s) = seen {
                     let busy = self.hub.busy;
@@ -1725,7 +1730,7 @@ impl App {
                         self.link.lines.clear();
                         self.hub.send(Cmd::Probe(self.kind()));
                     }
-                    if s.mode == Mode::Stock && self.kind() == Kind::Ts17 && !self.link.kicked && !busy {
+                    if s.mode == Mode::Stock && self.kind() == Kind::Ts17 && (self.link.is_ts17 || self.auto()) && !self.link.kicked && !busy {
                         self.link.kicked = true;
                         self.hub.send(Cmd::Kick(Kind::Ts17));
                     }
@@ -3697,12 +3702,13 @@ impl App {
             (tr("BUS IDLE").to_string(), pal::DIM)
         } else {
             let s = self.hub.seen[0];
+            let actions = s.kind == Kind::Ts17 && s.mode == Mode::Stock;
             let m = match s.mode {
                 Mode::Rom => "DFU",
                 Mode::Stock => tr("STOCK"),
                 Mode::Rockbox => "ROCKBOX",
             };
-            (format!("{} {m}", s.board.map_or(s.kind.name(), Board::name)), if s.access { pal::ACID } else { pal::AMBER })
+            (format!("{} {m}", if actions { "ACTIONS" } else { s.board.map_or(s.kind.name(), Board::name) }), if s.access { pal::ACID } else { pal::AMBER })
         };
         let blink = if (t * 2.0) as i32 % 2 == 0 || n == 0 { 1.0 } else { 0.35 };
         let w = text::draw(g, Face::Mono, &bus, vec2(sz.x - 36.0, 66.0), 11.0, pal::alpha(bc, a), Align::Right);
@@ -4285,6 +4291,7 @@ impl App {
     fn link_status(&mut self, r: Rect, a: f32) {
         let t = self.time;
         let seen = self.seen();
+        let ask = seen.is_some_and(|s| s.mode == Mode::Stock && s.access) && self.kind() == Kind::Ts17 && !self.link.is_ts17 && !self.link.kicked && !self.auto();
         let g = &self.g;
         // radar
         let c = vec2(r.x + 46.0, r.y + 52.0);
@@ -4306,6 +4313,7 @@ impl App {
                 Some(s) => match (s.mode, self.kind()) {
                     (Mode::Rom, _) if self.link.probed_at.is_some() => (tr("LINK ESTABLISHED"), tr("identity verified").to_string()),
                     (Mode::Rom, _) => (tr("PROBING"), tr("boot ROM online").to_string()),
+                    (Mode::Stock, Kind::Ts17) if ask => (tr("ACTIONS CHIP"), tf("In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.", &[&self.player_name()])),
                     (Mode::Stock, Kind::Ts17) => (tr("STOCK FIRMWARE"), tr("forcing download mode").to_string()),
                     (Mode::Stock, Kind::Yp3 | Kind::Yp4) => (tr("STOCK FIRMWARE"), tr("follow the steps above").to_string()),
                     // a YP3 is asked to restart in download mode first
@@ -4364,6 +4372,13 @@ impl App {
                 None => {}
             }
             y += 16.0;
+        }
+        if ask && self.link.error.is_none() {
+            let label = tf("IT'S A {0}", &[&self.player_name()]);
+            let bw = ui::button_width(&self.g, &label, 38.0).clamp(150.0, r.w);
+            if ui::button(&mut self.ui, &self.g, Rect::new(r.x + r.w - bw, r.y + r.h - 44.0, bw, 38.0), &label, Tone::Primary, a, true) {
+                self.link.is_ts17 = true;
+            }
         }
         if let Some(e) = self.link.error.clone() {
             let cw = (r.w - 160.0).min(190.0);
@@ -6057,7 +6072,7 @@ impl App {
         // or one with a known boot loader and another table (E303)
         let unknown = !self.job.restoring && self.pkg.is_some() && (e.starts_with("E158") || e.starts_with("E303"));
         // or one Rockbox would overwrite the wrong part of (E304): only triage
-        let triage = unknown || e.starts_with("E304");
+        let triage = unknown || e.starts_with("E304") || e.starts_with("E163");
         let mut by = r.y + r.h + 30.0;
         // BACK's x and y, and the next row's y, when the card buttons place it
         let mut back = None;

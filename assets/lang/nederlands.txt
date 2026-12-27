@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = de kaart verdween voordat alle bestanden erop stonden (losgekoppeld?). Sluit hem weer aan en voer de kaartkopie opnieuw uit: dat herstelt wat werd afgebroken
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Er is iets veranderd sinds je ja zei, dus rockslop heeft niets geschreven. Kijk op het scherm en druk nog eens op de knop.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Draait op zijn eigen firmware. Spelers van veel fabrikanten zien er via USB zo uit: ga alleen verder als die van jou een {0} is.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Eerst, hoe je er weer uit komt. rockslop kent je speler niet en kan dus niet beloven dat dit werkt.

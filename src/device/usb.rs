@@ -303,6 +303,10 @@ fn names_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> (Option
 
 /// Every device on the bus but hubs.
 pub fn all() -> Vec<Plugged> {
+    #[cfg(test)]
+    if let Some(l) = super::bench::all() {
+        return l;
+    }
     let Ok(devs) = devices() else { return Vec::new() };
     let mut all: Vec<Plugged> = devs
         .into_iter()
@@ -325,6 +329,64 @@ pub fn all() -> Vec<Plugged> {
         .collect();
     fill_serials(&mut all, &windows_ids());
     all
+}
+
+/// A device's descriptors, for triage's archive: from the system's copy,
+/// nothing is opened.
+pub fn descriptors(p: &Plugged) -> Option<String> {
+    #[cfg(test)]
+    if super::bench::on() {
+        return Some("simulated\n".into());
+    }
+    let d = devices().ok()?.into_iter().find(|d| (d.bus_number(), d.address()) == p.at)?;
+    let desc = d.device_descriptor().ok()?;
+    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<Vec<_>>().join(" ");
+    let mut s = format!(
+        "device {:04x}:{:04x} release {} usb {} class {:02x}/{:02x}/{:02x} ep0 {} configurations {} speed {:?}\n",
+        desc.vendor_id(), desc.product_id(), desc.device_version(), desc.usb_version(), desc.class_code(), desc.sub_class_code(),
+        desc.protocol_code(), desc.max_packet_size(), desc.num_configurations(), d.speed()
+    );
+    for i in 0..desc.num_configurations() {
+        let Ok(c) = d.config_descriptor(i) else {
+            s += &format!("configuration {i}: not readable\n");
+            continue;
+        };
+        s += &format!("configuration {} power {} mA extra [{}]\n", c.number(), c.max_power(), hex(c.extra()));
+        for a in c.interfaces().flat_map(|i| i.descriptors().collect::<Vec<_>>()) {
+            s += &format!("  interface {}.{} class {:02x}/{:02x}/{:02x} extra [{}]\n", a.interface_number(), a.setting_number(), a.class_code(), a.sub_class_code(), a.protocol_code(), hex(a.extra()));
+            for e in a.endpoint_descriptors() {
+                s += &format!("    endpoint {:02x} {:?} {} bytes interval {}\n", e.address(), e.transfer_type(), e.max_packet_size(), e.interval());
+            }
+        }
+    }
+    Some(s)
+}
+
+/// Linux: the disks on a device, by the kernel's copy: name and size.
+/// (Asking the player itself would take a mounted card from under the
+/// system.)
+#[cfg(target_os = "linux")]
+pub fn disks(p: &Plugged) -> Vec<String> {
+    use std::path::Path;
+    let dirs = |d: &Path| std::fs::read_dir(d).into_iter().flatten().flatten().map(|e| e.path()).collect::<Vec<_>>();
+    let read = |d: &Path, f: &str| std::fs::read_to_string(d.join(f)).unwrap_or_default().trim().to_string();
+    let here = |d: &Path| (read(d, "busnum").parse(), read(d, "devnum").parse()) == (Ok(p.at.0), Ok(p.at.1));
+    let Some(dev) = dirs(Path::new("/sys/bus/usb/devices")).into_iter().find(|d| here(d)) else { return Vec::new() };
+    let mut out = Vec::new();
+    let mut at = vec![(dev, 0)];
+    while let Some((d, deep)) = at.pop() {
+        for e in dirs(&d) {
+            let blocks = dirs(&e.join("block"));
+            for b in &blocks {
+                out.push(format!("{} / {} / {}, {} blocks of 512 bytes", read(&e, "vendor"), read(&e, "model"), read(&e, "rev"), read(b, "size")));
+            }
+            // interface, host, target, disk
+            if blocks.is_empty() && deep < 4 && e.is_dir() && !e.is_symlink() {
+                at.push((e, deep + 1));
+            }
+        }
+    }
+    out
 }
 
 pub fn present(vid: u16, pid: u16) -> bool {

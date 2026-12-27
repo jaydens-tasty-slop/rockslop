@@ -152,8 +152,10 @@ changes nothing on the player; Rockbox guesses at every start.
   charger at 4180 mV (PMU[0x17] bit 2). INIT before anything staged.
   Bench run with yp4 after Tue 12/15 19:01; no OP_BOOT into Rockbox with
   the YP4's panel on until yp4 says the PMU set-up is in.
-- TS17, TS28: boot-region digests (Ts17 after Tue 12/15; ask ts28), so
-  they too are known only by an exact match (`backup::BOOTS`).
+- TS17, TS28 running Rockbox: ask it over USB to restart in download mode, as the
+  YP3's (the same request to 1209:0002 and 1209:0003; comes back as 10d6:10d6).
+  Only builds since 12/22 (TS17) and 12/24 (TS28) answer: keep the key steps as the
+  fallback. Unmount its card first. ts28 will try it before the TS28's 1.0.
 
 ## New stock builds from users (2026-12-22)
 - MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another

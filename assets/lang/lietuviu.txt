@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kortelė dingo anksčiau, nei joje atsirado visi failai (atjungta?). Prijunk ją vėl ir paleisk kortelės kopijavimą dar kartą: tai sutaiso, kas nutrūko
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Po jūsų patvirtinimo kažkas pasikeitė, todėl rockslop nieko neįrašė. Pažiūrėkite į ekraną ir paspauskite mygtuką dar kartą.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Veikia su savo programine įranga. Daugelio gamintojų grotuvai per USB atrodo taip: tęskite tik jei jūsų yra {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Pirmiausia, kaip vėl iš jo išeiti. rockslop nepažįsta jūsų grotuvo, todėl negali pažadėti, kad tai pavyks.

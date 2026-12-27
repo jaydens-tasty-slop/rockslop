@@ -90,7 +90,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, Seen, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -592,60 +592,16 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     say("Plug the player in, switched on, as you normally would. If it asks how to connect, choose Charge & Transfer (not charge only): rockslop can't see it otherwise. rockslop watches USB for a device that wasn't there before, and writes nothing to it.");
     say("Know how to put it in download mode? Plug it in that way instead: triage reads the most there, and skips the steps to get there.");
     let t0 = Instant::now();
-    let (mut base, mut found, mut hinted) = (None, None, false);
-    // a player plugged in already is taken only after a while with nothing
-    // new (it may be another one, or another session's)
-    let mut waited = false;
-    while found.is_none() {
-        for e in h.poll() {
-            if let Event::Bus(all) = e {
-                let b = base.get_or_insert_with(|| all.clone());
-                // one that left is forgotten: back on the same port (another
-                // player there, or this one in download mode), it's new
-                b.retain(|x| all.iter().any(|p| triage::same(x, p)));
-                found = if o.new { triage::pick_new(b, &all) } else { triage::pick(b, &all) }.cloned();
-                if let Some(p) = found.as_ref().filter(|p| triage::was_there(b, p) && t0.elapsed() < Duration::from_secs(10)) {
-                    if !waited {
-                        println!("plugged in already: {} (taken in 10 s unless a player turns up; --new waits for one)", p.describe());
-                        waited = true;
-                    }
-                    found = None;
-                }
-                // a player running our Rockbox: nothing to triage in it.
-                // Say so, and go on watching (it may be another one, or the
-                // one to triage on its way to download mode)
-                if let Some(p) = found.as_ref().filter(|p| matches!(Class::of(p), Class::Rockbox(_))) {
-                    if let Class::Rockbox(b) = Class::of(p) {
-                        println!("runs Rockbox already: {} ({}; rockslop-cli flash {} updates it). Still watching.", p.describe(), b.name(), b.id());
-                    }
-                    b.retain(|x| !triage::same(x, p));
-                    b.push(p.clone());
-                    found = None;
-                }
-            }
-        }
-        // the bus doesn't change while nothing does: ask again
-        if waited && found.is_none() && t0.elapsed() >= Duration::from_secs(10) {
-            h.send(Cmd::Survey(true));
-        }
-        if !hinted && t0.elapsed() > Duration::from_secs(20) {
-            say("Nothing new yet. Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
-            hinted = true;
-        }
-        if t0.elapsed() > o.wait {
-            return Err(err!(E809, "nothing new turned up on USB in {} s", o.wait.as_secs()));
-        }
-        std::thread::sleep(Duration::from_millis(100));
-    }
-    let mut p = found.unwrap();
+    let (base, mut p) = turned_up(&mut h, o.new, o.wait, Duration::from_secs(10))?;
     if let (Class::Known { family, rom: false }, false) = (Class::of(&p), o.as_is) {
-        println!("found    {} ({}, in its own firmware)", p.describe(), family.chip());
-        p = download_mode(&mut h, o, base.unwrap_or_default(), p, family, t0)?;
+        println!("found    {} ({}, in its own firmware)", p.describe(), Class::of(&p).chip().unwrap_or("?"));
+        p = download_mode(&mut h, o, base, p, family, t0)?;
     }
     let class = Class::of(&p);
     println!("found    {}", p.describe());
     println!("what     {}", class.label(&p));
     match class {
+        Class::Known { family: Family::Lark, rom: false } => println!("This player has an Actions chip; which one, only its download mode tells. We may not support it yet, but we can learn it."),
         Class::Known { family, rom } => {
             println!("This player uses the same chip as the {}. We don't support it yet, but we can learn it.", family.kind().name());
             if !rom {
@@ -671,6 +627,64 @@ fn triage(o: &Opts, answers: Vec<(String, String)>) -> Result<(), String> {
     r
 }
 
+/// The bus at the start and the player to triage: one that turns up within
+/// `wait`, or (unless `new`) one of ours plugged in already, taken once
+/// nothing has turned up for `settle` (it may be another one, or another
+/// session's).
+fn turned_up(h: &mut Hub, new: bool, wait: Duration, settle: Duration) -> Result<(Vec<Plugged>, Plugged), String> {
+    let t0 = Instant::now();
+    let mut base: Option<Vec<Plugged>> = None;
+    let mut now = Vec::new();
+    let (mut waited, mut hinted) = (false, false);
+    loop {
+        let mut look = false;
+        for e in h.poll() {
+            if let Event::Bus(all) = e {
+                let b = base.get_or_insert_with(|| all.clone());
+                // one that left is forgotten: back on the same port (another
+                // player there, or this one in download mode), it's new
+                b.retain(|x| all.iter().any(|p| triage::same(x, p)));
+                (now, look) = (all, true);
+            }
+        }
+        // the bus is reported only when it changes: one plugged in already
+        // is taken from the last report. (Never ask for another here: the
+        // hub looks at the bus only while no command comes in.)
+        let settled = t0.elapsed() >= settle;
+        if let (Some(b), true) = (&mut base, look || (waited && settled)) {
+            let found = if new { triage::pick_new(b, &now) } else { triage::pick(b, &now) }.cloned();
+            match found {
+                Some(p) if triage::was_there(b, &p) && !settled => {
+                    if !waited {
+                        println!("plugged in already: {} (taken in {} s unless a player turns up; --new waits for one)", p.describe(), settle.as_secs());
+                        waited = true;
+                    }
+                }
+                // a player running our Rockbox: nothing to triage in it.
+                // Say so, and go on watching (it may be another one, or the
+                // one to triage on its way to download mode)
+                Some(p) if matches!(Class::of(&p), Class::Rockbox(_)) => {
+                    if let Class::Rockbox(m) = Class::of(&p) {
+                        println!("runs Rockbox already: {} ({}; rockslop-cli flash {} updates it). Still watching.", p.describe(), m.name(), m.id());
+                    }
+                    b.retain(|x| !triage::same(x, &p));
+                    b.push(p);
+                }
+                Some(p) => return Ok((base.unwrap_or_default(), p)),
+                None => {}
+            }
+        }
+        if !hinted && t0.elapsed() > Duration::from_secs(20) {
+            say("Nothing new yet. Is it switched on, and set to Charge & Transfer if it asked? Some players only show up while a key is held as the cable goes in: try again holding M, or the centre key.");
+            hinted = true;
+        }
+        if t0.elapsed() > wait {
+            return Err(err!(E809, "nothing new turned up on USB in {} s", wait.as_secs()));
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+}
+
 /// Walk the user to a `family` player's download mode, watching the bus
 /// from `base` for it to come back there: the player in download mode.
 fn download_mode(h: &mut Hub, o: &Opts, mut base: Vec<Plugged>, mut p: Plugged, family: Family, t0: Instant) -> Result<Plugged, String> {
@@ -679,7 +693,12 @@ fn download_mode(h: &mut Hub, o: &Opts, mut base: Vec<Plugged>, mut p: Plugged, 
         Family::Sl6806 => "M first, then Power + Vol-, then Vol-, then the others",
         Family::Lark => "the on/off key first, then the others",
     };
-    println!("Triage reads the most in download mode. To get there:");
+    println!("Triage reads the most in download mode.");
+    if family == Family::Lark {
+        say(&format!("{} {}", triage::ACTIONS_FIRST, triage::WAY_OUT[3]));
+        println!("Rather not? Press Ctrl+C now; rockslop-cli triage --as-is does without it.");
+    }
+    println!("To get there:");
     println!("  1. Unplug the player and switch it off.");
     println!("  2. Hold one key and plug the cable back in. Keep holding about 3 seconds, then let go.");
     say("  3. rockslop says whether it worked, a few seconds later. (In download mode the screen stays dark.) If it didn't, unplug it and try the next key.");
@@ -735,6 +754,15 @@ fn mode_name(m: Mode) -> &'static str {
     }
 }
 
+/// `status`'s line for a player. Actions' stock firmware shows one USB id
+/// on every maker's player, so it isn't called a TS17.
+fn seen_line(s: &Seen) -> String {
+    match (s.kind, s.mode) {
+        (Kind::Ts17, Mode::Stock) => "Actions, in its own firmware".into(),
+        _ => format!("{:5} {}", s.board.map_or(s.kind.name(), Board::name), mode_name(s.mode)),
+    }
+}
+
 fn status(o: &Opts) -> Result<(), String> {
     let mut h = hub(o);
     let t0 = Instant::now();
@@ -747,7 +775,8 @@ fn status(o: &Opts) -> Result<(), String> {
         println!("no player connected");
     }
     for s in &h.seen {
-        println!("{:5} {}{}", s.board.map_or(s.kind.name(), Board::name), mode_name(s.mode), if s.access { "" } else { " (no permission to open it)" });
+        let access = if s.access { "" } else { " (no permission to open it)" };
+        println!("{}{access}", seen_line(s));
     }
     Ok(())
 }
@@ -946,7 +975,7 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
                 (Kind::Yp3, Some((Mode::Rockbox, _))) if !kicked => println!("the {} is running Rockbox: asking it to restart in download mode", model.map_or("YP3", Board::name)),
                 (Kind::Yp3, Some((m, _))) => say(&format!("The {} is running {}. {}", model.map_or("YP3", Board::name), mode_name(m), yp3_by_hand(model))),
                 (Kind::Ts17, None) => println!("waiting for the TS17: connect it over USB, switched on"),
-                (Kind::Ts17, Some((Mode::Stock, _))) => println!("stock firmware: asking it to reboot into download mode"),
+                (Kind::Ts17, Some((Mode::Stock, _))) => println!("found an Actions player in its own firmware. Many makers' players look like that on USB."),
                 (Kind::Ts17, Some((m, _))) => {
                     say(&format!(
                         "The TS17 is running {}. Unplug it and switch it off. Then hold Down, the bottom of the ring of keys, or the power key, on the bottom edge. Plug in USB, and keep holding until rockslop says it is found. (Or in Rockbox: System > Debug > Reboot to USB download mode.)",
@@ -965,6 +994,10 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
         if asks.is_some() && s.map(|x| x.0) == asks && !kicked && !h.busy {
             kicked = true;
             fresh = false;
+            if kind == Kind::Ts17 {
+                confirm(o, "Is it a TS17 or TS28? rockslop then restarts it in download mode")?;
+                println!("asking it to restart in download mode");
+            }
             h.send(Cmd::Kick(kind));
         }
         if t0.elapsed() > o.wait {
@@ -1928,6 +1961,45 @@ impl Bar {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A bus that never changes, reported when it's asked for, as Real does.
+    struct Still(Vec<Plugged>, bool);
+
+    impl rockslop::device::Backend for Still {
+        fn scan(&mut self, ev: &rockslop::device::Sink) -> Vec<Seen> {
+            if std::mem::take(&mut self.1) {
+                ev.send(Event::Bus(self.0.clone()));
+            }
+            Vec::new()
+        }
+        fn run(&mut self, cmd: Cmd, _: &rockslop::device::Sink) -> Result<(), String> {
+            self.1 = matches!(cmd, Cmd::Survey(true));
+            Ok(())
+        }
+    }
+
+    /// A player plugged in before triage started is taken once nothing else
+    /// has turned up for a while; `--new` goes on waiting.
+    #[test]
+    fn triage_takes_the_player_already_there() {
+        let mouse = Plugged { at: (1, 2), vid: 0x046d, pid: 0xc52b, ..Default::default() };
+        let player = Plugged { at: (1, 3), vid: ts17::VID, pid: ts17::PID_STOCK, ..Default::default() };
+        let go = |new| {
+            let mut h = Hub::start(Box::new(Still(vec![mouse.clone(), player.clone()], false)));
+            h.send(Cmd::Survey(true));
+            turned_up(&mut h, new, Duration::from_secs(4), Duration::from_secs(1))
+        };
+        let (base, p) = go(false).expect("taken");
+        assert!(triage::same(&p, &player) && base.len() == 2);
+        assert!(go(true).unwrap_err().starts_with("E809"));
+    }
+
+    #[test]
+    fn an_actions_player_is_not_called_a_ts17() {
+        let seen = |mode| seen_line(&Seen { kind: Kind::Ts17, mode, access: true, board: None });
+        assert_eq!(seen(Mode::Stock), "Actions, in its own firmware");
+        assert_eq!(seen(Mode::Rom), "TS17  download mode");
+    }
 
     /// Nothing a screen reader reads as noise, or skips.
     fn spoken(s: &str) {

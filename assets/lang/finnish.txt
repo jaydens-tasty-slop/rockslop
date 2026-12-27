@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kortti katosi ennen kuin kaikki tiedostot olivat sillä (irrotettu?). Kytke se takaisin ja aja kortin kopiointi uudelleen: se korjaa keskeytyneen
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Jokin muuttui hyväksyntäsi jälkeen, joten rockslop ei kirjoittanut mitään. Tarkista näyttö ja paina painiketta uudelleen.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Käynnissä omalla laiteohjelmistollaan. Monen valmistajan soittimet näyttävät USB:ssä tältä: jatka vain, jos sinun on {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Ensin se, miten siitä pääsee taas pois. rockslop ei tunne soitintasi, joten se ei voi luvata, että tämä toimii.

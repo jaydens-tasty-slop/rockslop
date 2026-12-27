@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = a tarxeta desapareceu antes de ter todos os ficheiros (desconectada?). Volve conectala e repite a copia da tarxeta: iso arranxa o que quedou a medias
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Algo cambiou desde que dixeches que si, así que rockslop non escribiu nada. Mira a pantalla e preme o botón outra vez.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Funciona co seu propio firmware. Os reprodutores de moitos fabricantes vense así por USB: segue só se o teu é un {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Primeiro, como volver saír. rockslop non coñece o teu reprodutor, así que non pode prometer que isto funcione.

@@ -27,6 +27,8 @@ thread_local! {
     static DROPPED: RefCell<Vec<PathBuf>> = const { RefCell::new(Vec::new()) };
     static SENT: Sent = Sent::default();
     static FIT: Fit = Fit::default();
+    /// the player is in its own firmware
+    static STOCK_MODE: Arc<std::sync::atomic::AtomicBool> = Arc::default();
 }
 
 pub(super) fn get_dropped_files() -> Vec<macroquad::DroppedFile> {
@@ -39,15 +41,16 @@ pub(super) fn release_list() -> Result<List, String> {
 
 /// The player of `plug` in download mode, for good (a YP3-S at first): it
 /// says what it is, every job on it ends well, and nothing is done.
-struct StandIn(Sent, Plugged, Fit);
+struct StandIn(Sent, Plugged, Fit, Arc<std::sync::atomic::AtomicBool>);
 
 pub(super) fn real_backend() -> Box<dyn Backend> {
-    Box::new(StandIn(SENT.with(Arc::clone), PLUGGED.with(Arc::clone), FIT.with(Arc::clone)))
+    Box::new(StandIn(SENT.with(Arc::clone), PLUGGED.with(Arc::clone), FIT.with(Arc::clone), STOCK_MODE.with(Arc::clone)))
 }
 
 impl Backend for StandIn {
     fn scan(&mut self, _: &Sink) -> Vec<Seen> {
-        vec![Seen { kind: self.1.lock().unwrap().0, mode: Mode::Rom, access: true, board: None }]
+        let mode = if self.3.load(Ordering::Relaxed) { Mode::Stock } else { Mode::Rom };
+        vec![Seen { kind: self.1.lock().unwrap().0, mode, access: true, board: None }]
     }
     fn run(&mut self, cmd: Cmd, ev: &Sink) -> Result<(), String> {
         match &cmd {
@@ -958,4 +961,26 @@ fn loads_any(a: &mut App) -> String {
     a.retarget();
     a.auto_release();
     a.pkg.as_ref().and_then(|p| p.from.as_ref()).expect("a release").rel.tag.clone()
+}
+
+/// Every maker's Actions player looks like a TS17's stock firmware on USB:
+/// none is restarted into download mode before the user says it's a TS17.
+#[test]
+fn an_actions_player_is_not_restarted_unasked() {
+    let mut b = Bench::new(false);
+    plug(&[Board::Ts17]);
+    STOCK_MODE.with(|m| m.store(true, Ordering::Relaxed));
+    let kicks = || SENT.with(|s| s.lock().unwrap().iter().filter(|c| matches!(c, Cmd::Kick(_))).count());
+    b.app.install(Board::Ts17);
+    b.until("the player on the link screen", |a| a.screen == Screen::Link && a.seen().is_some_and(|s| s.mode == Mode::Stock));
+    for _ in 0..200 {
+        b.app.decide(0.05, vec2(-1.0, -1.0), false, false, false);
+        std::thread::sleep(std::time::Duration::from_millis(3));
+    }
+    b.sent();
+    assert_eq!(kicks(), 0, "nobody said it's a TS17");
+    b.app.link.is_ts17 = true;
+    b.until("the restart", |a| a.link.kicked);
+    b.sent();
+    assert_eq!(kicks(), 1);
 }

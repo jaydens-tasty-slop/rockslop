@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = la karto foriĝis antaŭ ol ĉiuj dosieroj estis sur ĝi (malkonektita?). Rekonektu ĝin kaj refaru la kopiadon al la karto: tio riparas la interrompitan
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Io ŝanĝiĝis post via jeso, do rockslop skribis nenion. Kontrolu la ekranon kaj premu la butonon denove.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Funkcias per sia propra firmvaro. Ludiloj de multaj fabrikantoj aspektas tiel per USB: daŭrigu nur se via estas {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Unue, kiel eliri denove. rockslop ne konas vian ludilon, do ĝi ne povas promesi, ke tio funkcios.

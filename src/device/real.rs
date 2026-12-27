@@ -588,7 +588,8 @@ impl Real {
                 let chip = t.identify()?;
                 ev.probe("USB", "10d6:10d6 ADFU", Some(true));
                 if chip != ts17::CHIP {
-                    return Err(err!(E261, "CHIP check failed: {}", fail("CHIP", format!("0x{chip:04x}"))));
+                    fail("CHIP", format!("0x{chip:04x}"));
+                    return Err(ts17::wrong_chip(chip));
                 }
                 ev.probe("CHIP", format!("ACTIONS LARK 0x{chip:04X}"), Some(true));
                 let (_, vtor) = t.install()?;
@@ -1114,6 +1115,16 @@ impl Real {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
+        if kind == Kind::Ts17 {
+            // every maker's Actions players answer alike on USB, and others
+            // have this chip: only the flash says which player it is
+            if !named.known() {
+                return Err(err!(E163, "this Actions player is not a TS17 or TS28 ({}): their Rockbox can't run on it. Nothing was written", named.why));
+            }
+            if let Some(sum) = ts17::other_loader(&cur) {
+                id = board::Ident { boards: Vec::new(), why: format!("{}, but a boot loader rockslop doesn't know, sha256 {}", id.why, &sum[..16]), ..id };
+            }
+        }
         same_layout(kind, &cur, None)?;
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
@@ -1447,6 +1458,10 @@ impl Real {
             .find(|p| (p.vid, p.pid) == (usb.vid, usb.pid) && (usb.serial.is_none() || p.serial == usb.serial))
             .map_or(usb.clone(), |p| usb::Plugged { chip: usb.chip, ..p });
         let mut a = triage::Archive::new(&usb, answers);
+        match usb::descriptors(&usb) {
+            Some(d) => a.add_note("usb.txt", d, "the USB descriptors"),
+            None => a.todo("usb: the descriptors couldn't be read"),
+        }
         ev.phase(Phase::Connect);
         ev.info(format!("triage: {} ({})", usb.id(), a.class().label(&usb)));
         match a.class().readable() {
@@ -1466,6 +1481,12 @@ impl Real {
             }
             None => {
                 ev.warn("not in download mode for a chip rockslop reads: the archive holds what USB tells");
+                if (usb.vid, usb.pid) == (ts17::VID, ts17::PID_STOCK) {
+                    actions_stock(&usb, &mut a, ev)?;
+                }
+                if let Some(c) = usb.chip {
+                    a.fact("CHIP", format!("0x{c:04X}"));
+                }
                 a.todo(triage::NO_FLASH);
             }
         }
@@ -1475,6 +1496,41 @@ impl Real {
         ev.send(Event::Triaged(r));
         Ok(())
     }
+}
+
+/// An Actions player in its own firmware: its identity, its disk's name and
+/// size. Each is best effort. On Windows (its disk driver lets commands
+/// through) the player is asked; elsewhere that would take its disk away
+/// from the system, so only what the system knows goes in.
+fn actions_stock(usb: &usb::Plugged, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+    #[cfg(target_os = "linux")]
+    for d in usb::disks(usb) {
+        ev.probe("DISK", d.clone(), None);
+        a.fact("DISK", d);
+    }
+    #[cfg(windows)]
+    for n in super::spt::disk_names(usb.vid, usb.pid) {
+        a.fact("WINDOWS DISK", n);
+    }
+    let _ = usb;
+    if !cfg!(any(windows, test)) {
+        a.todo("stock's identity: asked for on Windows only");
+        return Ok(());
+    }
+    let _l = dev_lock(Kind::Ts17)?;
+    for (k, r) in ts17::stock_says() {
+        match r {
+            Ok(v) => {
+                ev.probe(k, v.clone(), None);
+                a.fact(k, v);
+            }
+            Err(e) => {
+                ev.warn(format!("{k}: {e}"));
+                a.todo(&format!("{k}: {e}"));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// What the player says about itself, for triage: read only, no pass or

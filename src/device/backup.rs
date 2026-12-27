@@ -521,7 +521,7 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
 
 /// The SHA-256 `BOOTS` and `KNOWN` go by. (The tests have no stock
 /// firmware: made-up bytes stand in for each row's.)
-fn digest(b: &[u8]) -> String {
+pub(super) fn digest(b: &[u8]) -> String {
     let h = hex(&sha256(b));
     #[cfg(test)]
     let h = super::bench::stands_for(&h).unwrap_or(h);

@@ -276,6 +276,8 @@ impl Ops {
 
 pub struct Ts17 {
     bot: Bot,
+    /// its ROM answered with this chip's id (`ours`)
+    lark: bool,
 }
 
 fn adfu_cdb(cmd: u32, len: u32, addr: u32) -> [u8; 16] {
@@ -286,6 +288,43 @@ fn adfu_cdb(cmd: u32, len: u32, addr: u32) -> [u8; 16] {
     c[9..13].copy_from_slice(&addr.to_le_bytes());
     c
 }
+
+/// What an Actions player in its own firmware (10d6:b00b) says of itself,
+/// for triage: its identity, and its disk's name and size. Reads only.
+pub fn stock_says() -> Vec<(&'static str, Result<String, String>)> {
+    let mut bot = match Pipe::open(VID, PID_STOCK, |_| true) {
+        Ok(p) => Bot::new(p, true, false),
+        Err(e) => return vec![("STOCK", Err(e))],
+    };
+    bot.drain();
+    let text = |b: &[u8]| String::from_utf8_lossy(b).chars().map(|c| if c.is_control() { '.' } else { c }).collect::<String>().trim().to_string();
+    let mut ask = |cdb: &[u8], len: u8, n: usize| {
+        let d = bot.exec(cdb, len, Data::In(n), Duration::from_secs(2))?;
+        if d.len() < n.min(8) { Err(err!(E218, "usb read: empty")) } else { Ok(d) }
+    };
+    let ident = ask(&[0xcc, 0, 0, 0, 0, 0], 6, 11).map(|d| text(&d));
+    let disk = ask(&[0x12, 0, 0, 0, 36, 0], 6, 36).map(|d| {
+        let part = |a: usize, b: usize| text(d.get(a..b.min(d.len())).unwrap_or(&[]));
+        format!("{} / {} / {}", part(8, 16), part(16, 32), part(32, 36))
+    });
+    let size = ask(&[0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0], 10, 8).map(|d| {
+        let be = |o: usize| u32::from_be_bytes(d[o..o + 4].try_into().unwrap()) as u64;
+        format!("{} blocks of {} bytes", be(0) + 1, be(4))
+    });
+    vec![("STOCK", ident), ("DISK", disk), ("DISK SIZE", size)]
+}
+
+/// The boot loader (NOR 0..0x1000, raw cells), the same bytes on every TS17
+/// and TS28 seen: six TS17 backups by hash, the TS28's one by hash (ts28).
+const LOADER: &str = "05e97fe6870710a7be2d109f4dd0a53b3e339b263dcb03148d19a37d8b5f2625";
+
+/// None if it's that one, else its checksum.
+pub fn other_loader(img: &[u8]) -> Option<String> {
+    Some(super::backup::digest(img.get(..0x1000).unwrap_or(&[]))).filter(|d| d != LOADER)
+}
+
+#[cfg(test)]
+pub const LOADER_FOR_TESTS: &str = LOADER;
 
 /// Stock firmware's USB disk (10d6:b00b): vendor 0xcc identifies it,
 /// 0xcb reboots it into download mode (stock.py).
@@ -309,9 +348,13 @@ pub fn kick_stock() -> Result<String, String> {
     Ok(ident)
 }
 
+pub fn wrong_chip(chip: u16) -> String {
+    err!(E261, "CHIP check failed: 0x{chip:04x}")
+}
+
 impl Ts17 {
     pub fn open() -> Result<Ts17, String> {
-        let mut t = Ts17 { bot: Bot::new(Pipe::open(VID, PID_ADFU, |_| true)?, true, false) };
+        let mut t = Ts17 { bot: Bot::new(Pipe::open(VID, PID_ADFU, |_| true)?, true, false), lark: false };
         t.bot.drain();
         Ok(t)
     }
@@ -328,6 +371,20 @@ impl Ts17 {
         Ok(u16::from_be_bytes([d[7], d[8]]))
     }
 
+    /// Before anything goes into the player's RAM or runs there: every
+    /// Actions chip's download mode has these USB ids, and the hook and the
+    /// gadget are for this one.
+    fn ours(&mut self) -> Result<(), String> {
+        if !self.lark {
+            let chip = self.identify()?;
+            if chip != CHIP {
+                return Err(wrong_chip(chip));
+            }
+            self.lark = true;
+        }
+        Ok(())
+    }
+
     fn read_mem(&mut self, addr: u32, n: usize, patience: Duration) -> Result<Vec<u8>, String> {
         let mut out = Vec::with_capacity(n);
         while out.len() < n {
@@ -340,6 +397,7 @@ impl Ts17 {
     }
 
     fn write_mem(&mut self, addr: u32, data: &[u8]) -> Result<(), String> {
+        self.ours()?;
         for (i, chunk) in data.chunks(ROM_BLOCK).enumerate() {
             let a = addr + (i * ROM_BLOCK) as u32;
             self.bot.exec(&adfu_cdb(CMD_WRITERAM, chunk.len() as u32, a), 16, Data::Out(chunk), Duration::from_secs(2))?;
@@ -354,6 +412,7 @@ impl Ts17 {
 
     /// Load the hook (unless already resident) and the ops gadget.
     pub fn install(&mut self) -> Result<(u32, u32), String> {
+        self.ours()?;
         let t = Duration::from_secs(2);
         if self.read_mem(HOOK_CODE, HOOK.len(), t)? != HOOK {
             self.write_mem(HOOK_CTL, &[0u8; 12])?;

@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kartica je izginila, preden so bile na njej vse datoteke (odklopljena?). Znova jo priklopi in ponovi kopiranje kartice: to popravi prekinjeno
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Od vaše potrditve se je nekaj spremenilo, zato rockslop ni zapisal ničesar. Preverite zaslon in znova pritisnite gumb.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Deluje s svojo vdelano programsko opremo. Predvajalniki mnogih proizvajalcev so prek USB videti tako: nadaljujte le, če je vaš {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Najprej, kako spet priti ven. rockslop ne pozna vašega predvajalnika, zato ne more obljubiti, da bo to delovalo.

@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = txartela desagertu da fitxategi guztiak kopiatu aurretik (deskonektatuta?). Konektatu berriro eta egin txartelaren kopia berriz: horrek konponduko du etendakoa
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Zerbait aldatu da baietz esan duzunetik, eta rockslop-ek ez du ezer idatzi. Begiratu pantaila eta sakatu botoia berriro.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Bere firmwarearekin dabil. Fabrikatzaile askoren erreproduzitzaileek itxura hau dute USBn: jarraitu zurea {0} bada bakarrik.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Lehenik, nola irten berriro. rockslop-ek ez du zure erreproduzitzailea ezagutzen, beraz ezin du agindu honek balioko duenik.

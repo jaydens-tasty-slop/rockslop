@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = 文件还没有全部复制完，存储卡就消失了（拔下了？）。请重新连接，再复制一次存储卡文件：这样会修复中断的部分
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = 您确认之后有内容发生了变化，因此 rockslop 未写入任何数据。请查看屏幕，然后再按一次。
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= 正在运行自带固件。许多厂家的播放器在 USB 上看起来都一样：只有您的确实是 {0} 时才继续。
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= 首先说明如何退出。rockslop 不认识您的播放器，因此无法保证此方法有效。

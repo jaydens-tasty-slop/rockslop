@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = thẻ biến mất trước khi có đủ các tệp (bị rút ra?). Cắm lại rồi chạy lại việc chép vào thẻ: việc này sửa phần bị ngắt
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Có gì đó đã thay đổi sau khi bạn đồng ý, nên rockslop không ghi gì cả. Hãy xem màn hình rồi nhấn nút lần nữa.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Đang chạy firmware gốc của máy. Máy của nhiều hãng trông như thế này trên USB: chỉ tiếp tục nếu máy của bạn là {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Trước hết là cách thoát ra. rockslop không biết máy của bạn, nên không thể hứa rằng cách này sẽ hiệu quả.

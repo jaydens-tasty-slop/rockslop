@@ -100,7 +100,8 @@ impl Family {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Class {
     /// a chip rockslop knows, in its stock firmware or in download mode
-    /// (`rom`); an Actions stock firmware is taken for a Lark (the TS17's)
+    /// (`rom`). An Actions stock firmware (10d6:b00b, every maker's) could be
+    /// a Lark: walked to download mode as one, never called one (`chip`)
     Known { family: Family, rom: bool },
     /// an Actions chip that isn't a Lark, or whose id couldn't be read
     Actions,
@@ -136,6 +137,15 @@ impl Class {
         }
     }
 
+    /// The chip, as far as USB tells: an Actions player in its own firmware
+    /// may have any of Actions' chips.
+    pub fn chip(self) -> Option<&'static str> {
+        match self {
+            Class::Known { family: Family::Lark, rom: false } | Class::Actions => Some("Actions"),
+            _ => self.family().map(Family::chip),
+        }
+    }
+
     /// The family whose flash rockslop can read from here: a known chip in
     /// download mode.
     pub fn readable(self) -> Option<Kind> {
@@ -149,7 +159,7 @@ impl Class {
     pub fn label(self, p: &Plugged) -> String {
         let mode = |rom| if rom { "download mode" } else { "stock firmware" };
         match self {
-            Class::Known { family: Family::Lark, rom: false } => "Actions stock firmware (probably a Lark, the TS17's chip)".into(),
+            Class::Known { family: Family::Lark, rom: false } => "Actions, in its own firmware".into(),
             Class::Known { family, rom } => format!("{} {}", family.chip(), mode(rom)),
             Class::Actions => match p.chip {
                 Some(c) => match OLDER_ACTIONS.iter().find(|a| a.0 == c) {
@@ -163,6 +173,9 @@ impl Class {
         }
     }
 }
+
+/// Before an Actions player goes to download mode: `WAY_OUT[3]` follows.
+pub const ACTIONS_FIRST: &str = "First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.";
 
 /// Older Actions MP3-player chips (not Zephyr, not a Lark) by the id their
 /// download mode answers with, which no Rockbox port runs on (Ts17, from
@@ -300,17 +313,24 @@ impl Archive {
         self.files.push((name.to_string(), data, what.to_string()));
     }
 
+    /// A text for the archive that isn't the player's firmware.
+    pub fn add_note(&mut self, name: &str, text: String, what: &str) {
+        self.add(name, text.into_bytes(), what);
+    }
+
     /// Something triage can't read yet.
     pub fn todo(&mut self, s: &str) {
         self.todo.push(s.to_string());
     }
 
     pub fn name(&self) -> String {
-        let f = self.class.family().map_or("unknown", |f| match f {
-            Family::Sl6801 => "sl6801",
-            Family::Sl6806 => "sl6806",
-            Family::Lark => "lark",
-        });
+        let f = match self.class.chip() {
+            Some("SL6801") => "sl6801",
+            Some("SL6806") => "sl6806",
+            Some("Actions") => "actions",
+            Some(_) => "lark",
+            None => "unknown",
+        };
         format!("triage-{f}-{}.zip", self.stamp)
     }
 
@@ -329,7 +349,7 @@ impl Archive {
                 "chip": u.chip.map(|c| format!("0x{c:04x}")),
                 "class": self.class.label(u),
             },
-            "family": self.class.family().map(Family::chip),
+            "family": self.class.chip(),
             "quiz": self.answers.iter().map(|(q, a)| json!({ "q": q, "a": a })).collect::<Vec<_>>(),
             "facts": self.facts.iter().map(|(k, v)| json!({ "key": k, "value": v })).collect::<Vec<_>>(),
             "files": self.files.iter().map(|(n, d, w)| json!({ "name": n, "size": d.len(), "sha256": hex(&sha256(d)), "what": w })).collect::<Vec<_>>(),
@@ -350,12 +370,16 @@ impl Archive {
         std::fs::create_dir_all(dir)
             .and_then(|_| std::fs::write(&path, self.zip()))
             .map_err(|e| err!(E430, "could not save the triage archive {}: {e}", path.display()))?;
-        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path), firmware: !self.files.is_empty(), known: self.known.clone() })
+        Ok(Report { path: path.clone(), title: self.title(), body: self.body(&path), firmware: self.has_firmware(), known: self.known.clone() })
+    }
+
+    fn has_firmware(&self) -> bool {
+        self.files.iter().any(|f| f.0 == "flash.bin")
     }
 
     /// The form's own title starts "New player: ".
     fn title(&self) -> String {
-        let what = self.class.family().map_or("unknown", Family::chip);
+        let what = self.class.chip().unwrap_or("unknown");
         format!("New player: {what} ({})", self.usb.id())
     }
 
@@ -382,7 +406,7 @@ impl Archive {
         // the file's name only: its folder names the user's account
         let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         s += &format!("\nPlease attach {file} (rockslop shows where it saved it).\n");
-        if !self.files.is_empty() {
+        if self.has_firmware() {
             s += &format!("{KIT_PRIVATE} If you'd rather not post that publicly, email it to {KIT_EMAIL} instead, with the issue's number in the subject.\n");
         }
         s
@@ -471,6 +495,12 @@ mod tests {
         assert_eq!(Class::Actions.label(&adfu), "Actions ATJ2157 (0x3051), not a Lark: no Rockbox port");
         adfu.chip = Some(0x1234);
         assert_eq!(Class::Actions.label(&adfu), "an Actions chip (0x1234), not a Lark");
+        // every maker's Actions player has this id
+        let stock = dev(0x10d6, 0xb00b, None);
+        assert_eq!(Class::of(&stock).label(&stock), "Actions, in its own firmware");
+        let a = Archive::new(&stock, &[]);
+        assert!(a.name().starts_with("triage-actions-") && a.title() == "New player: Actions (10d6:b00b)");
+        assert!(!format!("{} {}", a.manifest(), a.body(Path::new("x"))).contains("TS17"));
         assert_eq!(Class::of(&dev(0x1209, 0x0003, None)), Class::Rockbox(Board::Ts28));
         assert_eq!(Class::of(&dev(0x1209, 0x0004, None)), Class::Rockbox(Board::Yp4));
         assert_eq!(Class::of(&dev(0x1209, 0x0005, None)), Class::Rockbox(Board::M7));

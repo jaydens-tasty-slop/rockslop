@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kaart kadus enne, kui kõik failid sellel olid (lahti ühendatud?). Ühenda see uuesti ja käivita kaardi kopeerimine uuesti: see parandab katkenu
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Pärast sinu nõusolekut midagi muutus, seega ei kirjutanud rockslop midagi. Vaata ekraani ja vajuta nuppu uuesti.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Töötab oma püsivaraga. Paljude tootjate mängijad näevad USB kaudu sellised välja: jätka ainult siis, kui sinu oma on {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Kõigepealt, kuidas sealt jälle välja saada. rockslop ei tunne sinu mängijat, seega ei saa ta lubada, et see toimib.

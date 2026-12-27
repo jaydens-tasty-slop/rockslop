@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = הכרטיס נעלם לפני שכל הקבצים הועתקו אליו (נותק?). חבר אותו מחדש והפעל שוב את ההעתקה לכרטיס: זה מתקן את מה שנקטע
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = משהו השתנה מאז האישור, ולכן rockslop לא כתב דבר. יש לבדוק את המסך וללחוץ שוב על הכפתור.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= הנגן פועל בקושחה שלו. נגנים של יצרנים רבים נראים כך ב-USB: יש להמשיך רק אם שלך הוא {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= קודם כול, איך יוצאים משם. rockslop לא מכיר את הנגן שלך, ולכן אינו יכול להבטיח שזה יעבוד.

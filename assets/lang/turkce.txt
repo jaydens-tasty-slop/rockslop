@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = kart, tüm dosyalar üzerine yazılmadan gitti (fişi mi çekildi?). Yeniden tak ve kart kopyalamayı tekrar çalıştır: bu, yarıda kalanı düzeltir
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Onayınızdan sonra bir şey değişti, bu yüzden rockslop hiçbir şey yazmadı. Ekranı kontrol edin, sonra düğmeye yeniden basın.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Kendi yazılımıyla çalışıyor. Birçok üreticinin çaları USB'de böyle görünür: yalnızca sizinki {0} ise devam edin.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Önce, yeniden nasıl çıkılacağı. rockslop çalarınızı tanımıyor, bu yüzden bunun işe yarayacağına söz veremez.

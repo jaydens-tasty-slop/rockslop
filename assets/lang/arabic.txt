@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = اختفت البطاقة قبل نسخ كل ملفاتها (هل فُصلت؟). أعد توصيلها وشغّل نسخ البطاقة مرة أخرى: فهذا يصلح ما انقطع
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = تغيّر شيء ما بعد موافقتك، لذلك لم يكتب rockslop شيئًا. راجع الشاشة ثم اضغط الزر مرة أخرى.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= يعمل ببرنامجه الأصلي. مشغلات كثير من المصنّعين تبدو هكذا على USB: تابع فقط إن كان مشغلك {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= أولًا، كيفية الخروج منه. rockslop لا يعرف مشغلك، لذلك لا يمكنه أن يعد بأن هذا سينجح.

@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = 파일이 모두 복사되기 전에 카드가 사라졌습니다 (연결 해제됨?). 다시 연결하고 카드 복사를 다시 실행하세요: 중단된 부분이 복구됩니다
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = 확인한 뒤에 변경된 것이 있어 rockslop이 아무것도 기록하지 않았습니다. 화면을 확인하고 버튼을 다시 누르세요.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= 자체 펌웨어로 실행 중입니다. 여러 제조사의 플레이어가 USB에서 이렇게 보입니다. 사용 중인 플레이어가 {0}인 경우에만 계속하세요.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= 먼저, 다시 나오는 방법입니다. rockslop은 이 플레이어를 알지 못하므로 이 방법이 통한다고 약속할 수 없습니다.

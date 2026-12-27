@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = karta zmizla skôr, než na nej boli všetky súbory (odpojená?). Pripoj ju znova a spusti kopírovanie karty ešte raz: tým sa prerušené napraví
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Od vášho potvrdenia sa niečo zmenilo, preto rockslop nič nezapísal. Skontrolujte obrazovku a stlačte tlačidlo znova.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Beží na vlastnom firmvéri. Prehrávače mnohých výrobcov vyzerajú cez USB takto: pokračujte, len ak je váš {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Najprv, ako sa z neho zase dostať. rockslop váš prehrávač nepozná, takže nemôže sľúbiť, že to bude fungovať.

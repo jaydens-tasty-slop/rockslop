@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = li carte a disparou divant d' aveur tos ses fitchîs (distchaedjeye?). Raloyîz-l et rifjhoz l' copeye del carte: çoula arindje çou k' a stî côpé
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = Ene sacwè a candjî dispu k' vos avoz dit oyi, dabôrd rockslop n' a rén scrit. Loukîz al waitroûle et rtchôkîz sol boton.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= I toûne avou s' prôpe microlodjî. Les apareys di bråmint des fabricants si mostrèt insi so l' USB: continouwez seulmint si l' vosse est on {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Po cmincî, comint endè rexhe. rockslop ni cnoxhe nén voste aparey, dabôrd i n' pout nén acertiner ki çoula va roter.

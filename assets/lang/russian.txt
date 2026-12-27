@@ -1389,3 +1389,7 @@ the card went away before its files were all on it (unplugged?). Plug it back in
 = карта пропала раньше, чем на ней оказались все файлы (отключена?). Подключи её снова и запусти копирование карты ещё раз: это исправит прерванное
 Something changed since you said yes, so rockslop wrote nothing. Check the screen, then press the button again.
 = После вашего согласия что-то изменилось, поэтому rockslop ничего не записал. Проверьте экран и нажмите кнопку ещё раз.
+In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
+= Работает на своей прошивке. Плееры многих производителей выглядят так по USB: продолжайте, только если у вас {0}.
+First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+= Сначала о том, как из него выйти. rockslop не знает ваш плеер, поэтому не может обещать, что это сработает.

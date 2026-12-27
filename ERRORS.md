@@ -3,7 +3,7 @@
 Every error starts with a number (`E270: battery too low ...`). The number does not change between languages or versions.
 1xx package, 2xx USB link, download mode, identity checks, battery, 3xx flash write and checksum, 4xx backup and restore, 5xx SD card, 6xx firmware download, 8xx command-line prompts, 9xx bugs. "CLI" marks errors only `rockslop-cli` gives.
 
-`--all-gas-no-brakes-brick-my-player` (GUI and CLI) turns the checks marked "no brakes" into warnings: rockslop says what it went past and goes on, which may brick the player. Never past another chip or family (E150, E260, E261, E262, E267), another flash layout (E304), writes outside the firmware window (E153), two players at once (E219, E505), or the flash itself failing.
+`--all-gas-no-brakes-brick-my-player` (GUI and CLI) turns the checks marked "no brakes" into warnings: rockslop says what it went past and goes on, which may brick the player. Never past another chip or family (E150, E163, E260, E261, E262, E267), another flash layout (E304), writes outside the firmware window (E153), two players at once (E219, E505), or the flash itself failing.
 
 To report one, press **REPORT A BUG** (on every screen, and on the error screen): it opens a new issue on [GitHub](https://github.com/jaydens-tasty-slop/rockbox/issues) filled in with the error and the end of the log, and puts the whole report on the clipboard too (**COPY REPORT** does only that). The log is `rockslop.log` in the data directory, beside `backups/` (see the README); `rockslop-cli` prints its path when a command fails.
 
@@ -47,6 +47,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E159 | A model rockslop knows, with no Rockbox build yet (the YP3-V): no package is for it. Refused after the backup; nothing was written. | Nothing to do yet: its port is followed in the Rockbox issue the message names (the YP3-V: rockbox#16). |
 | E160 | YP3 family: the package would write over the sector that holds the model flag (0x1FB000). Refused after the backup; nothing was written. | Do not use this package: report it (REPORT A BUG). |
 | E161 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's partition table has no FIRM entry, so there is no firmware length to tie the flag to. Nothing was written. | Report it (REPORT A BUG). |
+| E163 | The player has the TS17's chip, but its flash doesn't name a TS17 or TS28: another maker's player. Their Rockbox can't run on it. Nothing was written. | Triage it, so it can be learned. No switch goes past this. |
 | E162 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's flash (its partition table or device record) names a model that runs another Rockbox than the one picked (a YP3-T28M, and a YP3's flag). Nothing was written. | Pick the player's own model. No brakes: a warning. |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
