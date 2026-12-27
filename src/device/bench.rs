@@ -1742,8 +1742,8 @@ mod tests {
         let ours_s = [("RIGHT", 0x446), ("LEFT", 0x01c)];
         for (idle, keys, is, not) in [(0xd87, low, Yp3A, Yp3S), (0xff4, ours_a, Yp3A, Yp3S), (0xff0, ours_s, Yp3S, Yp3A)] {
             assert_eq!(run(idle, &keys, None, is, vec![Pick(is)]), ((is, Gui), vec![]));
-            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Yes]), ((is, Tested), vec![ModelStep::Looks(is)]));
-            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Pick(not)]), ((not, Gui), vec![ModelStep::Looks(is)]));
+            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Yes]), ((is, Tested), vec![ModelStep::Looks { like: is, pick: Some(not), leave: false }]));
+            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Pick(not)]), ((not, Gui), vec![ModelStep::Looks { like: is, pick: Some(not), leave: false }]));
             // the second install of an owner whose keys were wrong
             let differs = ModelStep::Differs { had: not, pick: is };
             assert_eq!(run(idle, &keys, Some(not), is, vec![Pick(is)]), ((is, Gui), vec![differs.clone()]));
@@ -1764,8 +1764,8 @@ mod tests {
             ((f.board, f.how), asked)
         };
         assert_eq!(other(Yp3S, vec![]), ((Yp3S, Gui), vec![]));
-        assert_eq!(other(Yp3A, vec![Yes]), ((Yp3S, Tested), vec![ModelStep::Looks(Yp3S)]));
-        assert_eq!(other(Yp3A, vec![Pick(Yp3A)]), ((Yp3A, Gui), vec![ModelStep::Looks(Yp3S)]));
+        assert_eq!(other(Yp3A, vec![Yes]), ((Yp3S, Tested), vec![ModelStep::Looks { like: Yp3S, pick: Some(Yp3A), leave: false }]));
+        assert_eq!(other(Yp3A, vec![Pick(Yp3A)]), ((Yp3A, Gui), vec![ModelStep::Looks { like: Yp3S, pick: Some(Yp3A), leave: false }]));
         // triage: its keys against the flag it has
         for (board, wrong) in [(Yp3A, true), (Yp3S, false)] {
             let mut flash = s.flash.clone();
@@ -2137,6 +2137,100 @@ mod tests {
             assert!(p.heard - dies < 40, "{name}: {} commands after", p.heard - dies);
             assert!(p.writes.iter().all(|&(a, b)| a as usize >= firm && b as usize <= firm + core.len()), "{name}: only the image's sectors");
         }
+    }
+
+    /// The odd players an install meets: forced or not, a partition stays
+    /// whole and a touchscreen model and the rest never get each other's
+    /// Rockbox; a table rockslop lists, with stock it doesn't, is a new
+    /// version; and the owner's pick stands, whatever the keys say.
+    #[test]
+    fn what_no_switch_goes_past() {
+        use Board::*;
+        use ModelInput::{Leave, Pick, Test, Touch};
+        let (all, stands) = shapes();
+        let dir = scratch("no-switch");
+        let like = |n: &str| all.iter().find(|s| s.name.starts_with(n)).unwrap().clone();
+        let (package, _) = sized(&like("YP3 "), "yp3,yp3-s,yp3-a,yp3-c", 0xE000, &dir);
+        let (touch, _) = sized(&like("YP3 "), "yp3-t28m", 0xE000, &dir);
+        let (_, slotted) = packages(Kind::Yp3, &all, &dir).remove(0);
+        let base = Rc::new(stands.clone());
+        let new = |firm: (u32, u32), record: Option<&str>| {
+            let mut s = sl6801("new version", 1000, b"HLKJ", 0xD000, 0xD000, firm);
+            if let Some(t) = record {
+                lay(&mut s.flash, 0x1FC02E, format!("CBKJ01MP3---MP3-------{t}----------D5B2C1\0").as_bytes());
+            }
+            s
+        };
+        let gui = |p: &PathBuf, b: Board, any_board: bool| Cmd::Flash { kind: Kind::Yp3, package: p.clone(), any_board, model: Some(b), pick: Some((b, Gui)), ask: Some(Gui), lang: None };
+        let set = |b: Board| Cmd::Flag(FlagAction::Set(b, Gui));
+        let ours_a = [("RIGHT", 0x001), ("LEFT", 0x3a3)];
+        let run = |s: &Shape, cmd: Cmd, answers: Vec<ModelInput>, off: bool, st: &Rc<HashMap<String, String>>| {
+            let (r, p, _, _) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), cmd, answers, &ours_a, off, &dir, st);
+            let f = flag::on(Kind::Yp3, &p.flash).map(|f| (f.board, f.how));
+            (r, p, f)
+        };
+        let refused = |r: (Result<(), String>, Player, Option<(Board, How)>), code: &str| {
+            assert!(r.0.as_ref().is_err_and(|e| e.starts_with(code)), "{code}: {:?}", r.0);
+            assert!(r.1.writes.is_empty(), "{code}: it wrote");
+        };
+
+        // a partition where the language and the flag go
+        for (record, any, len) in [(Some("T90123"), true, 0x170000), (Some("T90123"), true, 0x1a0000), (None, false, 0x1a0000), (None, true, 0x1a0000)] {
+            let mut w = new((0xE000, len), record);
+            words(&mut w.flash, 0xD000, &[2]);
+            lay(&mut w.flash, 0xD020, b"PICS");
+            words(&mut w.flash, 0xD024, &[0x1C0000, 0x3C000]);
+            refused(run(&w, gui(&slotted, Yp3, any), vec![Pick(Yp3)], any, &base), "E167");
+        }
+        // a touchscreen player and the others' Rockbox, and the reverse
+        let (t, s) = (like("YP3-T28M"), like("YP3-S"));
+        refused(run(&t, gui(&package, Yp3, false), vec![], true, &base), "E164");
+        refused(run(&t, gui(&package, Yp3, true), vec![Pick(Yp3)], false, &unlisted(&t, &stands)), "E164");
+        refused(run(&s, gui(&touch, Yp3T28m, true), vec![Pick(Yp3T28m)], true, &unlisted(&s, &stands)), "E168");
+        let mut other = sl6801("other loader", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x1c0000));
+        lay(&mut other.flash, 0x1FC02E, b"CBKJ01MP3---MP3-------T90008----------D5B2C1\0");
+        refused(run(&other, gui(&package, Yp3, true), vec![Pick(Yp3)], true, &base), "E164");
+        // a touchscreen model's own package, and no device record: its owner
+        // says which of the two
+        let blank = new((0xE000, 0x1c0000), None);
+        assert_eq!(run(&blank, gui(&touch, Yp3T28m, false), vec![Pick(Yp3T28m)], false, &base).2, Some((Yp3T28m, Gui)));
+        refused(run(&blank, gui(&package, Yp3, false), vec![Touch], false, &base), "E164");
+
+        // a listed table, its stock not: asked, and never a known build
+        let a = like("YP3-A");
+        assert_eq!(run(&a, gui(&package, Yp3A, false), vec![Pick(Yp3A)], false, &unlisted(&a, &stands)).2, Some((Yp3A, Gui)));
+        // the flag alone, on another model's boot loader or none it knows
+        for loader in [like("YP3-V").flash, other.flash.clone()] {
+            let mut v = a.clone();
+            v.flash[..0xD000].copy_from_slice(&loader[..0xD000]);
+            assert_eq!(run(&v, set(Yp3A), vec![], false, &base).2, Some((Yp3A, Gui)));
+        }
+        assert_eq!(run(&a, set(Yp3A), vec![], false, &base).2, Some((Yp3A, Known)));
+
+        // the keys say YP3-A and nobody answers: the pick stands
+        let n = new((0xE000, 0x1b0000), None);
+        assert_eq!(run(&n, gui(&package, Yp3S, false), vec![Pick(Yp3S), Leave], false, &base).2, Some((Yp3S, Gui)));
+        refused(run(&n, gui(&package, Yp3S, false), vec![Test, Leave], false, &base), "E166");
+        let mut had = n.clone();
+        lay(&mut had.flash, 0x1FB000, &flag::Flag { board: Yp3, how: Gui, firm: 0x1b0000 }.encode());
+        assert_eq!(run(&had, set(Yp3S), vec![Leave], false, &base).2, Some((Yp3S, Gui)));
+
+        // the YP3-V's boot loader and another count of partitions
+        let mut v = n.clone();
+        v.flash[..0xD000].copy_from_slice(&like("YP3-V").flash[..0xD000]);
+        words(&mut v.flash, 0xD000, &[3]);
+        let r = run(&v, gui(&slotted, Yp3, false), vec![Pick(Yp3)], false, &base);
+        assert_eq!((r.0, r.2), (Ok(()), Some((Yp3, Gui))));
+        // FIRM ends within the sector the image does: the rest isn't its
+        let mut short = new((0xE000, 0x4f80), None);
+        lay(&mut short.flash, 0x12f80, &[0x42; 0x80]);
+        let mut data = noise(500, 0x4f00);
+        words(&mut data, 0, &[0x0100_1000, 0x1000_1001]);
+        lay(&mut data, 0x40, b"Rockbox");
+        let small = dir.join("small.tar.xz");
+        let m = format!("format=2\ntarget=yp3\nboards=yp3\nversion=bench\nexpect=0x0 0xd000 {}\n", hex(&sha256(&like("YP3 ").flash[..0xD000])));
+        std::fs::write(&small, package_of(&m, &[("flash/0x0000e000.bin", &data)])).unwrap();
+        refused(run(&short, gui(&small, Yp3, true), vec![Pick(Yp3)], true, &base), "E302");
     }
 
     /// The YP4 family's model flag: written with an install, kept by the

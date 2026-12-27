@@ -1109,7 +1109,7 @@ mod tests {
         let want = |board, how| Some(flag::Flag { board, how, firm: SIM_FIRM });
         // the key test names it, and the owner agrees
         let (f, asked) = run(Yp3A, vec![ModelInput::Test, ModelInput::Yes]);
-        assert_eq!((f, asked), (want(Yp3A, flag::How::Tested), vec![ask(false), ModelStep::Looks(Yp3A)]));
+        assert_eq!((f, asked), (want(Yp3A, flag::How::Tested), vec![ask(false), ModelStep::Looks { like: Yp3A, pick: None, leave: true }]));
         // ... or chooses another
         let (f, _) = run(Yp3A, vec![ModelInput::Test, ModelInput::Pick(Yp3)]);
         assert_eq!(f, want(Yp3, flag::How::Gui));
@@ -1153,7 +1153,7 @@ mod tests {
         let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3A)]);
         assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![which.clone()], vec!["RIGHT"]));
         let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3S), ModelInput::Yes]);
-        assert_eq!(r, (want(Yp3A, flag::How::Tested), vec![which.clone(), ModelStep::Looks(Yp3A)], vec!["RIGHT", "LEFT"]));
+        assert_eq!(r, (want(Yp3A, flag::How::Tested), vec![which.clone(), ModelStep::Looks { like: Yp3A, pick: Some(Yp3S), leave: false }], vec!["RIGHT", "LEFT"]));
         let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3S), ModelInput::Pick(Yp3S)]);
         assert_eq!(r.0, want(Yp3S, flag::How::Gui));
         let r = run_as(Yp3, sa(), None, None, vec![ModelInput::Pick(Yp3S)]);
@@ -1171,7 +1171,7 @@ mod tests {
         // touchscreen; the key test sees one with it
         let new = ModelStep::Ask { models: board::BUTTONS.to_vec(), failed: false, new: true };
         let r = run_as(Yp3C, vec![], None, gui(Yp3), vec![ModelInput::Test, ModelInput::Yes]);
-        assert_eq!((r.0, r.1), (want(Yp3C, flag::How::Tested), vec![new.clone(), ModelStep::Looks(Yp3C)]));
+        assert_eq!((r.0, r.1), (want(Yp3C, flag::How::Tested), vec![new.clone(), ModelStep::Looks { like: Yp3C, pick: None, leave: false }]));
         let r = run_as(Yp3A, vec![], None, gui(Yp3A), vec![ModelInput::Pick(Yp3A)]);
         assert_eq!((r.0, r.1), (want(Yp3A, flag::How::Gui), vec![new]));
         // the same pick: nothing to ask

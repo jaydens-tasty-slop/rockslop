@@ -113,6 +113,9 @@ pub struct Real {
     /// a player language was picked here and burnt: the card's own `lang:`
     /// setting, which would override it, goes at the next card sync
     lang_picked: std::collections::HashSet<Kind>,
+    /// an install that ended at its card step: what the end of a card sync
+    /// has to say of it
+    owed: HashMap<Kind, Outcome>,
     #[cfg(feature = "bench")]
     pub bench: super::switches::Switches,
 }
@@ -127,6 +130,7 @@ impl Real {
             chips: HashMap::new(),
             picked: None,
             lang_picked: Default::default(),
+            owed: HashMap::new(),
             #[cfg(feature = "bench")]
             bench: Default::default(),
         }
@@ -986,6 +990,7 @@ impl Real {
     /// player. The firmware is not touched.
     fn flag(&mut self, action: FlagAction, ev: &Sink) -> Result<(), String> {
         let kind = Kind::Yp3;
+        self.owed.remove(&kind);
         ev.phase(Phase::Connect);
         let mut d = self.connect(kind, false, ev)?;
         self.guarded.insert(kind, Instant::now());
@@ -1006,7 +1011,17 @@ impl Real {
                 };
                 // a build known for this model alone is recorded as known,
                 // as an install would
-                let named = backup::boards_of_table(kind, &table);
+                // (its boot loader and table both, as an install has them)
+                let mut boot = Vec::with_capacity(kind.geometry().writable.0 as usize);
+                for a in (0..yp3::TABLE).step_by(yp3::SECTOR as usize) {
+                    boot.extend(y.read_sector(a)?);
+                }
+                boot.extend(&table);
+                let named = match backup::boot(kind, &boot) {
+                    backup::Boot::Is(b) => vec![b],
+                    backup::Boot::Shared(bs) => bs,
+                    _ => Vec::new(),
+                };
                 // (its device record tells the YP3-T28M where the table is
                 // one rockslop doesn't know)
                 let id = board::from_probe(kind, &table, &y.read_sector(kind.geometry().unit.0)?);
@@ -1149,7 +1164,11 @@ impl Real {
         // which board, from the whole flash: is the package for it? (a YP4
         // and a D30 look the same there, and a YP3 and a YP3-A in a build
         // both run: the model the user picked decides)
-        let named = identify(kind, &cur);
+        let mut named = identify(kind, &cur);
+        let new_stock = board::new_stock(kind, &cur);
+        if let Some(boards) = &new_stock {
+            named.boards = boards.clone();
+        }
         let mut id = board::fake(kind, named.clone());
         let told = id.boards.clone();
         let had = flag::on(kind, &cur);
@@ -1189,10 +1208,13 @@ impl Real {
         // a stock version rockslop hasn't seen, on a boot loader it knows:
         // an install like any other once it's said which model it is, as
         // long as it writes only inside the player's own firmware
-        let new = board::new_version(kind, &cur);
+        let new = new_stock.is_some() || board::new_version(kind, &cur);
+        // (forced past its other checks, a player with a table rockslop
+        // doesn't know still gets those of its partitions)
+        let unlisted = new || kind == Kind::Yp3 && backup::boot(kind, &cur) == backup::Boot::Unknown;
         if new {
             flag_room(&cur)?;
-            if ask.is_none() && pick.is_none() && id.boards.is_empty() {
+            if ask.is_none() && pick.is_none() && id.boards.is_empty() && !(any_board && new_stock.is_some()) {
                 ev.past(which_first())?;
             }
         }
@@ -1204,6 +1226,7 @@ impl Real {
         let answer = |pick, y: &mut Yp3| -> Result<_, String> {
             let Some(how) = ask else { return Ok(pick) };
             let models = match (new, &told[..]) {
+                (true, []) if !serves(&pkg, false) => board::TOUCH.to_vec(),
                 (true, []) => board::BUTTONS.to_vec(),
                 (true, _) => told.clone(),
                 _ => model_choices(&told, &pkg.boards()),
@@ -1214,10 +1237,10 @@ impl Real {
             })
         };
         let early = new && id.boards.len() != 1;
-        if let (true, Dev::Yp3(y)) = (early, &mut d) {
+        if let (true, true, Dev::Yp3(y)) = (early, ask.is_some() || pick.is_some(), &mut d) {
             // (a touchscreen player and a package for none: no question
             // changes that)
-            if told == board::TOUCH && !pkg.boards().iter().any(|p| board::TOUCH.iter().any(|b| b.id() == p)) {
+            if told == board::TOUCH && !serves(&pkg, true) {
                 return Err(touch());
             }
             pick = answer(pick, y)?;
@@ -1250,6 +1273,19 @@ impl Real {
                 b.name(),
                 pkg.boards().join(", ")
             ))?,
+        }
+        // forced or not, a touchscreen model and the rest never get each
+        // other's Rockbox; and the model flag's place must be free in
+        // no partition of its own, and on a table rockslop doesn't list free
+        if kind == Kind::Yp3 {
+            match board::has_touch(&cur) {
+                Some(true) if !serves(&pkg, true) => return Err(super::touch()),
+                Some(false) if !serves(&pkg, false) => return Err(super::buttons()),
+                _ => {}
+            }
+            if unlisted || in_partition(&cur, flag::SECTOR, flag::END) {
+                flag_room(&cur)?;
+            }
         }
         // what goes on the card for the way back
         // (this unit's, or one with its exact boot region: never another
@@ -1327,7 +1363,7 @@ impl Real {
             }
         }
         if let Some(slot) = pkg.lang_slot().transpose()? {
-            if let Some(seg) = lang_seg(kind, &pkg, slot, &cur, lang, table_differs || new, ev)? {
+            if let Some(seg) = lang_seg(kind, &pkg, slot, &cur, lang, table_differs || unlisted, ev)? {
                 segs.push(seg);
                 if lang.is_some() {
                     self.lang_picked.insert(kind);
@@ -1355,8 +1391,12 @@ impl Real {
 
         let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
         out.other = d.other(written_flag, out.fresh);
+        self.owed.remove(&kind);
         if new {
             out.new = crate::newstock::NewStock::of(&cur, backup::fingerprint(kind, &cur), bk.stock);
+        }
+        if kind == Kind::Yp3 && !pkg.files.is_empty() {
+            self.owed.insert(kind, Outcome { backup: None, ..out.clone() });
         }
         // rockslop can't restart the YP4 family: the user does, and its
         // Rockbox then shows its card over USB
@@ -1401,6 +1441,7 @@ impl Real {
         }
         (out.files, out.bytes, out.reset) = sync_card(kind, &pkg, stock.as_ref(), false, other, self.lang_picked.contains(&kind), ev)?;
         self.lang_picked.remove(&kind);
+        self.owed.remove(&kind);
         out.restart = out.reset > 0 && !pkg.usb_reload();
         out.card = true;
         ev.phase(Phase::Done);
@@ -1425,7 +1466,7 @@ impl Real {
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
         let restart = reset > 0 && !pkg.usb_reload();
-        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, restart, ..Default::default() }));
+        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, restart, ..self.owed.remove(&kind).unwrap_or_default() }));
         Ok(())
     }
 
@@ -1441,7 +1482,7 @@ impl Real {
         self.lang_picked.remove(&kind);
         ev.phase(Phase::Done);
         ev.dim(format!("total {:.1} s", t0.elapsed().as_secs_f32()));
-        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, ..Default::default() }));
+        ev.send(Event::Done(Outcome { files, bytes, card: true, reset, ..self.owed.remove(&kind).unwrap_or_default() }));
         Ok(())
     }
 
@@ -1467,6 +1508,7 @@ impl Real {
 
     fn restore(&mut self, kind: Kind, image: &Path, force: bool, unsummed: bool, ev: &Sink) -> Result<(), String> {
         let g = kind.geometry();
+        self.owed.remove(&kind);
         let (img, sure) = backup::load_sure(kind, image)?;
         if !sure && !force && !unsummed {
             ev.past(backup::no_sum(image))?;
@@ -2088,8 +2130,9 @@ fn lang_seg(
     let Some(now) = cur.get(slot.offset as usize..slot.offset as usize + slot.size as usize) else {
         return Err(err!(E177, "the package's language slot (0x{:06x}, {} bytes) lies past the player's flash", slot.offset, slot.size));
     };
-    let free = !in_partition(cur, slot.offset, slot.offset + slot.size) && (langslot::name_in(now).is_some() || now.iter().all(|&b| b == 0xff));
-    if new_table && !free {
+    let taken = in_partition(cur, slot.offset, slot.offset + slot.size);
+    let free = !taken && (langslot::name_in(now).is_some() || now.iter().all(|&b| b == 0xff));
+    if taken || new_table && !free {
         ev.warn("rockslop hasn't seen its partition table, and something else is where the language goes: it stays, and the player shows English");
         return Ok(None);
     }
@@ -2123,7 +2166,9 @@ fn inside_firm(kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> R
         None => "rockslop can't tell where this player's firmware partition ends".to_string(),
         Some((off, len)) => {
             let end = off as u64 + len as u64;
-            match segs.iter().find(|(s, d)| (s.offset as u64) < off as u64 || s.offset as u64 + d.len() as u64 > end) {
+            // (its last sector is written whole)
+            let sector = kind.geometry().sector as u64;
+            match segs.iter().find(|(s, d)| (s.offset as u64) < off as u64 || (s.offset as u64 + d.len() as u64).next_multiple_of(sector) > end) {
                 None => return Ok(format!("FIRM 0x{off:06x}..0x{end:06x}")),
                 Some((s, d)) => format!(
                     "the package writes 0x{:06x}..0x{:06x}, past this player's firmware partition (0x{off:06x}..0x{end:06x})",
@@ -2152,6 +2197,13 @@ fn flag_room(cur: &[u8]) -> Result<(), String> {
         return Ok(());
     };
     Err(err!(E167, "this player has a stock version rockslop hasn't seen, and the place for its model (0x{:06x}) {why}. Nothing was written. TRIAGE IT, so it can be supported", flag::SECTOR))
+}
+
+/// Whether a package is for a YP3-family model with a touchscreen, or one
+/// without (`touch`). One that names no model it knows is for either.
+fn serves(pkg: &Package, touch: bool) -> bool {
+    let its: Vec<bool> = pkg.boards().iter().filter_map(|p| board::Board::from_id(p)).map(|b| board::TOUCH.contains(&b)).collect();
+    its.is_empty() || its.contains(&touch)
 }
 
 fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {

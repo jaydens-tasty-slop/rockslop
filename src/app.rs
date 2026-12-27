@@ -1844,7 +1844,7 @@ impl App {
                     let answer = match self.job.model {
                         Some(ModelStep::Ask { failed: false, .. }) if self.time - t0 > 4.0 => Some(ModelInput::Test),
                         Some(ModelStep::Ask { failed: true, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Leave),
-                        Some(ModelStep::Looks(_)) if self.time - t0 > 3.0 => Some(ModelInput::Yes),
+                        Some(ModelStep::Looks { .. }) if self.time - t0 > 3.0 => Some(ModelInput::Yes),
                         Some(ModelStep::Differs { pick, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Pick(pick)),
                         _ => None,
                     };
@@ -5493,16 +5493,18 @@ impl App {
                     buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
                 }
             }
-            (Some(ModelStep::Looks(b)), None) => {
+            (Some(ModelStep::Looks { like: b, pick, leave }), None) => {
                 say(self, &mut y, &tf("The keys look like a {0}. Is it?", &[&b.name()]), 15.0, pal::ACID);
                 y += 6.0;
                 buttons.push((tf("YES, A {0}", &[&b.name()]), Tone::Primary, ModelInput::Yes));
-                // (PICK ANOTHER asks nothing before its key check)
-                let picked = self.job.flag_only.filter(|p| !self.job.model_choices.contains(p));
-                for o in self.job.model_choices.iter().chain(&picked).copied().collect::<Vec<_>>().iter().filter(|o| **o != b) {
+                // (the one picked first)
+                let rest = self.job.model_choices.iter().filter(|o| Some(**o) != pick);
+                for o in pick.iter().chain(rest).copied().collect::<Vec<_>>().iter().filter(|o| **o != b) {
                     buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(*o)));
                 }
-                buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+                if leave {
+                    buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+                }
             }
             // a second install, and another model picked than the flag's
             (Some(ModelStep::Differs { had, pick }), None) => {

@@ -240,9 +240,9 @@ pub enum ModelStep {
     /// seen, so it may be none of them (`ModelInput::Touch`, `Other`), and
     /// Rockbox's own guess is no answer
     Ask { models: Vec<board::Board>, failed: bool, new: bool },
-    /// the key test, or the one key pressed after a pick, says it looks
-    /// like this one
-    Looks(board::Board),
+    /// the key test, or the check of a model picked (`pick`), says it looks
+    /// like this one. `leave`: Rockbox's own guess is an answer too
+    Looks { like: board::Board, pick: Option<board::Board>, leave: bool },
     /// a second install: the player's flag says `had`, the user picked
     /// `pick`
     Differs { had: board::Board, pick: board::Board },
@@ -318,6 +318,11 @@ pub fn touch() -> String {
     )
 }
 
+/// The refusal of a touchscreen model's package on a player with none.
+pub fn buttons() -> String {
+    err!(E168, "this package is for a player with a touchscreen, and this player has none. Nothing was written")
+}
+
 /// The refusal for a stock version rockslop hasn't seen, with no word on
 /// which model it is.
 pub fn which_first() -> String {
@@ -355,6 +360,12 @@ pub fn ask_model(
     test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>,
 ) -> Result<Option<(board::Board, flag::How)>, String> {
     use board::Board::{Yp3A, Yp3S};
+    // (an answer from before, a second click on the last question, is none
+    // to this one)
+    let put = |ev: &Sink, step| {
+        let _ = model_input();
+        ev.send(Event::Model(Some(step)));
+    };
     let wait = |ev: &Sink| -> Result<ModelInput, String> {
         let t0 = std::time::Instant::now();
         loop {
@@ -371,13 +382,22 @@ pub fn ask_model(
             std::thread::sleep(Duration::from_millis(50));
         }
     };
-    let looks = |ev: &Sink, b| -> Result<Option<(board::Board, flag::How)>, String> {
-        ev.send(Event::Model(Some(ModelStep::Looks(b))));
+    // (a model picked stands, unless its owner says otherwise)
+    let looks = |ev: &Sink, b, pick: Option<(board::Board, flag::How)>| -> Result<Option<(board::Board, flag::How)>, String> {
+        put(ev, ModelStep::Looks { like: b, pick: pick.map(|p| p.0), leave: pick.is_none() && !new });
         loop {
             match wait(ev)? {
                 ModelInput::Yes => return Ok(Some((b, flag::How::Tested))),
+                ModelInput::Pick(o) if pick.is_some_and(|p| p.0 == o) => return Ok(pick),
                 ModelInput::Pick(o) if models.contains(&o) => return Ok(Some((o, how))),
-                ModelInput::Leave => return Ok(None),
+                ModelInput::Leave => match pick {
+                    Some((p, _)) => {
+                        ev.warn(format!("going on with the {}, as picked", p.name()));
+                        return Ok(pick);
+                    }
+                    None if new => return Err(which_first()),
+                    None => return Ok(None),
+                },
                 _ => {}
             }
         }
@@ -388,7 +408,7 @@ pub fn ask_model(
         flag::Question::None => (start, start.is_some_and(|(_, h)| h == flag::How::Cli)),
         flag::Question::Picked => (start, true),
         flag::Question::Differs { had, pick } => {
-            ev.send(Event::Model(Some(ModelStep::Differs { had, pick })));
+            put(ev, ModelStep::Differs { had, pick });
             loop {
                 match wait(ev)? {
                     ModelInput::Pick(b) if b == had => break (start, false),
@@ -402,7 +422,7 @@ pub fn ask_model(
             }
         }
         flag::Question::Which => loop {
-            ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed, new })));
+            put(ev, ModelStep::Ask { models: models.to_vec(), failed, new });
             match wait(ev)? {
                 ModelInput::Leave if new => return Err(which_first()),
                 ModelInput::Leave => break (None, false),
@@ -416,7 +436,7 @@ pub fn ask_model(
                     Some(board::Board::Yp3T28m) if new && !models.contains(&board::Board::Yp3T28m) => return Err(touch()),
                     Some(b) if !models.contains(&b) => failed = true,
                     None => failed = true,
-                    Some(b) => break (looks(ev, b)?, false),
+                    Some(b) => break (looks(ev, b, None)?, false),
                 },
                 _ => {}
             }
@@ -427,7 +447,7 @@ pub fn ask_model(
             Some(l) if l == b => ev.ok(format!("the key check: Right is the {}'s", b.name())),
             Some(l) if models.contains(&l) => {
                 ev.warn(format!("the key check: Right and Left are the {}'s, not the {}'s", l.name(), b.name()));
-                answer = looks(ev, l)?;
+                answer = looks(ev, l, answer)?;
             }
             _ => ev.info(format!("the key check couldn't tell: going on with the {}, as picked", b.name())),
         }

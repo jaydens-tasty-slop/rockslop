@@ -337,6 +337,15 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     let unknown = if stock { "stock firmware rockslop doesn't know" } else { what };
     let none = |why: String| Ident { kind, boards: Vec::new(), why };
     match backup::boot(kind, img) {
+        // a boot loader rockslop knows, and only its stock is new. The device
+        // record says which model, or its owner does (`ask_model`)
+        _ if new_version(kind, img) => {
+            let id = from_settings(kind, flag_unit(kind, img));
+            let len = super::flag::firm_len(super::flag::table_of(kind, img)).unwrap_or(0);
+            let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
+            let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
+            Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) }
+        }
         Boot::Is(b) => match backup::known(kind, img) {
             Some((s, v)) if s == b => Ident { kind, boards: vec![b], why: format!("stock {v}") },
             Some((s, v)) => none(format!("the {}'s boot loader and partition table, the {}'s firmware ({v})", b.name(), s.name())),
@@ -350,16 +359,6 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             None if rockbox => Ident { kind, boards: bs.clone(), why: format!("Rockbox on it, a boot loader and partition table the {} share", names(&bs)) },
             None => none(format!("the {}'s boot loader and partition table, {unknown}", names(&bs))),
         },
-        // a boot loader rockslop knows, and a table that is only new: a
-        // stock version it hasn't seen. The device record says which model,
-        // or its owner does (`ask_model`)
-        Boot::Unknown if new_version(kind, img) => {
-            let id = from_settings(kind, flag_unit(kind, img));
-            let len = super::flag::firm_len(super::flag::table_of(kind, img)).unwrap_or(0);
-            let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
-            let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
-            Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) }
-        }
         Boot::Unknown => none(format!(
             "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",
             looks_like(kind, img)
@@ -394,7 +393,36 @@ pub fn new_version(kind: Kind, img: &[u8]) -> bool {
         && backup::boot(kind, img) == Boot::Unknown
         && backup::known_loader(img)
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
-        && device_record(flag_unit(kind, img)).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
+        && record_known(img)
+}
+
+/// A boot loader and partition table rockslop lists, with stock it
+/// doesn't: another build of the same length, or one listed by its table
+/// alone. Two models can share a table, so it doesn't say which: the model
+/// its device record gives, if any, for an install to go on or ask.
+pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
+    let new = kind == Kind::Yp3
+        && matches!(backup::boot(kind, img), Boot::Is(_) | Boot::Shared(_))
+        && backup::known(kind, img).is_none()
+        && backup::is_stock(kind, img)
+        && record_known(img);
+    new.then(|| from_settings(kind, flag_unit(kind, img)).told().to_vec())
+}
+
+/// No device record, or one of a model rockslop knows.
+fn record_known(img: &[u8]) -> bool {
+    device_record(flag_unit(Kind::Yp3, img)).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
+}
+
+/// Whether a YP3-family player has a touchscreen, as far as its flash
+/// tells: by its device record, else by a partition table rockslop knows.
+pub fn has_touch(img: &[u8]) -> Option<bool> {
+    let table = super::flag::table_of(Kind::Yp3, img);
+    match device_record(flag_unit(Kind::Yp3, img)).as_deref() {
+        Some("T90008") => Some(true),
+        Some("T90026" | "T90209") => Some(false),
+        _ => backup::boards_of_table(Kind::Yp3, table).first().map(|b| TOUCH.contains(b)),
+    }
 }
 
 /// "YP3 and YP3-A".

@@ -299,8 +299,10 @@ impl Package {
         if board.is_none() || holds(&ours) || self.get("lang_slot").is_none() {
             return ours;
         }
-        let others = self.own.iter().map(|(m, _)| self.expect_for(Some(m.as_str())));
-        others.chain([self.expect.clone()]).find(|p| holds(p)).unwrap_or(ours)
+        let others = || self.own.iter().map(|(m, _)| self.expect_for(Some(m.as_str()))).chain([self.expect.clone()]);
+        // (with another partition table: by the boot loader below it alone)
+        let loader = |p: &[Seg]| holds(&p.iter().filter(|s| s.offset < crate::device::yp3::TABLE).cloned().collect::<Vec<_>>());
+        others().find(|p| holds(p)).or_else(|| others().find(|p| !loader(&ours) && loader(p))).unwrap_or(ours)
     }
 
     /// Read MANIFEST and SHA256SUMS (the first two members): cheap.

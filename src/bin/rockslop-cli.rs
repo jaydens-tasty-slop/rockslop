@@ -1778,11 +1778,24 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                             choices = models.clone();
                             your_turn(&which_model(models, *failed, *new));
                         }
-                        Some(ModelStep::Looks(b)) => {
+                        Some(ModelStep::Looks { like: b, pick: Some(p), .. }) => {
+                            choices = vec![*p];
                             your_turn(&format!(
-                                "The keys look like the {}: {}. Is that right? Press Enter for yes, or type the number of another model, or l to leave it to Rockbox's own guess, then press Enter.",
+                                "The keys look like the {}: {}. You picked the {}: {}. Press Enter if it's the {}, or type 1, then press Enter, to stay with the {}.",
                                 b.name(),
-                                feel(*b)
+                                feel(*b),
+                                p.name(),
+                                feel(*p),
+                                b.name(),
+                                p.name()
+                            ));
+                        }
+                        Some(ModelStep::Looks { like: b, leave, .. }) => {
+                            your_turn(&format!(
+                                "The keys look like the {}: {}. Is that right? Press Enter for yes, or type the number of another model{}, then press Enter.",
+                                b.name(),
+                                feel(*b),
+                                if *leave { ", or l to leave it to Rockbox's own guess" } else { "" }
                             ));
                         }
                         Some(ModelStep::Differs { had, pick }) => {
@@ -1902,7 +1915,7 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     if let (Some(new), Some(f)) = (out.new, out.model) {
                         // (for whoever opens it: once it's right)
                         let rockbox = package.and_then(|p| Package::open(p).ok()).and_then(|p| p.get("version").map(str::to_string)).unwrap_or_default();
-                        let r = rockslop::newstock::Report { new, picked: f.board, screens: vec![(f.board, screen::Shows::Right)], keys: out.keys, rockbox };
+                        let r = rockslop::newstock::Report { new, picked: f.board, screens: Vec::new(), keys: out.keys, rockbox };
                         println!("rockslop hasn't seen this stock version before. If Rockbox works on the player, you can tell us on GitHub, where everyone can read it. This is all that is sent:\n{}To send it, open:\n{}", r.text(), r.url());
                     }
                     return Ok(());
@@ -1934,10 +1947,10 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 let named = l.parse::<usize>().ok().and_then(|n| choices.get(n.wrapping_sub(1)).copied());
                 let input = match (&model, l.as_str()) {
                     (Some(ModelStep::Ask { .. }), "t") => Some(ModelInput::Test),
-                    (Some(ModelStep::Looks(_)), "" | "y" | "yes") => Some(ModelInput::Yes),
+                    (Some(ModelStep::Looks { .. }), "" | "y" | "yes") => Some(ModelInput::Yes),
                     (Some(ModelStep::Ask { new: true, .. }), "s") => Some(ModelInput::Touch),
                     (Some(ModelStep::Ask { new: true, .. }), "n") => Some(ModelInput::Other),
-                    (Some(ModelStep::Ask { new: true, .. } | ModelStep::Differs { .. }), "l") => None,
+                    (Some(ModelStep::Ask { new: true, .. } | ModelStep::Differs { .. } | ModelStep::Looks { leave: false, .. }), "l") => None,
                     (_, "l") => Some(ModelInput::Leave),
                     _ => named.map(ModelInput::Pick),
                 };
