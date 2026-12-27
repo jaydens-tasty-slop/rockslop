@@ -7,7 +7,10 @@
     winvm.py put FILE... DIR | get PATH DIR      (Windows paths as C:/rs)
     winvm.py shot OUT.png
     winvm.py key ret | key ctrl-a | type 'text' | click X Y   (X Y in screenshot pixels)
-    winvm.py attach BUS-PORT SERIAL | detach
+    winvm.py attach BUS-PORT VID:PID SERIAL   (SERIAL - : it must have none)
+    winvm.py detach [--restart]    (--restart: rockslop or rockslop-cli runs in
+                                   the VM and, by its log, waits for the
+                                   player's restart)
     winvm.py fake SOCKET | unfake  a made-up player (tools/fakeusb.py)
     winvm.py status
     winvm.py stop [--discard]      clean shutdown; --discard deletes the overlay
@@ -257,23 +260,42 @@ def attached():
     return any(d["name"] == "player" for d in qmp(("qom-list", {"path": "/machine/peripheral"})))
 
 
-def attach(port, serial):
+def attach(port, ident, serial):
     """QEMU follows the socket through every replug, so check who is in it."""
-    d = f"/sys/bus/usb/devices/{port}"
-    try:
-        with open(f"{d}/serial") as f:
-            found = f.read().strip()
-    except OSError:
-        found = None
-    if found != serial:
-        die(f"port {port} holds serial {found}, not {serial}")
+    def sysfs(name):
+        try:
+            with open(f"/sys/bus/usb/devices/{port}/{name}") as f:
+                return f.read().strip()
+        except FileNotFoundError:
+            return "-"
+    found = f"{sysfs('idVendor')}:{sysfs('idProduct')}", sysfs("serial")
+    if found != (ident, serial):
+        die(f"port {port} holds {' '.join(found)}, not {ident} {serial}")
     bus, _, path = port.partition("-")
     qmp(("device_add", {"driver": "usb-host", "bus": "xhci.0", "id": "player",
                         "hostbus": int(bus), "hostport": path}))
 
 
-def detach():
-    busy()
+WAITS = "waiting for Rockbox's USB disk"
+
+
+def waits(log):
+    """Whether the last job in rockslop.log waits for the player's restart:
+    that is the last thing it said, but for its words on the missing disk."""
+    missing = "no Rockbox disk", "no USB disk from Rockbox yet"
+    said = [x for x in log.splitlines() if x.strip() and not any(m in x for m in missing)]
+    return bool(said) and said[-1].endswith(WAITS)
+
+
+def detach(how=None):
+    if how == "--restart":
+        r = ssh(r"Get-Content -Tail 40 $env:APPDATA\rockslop\rockslop.log", capture_output=True, text=True)
+        if r.returncode or not waits(r.stdout):
+            die("rockslop doesn't wait for a restart: the player stays")
+    elif how:
+        die(f"detach {how}?")
+    else:
+        busy()
     qmp(("device_del", {"id": "player"}))
 
 
@@ -345,7 +367,7 @@ def main(argv):
     elif cmd == "attach":
         attach(*args)
     elif cmd == "detach":
-        detach()
+        detach(*args)
     elif cmd == "fake":
         fake(args[0])
     elif cmd == "unfake":
@@ -358,4 +380,5 @@ def main(argv):
         sys.exit(__doc__)
 
 
-main(sys.argv[1:])
+if __name__ == "__main__":
+    main(sys.argv[1:])
