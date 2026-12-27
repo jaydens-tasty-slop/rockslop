@@ -265,8 +265,8 @@ its `OPEN` list is what can still lose a boot region, with
   screen, and spoken progress. Not started.
 
 ## From players (2026-12-27)
-- The YP4 family's model flag is read, not written (flag::writes): switch it
-  on once a real YP4 has had one install with it and was read back.
+- The M7's and D30's model flag is read, not written (flag::writes): the YP4's
+  had its real install on 2026-12-27, Rockbox took the model from it.
 - A backup read that fails once with E224 (Windows error 31) ends the job.
   Nothing is written yet at that point: read the same sectors once more
   before giving up.

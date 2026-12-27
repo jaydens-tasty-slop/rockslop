@@ -253,20 +253,23 @@ pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option
     }
 }
 
-/// Whether an install writes the flag on this family. Not yet on the YP4
-/// family: that has only run on simulated players, and a real one comes
-/// first. One that is there is read all the same.
-pub fn writes(kind: Kind) -> bool {
+/// The models of the YP4 family an install writes the flag on: those of
+/// which a real one has had it. The others have only run on simulated
+/// players; a flag that is there is read all the same.
+const YP4_FAMILY: &[Board] = &[Board::Yp4];
+
+/// Whether an install writes this flag (none: clears the one there).
+pub fn writes(kind: Kind, board: Option<Board>) -> bool {
     #[cfg(test)]
     if YP4_TOO.get() {
         return true;
     }
-    kind != Kind::Yp4
+    kind != Kind::Yp4 || board.is_some_and(|b| YP4_FAMILY.contains(&b))
 }
 
 #[cfg(test)]
 thread_local! {
-    /// For the tests of the YP4 family's flag as it will be.
+    /// For the tests of the whole family's flag as it will be.
     pub static YP4_TOO: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 

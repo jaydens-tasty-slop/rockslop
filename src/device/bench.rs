@@ -111,6 +111,14 @@ impl Player {
         self.flash[addr as usize..addr as usize + data.len()].copy_from_slice(data);
     }
 
+    /// A page into the chip itself: bits only go from 1 to 0, an erase alone
+    /// brings them back.
+    fn page(&mut self, addr: u32, data: &[u8]) {
+        let was = &self.flash[addr as usize..addr as usize + data.len()];
+        let data: Vec<u8> = was.iter().zip(data).map(|(a, b)| a & b).collect();
+        self.write(addr, &data);
+    }
+
     fn exec(&mut self, c: &[u8], data: Data) -> Result<Vec<u8>, String> {
         self.heard += 1;
         // an Actions player's own firmware: a disk that says who it is
@@ -212,8 +220,8 @@ impl Player {
             self.silences += 1;
             // the command was lost, or done and its answer lost, or cut short
             match (self.silences % 3, c[1], data) {
-                (1, 2, Data::Out(d)) => self.write(addr, d),
-                (2, 2, Data::Out(d)) => self.write(addr, &d[..d.len() / 2]),
+                (1, 2, Data::Out(d)) => self.page(addr, d),
+                (2, 2, Data::Out(d)) => self.page(addr, &d[..d.len() / 2]),
                 (1, 3, _) => self.write(addr, &[0xff; 0x1000]),
                 (2, 3, _) => self.write(addr, &[0xff; 0x700]),
                 _ => {}
@@ -228,7 +236,7 @@ impl Player {
             (2, Data::Out(d)) => {
                 // (more than a page in one command can silence the ROM for good)
                 assert!(d.len() == sl6806::PAGE as usize && addr % sl6806::PAGE == 0, "a page a command");
-                self.write(addr, d);
+                self.page(addr, d);
             }
             (3, _) => self.write(addr, &[0xff; 0x1000]),
             (7, Data::In(_)) => return Ok(self.flash[r].to_vec()),
@@ -293,7 +301,7 @@ impl Player {
                         }
                         ts17::ROM_NOR_WRITE => {
                             let d = self.ram(a[2], a[3] as usize).to_vec();
-                            self.write(a[1], &d);
+                            self.page(a[1], &d);
                         }
                         ts17::ROM_NOR_ERASE => self.write(a[1], &vec![0xff; a[2] as usize]),
                         f => panic!("ROM call {f:#x}"),
@@ -2122,7 +2130,7 @@ mod tests {
             std::fs::write(&package, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
             let mut want = s.flash.clone();
             want[firm..firm + core.len()].copy_from_slice(&core);
-            if flag::writes(Kind::Yp4) {
+            if flag::writes(Kind::Yp4, Board::from_id(id)) {
                 flagged(&mut want, Board::from_id(id).unwrap(), Known);
             }
             let install = || flash(Kind::Yp4, package.clone(), false);
@@ -2314,11 +2322,13 @@ mod tests {
         flag::YP4_TOO.set(false);
     }
 
-    /// Until a real player has had it (flag::writes), no install on the YP4
-    /// family writes that sector, whatever it holds and whoever is picked.
+    /// Of the YP4 family only the models flag::writes names (a real one has
+    /// had it) get the flag: their own and nothing else, and data stays. No
+    /// install on the others writes that sector, whatever it holds and
+    /// whoever is picked.
     #[test]
-    fn no_flag_on_the_yp4_family_yet() {
-        assert!(flag::writes(Kind::Yp3) && !flag::writes(Kind::Yp4));
+    fn the_flag_of_the_yp4_family_by_model() {
+        assert!(flag::writes(Kind::Yp3, None) && !flag::writes(Kind::Yp4, None));
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("yp4-no-flag"));
         let data = dir.join("data");
@@ -2347,8 +2357,22 @@ mod tests {
                     let (r, q) = run(Player::new(Kind::Yp4, "5-1", cur.clone()), c, false, &data, &stands);
                     let mut want = cur.clone();
                     want[firm..firm + core.len()].copy_from_slice(&core);
+                    if flag::writes(Kind::Yp4, Some(board)) {
+                        let there = &q.flash[0x3F7000..0x3F8000];
+                        if what == "data" {
+                            assert!(there == &cur[0x3F7000..0x3F8000], "{what}");
+                        } else {
+                            let on = flag::on(Kind::Yp4, &q.flash);
+                            assert!(on.is_some_and(|f| f.board == board) && there[0x24..].iter().all(|&b| b == 0xff), "{what}, {model:?}: {r:?}");
+                            println!("{name}, {what}, {model:?}, any {any_board}: {:?}", on.unwrap().how);
+                        }
+                        want[0x3F7000..0x3F8000].copy_from_slice(there);
+                        assert!(q.flash == want, "{what}, {model:?}, {any_board}: {r:?}");
+                        assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || (w.0 >= 0x3F7000 && w.1 <= 0x3F8000)), "{what}");
+                        continue;
+                    }
                     assert!(q.flash == want && !q.writes.is_empty(), "{name}, {what}, {model:?}, {any_board}: {r:?}");
-                    assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || w.0 >= 0x3F8000), "{name}, {what}: {:x?}", q.writes);
+                    assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || w.0 >= 0x3F8000), "{name}, {what}");
                 }
             }
         }
@@ -2380,7 +2404,11 @@ mod tests {
                 let (r, q) = run(Player::new(Kind::Yp4, "5-1", cur.clone()), c, false, &dir.join("data"), &stands);
                 let img = langslot::image(&crate::pkg::Package::open(&p).unwrap(), lang, slot).unwrap();
                 assert!(q.flash[0x3e0000..0x3f0000] == img[..], "{name}, {lang}: {r:?}");
-                assert!(q.flash[0x3f0000..] == cur[0x3f0000..] && q.flash[firm + core.len()..0x3e0000] == cur[firm + core.len()..0x3e0000], "{name}, {lang}: past it");
+                let mut past = cur.clone();
+                if flag::writes(Kind::Yp4, Board::from_id(id)) {
+                    flagged(&mut past, Board::from_id(id).unwrap(), Known);
+                }
+                assert!(q.flash[0x3f0000..] == past[0x3f0000..] && q.flash[firm + core.len()..0x3e0000] == cur[firm + core.len()..0x3e0000], "{name}, {lang}: past it");
                 cur = q.flash;
             }
         }
@@ -2539,7 +2567,7 @@ mod tests {
                 assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
                 assert!(p.flash[..firm] == s.flash[..firm] && {
                     let mut rest = s.flash.clone();
-                    if flag::writes(Kind::Yp4) {
+                    if flag::writes(Kind::Yp4, Board::from_id(id)) {
                         flagged(&mut rest, Board::from_id(id).unwrap(), Known);
                     }
                     p.flash[0x240000..] == rest[0x240000..]
