@@ -548,6 +548,10 @@ pub struct Outcome {
     /// and it is new on this player, on somebody's word: does its screen
     /// look right?
     pub fresh: bool,
+    /// the player's stock version, where rockslop doesn't list it
+    pub new: Option<crate::newstock::NewStock>,
+    /// what the keys read, if they were tested
+    pub keys: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

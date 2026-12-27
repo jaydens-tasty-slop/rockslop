@@ -13,11 +13,21 @@ pub(super) enum ScreenAsk {
     Asked(Board),
     /// every model tried, and none of them right
     Stuck,
+    /// a model is right, on a stock version rockslop doesn't list: would
+    /// the user report it?
+    Report,
 }
 
 impl App {
     /// A job wrote a model somebody picked: its screen is asked about.
     pub(super) fn ask_screen(&mut self, o: &rockslop::device::Outcome) {
+        if let (Some(new), Some(f)) = (&o.new, o.model) {
+            let rockbox = self.pkg.as_ref().map(|p| p.version.clone()).unwrap_or_default();
+            self.news = Some(newstock::Report { new: new.clone(), picked: f.board, screens: Vec::new(), keys: Vec::new(), rockbox });
+        }
+        if let Some(n) = &mut self.news {
+            n.keys.extend(o.keys.iter().cloned());
+        }
         if let Some(b) = o.model.map(|f| f.board).filter(|b| o.fresh && screen::asks(*b)) {
             self.screen_ask = ScreenAsk::Asked(b);
         }
@@ -33,8 +43,14 @@ impl App {
         let ScreenAsk::Asked(b) = self.screen_ask else { return };
         rockslop::log::line("SCREEN", &format!("set to {}: {s:?}", b.id()));
         self.screen_ask = ScreenAsk::Off;
+        if let Some(n) = &mut self.news {
+            n.screens.push((b, s));
+        }
         if s == Shows::Right {
             self.tried.clear();
+            if self.news.as_ref().is_some_and(|n| !newstock::asked(n.new.unit)) {
+                self.screen_ask = ScreenAsk::Report;
+            }
             return;
         }
         self.tried.push(b);
@@ -46,9 +62,69 @@ impl App {
         }
     }
 
+    /// "This version is new to us. Tell us it works?": the whole text of the
+    /// report, and only then the browser.
+    fn report_panel(&mut self, r: Rect, a: f32) {
+        let Some(n) = self.news.clone() else {
+            self.screen_ask = ScreenAsk::Off;
+            return;
+        };
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("THIS VERSION IS NEW TO US"), pal::AMBER, a, self.time);
+        let (x, w) = (r.x + 22.0, r.w - 44.0);
+        let mut y = r.y + 54.0;
+        let say = tr("Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.");
+        for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(5) {
+            text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+            y += 18.0;
+        }
+        y += 6.0;
+        let bottom = r.y + r.h - 64.0;
+        for l in std::iter::once(n.title().as_str()).chain(n.text().lines()) {
+            for l in ui::wrap(&self.g, Face::Mono, l, 11.0, w - 12.0) {
+                if y < bottom {
+                    text::draw(&self.g, Face::Mono, &l, vec2(x + 12.0, y), 11.0, pal::alpha(pal::scale(pal::CYAN, 0.85), a), Align::Left);
+                }
+                y += 15.0;
+            }
+        }
+        let bw = (w - 2.0 * 12.0) / 3.0;
+        let copied = if self.time - self.copied < 2.0 { tr("REPORT COPIED") } else { tr("COPY REPORT") };
+        let labels = [(tr("OPEN THE FORM"), Tone::Primary), (copied, Tone::Secondary), (tr("NO THANKS"), Tone::Secondary)];
+        let mut pressed = None;
+        for (k, (label, tone)) in labels.into_iter().enumerate() {
+            if ui::button(&mut self.ui, &self.g, Rect::new(x + k as f32 * (bw + 12.0), r.y + r.h - 54.0, bw, 36.0), label, tone, a, true) {
+                pressed = Some(k);
+            }
+        }
+        match pressed {
+            Some(1) => {
+                miniquad::window::clipboard_set(&format!("{}\n\n{}", n.title(), n.text()));
+                self.copied = self.time;
+            }
+            Some(k) => {
+                if k == 0 {
+                    credits::open_url(&n.url());
+                }
+                self.report_done();
+            }
+            None => {}
+        }
+    }
+
+    /// Sent, or not wanted: this player's owner isn't asked again.
+    pub(super) fn report_done(&mut self) {
+        if let Some(n) = self.news.take() {
+            newstock::set_asked(n.new.unit);
+        }
+        self.screen_ask = ScreenAsk::Off;
+    }
+
     pub(super) fn screen_panel(&mut self, r: Rect, a: f32) {
         ui::fill_convex(&ui::chamfer(r, 14.0), Color::new(0.0, 0.0, 0.02, 0.97 * a));
         ui::panel(r, pal::AMBER, a);
+        if self.screen_ask == ScreenAsk::Report {
+            return self.report_panel(r, a);
+        }
         let stuck = self.screen_ask == ScreenAsk::Stuck;
         let head = if stuck { tr("NO MODEL FITS") } else { tr("WHAT DOES ITS SCREEN SHOW?") };
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, head, pal::AMBER, a, self.time);

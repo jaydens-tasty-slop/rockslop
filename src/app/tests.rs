@@ -413,6 +413,45 @@ fn the_screen_after_a_pick() {
     assert!(b.app.screen_ask == ScreenAsk::Off && b.app.tried.is_empty() && !b.app.repick_open);
 }
 
+/// A stock version rockslop doesn't list: once a model's screen is right,
+/// its owner may report it, once.
+#[test]
+fn a_new_version_is_reported_once() {
+    use rockslop::{device::screen::Shows, newstock::NewStock};
+    use screen::ScreenAsk;
+    let mut b = Bench::new(false);
+    plug(&[Board::Yp3S, Board::Yp3A]);
+    b.installed();
+    let how = flag::How::Gui;
+    let model = |board| Some(flag::Flag { board, how, firm: 0x1a4c00 });
+    let new = NewStock { unit: 0x1234_5678, firm: (0xE000, 0x1a4c00), ..Default::default() };
+    let first = Outcome { model: model(Board::Yp3S), fresh: true, new: Some(new), keys: vec!["RIGHT 0x001".into()], ..Default::default() };
+    b.app.ask_screen(&first);
+    // the wrong model, then the right one, set alone
+    b.app.shows(Shows::Garbled);
+    assert!(b.app.repick_open && b.app.news.is_some());
+    b.app.repicked(Board::Yp3A);
+    b.until("the flag", |a| a.screen == Screen::Complete);
+    b.app.shows(Shows::Right);
+    assert_eq!(b.app.screen_ask, ScreenAsk::Report);
+    let n = b.app.news.clone().unwrap();
+    assert_eq!(n.title(), "Works: YP3-A, stock 1a4c00");
+    assert!(n.text().contains("model picked: YP3-S\nmodel that worked: YP3-A\n") && n.text().contains("keys: RIGHT 0x001\n"));
+    b.app.report_done();
+    assert!(b.app.screen_ask == ScreenAsk::Off && b.app.news.is_none());
+    // the same player again: not asked
+    b.app.ask_screen(&first);
+    b.app.shows(Shows::Right);
+    assert_eq!(b.app.screen_ask, ScreenAsk::Off);
+    // no model fits: what was tried goes in its triage
+    b.app.ask_screen(&first);
+    b.app.tried = vec![Board::Yp3A, Board::Yp3];
+    b.app.shows(Shows::Garbled);
+    assert_eq!(b.app.screen_ask, ScreenAsk::Stuck);
+    b.app.open_triage();
+    assert_eq!(b.app.hunt.as_ref().unwrap().answers, [("Models tried".to_string(), "YP3-S: garbled".to_string())]);
+}
+
 /// A player that says less, or nothing, than at the press can be the same:
 /// one press is enough.
 #[test]

@@ -1005,6 +1005,12 @@ GARBLED
 noise, or slanted lines
 SKIP
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+# after an install on a stock version rockslop doesn't know, once the screen
+# is right: the text of a GitHub issue is under it, in English
+THIS VERSION IS NEW TO US
+Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+OPEN THE FORM
+NO THANKS
 # the key for download mode; the line under it lists each model's
 HOLD ITS KEY
 NO MODEL FITS

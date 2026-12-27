@@ -145,7 +145,7 @@ pub(super) struct Hunt {
     found: Option<(Plugged, f32)>,
     triage: Triage,
     /// the quiz's answers, for the archive
-    answers: Vec<(String, String)>,
+    pub(super) answers: Vec<(String, String)>,
     /// a chip rockslop knows turned up in its own firmware: the screen
     /// walks the user to its download mode, and watches for it
     coach: Option<Family>,
@@ -605,7 +605,11 @@ impl App {
     /// The unknown path: watch USB for the player (or triage `found`, the
     /// player that is linked already).
     fn open_hunt(&mut self, found: Option<Plugged>) {
-        let answers = self.quiz.as_ref().map(Quiz::answers).unwrap_or_default();
+        let mut answers = self.quiz.as_ref().map(Quiz::answers).unwrap_or_default();
+        // models tried on it, whose screens were wrong
+        if let Some(n) = self.news.take().filter(|n| n.worked().is_none()) {
+            answers.push(("Models tried".into(), n.tried()));
+        }
         self.hunt = Some(Hunt { base: None, found: found.map(|p| (p, self.time)), triage: Triage::Idle, answers, coach: None, tries: 0 });
         self.reset_job(false);
         self.link.lines.clear();

@@ -678,6 +678,12 @@ fn entries_only(img: &[u8], (a, b): (u32, u32)) -> Vec<u8> {
     w
 }
 
+/// SHA-256 of what a YP3-family player's partitions hold in the window
+/// (`KNOWN_ENTRIES`' rows): the same on every unit with that stock.
+pub fn partitions_sum(img: &[u8]) -> String {
+    hex(&sha256(&entries_only(img, Kind::Yp3.geometry().writable)))
+}
+
 /// `known_window`'s bytes. Stock never carries a model flag: one rockslop
 /// wrote isn't part of it.
 fn plain_window(kind: Kind, img: &[u8]) -> Option<Vec<u8>> {

@@ -1,0 +1,22 @@
+# For the rockbox repository's .github/ISSUE_TEMPLATE: rockslop opens it
+# (src/newstock.rs) after an install on a stock version it doesn't list.
+name: New stock version
+description: rockslop installed Rockbox on a supported player with a stock version it hadn't seen. rockslop fills this in.
+title: "Works: "
+labels: ["new stock version"]
+body:
+  - type: textarea
+    id: rockslop
+    attributes:
+      label: What rockslop saw
+      description: rockslop fills this in when it opens this form. It holds no firmware, no Bluetooth address and nothing else that is only your player's.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: sold
+    attributes:
+      label: What it's sold as
+      description: Brand and model, or a link to the listing. Leave it empty if you'd rather not say.
+      placeholder: "e.g. https://... or \"MP3 Player\", black, 128 GB"

@@ -67,6 +67,7 @@ impl App {
         self.screen_ask = super::screen::ScreenAsk::Off;
         if !matches!(cmd, Cmd::Flag(_)) {
             self.tried.clear();
+            self.news = None;
             self.next_models.clear();
         }
         match &cmd {

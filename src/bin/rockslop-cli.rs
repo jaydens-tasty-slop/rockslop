@@ -1896,6 +1896,12 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     if let Some(b) = out.model.map(|f| f.board).filter(|b| out.fresh && screen::asks(*b)) {
                         println!("{}", screen_check(b));
                     }
+                    if let (Some(new), Some(f)) = (out.new, out.model) {
+                        // (for whoever opens it: once it's right)
+                        let rockbox = package.and_then(|p| Package::open(p).ok()).and_then(|p| p.get("version").map(str::to_string)).unwrap_or_default();
+                        let r = rockslop::newstock::Report { new, picked: f.board, screens: vec![(f.board, screen::Shows::Right)], keys: out.keys, rockbox };
+                        println!("rockslop hasn't seen this stock version before. If Rockbox works on the player, you can tell us on GitHub, where everyone can read it. This is all that is sent:\n{}To send it, open:\n{}", r.text(), r.url());
+                    }
                     return Ok(());
                 }
                 Event::Failed(e) => {

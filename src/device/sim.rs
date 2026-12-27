@@ -50,6 +50,8 @@ pub struct Sim {
     /// with an unknown board: a device record rockslop doesn't know (the
     /// probe says so), else none (only the backup can tell)
     pub odd_record: bool,
+    /// the last install met a stock version rockslop doesn't list
+    new: bool,
     /// the first card is of this filesystem (the demo's `--card-fs exfat`);
     /// the next one, after SYNC THE CARD, is FAT32
     pub card_fs: Option<String>,
@@ -87,6 +89,7 @@ impl Sim {
             lang: None,
             really: None,
             odd_record: false,
+            new: false,
             card_fs: None,
             rescue: false,
             synced: false,
@@ -547,6 +550,7 @@ impl Sim {
             ev.send(Event::Board(id.clone()));
             // a stock version rockslop hasn't seen: its owner is asked below
             let new = kind == Kind::Yp3 && !id.known() && !self.odd_record;
+            self.new = new;
             if new && ask.is_none() && pick.is_none() {
                 return Err(which_first());
             }
@@ -667,7 +671,10 @@ impl Sim {
             return Ok(());
         }
         let fresh = self.flag.is_some_and(|f| f.how != flag::How::Known && before != Some(f.board));
-        let mut out = Outcome { restored: restoring, stock: restoring, model: self.flag.filter(|_| !restoring), fresh: !restoring && fresh, ..Default::default() };
+        let mut out = Outcome { restored: restoring, stock: restoring, model: self.flag.filter(|_| !restoring), fresh: !restoring && fresh, new: None, ..Default::default() };
+        if self.new && !restoring {
+            out.new = Some(crate::newstock::NewStock { unit: 0x3fa9c21e, firm: (0xE000, 0x1a4c00), loader: "7c1e".repeat(16), table: "9a04".repeat(16), stock: Some("5d02".repeat(16)), version: Some("yp3_2.0.43 2609011200".into()) });
+        }
         if kind == Kind::Yp4 {
             // rockslop can't restart it: the user does, then its card
             out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));

@@ -99,6 +99,7 @@ pub mod consent;
 pub mod device;
 pub mod langslot;
 pub mod log;
+pub mod newstock;
 pub mod pkg;
 pub mod quiz;
 pub mod releases;

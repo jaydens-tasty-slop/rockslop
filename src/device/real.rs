@@ -46,6 +46,16 @@ enum Dev {
     Yp4(Rom),
 }
 
+impl Dev {
+    /// What its keys read, if they were tested.
+    fn keys(&self) -> Vec<String> {
+        match self {
+            Dev::Yp3(y) => y.keys.clone(),
+            _ => Vec::new(),
+        }
+    }
+}
+
 /// Courtesy lock shared with the rockbox-yp3 dev tools, so a flash never
 /// interleaves with their traffic: the family's file (`/tmp/yp3dev.lock`),
 /// held alone. Kept to one port (`usb::PORT_VAR`), as auto-rockbox does:
@@ -1036,9 +1046,10 @@ impl Real {
                 }
             }
         }
+        let keys = d.keys();
         self.reboot(d, kind, None, ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, ..Default::default() }));
+        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, keys, ..Default::default() }));
         Ok(())
     }
 
@@ -1318,7 +1329,10 @@ impl Real {
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
 
-        let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), ..Default::default() };
+        let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
+        if new {
+            out.new = crate::newstock::NewStock::of(&cur, backup::fingerprint(kind, &cur), bk.stock);
+        }
         // rockslop can't restart the YP4 family: the user does, and its
         // Rockbox then shows its card over USB
         if kind == Kind::Yp4 && pkg.files.is_empty() {
@@ -1770,11 +1784,27 @@ fn at_rest(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) ->
 fn one_key(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls, idle: &sl6801_triage::Idle, name: &str) -> Result<Option<Option<sl6801_triage::Press>>, String> {
     let k = KEY_ASK.iter().position(|k| *k == name).unwrap_or(0);
     let (said, samples) = ask(y, ev, t0, true, pulls, idle, &|s| KeyStep::Ask(k, s))?;
-    Ok(match said {
+    let got = match said {
         Said::Got(KeyGot::NotOnPlayer) => Some(None),
         Said::Got(KeyGot::Seen) => sl6801_triage::press(&samples, idle).map(Some),
         _ => None,
-    })
+    };
+    let read = match got {
+        Some(Some(p)) => format!(
+            "{}{}{}",
+            p.ladder.map_or("ladder at rest".into(), |l| format!("0x{l:03x}")),
+            if p.pad_up { " pad low" } else { "" },
+            if p.pad_dn { " pad high" } else { "" }
+        ),
+        Some(None) => "not on the player".into(),
+        None => "not seen".into(),
+    };
+    ev.info(format!("key {name}: {read} (at rest 0x{:03x})", idle.at.ladder));
+    if y.keys.is_empty() {
+        y.keys.push(format!("at rest 0x{:03x}", idle.at.ladder));
+    }
+    y.keys.push(format!("{name} {read}"));
+    Ok(got)
 }
 
 /// The presses of the key test (`ask`'s way): None if the user gave up or a

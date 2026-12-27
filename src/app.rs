@@ -23,7 +23,7 @@ use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, Ident};
 use rockslop::device::{flag, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
-use rockslop::langslot;
+use rockslop::{langslot, newstock};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
 use rockslop::releases::{self, Asset, Flavour, List, Release};
@@ -735,6 +735,9 @@ pub struct App {
     /// with, and those to try next (none: not asked, all of them)
     screen_ask: screen::ScreenAsk,
     tried: Vec<Board>,
+    /// an install on a stock version rockslop doesn't list: what could be
+    /// reported about it
+    news: Option<newstock::Report>,
     next_models: Vec<Board>,
     /// a job agreed to (another model's flag, RETRY), for when the player
     /// is linked
@@ -944,6 +947,7 @@ impl App {
             repick_open: false,
             screen_ask: screen::ScreenAsk::Off,
             tried: Vec::new(),
+            news: None,
             next_models: Vec::new(),
             linked: None,
             clippy: Clippy::new(),
@@ -1035,6 +1039,7 @@ impl App {
                 self.repick_open = false;
                 self.screen_ask = screen::ScreenAsk::Off;
                 self.tried.clear();
+                self.news = None;
                 self.next_models.clear();
                 self.board = None;
                 self.unit = None;
@@ -1850,7 +1855,11 @@ impl App {
                 if is_key_pressed(KeyCode::Escape) {
                     self.go(Screen::Select);
                 } else if self.auto() && self.screen_open() && self.screen_t > 5.0 {
-                    self.shows(rockslop::device::screen::Shows::Right);
+                    match self.screen_ask {
+                        screen::ScreenAsk::Asked(_) => self.shows(rockslop::device::screen::Shows::Right),
+                        _ if self.screen_t > 12.0 => self.screen_ask = screen::ScreenAsk::Off,
+                        _ => {}
+                    }
                 } else if self.credits_due && self.screen_t > CREDITS_AFTER && !self.ui.captured && !self.screen_open() && !self.repick_open {
                     self.go(Screen::Credits);
                 }
