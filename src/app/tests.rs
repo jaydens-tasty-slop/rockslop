@@ -117,6 +117,7 @@ impl Bench {
         assert!(backup::data_dir().starts_with(&data));
         std::fs::create_dir_all(backup::dir()).unwrap();
         let _ = std::fs::remove_file(backup::data_dir().join("waiver"));
+        let _ = std::fs::remove_file(backup::data_dir().join("asked-reports"));
         assert!(!consent::signed());
         // one stock backup, for RETURN TO STOCK
         for old in std::fs::read_dir(backup::dir()).unwrap() {

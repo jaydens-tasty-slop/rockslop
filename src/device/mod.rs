@@ -552,6 +552,9 @@ pub struct Outcome {
     pub new: Option<crate::newstock::NewStock>,
     /// what the keys read, if they were tested
     pub keys: Vec<String>,
+    /// a YP3-S or YP3-A whose keys didn't say it is one: the other of the
+    /// two, for when its arrows go wrong
+    pub other: Option<board::Board>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

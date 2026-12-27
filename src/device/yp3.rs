@@ -129,6 +129,8 @@ pub struct Yp3 {
     chip: Option<u32>,
     /// what the keys tested here read, for a report
     pub keys: Vec<String>,
+    /// and the model they said it is
+    pub tested: Option<super::board::Board>,
 }
 
 fn cdb(cmd: u8, len: u32, addr: u32) -> [u8; 16] {
@@ -158,7 +160,7 @@ impl Yp3 {
         if is_sl6806(serial.as_deref()) {
             return Err(err!(E267, "this is a YP4-family player (YP4, M7 or D30), not a YP3: pick the YP4 family. Nothing was written"));
         }
-        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new() })
+        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new(), tested: None })
     }
 
     /// SCSI INQUIRY: vendor/product string ("SMTLINK DEVICE 2.00").

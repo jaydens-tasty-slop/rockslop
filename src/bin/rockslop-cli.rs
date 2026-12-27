@@ -1896,6 +1896,9 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     if let Some(b) = out.model.map(|f| f.board).filter(|b| out.fresh && screen::asks(*b)) {
                         println!("{}", screen_check(b));
                     }
+                    if let Some(o) = out.other {
+                        println!("If the arrow keys do the wrong thing, it's a {}: rockslop-cli board-flag set {}", o.name(), o.id());
+                    }
                     if let (Some(new), Some(f)) = (out.new, out.model) {
                         // (for whoever opens it: once it's right)
                         let rockbox = package.and_then(|p| Package::open(p).ok()).and_then(|p| p.get("version").map(str::to_string)).unwrap_or_default();

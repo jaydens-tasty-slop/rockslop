@@ -57,6 +57,17 @@ pub fn right_left(right: &Option<Press>, left: &Option<Press>) -> Option<Board> 
     }
 }
 
+/// The other of the YP3-S and YP3-A, for a flag at `b` that the keys
+/// (`tested`) didn't confirm: their screens look alike, their arrows don't.
+pub fn other(b: Board, tested: Option<Board>) -> Option<Board> {
+    match b {
+        _ if tested == Some(b) => None,
+        Board::Yp3S => Some(Board::Yp3A),
+        Board::Yp3A => Some(Board::Yp3S),
+        _ => None,
+    }
+}
+
 /// The one model these presses fit, if exactly one does.
 pub fn looks_like(k: &Keys) -> Option<Board> {
     let high = (0xfc0..=0xfff).contains(&k.idle);
@@ -86,6 +97,14 @@ pub fn looks_like(k: &Keys) -> Option<Board> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_other_of_the_two() {
+        use Board::{Yp3, Yp3A, Yp3S};
+        assert_eq!((other(Yp3S, None), other(Yp3A, None)), (Some(Yp3A), Some(Yp3S)));
+        // (kept against the keys' word: said too)
+        assert_eq!((other(Yp3S, Some(Yp3A)), other(Yp3S, Some(Yp3S)), other(Yp3, None)), (Some(Yp3A), None, None));
+    }
 
     fn ladder(v: u32) -> Option<Press> {
         Some(Press { ladder: Some(v), pad_up: false, pad_dn: false })

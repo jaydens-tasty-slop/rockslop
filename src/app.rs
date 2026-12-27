@@ -735,6 +735,8 @@ pub struct App {
     /// with, and those to try next (none: not asked, all of them)
     screen_ask: screen::ScreenAsk,
     tried: Vec<Board>,
+    /// `Outcome::other`: said until another job
+    other: Option<Board>,
     /// an install on a stock version rockslop doesn't list: what could be
     /// reported about it
     news: Option<newstock::Report>,
@@ -947,6 +949,7 @@ impl App {
             repick_open: false,
             screen_ask: screen::ScreenAsk::Off,
             tried: Vec::new(),
+            other: None,
             news: None,
             next_models: Vec::new(),
             linked: None,
@@ -6007,6 +6010,12 @@ impl App {
             let pr = Rect::new(x0, by + if side { 54.0 } else { 108.0 }, pw, 40.0);
             if ui::button(&mut self.ui, &self.g, pr, label, Tone::Secondary, ba, !self.repick_open) {
                 self.repick_open = true;
+            }
+            // (nothing tested says which of the YP3-S and YP3-A it is, and
+            // their screens look alike)
+            if let Some(o) = self.other {
+                let line = tf("Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.", &[&o.name()]);
+                text::draw_fit(&self.g, Face::Mono, &line, vec2(x0, pr.y + pr.h + 22.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left, room);
             }
         }
         if listing {

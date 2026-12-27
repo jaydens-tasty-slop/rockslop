@@ -188,7 +188,7 @@ impl Sim {
         });
         self.state = Some((Kind::Yp3, Mode::Rockbox));
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { model: self.flag, fresh: self.flag.is_some_and(|f| f.how != flag::How::Known), ..Default::default() }));
+        ev.send(Event::Done(Outcome { model: self.flag, fresh: self.flag.is_some_and(|f| f.how != flag::How::Known), other: self.flag.filter(|f| f.how != flag::How::Known).and_then(|f| super::keytest::other(f.board, self.really)), ..Default::default() }));
         Ok(())
     }
 

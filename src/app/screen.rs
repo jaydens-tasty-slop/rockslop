@@ -21,6 +21,7 @@ pub(super) enum ScreenAsk {
 impl App {
     /// A job wrote a model somebody picked: its screen is asked about.
     pub(super) fn ask_screen(&mut self, o: &rockslop::device::Outcome) {
+        self.other = o.other;
         if let (Some(new), Some(f)) = (&o.new, o.model) {
             let rockbox = self.pkg.as_ref().map(|p| p.version.clone()).unwrap_or_default();
             self.news = Some(newstock::Report { new: new.clone(), picked: f.board, screens: Vec::new(), keys: Vec::new(), rockbox });

@@ -65,6 +65,7 @@ impl App {
         }
         self.reset_job(matches!(cmd, Cmd::Restore { .. }));
         self.screen_ask = super::screen::ScreenAsk::Off;
+        self.other = None;
         if !matches!(cmd, Cmd::Flag(_)) {
             self.tried.clear();
             self.news = None;

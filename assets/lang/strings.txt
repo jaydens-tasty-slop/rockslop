@@ -1011,6 +1011,8 @@ THIS VERSION IS NEW TO US
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
 OPEN THE FORM
 NO THANKS
+# under WRONG MODEL? PICK ANOTHER; {0} = a model's name (YP3-A)
+Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.
 # the key for download mode; the line under it lists each model's
 HOLD ITS KEY
 NO MODEL FITS

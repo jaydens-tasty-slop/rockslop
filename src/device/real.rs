@@ -54,6 +54,14 @@ impl Dev {
             _ => Vec::new(),
         }
     }
+
+    /// `Outcome::other`, for the flag written, if it is new here.
+    fn other(&self, f: Option<flag::Flag>, fresh: bool) -> Option<board::Board> {
+        match self {
+            Dev::Yp3(y) if fresh => f.and_then(|f| keytest::other(f.board, y.tested)),
+            _ => None,
+        }
+    }
 }
 
 /// Courtesy lock shared with the rockbox-yp3 dev tools, so a flash never
@@ -1046,10 +1054,10 @@ impl Real {
                 }
             }
         }
-        let keys = d.keys();
+        let (keys, other) = (d.keys(), d.other(flag, picked));
         self.reboot(d, kind, None, ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, keys, ..Default::default() }));
+        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, keys, other, ..Default::default() }));
         Ok(())
     }
 
@@ -1330,6 +1338,7 @@ impl Real {
         }
 
         let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
+        out.other = d.other(written_flag, out.fresh);
         if new {
             out.new = crate::newstock::NewStock::of(&cur, backup::fingerprint(kind, &cur), bk.stock);
         }
@@ -1745,6 +1754,7 @@ fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<bo
         Some(b) => format!("the key test: it looks like the {}", b.name()),
         None => "the key test couldn't tell".into(),
     });
+    y.tested = looks;
     Ok(looks)
 }
 
@@ -1756,14 +1766,16 @@ fn key_check(y: &mut Yp3, b: board::Board, ev: &Sink) -> Result<Option<board::Bo
         ev.warn("the key ladder's ADC didn't start: the key check can't tell");
         return Ok(None);
     }
-    pressed(y, ev, |y, ev, t0, pulls| {
+    let is = pressed(y, ev, |y, ev, t0, pulls| {
         let idle = at_rest(y, ev, t0, pulls)?;
         let right = one_key(y, ev, t0, pulls, &idle, "RIGHT")?.flatten();
         match keytest::right_of(&right) {
             Some(r) if r != b => Ok(keytest::right_left(&right, &one_key(y, ev, t0, pulls, &idle, "LEFT")?.flatten())),
             r => Ok(r),
         }
-    })
+    })?;
+    y.tested = is;
+    Ok(is)
 }
 
 /// `f`, with the pads' pulls put back after it, whatever happened.
