@@ -6013,7 +6013,7 @@ impl App {
             }
             // (nothing tested says which of the YP3-S and YP3-A it is, and
             // their screens look alike)
-            if let Some(o) = self.other {
+            if let Some(o) = self.other.filter(|_| !listing) {
                 let line = tf("Do the arrow keys do the wrong thing? Then it's a {0}: pick that one.", &[&o.name()]);
                 text::draw_fit(&self.g, Face::Mono, &line, vec2(x0, pr.y + pr.h + 22.0), 12.0, pal::alpha(pal::AMBER, ba), Align::Left, room);
             }
