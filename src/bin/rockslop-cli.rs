@@ -1831,7 +1831,10 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                         Some(m) => say(&format!("This is a {m}: a player rockslop knows (rockslop-cli releases shows whether Rockbox is out for it). Something not working? Report a bug at the address below, and attach the archive there.")),
                         None => say("Open a new-player issue at the address below, and attach the archive there, with photos of the front, the back and every edge if you can."),
                     }
-                    say(&format!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL));
+                    // (what USB tells has nothing private in it)
+                    if r.firmware {
+                        say(&format!("{} If you'd rather not post that publicly, email it to {} instead, with the issue's number in the subject.", triage::KIT_PRIVATE, triage::KIT_EMAIL));
+                    }
                     println!("{}/new{}", rockslop::ISSUES, if r.known.is_some() { "" } else { "?template=new-player.yml" });
                     if filled {
                         println!("The same address with the form filled in is long, so it is in this file: {}", link.display());

@@ -8,6 +8,7 @@
     winvm.py shot OUT.png
     winvm.py key ret | key ctrl-a | type 'text' | click X Y   (X Y in screenshot pixels)
     winvm.py attach BUS-PORT SERIAL | detach
+    winvm.py fake SOCKET | unfake  a made-up player (tools/fakeusb.py)
     winvm.py status
     winvm.py stop [--discard]      clean shutdown; --discard deletes the overlay
 
@@ -276,6 +277,16 @@ def detach():
     qmp(("device_del", {"id": "player"}))
 
 
+def fake(path):
+    qmp(("chardev-add", {"id": "fake", "backend": {"type": "socket", "data": {
+            "addr": {"type": "unix", "data": {"path": os.path.abspath(path)}}, "server": False}}}),
+        ("device_add", {"driver": "usb-redir", "bus": "xhci.0", "id": "fakeusb", "chardev": "fake"}))
+
+
+def unfake():
+    qmp(("device_del", {"id": "fakeusb"}))  # takes its chardev along
+
+
 def stop(args):
     run = pids()
     if "qemu" in run:
@@ -335,6 +346,10 @@ def main(argv):
         attach(*args)
     elif cmd == "detach":
         detach()
+    elif cmd == "fake":
+        fake(args[0])
+    elif cmd == "unfake":
+        unfake()
     elif cmd == "status":
         status()
     elif cmd == "stop":
