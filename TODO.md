@@ -171,7 +171,7 @@ changes nothing on the player; Rockbox guesses at every start.
   T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
   Rockbox on it: no stock hash until the owner's first backup.
   No proven way to tell the two apart (F-0307); its table's FIRM length,
-  0x1c7488, is only a tiebreak. Not to be taken as a T28M: 4-bit SD,
+  0x1c7488, is only a tiebreak. Not to be taken as a T28M:
   another panel list, charge 200, not 300 (F-0304, F-0306). A board of its
   own here once it has a build.
 - rockbox issue 5's unit (table sha256 4dad6e02, FIRM 0x1b16f0): board not

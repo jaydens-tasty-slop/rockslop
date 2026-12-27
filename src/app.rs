@@ -1400,8 +1400,10 @@ impl App {
                 // asks for them: set_past_asks is the CLI's)
                 Event::Past(_) => rockslop::device::put_past_input(true),
                 Event::Model(m) => {
-                    if let Some(ModelStep::Ask { models, .. }) = &m {
-                        self.job.model_choices = models.clone();
+                    match &m {
+                        Some(ModelStep::Ask { models, .. }) => self.job.model_choices = models.clone(),
+                        Some(ModelStep::Differs { had, pick }) => self.job.model_choices = vec![*pick, *had],
+                        _ => {}
                     }
                     self.job.model_t = m.is_some().then_some(self.time);
                     if m.is_some() && self.job.model.is_none() {
@@ -1818,6 +1820,7 @@ impl App {
                         Some(ModelStep::Ask { failed: false, .. }) if self.time - t0 > 4.0 => Some(ModelInput::Test),
                         Some(ModelStep::Ask { failed: true, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Leave),
                         Some(ModelStep::Looks(_)) if self.time - t0 > 3.0 => Some(ModelInput::Yes),
+                        Some(ModelStep::Differs { pick, .. }) if self.time - t0 > 3.0 => Some(ModelInput::Pick(pick)),
                         _ => None,
                     };
                     if let Some(a) = answer {
@@ -5450,6 +5453,13 @@ impl App {
                     buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(*o)));
                 }
                 buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+            }
+            // a second install, and another model picked than the flag's
+            (Some(ModelStep::Differs { had, pick }), None) => {
+                say(self, &mut y, &tf("Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?", &[&had.name(), &pick.name()]), 15.0, pal::ACID);
+                y += 6.0;
+                buttons.push((tf("IT'S A {0}", &[&pick.name()]), Tone::Primary, ModelInput::Pick(pick)));
+                buttons.push((tf("IT'S A {0}", &[&had.name()]), Tone::Secondary, ModelInput::Pick(had)));
             }
             (None, None) => {}
         }

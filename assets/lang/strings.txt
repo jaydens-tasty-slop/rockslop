@@ -970,6 +970,8 @@ LEAVE IT TO ROCKBOX
 The keys look like a {0}. Is it?
 YES, A {0}
 NO, IT'S A {0}
+# a second install: {0} = the model the player is set to, {1} = the one picked
+Rockbox on this player is set to the {0}, but you picked the {1}. Which is it?
 
 # the done screen, after an install on the YP3 family: the model went in the
 # player's flash; picking another rewrites only that

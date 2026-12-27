@@ -1131,13 +1131,13 @@ impl Real {
         // build can't say and there's no flag to go by
         let had = (kind == Kind::Yp3).then(|| flag::on(&cur)).flatten();
         let (mut pick, asking) = flag::start(&told, had, pick);
-        let asking = asking && ask.is_some() && kind == Kind::Yp3;
+        let asking = if ask.is_some() && kind == Kind::Yp3 { asking } else { flag::Question::None };
         if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
-            ev.info(format!("its model flag stays: {} ({})", f.board.id(), f.how.text()));
+            ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
         }
         // a model chosen by hand goes in the flag over the firmware's word
         // (`ask`: the app's, else the command line's way to change it)
-        let over = pick.filter(|_| kind == Kind::Yp3 && !asking).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli)));
+        let over = pick.filter(|_| kind == Kind::Yp3 && asking == flag::Question::None).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli)));
         match board::fits(&pkg.boards(), &id) {
             Ok(()) if over.is_some() => ev.warn(over.unwrap_or_default()),
             // the player plugged in isn't the one picked: say so plainly
@@ -1174,10 +1174,16 @@ impl Real {
             None => self.stock.remove(&kind),
         };
 
-        // a build that can't say which model: nothing is written yet, so
-        // the user is asked now
-        if let (Some(how), Dev::Yp3(y), true) = (ask, &mut d, asking) {
-            pick = ask_model(ev, &model_choices(&told, &pkg.boards()), how, &mut |models| key_test(y, models, ev))?;
+        // a build that can't say which model, or a pick that isn't the
+        // player's own flag: nothing is written yet, so the user is asked now
+        if let (Some(how), Dev::Yp3(y)) = (ask, &mut d) {
+            pick = ask_model(ev, asking, pick, &told, &model_choices(&told, &pkg.boards()), how, &mut |t| match t {
+                KeyTest::Models(models) => key_test(y, models, ev),
+                KeyTest::Check(b) => key_check(y, b, ev),
+            })?;
+            if let Some(w) = pick.filter(|_| asking != flag::Question::None).and_then(|(m, how)| flag::against(&told, m, how)) {
+                ev.warn(w);
+            }
         }
 
         ev.phase(Phase::Verify);
@@ -1653,13 +1659,7 @@ fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<bo
         ev.warn("the key ladder's ADC didn't start: the key test can't tell");
         return Ok(None);
     }
-    let pulls = sl6801_triage::pulls(y)?;
-    let t0 = Instant::now();
-    let r = press_keys(y, ev, t0, &pulls);
-    let back = sl6801_triage::pulls_back(y, &pulls);
-    ev.send(Event::Keys(None));
-    back?;
-    let looks = r?.and_then(|k| keytest::looks_like(&k)).filter(|b| models.contains(b));
+    let looks = pressed(y, ev, press_keys)?.and_then(|k| keytest::looks_like(&k)).filter(|b| models.contains(b));
     ev.info(match looks {
         Some(b) => format!("the key test: it looks like the {}", b.name()),
         None => "the key test couldn't tell".into(),
@@ -1667,9 +1667,36 @@ fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<bo
     Ok(looks)
 }
 
-/// The presses of the key test (`ask`'s way): None if the user gave up or a
-/// key wasn't seen.
-fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) -> Result<Option<keytest::Keys>, String> {
+/// The check of a YP3-S or YP3-A picked (`b`): Right, and Left too if Right
+/// isn't that one's. What it is, if they say. Best effort: a player that
+/// answers no more says so in the steps after this.
+fn key_check(y: &mut Yp3, b: board::Board, ev: &Sink) -> Result<Option<board::Board>, String> {
+    if !sl6801_triage::ladder_on(y)? {
+        ev.warn("the key ladder's ADC didn't start: the key check can't tell");
+        return Ok(None);
+    }
+    pressed(y, ev, |y, ev, t0, pulls| {
+        let idle = at_rest(y, ev, t0, pulls)?;
+        let right = one_key(y, ev, t0, pulls, &idle, "RIGHT")?.flatten();
+        match keytest::right_of(&right) {
+            Some(r) if r != b => Ok(keytest::right_left(&right, &one_key(y, ev, t0, pulls, &idle, "LEFT")?.flatten())),
+            r => Ok(r),
+        }
+    })
+}
+
+/// `f`, with the pads' pulls put back after it, whatever happened.
+fn pressed<T>(y: &mut Yp3, ev: &Sink, f: impl FnOnce(&mut Yp3, &Sink, Instant, &sl6801_triage::Pulls) -> Result<T, String>) -> Result<T, String> {
+    let pulls = sl6801_triage::pulls(y)?;
+    let r = f(y, ev, Instant::now(), &pulls);
+    let back = sl6801_triage::pulls_back(y, &pulls);
+    ev.send(Event::Keys(None));
+    back?;
+    r
+}
+
+/// The keys at rest, hands off.
+fn at_rest(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) -> Result<sl6801_triage::Idle, String> {
     let (mut rest, r0, mut said) = (Vec::new(), Instant::now(), u32::MAX);
     while r0.elapsed() < Duration::from_secs(KEYS_REST as u64) {
         let left = KEYS_REST - r0.elapsed().as_secs() as u32;
@@ -1679,19 +1706,27 @@ fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls)
         }
         rest.push(sl6801_triage::sample(y, t0, true, pulls)?);
     }
-    let idle = sl6801_triage::idle(&rest);
+    Ok(sl6801_triage::idle(&rest))
+}
+
+/// One key of `KEY_ASK`, pressed once. Some(None): not on the player; None:
+/// no answer.
+fn one_key(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls, idle: &sl6801_triage::Idle, name: &str) -> Result<Option<Option<sl6801_triage::Press>>, String> {
+    let k = KEY_ASK.iter().position(|k| *k == name).unwrap_or(0);
+    let (said, samples) = ask(y, ev, t0, true, pulls, idle, &|s| KeyStep::Ask(k, s))?;
+    Ok(match said {
+        Said::Got(KeyGot::NotOnPlayer) => Some(None),
+        Said::Got(KeyGot::Seen) => sl6801_triage::press(&samples, idle).map(Some),
+        _ => None,
+    })
+}
+
+/// The presses of the key test (`ask`'s way): None if the user gave up or a
+/// key wasn't seen.
+fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls) -> Result<Option<keytest::Keys>, String> {
+    let idle = at_rest(y, ev, t0, pulls)?;
     let mut keys = keytest::Keys { idle: idle.at.ladder, ..Default::default() };
-    let index = |name: &str| KEY_ASK.iter().position(|k| *k == name).unwrap_or(0);
-    // Some(None): not on the player; None: no answer
-    let one = |name: &str, y: &mut Yp3| -> Result<Option<Option<sl6801_triage::Press>>, String> {
-        let k = index(name);
-        let (said, samples) = ask(y, ev, t0, true, pulls, &idle, &|s| KeyStep::Ask(k, s))?;
-        Ok(match said {
-            Said::Got(KeyGot::NotOnPlayer) => Some(None),
-            Said::Got(KeyGot::Seen) => sl6801_triage::press(&samples, &idle).map(Some),
-            _ => None,
-        })
-    };
+    let one = |name: &str, y: &mut Yp3| one_key(y, ev, t0, pulls, &idle, name);
     match one("RIGHT", y)? {
         None => return Ok(None),
         Some(Some(right)) => {

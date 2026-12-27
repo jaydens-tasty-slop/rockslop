@@ -237,8 +237,12 @@ pub enum ModelStep {
     /// which model is it? `models`: what it can be; `failed`: a key test
     /// just ran and didn't tell
     Ask { models: Vec<board::Board>, failed: bool },
-    /// the key test says it looks like this one
+    /// the key test, or the one key pressed after a pick, says it looks
+    /// like this one
     Looks(board::Board),
+    /// a second install: the player's flag says `had`, the user picked
+    /// `pick`
+    Differs { had: board::Board, pick: board::Board },
 }
 
 /// The user's answer to `ModelStep` (`Hub::model_input`).
@@ -294,17 +298,34 @@ pub fn model_choices(told: &[board::Board], pkg: &[String]) -> Vec<board::Board>
     all.into_iter().filter(|b| pkg.iter().any(|p| p == b.id())).collect()
 }
 
-/// The install's question about the model, for a build that can't say
-/// (before anything is written): the user picks a model, has its keys
-/// tested (`test` runs that and says what it looks like) and confirms, or
-/// leaves it (None: no flag; Rockbox tells the model itself). `how`: how a
-/// model chosen directly is recorded.
+/// What `ask_model`'s `test` runs: the key test, among these models, or
+/// the check of a YP3-S or YP3-A picked: Right, then Left if Right isn't
+/// that one's.
+pub enum KeyTest<'a> {
+    Models(&'a [board::Board]),
+    Check(board::Board),
+}
+
+/// The install's question about the model (`q`), before anything is
+/// written: the user picks a model, has its keys tested (`test` runs that
+/// and says what it looks like) and confirms, or leaves it (None: no flag;
+/// Rockbox tells the model itself). `start`: the model to go on with where
+/// nothing is asked, or nobody answers which of two it is. `told`: what the
+/// firmware says it can be. `how`: how a model chosen directly is recorded.
+///
+/// A YP3-S or YP3-A chosen directly, where the firmware doesn't say so, is
+/// checked by a press of Right, and Left too if that is the other's: then
+/// the user is asked. Presses that are neither's, or none, change nothing.
 pub fn ask_model(
     ev: &Sink,
+    q: flag::Question,
+    start: Option<(board::Board, flag::How)>,
+    told: &[board::Board],
     models: &[board::Board],
     how: flag::How,
-    test: &mut dyn FnMut(&[board::Board]) -> Result<Option<board::Board>, String>,
+    test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>,
 ) -> Result<Option<(board::Board, flag::How)>, String> {
+    use board::Board::{Yp3A, Yp3S};
     let wait = |ev: &Sink| -> Result<ModelInput, String> {
         let t0 = std::time::Instant::now();
         loop {
@@ -315,35 +336,64 @@ pub fn ask_model(
                 return Err(cancelled());
             }
             if t0.elapsed() > Duration::from_secs(MODEL_WAIT as u64) {
-                ev.warn("nobody answered the question about the model: no flag is written");
+                ev.warn("nobody answered the question about the model");
                 return Ok(ModelInput::Leave);
             }
             std::thread::sleep(Duration::from_millis(50));
         }
     };
-    let mut failed = false;
-    let answer = 'ask: loop {
-        ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed })));
-        match wait(ev)? {
-            ModelInput::Leave => break None,
-            ModelInput::Pick(b) if models.contains(&b) => break Some((b, how)),
-            ModelInput::Test => match test(models)?.filter(|b| models.contains(b)) {
-                None => failed = true,
-                Some(b) => {
-                    ev.send(Event::Model(Some(ModelStep::Looks(b))));
-                    loop {
-                        match wait(ev)? {
-                            ModelInput::Yes => break 'ask Some((b, flag::How::Tested)),
-                            ModelInput::Pick(o) if models.contains(&o) => break 'ask Some((o, how)),
-                            ModelInput::Leave => break 'ask None,
-                            _ => {}
-                        }
-                    }
-                }
-            },
-            _ => {}
+    let looks = |ev: &Sink, b| -> Result<Option<(board::Board, flag::How)>, String> {
+        ev.send(Event::Model(Some(ModelStep::Looks(b))));
+        loop {
+            match wait(ev)? {
+                ModelInput::Yes => return Ok(Some((b, flag::How::Tested))),
+                ModelInput::Pick(o) if models.contains(&o) => return Ok(Some((o, how))),
+                ModelInput::Leave => return Ok(None),
+                _ => {}
+            }
         }
     };
+    let mut failed = false;
+    // the answer, and whether it was chosen directly just now
+    let (mut answer, direct) = match q {
+        flag::Question::None => (start, start.is_some_and(|(_, h)| h == flag::How::Cli)),
+        flag::Question::Differs { had, pick } => {
+            ev.send(Event::Model(Some(ModelStep::Differs { had, pick })));
+            loop {
+                match wait(ev)? {
+                    ModelInput::Pick(b) if b == had => break (start, false),
+                    ModelInput::Pick(b) if b == pick => break (Some((b, how)), true),
+                    ModelInput::Leave => {
+                        ev.warn(format!("the player stays set to the {}", had.name()));
+                        break (start, false);
+                    }
+                    _ => {}
+                }
+            }
+        }
+        flag::Question::Which => loop {
+            ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed })));
+            match wait(ev)? {
+                ModelInput::Leave => break (None, false),
+                ModelInput::Pick(b) if models.contains(&b) => break (Some((b, how)), true),
+                ModelInput::Test => match test(KeyTest::Models(models))?.filter(|b| models.contains(b)) {
+                    None => failed = true,
+                    Some(b) => break (looks(ev, b)?, false),
+                },
+                _ => {}
+            }
+        },
+    };
+    if let Some((b @ (Yp3S | Yp3A), _)) = answer.filter(|(b, _)| direct && told != [*b]) {
+        match test(KeyTest::Check(b))? {
+            Some(l) if l == b => ev.ok(format!("the key check: Right is the {}'s", b.name())),
+            Some(l) if models.contains(&l) => {
+                ev.warn(format!("the key check: Right and Left are the {}'s, not the {}'s", l.name(), b.name()));
+                answer = looks(ev, l)?;
+            }
+            _ => ev.info(format!("the key check couldn't tell: going on with the {}, as picked", b.name())),
+        }
+    }
     ev.send(Event::Model(None));
     Ok(answer)
 }

@@ -179,17 +179,32 @@ pub fn foreign(named: &[Board], b: Board) -> Option<String> {
     Some(err!(E162, "this player is the {names}: a model flag for the {} is not for it. Nothing was written", b.name()))
 }
 
+/// What an install has to ask about the model.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Question {
+    None,
+    /// the build can't say, and there's no flag to go by
+    Which,
+    /// the player's flag says `had`, the user picked `pick`
+    Differs { had: Board, pick: Board },
+}
+
 /// Where an install's model starts, before anyone is asked: a model named
 /// on the command line; else the unit's own flag (`had`, from `on`), unless
 /// it was written as a known build that `boards` no longer names alone;
-/// else the pick. And whether to ask: a build that can't say, with no flag
-/// of its own to go by.
-pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, bool) {
+/// else the pick. And what to ask: which model, for a build that can't say
+/// with no flag of its own to go by; which of the two, for a pick that
+/// isn't the flag's model (but where the flag is a known build's: the
+/// firmware itself says that one).
+pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, Question) {
     let kept = had.filter(|f| f.how != How::Known || boards == [f.board]);
     match (pick, kept) {
-        (Some(p @ (_, How::Cli)), _) => (Some(p), false),
-        (_, Some(f)) => (Some((f.board, f.how)), false),
-        (p, None) => (p, boards.len() != 1),
+        (Some(p @ (_, How::Cli)), _) => (Some(p), Question::None),
+        (p, Some(f)) => {
+            let other = p.map(|(b, _)| b).filter(|b| *b != f.board && f.how != How::Known && b.target() == f.board.target());
+            (Some((f.board, f.how)), other.map_or(Question::None, |pick| Question::Differs { had: f.board, pick }))
+        }
+        (p, None) => (p, if boards.len() != 1 { Question::Which } else { Question::None }),
     }
 }
 
@@ -334,25 +349,32 @@ mod tests {
         assert_eq!(choose(&[], gui(Yp4), 7), None);
     }
 
-    /// A reinstall keeps the model the unit was given, without asking
-    /// again; a model named on the command line replaces it.
+    /// A reinstall keeps the model the unit was given, but asks when the
+    /// pick is another; a model named on the command line replaces it.
     #[test]
     fn where_an_install_starts() {
         use Board::*;
         let had = |board, how| Some(Flag { board, how, firm: 7 });
         let (gui, cli) = (Some((Yp3, How::Gui)), Some((Yp3S, How::Cli)));
         // nothing on it: a shared or unknown build asks, a known one doesn't
-        assert_eq!(start(&[Yp3, Yp3A], None, gui), (gui, true));
-        assert_eq!(start(&[], None, None), (None, true));
-        assert_eq!(start(&[Yp3A], None, None), (None, false));
-        // its own flag stands, whatever the app had selected
-        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), gui), (Some((Yp3A, How::Tested)), false));
-        assert_eq!(start(&[Yp3], had(Yp3A, How::Gui), gui), (Some((Yp3A, How::Gui)), false));
-        assert_eq!(start(&[Yp3A], had(Yp3A, How::Known), None), (Some((Yp3A, How::Known)), false));
+        assert_eq!(start(&[Yp3, Yp3A], None, gui), (gui, Question::Which));
+        assert_eq!(start(&[], None, None), (None, Question::Which));
+        assert_eq!(start(&[Yp3A], None, None), (None, Question::None));
+        // its own flag, and another pick: which of the two is asked
+        let differs = Question::Differs { had: Yp3A, pick: Yp3 };
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), gui), (Some((Yp3A, How::Tested)), differs));
+        assert_eq!(start(&[Yp3], had(Yp3A, How::Gui), gui), (Some((Yp3A, How::Gui)), differs));
+        assert_eq!(start(&[], had(Yp3S, How::Gui), Some((Yp3A, How::Gui))), (Some((Yp3S, How::Gui)), Question::Differs { had: Yp3S, pick: Yp3A }));
+        // the same pick, none, a known build's, or a model with another
+        // Rockbox: nothing to ask
+        assert_eq!(start(&[], had(Yp3, How::Cli), gui), (Some((Yp3, How::Cli)), Question::None));
+        assert_eq!(start(&[], had(Yp3A, How::Gui), None), (Some((Yp3A, How::Gui)), Question::None));
+        assert_eq!(start(&[Yp3A], had(Yp3A, How::Known), gui), (Some((Yp3A, How::Known)), Question::None));
+        assert_eq!(start(&[], had(Yp3A, How::Gui), Some((Yp3T28m, How::Gui))), (Some((Yp3A, How::Gui)), Question::None));
         // but not a known build's flag that the build no longer names
-        assert_eq!(start(&[Yp3, Yp3A], had(Yp3, How::Known), None), (None, true));
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3, How::Known), None), (None, Question::Which));
         // a model named on the command line wins
-        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), cli), (cli, false));
+        assert_eq!(start(&[Yp3, Yp3A], had(Yp3A, How::Tested), cli), (cli, Question::None));
     }
 
     /// A choice the firmware disagrees with is said plainly, with the way

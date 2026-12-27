@@ -562,28 +562,33 @@ impl Sim {
             let had = self.flag.filter(|_| kind == Kind::Yp3);
             let (started, asking) = flag::start(&told, had, pick);
             pick = started;
-            let asking = asking && ask.is_some() && kind == Kind::Yp3;
+            let asking = if ask.is_some() && kind == Kind::Yp3 { asking } else { flag::Question::None };
             if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
-                ev.info(format!("its model flag stays: {} ({})", f.board.id(), f.how.text()));
+                ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
             }
-            if let Some(w) = pick.filter(|_| kind == Kind::Yp3 && !asking).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli))) {
+            if let Some(w) = pick.filter(|_| kind == Kind::Yp3 && asking == flag::Question::None).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli))) {
                 ev.warn(w);
             }
-            if let (Some(how), true) = (ask, asking) {
+            if let Some(how) = ask.filter(|_| kind == Kind::Yp3) {
                 let truth = self.really.unwrap_or(board::Board::Yp3A);
                 // the demo package is for every model of the family
                 let boards = pkg.as_ref().map_or_else(|| board::Board::of(kind).map(|b| b.id().to_string()).collect(), Package::boards);
-                pick = ask_model(ev, &model_choices(&told, &boards), how, &mut |_| {
+                pick = ask_model(ev, asking, pick, &told, &model_choices(&told, &boards), how, &mut |t| {
                     for s in (1..=3).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(700);
                     }
-                    for k in ["RIGHT", "LEFT"] {
-                        ev.send(Event::Keys(Some(KeyStep::Ask(KEY_ASK.iter().position(|n| *n == k).unwrap_or(0), keys_ask()))));
+                    let keys: &[&str] = if matches!(t, KeyTest::Check(b) if b == truth) { &["RIGHT"] } else { &["RIGHT", "LEFT"] };
+                    let mut seen = true;
+                    for k in keys {
+                        ev.send(Event::Keys(Some(KeyStep::Ask(KEY_ASK.iter().position(|n| n == k).unwrap_or(0), keys_ask()))));
                         self.nap(1500);
+                        seen &= key_input().is_none();
                     }
                     ev.send(Event::Keys(None));
-                    Ok(Some(truth))
+                    // (the check knows only these two)
+                    let tells = matches!(t, KeyTest::Models(_)) || matches!(truth, board::Board::Yp3S | board::Board::Yp3A);
+                    Ok(Some(truth).filter(|_| seen && tells))
                 })?;
             }
             if kind == Kind::Ts17 {
@@ -1103,5 +1108,53 @@ mod tests {
         // a test that can't tell (a model this build doesn't fit): asked again
         let (f, asked) = run(Yp3S, vec![ModelInput::Test, ModelInput::Pick(Yp3A)]);
         assert_eq!((f, asked), (want(Yp3A, flag::How::Gui), vec![ask(false), ask(true)]));
+        // a YP3-S or YP3-A picked is checked by Right: right, wrong (and
+        // the owner agrees, or doesn't), and a player that is neither
+        let run_as = |really, boards: Vec<board::Board>, had: Option<flag::Flag>, pick: Option<(board::Board, flag::How)>, answers: Vec<ModelInput>| {
+            let (tx, rx) = std::sync::mpsc::channel();
+            let mut sim = Sim::new(400.0, None);
+            (sim.board, sim.really, sim.flag) = (Some(boards), Some(really), had);
+            let job = std::thread::spawn(move || {
+                let cmd = Cmd::Flash { kind: Kind::Yp3, package: PathBuf::from("demo.tar.xz"), any_board: false, model: None, pick, ask: Some(flag::How::Gui), lang: None };
+                sim.run(cmd, &Sink(tx)).unwrap();
+                sim.flag
+            });
+            let (mut answers, mut asked, mut keys) = (answers.into_iter(), Vec::new(), Vec::new());
+            for e in rx {
+                match e {
+                    Event::Model(Some(step)) => {
+                        if let Some(a) = answers.next() {
+                            put_model_input(a);
+                        }
+                        asked.push(step);
+                    }
+                    Event::Keys(Some(KeyStep::Ask(k, _))) => keys.push(KEY_ASK[k]),
+                    _ => {}
+                }
+            }
+            (job.join().unwrap(), asked, keys)
+        };
+        let sa = || vec![Yp3S, Yp3A];
+        let which = ModelStep::Ask { models: sa(), failed: false };
+        let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3A)]);
+        assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![which.clone()], vec!["RIGHT"]));
+        let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3S), ModelInput::Yes]);
+        assert_eq!(r, (want(Yp3A, flag::How::Tested), vec![which.clone(), ModelStep::Looks(Yp3A)], vec!["RIGHT", "LEFT"]));
+        let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3S), ModelInput::Pick(Yp3S)]);
+        assert_eq!(r.0, want(Yp3S, flag::How::Gui));
+        let r = run_as(Yp3, sa(), None, None, vec![ModelInput::Pick(Yp3S)]);
+        assert_eq!((r.0, r.1), (want(Yp3S, flag::How::Gui), vec![which]), "couldn't tell: the pick stands");
+        // a second install: the flag's model, another picked, both named;
+        // the new one is checked, the old one stands as it was
+        let had = |b| want(b, flag::How::Gui);
+        let gui = |b| Some((b, flag::How::Gui));
+        let differs = ModelStep::Differs { had: Yp3S, pick: Yp3A };
+        let r = run_as(Yp3A, sa(), had(Yp3S), gui(Yp3A), vec![ModelInput::Pick(Yp3A)]);
+        assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![differs.clone()], vec!["RIGHT"]));
+        let r = run_as(Yp3A, sa(), had(Yp3S), gui(Yp3A), vec![ModelInput::Pick(Yp3S)]);
+        assert_eq!(r, (want(Yp3S, flag::How::Gui), vec![differs], vec![]));
+        // the same pick: nothing to ask
+        let r = run_as(Yp3A, sa(), had(Yp3A), gui(Yp3A), vec![]);
+        assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![], vec![]));
     }
 }

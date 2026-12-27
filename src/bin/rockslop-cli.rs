@@ -1306,9 +1306,10 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     // `yp3` names the family as often as the model: only another name is a
     // pick for the model flag
     let pick = named.filter(|b| kind == Kind::Yp3 && *b != Board::Yp3).map(|b| (b, flag::How::Cli));
-    // a build that can't say which model it is: asked here, unless a
-    // model was named, there's no one to ask (`--yes`) or no terminal
-    let ask = (kind == Kind::Yp3 && pick.is_none() && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
+    // a build that can't say which model it is is asked for here, and a
+    // YP3-S or YP3-A named is checked by its keys, unless there's no one to
+    // ask (`--yes`) or no terminal
+    let ask = (kind == Kind::Yp3 && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask, lang: o.player_lang.clone() });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
@@ -1755,6 +1756,18 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                                 "The keys look like the {}: {}. Is that right? Press Enter for yes, or type the number of another model, or l to leave it to Rockbox's own guess, then press Enter.",
                                 b.name(),
                                 feel(*b)
+                            ));
+                        }
+                        Some(ModelStep::Differs { had, pick }) => {
+                            choices = vec![*pick, *had];
+                            your_turn(&format!(
+                                "Rockbox on this player is set to the {}, but you picked the {}. Which is it?\n  1 for the {}: {}\n  2 for the {}: {}\nType 1 or 2, then press Enter.",
+                                had.name(),
+                                pick.name(),
+                                pick.name(),
+                                feel(*pick),
+                                had.name(),
+                                feel(*had)
                             ));
                         }
                         None => {}
