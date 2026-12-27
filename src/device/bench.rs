@@ -31,6 +31,8 @@ pub struct Player {
     pub silences: usize,
     /// silent for good after so many commands: no reset helps
     pub deaf_after: usize,
+    /// USB resets it got
+    pub revived: usize,
     silent: bool,
     /// INIT since the last reset
     init: bool,
@@ -47,7 +49,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, silent: false, init: false, ram: vec![0; 0x40000], regs }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, silent: false, init: false, ram: vec![0; 0x40000], regs }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -91,6 +93,9 @@ impl Player {
         self.heard += 1;
         if self.mode != Mode::Rom || self.cut == Some(self.writes.len()) {
             return Err("the device went away".into());
+        }
+        if self.kind != Kind::Yp4 && self.heard > self.deaf_after {
+            return Err("no answer".into());
         }
         match self.kind {
             Kind::Yp3 => self.sl6801(c, data),
@@ -323,6 +328,7 @@ impl Wire {
     }
     pub fn revive(&mut self) -> Result<(), String> {
         let mut p = self.0.borrow_mut();
+        p.revived += 1;
         if p.mode != Mode::Rom || p.cut == Some(p.writes.len()) {
             return Err("the device went away".into());
         }
@@ -1699,10 +1705,69 @@ mod tests {
             let dies = job(s, install(), false, &data, &stands).1.heard - (0x3fc000 - firm) / 0x1000 - 100;
             let p = Player { deaf_after: dies, ..Player::new(Kind::Yp4, "5-1", s.flash.clone()) };
             let (r, p) = run(p, install(), false, &data, &stands);
-            assert_eq!(r, Err("no answer".into()), "{name}: an end to it");
+            let e = r.unwrap_err();
+            assert!(e.starts_with("E285: ") && e.contains("partly written") && e.contains("(YP4: M; M7: POWER + VOL-; D30: VOL-)"), "{name}: {e}");
             assert!(p.writes.len() > 2 && p.flash != want, "{name}: it was in the middle ({} writes)", p.writes.len());
             assert!(p.heard - dies < 40, "{name}: {} commands after", p.heard - dies);
             assert!(p.writes.iter().all(|&(a, b)| a as usize >= firm && b as usize <= firm + core.len()), "{name}: only the image's sectors");
+        }
+    }
+
+    /// Lost for good, the message has the picked model's own key, and says
+    /// whether anything was written.
+    #[test]
+    fn a_lost_rom_says_the_models_key() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("lost"));
+        for (name, board, key) in [("YP4 ", Board::Yp4, "hold M while"), ("M7 ", Board::M7, "hold POWER + VOL- while"), ("D30", Board::D30, "hold VOL- while")] {
+            let s = all.iter().find(|s| s.name.starts_with(name)).unwrap();
+            let image = dir.join(format!("{}.img", board.id()));
+            keep(&image, &s.flash);
+            let mut on = s.flash.clone();
+            on[0x20000..0x60000].copy_from_slice(&noise(620, 0x40000));
+            let back = || Cmd::Restore { kind: Kind::Yp4, image: image.clone(), force: false, unsummed: false };
+            let whole = run(Player::new(Kind::Yp4, "5-1", on.clone()), back(), false, &dir.join("data"), &stands);
+            assert_eq!(whole.0, Ok(()), "{name}");
+            for (deaf_after, says, wrote) in [(300, "Nothing was written.", false), (whole.1.heard - 1100, "partly written", true)] {
+                let mut real = Real::new();
+                real.run(Cmd::Pick(board), &Sink(std::sync::mpsc::channel().0)).unwrap();
+                let p = Player { deaf_after, ..Player::new(Kind::Yp4, "5-1", on.clone()) };
+                let (r, p, _) = run_by(real, p, back(), false, &dir.join("data"), &stands);
+                let e = r.unwrap_err();
+                assert!(e.starts_with("E285: ") && e.contains(key) && e.contains(says), "{name}: {e}");
+                assert_eq!(!p.writes.is_empty(), wrote, "{name}: {says}");
+                assert_eq!(p.revived, 15, "{name}");
+            }
+        }
+    }
+
+    /// The other families' ROMs are not the SL6806's: one that goes silent
+    /// gets no USB reset and no second try, wherever in the install.
+    #[test]
+    fn only_the_yp4_family_is_reset() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("no-reset"));
+        for s in all.iter().filter(|s| s.kind != Kind::Yp4 && !s.name.contains("Rockbox on it")) {
+            let image = dir.join("stock.bin");
+            keep(&image, &s.flash);
+            let mut on = s.flash.clone();
+            on[0x20000..0x28000].copy_from_slice(&noise(630, 0x8000));
+            let go = |deaf_after| {
+                let p = Player { deaf_after, ..Player::new(s.kind, "5-1", on.clone()) };
+                run(p, Cmd::Restore { kind: s.kind, image: image.clone(), force: true, unsummed: true }, true, &dir.join("data"), &stands)
+            };
+            // (the second reads less: the first one's backup has it)
+            assert_eq!(go(usize::MAX).0, Ok(()), "{}", s.name);
+            let (r, whole) = go(usize::MAX);
+            assert_eq!((r, whole.revived), (Ok(()), 0), "{}", s.name);
+            for i in 1..5 {
+                let at = whole.heard * i / 5;
+                let (r, p) = go(at);
+                assert_eq!(r, Err("no answer".into()), "{} at {at}", s.name);
+                // (the one that failed, and the session's end)
+                assert!(p.heard <= at + 2, "{} at {at}: {} more", s.name, p.heard - at);
+                assert_eq!(p.revived, 0, "{} at {at}", s.name);
+            }
         }
     }
 

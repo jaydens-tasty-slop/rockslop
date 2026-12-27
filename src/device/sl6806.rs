@@ -96,6 +96,8 @@ pub struct Rom {
     tries: u32,
     /// how often it stopped answering, and was reset
     pub silences: u32,
+    /// it went silent, and no try brought it back
+    pub lost: bool,
 }
 
 /// On some units the ROM stops answering now and then in the middle of a
@@ -128,7 +130,7 @@ impl Rom {
         let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| s == Some(SERIAL_SL6806))?, false, true);
         bot.drain();
         match bot.serial() {
-            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false, tries: FIRST_TRIES, silences: 0 }),
+            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false, tries: FIRST_TRIES, silences: 0, lost: false }),
             s => Err(err!(E280, "the player in download mode is not an SL6806 (serial {}): nothing was sent to it", s.unwrap_or_else(|| "unknown".into()))),
         }
     }
@@ -150,12 +152,18 @@ impl Rom {
             let e = match step(self) {
                 Ok(v) => return Ok(v),
                 Err(Fail::Bad(e)) => return Err(e),
-                Err(Fail::Silent(e)) if n >= self.tries => return Err(e),
+                Err(Fail::Silent(e)) if n >= self.tries => {
+                    self.lost = true;
+                    return Err(e);
+                }
                 Err(Fail::Silent(e)) => e,
             };
             crate::log::line("ROM", &format!("{e}: USB reset, try {} of {}", n + 1, self.tries));
             // (unplugged: the first error says more)
-            self.bot.revive(|s| s == Some(SERIAL_SL6806)).map_err(|_| e)?;
+            if self.bot.revive(|s| s == Some(SERIAL_SL6806)).is_err() {
+                self.lost = true;
+                return Err(e);
+            }
             // the kernel's disk driver may ask it something first
             super::pause(Duration::from_millis(if n == 1 { 300 } else { 2000 }));
             self.bot.drain();

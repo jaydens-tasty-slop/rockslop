@@ -657,6 +657,22 @@ impl Real {
     /// The whole flash, as stored (TS17: raw cells). Reuses sectors from
     /// earlier backups when the player's own CRCs say they are identical.
     fn dump(&mut self, d: &mut Dev, ev: &Sink) -> Result<Vec<u8>, String> {
+        self.dump_all(d, ev).map_err(|e| self.lost(d, "Nothing was written.", e))
+    }
+
+    /// `e`, or if a YP4-family player's download mode is lost, the way on.
+    fn lost(&self, d: &Dev, state: &str, e: String) -> String {
+        if !matches!(d, Dev::Yp4(r) if r.lost) {
+            return e;
+        }
+        let key = match self.picked.and_then(board::Board::rom_key) {
+            Some(k) => k.to_string(),
+            None => "its key (YP4: M; M7: POWER + VOL-; D30: VOL-)".into(),
+        };
+        err!(E285, "the player's download mode stopped answering, and trying again didn't bring it back ({e}). {state} Unplug the player and switch it off. Then hold {key} while connecting USB, keep holding until it links, and run the same install or restore again")
+    }
+
+    fn dump_all(&mut self, d: &mut Dev, ev: &Sink) -> Result<Vec<u8>, String> {
         ev.phase(Phase::Backup);
         match d {
             Dev::Yp3(y) => {
@@ -814,6 +830,10 @@ impl Real {
     /// Write every sector of `want` that differs from `cur` (writable window
     /// only), then checksum the result against the player.
     fn program(&mut self, d: &mut Dev, kind: Kind, win: (u32, u32), cur: &[u8], want: &[u8], ev: &Sink) -> Result<usize, String> {
+        self.program_all(d, kind, win, cur, want, ev).map_err(|e| self.lost(d, "Its firmware may be only partly written until this is done again.", e))
+    }
+
+    fn program_all(&mut self, d: &mut Dev, kind: Kind, win: (u32, u32), cur: &[u8], want: &[u8], ev: &Sink) -> Result<usize, String> {
         let g = kind.geometry();
         let ss = g.sector as usize;
         let mut todo: Vec<u32> = (win.0 / g.sector..win.1 / g.sector)
