@@ -27,8 +27,9 @@ pub fn asks(b: Board) -> bool {
 
 /// The models left to try when the screen isn't right, the likeliest first;
 /// none: no model rockslop knows fits. `tried`: every model whose screen
-/// was wrong, this one included.
-pub fn next(tried: &[Board], shows: Shows) -> Vec<Board> {
+/// was wrong, this one included. `known`: the models the player's own
+/// firmware is known for, which go first.
+pub fn next(tried: &[Board], shows: Shows, known: &[Board]) -> Vec<Board> {
     // set up alike: one's wrong screen is the other's too
     let pair = [Yp3, Yp3C];
     let out = |b: &Board| tried.contains(b) || (pair.contains(b) && tried.iter().any(|t| pair.contains(t)));
@@ -37,7 +38,9 @@ pub fn next(tried: &[Board], shows: Shows) -> Vec<Board> {
         (Some(Yp3S | Yp3A), Shows::Inverted) => [Yp3, Yp3C, Yp3S, Yp3A],
         _ => [Yp3S, Yp3A, Yp3, Yp3C],
     };
-    order.into_iter().filter(|b| !out(b)).collect()
+    let mut left: Vec<Board> = order.into_iter().filter(|b| !out(b)).collect();
+    left.sort_by_key(|b| !known.contains(b));
+    left
 }
 
 #[cfg(test)]
@@ -65,7 +68,7 @@ mod tests {
                 let (mut tried, mut set) = (Vec::new(), first);
                 while shown(is, set) != Shows::Right {
                     tried.push(set);
-                    let left = next(&tried, shown(is, set));
+                    let left = next(&tried, shown(is, set), &[]);
                     assert!(!left.iter().any(|b| tried.contains(b)));
                     set = *left.first().unwrap_or_else(|| panic!("{is:?} picked as {first:?}: stuck after {tried:?}"));
                 }
@@ -76,15 +79,18 @@ mod tests {
 
     #[test]
     fn the_likeliest_first_and_an_end() {
-        assert_eq!(next(&[Yp3S], Shows::Inverted), [Yp3, Yp3C, Yp3A]);
-        assert_eq!(next(&[Yp3S], Shows::Garbled), [Yp3A, Yp3, Yp3C]);
-        assert_eq!(next(&[Yp3A], Shows::Garbled), [Yp3S, Yp3, Yp3C]);
+        assert_eq!(next(&[Yp3S], Shows::Inverted, &[]), [Yp3, Yp3C, Yp3A]);
+        assert_eq!(next(&[Yp3S], Shows::Garbled, &[]), [Yp3A, Yp3, Yp3C]);
+        assert_eq!(next(&[Yp3A], Shows::Garbled, &[]), [Yp3S, Yp3, Yp3C]);
         // never a YP3-C for a YP3, or the other way
-        assert_eq!(next(&[Yp3], Shows::Garbled), [Yp3S, Yp3A]);
-        assert_eq!(next(&[Yp3C], Shows::Inverted), [Yp3S, Yp3A]);
+        assert_eq!(next(&[Yp3], Shows::Garbled, &[]), [Yp3S, Yp3A]);
+        assert_eq!(next(&[Yp3C], Shows::Inverted, &[]), [Yp3S, Yp3A]);
+        // its firmware's own model, if that isn't out already
+        assert_eq!(next(&[Yp3], Shows::Garbled, &[Yp3A]), [Yp3A, Yp3S]);
+        assert_eq!(next(&[Yp3A], Shows::Garbled, &[Yp3A]), [Yp3S, Yp3, Yp3C]);
         // another player altogether
-        assert_eq!(next(&[Yp3S, Yp3A, Yp3], Shows::Garbled), []);
-        assert_eq!(next(&[Yp3, Yp3S], Shows::Right), []);
+        assert_eq!(next(&[Yp3S, Yp3A, Yp3], Shows::Garbled, &[]), []);
+        assert_eq!(next(&[Yp3, Yp3S], Shows::Right, &[]), []);
         assert!(!asks(Board::Yp3T28m) && !asks(Board::Yp3V) && !asks(Board::Yp4));
     }
 }

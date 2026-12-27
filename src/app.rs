@@ -737,6 +737,8 @@ pub struct App {
     tried: Vec<Board>,
     /// `Outcome::other`: said until another job
     other: Option<Board>,
+    /// the models the player's own firmware is known for
+    known: Vec<Board>,
     /// an install on a stock version rockslop doesn't list: what could be
     /// reported about it
     news: Option<newstock::Report>,
@@ -950,6 +952,7 @@ impl App {
             screen_ask: screen::ScreenAsk::Off,
             tried: Vec::new(),
             other: None,
+            known: Vec::new(),
             news: None,
             next_models: Vec::new(),
             linked: None,

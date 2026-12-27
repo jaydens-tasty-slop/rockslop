@@ -1663,8 +1663,8 @@ fn feel(b: Board) -> &'static str {
 
 /// After the first start of a model somebody picked: what its screen should
 /// show, and what to do when it doesn't.
-fn screen_check(b: Board) -> String {
-    let set = |s| screen::next(&[b], s).first().map_or("", |n| n.id());
+fn screen_check(b: Board, known: &[Board]) -> String {
+    let set = |s| screen::next(&[b], s, known).first().map_or("", |n| n.id());
     let (inverted, garbled) = (set(screen::Shows::Inverted), set(screen::Shows::Garbled));
     let mut s = format!("Now look at the player's main menu, or ask someone to: is it set to the right model, the {}?\n", b.name());
     s += "  White text on black, with one golden line: yes.\n";
@@ -1912,7 +1912,7 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     }
                     println!("{}", if out.stock { "done: stock firmware restored" } else { "done: unplug the player" });
                     if let Some(b) = out.model.map(|f| f.board).filter(|b| out.fresh && screen::asks(*b)) {
-                        println!("{}", screen_check(b));
+                        println!("{}", screen_check(b, &out.known));
                     }
                     if let Some(o) = out.other {
                         println!("If the arrow keys do the wrong thing, it's a {}: rockslop-cli board-flag set {}", o.name(), o.id());
@@ -2161,8 +2161,9 @@ mod tests {
         for a in ["1 for the YP3-S", "2 for the YP3-A", "t to test its keys", "l to leave it", "press Enter"] {
             assert!(q.contains(a), "{q}");
         }
-        assert!(screen_check(Board::Yp3S).contains("white: no. Try: rockslop-cli board-flag set yp3\n  Garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
-        assert!(screen_check(Board::Yp3).contains("garbled: no. Try: rockslop-cli board-flag set yp3-s\n"));
+        assert!(screen_check(Board::Yp3S, &[]).contains("white: no. Try: rockslop-cli board-flag set yp3\n  Garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
+        assert!(screen_check(Board::Yp3, &[]).contains("garbled: no. Try: rockslop-cli board-flag set yp3-s\n"));
+        assert!(screen_check(Board::Yp3, &[Board::Yp3A]).contains("garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
         assert!(which_model(&[Board::Yp3], true, false).starts_with("The key test couldn't tell"));
     }
 

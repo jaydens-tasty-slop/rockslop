@@ -22,6 +22,7 @@ impl App {
     /// A job wrote a model somebody picked: its screen is asked about.
     pub(super) fn ask_screen(&mut self, o: &rockslop::device::Outcome) {
         self.other = o.other;
+        self.known = o.known.clone();
         if let (Some(new), Some(f)) = (&o.new, o.model) {
             let rockbox = self.pkg.as_ref().map(|p| p.version.clone()).unwrap_or_default();
             self.news = Some(newstock::Report { new: new.clone(), picked: f.board, screens: Vec::new(), keys: Vec::new(), rockbox });
@@ -55,7 +56,7 @@ impl App {
             return;
         }
         self.tried.push(b);
-        self.next_models = screen::next(&self.tried, s).into_iter().filter(|b| self.flag_models().contains(b)).collect();
+        self.next_models = screen::next(&self.tried, s, &self.known).into_iter().filter(|b| self.flag_models().contains(b)).collect();
         if self.next_models.is_empty() {
             self.screen_ask = ScreenAsk::Stuck;
         } else {

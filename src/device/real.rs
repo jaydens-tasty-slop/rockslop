@@ -998,7 +998,7 @@ impl Real {
         let Dev::Yp3(y) = &mut d else { unreachable!("the YP3 family") };
         let table = y.read_sector(yp3::TABLE)?;
         let sector = y.read_sector(flag::SECTOR)?;
-        let mut picked = false;
+        let (mut picked, mut says) = (false, Vec::new());
         let flag = match action {
             FlagAction::Show => {
                 ev.send(Event::Ready);
@@ -1043,6 +1043,7 @@ impl Real {
                     Some((b, how))
                 };
                 picked = known != [b];
+                says.clone_from(&known);
                 pick.map(|(b, how)| flag::vouch(flag::Flag { board: b, how: if known == [b] { flag::How::Known } else { how }, firm }, &named))
             }
         };
@@ -1072,7 +1073,7 @@ impl Real {
         let (keys, other) = (d.keys(), d.other(flag, picked));
         self.reboot(d, kind, None, ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, keys, other, ..Default::default() }));
+        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, known: says, keys, other, ..Default::default() }));
         Ok(())
     }
 
@@ -1391,6 +1392,7 @@ impl Real {
 
         let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
         out.other = d.other(written_flag, out.fresh);
+        out.known.clone_from(&told);
         self.owed.remove(&kind);
         if new {
             out.new = crate::newstock::NewStock::of(&cur, backup::fingerprint(kind, &cur), bk.stock);

@@ -568,6 +568,8 @@ pub struct Outcome {
     /// and it is new on this player, on somebody's word: does its screen
     /// look right?
     pub fresh: bool,
+    /// the models its own firmware is known for (none: it doesn't say)
+    pub known: Vec<board::Board>,
     /// the player's stock version, where rockslop doesn't list it
     pub new: Option<crate::newstock::NewStock>,
     /// what the keys read, if they were tested
