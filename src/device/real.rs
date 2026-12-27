@@ -1715,6 +1715,17 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     if let Some(n) = named {
         a.fact("OTHER KEYS", n);
     }
+    // the model flag another model's than the keys: the owner picked wrong
+    let idle = sl6801_triage::idle(&rest);
+    let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
+    let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), vol_up: press("vol+"), vol_down: press("vol-") });
+    if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(&y.read_sector(flag::SECTOR)?)) {
+        if f.board != k {
+            let s = format!("Rockbox is set to the {}, but the keys are a {}'s: rockslop-cli board-flag set {}", f.board.name(), k.name(), k.id());
+            ev.warn(s.clone());
+            a.fact("MODEL", s);
+        }
+    }
     a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each key rockslop asked for and what it changed");
     a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
     Ok(())

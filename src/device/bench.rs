@@ -138,6 +138,8 @@ impl Player {
         let (len, addr) = (le(c, 2), le(c, 6));
         match (c[1], data) {
             (yp3::CMD_WRITERAM, Data::Out(d)) => self.ram(addr, d.len()).copy_from_slice(d),
+            // (triage reads the boot ROM too: here it's blank)
+            (yp3::CMD_RUNRAM, Data::In(n)) if addr == yp3::TINY_AT | 1 && !(0x80_0000..0x84_0000).contains(&len) => return Ok(vec![0; n]),
             (yp3::CMD_RUNRAM, Data::In(n)) if addr == yp3::TINY_AT | 1 => return Ok(self.ram(len, n).to_vec()),
             (yp3::CMD_RUNRAM, Data::In(_)) if addr == yp3::ENTRY => return self.payload(),
             _ => panic!("the SL6801's ROM has no command {:02x?}", &c[..10]),
@@ -395,7 +397,7 @@ impl Wire {
 mod tests {
     use super::super::board::Board;
     use super::super::real::Real;
-    use super::super::{flag, put_model_input, Backend, Cmd, Event, FlagAction, KeyInput, KeyStep, ModelInput, ModelStep, Outcome, Sink, KEY_ASK, KEY_INPUT};
+    use super::super::{flag, put_model_input, Backend, Cmd, Event, FlagAction, KeyInput, KeyStep, Lvl, ModelInput, ModelStep, Outcome, Sink, KEY_ASK, KEY_INPUT};
     use super::*;
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
@@ -1533,7 +1535,7 @@ mod tests {
     /// `run_by`, with someone there: the question about the model answered
     /// in turn, and each key asked for pressed (`keys`: what it puts on the
     /// ladder) or, not among them, said to be missing.
-    fn run_asked(p: Player, cmd: Cmd, answers: Vec<ModelInput>, keys: &[(&'static str, u32)], brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<ModelStep>) {
+    fn run_asked(p: Player, cmd: Cmd, answers: Vec<ModelInput>, keys: &[(&'static str, u32)], brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<ModelStep>, Vec<String>) {
         use std::sync::atomic::Ordering::Relaxed;
         let _jobs = super::super::job_lock();
         let (ladder, keys, idle) = (p.ladder.clone(), keys.to_vec(), p.ladder.load(Relaxed));
@@ -1541,13 +1543,16 @@ mod tests {
         BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() }));
         let (tx, rx) = std::sync::mpsc::channel();
         let there = std::thread::spawn(move || {
-            let (mut answers, mut asked, mut last) = (answers.into_iter(), Vec::new(), None);
+            let (mut answers, mut asked, mut warned, mut last) = (answers.into_iter(), Vec::new(), Vec::new(), None);
             for e in rx {
                 match e {
                     Event::Model(Some(step)) => {
                         put_model_input(answers.next().unwrap_or(ModelInput::Leave));
                         asked.push(step);
                     }
+                    Event::Log(Lvl::Warn, w) => warned.push(w),
+                    Event::Keys(Some(KeyStep::Wait)) => KEY_INPUT.store(KeyInput::Start as u8, Relaxed),
+                    Event::Keys(Some(KeyStep::Other(..))) => KEY_INPUT.store(KeyInput::NoMore as u8, Relaxed),
                     // (it is asked again each second)
                     Event::Keys(Some(KeyStep::Ask(k, _))) if last != Some(k) => {
                         last = Some(k);
@@ -1564,11 +1569,14 @@ mod tests {
                     _ => {}
                 }
             }
-            asked
+            (asked, warned)
         });
         let r = Real::new().run(cmd, &Sink(tx));
         BENCH.with(|b| *b.borrow_mut() = None);
-        (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner(), there.join().unwrap())
+        {
+            let (asked, warned) = there.join().unwrap();
+            (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner(), asked, warned)
+        }
     }
 
     /// A stock version rockslop hasn't seen, on a boot loader it knows: an
@@ -1598,7 +1606,7 @@ mod tests {
         };
         let gui = |b: Board, any_board: bool| Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(b), pick: Some((b, How::Gui)), ask: Some(How::Gui), lang: None };
         let run = |s: &Shape, cmd: Cmd, answers: Vec<ModelInput>, off: bool| {
-            let (r, p, asked) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), cmd, answers, &[], off, &dir, &stands);
+            let (r, p, asked, _) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), cmd, answers, &[], off, &dir, &stands);
             assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..]);
             let f = flag::on(&p.flash).map(|f| (f.board, f.how));
             assert!(f.is_none_or(|f| f.1 != How::Known), "{f:?}");
@@ -1707,7 +1715,7 @@ mod tests {
             let p = Player::new(Kind::Yp3, "5-1", flash);
             p.ladder.store(idle, std::sync::atomic::Ordering::Relaxed);
             let cmd = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: Some(b), pick: Some((b, Gui)), ask: Some(Gui), lang: None };
-            let (r, p, asked) = run_asked(p, cmd, answers, keys, false, &dir, &stands);
+            let (r, p, asked, _) = run_asked(p, cmd, answers, keys, false, &dir, &stands);
             assert_eq!(r, Ok(()));
             let f = flag::on(&p.flash).unwrap();
             ((f.board, f.how), asked.into_iter().filter(|a| !matches!(a, ModelStep::Ask { .. })).collect::<Vec<_>>())
@@ -1733,7 +1741,7 @@ mod tests {
         let other = |b: Board, answers: Vec<ModelInput>| {
             let mut flash = s.flash.clone();
             lay(&mut flash, 0x1FB000, &flag::Flag { board: Yp3, how: Gui, firm: 0x1a0000 }.encode());
-            let (r, p, asked) = run_asked(Player::new(Kind::Yp3, "5-1", flash), Cmd::Flag(FlagAction::Set(b, Gui)), answers, &ours_s, false, &dir, &stands);
+            let (r, p, asked, _) = run_asked(Player::new(Kind::Yp3, "5-1", flash), Cmd::Flag(FlagAction::Set(b, Gui)), answers, &ours_s, false, &dir, &stands);
             assert_eq!(r, Ok(()));
             let f = flag::on(&p.flash).unwrap();
             ((f.board, f.how), asked)
@@ -1741,6 +1749,16 @@ mod tests {
         assert_eq!(other(Yp3S, vec![]), ((Yp3S, Gui), vec![]));
         assert_eq!(other(Yp3A, vec![Yes]), ((Yp3S, Tested), vec![ModelStep::Looks(Yp3S)]));
         assert_eq!(other(Yp3A, vec![Pick(Yp3A)]), ((Yp3A, Gui), vec![ModelStep::Looks(Yp3S)]));
+        // triage: its keys against the flag it has
+        for (board, wrong) in [(Yp3A, true), (Yp3S, false)] {
+            let mut flash = s.flash.clone();
+            lay(&mut flash, 0x1FB000, &flag::Flag { board, how: Gui, firm: 0x1a0000 }.encode());
+            let usb = crate::triage::in_download_mode(Kind::Yp3);
+            let (r, p, _, warned) = run_asked(Player::new(Kind::Yp3, "5-1", flash.clone()), Cmd::Triage { usb, answers: Vec::new() }, vec![], &ours_s, false, &dir, &stands);
+            assert_eq!(r, Ok(()));
+            assert!(p.flash == flash);
+            assert_eq!(warned.iter().any(|w| w.contains("set to the YP3-A, but the keys are a YP3-S's: rockslop-cli board-flag set yp3-s")), wrong, "{warned:?}");
+        }
         // a YP3 is not checked
         assert_eq!(run(0xe80, &[], None, Yp3, vec![Pick(Yp3)]), ((Yp3, Gui), vec![]));
     }
