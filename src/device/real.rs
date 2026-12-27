@@ -975,6 +975,7 @@ impl Real {
         let Dev::Yp3(y) = &mut d else { unreachable!("the YP3 family") };
         let table = y.read_sector(yp3::TABLE)?;
         let sector = y.read_sector(flag::SECTOR)?;
+        let mut picked = false;
         let flag = match action {
             FlagAction::Show => {
                 ev.send(Event::Ready);
@@ -998,7 +999,18 @@ impl Real {
                 if let Some(w) = flag::against(&known, b, how) {
                     ev.warn(w);
                 }
-                Some(flag::vouch(flag::Flag { board: b, how: if known == [b] { flag::How::Known } else { how }, firm }, &named))
+                // picked in the app: a YP3-S or YP3-A is checked by its keys
+                let pick = if how == flag::How::Gui && known != [b] {
+                    let models = [board::Board::Yp3S, board::Board::Yp3A];
+                    ask_model(ev, flag::Question::Picked, Some((b, how)), &known, &models, how, false, &mut |t| match t {
+                        KeyTest::Models(models) => key_test(y, models, ev),
+                        KeyTest::Check(b) => key_check(y, b, ev),
+                    })?
+                } else {
+                    Some((b, how))
+                };
+                picked = known != [b];
+                pick.map(|(b, how)| flag::vouch(flag::Flag { board: b, how: if known == [b] { flag::How::Known } else { how }, firm }, &named))
             }
         };
         match (flag, flag::read(&sector)) {
@@ -1026,7 +1038,7 @@ impl Real {
         }
         self.reboot(d, kind, None, ev)?;
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome::default()));
+        ev.send(Event::Done(Outcome { model: flag, fresh: flag.is_some() && picked, ..Default::default() }));
         Ok(())
     }
 
@@ -1306,7 +1318,7 @@ impl Real {
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
 
-        let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, ..Default::default() };
+        let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), ..Default::default() };
         // rockslop can't restart the YP4 family: the user does, and its
         // Rockbox then shows its card over USB
         if kind == Kind::Yp4 && pkg.files.is_empty() {

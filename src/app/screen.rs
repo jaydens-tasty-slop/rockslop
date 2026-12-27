@@ -1,0 +1,148 @@
+//! "Does its screen look like this?", on the complete screen after the
+//! first start of a YP3-family model somebody picked: a picture of each
+//! case, and on a wrong one the list of models with the likeliest first.
+
+use super::*;
+use rockslop::device::screen::{self, Shows};
+
+/// Where the question is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum ScreenAsk {
+    Off,
+    /// asked, about the model just written
+    Asked(Board),
+    /// every model tried, and none of them right
+    Stuck,
+}
+
+impl App {
+    /// A job wrote a model somebody picked: its screen is asked about.
+    pub(super) fn ask_screen(&mut self, o: &rockslop::device::Outcome) {
+        if let Some(b) = o.model.map(|f| f.board).filter(|b| o.fresh && screen::asks(*b)) {
+            self.screen_ask = ScreenAsk::Asked(b);
+        }
+    }
+
+    /// The question is on (over the complete screen).
+    pub(super) fn screen_open(&self) -> bool {
+        self.screen_ask != ScreenAsk::Off
+    }
+
+    /// The answer.
+    pub(super) fn shows(&mut self, s: Shows) {
+        let ScreenAsk::Asked(b) = self.screen_ask else { return };
+        rockslop::log::line("SCREEN", &format!("set to {}: {s:?}", b.id()));
+        self.screen_ask = ScreenAsk::Off;
+        if s == Shows::Right {
+            self.tried.clear();
+            return;
+        }
+        self.tried.push(b);
+        self.next_models = screen::next(&self.tried, s).into_iter().filter(|b| self.flag_models().contains(b)).collect();
+        if self.next_models.is_empty() {
+            self.screen_ask = ScreenAsk::Stuck;
+        } else {
+            self.repick_open = true;
+        }
+    }
+
+    pub(super) fn screen_panel(&mut self, r: Rect, a: f32) {
+        ui::fill_convex(&ui::chamfer(r, 14.0), Color::new(0.0, 0.0, 0.02, 0.97 * a));
+        ui::panel(r, pal::AMBER, a);
+        let stuck = self.screen_ask == ScreenAsk::Stuck;
+        let head = if stuck { tr("NO MODEL FITS") } else { tr("WHAT DOES ITS SCREEN SHOW?") };
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, head, pal::AMBER, a, self.time);
+        let (x, w) = (r.x + 22.0, r.w - 44.0);
+        let mut y = r.y + 54.0;
+        let say = if stuck {
+            tr("None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.")
+        } else {
+            tr("Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.")
+        };
+        for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(6) {
+            text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+            y += 18.0;
+        }
+        y += 8.0;
+        if stuck {
+            let mut pressed = None;
+            for (k, label) in [tr("TRIAGE IT"), tr("RETURN TO STOCK"), tr("BACK")].into_iter().enumerate() {
+                let tone = if k == 0 { Tone::Primary } else { Tone::Secondary };
+                if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 40.0), label, tone, a, true) {
+                    pressed = Some(k);
+                }
+                y += 50.0;
+            }
+            if let Some(k) = pressed {
+                self.screen_ask = ScreenAsk::Off;
+                self.tried.clear();
+                match k {
+                    0 => self.open_triage(),
+                    1 => self.done_to_stock(),
+                    _ => {}
+                }
+            }
+            return;
+        }
+        // three pictures, each with its answer under it
+        let gap = 14.0;
+        let cw = (w - 2.0 * gap) / 3.0;
+        let ph = (cw * 1.25).min(r.y + r.h - y - 118.0).max(60.0);
+        let pw = ph / 1.25;
+        let cases = [
+            (Shows::Right, tr("WHITE TEXT"), tr("on black, one line golden")),
+            (Shows::Inverted, tr("BLACK TEXT"), tr("on white, one line dark")),
+            (Shows::Garbled, tr("GARBLED"), tr("noise, or slanted lines")),
+        ];
+        let mut answer = None;
+        for (k, (s, label, sub)) in cases.into_iter().enumerate() {
+            let cx = x + k as f32 * (cw + gap);
+            menu(&self.g, Rect::new(cx + (cw - pw) / 2.0, y, pw, ph), s, a);
+            if ui::button(&mut self.ui, &self.g, Rect::new(cx, y + ph + 12.0, cw, 36.0), label, Tone::Secondary, a, true) {
+                answer = Some(s);
+            }
+            text::draw_fit(&self.g, Face::Mono, sub, vec2(cx + cw / 2.0, y + ph + 64.0), 11.0, pal::alpha(pal::ICE, a), Align::Center, cw);
+        }
+        let label = tr("SKIP");
+        if ui::button(&mut self.ui, &self.g, Rect::new(x, y + ph + 78.0, ui::button_width(&self.g, label, 30.0).max(120.0), 30.0), label, Tone::Secondary, a, true) {
+            self.screen_ask = ScreenAsk::Off;
+        }
+        if let Some(s) = answer {
+            self.shows(s);
+        }
+    }
+}
+
+/// Rockbox's main menu in its default colours, as `s` has it.
+fn menu(g: &Gfx, r: Rect, s: Shows, a: f32) {
+    let (paper, ink, bar, on) = match s {
+        Shows::Inverted => (Color::new(0.42, 0.46, 0.48, a), Color::new(0.0, 0.0, 0.0, a), Color::new(0.02, 0.02, 0.05, a), Color::new(0.6, 0.64, 0.68, a)),
+        _ => (Color::new(0.0, 0.0, 0.02, a), Color::new(0.95, 0.95, 0.95, a), Color::new(0.85, 0.68, 0.25, a), Color::new(0.1, 0.08, 0.0, a)),
+    };
+    draw_rectangle(r.x, r.y, r.w, r.h, paper);
+    let row = r.h / 11.0;
+    if s == Shows::Garbled {
+        // lines torn sideways a little more each row, in stray colours
+        let n = 40;
+        for k in 0..n {
+            let y = r.y + r.h * k as f32 / n as f32;
+            let slant = (k as f32 * 0.045 + if k % 7 < 3 { 0.0 } else { 0.5 }).fract();
+            for j in 0..5 {
+                let u = (slant + j as f32 * 0.21).fract();
+                let len = (0.05 + 0.03 * ((k * 5 + j * 3) % 4) as f32).min(1.0 - u);
+                let c = [ink, bar, Color::new(0.3, 0.8, 0.5, a), Color::new(0.8, 0.3, 0.6, a)][(k / 3 + j) % 4];
+                draw_rectangle(r.x + u * r.w, y, len * r.w, r.h / n as f32 * 0.8, c);
+            }
+        }
+    } else {
+        // (as on the player: its menu, in English)
+        for (k, name) in ["Rockbox", "Files", "Database", "Resume Playback", "Settings", "Recording", "FM Radio", "Playlists", "Plugins", "System"].into_iter().enumerate() {
+            let y = r.y + row * (k as f32 + 0.5);
+            if k == 1 {
+                draw_rectangle(r.x, y, r.w, row, bar);
+            }
+            text::draw_fit(g, Face::Mono, name, vec2(r.x + row * 0.5, y + row * 0.76), row * 0.78, if k == 1 { on } else { ink }, Align::Left, r.w - row);
+        }
+    }
+    draw_rectangle_lines(r.x, r.y, r.w, r.h, 1.5, pal::alpha(pal::DIM, a));
+}

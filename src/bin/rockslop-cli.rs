@@ -90,7 +90,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, flag, real::Real, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, Seen, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, screen, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, Seen, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -1656,6 +1656,21 @@ fn feel(b: Board) -> &'static str {
     }
 }
 
+/// After the first start of a model somebody picked: what its screen should
+/// show, and what to do when it doesn't.
+fn screen_check(b: Board) -> String {
+    let set = |s| screen::next(&[b], s).first().map_or("", |n| n.id());
+    let (inverted, garbled) = (set(screen::Shows::Inverted), set(screen::Shows::Garbled));
+    let mut s = format!("Now look at the player's main menu, or ask someone to: is it set to the right model, the {}?\n", b.name());
+    s += "  White text on black, with one golden line: yes.\n";
+    if inverted == garbled {
+        s += &format!("  Black text on white, or garbled: no. Try: rockslop-cli board-flag set {garbled}\n");
+    } else {
+        s += &format!("  Black text on white: no. Try: rockslop-cli board-flag set {inverted}\n  Garbled: no. Try: rockslop-cli board-flag set {garbled}\n");
+    }
+    s + "If you can't tell now, switch the player off until you can."
+}
+
 /// The install's question about the model, its answers in words.
 fn which_model(models: &[Board], failed: bool, new: bool) -> String {
     let mut s = String::from(if failed {
@@ -1878,6 +1893,9 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                         println!("Unplug the player, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more: it restarts into its firmware.");
                     }
                     println!("{}", if out.stock { "done: stock firmware restored" } else { "done: unplug the player" });
+                    if let Some(b) = out.model.map(|f| f.board).filter(|b| out.fresh && screen::asks(*b)) {
+                        println!("{}", screen_check(b));
+                    }
                     return Ok(());
                 }
                 Event::Failed(e) => {
@@ -2108,6 +2126,8 @@ mod tests {
         for a in ["1 for the YP3-S", "2 for the YP3-A", "t to test its keys", "l to leave it", "press Enter"] {
             assert!(q.contains(a), "{q}");
         }
+        assert!(screen_check(Board::Yp3S).contains("white: no. Try: rockslop-cli board-flag set yp3\n  Garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
+        assert!(screen_check(Board::Yp3).contains("garbled: no. Try: rockslop-cli board-flag set yp3-s\n"));
         assert!(which_model(&[Board::Yp3], true, false).starts_with("The key test couldn't tell"));
     }
 

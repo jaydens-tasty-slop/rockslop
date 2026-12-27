@@ -64,6 +64,11 @@ impl App {
             return self.ask_again(Some(&cmd));
         }
         self.reset_job(matches!(cmd, Cmd::Restore { .. }));
+        self.screen_ask = super::screen::ScreenAsk::Off;
+        if !matches!(cmd, Cmd::Flag(_)) {
+            self.tried.clear();
+            self.next_models.clear();
+        }
         match &cmd {
             Cmd::Restore { image, unsummed, .. } => (self.job.image, self.job.unsummed) = (Some(image.clone()), *unsummed),
             Cmd::Flag(FlagAction::Set(b, _)) => self.job.flag_only = Some(*b),

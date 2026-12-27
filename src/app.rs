@@ -17,6 +17,7 @@ use crate::ui::{self, Tone, Ui};
 use crate::waiver::{self, Waiver};
 
 mod quiz;
+mod screen;
 use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
@@ -730,6 +731,11 @@ pub struct App {
     stock_word: Option<Sure>,
     /// WRONG MODEL? PICK ANOTHER: the list is open
     repick_open: bool,
+    /// the question about the player's screen, the models it was wrong
+    /// with, and those to try next (none: not asked, all of them)
+    screen_ask: screen::ScreenAsk,
+    tried: Vec<Board>,
+    next_models: Vec<Board>,
     /// a job agreed to (another model's flag, RETRY), for when the player
     /// is linked
     linked: Option<(Cmd, Sure)>,
@@ -936,6 +942,9 @@ impl App {
             to_stock: false,
             stock_word: None,
             repick_open: false,
+            screen_ask: screen::ScreenAsk::Off,
+            tried: Vec::new(),
+            next_models: Vec::new(),
             linked: None,
             clippy: Clippy::new(),
             encore: None,
@@ -1024,6 +1033,9 @@ impl App {
             Screen::Select => {
                 self.forget();
                 self.repick_open = false;
+                self.screen_ask = screen::ScreenAsk::Off;
+                self.tried.clear();
+                self.next_models.clear();
                 self.board = None;
                 self.unit = None;
                 self.stock_note = None;
@@ -1471,6 +1483,7 @@ impl App {
                     }
                 }
                 Event::Done(o) => {
+                    self.ask_screen(&o);
                     self.job.outcome = Some(o);
                     self.job.ended = Some(self.time);
                     self.job.need_card = false;
@@ -1836,7 +1849,9 @@ impl App {
             Screen::Complete => {
                 if is_key_pressed(KeyCode::Escape) {
                     self.go(Screen::Select);
-                } else if self.credits_due && self.screen_t > CREDITS_AFTER && !self.ui.captured {
+                } else if self.auto() && self.screen_open() && self.screen_t > 5.0 {
+                    self.shows(rockslop::device::screen::Shows::Right);
+                } else if self.credits_due && self.screen_t > CREDITS_AFTER && !self.ui.captured && !self.screen_open() && !self.repick_open {
                     self.go(Screen::Credits);
                 }
             }
@@ -1932,6 +1947,9 @@ impl App {
                 // the boot key: the ROM reads one pin, wired to another key
                 // on each board; the S and A switch off with a slide switch
                 let (key, sub, feat) = match self.link_board {
+                    // a model whose screen was wrong: which key it has,
+                    // nobody knows
+                    _ if !self.tried.is_empty() => (tr("HOLD ITS KEY"), "YP3: Down \u{b7} YP3-S: Left \u{b7} YP3-A: Right \u{b7} YP3-C: M", Feature::Down),
                     Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
                     Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
                     // Vol+ on the side, and Power above it
@@ -5467,7 +5485,9 @@ impl App {
                 say(self, &mut y, &tf("The keys look like a {0}. Is it?", &[&b.name()]), 15.0, pal::ACID);
                 y += 6.0;
                 buttons.push((tf("YES, A {0}", &[&b.name()]), Tone::Primary, ModelInput::Yes));
-                for o in self.job.model_choices.iter().filter(|o| **o != b) {
+                // (PICK ANOTHER asks nothing before its key check)
+                let picked = self.job.flag_only.filter(|p| !self.job.model_choices.contains(p));
+                for o in self.job.model_choices.iter().chain(&picked).copied().collect::<Vec<_>>().iter().filter(|o| **o != b) {
                     buttons.push((tf("NO, IT'S A {0}", &[&o.name()]), Tone::Secondary, ModelInput::Pick(*o)));
                 }
                 buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
@@ -5789,7 +5809,7 @@ impl App {
     fn hud_complete(&mut self) {
         // the list of models is on top: nothing under it gets the pointer (nor
         // the list the click that opens it)
-        let listing = self.repick_open;
+        let listing = self.repick_open || self.screen_open();
         let input = (self.ui.mouse, self.ui.pressed, self.ui.released);
         if listing {
             self.ui.hide_pointer();
@@ -5799,7 +5819,8 @@ impl App {
         let st = self.screen_t;
         let restored = self.job.restoring;
         let stock = self.job.outcome.as_ref().is_some_and(|o| o.stock);
-        let flag_only = self.job.flag_only;
+        // (the key check may have said another than the one picked)
+        let flag_only = self.job.flag_only.map(|b| self.job.outcome.as_ref().and_then(|o| o.model).map_or(b, |f| f.board));
         let x0 = sz.x * 0.5;
         let w = (sz.x - x0 - 40.0).min(600.0);
         let ta = window(st, 0.0, 0.6);
@@ -5981,6 +6002,10 @@ impl App {
         }
         if listing {
             (self.ui.mouse, self.ui.pressed, self.ui.released) = input;
+        }
+        if listing && self.screen_open() {
+            self.screen_panel(Rect::new(x0, 150.0, w, sz.y - 150.0 - 70.0), window(st, 0.4, 0.4));
+        } else if listing {
             self.repick_panel(Rect::new(x0, 150.0, w, sz.y - 150.0 - 70.0), window(st, 0.0, 0.3));
         }
     }
@@ -5993,14 +6018,19 @@ impl App {
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("WHICH MODEL IS IT?"), pal::AMBER, a, self.time);
         let (x, w) = (r.x + 22.0, r.w - 44.0);
         let mut y = r.y + 54.0;
-        let say = tr("The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.");
+        let models = if self.next_models.is_empty() { self.flag_models() } else { self.next_models.clone() };
+        let say = if self.next_models.is_empty() {
+            tr("The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.")
+        } else {
+            tr("Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.")
+        };
         for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(5) {
             text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
             y += 18.0;
         }
         y += 8.0;
         let mut chosen = None;
-        for b in self.flag_models() {
+        for b in models {
             if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), &tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, a, true) {
                 chosen = Some(b);
             }
@@ -6017,6 +6047,7 @@ impl App {
     /// IT'S A ...: only the model flag, once the player is linked.
     fn repicked(&mut self, b: Board) {
         self.repick_open = false;
+        self.next_models.clear();
         self.once_linked(self.flag_cmd(b));
     }
 

@@ -185,6 +185,8 @@ pub enum Question {
     None,
     /// the build can't say, and there's no flag to go by
     Which,
+    /// nothing, but a YP3-S or YP3-A just picked is checked by its keys
+    Picked,
     /// the player's flag says `had`, the user picked `pick`
     Differs { had: Board, pick: Board },
 }
@@ -228,12 +230,17 @@ pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option
     }
 }
 
+/// Stock lengths of YP3-As that Rockbox releases before 2027 don't know:
+/// on a known build's word those would charge at our own YP3-A's current,
+/// and a flag outlives the package it came with.
+const LATER: [u32; 2] = [0x1b1b28, 0x1b1d40];
+
 /// The flag as recorded: a known build only where the flash itself names
 /// that model alone (`named`: the unit's own identification, never a faked
 /// one), else as named by hand. Rockbox charges at a model's own current
 /// on a known build's word alone.
 pub fn vouch(f: Flag, named: &[Board]) -> Flag {
-    if f.how == How::Known && named != [f.board] {
+    if f.how == How::Known && (named != [f.board] || (f.board == Board::Yp3A && LATER.contains(&f.firm))) {
         Flag { how: How::Cli, ..f }
     } else {
         f
@@ -404,5 +411,8 @@ mod tests {
         assert_eq!(vouch(flag(Yp3A, How::Known), &[Yp3, Yp3A]).how, How::Cli);
         assert_eq!(vouch(flag(Yp3A, How::Known), &[]).how, How::Cli);
         assert_eq!(vouch(flag(Yp3A, How::Tested), &[Yp3]).how, How::Tested);
+        for firm in LATER {
+            assert_eq!(vouch(Flag { firm, ..flag(Yp3A, How::Known) }, &[Yp3A]).how, How::Cli);
+        }
     }
 }

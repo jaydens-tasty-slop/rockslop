@@ -993,6 +993,22 @@ MODEL SET
 the player starts again as the model you chose
 left to Rockbox's own guess
 WRONG MODEL? PICK ANOTHER
+# after the first start of a model the user picked: three pictures of the
+# player's screen, each with a button under it
+WHAT DOES ITS SCREEN SHOW?
+Unplug the player and look at its main menu. Dark? Press a key. If you can't look now, switch it off until you can.
+WHITE TEXT
+on black, one line golden
+BLACK TEXT
+on white, one line dark
+GARBLED
+noise, or slanted lines
+SKIP
+Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
+# the key for download mode; the line under it lists each model's
+HOLD ITS KEY
+NO MODEL FITS
+None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 WHICH MODEL IS IT?
 The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.
 

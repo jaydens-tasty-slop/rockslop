@@ -185,7 +185,7 @@ impl Sim {
         });
         self.state = Some((Kind::Yp3, Mode::Rockbox));
         ev.phase(Phase::Done);
-        ev.send(Event::Done(Outcome::default()));
+        ev.send(Event::Done(Outcome { model: self.flag, fresh: self.flag.is_some_and(|f| f.how != flag::How::Known), ..Default::default() }));
         Ok(())
     }
 
@@ -500,6 +500,7 @@ impl Sim {
             Kind::Ts17 => (0x14000 / 4096, 0x1BB000 / 4096),
             Kind::Yp4 => (0x10000 / 4096, 0x3FC000 / 4096),
         };
+        let before = self.flag.map(|f| f.board);
         ev.phase(Phase::Connect);
         if kind == Kind::Yp4 {
             // its download mode closed while the user chose: they connect again
@@ -665,7 +666,8 @@ impl Sim {
             ev.send(Event::Done(Outcome { restored: true, stock: true, replug: true, ..Default::default() }));
             return Ok(());
         }
-        let mut out = Outcome { restored: restoring, stock: restoring, model: self.flag.filter(|_| !restoring), ..Default::default() };
+        let fresh = self.flag.is_some_and(|f| f.how != flag::How::Known && before != Some(f.board));
+        let mut out = Outcome { restored: restoring, stock: restoring, model: self.flag.filter(|_| !restoring), fresh: !restoring && fresh, ..Default::default() };
         if kind == Kind::Yp4 {
             // rockslop can't restart it: the user does, then its card
             out.backup = Some(PathBuf::from("~/.local/share/rockslop/backups/yp4-5d02e7a1-20261218-stock.bin"));

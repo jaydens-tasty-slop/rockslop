@@ -64,6 +64,11 @@ impl Backend for StandIn {
                 self.0.lock().unwrap().push(cmd);
                 return Err("E432: this image is not this player's".into());
             }
+            // (the model as picked, on a player that doesn't say one)
+            Cmd::Flag(FlagAction::Set(board, how)) => {
+                let fresh = self.1.lock().unwrap().1 != [*board];
+                ev.send(Event::Done(Outcome { model: Some(flag::Flag { board: *board, how: *how, firm: 0 }), fresh, ..Default::default() }));
+            }
             c if writes(c) => ev.send(Event::Done(Outcome::default())),
             _ => {}
         }
@@ -362,6 +367,50 @@ fn another_player_after_pick_another() {
     b.app.repicked(Board::Yp3A);
     b.until("the flag", |a| a.screen == Screen::Complete);
     assert!(matches!(&b.sent()[..], [Cmd::Flag(FlagAction::Set(Board::Yp3A, _))]));
+}
+
+/// The screen after the first start of a model somebody picked: a wrong one
+/// leads to the next models, each written alone, until one is right or
+/// there are none.
+#[test]
+fn the_screen_after_a_pick() {
+    use rockslop::device::screen::Shows;
+    use screen::ScreenAsk;
+    let mut b = Bench::new(false);
+    let done = |b: &mut Bench| b.until("the end of the job", |a| a.screen == Screen::Complete);
+    // a player that says which model it is: no question
+    plug(&[Board::Yp3]);
+    b.installed();
+    assert_eq!(b.app.screen_ask, ScreenAsk::Off);
+    // PICK ANOTHER on one that doesn't
+    plug(&[Board::Yp3, Board::Yp3A]);
+    b.app.repicked(Board::Yp3S);
+    done(&mut b);
+    assert_eq!(b.app.screen_ask, ScreenAsk::Asked(Board::Yp3S));
+    // the way back into download mode names the picked model's key only
+    // until its screen is wrong
+    assert!(b.app.tried.is_empty());
+    b.app.shows(Shows::Inverted);
+    assert!(b.app.repick_open && b.app.screen_ask == ScreenAsk::Off);
+    assert_eq!(b.app.next_models.first(), Some(&Board::Yp3));
+    b.app.link_board = Board::Yp3S;
+    assert!(b.app.link_plan().0.iter().any(|s| s.sub.contains("YP3-A: Right")));
+    b.take();
+    b.app.repicked(Board::Yp3);
+    done(&mut b);
+    assert!(matches!(&b.sent()[..], [Cmd::Flag(FlagAction::Set(Board::Yp3, _))]));
+    assert_eq!(b.app.screen_ask, ScreenAsk::Asked(Board::Yp3));
+    // the YP3 is out, and the YP3-C with it
+    b.app.shows(Shows::Garbled);
+    assert_eq!(b.app.next_models, [Board::Yp3A]);
+    b.app.repicked(Board::Yp3A);
+    done(&mut b);
+    b.app.shows(Shows::Garbled);
+    assert!(b.app.screen_ask == ScreenAsk::Stuck && !b.app.repick_open);
+    // right ends it
+    b.app.screen_ask = ScreenAsk::Asked(Board::Yp3A);
+    b.app.shows(Shows::Right);
+    assert!(b.app.screen_ask == ScreenAsk::Off && b.app.tried.is_empty() && !b.app.repick_open);
 }
 
 /// A player that says less, or nothing, than at the press can be the same:

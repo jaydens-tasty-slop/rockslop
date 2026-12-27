@@ -14,6 +14,7 @@ pub mod rdm;
 pub mod real;
 pub mod sdcard;
 pub mod sim;
+pub mod screen;
 pub mod sl6801_triage;
 pub mod sl6806;
 #[cfg(windows)]
@@ -385,6 +386,7 @@ pub fn ask_model(
     // the answer, and whether it was chosen directly just now
     let (mut answer, direct) = match q {
         flag::Question::None => (start, start.is_some_and(|(_, h)| h == flag::How::Cli)),
+        flag::Question::Picked => (start, true),
         flag::Question::Differs { had, pick } => {
             ev.send(Event::Model(Some(ModelStep::Differs { had, pick })));
             loop {
@@ -541,8 +543,11 @@ pub struct Outcome {
     /// the player stays in download mode, charging: the user switches it
     /// off and unplugs it (the YP4 family: its ROM can't restart it)
     pub replug: bool,
-    /// the model flag the install wrote (YP3 family)
+    /// the model flag the job wrote (YP3 family)
     pub model: Option<flag::Flag>,
+    /// and it is new on this player, on somebody's word: does its screen
+    /// look right?
+    pub fresh: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

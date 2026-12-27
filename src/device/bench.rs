@@ -1729,6 +1729,18 @@ mod tests {
         for keys in [&[("RIGHT", 0x01c), ("LEFT", 0x446)][..], &[], &[("RIGHT", 0x752)]] {
             assert_eq!(run(0xff0, keys, None, Yp3S, vec![Pick(Yp3S)]), ((Yp3S, Gui), vec![]), "{keys:?}");
         }
+        // PICK ANOTHER alone: the same check
+        let other = |b: Board, answers: Vec<ModelInput>| {
+            let mut flash = s.flash.clone();
+            lay(&mut flash, 0x1FB000, &flag::Flag { board: Yp3, how: Gui, firm: 0x1a0000 }.encode());
+            let (r, p, asked) = run_asked(Player::new(Kind::Yp3, "5-1", flash), Cmd::Flag(FlagAction::Set(b, Gui)), answers, &ours_s, false, &dir, &stands);
+            assert_eq!(r, Ok(()));
+            let f = flag::on(&p.flash).unwrap();
+            ((f.board, f.how), asked)
+        };
+        assert_eq!(other(Yp3S, vec![]), ((Yp3S, Gui), vec![]));
+        assert_eq!(other(Yp3A, vec![Yes]), ((Yp3S, Tested), vec![ModelStep::Looks(Yp3S)]));
+        assert_eq!(other(Yp3A, vec![Pick(Yp3A)]), ((Yp3A, Gui), vec![ModelStep::Looks(Yp3S)]));
         // a YP3 is not checked
         assert_eq!(run(0xe80, &[], None, Yp3, vec![Pick(Yp3)]), ((Yp3, Gui), vec![]));
     }
