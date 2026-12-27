@@ -376,19 +376,15 @@ fn main() -> ExitCode {
             restore(&o, kind_arg(args.get(1)).unwrap(), model, Some(PathBuf::from(&args[2])))
         }
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
-            let target = target_arg(args.get(1)).unwrap();
-            let named = Board::from_id(&args[1].to_ascii_lowercase());
-            fetch(target, named, args.get(2).map(String::as_str), o.flavour).and_then(|p| flash(&o, &p, named))
+            package_for(&o, &args).and_then(|(p, named)| flash(&o, &p, named))
         }
         Some("flash") if args.len() == 2 => flash(&o, Path::new(&args[1]), None),
         Some("sync") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
-            let target = target_arg(args.get(1)).unwrap();
-            fetch(target, Board::from_id(&args[1].to_ascii_lowercase()), args.get(2).map(String::as_str), o.flavour).and_then(|p| sync(&o, &p))
+            package_for(&o, &args).and_then(|(p, _)| sync(&o, &p))
         }
         Some("sync") if args.len() == 2 => sync(&o, Path::new(&args[1])),
         Some("reader") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
-            let target = target_arg(args.get(1)).unwrap();
-            fetch(target, Board::from_id(&args[1].to_ascii_lowercase()), args.get(2).map(String::as_str), o.flavour).and_then(|p| reader(&o, &p))
+            package_for(&o, &args).and_then(|(p, _)| reader(&o, &p))
         }
         Some("reader") if args.len() == 2 => reader(&o, Path::new(&args[1])),
         Some("releases") if args.len() == 1 => releases(None),
@@ -1129,6 +1125,24 @@ fn releases(target: Option<&str>) -> Result<(), String> {
         println!("no releases yet: {}", rockslop::releases::page());
     }
     Ok(())
+}
+
+/// COMMAND PLAYER, COMMAND PLAYER VERSION or COMMAND PLAYER FILE: the
+/// package, fetched unless it is a file (which must be for that player), and
+/// the model named.
+fn package_for(o: &Opts, args: &[String]) -> Result<(PathBuf, Option<Board>), String> {
+    let named = Board::from_id(&args[1].to_ascii_lowercase());
+    let (Some(b), Some(at)) = (named, args.get(2).filter(|a| Path::new(a).exists() || a.ends_with(".tar.xz"))) else {
+        return Ok((fetch(target_arg(args.get(1)).unwrap_or_default(), named, args.get(2).map(String::as_str), o.flavour)?, named));
+    };
+    let its: Vec<Board> = Package::open(Path::new(at))?.boards().iter().filter_map(|m| Board::from_id(m)).collect();
+    // (`yp3` and `yp4` name the family as often as the model)
+    if !its.iter().any(|m| *m == b || b.id() == b.kind().id() && m.kind() == b.kind()) {
+        let its: Vec<&str> = its.iter().map(|m| m.name()).collect();
+        return Err(err!(E813, "{} is not for the {} (it is for {}). Nothing was done", file_name(Path::new(at)), b.name(), if its.is_empty() { "no player rockslop knows".into() } else { its.join(", ") }));
+    }
+    // (the family's name on a package for another of its models is no pick)
+    Ok((at.into(), named.filter(|b| its.contains(b))))
 }
 
 /// Release `version` (the latest without one) of `kind`'s package,

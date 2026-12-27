@@ -98,6 +98,24 @@ fn looking_at_a_player() {
     std::fs::remove_dir_all(&d).unwrap();
 }
 
+/// `flash PLAYER FILE`, as the help says: the file, no release looked for,
+/// and only if it is for that player.
+#[test]
+fn a_file_may_follow_the_player() {
+    let d = scratch("file-after");
+    let p = package(&d, "yp3", "flash/0x0000e000.bin");
+    let p = p.to_str().unwrap();
+    for cmd in ["flash", "sync"] {
+        let (ok, said) = demo(&d, &[cmd, "yp3", p, "--yes", "--no-backsies"]);
+        let (ok2, plain) = demo(&d, &[cmd, p, "--yes", "--no-backsies"]);
+        assert!(ok && ok2, "{cmd}: {said}\n{plain}");
+        let (ok, said) = demo(&d, &[cmd, "ts17", p, "--yes", "--no-backsies"]);
+        assert!(!ok && said.contains("E813: yp3.tar.xz is not for the TS17 (it is for YP3). Nothing was done"), "{cmd}: {said}");
+        let (ok, said) = demo(&d, &[cmd, "yp3", "gone.tar.xz", "--yes"]);
+        assert!(!ok && !said.contains("E806"), "{cmd}: {said}");
+    }
+}
+
 #[test]
 fn mistakes_are_short() {
     let d = scratch("mistakes");
