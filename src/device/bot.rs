@@ -45,6 +45,8 @@ pub struct Bot {
     zero_tag: bool,
     /// SmartLink: residue must be 0 too
     strict: bool,
+    /// just reset: the lost command's status may still come first
+    late: bool,
 }
 
 pub enum Data<'a> {
@@ -55,7 +57,7 @@ pub enum Data<'a> {
 
 impl Bot {
     pub fn new(pipe: Pipe, zero_tag: bool, strict: bool) -> Bot {
-        Bot { pipe, tag: 1, zero_tag, strict }
+        Bot { pipe, tag: 1, zero_tag, strict, late: false }
     }
 
     /// Discard anything a previous session left unread.
@@ -83,6 +85,7 @@ impl Bot {
                 w.revive()?;
             }
         }
+        self.late = true;
         Ok(())
     }
 
@@ -112,8 +115,9 @@ impl Bot {
     pub fn exec(&mut self, cdb: &[u8], cdb_len: u8, data: Data, timeout: Duration) -> Result<Vec<u8>, String> {
         let want_tag = if self.zero_tag { 0 } else { self.tag };
         let cbw = self.cbw(cdb, cdb_len, data.len() as u32, matches!(data, Data::In(_)));
+        let late = std::mem::take(&mut self.late);
         let r = match &mut self.pipe {
-            Pipe::Usb(link) => bulk(link, &cbw, data, want_tag, timeout),
+            Pipe::Usb(link) => bulk(link, &cbw, data, want_tag, late, timeout),
             #[cfg(windows)]
             Pipe::Disk(d) => d.exec(cdb, cdb_len, data, timeout),
             #[cfg(test)]
@@ -139,7 +143,7 @@ impl Data<'_> {
 }
 
 /// CBW, data, CSW over the bulk pipes: (status, residue, IN data).
-fn bulk(link: &mut Link, cbw: &[u8; 31], data: Data, want_tag: u32, timeout: Duration) -> Result<(u8, u32, Vec<u8>), String> {
+fn bulk(link: &mut Link, cbw: &[u8; 31], data: Data, want_tag: u32, late: bool, timeout: Duration) -> Result<(u8, u32, Vec<u8>), String> {
     link.write(cbw, timeout)?;
     let out = match data {
         Data::Out(d) => {
@@ -149,12 +153,41 @@ fn bulk(link: &mut Link, cbw: &[u8; 31], data: Data, want_tag: u32, timeout: Dur
         Data::In(n) if n > 0 => link.read(n, timeout)?,
         _ => Vec::new(),
     };
-    let csw = link.read(13, timeout)?;
+    let (status, residue) = csw(|| link.read(13, timeout), want_tag, late)?;
+    Ok((status, residue, out))
+}
+
+/// The status block for `want_tag`: (status, residue). `late`: one of a
+/// command before it, whole but for its tag, is passed over.
+fn csw(mut next: impl FnMut() -> Result<Vec<u8>, String>, want_tag: u32, late: bool) -> Result<(u8, u32), String> {
+    let mut csw = next()?;
+    if late && csw[0..4] == CSW_SIG.to_le_bytes() && csw[4..8] != want_tag.to_le_bytes() {
+        csw = next()?;
+    }
     let sig = u32::from_le_bytes(csw[0..4].try_into().unwrap());
     let tag = u32::from_le_bytes(csw[4..8].try_into().unwrap());
     let residue = u32::from_le_bytes(csw[8..12].try_into().unwrap());
     if sig != CSW_SIG || tag != want_tag {
         return Err(err!(E220, "bad status block (sig {sig:08x} tag {tag})"));
     }
-    Ok((csw[12], residue, out))
+    Ok((csw[12], residue))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_late_status_is_passed_over_once_after_a_reset() {
+        let block = |tag: u32| [&CSW_SIG.to_le_bytes()[..], &tag.to_le_bytes(), &[0; 5]].concat();
+        let read = |tags: &[u32], late| {
+            let mut left = tags.iter().map(|&t| block(t));
+            (csw(|| left.next().ok_or("no answer".into()), 9, late), left.count())
+        };
+        assert_eq!(read(&[9, 1], true), (Ok((0, 0)), 1), "its own: nothing more is read");
+        assert_eq!(read(&[8, 9], true).0, Ok((0, 0)));
+        assert!(read(&[7, 8, 9], true).0.unwrap_err().starts_with("E220"), "one only");
+        assert!(read(&[8, 9], false).0.unwrap_err().starts_with("E220"), "no reset before: out of step");
+        assert!(csw(|| Ok(vec![0; 13]), 9, true).is_err());
+    }
 }

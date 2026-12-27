@@ -669,7 +669,7 @@ impl Real {
             Some(k) => k.to_string(),
             None => "its key (YP4: M; M7: POWER + VOL-; D30: VOL-)".into(),
         };
-        err!(E285, "the player's download mode stopped answering, and trying again didn't bring it back ({e}). {state} Unplug the player and switch it off. Then hold {key} while connecting USB, keep holding until it links, and run the same install or restore again")
+        err!(E285, "the player's download mode stopped answering, and trying again didn't bring it back ({e}). {state} Unplug the player and hold its power key (the YP4's: the centre of the pad) 10 seconds or more. If it starts, switch it off. Then hold {key} while connecting USB, keep holding until it links, and run the same install or restore again")
     }
 
     fn dump_all(&mut self, d: &mut Dev, ev: &Sink) -> Result<Vec<u8>, String> {

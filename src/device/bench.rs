@@ -177,7 +177,11 @@ impl Player {
         }
         match (c[1], data) {
             (0x81, _) => self.init = true,
-            (2, Data::Out(d)) => self.write(addr, d),
+            (2, Data::Out(d)) => {
+                // (more than a page in one command can silence the ROM for good)
+                assert!(d.len() == sl6806::PAGE as usize && addr % sl6806::PAGE == 0, "a page a command");
+                self.write(addr, d);
+            }
             (3, _) => self.write(addr, &[0xff; 0x1000]),
             (7, Data::In(_)) => return Ok(self.flash[r].to_vec()),
             (0x82, _) => return Ok(sl6806::crc16(&self.flash[r]).to_le_bytes().to_vec()),
@@ -757,8 +761,8 @@ mod tests {
             let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
             let stands = if listed { stands.clone() } else { unlisted(s, &stands) };
             let (package, _) = sized(s, ids, lo, &dir);
-            // (the SL6806's erase and program count one each)
-            let step = if s.kind == Kind::Yp4 { 2 } else { 1 };
+            // (the SL6806's erase counts one, and each page)
+            let step = if s.kind == Kind::Yp4 { 17 } else { 1 };
             let all = {
                 let data = dir.join(format!("{}-{listed}-whole", name.replace(" (", "")));
                 let (_, whole) = job(s, flash(s.kind, package.clone(), !listed), false, &data, &stands);
@@ -770,7 +774,7 @@ mod tests {
             // (cut before the first write, Rockbox is whole)
             let rockbox = job(s, flash(s.kind, package.clone(), !listed), false, &dir.join(format!("rockbox-{listed}")), &stands).1.flash;
             assert!(!there(&dir, &stands, || backup::is_stock(s.kind, &rockbox)), "{name}");
-            for cut in [step, 53 * step, all / 2, all - step, all - 1] {
+            for cut in [step, 53 * step, all / 2, all - step, all - 8, all - 1] {
                 let at = format!("{name}..), listed {listed}, cut after {cut} writes of {all}");
                 let data = dir.join(format!("{}-{listed}-{cut}", name.replace(" (", "")));
                 std::fs::create_dir_all(&data).unwrap();
@@ -1689,7 +1693,8 @@ mod tests {
             let install = || flash(Kind::Yp4, package.clone(), false);
             let data = dir.join("data");
             let steady = job(s, install(), false, &data, &stands).0;
-            for silent_every in [7, 11, 23, 1000] {
+            // (a sector is 20 commands with INIT: it must fit in between)
+            for silent_every in [23, 29, 61, 1000] {
                 let at = format!("{name}every {silent_every}");
                 let shaky = |f: &[u8]| Player { silent_every, ..Player::new(Kind::Yp4, "5-1", f.to_vec()) };
                 let (r, p) = run(shaky(&s.flash), install(), false, &data, &stands);

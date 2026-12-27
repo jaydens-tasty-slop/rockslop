@@ -5,7 +5,8 @@
 //! 301a:2800 like the SL6801's, told apart by its serial
 //! (`yp3::SERIAL_SL6806`). rockslop drives the flash with the ROM's own
 //! commands, and only five of them (`Op`): after INIT, its read, 4 KiB
-//! erase, 4 KiB program and CRC all work in both download modes. Nothing
+//! erase, program (a page at a time: `PAGE`) and CRC all work in both
+//! download modes. Nothing
 //! is staged in RAM: the ROM's WRITERAM programs NOR sector `STAGE` as it
 //! goes. The M-key mode is the ROM's, so a flash cut short is recovered
 //! by holding M while connecting again.
@@ -23,6 +24,12 @@ pub const PID_ROCKBOX_M7: u16 = 0x0005;
 
 pub const FLASH_SIZE: u32 = 4 << 20;
 pub const SECTOR: u32 = 4096;
+/// What one program command carries: a flash page. The ROM programs page by
+/// page and doesn't read USB meanwhile; with more on its way than its buffer
+/// takes, a packet can lose its first bytes, and the ROM then waits for them
+/// for good (yp4, on a real YP4: 14 silences in about 1,900 commands of
+/// 4096 bytes, none in 4,096 of 256).
+pub const PAGE: u32 = 256;
 /// The YP4's window: Rockbox's image goes from FIRM (0x10000); the loader
 /// and its table below, and PSMP (settings) above, stay. Each unit's own
 /// table decides (`window`): the M7's FIRM is at 0xc000.
@@ -100,10 +107,9 @@ pub struct Rom {
     pub lost: bool,
 }
 
-/// On some units the ROM stops answering now and then in the middle of a
-/// write, or answers out of step (measured by yp4: 8 times in one image). A
-/// USB reset brings it back, though its first command after that may fail
-/// too: hence so many.
+/// The ROM may stop answering in the middle of a write (`PAGE` says why, and
+/// keeps it from happening as far as is known). A USB reset brings it back,
+/// though not always at the first try.
 const TRIES: u32 = 16;
 /// Until it has answered once: a download mode that closed never will, and
 /// the user is asked to connect again. (A real YP4 left silent by a stopped
@@ -247,8 +253,12 @@ impl Rom {
         self.exec(Op::Erase4k, SECTOR, addr, Data::None, Duration::from_secs(3))?;
         super::pause(Duration::from_millis(2));
         if program {
-            self.exec(Op::Program, SECTOR, addr, Data::Out(data), Duration::from_secs(3))?;
-            super::pause(Duration::from_millis(50));
+            // the sector's first page last: cut short in the firmware's first
+            // sector, its header is missing (`backup::marks_unfinished`).
+            // (A blank page is there already, erased)
+            for (i, page) in data.chunks(PAGE as usize).enumerate().rev().filter(|(_, p)| p.iter().any(|&b| b != 0xff)) {
+                self.exec(Op::Program, PAGE, addr + i as u32 * PAGE, Data::Out(page), Duration::from_secs(3))?;
+            }
         }
         let (got, want) = (self.crc_once(addr, SECTOR)?, crc16(data));
         if got != want {
