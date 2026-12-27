@@ -103,6 +103,10 @@ pub struct Rom {
 /// USB reset brings it back, though its first command after that may fail
 /// too: hence so many.
 const TRIES: u32 = 16;
+/// Until it has answered once: a download mode that closed never will, and
+/// the user is asked to connect again. (A real YP4 left silent by a stopped
+/// install took one reset here, and two in a row later.)
+const FIRST_TRIES: u32 = 4;
 
 /// A step that failed.
 enum Fail {
@@ -124,7 +128,7 @@ impl Rom {
         let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| s == Some(SERIAL_SL6806))?, false, true);
         bot.drain();
         match bot.serial() {
-            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false, tries: 2, silences: 0 }),
+            Some(s) if s == SERIAL_SL6806 => Ok(Rom { bot, ready: false, tries: FIRST_TRIES, silences: 0 }),
             s => Err(err!(E280, "the player in download mode is not an SL6806 (serial {}): nothing was sent to it", s.unwrap_or_else(|| "unknown".into()))),
         }
     }
