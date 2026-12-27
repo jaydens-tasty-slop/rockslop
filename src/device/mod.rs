@@ -81,7 +81,7 @@ impl Kind {
         match self {
             Kind::Yp3 => &[yp3::PID_ROCKBOX],
             Kind::Ts17 => &[ts17::PID_ROCKBOX, ts17::PID_ROCKBOX_TS28],
-            Kind::Yp4 => &[sl6806::PID_ROCKBOX_YP4, sl6806::PID_ROCKBOX_M7],
+            Kind::Yp4 => &[sl6806::PID_ROCKBOX_YP4, sl6806::PID_ROCKBOX_M7, sl6806::PID_ROCKBOX_D30],
         }
     }
     pub fn geometry(self) -> Geometry {

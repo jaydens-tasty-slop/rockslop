@@ -215,11 +215,8 @@ fn seen_in(list: &[usb::Attached]) -> Vec<Seen> {
             // and macOS's own storage driver) is no obstacle otherwise
             let opened = mode == Mode::Rom || (kind == Kind::Ts17 && mode == Mode::Stock);
             let board = match (mode, p) {
-                (Mode::Rockbox, ts17::PID_ROCKBOX) if kind == Kind::Ts17 => Some(board::Board::Ts17),
-                (Mode::Rockbox, ts17::PID_ROCKBOX_TS28) if kind == Kind::Ts17 => Some(board::Board::Ts28),
-                // (the D30 has no Rockbox build yet)
-                (Mode::Rockbox, sl6806::PID_ROCKBOX_YP4) if kind == Kind::Yp4 => Some(board::Board::Yp4),
-                (Mode::Rockbox, sl6806::PID_ROCKBOX_M7) if kind == Kind::Yp4 => Some(board::Board::M7),
+                // (the YP3 family's one build doesn't say which model)
+                (Mode::Rockbox, p) if kind != Kind::Yp3 => board::Board::of_rockbox_pid(p),
                 _ => None,
             };
             out.push(Seen { kind, mode, access: ok || !opened, board });
@@ -3080,15 +3077,16 @@ mod tests {
         assert_eq!(players(&[rockbox.clone(), rockbox.clone()], Kind::Yp3), 2);
         assert_eq!(players(&[rom.clone(), rockbox], Kind::Yp3), 2);
         assert_eq!(players(&[rom.clone(), rom], Kind::Ts17), 0);
-        // the YP4's and the M7's Rockbox are the YP4 family's, not the YP3's
+        // the YP4's, M7's and D30's Rockbox are the YP4 family's, not the YP3's
         let yp4 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0004, ok: true, serial: None };
         let m7 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0005, ok: true, serial: None };
         let yp3 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0001, ok: true, serial: None };
         assert_eq!(players(&[yp3.clone(), yp4.clone(), m7.clone()], Kind::Yp3), 1);
         assert_eq!(players(&[yp3, yp4.clone(), m7.clone()], Kind::Yp4), 2);
-        let seen = seen_in(&[yp4, m7]);
+        let d30 = usb::Attached { vid: ROCKBOX_VID, pid: 0x0006, ok: true, serial: None };
+        let seen = seen_in(&[yp4, m7, d30]);
         assert!(seen.iter().all(|s| s.kind == Kind::Yp4 && s.mode == Mode::Rockbox));
-        assert_eq!(seen.iter().map(|s| s.board).collect::<Vec<_>>(), [Some(board::Board::Yp4), Some(board::Board::M7)]);
+        assert_eq!(seen.iter().map(|s| s.board).collect::<Vec<_>>(), [Some(board::Board::Yp4), Some(board::Board::M7), Some(board::Board::D30)]);
     }
 
     /// One rule for the CELL line and for refusing: 3.3 V or more passes,

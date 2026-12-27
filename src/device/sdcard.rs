@@ -626,6 +626,27 @@ mod imp {
             std::fs::remove_dir_all(&sys).unwrap();
         }
 
+        /// Each model's own Rockbox disk is taken for its family's, and
+        /// for no other's: the ids as the builds show them (USB_PRODUCT_ID
+        /// in Rockbox's config).
+        #[test]
+        fn each_models_disk() {
+            // (as Rockbox's builds show them; every model is one of these)
+            let ids = [(1, Kind::Yp3), (2, Kind::Ts17), (3, Kind::Ts17), (4, Kind::Yp4), (5, Kind::Yp4), (6, Kind::Yp4)];
+            for b in crate::device::board::Board::ALL {
+                assert!(ids.contains(&(b.rockbox_pid(), b.kind())) && b.kind().rockbox_pids().contains(&b.rockbox_pid()), "{b:?}");
+            }
+            for (n, kind) in ids {
+                let sys = std::env::temp_dir().join(format!("rockslop-test-model-{n}-{}", std::process::id()));
+                let _ = std::fs::remove_dir_all(&sys);
+                plug(&sys, "sdb", Some((0x1209, n)), 6);
+                for k in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
+                    assert_eq!(vol(look_in(&sys.join("block"), &[], Some(k), None)), if k == kind { "/dev/sdb1" } else { "absent" }, "{n:#06x}, {k:?}");
+                }
+                std::fs::remove_dir_all(&sys).unwrap();
+            }
+        }
+
         /// Kept to one port (`usb::PORT_VAR`): two players alike, and only
         /// the disk on that port is ever the card; until it's there, there
         /// is none.

@@ -149,6 +149,26 @@ impl Board {
         }
     }
 
+    /// The USB id its Rockbox shows (VID ROCKBOX_VID; USB_PRODUCT_ID in
+    /// Rockbox's config). No default: a new model must say its own, or its
+    /// card is never found (the D30's wasn't).
+    pub fn rockbox_pid(self) -> u16 {
+        match self {
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C => super::yp3::PID_ROCKBOX,
+            Board::Ts17 => super::ts17::PID_ROCKBOX,
+            Board::Ts28 => super::ts17::PID_ROCKBOX_TS28,
+            Board::Yp4 => super::sl6806::PID_ROCKBOX_YP4,
+            Board::M7 => super::sl6806::PID_ROCKBOX_M7,
+            Board::D30 => super::sl6806::PID_ROCKBOX_D30,
+        }
+    }
+
+    /// Whose Rockbox shows `pid`: the first model with it (the YP3 for its
+    /// family, which has one build).
+    pub fn of_rockbox_pid(pid: u16) -> Option<Board> {
+        Board::ALL.into_iter().find(|b| b.rockbox_pid() == pid)
+    }
+
     /// The family a package target belongs to.
     pub fn kind_of_target(target: &str) -> Option<Kind> {
         Board::ALL.into_iter().find(|b| b.target() == target).map(Board::kind)
