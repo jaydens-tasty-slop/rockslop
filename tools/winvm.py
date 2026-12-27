@@ -54,6 +54,13 @@ def die(msg):
 
 def qmp(*commands):
     """Runs (name, arguments) pairs over QMP and returns the last answer."""
+    try:
+        return qmp_run(commands)
+    except (OSError, ValueError) as e:
+        die(f"the VM went away ({e})")
+
+
+def qmp_run(commands):
     with socket.socket(socket.AF_UNIX) as s:
         s.settimeout(30)
         try:
@@ -137,9 +144,11 @@ def start(args):
     run = {}
 
     def go(name, cmd):
-        run[name] = subprocess.Popen(cmd, **spawn).pid
+        child = subprocess.Popen(cmd, **spawn)
+        run[name] = child.pid
         with open(PIDS, "w") as f:
             json.dump(run, f)
+        return child
 
     go("swtpm", ["swtpm", "socket", "--tpm2", "--tpmstate", f"dir={TPM}",
                  "--ctrl", f"type=unixio,path={TPM_SOCK}", "--terminate"])
@@ -151,7 +160,7 @@ def start(args):
         die(f"no TPM, see {DIR}/vm.log")
     restrict = "" if "--network" in args else "restrict=on,"
     memory = os.environ.get("VM_MEMORY", "5G")
-    go("qemu", [
+    vm = go("qemu", [
         "nice", "-n", "5", "qemu-system-x86_64",
         "-name", "winvm-rockslop", "-enable-kvm", "-machine", "q35,smm=on",
         "-cpu", "host,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time",
@@ -170,7 +179,7 @@ def start(args):
     ])
     end = time.time() + 300
     while time.time() < end:
-        if "qemu" not in pids():
+        if vm.poll() is not None:
             die(f"QEMU ended, see {DIR}/vm.log")
         if ssh("echo up", capture_output=True).returncode == 0:
             print("up")
