@@ -355,7 +355,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
         // or its owner does (`ask_model`)
         Boot::Unknown if new_version(kind, img) => {
             let id = from_settings(kind, flag_unit(kind, img));
-            let len = super::flag::firm_len(super::flag::table_of(img)).unwrap_or(0);
+            let len = super::flag::firm_len(super::flag::table_of(kind, img)).unwrap_or(0);
             let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
             let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
             Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) }

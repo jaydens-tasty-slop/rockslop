@@ -32,7 +32,8 @@ Usage (run from anywhere; paths are ordinary paths):
 
   YP4, M7, D30 (SL6806): a flat image, written at the board's FIRM (the
   first entry of its boot header's table: 0x10000 on the YP4 and D30,
-  0xc000 on the M7). It ends before 0x3f9000 (TONE, kept); rockslop also
+  0xc000 on the M7). It ends before 0x3e0000: the player's model flag is
+  at 0x3f7000 and stock's TONE above it. rockslop also
   checks it against each unit's own table before writing:
     mkpkg.py yp4 --bin rockbox.bin --card CARD --version V -o out.tar.xz
 
@@ -107,7 +108,7 @@ TS17_APP_BASE = 0x10001000          # TS17_APP as XIP maps it
 # SL6806 boards: where FIRM starts (the boot loader runs it; below it the
 # loader and its table, never written), and TONE, which stays
 SL6806_FIRM = {"yp4": 0x10000, "d30": 0x10000, "m7": 0xC000}
-SL6806_END = 0x3F9000
+SL6806_END = 0x3E0000
 WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000),
             **{t: (f, SL6806_END) for t, f in SL6806_FIRM.items()}}
 BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE

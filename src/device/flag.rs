@@ -10,6 +10,12 @@
 //! NUL-padded), and the CRC-32 of the first 0x20 bytes. Stock firmware
 //! reflashed by another tool changes the FIRM length, which retires the
 //! flag. Format agreed with the Rockbox side (2026-12-16, 12-18).
+//!
+//! The YP4 family (YP4, M7, D30) keeps the same record at 0x3F7000, inside
+//! stock's FONT partition, in the zeros after its fonts: only an install
+//! writes it there (a restore brings the zeros back). Each of its models
+//! has a Rockbox of its own, so there it says which package fits a player
+//! whose flash doesn't tell.
 
 use super::board::Board;
 use super::yp3::{crc32, SECTOR as SIZE, TABLE, WRITABLE};
@@ -23,6 +29,15 @@ pub const END: u32 = WRITABLE.1;
 const LEN: usize = 0x24;
 const MAGIC: &[u8; 8] = b"RSLPFLAG";
 const VERSION: u16 = 1;
+
+/// Where a family's flag sector is; the Actions players have none.
+pub fn place(kind: Kind) -> Option<(u32, u32)> {
+    match kind {
+        Kind::Yp3 => Some((SECTOR, END)),
+        Kind::Yp4 => Some((0x3F7000, 0x3F8000)),
+        Kind::Ts17 => None,
+    }
+}
 
 /// How the model was decided.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -76,14 +91,20 @@ pub fn firm_len(table: &[u8]) -> Option<u32> {
     (table.get(0x10..0x14)? == b"FIRM").then(|| word(0x18)).flatten()
 }
 
-/// The table sector of a whole-flash image.
-pub fn table_of(img: &[u8]) -> &[u8] {
-    img.get(TABLE as usize..(TABLE + SIZE) as usize).unwrap_or(&[])
+/// The table sector of a whole-flash image (the YP4 family's is where its
+/// boot header says).
+pub fn table_of(kind: Kind, img: &[u8]) -> &[u8] {
+    let at = match kind {
+        Kind::Yp3 => Some(TABLE),
+        Kind::Yp4 => super::sl6806::partitions(img).map(|p| p.0),
+        Kind::Ts17 => None,
+    };
+    at.and_then(|a| img.get(a as usize..(a + SIZE) as usize)).unwrap_or(&[])
 }
 
 /// The flag sector of a whole-flash image.
-pub fn sector_of(img: &[u8]) -> &[u8] {
-    img.get(SECTOR as usize..END as usize).unwrap_or(&[])
+pub fn sector_of(kind: Kind, img: &[u8]) -> &[u8] {
+    place(kind).and_then(|(a, b)| img.get(a as usize..b as usize)).unwrap_or(&[])
 }
 
 impl Flag {
@@ -105,7 +126,7 @@ impl Flag {
 
     /// A record that checks out (magic, version, CRC, a family model, a
     /// known `how`): says nothing of whether it still fits the firmware.
-    pub fn decode(sector: &[u8]) -> Option<Flag> {
+    pub fn decode(kind: Kind, sector: &[u8]) -> Option<Flag> {
         let r = sector.get(..LEN)?;
         let word = |a: usize| u32::from_le_bytes([r[a], r[a + 1], r[a + 2], r[a + 3]]);
         if &r[..8] != MAGIC || r[8..10] != VERSION.to_le_bytes() || word(0x20) != crc32(&r[..0x20]) {
@@ -113,7 +134,7 @@ impl Flag {
         }
         let id = &r[16..0x20];
         let id = std::str::from_utf8(&id[..id.iter().position(|&c| c == 0).unwrap_or(id.len())]).ok()?;
-        let board = Board::from_id(id).filter(|b| b.kind() == Kind::Yp3)?;
+        let board = Board::from_id(id).filter(|b| b.kind() == kind)?;
         Some(Flag { board, how: How::from_byte(r[10])?, firm: word(12) })
     }
 
@@ -125,24 +146,26 @@ impl Flag {
 
 /// The flag of a whole-flash image that still holds: its firmware is the
 /// one it was written for.
-pub fn on(img: &[u8]) -> Option<Flag> {
-    match read(sector_of(img)) {
-        Reading::Flag(f) if f.current(table_of(img)) => Some(f),
+pub fn on(kind: Kind, img: &[u8]) -> Option<Flag> {
+    match read(kind, sector_of(kind, img)) {
+        Reading::Flag(f) if f.current(table_of(kind, img)) => Some(f),
         _ => None,
     }
 }
 
-pub fn read(sector: &[u8]) -> Reading {
-    match Flag::decode(sector) {
+pub fn read(kind: Kind, sector: &[u8]) -> Reading {
+    match Flag::decode(kind, sector) {
         Some(f) => Reading::Flag(f),
         None if sector.iter().all(|&b| b == 0xff) => Reading::Erased,
+        // (stock's own zeros)
+        None if kind == Kind::Yp4 && sector.iter().all(|&b| b == 0) => Reading::Erased,
         None => Reading::Other,
     }
 }
 
 /// What the probe and `board-flag show` say of a sector.
 pub fn describe(sector: &[u8], table: &[u8]) -> String {
-    match read(sector) {
+    match read(Kind::Yp3, sector) {
         Reading::Erased => "none".into(),
         Reading::Other => "none (the sector holds other data, not a flag)".into(),
         Reading::Flag(f) => {
@@ -230,6 +253,19 @@ pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option
     }
 }
 
+/// The flag an install writes on a YP4, M7 or D30: the one model it is
+/// (`boards`), as a known one where its own flash names it (`named`), else
+/// as its flag had it or as it was picked. On a player rockslop doesn't
+/// know, none but the one there, if the package (`pkg`) is for that.
+pub fn choose_yp4(boards: &[Board], named: &[Board], had: Option<Flag>, pick: Option<(Board, How)>, pkg: &[String], firm: u32) -> Option<Flag> {
+    let had = had.filter(|f| boards.is_empty() && pkg.iter().any(|p| p == f.board.id()) || boards == [f.board]);
+    match boards {
+        [b] if named == [*b] => Some(Flag { board: *b, how: How::Known, firm }),
+        [b] if had.is_none() => Some(Flag { board: *b, how: pick.map_or(How::Cli, |p| p.1), firm }),
+        _ => had,
+    }
+}
+
 /// Stock lengths of YP3-As that Rockbox releases before 2027 don't know:
 /// on a known build's word those would charge at our own YP3-A's current,
 /// and a flag outlives the package it came with.
@@ -269,23 +305,23 @@ mod tests {
         // tell two apart
         assert_eq!(crc32(&s), crc32(&flag(Board::Yp3S, How::Gui).encode()));
         assert!(s[0x24..].iter().all(|&b| b == 0xff));
-        assert_eq!(Flag::decode(&s), Some(flag(Board::Yp3A, How::Known)));
+        assert_eq!(Flag::decode(Kind::Yp3, &s), Some(flag(Board::Yp3A, How::Known)));
         // the longest id fills its field (the CRC makes it unambiguous)
-        assert_eq!(Flag::decode(&flag(Board::Yp3T28m, How::Gui).encode()), Some(flag(Board::Yp3T28m, How::Gui)));
+        assert_eq!(Flag::decode(Kind::Yp3, &flag(Board::Yp3T28m, How::Gui).encode()), Some(flag(Board::Yp3T28m, How::Gui)));
     }
 
     #[test]
     fn what_is_not_a_flag() {
         let s = flag(Board::Yp3S, How::Tested).encode();
-        assert_eq!(read(&s), Reading::Flag(flag(Board::Yp3S, How::Tested)));
-        assert_eq!(read(&[0xff; 0x1000]), Reading::Erased);
+        assert_eq!(read(Kind::Yp3, &s), Reading::Flag(flag(Board::Yp3S, How::Tested)));
+        assert_eq!(read(Kind::Yp3, &[0xff; 0x1000]), Reading::Erased);
         // data of another kind, such as rockslop issue 9's
-        assert_eq!(read(&[0x33; 0x1000]), Reading::Other);
-        assert_eq!(read(&[0u8; 0x1000]), Reading::Other);
+        assert_eq!(read(Kind::Yp3, &[0x33; 0x1000]), Reading::Other);
+        assert_eq!(read(Kind::Yp3, &[0u8; 0x1000]), Reading::Other);
         for at in [0, 8, 10, 12, 16, 0x1f, 0x20, 0x23] {
             let mut bad = s.clone();
             bad[at] ^= 1;
-            assert_eq!(read(&bad), Reading::Other, "byte {at:#x} flipped");
+            assert_eq!(read(Kind::Yp3, &bad), Reading::Other, "byte {at:#x} flipped");
         }
         // a CRC-true record of another version, another family, an unknown
         // id, or an unknown how
@@ -303,9 +339,9 @@ mod tests {
         let mut nul = s.clone();
         nul[16] = 0;
         for bad in [v2, how, ts17, nul] {
-            assert_eq!(read(&resign(bad)), Reading::Other);
+            assert_eq!(read(Kind::Yp3, &resign(bad)), Reading::Other);
         }
-        assert_eq!(read(&s[..0x23]), Reading::Other);
+        assert_eq!(read(Kind::Yp3, &s[..0x23]), Reading::Other);
     }
 
     #[test]

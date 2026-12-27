@@ -1305,7 +1305,7 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     }
     // `yp3` names the family as often as the model: only another name is a
     // pick for the model flag
-    let pick = named.filter(|b| kind == Kind::Yp3 && *b != Board::Yp3).map(|b| (b, flag::How::Cli));
+    let pick = named.filter(|b| *b != Board::Yp3).map(|b| (b, flag::How::Cli));
     // a build that can't say which model it is is asked for here, and a
     // YP3-S or YP3-A named is checked by its keys, unless there's no one to
     // ask (`--yes`) or no terminal

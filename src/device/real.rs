@@ -840,8 +840,8 @@ impl Real {
             if start < lo || end > win.1 as usize || start % g.sector != 0 {
                 return Err(err!(E153, "package writes 0x{start:06x}..0x{end:06x}, outside the safe window 0x{lo:06x}..0x{:06x}", win.1));
             }
-            if kind == Kind::Yp3 && (start as usize) < flag::END as usize && end > flag::SECTOR as usize {
-                return Err(err!(E160, "package writes 0x{start:06x}..0x{end:06x}, over the sector 0x{:06x} that holds the model flag", flag::SECTOR));
+            if let Some((at, _)) = flag::place(kind).filter(|&(a, b)| start < b && end > a as usize) {
+                return Err(err!(E160, "package writes 0x{start:06x}..0x{end:06x}, over the sector 0x{at:06x} that holds the model flag"));
             }
             img[start as usize..start as usize + cells.len()].copy_from_slice(&cells);
             img[start as usize + cells.len()..end].fill(0xff);
@@ -973,7 +973,7 @@ impl Real {
                 self.set_flag(d, kind, flash, Some(f), ev)?;
                 ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
             }
-            None if matches!(flag::read(flag::sector_of(flash)), flag::Reading::Flag(_)) => {
+            None if matches!(flag::read(kind, flag::sector_of(kind, flash)), flag::Reading::Flag(_)) => {
                 self.set_flag(d, kind, flash, None, ev)?;
                 ev.ok("model flag cleared: Rockbox tells the model itself");
             }
@@ -1031,7 +1031,7 @@ impl Real {
                 pick.map(|(b, how)| flag::vouch(flag::Flag { board: b, how: if known == [b] { flag::How::Known } else { how }, firm }, &named))
             }
         };
-        match (flag, flag::read(&sector)) {
+        match (flag, flag::read(kind, &sector)) {
             // nothing of rockslop's to clear: other data there stays
             // (rockslop issue 9's YP3)
             (None, flag::Reading::Erased) => ev.ok("no model flag on it: nothing to clear"),
@@ -1065,8 +1065,9 @@ impl Real {
     fn set_flag(&mut self, d: &mut Dev, kind: Kind, flash: &[u8], flag: Option<flag::Flag>, ev: &Sink) -> Result<(), String> {
         let mut want = flash.to_vec();
         let sector = flag.map_or_else(|| vec![0xff; yp3::SECTOR as usize], |f| f.encode());
-        want[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
-        self.program(d, kind, (flag::SECTOR, flag::END), flash, &want, ev)?;
+        let Some((a, b)) = flag::place(kind) else { return Ok(()) };
+        want[a as usize..b as usize].copy_from_slice(&sector);
+        self.program(d, kind, (a, b), flash, &want, ev)?;
         Ok(())
     }
 
@@ -1151,6 +1152,16 @@ impl Real {
         let named = identify(kind, &cur);
         let mut id = board::fake(kind, named.clone());
         let told = id.boards.clone();
+        let had = flag::on(kind, &cur);
+        // a YP4, M7 or D30 whose flash doesn't tell: the one its flag says,
+        // unless another was picked now
+        if let Some(f) = had.filter(|f| kind == Kind::Yp4 && model.is_none() && id.boards.len() != 1 && (id.boards.is_empty() || id.boards.contains(&f.board))) {
+            let why = format!("{}, its model flag says {} ({})", id.why, f.board.id(), f.how.text());
+            // (one rockslop doesn't know stays unknown, but a package for
+            // another model than its flag's is refused as such)
+            let boards = if id.boards.is_empty() && pkg.boards().iter().any(|p| p == f.board.id()) { Vec::new() } else { vec![f.board] };
+            id = board::Ident { boards, why, ..id };
+        }
         if let Some(m) = model.filter(|m| id.boards.len() > 1 && id.boards.contains(m)) {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
@@ -1169,8 +1180,8 @@ impl Real {
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
         // build can't say and there's no flag to go by
-        let had = (kind == Kind::Yp3).then(|| flag::on(&cur)).flatten();
-        let (mut pick, asking) = flag::start(&told, had, pick);
+        let picked = pick;
+        let (mut pick, asking) = if kind == Kind::Yp3 { flag::start(&told, had, pick) } else { (None, flag::Question::None) };
         let asking = if ask.is_some() && kind == Kind::Yp3 { asking } else { flag::Question::None };
         if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
             ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
@@ -1333,8 +1344,13 @@ impl Real {
         let mut written_flag = None;
         ev.dim(format!("{written} sectors rewritten"));
         if kind == Kind::Yp3 {
-            written_flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, if new { &[] } else { &named.boards }));
+            written_flag = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, if new { &[] } else { &named.boards }));
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
+        }
+        // (only over blank flash or another flag: nothing else there is ours)
+        if kind == Kind::Yp4 && flag::read(kind, flag::sector_of(kind, &want)) != flag::Reading::Other {
+            let f = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose_yp4(&id.boards, &named.boards, had, picked, &pkg.boards(), firm));
+            self.put_flag(&mut d, kind, &want, f, ev)?;
         }
 
         let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
@@ -1728,7 +1744,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     let idle = sl6801_triage::idle(&rest);
     let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
     let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), vol_up: press("vol+"), vol_down: press("vol-") });
-    if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(&y.read_sector(flag::SECTOR)?)) {
+    if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?)) {
         if f.board != k {
             let s = format!("Rockbox is set to the {}, but the keys are a {}'s: rockslop-cli board-flag set {}", f.board.name(), k.name(), k.id());
             ev.warn(s.clone());
@@ -2039,7 +2055,7 @@ fn back_to(kind: Kind, cur: &[u8], img: &[u8], win: (u32, u32)) -> Vec<u8> {
     let mut want = cur.to_vec();
     let (a, b) = (win.0 as usize, win.1 as usize);
     want[a..b].copy_from_slice(&img[a..b]);
-    if kind == Kind::Yp3 && backup::is_stock(kind, img) && matches!(flag::read(flag::sector_of(img)), flag::Reading::Flag(_)) {
+    if kind == Kind::Yp3 && backup::is_stock(kind, img) && matches!(flag::read(kind, flag::sector_of(kind, img)), flag::Reading::Flag(_)) {
         want[flag::SECTOR as usize..flag::END as usize].fill(0xff);
     }
     want
@@ -2130,7 +2146,7 @@ fn in_partition(cur: &[u8], from: u32, to: u32) -> bool {
 fn flag_room(cur: &[u8]) -> Result<(), String> {
     let why = if in_partition(cur, flag::SECTOR, flag::END) {
         "is part of the player's own partitions"
-    } else if flag::read(flag::sector_of(cur)) == flag::Reading::Other {
+    } else if flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, cur)) == flag::Reading::Other {
         "holds other data"
     } else {
         return Ok(());
@@ -3442,13 +3458,13 @@ mod tests {
         cur[at..at + 0x1000].copy_from_slice(&f.encode());
         let mut stock = vec![0xffu8; g.size as usize];
         stock[0xE000..0xF000].fill(0x5a);
-        assert_eq!(flag::read(flag::sector_of(&cur)), flag::Reading::Flag(f));
+        assert_eq!(flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, &cur)), flag::Reading::Flag(f));
         let back = back_to(Kind::Yp3, &cur, &stock, g.writable);
-        assert_eq!(flag::read(flag::sector_of(&back)), flag::Reading::Erased);
+        assert_eq!(flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, &back)), flag::Reading::Erased);
         // a stock image that holds one (taken after `board-flag set`) too
         let mut flagged = stock.clone();
         flagged[at..at + 0x1000].copy_from_slice(&f.encode());
-        assert_eq!(flag::read(flag::sector_of(&back_to(Kind::Yp3, &stock, &flagged, g.writable))), flag::Reading::Erased);
+        assert_eq!(flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, &back_to(Kind::Yp3, &stock, &flagged, g.writable))), flag::Reading::Erased);
         // data of another kind in the sector (rockslop issue 9) comes back
         let mut other = stock.clone();
         other[at..at + 0x1000].fill(0x33);

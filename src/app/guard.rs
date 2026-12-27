@@ -122,7 +122,7 @@ impl App {
     pub(super) fn flash_cmd(&self, any_board: bool) -> Option<Cmd> {
         let package = self.pkg.as_ref()?.path.clone();
         let model = self.model();
-        let pick = model.filter(|b| b.kind() == Kind::Yp3).map(|b| (b, flag::How::Gui));
+        let pick = model.map(|b| (b, flag::How::Gui));
         let ask = (self.kind() == Kind::Yp3).then_some(flag::How::Gui);
         let lang = langslot::ask(self.player_lang(), self.lang_pick.is_some(), self.lang_had.as_deref());
         Some(Cmd::Flash { kind: self.kind(), package, any_board, model, pick, ask, lang })

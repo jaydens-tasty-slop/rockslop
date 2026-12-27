@@ -395,6 +395,7 @@ impl Wire {
 
 #[cfg(test)]
 mod tests {
+    use crate::device::flag::How::{self, Gui, Known};
     use super::super::board::Board;
     use super::super::real::Real;
     use super::super::{flag, put_model_input, Backend, Cmd, Event, FlagAction, KeyInput, KeyStep, Lvl, ModelInput, ModelStep, Outcome, Sink, KEY_ASK, KEY_INPUT};
@@ -463,7 +464,10 @@ mod tests {
     }
 
     fn sl6806(name: &str, loader: u32, magic: &[u8; 4], table: u32, firm: u32, font: u32) -> Shape {
-        hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)])
+        let mut s = hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)]);
+        // (zeros where the model flag goes)
+        s.flash[0x3F7000..0x3F8000].fill(0);
+        s
     }
 
     /// An Actions flash: `parts` is its partition table (None: none), and
@@ -690,6 +694,12 @@ mod tests {
     }
 
     /// An image and its checksum file, as rockslop keeps one.
+    /// A YP4-family image with an install's model flag in it.
+    fn flagged(img: &mut [u8], board: Board, how: How) {
+        let firm = flag::firm_len(flag::table_of(Kind::Yp4, img)).unwrap();
+        lay(img, 0x3F7000, &flag::Flag { board, how, firm }.encode());
+    }
+
     fn keep(p: &Path, img: &[u8]) {
         std::fs::write(p, img).unwrap();
         std::fs::write(backup::sidecar(p), backup::sum_line("x", img)).unwrap();
@@ -1508,7 +1518,7 @@ mod tests {
         let set = |s: &str, b: Board, off: bool| {
             let s = all.iter().find(|x| x.name.starts_with(s)).unwrap();
             let (r, p) = job(s, Cmd::Flag(FlagAction::Set(b, flag::How::Gui)), off, &dir, &stands);
-            let written = match flag::read(flag::sector_of(&p.flash)) {
+            let written = match flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, &p.flash)) {
                 flag::Reading::Flag(f) => Some(f.board),
                 _ => None,
             };
@@ -1608,7 +1618,7 @@ mod tests {
         let run = |s: &Shape, cmd: Cmd, answers: Vec<ModelInput>, off: bool| {
             let (r, p, asked, _) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), cmd, answers, &[], off, &dir, &stands);
             assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..]);
-            let f = flag::on(&p.flash).map(|f| (f.board, f.how));
+            let f = flag::on(Kind::Yp3, &p.flash).map(|f| (f.board, f.how));
             assert!(f.is_none_or(|f| f.1 != How::Known), "{f:?}");
             (r, p, asked, f)
         };
@@ -1724,7 +1734,7 @@ mod tests {
             let cmd = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: Some(b), pick: Some((b, Gui)), ask: Some(Gui), lang: None };
             let (r, p, asked, _) = run_asked(p, cmd, answers, keys, false, &dir, &stands);
             assert_eq!(r, Ok(()));
-            let f = flag::on(&p.flash).unwrap();
+            let f = flag::on(Kind::Yp3, &p.flash).unwrap();
             ((f.board, f.how), asked.into_iter().filter(|a| !matches!(a, ModelStep::Ask { .. })).collect::<Vec<_>>())
         };
         let low = [("RIGHT", 0x000), ("LEFT", 0x382)];
@@ -1750,7 +1760,7 @@ mod tests {
             lay(&mut flash, 0x1FB000, &flag::Flag { board: Yp3, how: Gui, firm: 0x1a0000 }.encode());
             let (r, p, asked, _) = run_asked(Player::new(Kind::Yp3, "5-1", flash), Cmd::Flag(FlagAction::Set(b, Gui)), answers, &ours_s, false, &dir, &stands);
             assert_eq!(r, Ok(()));
-            let f = flag::on(&p.flash).unwrap();
+            let f = flag::on(Kind::Yp3, &p.flash).unwrap();
             ((f.board, f.how), asked)
         };
         assert_eq!(other(Yp3S, vec![]), ((Yp3S, Gui), vec![]));
@@ -1937,12 +1947,12 @@ mod tests {
         let known = backup::check_image(Kind::Yp3, &stock).unwrap().known.expect("a stock image rockslop knows");
         let (stands, dir) = (Rc::new(HashMap::new()), scratch("model"));
         let mut s = Shape { flash: std::fs::read(&stock).unwrap(), ..shapes().0.into_iter().find(|s| s.name.starts_with("YP3 ")).unwrap() };
-        println!("{} ({}), flag before: {:?}", known.0.name(), known.1, flag::on(&s.flash).map(|f| f.board.name()));
+        println!("{} ({}), flag before: {:?}", known.0.name(), known.1, flag::on(Kind::Yp3, &s.flash).map(|f| f.board.name()));
         for package in files {
             let (r, p) = job(&s, flash(Kind::Yp3, package.clone(), false), false, &dir, &stands);
             // (a package without card files is done with the flash)
             assert!(r.is_ok() || r == Err("no card on the bench".into()), "the flash is in, and the card step is all that is left: {r:?}");
-            let f = flag::on(&p.flash).expect("a flag that holds");
+            let f = flag::on(Kind::Yp3, &p.flash).expect("a flag that holds");
             println!("{}: flag {} ({:?}, FIRM {:#x})", package.display(), f.board.name(), f.how, f.firm);
             assert_eq!((f.board, f.how), (known.0, flag::How::Known));
             s.flash = p.flash;
@@ -2100,6 +2110,7 @@ mod tests {
             std::fs::write(&package, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
             let mut want = s.flash.clone();
             want[firm..firm + core.len()].copy_from_slice(&core);
+            flagged(&mut want, Board::from_id(id).unwrap(), Known);
             let install = || flash(Kind::Yp4, package.clone(), false);
             let data = dir.join("data");
             let steady = job(s, install(), false, &data, &stands).0;
@@ -2126,6 +2137,85 @@ mod tests {
             assert!(p.heard - dies < 40, "{name}: {} commands after", p.heard - dies);
             assert!(p.writes.iter().all(|&(a, b)| a as usize >= firm && b as usize <= firm + core.len()), "{name}: only the image's sectors");
         }
+    }
+
+    /// The YP4 family's model flag: written with an install, kept by the
+    /// next, gone with a restore. It decides where the player's own table
+    /// doesn't, and a model picked now goes before it. Nothing is written
+    /// over other data, nor on a player rockslop doesn't know.
+    #[test]
+    fn the_yp4_familys_flag() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("yp4-flag"));
+        let data = dir.join("data");
+        let core = |id: &str| {
+            let mut c = noise(630 + id.len() as u32, 0x20000);
+            words(&mut c, 0, &[0x0100_1000, 0x1000_1001]);
+            lay(&mut c, 0x40, b"Rockbox");
+            c
+        };
+        let package = |id: &str, firm: usize, flash: &[u8]| {
+            let m = format!("format=2\ntarget={id}\nboards={id}\nversion=bench\nexpect=0x0 {firm:#x} {}\n", hex(&sha256(&flash[..firm])));
+            let p = dir.join(format!("{id}.tar.xz"));
+            std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core(id))])).unwrap();
+            p
+        };
+        let install = |p: &Path, model: Option<Board>| Cmd::Flash { kind: Kind::Yp4, package: p.into(), any_board: false, model, pick: model.map(|m| (m, How::Gui)), ask: None, lang: None };
+        let go = |flash: &[u8], c: Cmd| run(Player::new(Kind::Yp4, "5-1", flash.to_vec()), c, false, &data, &stands);
+        let on = |flash: &[u8]| flag::on(Kind::Yp4, flash).map(|f| (f.board, f.how));
+        for (name, id, firm) in [("YP4 ", "yp4", 0x10000), ("M7 ", "m7", 0xc000)] {
+            let board = Board::from_id(id).unwrap();
+            let stock = all.iter().find(|s| s.name.starts_with(name)).unwrap().flash.clone();
+            let p = package(id, firm, &stock);
+            let mut want = stock.clone();
+            want[firm..firm + 0x20000].copy_from_slice(&core(id));
+            flagged(&mut want, board, Known);
+            let (_, first) = go(&stock, install(&p, None));
+            assert!(first.flash == want, "{name}");
+            let (_, again) = go(&first.flash, install(&p, None));
+            assert!(again.flash == want && again.writes.is_empty(), "{name}: again");
+            // other data in its place stays
+            let mut other = want.clone();
+            other[0x3F7000..0x3F8000].fill(0x33);
+            let (_, kept) = go(&other, install(&p, None));
+            assert!(kept.flash[0x3F7000..0x3F8000] == other[0x3F7000..0x3F8000], "{name}: other data");
+            let image = dir.join(format!("{id}.img"));
+            keep(&image, &stock);
+            let (r, back) = go(&want, Cmd::Restore { kind: Kind::Yp4, image, force: false, unsummed: false });
+            assert_eq!(r, Ok(()));
+            assert!(back.flash == stock, "{name}: back");
+        }
+        // the known one's own word goes before a flag
+        let yp4 = all.iter().find(|s| s.name.starts_with("YP4 ")).unwrap();
+        let p = package("yp4", 0x10000, &yp4.flash);
+        let mut wrong = go(&yp4.flash, install(&p, None)).1.flash;
+        flagged(&mut wrong, Board::D30, Gui);
+        assert_eq!(on(&go(&wrong, install(&p, None)).1.flash), Some((Board::Yp4, Known)));
+        // a table rockslop doesn't know: refused; its flag names the package
+        let mut new = yp4.flash.clone();
+        new[0x100] ^= 1;
+        let d30 = package("d30", 0x10000, &new);
+        let (r, q) = go(&new, install(&p, None));
+        assert!(r.unwrap_err().starts_with("E158") && q.writes.is_empty());
+        flagged(&mut new, Board::Yp4, Gui);
+        let (r, q) = go(&new, install(&d30, None));
+        assert!(r.unwrap_err().starts_with("E156") && q.writes.is_empty());
+        let (_, q) = run(Player::new(Kind::Yp4, "5-1", new.clone()), Cmd::Flash { kind: Kind::Yp4, package: p, any_board: true, model: None, pick: None, ask: None, lang: None }, false, &data, &stands);
+        assert_eq!(on(&q.flash), Some((Board::Yp4, Gui)));
+    }
+
+    /// The flag of a player that could be a YP4 or a D30.
+    #[test]
+    fn a_yp4_or_a_d30() {
+        use Board::{Yp4, D30};
+        let had = |board| Some(flag::Flag { board, how: Gui, firm: 5 });
+        let choose = |boards: &[Board], had, pick: Option<Board>| flag::choose_yp4(boards, &[Yp4, D30], had, pick.map(|b| (b, How::Cli)), &["d30".into()], 5).map(|f| (f.board, f.how));
+        assert_eq!(choose(&[D30], None, Some(D30)), Some((D30, How::Cli)));
+        assert_eq!(choose(&[D30], had(D30), None), Some((D30, Gui)), "kept");
+        assert_eq!(choose(&[D30], had(Yp4), Some(D30)), Some((D30, How::Cli)), "picked now");
+        assert_eq!(choose(&[], had(D30), None), Some((D30, Gui)));
+        assert_eq!(choose(&[], had(Yp4), None), None, "a package for another");
+        assert_eq!(choose(&[], None, Some(D30)), None, "not known");
     }
 
     /// Lost for good, the message has the picked model's own key, and says
@@ -2265,7 +2355,11 @@ mod tests {
                 std::fs::write(&p, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
                 let (r, p) = job(s, flash(Kind::Yp4, p, false), false, &dir.join("data"), &stands);
                 assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
-                assert!(p.flash[..firm] == s.flash[..firm] && p.flash[0x240000..] == s.flash[0x240000..], "{name}: past the image");
+                assert!(p.flash[..firm] == s.flash[..firm] && {
+                    let mut rest = s.flash.clone();
+                    flagged(&mut rest, Board::from_id(id).unwrap(), Known);
+                    p.flash[0x240000..] == rest[0x240000..]
+                }, "{name}: past the image");
             }
             let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp4, image, force: false, unsummed: false }, false, &dir.join("data"), &stands);
             assert!(r.is_ok(), "{name}: {r:?}");
