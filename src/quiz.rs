@@ -181,6 +181,17 @@ pub static YP3_T28M: Leaf = board(
         "microSD slot on the left edge",
     ],
 );
+pub static YP3_T24M: Leaf = board(
+    Board::Yp3T24m,
+    "yp3-t24m",
+    "YP3-T24M",
+    &[
+        "2.4\" touchscreen: about 61 mm from corner to corner",
+        "metal case",
+        "power, Vol+ and Vol- keys",
+        "sold as the Jolike M4",
+    ],
+);
 pub static YP3_V: Leaf = board(
     Board::Yp3V,
     "yp3-v",
@@ -293,7 +304,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 14] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &TS28, &D30, &S5];
+pub static LEAVES: [&Leaf; 15] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &TS28, &D30, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -311,7 +322,7 @@ const USB_ASK: &str = "Which USB port does it have?";
 const USB_HINT: &str = "look at the end of the cable that goes in the player";
 
 /// The tree: the first question is the start.
-pub static QUESTIONS: [Question; 12] = [
+pub static QUESTIONS: [Question; 13] = [
     // 0
     Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
     // 1
@@ -324,7 +335,7 @@ pub static QUESTIONS: [Question; 12] = [
         hint: "count every key you can press on the sides, top and bottom",
         part: Part::Edge,
         answers: &[
-            Answer { label: "3", hint: "all on the right edge", next: Next::Is(&YP3_T28M) },
+            Answer { label: "3", hint: "all on the right edge", next: Next::Ask(12) },
             Answer { label: "6", hint: "5 on the sides, plus power", next: Next::Is(&TS28) },
         ],
     },
@@ -370,11 +381,32 @@ pub static QUESTIONS: [Question; 12] = [
     },
     // 11
     Question { ask: "Is there a clip on the back?", hint: "to wear it on a belt or a pocket", part: Part::Clip, answers: &yes_no(Next::Is(&YP3_C), Next::Ask(10)) },
+    // 12: nothing on the player itself tells these two apart
+    Question {
+        ask: "How big is the screen?",
+        hint: "measure the lit part, from corner to corner",
+        part: Part::Screen,
+        answers: &[
+            Answer { label: "2.8\"", hint: "about 71 mm", next: Next::Is(&YP3_T28M) },
+            Answer { label: "2.4\"", hint: "about 61 mm", next: Next::Is(&YP3_T24M) },
+        ],
+    },
 ];
 
 /// A board's leaf: its name, brand and what to check it against.
 pub fn leaf_of(b: Board) -> &'static Leaf {
     LEAVES.iter().copied().find(|l| l.what == What::Board(b)).expect("every board is a leaf")
+}
+
+/// The one line of a board's that tells it from the rest of its family.
+pub fn mark(b: Board) -> &'static str {
+    let looks = leaf_of(b).looks;
+    let at = match b {
+        Board::Yp3S | Board::Yp3A | Board::Yp3V => looks.iter().position(|l| l.contains("power")),
+        Board::Yp3 => looks.iter().position(|l| l.contains("reset")),
+        _ => None,
+    };
+    looks[at.unwrap_or(0)]
 }
 
 /// Question `q` and its answer `a` (None: NOT SURE), in English, as a

@@ -544,7 +544,12 @@ impl Sim {
             }
             ev.probe("MODEL", format!("{} ({})", id.label(), id.why), Some(id.known()));
             ev.send(Event::Board(id.clone()));
-            if !id.known() {
+            // a stock version rockslop hasn't seen: its owner is asked below
+            let new = kind == Kind::Yp3 && !id.known() && !self.odd_record;
+            if new && ask.is_none() && pick.is_none() {
+                return Err(which_first());
+            }
+            if !id.known() && !new {
                 if !any_board {
                     ev.past(board::unknown(&id))?;
                 }
@@ -573,7 +578,7 @@ impl Sim {
                 let truth = self.really.unwrap_or(board::Board::Yp3A);
                 // the demo package is for every model of the family
                 let boards = pkg.as_ref().map_or_else(|| board::Board::of(kind).map(|b| b.id().to_string()).collect(), Package::boards);
-                pick = ask_model(ev, asking, pick, &told, &model_choices(&told, &boards), how, &mut |t| {
+                pick = ask_model(ev, asking, pick, &told, &if new { board::BUTTONS.to_vec() } else { model_choices(&told, &boards) }, how, new, &mut |t| {
                     for s in (1..=3).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(700);
@@ -1091,7 +1096,7 @@ mod tests {
             (job.join().unwrap(), asked)
         };
         let models = vec![Yp3, Yp3A];
-        let ask = |failed| ModelStep::Ask { models: models.clone(), failed };
+        let ask = |failed| ModelStep::Ask { models: models.clone(), failed, new: false };
         let want = |board, how| Some(flag::Flag { board, how, firm: SIM_FIRM });
         // the key test names it, and the owner agrees
         let (f, asked) = run(Yp3A, vec![ModelInput::Test, ModelInput::Yes]);
@@ -1135,7 +1140,7 @@ mod tests {
             (job.join().unwrap(), asked, keys)
         };
         let sa = || vec![Yp3S, Yp3A];
-        let which = ModelStep::Ask { models: sa(), failed: false };
+        let which = ModelStep::Ask { models: sa(), failed: false, new: false };
         let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3A)]);
         assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![which.clone()], vec!["RIGHT"]));
         let r = run_as(Yp3A, sa(), None, None, vec![ModelInput::Pick(Yp3S), ModelInput::Yes]);
@@ -1153,6 +1158,13 @@ mod tests {
         assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![differs.clone()], vec!["RIGHT"]));
         let r = run_as(Yp3A, sa(), had(Yp3S), gui(Yp3A), vec![ModelInput::Pick(Yp3S)]);
         assert_eq!(r, (want(Yp3S, flag::How::Gui), vec![differs], vec![]));
+        // a stock version rockslop hasn't seen: every model without a
+        // touchscreen; the key test sees one with it
+        let new = ModelStep::Ask { models: board::BUTTONS.to_vec(), failed: false, new: true };
+        let r = run_as(Yp3C, vec![], None, gui(Yp3), vec![ModelInput::Test, ModelInput::Yes]);
+        assert_eq!((r.0, r.1), (want(Yp3C, flag::How::Tested), vec![new.clone(), ModelStep::Looks(Yp3C)]));
+        let r = run_as(Yp3A, vec![], None, gui(Yp3A), vec![ModelInput::Pick(Yp3A)]);
+        assert_eq!((r.0, r.1), (want(Yp3A, flag::How::Gui), vec![new]));
         // the same pick: nothing to ask
         let r = run_as(Yp3A, sa(), had(Yp3A), gui(Yp3A), vec![]);
         assert_eq!(r, (want(Yp3A, flag::How::Gui), vec![], vec![]));

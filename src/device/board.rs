@@ -27,6 +27,11 @@ pub enum Board {
     Yp3S,
     Yp3A,
     Yp3T28m,
+    /// the YP3-T28M's look-alike with a 2.4" screen (the Jolike M4): its
+    /// device record is the T28M's, and nothing proven tells the two apart
+    /// (F-0307, F-0322): only its owner can. Not supported yet (rockbox
+    /// issue 52)
+    Yp3T24m,
     /// a YP3 look-alike with power and volume keys on the side (sold as the
     /// MP3-01F): known, not supported yet (rockbox#16)
     Yp3V,
@@ -59,7 +64,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 11] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
+    pub const ALL: [Board; 12] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -68,6 +73,7 @@ impl Board {
             Board::Yp3S => "yp3-s",
             Board::Yp3A => "yp3-a",
             Board::Yp3T28m => "yp3-t28m",
+            Board::Yp3T24m => "yp3-t24m",
             Board::Yp3V => "yp3-v",
             Board::Yp3C => "yp3-c",
             Board::Ts17 => "ts17",
@@ -85,7 +91,7 @@ impl Board {
     /// YP3's, and would take the T28M's packages for its own.
     pub fn target(self) -> &'static str {
         match self {
-            Board::Yp3T28m => "yp3t28m",
+            Board::Yp3T28m | Board::Yp3T24m => "yp3t28m",
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
@@ -110,6 +116,7 @@ impl Board {
             Board::Yp3S => "YP3-S",
             Board::Yp3A => "YP3-A",
             Board::Yp3T28m => "YP3-T28M",
+            Board::Yp3T24m => "YP3-T24M",
             Board::Yp3V => "YP3-V",
             Board::Yp3C => "YP3-C",
             Board::Ts17 => "TS17",
@@ -129,13 +136,14 @@ impl Board {
             Board::M7 => Some("AGPTEK M7"),
             Board::D30 => Some("NVPONE A30"),
             Board::Yp3A => Some("ZYZY"),
+            Board::Yp3T24m => Some("Jolike M4"),
             Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp4 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3V | Board::Yp3C => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 => Kind::Yp4,
         }
@@ -150,7 +158,7 @@ impl Board {
     /// release's package for its target names it (MANIFEST `boards=`). Its
     /// port is new, so its family's packages before that weren't.
     pub fn waits(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3V | Board::Yp3C)
+        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C)
     }
 
     /// Whether rockslop offers it (on the select and link screens, in the
@@ -168,6 +176,7 @@ impl Board {
         match self {
             Board::Yp3V => Some(16),
             Board::Yp3C => Some(60),
+            Board::Yp3T24m => Some(52),
             _ => None,
         }
     }
@@ -192,6 +201,14 @@ pub struct Ident {
     /// how it was told, for the probe line and the log ("stock yp3_2.0.0")
     pub why: String,
 }
+
+/// The YP3 family's touchscreen players, which need another Rockbox than
+/// the rest. Their boot loader is the others', byte for byte.
+pub const TOUCH: [Board; 2] = [Board::Yp3T28m, Board::Yp3T24m];
+
+/// The models a stock version rockslop hasn't seen can be, touchscreens
+/// apart: what its owner is asked.
+pub const BUTTONS: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3V, Board::Yp3C];
 
 /// `Ident::why` of a guess: nothing on the player said it.
 pub(crate) const NO_RECORD: &str = "no device record";
@@ -291,7 +308,8 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
         Kind::Yp4 => sl6806(&[]),
         Kind::Yp3 => match device_record(settings).as_deref() {
             Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
-            Some("T90008") => Ident { kind, boards: vec![Board::Yp3T28m], why: "device record T90008".into() },
+            // (both carry it)
+            Some("T90008") => Ident { kind, boards: TOUCH.to_vec(), why: "device record T90008".into() },
             Some("T90209") => Ident { kind, boards: vec![Board::Yp3C], why: "device record T90209".into() },
             Some(t) => Ident { kind, boards: Vec::new(), why: format!("device record {t}") },
             None => Ident { kind, boards: vec![Board::Yp3S, Board::Yp3A], why: NO_RECORD.into() },
@@ -332,6 +350,16 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             None if rockbox => Ident { kind, boards: bs.clone(), why: format!("Rockbox on it, a boot loader and partition table the {} share", names(&bs)) },
             None => none(format!("the {}'s boot loader and partition table, {unknown}", names(&bs))),
         },
+        // a boot loader rockslop knows, and a table that is only new: a
+        // stock version it hasn't seen. The device record says which model,
+        // or its owner does (`ask_model`)
+        Boot::Unknown if new_version(kind, img) => {
+            let id = from_settings(kind, flag_unit(kind, img));
+            let len = super::flag::firm_len(super::flag::table_of(img)).unwrap_or(0);
+            let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
+            let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
+            Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) }
+        }
         Boot::Unknown => none(format!(
             "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",
             looks_like(kind, img)
@@ -347,6 +375,28 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     }
 }
 
+/// The unit's own sectors of an image (the device record is there).
+fn flag_unit(kind: Kind, img: &[u8]) -> &[u8] {
+    let (a, b) = kind.geometry().unit;
+    img.get(a as usize..b as usize).unwrap_or(&[])
+}
+
+/// The FIRM length of the one YP3-T24M seen: a hint for the log, no proof
+/// (a table names the stock installed last).
+const T24M_LEN: u32 = 0x1c7488;
+
+/// Whether a YP3-family player is only a stock version rockslop hasn't
+/// seen: its boot loader is one it knows, and its partition table, which
+/// isn't, has a FIRM where every model's is. Not with a device record of a
+/// model rockslop doesn't know: that is another board.
+pub fn new_version(kind: Kind, img: &[u8]) -> bool {
+    kind == Kind::Yp3
+        && backup::boot(kind, img) == Boot::Unknown
+        && backup::known_loader(img)
+        && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
+        && device_record(flag_unit(kind, img)).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
+}
+
 /// "YP3 and YP3-A".
 fn names(bs: &[Board]) -> String {
     bs.iter().map(|b| b.name()).collect::<Vec<_>>().join(" and ")
@@ -357,10 +407,7 @@ fn looks_like(kind: Kind, img: &[u8]) -> String {
     let hint = match kind {
         Kind::Yp4 => sl6806(img),
         Kind::Ts17 => lark(ts17::model_in_cells(img).as_deref()),
-        Kind::Yp3 => {
-            let (a, b) = kind.geometry().unit;
-            from_settings(kind, img.get(a as usize..b as usize).unwrap_or(&[]))
-        }
+        Kind::Yp3 => from_settings(kind, flag_unit(kind, img)),
     };
     match hint.boards.as_slice() {
         [] => format!(" ({})", hint.why),
@@ -443,6 +490,8 @@ mod tests {
             (0x1B9550, Board::Yp3A),
             (0x1B1A00, Board::Yp3A),
             (0x1B1D40, Board::Yp3A), // rockbox issue 56
+            (0x1B1B28, Board::Yp3A),
+            (0x194B40, Board::Yp3C),
             (0x1C7450, Board::Yp3T28m),
             (0x17B6F8, Board::Yp3V),
             (0x192868, Board::Yp3C), // rockbox issue 60
@@ -471,7 +520,7 @@ mod tests {
         assert_eq!(device_record(&yp3).as_deref(), Some("T90026"));
         assert_eq!(from_settings(Kind::Yp3, &yp3).boards, [Board::Yp3]);
         let t28m = settings(b"CBKJ01MP3---MP3-------T90008----------D5B1C1000EEF999684");
-        assert_eq!(from_settings(Kind::Yp3, &t28m).boards, [Board::Yp3T28m]);
+        assert_eq!(from_settings(Kind::Yp3, &t28m).boards, TOUCH);
         // another T-number: unknown, not a match
         let other = settings(b"CBKJ01MP3---MP3-------T90099----------D5B1C1000EEF999684");
         assert!(!from_settings(Kind::Yp3, &other).known());

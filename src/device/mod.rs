@@ -235,8 +235,10 @@ pub fn key_input() -> Option<KeyInput> {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ModelStep {
     /// which model is it? `models`: what it can be; `failed`: a key test
-    /// just ran and didn't tell
-    Ask { models: Vec<board::Board>, failed: bool },
+    /// just ran and didn't tell; `new`: a stock version rockslop hasn't
+    /// seen, so it may be none of them (`ModelInput::Touch`, `Other`), and
+    /// Rockbox's own guess is no answer
+    Ask { models: Vec<board::Board>, failed: bool, new: bool },
     /// the key test, or the one key pressed after a pick, says it looks
     /// like this one
     Looks(board::Board),
@@ -256,6 +258,10 @@ pub enum ModelInput {
     Yes,
     /// this model, chosen directly
     Pick(board::Board),
+    /// none of these: it has a touchscreen
+    Touch,
+    /// none of these, or not sure
+    Other,
 }
 
 pub static MODEL_INPUT: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
@@ -265,6 +271,8 @@ pub fn put_model_input(m: ModelInput) {
         ModelInput::Test => 1,
         ModelInput::Leave => 2,
         ModelInput::Yes => 3,
+        ModelInput::Touch => 4,
+        ModelInput::Other => 5,
         ModelInput::Pick(b) => 16 + board::Board::ALL.iter().position(|x| *x == b).unwrap_or(0) as u8,
     };
     MODEL_INPUT.store(n, std::sync::atomic::Ordering::Relaxed);
@@ -277,6 +285,8 @@ pub fn model_input() -> Option<ModelInput> {
         1 => Some(ModelInput::Test),
         2 => Some(ModelInput::Leave),
         3 => Some(ModelInput::Yes),
+        4 => Some(ModelInput::Touch),
+        5 => Some(ModelInput::Other),
         n => board::Board::ALL.get(n as usize - 16).map(|b| ModelInput::Pick(*b)),
     }
 }
@@ -290,12 +300,27 @@ pub fn cancelled() -> String {
 }
 
 /// The models a YP3-family install asks about: what the build fits, or,
-/// for a build rockslop doesn't know, every model with a Rockbox build; of
-/// those, the ones the package is for (`pkg`: its `boards`; the YP3-T28M's
-/// builds are its own).
+/// for a build rockslop doesn't know, every model; of those, the ones the
+/// package is for (`pkg`: its `boards`; the YP3-T28M's builds are its own).
 pub fn model_choices(told: &[board::Board], pkg: &[String]) -> Vec<board::Board> {
-    let all: Vec<board::Board> = if told.is_empty() { board::Board::of(Kind::Yp3).filter(|b| b.port_issue().is_none()).collect() } else { told.to_vec() };
+    let all: Vec<board::Board> = if told.is_empty() { board::Board::of(Kind::Yp3).collect() } else { told.to_vec() };
     all.into_iter().filter(|b| pkg.iter().any(|p| p == b.id())).collect()
+}
+
+/// The refusal for a player with a touchscreen, for a package that isn't a
+/// touchscreen player's.
+pub fn touch() -> String {
+    err!(
+        E164,
+        "this player is a YP3-T28M or a YP3-T24M: they have a touchscreen, and this Rockbox is not for them. The YP3-T24M (2.4 inch screen) has no Rockbox yet: {}/52. Nothing was written",
+        crate::ISSUES
+    )
+}
+
+/// The refusal for a stock version rockslop hasn't seen, with no word on
+/// which model it is.
+pub fn which_first() -> String {
+    err!(E166, "this player has a stock version rockslop hasn't seen, and nothing says which model it is. Nothing was written. Say which: rockslop asks in the app, and in a terminal (or name it: rockslop-cli flash yp3-a)")
 }
 
 /// What `ask_model`'s `test` runs: the key test, among these models, or
@@ -312,6 +337,8 @@ pub enum KeyTest<'a> {
 /// Rockbox tells the model itself). `start`: the model to go on with where
 /// nothing is asked, or nobody answers which of two it is. `told`: what the
 /// firmware says it can be. `how`: how a model chosen directly is recorded.
+/// `new`: a stock version rockslop hasn't seen: there must be an answer, and
+/// "none of these" stops the install.
 ///
 /// A YP3-S or YP3-A chosen directly, where the firmware doesn't say so, is
 /// checked by a press of Right, and Left too if that is the other's: then
@@ -323,6 +350,7 @@ pub fn ask_model(
     told: &[board::Board],
     models: &[board::Board],
     how: flag::How,
+    new: bool,
     test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>,
 ) -> Result<Option<(board::Board, flag::How)>, String> {
     use board::Board::{Yp3A, Yp3S};
@@ -372,11 +400,19 @@ pub fn ask_model(
             }
         }
         flag::Question::Which => loop {
-            ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed })));
+            ev.send(Event::Model(Some(ModelStep::Ask { models: models.to_vec(), failed, new })));
             match wait(ev)? {
+                ModelInput::Leave if new => return Err(which_first()),
                 ModelInput::Leave => break (None, false),
+                ModelInput::Touch if new => return Err(touch()),
+                ModelInput::Other if new => {
+                    return Err(err!(E165, "none of the models rockslop has a Rockbox for: Rockbox's screen and keys would be wrong on this player. Nothing was written. TRIAGE IT, so it can get its own"))
+                }
                 ModelInput::Pick(b) if models.contains(&b) => break (Some((b, how)), true),
-                ModelInput::Test => match test(KeyTest::Models(models))?.filter(|b| models.contains(b)) {
+                ModelInput::Test => match test(KeyTest::Models(models))? {
+                    // no Right and no Left, only Vol+ and Vol-
+                    Some(board::Board::Yp3T28m) if new && !models.contains(&board::Board::Yp3T28m) => return Err(touch()),
+                    Some(b) if !models.contains(&b) => failed = true,
                     None => failed = true,
                     Some(b) => break (looks(ev, b)?, false),
                 },

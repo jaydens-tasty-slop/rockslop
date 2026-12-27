@@ -719,6 +719,11 @@ Are there separate M and Back keys next to the round pad?
 two keys of their own, above the pad
 # after YES to volume keys on the side: the YP3-C has one
 Is there a clip on the back?
+# the YP3-T28M and the YP3-T24M: the same player with another screen size
+How big is the screen?
+measure the lit part, from corner to corner
+about 71 mm
+about 61 mm
 to wear it on a belt or a pocket
 # after NO to that: the YP3-V's power key is beside them,
 # the TS17's on its bottom edge
@@ -775,6 +780,11 @@ power and volume keys on the side
 calls itself MP3-01F
 # the YP3-C's checklist: a small player worn by a clip on its back
 a clip on the back
+# the YP3-T24M's checklist; Jolike M4 is a brand and its model
+2.4" touchscreen: about 61 mm from corner to corner
+metal case
+power, Vol+ and Vol- keys
+sold as the Jolike M4
 three keys in a row under the screen
 Vol+, Vol- and M on the right edge
 USB-C port on the bottom, headphones on top
@@ -966,6 +976,10 @@ The key test couldn't tell. Choose the model yourself, or try the test again.
 IT'S A {0}
 TEST ITS KEYS
 LEAVE IT TO ROCKBOX
+# the same question for a player whose stock version rockslop hasn't seen
+rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.
+IT HAS A TOUCHSCREEN
+NONE OF THESE
 # {0} = a model's name
 The keys look like a {0}. Is it?
 YES, A {0}

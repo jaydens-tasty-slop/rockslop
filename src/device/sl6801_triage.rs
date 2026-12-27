@@ -35,7 +35,7 @@ fn gpio_in(b: u32) -> u32 {
 const ADC: u32 = 0x4009_6000;
 /// ADC channel 1's sample: the key ladder on GPIO3.0, on every SL6801
 /// board known.
-const ADC_KEYS: u32 = ADC + 0x34;
+pub(super) const ADC_KEYS: u32 = ADC + 0x34;
 
 /// Plain register blocks, read word by word: (name, start, end, clock
 /// gate if it needs one, words to skip).

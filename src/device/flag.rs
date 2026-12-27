@@ -258,6 +258,9 @@ mod tests {
         assert_eq!(&s[16..21], b"yp3-a");
         assert!(s[21..0x20].iter().all(|&b| b == 0));
         assert_eq!(&s[0x20..0x24], &crc32(&s[..0x20]).to_le_bytes());
+        // which leaves every flag's sector with one CRC32: only its bytes
+        // tell two apart
+        assert_eq!(crc32(&s), crc32(&flag(Board::Yp3S, How::Gui).encode()));
         assert!(s[0x24..].iter().all(|&b| b == 0xff));
         assert_eq!(Flag::decode(&s), Some(flag(Board::Yp3A, How::Known)));
         // the longest id fills its field (the CRC makes it unambiguous)

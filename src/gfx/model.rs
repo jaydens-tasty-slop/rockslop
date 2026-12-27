@@ -1330,7 +1330,8 @@ fn build(board: Board) -> Build {
         Board::Yp3 => yp3(),
         Board::Yp3S => yp3_s(),
         Board::Yp3A => yp3_a(),
-        Board::Yp3T28m => yp3_t28m(),
+        // (TODO: a picture of its own: 2.4" screen, metal case)
+        Board::Yp3T28m | Board::Yp3T24m => yp3_t28m(),
         Board::Yp3V => yp3_v(),
         Board::Yp3C => yp3_c(),
         Board::Ts17 => ts17(),

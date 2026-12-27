@@ -462,6 +462,8 @@ struct Job {
     /// and the models it asks among (for the key test's NO, IT'S A ...)
     model: Option<ModelStep>,
     model_choices: Vec<Board>,
+    /// the model whose answer the pointer is on, shown on the left
+    look: Option<Board>,
     /// when the question's step came, until it is answered (the demo's
     /// --auto answers each once)
     model_t: Option<f32>,
@@ -1164,6 +1166,8 @@ impl App {
                 Screen::Select if self.focus.kind() == k => self.focus,
                 Screen::Select => self.actors[i].p.board.unwrap_or_else(|| Board::of(k).next().unwrap()),
                 Screen::Boot | Screen::Unknown => Board::of(k).next().unwrap(),
+                // the install's question about the model: the one pointed at
+                Screen::Execute if self.job.look.is_some_and(|b| b.kind() == k) => self.job.look.unwrap_or(self.link_board),
                 _ if self.link_board.kind() == k => self.link_board,
                 _ => Board::of(k).next().unwrap(),
             };
@@ -5431,19 +5435,33 @@ impl App {
                     key = Some([(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen)]);
                 }
             }
-            (Some(ModelStep::Ask { models, failed }), None) => {
+            (Some(ModelStep::Ask { models, failed, new }), None) => {
                 let what = if failed {
                     tr("The key test couldn't tell. Choose the model yourself, or try the test again.")
+                } else if new {
+                    tr("rockslop hasn't seen this player's stock version. Which model is it? Point at one to see it, or have rockslop test its keys.")
                 } else {
                     tr("This player's firmware doesn't say which model it is. Rockbox keeps the answer in the player's flash. Choose it yourself, or have rockslop test its keys.")
                 };
                 say(self, &mut y, what, 13.0, pal::ICE);
                 y += 6.0;
+                let touch = models.iter().any(|b| rockslop::device::board::TOUCH.contains(b));
                 for b in models {
                     buttons.push((tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, ModelInput::Pick(b)));
                 }
-                buttons.push((tr("TEST ITS KEYS").to_string(), Tone::Secondary, ModelInput::Test));
-                buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+                if new && !touch {
+                    buttons.push((tr("IT HAS A TOUCHSCREEN").to_string(), Tone::Secondary, ModelInput::Touch));
+                }
+                if new {
+                    buttons.push((tr("NONE OF THESE").to_string(), Tone::Secondary, ModelInput::Other));
+                }
+                // (it doesn't tell the touchscreen players apart)
+                if !touch {
+                    buttons.push((tr("TEST ITS KEYS").to_string(), Tone::Secondary, ModelInput::Test));
+                }
+                if !new {
+                    buttons.push((tr("LEAVE IT TO ROCKBOX").to_string(), Tone::Secondary, ModelInput::Leave));
+                }
             }
             (Some(ModelStep::Looks(b)), None) => {
                 say(self, &mut y, &tf("The keys look like a {0}. Is it?", &[&b.name()]), 15.0, pal::ACID);
@@ -5466,10 +5484,22 @@ impl App {
         // one under the other, as many as fit: two columns when they don't
         let bh = 34.0;
         let cols = if (r.y + r.h - y - 14.0) < buttons.len() as f32 * (bh + 8.0) { 2 } else { 1 };
-        let bw = (w - 14.0 * (cols as f32 - 1.0)) / cols as f32;
+        // a model's answer with what to know it by beside it, if there's room
+        let marks = cols == 1 && w > 420.0 && buttons.iter().any(|b| matches!(b.2, ModelInput::Pick(_)));
+        let bw = if marks { 230.0 } else { (w - 14.0 * (cols as f32 - 1.0)) / cols as f32 };
+        self.job.look = None;
         for (n, (label, tone, m)) in buttons.into_iter().enumerate() {
             let (c, row) = (n % cols, n / cols);
             let rect = Rect::new(x + c as f32 * (bw + 14.0), y + row as f32 * (bh + 8.0), bw, bh);
+            if let ModelInput::Pick(b) = m {
+                if rect.contains(self.ui.mouse) {
+                    self.job.look = Some(b);
+                }
+                if marks {
+                    let at = vec2(rect.x + bw + 14.0, rect.y + bh / 2.0 + 4.0);
+                    text::draw_fit(&self.g, Face::Mono, tr(rockslop::quiz::mark(b)), at, 12.0, pal::alpha(pal::ICE, a), Align::Left, w - bw - 14.0);
+                }
+            }
             if ui::button(&mut self.ui, &self.g, rect, &label, tone, a, true) {
                 input = Some(m);
             }
@@ -6081,8 +6111,9 @@ impl App {
         // in download mode, and the user may go ahead
         // or one with a known boot loader and another table (E303)
         let unknown = !self.job.restoring && self.pkg.is_some() && (e.starts_with("E158") || e.starts_with("E303"));
-        // or one Rockbox would overwrite the wrong part of (E304): only triage
-        let triage = unknown || e.starts_with("E304") || e.starts_with("E163");
+        // or one no switch installs on, for want of room or of a Rockbox for
+        // it: only triage
+        let triage = unknown || ["E304", "E163", "E302", "E164", "E165", "E167"].iter().any(|c| e.starts_with(c));
         let mut by = r.y + r.h + 30.0;
         // BACK's x and y, and the next row's y, when the card buttons place it
         let mut back = None;

@@ -1024,7 +1024,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
         Some(Board::Yp3A) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Right, the right side of the round pad. {tail}"),
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
-        Some(Board::Yp3T28m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
+        Some(Board::Yp3T28m | Board::Yp3T24m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(_) => format!(
             "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
         ),
@@ -1650,22 +1650,34 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3A => "a slide switch on the top edge, and an aluminum case",
         Board::Yp3V => "a round pad on the front, and power and volume keys on the right edge",
         Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
-        Board::Yp3T28m => "a smooth front, all touchscreen, and three keys on the right edge",
+        Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
+        Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
         _ => "",
     }
 }
 
 /// The install's question about the model, its answers in words.
-fn which_model(models: &[Board], failed: bool) -> String {
+fn which_model(models: &[Board], failed: bool, new: bool) -> String {
     let mut s = String::from(if failed {
         "The key test couldn't tell which model this is. Which is it?\n"
+    } else if new {
+        "Which model is this player? rockslop hasn't seen its stock version. Rockbox needs to be told, and keeps the answer in the player's flash.\n"
     } else {
         "Which model is this player? Its firmware doesn't say. Rockbox needs to be told, and keeps the answer in the player's flash.\n"
     });
     for (n, b) in models.iter().enumerate() {
         s += &format!("  {} for the {}: {}\n", n + 1, b.name(), feel(*b));
     }
-    s + "  t to test its keys: rockslop names two to press\n  l to leave it to Rockbox's own guess\nType one of these, then press Enter."
+    let touch = models.iter().any(|b| rockslop::device::board::TOUCH.contains(b));
+    if !touch {
+        s += "  t to test its keys: rockslop names two to press\n";
+    }
+    s += match (new, touch) {
+        (true, false) => "  s if its screen is a touchscreen\n  n for none of these, or not sure: nothing is written\n",
+        (true, true) => "  n if you're not sure: nothing is written\n",
+        _ => "  l to leave it to Rockbox's own guess\n",
+    };
+    s + "Type one of these, then press Enter."
 }
 
 /// Where each of `KEY_ASK` is.
@@ -1747,9 +1759,9 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 Event::Model(m) => {
                     bar.done();
                     match &m {
-                        Some(ModelStep::Ask { models, failed }) => {
+                        Some(ModelStep::Ask { models, failed, new }) => {
                             choices = models.clone();
-                            your_turn(&which_model(models, *failed));
+                            your_turn(&which_model(models, *failed, *new));
                         }
                         Some(ModelStep::Looks(b)) => {
                             your_turn(&format!(
@@ -1896,12 +1908,15 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 let input = match (&model, l.as_str()) {
                     (Some(ModelStep::Ask { .. }), "t") => Some(ModelInput::Test),
                     (Some(ModelStep::Looks(_)), "" | "y" | "yes") => Some(ModelInput::Yes),
+                    (Some(ModelStep::Ask { new: true, .. }), "s") => Some(ModelInput::Touch),
+                    (Some(ModelStep::Ask { new: true, .. }), "n") => Some(ModelInput::Other),
+                    (Some(ModelStep::Ask { new: true, .. } | ModelStep::Differs { .. }), "l") => None,
                     (_, "l") => Some(ModelInput::Leave),
                     _ => named.map(ModelInput::Pick),
                 };
                 match input {
                     Some(i) => h.model_input(i),
-                    None => println!("Not one of the choices. Type a number from 1 to {}, or l, then press Enter.", choices.len()),
+                    None => println!("Not one of the choices. Type one of those above, then press Enter."),
                 }
                 continue;
             }
@@ -2080,7 +2095,7 @@ mod tests {
         for b in Board::of(Kind::Yp3) {
             assert!(!feel(b).is_empty(), "{b:?}");
         }
-        for m in Board::of(Kind::Yp3).filter(|b| *b != Board::Yp3T28m) {
+        for m in Board::of(Kind::Yp3).filter(|b| !rockslop::device::board::TOUCH.contains(b)) {
             assert!(yp3_by_hand(None).contains(&format!("{}, with", m.name())));
         }
         (0..KEY_ASK.len()).for_each(|i| spoken(key_place(i)));
@@ -2088,12 +2103,12 @@ mod tests {
 
     #[test]
     fn the_model_question_names_every_answer() {
-        let q = which_model(&[Board::Yp3S, Board::Yp3A], false);
+        let q = which_model(&[Board::Yp3S, Board::Yp3A], false, false);
         spoken(&q);
         for a in ["1 for the YP3-S", "2 for the YP3-A", "t to test its keys", "l to leave it", "press Enter"] {
             assert!(q.contains(a), "{q}");
         }
-        assert!(which_model(&[Board::Yp3], true).starts_with("The key test couldn't tell"));
+        assert!(which_model(&[Board::Yp3], true, false).starts_with("The key test couldn't tell"));
     }
 
     #[test]

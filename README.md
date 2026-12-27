@@ -16,9 +16,9 @@ stock:
   a release onto the models it lists. A player whose boot region or
   firmware rockslop has never seen is an unknown one, whatever it looks
   like: a big warning, triage first, and you can still go ahead
-  (FLASH ANYWAY; `--any-board` in the CLI). So too with a known boot
-  loader and a partition table rockslop hasn't seen, as long as every
-  write lies inside the player's own firmware partition (E303, E302).
+  (FLASH ANYWAY; `--any-board` in the CLI). A new stock version on a boot
+  loader rockslop knows is an ordinary install: rockslop asks which model
+  it is, and writes only inside the player's own firmware partition.
 - **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR. The **TS28**
   (touchscreen, same chip and layout) is the same family with its own
   build: rockslop tells them apart by the model name in the flash

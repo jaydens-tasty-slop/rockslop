@@ -44,6 +44,10 @@ pub struct Player {
     init: bool,
     ram: Vec<u8>,
     regs: HashMap<u32, u32>,
+    /// the YP3 family's key ladder, now
+    pub ladder: std::sync::Arc<std::sync::atomic::AtomicU32>,
+    /// its other registers, as written
+    words: HashMap<u32, u32>,
 }
 
 impl Player {
@@ -55,7 +59,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new() }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -149,6 +153,16 @@ impl Player {
         (w[0], w[1]) = (yp3::REPLY_MAGIC, a[1]);
         match a[1] {
             0 => w[8] = yp3::CPUID,
+            // (about as slow as a real one: a key capture takes all it can get)
+            1 if a[2] == super::sl6801_triage::ADC_KEYS => {
+                std::thread::sleep(std::time::Duration::from_millis(5));
+                w[3] = self.ladder.load(std::sync::atomic::Ordering::Relaxed);
+            }
+            1 => w[3] = self.words.get(&a[2]).copied().unwrap_or(0),
+            2 => {
+                self.words.insert(a[2], a[3]);
+                w[3] = a[3];
+            }
             3 => w[3] = self.regs.get(&a[2]).copied().unwrap_or(0),
             4 => drop(self.regs.insert(a[2], a[3])),
             5 => {
@@ -381,7 +395,7 @@ impl Wire {
 mod tests {
     use super::super::board::Board;
     use super::super::real::Real;
-    use super::super::{flag, Backend, Cmd, Event, FlagAction, Outcome, Sink};
+    use super::super::{flag, put_model_input, Backend, Cmd, Event, FlagAction, KeyInput, KeyStep, ModelInput, ModelStep, Outcome, Sink, KEY_ASK, KEY_INPUT};
     use super::*;
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
@@ -1377,6 +1391,7 @@ mod tests {
     /// TODO: the user decides what those switches may go past (TODO.md, "No
     /// brakes"). Shut one, and take it off this list.
     const OPEN: [&str; 5] = [
+        // (these two by a restore alone: an install stays inside FIRM)
         "known boot loader, FIRM at 0x10000",
         "unknown build, FIRM at 0x10000",
         "unknown header, table at 0x11000",
@@ -1513,6 +1528,209 @@ mod tests {
         for (s, b) in [("YP3-T28M", Board::Yp3T28m), ("YP3-S", Board::Yp3A), ("YP3 ", Board::Yp3S), ("unknown build", Board::Yp3), ("unknown build", Board::Yp3T28m)] {
             assert_eq!(set(s, b, false), (Ok(()), Some(b)), "{s}, {b:?}");
         }
+    }
+
+    /// `run_by`, with someone there: the question about the model answered
+    /// in turn, and each key asked for pressed (`keys`: what it puts on the
+    /// ladder) or, not among them, said to be missing.
+    fn run_asked(p: Player, cmd: Cmd, answers: Vec<ModelInput>, keys: &[(&'static str, u32)], brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<ModelStep>) {
+        use std::sync::atomic::Ordering::Relaxed;
+        let _jobs = super::super::job_lock();
+        let (ladder, keys, idle) = (p.ladder.clone(), keys.to_vec(), p.ladder.load(Relaxed));
+        let p = Rc::new(RefCell::new(p));
+        BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() }));
+        let (tx, rx) = std::sync::mpsc::channel();
+        let there = std::thread::spawn(move || {
+            let (mut answers, mut asked, mut last) = (answers.into_iter(), Vec::new(), None);
+            for e in rx {
+                match e {
+                    Event::Model(Some(step)) => {
+                        put_model_input(answers.next().unwrap_or(ModelInput::Leave));
+                        asked.push(step);
+                    }
+                    // (it is asked again each second)
+                    Event::Keys(Some(KeyStep::Ask(k, _))) if last != Some(k) => {
+                        last = Some(k);
+                        match keys.iter().find(|x| x.0 == KEY_ASK[k]) {
+                            Some(x) => {
+                                std::thread::sleep(std::time::Duration::from_millis(30));
+                                ladder.store(x.1, Relaxed);
+                                std::thread::sleep(std::time::Duration::from_millis(60));
+                                ladder.store(idle, Relaxed);
+                            }
+                            None => KEY_INPUT.store(KeyInput::NotOnPlayer as u8, Relaxed),
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            asked
+        });
+        let r = Real::new().run(cmd, &Sink(tx));
+        BENCH.with(|b| *b.borrow_mut() = None);
+        (r, Rc::try_unwrap(p).ok().expect("the session is closed").into_inner(), there.join().unwrap())
+    }
+
+    /// A stock version rockslop hasn't seen, on a boot loader it knows: an
+    /// install like any other once its owner says which model it is, inside
+    /// the player's own firmware partition and never past it. A touchscreen
+    /// player, whose boot loader is the same, stops there. The model is
+    /// never called a known build's: that sets the charge current.
+    #[test]
+    fn a_new_stock_version() {
+        use flag::How;
+        use ModelInput::{Other, Pick, Touch};
+        let (all, stands) = shapes();
+        let dir = scratch("new-version");
+        let like = |n: &str| all.iter().find(|s| s.name.starts_with(n)).unwrap();
+        let loader = |s: &Shape| hex(&sha256(&s.flash[..0xD000]));
+        assert!(stands.contains_key(&loader(like("YP3 "))), "a loader the tables know");
+        let stands = Rc::new(stands);
+        let (package, _) = sized(like("YP3 "), "yp3,yp3-s,yp3-a,yp3-c", 0xE000, &dir);
+        // the image's end, where a FIRM must reach
+        let need = 0x142000;
+        let new = |firm: (u32, u32), record: Option<&str>| {
+            let mut s = sl6801("new version", 1000, b"HLKJ", 0xD000, 0xD000, firm);
+            if let Some(t) = record {
+                lay(&mut s.flash, 0x1FC02E, format!("CBKJ01MP3---MP3-------{t}----------D5B2C1\0").as_bytes());
+            }
+            s
+        };
+        let gui = |b: Board, any_board: bool| Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(b), pick: Some((b, How::Gui)), ask: Some(How::Gui), lang: None };
+        let run = |s: &Shape, cmd: Cmd, answers: Vec<ModelInput>, off: bool| {
+            let (r, p, asked) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), cmd, answers, &[], off, &dir, &stands);
+            assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..]);
+            let f = flag::on(&p.flash).map(|f| (f.board, f.how));
+            assert!(f.is_none_or(|f| f.1 != How::Known), "{f:?}");
+            (r, p, asked, f)
+        };
+        let refused = |r: (Result<(), String>, Player, Vec<ModelStep>, Option<(Board, How)>), code: &str| {
+            assert!(r.0.as_ref().is_err_and(|e| e.starts_with(code)), "{code}: {:?}", r.0);
+            assert!(r.1.writes.is_empty(), "{code}: it wrote");
+        };
+        let question = ModelStep::Ask { models: super::super::board::BUTTONS.to_vec(), failed: false, new: true };
+
+        // a longer FIRM than any, and one that just holds the image; each
+        // model picked goes in the flag
+        for len in [0x1c0000, need] {
+            for b in [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3C] {
+                let s = new((0xE000, len), None);
+                let (r, p, asked, f) = run(&s, gui(Board::Yp3, false), vec![Pick(b)], false);
+                assert_eq!((r, asked, f), (Ok(()), vec![question.clone()], Some((b, How::Gui))), "{len:x}");
+                let end = 0xE000 + need as usize;
+                assert!(p.flash[end..0x1FB000] == s.flash[end..0x1FB000], "nothing after the image");
+            }
+        }
+        // one the image doesn't fit: never, whatever the switches
+        for (any, off) in [(false, false), (true, false), (true, true)] {
+            refused(run(&new((0xE000, need - 0x1000), None), gui(Board::Yp3, any), vec![Pick(Board::Yp3)], off), "E302");
+        }
+        // no FIRM at all: unknown, and never with the switches either
+        let mut none = new((0xE000, 0x1b0000), None);
+        lay(&mut none.flash, 0xD010, b"XXXX");
+        refused(run(&none, gui(Board::Yp3, false), vec![], false), "E158");
+        refused(run(&none, gui(Board::Yp3, true), vec![], false), "E302");
+        refused(run(&none, gui(Board::Yp3, true), vec![], true), "E302");
+        // a boot loader it doesn't know: as before, and the switch still
+        // goes past it
+        let other = sl6801("other loader", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x170000));
+        refused(run(&other, gui(Board::Yp3, false), vec![], false), "E158");
+        refused(run(&other, gui(Board::Yp3, true), vec![], false), "E301");
+        assert_eq!(run(&other, gui(Board::Yp3, true), vec![Pick(Board::Yp3)], true).0, Ok(()));
+
+        // a touchscreen, or none of these, or no answer
+        let s = new((0xE000, 0x1b0000), None);
+        refused(run(&s, gui(Board::Yp3, false), vec![Touch], false), "E164");
+        refused(run(&s, gui(Board::Yp3, false), vec![Other], false), "E165");
+        refused(run(&s, gui(Board::Yp3, true), vec![Touch], true), "E164");
+        refused(run(&s, gui(Board::Yp3, false), vec![], false), "E166");
+        // nobody to ask: a model named, or nothing
+        let cli = |pick| Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: None, pick, ask: None, lang: None };
+        refused(run(&s, cli(None), vec![], false), "E166");
+        assert_eq!(run(&s, cli(Some((Board::Yp3A, How::Cli))), vec![], false).3, Some((Board::Yp3A, How::Cli)));
+
+        // the device record says which model: nothing to ask
+        for (record, b) in [("T90026", Board::Yp3), ("T90209", Board::Yp3C)] {
+            let (r, _, asked, f) = run(&new((0xE000, 0x1a0000), Some(record)), gui(b, false), vec![], false);
+            assert_eq!((r, asked), (Ok(()), vec![]), "{record}");
+            assert_eq!(f.map(|f| f.0), Some(b));
+        }
+        // the T28M's says T28M or T24M, whatever the length: neither gets this
+        for len in [0x1c0000, 0x1c7488] {
+            let s = new((0xE000, len), Some("T90008"));
+            let id = there(&dir, &stands, || super::super::board::from_image(Kind::Yp3, &s.flash));
+            assert_eq!(id.boards, [Board::Yp3T28m, Board::Yp3T24m]);
+            assert_eq!(id.label(), "YP3-T28M or YP3-T24M");
+            assert_eq!(id.why.contains("the length the YP3-T24M's has"), len == 0x1c7488);
+            refused(run(&s, gui(Board::Yp3, false), vec![], false), "E164");
+            refused(run(&s, gui(Board::Yp3, true), vec![], true), "E164");
+        }
+        // a listed T28M's stock is the T28M's
+        let listed = there(&dir, &stands, || super::super::board::from_image(Kind::Yp3, &like("YP3-T28M").flash));
+        assert_eq!(listed.boards, [Board::Yp3T28m]);
+        // a T28M's package: its owner says which of the two; not sure stops
+        let (touch, _) = sized(like("YP3 "), "yp3-t28m", 0xE000, &dir);
+        let s = new((0xE000, 0x1c0000), Some("T90008"));
+        let t28m = || Cmd::Flash { kind: Kind::Yp3, package: touch.clone(), any_board: false, model: None, pick: None, ask: Some(How::Gui), lang: None };
+        assert_eq!(run(&s, t28m(), vec![Pick(Board::Yp3T28m)], false).3, Some((Board::Yp3T28m, How::Gui)));
+        refused(run(&s, t28m(), vec![Pick(Board::Yp3T24m)], false), "E159");
+        refused(run(&s, t28m(), vec![Other], false), "E165");
+        // a device record of another model: not only a new version
+        refused(run(&new((0xE000, 0x1b0000), Some("T90123")), gui(Board::Yp3, false), vec![], false), "E158");
+
+        // the flag's place taken: by other data, or by a partition
+        let mut s = new((0xE000, 0x1b0000), None);
+        lay(&mut s.flash, 0x1FB100, b"something");
+        refused(run(&s, gui(Board::Yp3, false), vec![Pick(Board::Yp3)], false), "E167");
+        refused(run(&new((0xE000, 0x1ee000), None), gui(Board::Yp3, false), vec![Pick(Board::Yp3)], false), "E167");
+    }
+
+    /// The keys of a YP3-S or YP3-A against its pick, as pressed: at our
+    /// players' levels, and at those of a YP3-A with a further load on its
+    /// ladder (made-up flash; its table is one rockslop hasn't seen).
+    #[test]
+    fn the_keys_against_the_pick() {
+        use flag::How::{Gui, Tested};
+        use Board::{Yp3, Yp3A, Yp3S};
+        use ModelInput::{Pick, Yes};
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("keys-pick"));
+        let (package, _) = sized(all.iter().find(|s| s.name.starts_with("YP3 ")).unwrap(), "yp3,yp3-s,yp3-a", 0xE000, &dir);
+        let s = sl6801("new version", 1000, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x1a0000));
+        // an install with `b` picked, `had` on the player: the flag after
+        // it, and what was asked
+        let run = |idle: u32, keys: &[(&'static str, u32)], had: Option<Board>, b: Board, answers: Vec<ModelInput>| {
+            let mut flash = s.flash.clone();
+            if let Some(board) = had {
+                lay(&mut flash, 0x1FB000, &flag::Flag { board, how: Gui, firm: 0x1a0000 }.encode());
+            }
+            let p = Player::new(Kind::Yp3, "5-1", flash);
+            p.ladder.store(idle, std::sync::atomic::Ordering::Relaxed);
+            let cmd = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: Some(b), pick: Some((b, Gui)), ask: Some(Gui), lang: None };
+            let (r, p, asked) = run_asked(p, cmd, answers, keys, false, &dir, &stands);
+            assert_eq!(r, Ok(()));
+            let f = flag::on(&p.flash).unwrap();
+            ((f.board, f.how), asked.into_iter().filter(|a| !matches!(a, ModelStep::Ask { .. })).collect::<Vec<_>>())
+        };
+        let low = [("RIGHT", 0x000), ("LEFT", 0x382)];
+        let ours_a = [("RIGHT", 0x001), ("LEFT", 0x3a3)];
+        let ours_s = [("RIGHT", 0x446), ("LEFT", 0x01c)];
+        for (idle, keys, is, not) in [(0xd87, low, Yp3A, Yp3S), (0xff4, ours_a, Yp3A, Yp3S), (0xff0, ours_s, Yp3S, Yp3A)] {
+            assert_eq!(run(idle, &keys, None, is, vec![Pick(is)]), ((is, Gui), vec![]));
+            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Yes]), ((is, Tested), vec![ModelStep::Looks(is)]));
+            assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Pick(not)]), ((not, Gui), vec![ModelStep::Looks(is)]));
+            // the second install of an owner whose keys were wrong
+            let differs = ModelStep::Differs { had: not, pick: is };
+            assert_eq!(run(idle, &keys, Some(not), is, vec![Pick(is)]), ((is, Gui), vec![differs.clone()]));
+            assert_eq!(run(idle, &keys, Some(not), is, vec![Pick(not)]), ((not, Gui), vec![differs]));
+        }
+        // Left pressed for Right on a YP3-S, no key, neither's level: the
+        // pick stands
+        for keys in [&[("RIGHT", 0x01c), ("LEFT", 0x446)][..], &[], &[("RIGHT", 0x752)]] {
+            assert_eq!(run(0xff0, keys, None, Yp3S, vec![Pick(Yp3S)]), ((Yp3S, Gui), vec![]), "{keys:?}");
+        }
+        // a YP3 is not checked
+        assert_eq!(run(0xe80, &[], None, Yp3, vec![Pick(Yp3)]), ((Yp3, Gui), vec![]));
     }
 
     /// Other data where the flag goes (rockslop issue 9) is in the backup

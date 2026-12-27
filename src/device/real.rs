@@ -698,7 +698,10 @@ impl Real {
                 for i in 0..n {
                     let addr = i * g.sector;
                     ev.sector(i, Sect::Read);
-                    let data = match known.get(&crcs[i as usize]) {
+                    // (never the model flag from a backup: it ends in a CRC
+                    // of itself, so the CRC32 of its sector is the same
+                    // for every model)
+                    let data = match known.get(&crcs[i as usize]).filter(|_| addr != flag::SECTOR) {
                         Some(s) => s.clone(),
                         None => {
                             read += 1;
@@ -897,6 +900,12 @@ impl Real {
                         return Err(mismatch(i * g.sector));
                     }
                     ev.progress((k + 1) as f32 / (hi - lo) as f32);
+                }
+                // the CRC32 can't tell one model flag from another
+                let (a, b) = (flag::SECTOR as usize, flag::END as usize);
+                if y.read_sector(flag::SECTOR)? != want[a..b] {
+                    ev.sector(flag::SECTOR / g.sector, Sect::Bad);
+                    return Err(mismatch(flag::SECTOR));
                 }
             }
             Dev::Ts17(t) => {
@@ -1135,9 +1144,46 @@ impl Real {
         if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
             ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
         }
+        // a stock version rockslop hasn't seen, on a boot loader it knows:
+        // an install like any other once it's said which model it is, as
+        // long as it writes only inside the player's own firmware
+        let new = board::new_version(kind, &cur);
+        if new {
+            flag_room(&cur)?;
+            if ask.is_none() && pick.is_none() && id.boards.is_empty() {
+                ev.past(which_first())?;
+            }
+        }
         // a model chosen by hand goes in the flag over the firmware's word
         // (`ask`: the app's, else the command line's way to change it)
         let over = pick.filter(|_| kind == Kind::Yp3 && asking == flag::Question::None).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli)));
+        // asked now where the package can't be judged before: nothing is
+        // written yet
+        let answer = |pick, y: &mut Yp3| -> Result<_, String> {
+            let Some(how) = ask else { return Ok(pick) };
+            let models = match (new, &told[..]) {
+                (true, []) => board::BUTTONS.to_vec(),
+                (true, _) => told.clone(),
+                _ => model_choices(&told, &pkg.boards()),
+            };
+            ask_model(ev, asking, pick, &told, &models, how, new, &mut |t| match t {
+                KeyTest::Models(models) => key_test(y, models, ev),
+                KeyTest::Check(b) => key_check(y, b, ev),
+            })
+        };
+        let early = new && id.boards.len() != 1;
+        if let (true, Dev::Yp3(y)) = (early, &mut d) {
+            // (a touchscreen player and a package for none: no question
+            // changes that)
+            if told == board::TOUCH && !pkg.boards().iter().any(|p| board::TOUCH.iter().any(|b| b.id() == p)) {
+                return Err(touch());
+            }
+            pick = answer(pick, y)?;
+            if let Some((m, how)) = pick {
+                id = board::Ident { boards: vec![m], why: format!("{}, {}", id.why, how.text()), ..id };
+                model_line(&id, ev);
+            }
+        }
         match board::fits(&pkg.boards(), &id) {
             Ok(()) if over.is_some() => ev.warn(over.unwrap_or_default()),
             // the player plugged in isn't the one picked: say so plainly
@@ -1176,11 +1222,8 @@ impl Real {
 
         // a build that can't say which model, or a pick that isn't the
         // player's own flag: nothing is written yet, so the user is asked now
-        if let (Some(how), Dev::Yp3(y)) = (ask, &mut d) {
-            pick = ask_model(ev, asking, pick, &told, &model_choices(&told, &pkg.boards()), how, &mut |t| match t {
-                KeyTest::Models(models) => key_test(y, models, ev),
-                KeyTest::Check(b) => key_check(y, b, ev),
-            })?;
+        if let (false, Some(_), Dev::Yp3(y)) = (early, ask, &mut d) {
+            pick = answer(pick, y)?;
             if let Some(w) = pick.filter(|_| asking != flag::Question::None).and_then(|(m, how)| flag::against(&told, m, how)) {
                 ev.warn(w);
             }
@@ -1211,10 +1254,10 @@ impl Real {
                 ev.past(err!(E301, "this player's boot loader (0x{a:06x}) is not the one the package was built for; nothing was written{newer}"))?;
             }
         }
-        // a known boot loader with another table: FLASH ANYWAY goes ahead
-        // if the package writes only inside the player's own firmware
-        // partition, as its table gives it
-        if table_differs && !any_board {
+        // a known boot loader with another table: a new stock version goes
+        // on, and FLASH ANYWAY for the rest, if the package writes only
+        // inside the player's own firmware partition, as its table gives it
+        if table_differs && !any_board && !new {
             ev.past(err!(
                 E303,
                 "this player's partition table is not the one the package was built for (its boot loader is): it may well work. Nothing was written"
@@ -1233,15 +1276,16 @@ impl Real {
                 None => return Err(err!(E157, "this TS17 package has no Rockbox image for 0x{:06x}", ts17::APP)),
             }
         }
-        // (here too with the brakes off, which went past E303 above)
-        if table_differs {
-            match inside_firm(kind, &cur, &segs) {
-                Ok(firm) => ev.warn(format!("its partition table isn't the package's, but every write lies inside its own firmware partition ({firm}): flashing anyway, as asked")),
-                Err(e) => ev.past(e)?,
+        // the firmware goes inside the player's own firmware partition, or
+        // not at all: no switch goes past that
+        if kind == Kind::Yp3 {
+            let firm = inside_firm(kind, &cur, &segs)?;
+            if new || table_differs {
+                ev.info(format!("a partition table rockslop hasn't seen: every write lies inside the player's own firmware partition ({firm})"));
             }
         }
         if let Some(slot) = pkg.lang_slot().transpose()? {
-            if let Some(seg) = lang_seg(kind, &pkg, slot, &cur, lang, table_differs, ev)? {
+            if let Some(seg) = lang_seg(kind, &pkg, slot, &cur, lang, table_differs || new, ev)? {
                 segs.push(seg);
                 if lang.is_some() {
                     self.lang_picked.insert(kind);
@@ -1258,7 +1302,7 @@ impl Real {
         let mut written_flag = None;
         ev.dim(format!("{written} sectors rewritten"));
         if kind == Kind::Yp3 {
-            written_flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, &named.boards));
+            written_flag = flag::firm_len(flag::table_of(&cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, if new { &[] } else { &named.boards }));
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
 
@@ -1939,16 +1983,16 @@ fn model_line(id: &board::Ident, ev: &Sink) {
 
 /// The language slot to lay over the image: the language asked for, else
 /// the one the player's slot holds now (an update keeps it), else English
-/// (the slot erased). None on a player whose partition table isn't the
-/// package's, where the slot's sectors may hold something else, and on the
-/// TS17 (no build of it has a slot).
+/// (the slot erased). None on a player whose partition table rockslop
+/// hasn't seen, unless its sectors are free there (outside every partition,
+/// erased or a slot already), and on the TS17 (no build of it has a slot).
 fn lang_seg(
     kind: Kind,
     pkg: &Package,
     slot: crate::langslot::Slot,
     cur: &[u8],
     lang: Option<&str>,
-    table_differs: bool,
+    new_table: bool,
     ev: &Sink,
 ) -> Result<Option<(crate::pkg::Seg, Vec<u8>)>, String> {
     use crate::langslot::{self, ENGLISH};
@@ -1958,8 +2002,9 @@ fn lang_seg(
     let Some(now) = cur.get(slot.offset as usize..slot.offset as usize + slot.size as usize) else {
         return Err(err!(E177, "the package's language slot (0x{:06x}, {} bytes) lies past the player's flash", slot.offset, slot.size));
     };
-    if table_differs {
-        ev.warn("its partition table isn't the package's: rockslop leaves its language slot alone, and the player shows English");
+    let free = !in_partition(cur, slot.offset, slot.offset + slot.size) && (langslot::name_in(now).is_some() || now.iter().all(|&b| b == 0xff));
+    if new_table && !free {
+        ev.warn("rockslop hasn't seen its partition table, and something else is where the language goes: it stays, and the player shows English");
         return Ok(None);
     }
     let name = match (lang, langslot::name_in(now)) {
@@ -2002,7 +2047,25 @@ fn inside_firm(kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> R
             }
         }
     };
-    Err(err!(E302, "{why}: FLASH ANYWAY doesn't go past that. Nothing was written"))
+    Err(err!(E302, "{why}: nothing goes past that. Nothing was written"))
+}
+
+/// Whether a range touches a partition of the player's own table.
+fn in_partition(cur: &[u8], from: u32, to: u32) -> bool {
+    yp3::entries(cur).iter().any(|&(_, at, len)| at < to && from < at.saturating_add(len))
+}
+
+/// On a stock version rockslop hasn't seen, the model flag's sector must be
+/// free: outside every partition, and erased or holding a flag already.
+fn flag_room(cur: &[u8]) -> Result<(), String> {
+    let why = if in_partition(cur, flag::SECTOR, flag::END) {
+        "is part of the player's own partitions"
+    } else if flag::read(flag::sector_of(cur)) == flag::Reading::Other {
+        "holds other data"
+    } else {
+        return Ok(());
+    };
+    Err(err!(E167, "this player has a stock version rockslop hasn't seen, and the place for its model (0x{:06x}) {why}. Nothing was written. TRIAGE IT, so it can be supported", flag::SECTOR))
 }
 
 fn package_for(kind: Kind, path: &Path) -> Result<Package, String> {
