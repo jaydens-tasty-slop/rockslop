@@ -503,7 +503,8 @@ impl App {
         };
         let nw = if go.is_some() { (tw * 0.38).max(ui::button_width(&self.g, not_it, 40.0).min(tw * 0.45)) } else { tw };
         if let Some((label, b)) = go {
-            if ui::button(&mut self.ui, &self.g, Rect::new(fb.x, fb.y, fb.w - nw - 14.0, fb.h), label, Tone::Primary, ba, true) {
+            let known = b.is_none() || !self.checking();
+            if ui::button(&mut self.ui, &self.g, Rect::new(fb.x, fb.y, fb.w - nw - 14.0, fb.h), label, Tone::Primary, ba, known) {
                 match b {
                     Some(b) => self.install(b),
                     None => self.open_hunt(None),
@@ -525,14 +526,15 @@ impl App {
         let t = self.time;
         let name = leaf_name(l);
         let verdict = self.verdict(l);
+        let checking = self.checking();
         let (col, says) = match verdict {
+            Verdict::Install(_) | Verdict::Soon(_) if checking => (pal::AMBER, tr("checking the releases").to_string()),
             Verdict::Install(_) => (pal::ACID, tf("Rockbox runs on the {0}: rockslop can install it.", &[&name])),
             Verdict::Soon(_) => (pal::AMBER, tf("Sorry: there's no Rockbox for the {0} yet. Come back soon.", &[&name])),
             Verdict::Rejected => (pal::RED, tf("Sorry: the {0}'s chip can't run Rockbox.", &[&name])),
             Verdict::Unknown => (pal::AMBER, tf("Nobody knows what's inside the {0} yet: rockslop can find out.", &[&name])),
         };
         let note = match (&verdict, &self.rels) {
-            (Verdict::Install(_), Rels::Asking) => Some(tr("checking the releases")),
             (Verdict::Install(_), Rels::Failed(_)) => Some(tr("rockslop couldn't check the releases (offline?): there may be no build for it yet.")),
             _ => None,
         };

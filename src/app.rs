@@ -1806,6 +1806,12 @@ impl App {
                     self.go(Screen::Select);
                     return;
                 }
+                // --package: the file to install, as if picked here
+                if !self.auto() && !self.to_stock && self.pkg.is_none() {
+                    if let Some(p) = self.opts.package.take() {
+                        self.picked(p);
+                    }
+                }
                 if self.auto() && !self.to_stock {
                     if self.pkg.is_none() && self.screen_t > 1.2 {
                         let p = self.opts.package.clone().unwrap_or_else(|| self.demo_package());
@@ -2542,6 +2548,11 @@ impl App {
             _ => None,
         };
         self.opts.pre_release || rockslop::quiz::offered(b, list, self.listed_for(b))
+    }
+
+    /// The releases are still being asked for: what's ready isn't known yet.
+    pub(crate) fn checking(&self) -> bool {
+        !self.opts.pre_release && !self.manual && matches!(self.rels, Rels::Asking)
     }
 
     /// Whether model `b` is shown by name, built yet or not: a model that
@@ -3990,11 +4001,11 @@ impl App {
     }
 
     /// A model picked on the select screen: one that's ready goes to its
-    /// install, with its own download-mode steps; one coming soon stays
-    /// (its card says so, and links its page).
+    /// install, with its own download-mode steps; one coming soon stays, as
+    /// does any while the releases are asked for (its card says so).
     fn choose(&mut self, b: Board) {
         self.focus_on(b);
-        if matches!(self.verdict(rockslop::quiz::leaf_of(b)), Verdict::Install(_)) {
+        if !self.checking() && matches!(self.verdict(rockslop::quiz::leaf_of(b)), Verdict::Install(_)) {
             self.install(b);
         } else {
             self.kick = 0.5;
@@ -4034,7 +4045,8 @@ impl App {
                 let on = self.focus == b;
                 let hot = self.ui.glow(&format!("row{n}"), on);
                 let ready = matches!(self.verdict(rockslop::quiz::leaf_of(b)), Verdict::Install(_));
-                let c = if ready { pal::ACID } else { pal::AMBER };
+                let checking = self.checking();
+                let c = if ready && !checking { pal::ACID } else { pal::AMBER };
                 let shape = ui::chamfer(ui::unfold(r, ra), 8.0);
                 ui::fill_convex(&shape, Color::new(0.01, 0.015, 0.04, 0.9 * ra));
                 ui::fill_convex(&shape, pal::alpha(pal::MAGENTA, 0.16 * hot * ra));
@@ -4044,8 +4056,12 @@ impl App {
                 }
                 let tc = pal::mix(pal::ICE, pal::WHITE, hot);
                 let nw = text::draw_reveal(&self.g, Face::Display, b.name(), ra * 1.4, t, n as u32 + 60, vec2(r.x + 16.0 + hot * 4.0, r.y + r.h / 2.0 + 7.0), 16.0, pal::alpha(tc, ra), Align::Left, 2.0, r.w * 0.5);
-                let status = if ready { tr("READY") } else { tr("COMING SOON") };
-                let sw = text::draw_spaced(&self.g, Face::Semi, status, vec2(r.x + r.w - 14.0, r.y + r.h / 2.0 + 5.0), 10.0, pal::alpha(c, ra), Align::Right, 2.0);
+                let status = match (checking, ready) {
+                    (true, _) => tr("checking the releases").to_uppercase(),
+                    (_, true) => tr("READY").to_string(),
+                    _ => tr("COMING SOON").to_string(),
+                };
+                let sw = text::draw_spaced(&self.g, Face::Semi, &status, vec2(r.x + r.w - 14.0, r.y + r.h / 2.0 + 5.0), 10.0, pal::alpha(c, ra), Align::Right, 2.0);
                 if let Some(brand) = b.brand() {
                     let bx = r.x + 16.0 + hot * 4.0 + nw + 12.0;
                     text::draw_fit(&self.g, Face::Mono, &format!("\u{b7} {brand}"), vec2(bx, r.y + r.h / 2.0 + 5.0), 11.0, pal::alpha(pal::scale(pal::ICE, 0.65), ra), Align::Left, (r.x + r.w - 26.0 - sw - bx).max(0.0));
@@ -4097,7 +4113,8 @@ impl App {
         self.id_card(l, card, &tf("{0} FAMILY", &[&self.focus.kind().name()]), since);
         if matches!(self.verdict(l), Verdict::Install(_)) {
             let fb = Rect::new(card.x + 26.0, card.y + card.h - 82.0, card.w - 52.0, 58.0);
-            if ui::button(&mut self.ui, &self.g, fb, tr("INSTALL ROCKBOX"), Tone::Primary, window(since, 1.0, 0.5), true) {
+            let known = !self.checking();
+            if ui::button(&mut self.ui, &self.g, fb, tr("INSTALL ROCKBOX"), Tone::Primary, window(since, 1.0, 0.5), known) {
                 chosen = Some(self.focus);
             }
         }

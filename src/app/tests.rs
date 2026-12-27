@@ -843,6 +843,33 @@ fn auto_is_the_demos() {
     assert!(sent.is_empty() && b.app.waiver.is_none(), "{sent:?}");
 }
 
+/// `--package` with a real player: the file is loaded on the payload screen,
+/// once, and nothing is written by itself.
+#[test]
+fn a_package_named_at_the_start() {
+    let mut b = Bench::new(false);
+    let p = b.package("a");
+    b.app.opts.package = Some(p.clone());
+    b.app.manual = true;
+    b.app.install(Board::Yp3S);
+    b.until("the package, checked", |a| matches!(a.pkg.as_ref().map(|p| &p.state), Some(PkgState::Ok)));
+    assert!(b.app.screen == Screen::Payload && b.app.opts.package.is_none());
+    assert!(b.sent().is_empty());
+}
+
+/// While the releases are asked for, no model is offered as ready.
+#[test]
+fn nothing_is_ready_before_the_releases_are_known() {
+    let mut b = Bench::new(false);
+    b.app.manual = false;
+    b.app.rels = Rels::Asking;
+    b.app.choose(Board::Yp4);
+    assert_eq!((b.app.checking(), b.app.screen), (true, Screen::Select));
+    b.app.rels = Rels::Failed("offline".into());
+    b.app.choose(Board::Yp4);
+    assert_eq!((b.app.checking(), b.app.screen), (false, Screen::Link));
+}
+
 // ------------------------------------------------------------- the guard
 
 /// Something changes between the word and the write: nothing is sent, the
