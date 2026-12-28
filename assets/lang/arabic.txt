@@ -1433,6 +1433,10 @@ GARBLED
 = مشوشة
 noise, or slanted lines
 = تشويش أو خطوط مائلة
+IT STAYS DARK
+= تبقى مظلمة
+even after a key press
+= حتى بعد الضغط على زر
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox مضبوط على طراز خاطئ. اختر طراز مشغلك: الأرجح في الأعلى. يتغير الطراز فقط، ويحتاج rockslop لذلك إلى المشغل في وضع التنزيل.
 THIS VERSION IS NEW TO US

@@ -1433,6 +1433,10 @@ GARBLED
 = IŠKRAIPYTA
 noise, or slanted lines
 = triukšmas arba įstrižos linijos
+IT STAYS DARK
+= LIEKA TAMSUS
+even after a key press
+= net paspaudus klavišą
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox nustatytas ne tam modeliui. Pasirinkite, koks yra jūsų grotuvas: labiausiai tikėtinas yra pirmas. Keičiasi tik modelis, o tam rockslop reikia, kad grotuvas būtų atsisiuntimo režime.
 THIS VERSION IS NEW TO US

@@ -1433,6 +1433,10 @@ GARBLED
 = NAHASIA
 noise, or slanted lines
 = zarata edo marra okertuak
+IT STAYS DARK
+= ILUN JARRAITZEN DU
+even after a key press
+= tekla bat sakatu ondoren ere
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox eredu okerrera ezarrita dago. Aukeratu zurea: litekeena lehena da. Eredua baino ez da aldatzen, eta rockslop-ek erreproduzitzailea deskarga moduan behar du.
 THIS VERSION IS NEW TO US

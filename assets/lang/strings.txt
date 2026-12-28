@@ -1003,6 +1003,8 @@ BLACK TEXT
 on white, one line dark
 GARBLED
 noise, or slanted lines
+IT STAYS DARK
+even after a key press
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 # after an install on a stock version rockslop doesn't know, once the screen
 # is right: the text of a GitHub issue is under it, in English

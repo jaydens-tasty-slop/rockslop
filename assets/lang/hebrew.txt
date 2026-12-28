@@ -1433,6 +1433,10 @@ GARBLED
 = משובש
 noise, or slanted lines
 = רעש או קווים אלכסוניים
+IT STAYS DARK
+= נשאר חשוך
+even after a key press
+= גם אחרי לחיצה על מקש
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox מוגדר לדגם שגוי. בחר את הדגם של הנגן שלך: הסביר ביותר מופיע ראשון. רק הדגם משתנה, ולשם כך rockslop צריך את הנגן במצב הורדה.
 THIS VERSION IS NEW TO US

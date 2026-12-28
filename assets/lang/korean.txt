@@ -1433,6 +1433,10 @@ GARBLED
 = 깨진 화면
 noise, or slanted lines
 = 노이즈 또는 비스듬한 줄
+IT STAYS DARK
+= 계속 어두움
+even after a key press
+= 키를 눌러도 그대로
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox가 잘못된 모델로 설정되어 있습니다. 플레이어의 모델을 고르세요. 가장 유력한 것이 맨 앞입니다. 모델만 바뀌며, 이를 위해 rockslop은 플레이어가 다운로드 모드여야 합니다.
 THIS VERSION IS NEW TO US

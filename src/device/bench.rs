@@ -416,7 +416,7 @@ impl Wire {
 #[cfg(test)]
 mod tests {
     use crate::device::flag::How::{self, Gui, Known};
-    use super::super::board::Board;
+    use super::super::board::{store, Board};
     use super::super::real::Real;
     use super::super::{flag, put_model_input, Backend, Cmd, Event, FlagAction, KeyInput, KeyStep, Lvl, ModelInput, ModelStep, Outcome, Sink, KEY_ASK, KEY_INPUT};
     use super::*;
@@ -1553,8 +1553,7 @@ mod tests {
         }
         // its table is one rockslop doesn't know: its device record tells it
         let mut t28m = all.iter().find(|x| x.name == "unknown build").unwrap().clone();
-        let record = b"CBKJ01MP3---MP3-------T90008----------D5B1C1000EEF999684\0";
-        lay(&mut t28m.flash, Kind::Yp3.geometry().unit.0 as usize, record);
+        lay(&mut t28m.flash, Kind::Yp3.geometry().unit.0 as usize, &store("T90008"));
         let (r, p) = job(&t28m, Cmd::Flag(FlagAction::Set(Board::Yp3, flag::How::Gui)), false, &dir, &stands);
         assert!(r.as_ref().is_err_and(|e| e.starts_with("E162")) && p.writes.is_empty(), "by its record: {r:?}");
         for (s, b) in [("YP3-T28M", Board::Yp3T28m), ("YP3-S", Board::Yp3A), ("YP3 ", Board::Yp3S), ("unknown build", Board::Yp3), ("unknown build", Board::Yp3T28m)] {
@@ -1630,7 +1629,7 @@ mod tests {
         let new = |firm: (u32, u32), record: Option<&str>| {
             let mut s = sl6801("new version", 1000, b"HLKJ", 0xD000, 0xD000, firm);
             if let Some(t) = record {
-                lay(&mut s.flash, 0x1FC02E, format!("CBKJ01MP3---MP3-------{t}----------D5B2C1\0").as_bytes());
+                lay(&mut s.flash, 0x1FC000, &store(t));
             }
             s
         };
@@ -1988,6 +1987,44 @@ mod tests {
         println!("back to stock: every byte as it was");
     }
 
+    /// Rockbox issue 65's board has a YP3's boot loader and a YP3-A's keys,
+    /// and is neither: an unknown player, whatever was picked, by its stock's
+    /// table or by a device record of a name rockslop doesn't know. With
+    /// FLASH ANYWAY it installs, and its stock goes back.
+    #[test]
+    fn another_board_gets_the_warning() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("another"));
+        let a = all.iter().find(|s| s.name.starts_with("YP3-A")).unwrap();
+        let package = packages(Kind::Yp3, &all, &dir).remove(0).1;
+        for (len, record) in [(0x1cb8c0, None), (0x1cb8c0, Some("YP3")), (0x1cb8c0, Some("T90026")), (0x1c0000, Some("YP3"))] {
+            let mut s = Shape { name: format!("{len:x} {record:?}"), kind: Kind::Yp3, flash: a.flash.clone(), boot_end: a.boot_end };
+            words(&mut s.flash, 0xD000, &[3, 3, 0, 0, u32::from_le_bytes(*b"FIRM"), 0xE000, len]);
+            lay(&mut s.flash, 0x20000, b"a firmware of its own");
+            if let Some(r) = record {
+                lay(&mut s.flash, 0x1FC000, &store(r));
+            }
+            let data = dir.join(s.name.replace(['(', ')', '"', ' '], ""));
+            let go = |any_board, ask, pick| {
+                let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(pick), pick: Some((pick, How::Gui)), ask, lang: None };
+                run_asked(Player::new(s.kind, "5-1", s.flash.clone()), c, vec![ModelInput::Test, ModelInput::Yes], &[("RIGHT", 0x001), ("LEFT", 0x3a3)], false, &data, &stands)
+            };
+            for pick in [Board::Yp3, Board::Yp3S, Board::Yp3A] {
+                for ask in [None, Some(How::Gui)] {
+                    let (r, p, asked, _) = go(false, ask, pick);
+                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty() && asked.is_empty(), "{} {pick:?}: {r:?}", s.name);
+                }
+            }
+            let (r, p, _, _) = go(true, Some(How::Gui), Board::Yp3A);
+            assert_eq!(r, Ok(()), "{}", s.name);
+            assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..] && p.flash != s.flash);
+            assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| f.board), Some(Board::Yp3A));
+            let c = Cmd::Restore { kind: Kind::Yp3, image: named_stock(&data).remove(0), force: false, unsummed: false };
+            let (r, back) = run(Player::new(s.kind, "5-1", p.flash), c, false, &data, &stands);
+            assert!(r == Ok(()) && back.flash == s.flash, "{}: {r:?}", s.name);
+        }
+    }
+
     /// A real package on a real player's flash, a YP3's or the YP4
     /// family's, as `rockslop-cli flash MODEL PACKAGE` does it: what
     /// changes, and the flag. `ROCKSLOP_DRY=MODEL,FLASH.bin,PACKAGE.tar.xz[,OUT.bin]
@@ -2020,6 +2057,22 @@ mod tests {
         if let Some(out) = v.get(3) {
             std::fs::write(out, &p.flash).unwrap();
         }
+    }
+
+    /// A real player's stock put back over what is on it now, as RETURN TO
+    /// STOCK does it: every byte outside the unit's own sectors, and the
+    /// flag gone. `ROCKSLOP_BACK=NOW.bin,STOCK.bin`, a YP3-family player's.
+    #[test]
+    #[ignore]
+    fn a_real_way_back() {
+        let var = std::env::var("ROCKSLOP_BACK").expect("ROCKSLOP_BACK=NOW.bin,STOCK.bin");
+        let (now, stock) = var.split_once(',').unwrap();
+        let (now, was) = (std::fs::read(now).unwrap(), std::fs::read(stock).unwrap());
+        let c = Cmd::Restore { kind: Kind::Yp3, image: stock.into(), force: false, unsummed: true };
+        let (r, p) = run(Player::new(Kind::Yp3, "5-1", now), c, false, &scratch("back"), &Rc::new(HashMap::new()));
+        assert_eq!(r, Ok(()));
+        assert!(p.flash == was, "every byte as it was");
+        println!("back to stock, every byte as it was");
     }
 
     /// Another maker's Actions player (their stock firmwares share one USB
@@ -2282,7 +2335,7 @@ mod tests {
         let new = |firm: (u32, u32), record: Option<&str>| {
             let mut s = sl6801("new version", 1000, b"HLKJ", 0xD000, 0xD000, firm);
             if let Some(t) = record {
-                lay(&mut s.flash, 0x1FC02E, format!("CBKJ01MP3---MP3-------{t}----------D5B2C1\0").as_bytes());
+                lay(&mut s.flash, 0x1FC000, &store(t));
             }
             s
         };
@@ -2313,7 +2366,7 @@ mod tests {
         refused(run(&t, gui(&package, Yp3, true), vec![Pick(Yp3)], false, &unlisted(&t, &stands)), "E164");
         refused(run(&s, gui(&touch, Yp3T28m, true), vec![Pick(Yp3T28m)], true, &unlisted(&s, &stands)), "E168");
         let mut other = sl6801("other loader", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x1c0000));
-        lay(&mut other.flash, 0x1FC02E, b"CBKJ01MP3---MP3-------T90008----------D5B2C1\0");
+        lay(&mut other.flash, 0x1FC000, &store("T90008"));
         refused(run(&other, gui(&package, Yp3, true), vec![Pick(Yp3)], true, &base), "E164");
         // a touchscreen model's own package, and no device record: its owner
         // says which of the two

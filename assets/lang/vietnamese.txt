@@ -1433,6 +1433,10 @@ GARBLED
 = HÌNH LỖI
 noise, or slanted lines
 = nhiễu, hoặc các vạch xiên
+IT STAYS DARK
+= VẪN TỐI
+even after a key press
+= kể cả sau khi nhấn phím
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox đang đặt sai mẫu. Chọn đúng mẫu máy của bạn: mẫu có khả năng nhất đứng đầu. Chỉ mẫu máy thay đổi, và rockslop cần máy ở chế độ tải xuống để làm việc đó.
 THIS VERSION IS NEW TO US

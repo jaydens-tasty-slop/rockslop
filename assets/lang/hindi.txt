@@ -1433,6 +1433,10 @@ GARBLED
 = बिगड़ी हुई
 noise, or slanted lines
 = शोर, या तिरछी रेखाएँ
+IT STAYS DARK
+= अँधेरी रहती है
+even after a key press
+= बटन दबाने के बाद भी
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox गलत मॉडल पर सेट है। अपने प्लेयर वाला मॉडल चुनें: सबसे संभावित पहले है। बस मॉडल बदलता है, और इसके लिए rockslop को प्लेयर डाउनलोड मोड में चाहिए।
 THIS VERSION IS NEW TO US

@@ -1433,6 +1433,10 @@ GARBLED
 = ULESELEG
 noise, or slanted lines
 = støy eller skrå strekar
+IT STAYS DARK
+= HELD SEG MØRK
+even after a key press
+= òg etter eit tastetrykk
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox er sett til feil modell. Vel den spelaren din er: den mest sannsynlege står først. Berre modellen blir endra, og til det treng rockslop spelaren i nedlastingsmodus.
 THIS VERSION IS NEW TO US

@@ -1433,6 +1433,10 @@ GARBLED
 = MACHÎ
 noise, or slanted lines
 = brût ou royes di bizawe
+IT STAYS DARK
+= DIMEURE NOERE
+even after a key press
+= minme après aveur tchôkî so on boton
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox est metou so on mwais modèle. Tchoezixhoz l' ci d' voste aparey: li pus probåve est l' prumî. Seulmint l' modèle candje, et rockslop a dandjî di l' aparey e mode tcherdjaedje po çoula.
 THIS VERSION IS NEW TO US

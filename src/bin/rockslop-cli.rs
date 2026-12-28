@@ -1703,10 +1703,11 @@ fn screen_check(b: Board, known: &[Board]) -> String {
     let mut s = format!("Now look at the player's main menu, or ask someone to: is it set to the right model, the {}?\n", b.name());
     s += "  White text on black, with one golden line: yes.\n";
     if inverted == garbled {
-        s += &format!("  Black text on white, or garbled: no. Try: rockslop-cli board-flag set {garbled}\n");
+        s += &format!("  Black text on white, garbled, or dark even after a key press: no. Try: rockslop-cli board-flag set {garbled}\n");
     } else {
-        s += &format!("  Black text on white: no. Try: rockslop-cli board-flag set {inverted}\n  Garbled: no. Try: rockslop-cli board-flag set {garbled}\n");
+        s += &format!("  Black text on white: no. Try: rockslop-cli board-flag set {inverted}\n  Garbled, or dark even after a key press: no. Try: rockslop-cli board-flag set {garbled}\n");
     }
+    s += "  If no model gives a right screen, it is another player. Return it to stock: rockslop-cli restore yp3\n";
     s + "If you can't tell now, switch the player off until you can."
 }
 
@@ -2201,9 +2202,9 @@ mod tests {
         for a in ["1 for the YP3-S", "2 for the YP3-A", "t to test its keys", "l to leave it", "press Enter"] {
             assert!(q.contains(a), "{q}");
         }
-        assert!(screen_check(Board::Yp3S, &[]).contains("white: no. Try: rockslop-cli board-flag set yp3\n  Garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
-        assert!(screen_check(Board::Yp3, &[]).contains("garbled: no. Try: rockslop-cli board-flag set yp3-s\n"));
-        assert!(screen_check(Board::Yp3, &[Board::Yp3A]).contains("garbled: no. Try: rockslop-cli board-flag set yp3-a\n"));
+        assert!(screen_check(Board::Yp3S, &[]).contains("white: no. Try: rockslop-cli board-flag set yp3\n  Garbled, or dark even after a key press: no. Try: rockslop-cli board-flag set yp3-a\n"));
+        assert!(screen_check(Board::Yp3, &[]).contains("garbled, or dark even after a key press: no. Try: rockslop-cli board-flag set yp3-s\n"));
+        assert!(screen_check(Board::Yp3, &[Board::Yp3A]).contains("garbled, or dark even after a key press: no. Try: rockslop-cli board-flag set yp3-a\n"));
         assert!(which_model(&[Board::Yp3], true, false).starts_with("The key test couldn't tell"));
     }
 

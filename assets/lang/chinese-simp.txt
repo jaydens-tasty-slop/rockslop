@@ -1433,6 +1433,10 @@ GARBLED
 = 花屏
 noise, or slanted lines
 = 噪点或斜线
+IT STAYS DARK
+= 屏幕一直是黑的
+even after a key press
+= 按键后也是黑的
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox 设置的型号不对。请选择你的播放器型号：最可能的排在最前。只更改型号，为此 rockslop 需要播放器处于下载模式。
 THIS VERSION IS NEW TO US

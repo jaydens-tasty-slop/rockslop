@@ -6104,6 +6104,17 @@ impl App {
             }
             y += 42.0;
         }
+        // after a wrong screen, the way out is here too
+        if !self.next_models.is_empty() {
+            if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), tr("RETURN TO STOCK"), Tone::Secondary, a, true) {
+                self.repick_open = false;
+                self.next_models.clear();
+                self.tried.clear();
+                self.done_to_stock();
+                return;
+            }
+            y += 42.0;
+        }
         if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 34.0), tr("CANCEL"), Tone::Secondary, a, true) {
             self.repick_open = false;
         }

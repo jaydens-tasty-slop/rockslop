@@ -1433,6 +1433,10 @@ GARBLED
 = IL·LEGIBLE
 noise, or slanted lines
 = soroll o línies inclinades
+IT STAYS DARK
+= CONTINUA FOSCA
+even after a key press
+= fins i tot després de prémer una tecla
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox té el model equivocat. Tria el del teu reproductor: el més probable és el primer. Només canvia el model, i rockslop necessita el reproductor en mode descàrrega.
 THIS VERSION IS NEW TO US

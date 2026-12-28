@@ -5,9 +5,9 @@
 //!
 //! - the stock firmware, by the SHA-256 of the firmware window (the same
 //!   on every unit of a board and version): this decides;
-//! - the settings sector's device record (`CBKJ01MP3...T90026...`): a
-//!   hint only (seen on one unit per board, and stock rewrites the sector);
-//!   a T-number rockslop doesn't know makes the unit unknown.
+//! - the settings sector's device record (`...MP3---MP3-------T90026...`):
+//!   a hint only (few units seen per board, and stock rewrites the sector);
+//!   a name rockslop doesn't know makes the unit unknown.
 //!
 //! Once Rockbox is on a unit only the record is left: a YP3-S and a YP3-A
 //! then look the same, which is fine where one image serves both.
@@ -232,6 +232,8 @@ pub const BUTTONS: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp
 
 /// `Ident::why` of a guess: nothing on the player said it.
 pub(crate) const NO_RECORD: &str = "no device record";
+/// And of a player in `backup::other_player`.
+const OTHER: &str = "the partition table of a model there is no Rockbox for yet";
 
 impl Ident {
     /// The models the player's own flash names (its partition table, device
@@ -253,12 +255,48 @@ impl Ident {
     }
 }
 
-/// The settings sector's device record, if it has one ("T90026").
+/// The CRC-32 of the settings store's records: started at 0, and not
+/// inverted at the end.
+fn store_crc(parts: &[&[u8]]) -> u32 {
+    let mut h = crc32fast::Hasher::new_with_initial(!0);
+    parts.iter().for_each(|p| h.update(p));
+    !h.finalize()
+}
+
+/// The model field of the settings store's device record, if it has one
+/// ("T90026"). The store is a list of records (F-0128, F-0329): 0x55 0xaa,
+/// a status (bit 0: current), a CRC over the name, the value and this
+/// header with FF for the CRC, the value's length, an id, the name's length,
+/// the name and the value. What follows the field is the unit's own, and
+/// stays out of this. No record proves nothing.
 pub fn device_record(settings: &[u8]) -> Option<String> {
-    let at = settings.windows(6).position(|w| w == b"CBKJ01")?;
-    let rec = &settings[at..settings.len().min(at + 96)];
-    let text: String = rec.iter().take_while(|c| (0x20..0x7f).contains(*c)).map(|&c| c as char).collect();
-    text.split('-').find(|t| t.len() == 6 && t.starts_with('T') && t[1..].bytes().all(|c| c.is_ascii_digit())).map(str::to_string)
+    let mut at = 0;
+    while let Some(h) = settings.get(at..at + 12).filter(|h| h[..2] == [0x55, 0xaa]) {
+        let value = at + 12 + h[11] as usize;
+        let end = value + u16::from_le_bytes([h[7], h[8]]) as usize;
+        let (name, v) = (settings.get(at + 12..value)?, settings.get(value..end)?);
+        let crc = store_crc(&[name, v, &h[..3], &[0xff; 4], &h[7..]]);
+        if h[2] & 1 == 1 && name == b"device_id" && v.len() == 64 && v[6..22] == *b"MP3---MP3-------" && h[3..7] == crc.to_le_bytes() {
+            return Some(v[22..28].iter().take_while(|c| c.is_ascii_alphanumeric()).map(|&c| c as char).collect());
+        }
+        at = end;
+    }
+    None
+}
+
+/// A settings store with a device record of this model field after another
+/// record, for the tests.
+#[cfg(test)]
+pub fn store(model: &str) -> Vec<u8> {
+    let v = format!("XXXXXXMP3---MP3-------{model:-<42}");
+    let mut out = Vec::new();
+    for (id, name, value) in [(1u8, &b"first"[..], &b"1"[..]), (2, b"device_id", v.as_bytes())] {
+        let mut h = [0x55, 0xaa, 0xff, 0xff, 0xff, 0xff, 0xff, value.len() as u8, 0, id, 0, name.len() as u8];
+        let crc = store_crc(&[name, value, &h]);
+        h[3..7].copy_from_slice(&crc.to_le_bytes());
+        out.extend([&h, name, value].concat());
+    }
+    out
 }
 
 /// A TS17-family player from its model text ("xlx_58209_TS17_01").
@@ -315,6 +353,7 @@ pub fn fake(kind: Kind, id: Ident) -> Ident {
 /// decides after the backup (`from_image`).
 pub fn from_probe(kind: Kind, table: &[u8], settings: &[u8]) -> Ident {
     match backup::boards_of_table(kind, table)[..] {
+        _ if backup::other_player(kind, table) => Ident { kind, boards: Vec::new(), why: OTHER.into() },
         [] => from_settings(kind, settings),
         [b] => Ident { kind, boards: vec![b], why: format!("the {}'s partition table", b.name()) },
         ref bs => Ident { kind, boards: bs.to_vec(), why: format!("a partition table the {} share", names(bs)) },
@@ -327,10 +366,12 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
         Kind::Ts17 => lark(None),
         Kind::Yp4 => sl6806(&[]),
         Kind::Yp3 => match device_record(settings).as_deref() {
-            Some("T90026") => Ident { kind, boards: vec![Board::Yp3], why: "device record T90026".into() },
+            // (90026: rockbox issue 61's)
+            Some(t @ ("T90026" | "90026")) => Ident { kind, boards: vec![Board::Yp3], why: format!("device record {t}") },
             // (both carry it)
             Some("T90008") => Ident { kind, boards: TOUCH.to_vec(), why: "device record T90008".into() },
             Some("T90209") => Ident { kind, boards: vec![Board::Yp3C], why: "device record T90209".into() },
+            Some("90225") => Ident { kind, boards: vec![Board::Yp3V], why: "device record 90225".into() },
             Some(t) => Ident { kind, boards: Vec::new(), why: format!("device record {t}") },
             None => Ident { kind, boards: vec![Board::Yp3S, Board::Yp3A], why: NO_RECORD.into() },
         },
@@ -357,6 +398,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     let unknown = if stock { "stock firmware rockslop doesn't know" } else { what };
     let none = |why: String| Ident { kind, boards: Vec::new(), why };
     match backup::boot(kind, img) {
+        _ if backup::other_player(kind, super::flag::table_of(kind, img)) => none(format!("{what}, {OTHER}")),
         // a boot loader rockslop knows, and only its stock is new. The device
         // record says which model, or its owner does (`ask_model`)
         _ if new_version(kind, img) => {
@@ -413,6 +455,7 @@ pub fn new_version(kind: Kind, img: &[u8]) -> bool {
     kind == Kind::Yp3
         && backup::boot(kind, img) == Boot::Unknown
         && backup::known_loader(img)
+        && !backup::other_player(kind, super::flag::table_of(kind, img))
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
         && record_known(img)
 }
@@ -437,7 +480,7 @@ pub fn record_of(img: &[u8]) -> Option<String> {
 
 /// No device record, or one of a model rockslop knows.
 fn record_known(img: &[u8]) -> bool {
-    record_of(img).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
+    record_of(img).is_none_or(|t| ["T90026", "90026", "T90008", "T90209", "90225"].contains(&t.as_str()))
 }
 
 /// Whether a YP3-family player has a touchscreen, as far as its flash
@@ -446,7 +489,7 @@ pub fn has_touch(img: &[u8]) -> Option<bool> {
     let table = super::flag::table_of(Kind::Yp3, img);
     match device_record(flag_unit(Kind::Yp3, img)).as_deref() {
         Some("T90008") => Some(true),
-        Some("T90026" | "T90209") => Some(false),
+        Some("T90026" | "90026" | "T90209" | "90225") => Some(false),
         _ => backup::boards_of_table(Kind::Yp3, table).first().map(|b| TOUCH.contains(b)),
     }
 }
@@ -512,9 +555,9 @@ pub fn fits(boards: &[String], id: &Ident) -> Result<(), Option<Board>> {
 mod tests {
     use super::*;
 
-    fn settings(rec: &[u8]) -> Vec<u8> {
-        let mut s = vec![0xffu8; 0x4000];
-        s[0x2e..0x2e + rec.len()].copy_from_slice(rec);
+    fn settings(name: &str) -> Vec<u8> {
+        let mut s = store(name);
+        s.resize(0x4000, 0xff);
         s
     }
 
@@ -531,8 +574,8 @@ mod tests {
             t[0x18..0x1C].copy_from_slice(&len.to_le_bytes());
             t
         };
-        let none = settings(b"");
-        let yp3 = settings(b"CBKJ01MP3---MP3-------T90026----------D5B2C10030CF644520--------U");
+        let none = vec![0xff; 0x4000];
+        let yp3 = settings("T90026");
         for (len, b) in [
             (0x192B18, Board::Yp3),
             (0x192570, Board::Yp3), // the Genai GN-408
@@ -562,6 +605,11 @@ mod tests {
             assert_eq!(id.why, "a partition table the YP3 and YP3-A share");
             assert_eq!(fits(&["yp3".into(), "yp3-s".into(), "yp3-a".into(), "yp3-v".into()], &id), Ok(()));
         }
+        // rockbox issue 65's board: never another model's, whatever its
+        // record says
+        for s in [&none, &yp3] {
+            assert!(!from_probe(Kind::Yp3, &table(0x1CB8C0), s).known());
+        }
         // an unknown build: the record, or no record
         assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &yp3).boards, [Board::Yp3]);
         assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &none).boards, [Board::Yp3S, Board::Yp3A]);
@@ -570,16 +618,29 @@ mod tests {
 
     #[test]
     fn device_records() {
-        let yp3 = settings(b"CBKJ01MP3---MP3-------T90026----------D5B2C10030CF644520--------U");
+        let yp3 = settings("T90026");
         assert_eq!(device_record(&yp3).as_deref(), Some("T90026"));
         assert_eq!(from_settings(Kind::Yp3, &yp3).boards, [Board::Yp3]);
-        let t28m = settings(b"CBKJ01MP3---MP3-------T90008----------D5B1C1000EEF999684");
+        let t28m = settings("T90008");
         assert_eq!(from_settings(Kind::Yp3, &t28m).boards, TOUCH);
         // another T-number: unknown, not a match
-        let other = settings(b"CBKJ01MP3---MP3-------T90099----------D5B1C1000EEF999684");
+        let other = settings("T90099");
         assert!(!from_settings(Kind::Yp3, &other).known());
+        // other characters before it, and the YP3's name without its T
+        let later = settings("90026");
+        assert_eq!(from_settings(Kind::Yp3, &later).boards, [Board::Yp3]);
+        // rockbox issue 65's board: a name that is no model's
+        let new = settings("YP3");
+        assert_eq!(device_record(&new).as_deref(), Some("YP3"));
+        assert!(!from_settings(Kind::Yp3, &new).known());
+        // replaced by a later one; a store that ends in the middle of one
+        let mut old = settings("T90099");
+        old[12 + 5 + 1 + 2] = 0xfe;
+        assert_eq!(device_record(&old), None);
+        assert_eq!(device_record(&settings("T90026")[..90]), None);
+        assert_eq!(from_settings(Kind::Yp3, &settings("90225")).boards, [Board::Yp3V]);
         // none (the YP3-S and YP3-A have none)
-        assert_eq!(from_settings(Kind::Yp3, &settings(b"")).boards, [Board::Yp3S, Board::Yp3A]);
+        assert_eq!(from_settings(Kind::Yp3, &vec![0xff; 0x4000]).boards, [Board::Yp3S, Board::Yp3A]);
     }
 
     #[test]

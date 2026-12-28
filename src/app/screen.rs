@@ -162,15 +162,16 @@ impl App {
             }
             return;
         }
-        // three pictures, each with its answer under it
+        // four pictures, each with its answer under it
         let gap = 14.0;
-        let cw = (w - 2.0 * gap) / 3.0;
+        let cw = (w - 3.0 * gap) / 4.0;
         let ph = (cw * 1.25).min(r.y + r.h - y - 118.0).max(60.0);
         let pw = ph / 1.25;
         let cases = [
             (Shows::Right, tr("WHITE TEXT"), tr("on black, one line golden")),
             (Shows::Inverted, tr("BLACK TEXT"), tr("on white, one line dark")),
             (Shows::Garbled, tr("GARBLED"), tr("noise, or slanted lines")),
+            (Shows::Dark, tr("IT STAYS DARK"), tr("even after a key press")),
         ];
         let mut answer = None;
         for (k, (s, label, sub)) in cases.into_iter().enumerate() {
@@ -199,7 +200,9 @@ fn menu(g: &Gfx, r: Rect, s: Shows, a: f32) {
     };
     draw_rectangle(r.x, r.y, r.w, r.h, paper);
     let row = r.h / 11.0;
-    if s == Shows::Garbled {
+    if s == Shows::Dark {
+        // (nothing on it)
+    } else if s == Shows::Garbled {
         // lines torn sideways a little more each row, in stray colours
         let n = 40;
         for k in 0..n {

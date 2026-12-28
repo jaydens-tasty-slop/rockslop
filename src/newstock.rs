@@ -119,6 +119,7 @@ fn word(s: Shows) -> &'static str {
         Shows::Right => "right",
         Shows::Inverted => "inverted colours",
         Shows::Garbled => "garbled",
+        Shows::Dark => "dark",
     }
 }
 

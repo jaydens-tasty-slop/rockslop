@@ -17,6 +17,9 @@ pub enum Shows {
     Inverted,
     /// noise, or lines that slant
     Garbled,
+    /// nothing, even after a key press: seen on no player yet, but to be
+    /// expected on one that is none of these models (rockbox issue 65)
+    Dark,
 }
 
 /// Whether to ask about a model picked for a player: one of the four whose
@@ -88,6 +91,10 @@ mod tests {
         // its firmware's own model, if that isn't out already
         assert_eq!(next(&[Yp3], Shows::Garbled, &[Yp3A]), [Yp3A, Yp3S]);
         assert_eq!(next(&[Yp3A], Shows::Garbled, &[Yp3A]), [Yp3S, Yp3, Yp3C]);
+        // a dark screen says no more than a garbled one
+        for set in [Yp3, Yp3S, Yp3A, Yp3C] {
+            assert_eq!(next(&[set], Shows::Dark, &[]), next(&[set], Shows::Garbled, &[]));
+        }
         // another player altogether
         assert_eq!(next(&[Yp3S, Yp3A, Yp3], Shows::Garbled, &[]), []);
         assert_eq!(next(&[Yp3, Yp3S], Shows::Right, &[]), []);

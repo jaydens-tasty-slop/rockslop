@@ -1433,6 +1433,10 @@ GARBLED
 = NELIZIBIL
 noise, or slanted lines
 = purici sau linii oblice
+IT STAYS DARK
+= RĂMÂNE ÎNTUNECAT
+even after a key press
+= chiar și după apăsarea unei taste
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox este setat pe modelul greșit. Alegeți modelul playerului dvs.: cel mai probabil este primul. Se schimbă doar modelul, iar pentru asta rockslop are nevoie ca playerul să fie în mod download.
 THIS VERSION IS NEW TO US

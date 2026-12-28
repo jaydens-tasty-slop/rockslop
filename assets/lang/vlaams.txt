@@ -1433,6 +1433,10 @@ GARBLED
 = VERMINKT
 noise, or slanted lines
 = ruis of schuine lijnen
+IT STAYS DARK
+= BLIJFT DONKER
+even after a key press
+= ook na een druk op een toets
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox staat op het verkeerde model. Kies het model van je speler: het waarschijnlijkste staat eerst. Alleen het model verandert, en daarvoor heeft rockslop de speler in downloadmodus nodig.
 THIS VERSION IS NEW TO US

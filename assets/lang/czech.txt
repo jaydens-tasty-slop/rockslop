@@ -1433,6 +1433,10 @@ GARBLED
 = NEČITELNÉ
 noise, or slanted lines
 = šum nebo šikmé čáry
+IT STAYS DARK
+= ZŮSTÁVÁ TMAVÝ
+even after a key press
+= i po stisknutí tlačítka
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox má nastaven špatný model. Vyber model svého přehrávače: nejpravděpodobnější je první. Mění se jen model a rockslop k tomu potřebuje režim stahování.
 THIS VERSION IS NEW TO US

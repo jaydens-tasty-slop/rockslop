@@ -607,6 +607,21 @@ pub fn boards_of_table(kind: Kind, sector: &[u8]) -> Vec<Board> {
     each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h)).map(|(b, _)| *b))
 }
 
+/// Stock of players that are none of rockslop's models, by their table's
+/// header and FIRM entry as in `BOOTS`. Their boot loader is one it knows,
+/// so they'd pass for a new stock version of a model it has.
+const OTHERS: &[&str] = &[
+    // FIRM length 0x1cb8c0, stock yp3_2.0.43 2404030933: a panel and a reset
+    // pin of its own, a YP3-A's keys (F-0324, F-0325, F-0326; rockbox issue
+    // 65)
+    "26ca17fa126fc1b9821a9eb14ea9d65aa9bc195bc89052fe88477d2acfbe6ee0",
+];
+
+/// Whether a table's sector is of a player in `OTHERS`.
+pub fn other_player(kind: Kind, sector: &[u8]) -> bool {
+    kind == Kind::Yp3 && sector.get(..0x1C).map(digest).is_some_and(|h| OTHERS.contains(&h.as_str()))
+}
+
 /// The boards, in order, each once.
 fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
     let mut out = Vec::new();

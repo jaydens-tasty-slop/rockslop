@@ -1433,6 +1433,10 @@ GARBLED
 = OLVASHATATLAN
 noise, or slanted lines
 = zaj vagy ferde vonalak
+IT STAYS DARK
+= SÖTÉT MARAD
+even after a key press
+= gombnyomás után is
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = A Rockbox rossz modellre van állítva. Válaszd azt, ami a lejátszód: a legvalószínűbb az első. Csak a modell változik, és ehhez a rockslop-nak letöltő módban kell látnia a lejátszót.
 THIS VERSION IS NEW TO US

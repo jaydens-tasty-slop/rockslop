@@ -285,3 +285,11 @@ its `OPEN` list is what can still lose a boot region, with
   (the hub's descriptor request).
 - After the full release: the review's clean-ups, one table for each
   model's keys first.
+- Rockbox issue 65's board, now an unknown player with the usual warning: a
+  model of its own once Rockbox has it. rockslop then knows it by its stock,
+  writes its id in the model flag, and offers only packages that list it.
+- Tell a board from its stock before the first install, and keep the answer
+  with the backup: the charge setting, the key bands and the panel's reset
+  pad (F-0327, F-0328); all three have to fit one board.
+- Triage: read GPIO1.6 and GPIO3.12 with the card in and out beside the key
+  test (F-0326): that tells issue 65's board from a YP3-A.

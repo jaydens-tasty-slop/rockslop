@@ -1433,6 +1433,10 @@ GARBLED
 = BRENGLAÐ
 noise, or slanted lines
 = suð eða skáar línur
+IT STAYS DARK
+= HELST DIMMUR
+even after a key press
+= líka eftir að ýtt er á takka
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox er stillt á ranga gerð. Veldu gerð spilarans þíns: sú líklegasta er fyrst. Aðeins gerðin breytist og til þess þarf rockslop spilarann í niðurhalshami.
 THIS VERSION IS NEW TO US

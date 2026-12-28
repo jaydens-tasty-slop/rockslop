@@ -1433,6 +1433,10 @@ GARBLED
 = MAGULO
 noise, or slanted lines
 = ingay o pahilig na mga guhit
+IT STAYS DARK
+= NANANATILING MADILIM
+even after a key press
+= kahit pumindot na ng key
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Mali ang modelong nakatakda sa Rockbox. Piliin ang modelo ng player mo: nasa una ang pinakamalamang. Modelo lang ang nagbabago, at kailangan ng rockslop ang player sa download mode para dito.
 THIS VERSION IS NEW TO US

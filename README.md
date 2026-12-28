@@ -18,7 +18,9 @@ stock:
   like: a big warning, triage first, and you can still go ahead
   (FLASH ANYWAY; `--any-board` in the CLI). A new stock version on a boot
   loader rockslop knows is an ordinary install: rockslop asks which model
-  it is, and writes only inside the player's own firmware partition.
+  it is, and writes only inside the player's own firmware partition. One
+  that rockslop knows to be another board's, or whose device record gives a
+  model it doesn't know, is an unknown player too.
 - **TS17**: Actions "Lark" (chip 0x2351), 4 MiB SPI NOR. The **TS28**
   (touchscreen, same chip and layout) is the same family with its own
   build: rockslop tells them apart by the model name in the flash

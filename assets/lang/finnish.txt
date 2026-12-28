@@ -1433,6 +1433,10 @@ GARBLED
 = SEKAVA KUVA
 noise, or slanted lines
 = kohinaa tai vinoja viivoja
+IT STAYS DARK
+= PYSYY PIMEÄNÄ
+even after a key press
+= myös näppäimen painamisen jälkeen
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockboxiin on asetettu väärä malli. Valitse soittimesi malli: todennäköisin on ensimmäisenä. Vain malli muuttuu, ja rockslop tarvitsee siihen soittimen lataustilassa.
 THIS VERSION IS NEW TO US
