@@ -162,11 +162,14 @@ impl App {
             }
             return;
         }
-        // four pictures, each with its answer under it
+        // four pictures, two by two (the answers need the width), each with
+        // its answer under it
         let gap = 14.0;
-        let cw = (w - 3.0 * gap) / 4.0;
-        let ph = (cw * 1.25).min(r.y + r.h - y - 118.0).max(60.0);
-        let pw = ph / 1.25;
+        let cw = (w - gap) / 2.0;
+        // (74 under each picture, 44 for the last button)
+        let ph = ((r.y + r.h - y - 44.0) / 2.0 - 74.0).clamp(60.0, 170.0);
+        let (pw, step) = (ph / 1.25, ph + 74.0);
+        let top = y;
         let cases = [
             (Shows::Right, tr("WHITE TEXT"), tr("on black, one line golden")),
             (Shows::Inverted, tr("BLACK TEXT"), tr("on white, one line dark")),
@@ -175,15 +178,15 @@ impl App {
         ];
         let mut answer = None;
         for (k, (s, label, sub)) in cases.into_iter().enumerate() {
-            let cx = x + k as f32 * (cw + gap);
+            let (cx, y) = (x + (k % 2) as f32 * (cw + gap), top + (k / 2) as f32 * step);
             menu(&self.g, Rect::new(cx + (cw - pw) / 2.0, y, pw, ph), s, a);
-            if ui::button(&mut self.ui, &self.g, Rect::new(cx, y + ph + 12.0, cw, 36.0), label, Tone::Secondary, a, true) {
+            if ui::button(&mut self.ui, &self.g, Rect::new(cx, y + ph + 8.0, cw, 34.0), label, Tone::Secondary, a, true) {
                 answer = Some(s);
             }
-            text::draw_fit(&self.g, Face::Mono, sub, vec2(cx + cw / 2.0, y + ph + 64.0), 11.0, pal::alpha(pal::ICE, a), Align::Center, cw);
+            text::draw_fit(&self.g, Face::Mono, sub, vec2(cx + cw / 2.0, y + ph + 56.0), 11.0, pal::alpha(pal::ICE, a), Align::Center, cw);
         }
         let label = tr("NOT NOW");
-        if ui::button(&mut self.ui, &self.g, Rect::new(x, y + ph + 78.0, ui::button_width(&self.g, label, 30.0).max(120.0), 30.0), label, Tone::Secondary, a, true) {
+        if ui::button(&mut self.ui, &self.g, Rect::new(x, top + 2.0 * step - 2.0, ui::button_width(&self.g, label, 30.0).max(120.0), 30.0), label, Tone::Secondary, a, true) {
             self.screen_ask = ScreenAsk::Off;
         }
         if let Some(s) = answer {

@@ -259,6 +259,7 @@ power button about 7 seconds restarts the player.
 | YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
+| YP3-A2 | looks just like a YP3-A. The same, holding **Left**; if it isn't found, **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
 | YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
@@ -450,7 +451,7 @@ other model sees it. Put `rockslop: hide` on another line, which keeps it
 from a rockslop too old to know `only`, and build its package with
 `--boards yp3-c`, so that any other player refuses the file itself.
 
-A model with a new port (the YP3-V, the YP3-C, the YP3-T28M) is offered once the
+A model with a new port (the YP3-V, the YP3-C, the YP3-A2, the YP3-T28M) is offered once the
 newest release that isn't a pre-release is for it: its package's MANIFEST
 names it in `boards=`. rockslop reads that from the start of the package
 (a few KiB). So a pre-release can carry a new model for testers

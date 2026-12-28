@@ -360,7 +360,7 @@ pub fn ask_model(
     new: bool,
     test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>,
 ) -> Result<Option<(board::Board, flag::How)>, String> {
-    use board::Board::{Yp3A, Yp3S};
+    use board::Board::{Yp3A, Yp3A2, Yp3S};
     // (an answer from before, a second click on the last question, is none
     // to this one)
     let put = |ev: &Sink, step| {
@@ -423,7 +423,8 @@ pub fn ask_model(
             }
         }
         flag::Question::Which => loop {
-            put(ev, ModelStep::Ask { models: models.to_vec(), failed, new });
+            // (by eye, a YP3-A2 is a YP3-A: its keys tell)
+            put(ev, ModelStep::Ask { models: models.iter().copied().filter(|b| b.twin().is_none()).collect(), failed, new });
             match wait(ev)? {
                 ModelInput::Leave if new => return Err(which_first()),
                 ModelInput::Leave => break (None, false),
@@ -435,6 +436,7 @@ pub fn ask_model(
                 ModelInput::Test => match test(KeyTest::Models(models))? {
                     // no Right and no Left, only Vol+ and Vol-
                     Some(board::Board::Yp3T28m) if new && !models.contains(&board::Board::Yp3T28m) => return Err(touch()),
+                    Some(b) if !models.contains(&b) && b.twin().is_some() => return Err(board::no_port(b)),
                     Some(b) if !models.contains(&b) => failed = true,
                     None => failed = true,
                     Some(b) => break (looks(ev, b, None)?, false),
@@ -443,11 +445,12 @@ pub fn ask_model(
             }
         },
     };
-    if let Some((b @ (Yp3S | Yp3A), _)) = answer.filter(|(b, _)| direct && told != [*b]) {
+    if let Some((b @ (Yp3S | Yp3A | Yp3A2), _)) = answer.filter(|(b, _)| direct && told != [*b]) {
         match test(KeyTest::Check(b))? {
-            Some(l) if l == b => ev.ok(format!("the key check: Right is the {}'s", b.name())),
+            Some(l) if l == b => ev.ok(format!("the key check: the keys are the {}'s", b.name())),
+            Some(l) if !models.contains(&l) && l.twin().is_some() => return Err(board::no_port(l)),
             Some(l) if models.contains(&l) => {
-                ev.warn(format!("the key check: Right and Left are the {}'s, not the {}'s", l.name(), b.name()));
+                ev.warn(format!("the key check: the keys are the {}'s, not the {}'s", l.name(), b.name()));
                 answer = looks(ev, l, answer)?;
             }
             _ => ev.info(format!("the key check couldn't tell: going on with the {}, as picked", b.name())),

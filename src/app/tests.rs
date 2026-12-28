@@ -107,8 +107,8 @@ struct Bench {
 
 impl Bench {
     fn new(demo: bool) -> Bench {
-        static ONE: Mutex<()> = Mutex::new(());
-        let one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+        // (what they check is in English)
+        let one = crate::i18n::ONE_LANG.lock().unwrap_or_else(|e| e.into_inner());
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/app-tests");
         let data = dir.join("data");
         for v in ["XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "APPDATA", "LOCALAPPDATA", "HOME"] {

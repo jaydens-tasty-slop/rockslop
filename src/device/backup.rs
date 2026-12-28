@@ -522,6 +522,9 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // a second YP3-C (its keys, device record T90209): FIRM length 0x194b40,
     // TONE at 0x1a3000 (its owner's stock backup, 2026-12-26)
     (Board::Yp3C, &[SL6801_BOOT, (0xD000, 0xD01C, "84d4bb823ad0a054164a17244804a009474d401d55e51ea6196d7dcc11863974")]),
+    // the YP3-A2: FIRM length 0x1cb8c0, TONE at 0x1da000 (rockbox issue 65's
+    // two kits; F-0324)
+    (Board::Yp3A2, &[SL6801_BOOT, (0xD000, 0xD01C, "26ca17fa126fc1b9821a9eb14ea9d65aa9bc195bc89052fe88477d2acfbe6ee0")]),
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
@@ -607,21 +610,6 @@ pub fn boards_of_table(kind: Kind, sector: &[u8]) -> Vec<Board> {
     each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h)).map(|(b, _)| *b))
 }
 
-/// Stock of players that are none of rockslop's models, by their table's
-/// header and FIRM entry as in `BOOTS`. Their boot loader is one it knows,
-/// so they'd pass for a new stock version of a model it has.
-const OTHERS: &[&str] = &[
-    // FIRM length 0x1cb8c0, stock yp3_2.0.43 2404030933: a panel and a reset
-    // pin of its own, a YP3-A's keys (F-0324, F-0325, F-0326; rockbox issue
-    // 65)
-    "26ca17fa126fc1b9821a9eb14ea9d65aa9bc195bc89052fe88477d2acfbe6ee0",
-];
-
-/// Whether a table's sector is of a player in `OTHERS`.
-pub fn other_player(kind: Kind, sector: &[u8]) -> bool {
-    kind == Kind::Yp3 && sector.get(..0x1C).map(digest).is_some_and(|h| OTHERS.contains(&h.as_str()))
-}
-
 /// The boards, in order, each once.
 fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
     let mut out = Vec::new();
@@ -671,6 +659,7 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3V, "rockbox#22's unit", "9bb4c3685a43344a5c35487740e69cfcf975b64286b940eb1170b603df66f596"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "553dab0ec90f54f89a9521d6de9b6f7fdd352c40b10385d8bd758a651ac01d00"),
     (Board::Yp3C, "yp3_2.0.43 2312051634", "a199807e43ccbd0f943d237460f785e1e4c6b7d890d14c56a347284fa7443027"),
+    (Board::Yp3A2, "yp3_2.0.43 2404030933", "3b0a847b3cbc707438979c65c9dec780c3651a71b368a57cb78a77f4cadd7297"),
     (Board::Yp3C, "FIRM 0x194b40 build", "107df2effbfa2f63660ac0f7a2835ea774af79955d41fb94ddca169046a4bfcb"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
     // SL6806: FIRM up to the staging sector (`known_window`)
@@ -717,6 +706,7 @@ const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3V, "rockbox#22's unit", "3880a4be8b5ba9ea178a05dfcc3bc658714e054b7c865bed5520ef30f634935b"),
     (Board::Yp3V, "Audiocular M61 (FIRM 0x17b0a0 build)", "046e53c16cbe198aab99bead24e4cc380d7c1bd49aaf4406de7eb798aa817d56"),
     (Board::Yp3C, "yp3_2.0.43 2312051634", "541b650c741cb9dce48b114ea2884088be394c93ca463ba308656c551f9e4cd3"),
+    (Board::Yp3A2, "yp3_2.0.43 2404030933", "e2b7ef19c1e5561e96a04860b85b20ee4d682ad3b38d3788c680f768854cc130"),
     (Board::Yp3C, "FIRM 0x194b40 build", "bebb72f0a167507e4ebe37cd49c8c51a97b3c0546b33a704d4e27691b17df5a5"),
 ];
 

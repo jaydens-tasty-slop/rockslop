@@ -9,7 +9,9 @@
 //! (about 0xe80) and as high as they do without (0xfd3..0xfe7, F-0315),
 //! and has its Left and Right on the key pad instead; the YP3-T28M has
 //! neither Right nor Left, only Vol+ and Vol-; the YP3-C's five keys are
-//! all on the ladder (F-0318). The YP3-V's keys are on
+//! all on the ladder (F-0318). The YP3-A2 reads like a YP3-A but for Up and
+//! Down (F-0326, and its owner's kit): its Right and Left are too close to
+//! tell it. The YP3-V's keys are on
 //! another ADC channel, which download mode doesn't read here: its boot
 //! loader names it.
 
@@ -24,6 +26,8 @@ pub struct Keys {
     pub idle: u32,
     pub right: Option<Press>,
     pub left: Option<Press>,
+    pub up: Option<Press>,
+    pub down: Option<Press>,
     pub vol_up: Option<Press>,
     pub vol_down: Option<Press>,
 }
@@ -34,12 +38,12 @@ fn on_ladder(p: &Option<Press>) -> Option<u32> {
 }
 
 /// Whether a press of Right alone is a YP3-S's or a YP3-A's: the two are
-/// told apart by eye, and as the other one every direction is wrong. None:
-/// neither's.
+/// told apart by eye, and as the other one every direction is wrong. A
+/// YP3-A2's counts as a YP3-A's: `a_or_a2` tells. None: neither's.
 pub fn right_of(right: &Option<Press>) -> Option<Board> {
     match on_ladder(right)? {
         0x3ec..=0x5a0 => Some(Board::Yp3S),
-        0..0x050 => Some(Board::Yp3A),
+        0..0x0a0 => Some(Board::Yp3A),
         _ => None,
     }
 }
@@ -57,6 +61,16 @@ pub fn right_left(right: &Option<Press>, left: &Option<Press>) -> Option<Board> 
     }
 }
 
+/// A YP3-A or a YP3-A2, by Up and Down (0x7de to 0x820 and 0xaa2, or 0xa17
+/// and 0xbeb): both have to say the same.
+pub fn a_or_a2(up: &Option<Press>, down: &Option<Press>) -> Option<Board> {
+    match (on_ladder(up)?, on_ladder(down)?) {
+        (0x6a0..0x910, 0x910..0xb40) => Some(Board::Yp3A),
+        (0x910..0xb00, 0xb40..0xd00) => Some(Board::Yp3A2),
+        _ => None,
+    }
+}
+
 /// The other of the YP3-S and YP3-A, for a flag at `b` that the keys
 /// (`tested`) didn't confirm: their screens look alike, their arrows don't.
 pub fn other(b: Board, tested: Option<Board>) -> Option<Board> {
@@ -68,6 +82,11 @@ pub fn other(b: Board, tested: Option<Board>) -> Option<Board> {
     }
 }
 
+/// Right and Left as on a YP3-A or YP3-A2: Up and Down are asked for too.
+pub fn a_like(right: &Option<Press>, left: &Option<Press>) -> bool {
+    right_of(right) == Some(Board::Yp3A) && on_ladder(left).is_some_and(|v| (0x330..=0x410).contains(&v))
+}
+
 /// The one model these presses fit, if exactly one does.
 pub fn looks_like(k: &Keys) -> Option<Board> {
     let high = (0xfc0..=0xfff).contains(&k.idle);
@@ -76,9 +95,11 @@ pub fn looks_like(k: &Keys) -> Option<Board> {
     // still in their bands: for it and the YP3-S the idle level only says
     // that no key is held
     let rest = (0xd00..=0xfff).contains(&k.idle);
+    let a_like = rest && a_like(&k.right, &k.left);
     let fits: Vec<Board> = [
         (Board::Yp3S, rest && right_of(&k.right) == Some(Board::Yp3S) && on_ladder(&k.left).is_some_and(|v| v < 0x150)),
-        (Board::Yp3A, rest && right_of(&k.right) == Some(Board::Yp3A) && on_ladder(&k.left).is_some_and(|v| (0x330..=0x410).contains(&v))),
+        (Board::Yp3A, a_like && a_or_a2(&k.up, &k.down) == Some(Board::Yp3A)),
+        (Board::Yp3A2, a_like && a_or_a2(&k.up, &k.down) == Some(Board::Yp3A2)),
         // (stock's bands; it has Vol+ and Vol- too, but Right is asked first)
         (Board::Yp3C, high && on_ladder(&k.right).is_some_and(|v| (0xb90..0xe00).contains(&v)) && on_ladder(&k.left).is_some_and(|v| (0x900..0xb90).contains(&v))),
         // Right to ground, Left to the supply, the ladder untouched
@@ -116,7 +137,7 @@ mod tests {
 
     #[test]
     fn each_board_by_its_presses() {
-        let k = |idle, right, left| Keys { idle, right, left, ..Keys::default() };
+        let k = |idle, right, left| Keys { idle, right, left, up: ladder(0x800), down: ladder(0xaa2), ..Keys::default() };
         assert_eq!(looks_like(&k(0xff0, ladder(0x480), ladder(0x0f0))), Some(Board::Yp3S));
         assert_eq!(looks_like(&k(0xfff, ladder(0x010), ladder(0x3a0))), Some(Board::Yp3A));
         assert_eq!(looks_like(&k(0xe00, pad(true), pad(false))), Some(Board::Yp3));
@@ -127,6 +148,14 @@ mod tests {
         // a YP3-A resting low
         assert_eq!(looks_like(&k(0xd87, ladder(0x000), ladder(0x382))), Some(Board::Yp3A));
         assert_eq!(looks_like(&k(0xfff, ladder(0xd74), ladder(0xabb))), Some(Board::Yp3C));
+        // the YP3-A2 of rockbox issue 65; Up and Down have to agree
+        let a2 = Keys { up: ladder(0xa17), down: ladder(0xbeb), ..k(0xfff, ladder(0x053), ladder(0x3fa)) };
+        assert_eq!(looks_like(&a2), Some(Board::Yp3A2));
+        for (up, down) in [(0x800, 0xbeb), (0xa17, 0xaa2)] {
+            assert_eq!(looks_like(&Keys { up: ladder(up), down: ladder(down), ..a2 }), None);
+        }
+        assert_eq!(looks_like(&Keys { up: None, ..a2 }), None);
+        assert_eq!(looks_like(&Keys { down: None, ..k(0xfff, ladder(0x010), ladder(0x3a0)) }), None);
         let t28m = Keys { idle: 0xe90, vol_up: ladder(0x010), vol_down: ladder(0xa20), ..Keys::default() };
         assert_eq!(looks_like(&t28m), Some(Board::Yp3T28m));
     }
@@ -135,7 +164,7 @@ mod tests {
     /// YP3's Right on the pad, a YP3-C's, no press).
     #[test]
     fn right_alone() {
-        for (v, b) in [(0x433, Some(Board::Yp3S)), (0x446, Some(Board::Yp3S)), (0x000, Some(Board::Yp3A)), (0x382, None), (0x752, None), (0x97f, None), (0xd74, None)] {
+        for (v, b) in [(0x433, Some(Board::Yp3S)), (0x446, Some(Board::Yp3S)), (0x000, Some(Board::Yp3A)), (0x053, Some(Board::Yp3A)), (0x382, None), (0x752, None), (0x97f, None), (0xd74, None)] {
             assert_eq!(right_of(&ladder(v)), b, "{v:03x}");
         }
         assert_eq!((right_of(&pad(true)), right_of(&None)), (None, None));

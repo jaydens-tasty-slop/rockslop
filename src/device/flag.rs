@@ -220,8 +220,13 @@ pub enum Question {
 /// else the pick. And what to ask: which model, for a build that can't say
 /// with no flag of its own to go by; which of the two, for a pick that
 /// isn't the flag's model (but where the flag is a known build's: the
-/// firmware itself says that one).
+/// firmware itself says that one). A model nobody can tell by eye (the
+/// YP3-A2) is what its flash says, whatever was picked or flagged: the
+/// pick, or an older rockslop's flag, is only its look.
 pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, Question) {
+    if matches!(boards, [b] if b.twin().is_some()) {
+        return (None, Question::None);
+    }
     let kept = had.filter(|f| f.how != How::Known || boards == [f.board]);
     match (pick, kept) {
         (Some(p @ (_, How::Cli)), _) => (Some(p), Question::None),

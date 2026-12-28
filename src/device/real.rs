@@ -459,17 +459,6 @@ fn window_of(kind: Kind, cur: &[u8]) -> Result<(u32, u32), String> {
     backup::window(kind, cur).ok_or_else(|| err!(E269, "this player's partition table isn't one rockslop knows: nothing was written"))
 }
 
-/// The refusal for a model with no Rockbox package yet.
-fn no_port(b: board::Board) -> String {
-    err!(
-        E159,
-        "the {} isn't supported yet: no Rockbox package is for it. Its port is followed in {}/{}. Nothing was written",
-        b.name(),
-        crate::ISSUES,
-        b.port_issue().unwrap_or_default()
-    )
-}
-
 /// `id`, if it is a TS17 or TS28 (as the flash has it: `named`), unknown if
 /// its boot loader isn't theirs. The other families' as it is. Every
 /// maker's Actions players answer alike on USB, and others have this chip:
@@ -512,7 +501,6 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
         match &id.boards[..] {
             [] if new => Ok("none: a new stock version, and its owner is asked which model it is".into()),
             [] => Err(board::unknown(&id)),
-            [b] if b.port_issue().is_some() => Err(no_port(*b)),
             b => Ok(format!("none, with a package for the {}", names(b))),
         }
     };
@@ -1139,7 +1127,7 @@ impl Real {
                 }
                 // picked in the app: a YP3-S or YP3-A is checked by its keys
                 let pick = if how == flag::How::Gui && known != [b] {
-                    let models = [board::Board::Yp3S, board::Board::Yp3A];
+                    let models = [board::Board::Yp3S, board::Board::Yp3A, board::Board::Yp3A2];
                     ask_model(ev, flag::Question::Picked, Some((b, how)), &known, &models, how, false, &mut |t| match t {
                         KeyTest::Models(models) => key_test(y, models, ev),
                         KeyTest::Check(b) => key_check(y, b, ev),
@@ -1324,7 +1312,7 @@ impl Real {
             let Some(how) = ask else { return Ok(pick) };
             let models = match (new, &told[..]) {
                 (true, []) if !serves(&pkg, false) => board::TOUCH.to_vec(),
-                (true, []) => board::BUTTONS.to_vec(),
+                (true, []) => board::buttons(&pkg.boards()),
                 (true, _) => told.clone(),
                 _ => model_choices(&told, &pkg.boards()),
             };
@@ -1357,7 +1345,7 @@ impl Real {
             Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
             Err(None) => ev.past(board::unknown(&id))?,
             // a model with no build yet: no release will do
-            Err(Some(b)) if b.port_issue().is_some() => ev.past(no_port(b))?,
+            Err(Some(b)) if b.port_issue().is_some() => ev.past(board::no_port(b))?,
             Err(Some(b)) => ev.past(err!(
                 E156,
                 "this package is not for the {} (it is for {}): get a newer release. Nothing was written",
@@ -1893,7 +1881,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     }
     let idle = sl6801_triage::idle(&rest);
     let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
-    let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), vol_up: press("vol+"), vol_down: press("vol-") });
+    let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") });
     a.fact("KEY LEVELS", sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name)));
     // the model flag another model's than the keys: the owner picked wrong
     if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?)) {
@@ -1917,7 +1905,7 @@ fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<bo
         ev.warn("the key ladder's ADC didn't start: the key test can't tell");
         return Ok(None);
     }
-    let looks = pressed(y, ev, press_keys)?.and_then(|k| keytest::looks_like(&k)).filter(|b| models.contains(b));
+    let looks = pressed(y, ev, press_keys)?.and_then(|k| keytest::looks_like(&k)).filter(|b| models.contains(b) || b.twin().is_some());
     ev.info(match looks {
         Some(b) => format!("the key test: it looks like the {}", b.name()),
         None => "the key test couldn't tell".into(),
@@ -1926,8 +1914,9 @@ fn key_test(y: &mut Yp3, models: &[board::Board], ev: &Sink) -> Result<Option<bo
     Ok(looks)
 }
 
-/// The check of a YP3-S or YP3-A picked (`b`): Right, and Left too if Right
-/// isn't that one's. What it is, if they say. Best effort: a player that
+/// The check of a YP3-S, YP3-A or YP3-A2 picked (`b`): Right, Left too if
+/// Right isn't that one's, and Up and Down for the YP3-A and the YP3-A2, which
+/// Right doesn't tell apart. What it is, if they say. Best effort: a player that
 /// answers no more says so in the steps after this.
 fn key_check(y: &mut Yp3, b: board::Board, ev: &Sink) -> Result<Option<board::Board>, String> {
     if !sl6801_triage::ladder_on(y)? {
@@ -1937,10 +1926,16 @@ fn key_check(y: &mut Yp3, b: board::Board, ev: &Sink) -> Result<Option<board::Bo
     let is = pressed(y, ev, |y, ev, t0, pulls| {
         let idle = at_rest(y, ev, t0, pulls)?;
         let right = one_key(y, ev, t0, pulls, &idle, "RIGHT")?.flatten();
-        match keytest::right_of(&right) {
-            Some(r) if r != b => Ok(keytest::right_left(&right, &one_key(y, ev, t0, pulls, &idle, "LEFT")?.flatten())),
-            r => Ok(r),
+        let picked = b.twin().unwrap_or(b);
+        let is = match keytest::right_of(&right) {
+            Some(r) if r != picked => keytest::right_left(&right, &one_key(y, ev, t0, pulls, &idle, "LEFT")?.flatten()),
+            r => r,
+        };
+        if is != Some(board::Board::Yp3A) {
+            return Ok(is);
         }
+        let up = one_key(y, ev, t0, pulls, &idle, "UP")?.flatten();
+        Ok(keytest::a_or_a2(&up, &one_key(y, ev, t0, pulls, &idle, "DOWN")?.flatten()))
     })?;
     y.tested = is;
     Ok(is)
@@ -2011,6 +2006,12 @@ fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls)
             match one("LEFT", y)? {
                 Some(left) => keys.left = left,
                 None => return Ok(None),
+            }
+            if keytest::a_like(&keys.right, &keys.left) {
+                for (name, slot) in [("UP", 0), ("DOWN", 1)] {
+                    let Some(p) = one(name, y)? else { return Ok(None) };
+                    *[&mut keys.up, &mut keys.down][slot] = p;
+                }
             }
         }
         // no Right: Vol+ and Vol-

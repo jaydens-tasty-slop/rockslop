@@ -583,7 +583,7 @@ impl Sim {
                 let truth = self.really.unwrap_or(board::Board::Yp3A);
                 // the demo package is for every model of the family
                 let boards = pkg.as_ref().map_or_else(|| board::Board::of(kind).map(|b| b.id().to_string()).collect(), Package::boards);
-                pick = ask_model(ev, asking, pick, &told, &if new { board::BUTTONS.to_vec() } else { model_choices(&told, &boards) }, how, new, &mut |t| {
+                pick = ask_model(ev, asking, pick, &told, &if new { board::buttons(&boards) } else { model_choices(&told, &boards) }, how, new, &mut |t| {
                     for s in (1..=3).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(700);

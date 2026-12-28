@@ -147,8 +147,8 @@ Everyday commands:
   rockslop-cli triage
       Look at a player rockslop doesn't know, for a bug report. Writes nothing.
 
-PLAYER is one of: yp3, yp3-s, yp3-a, yp3-v, yp3-c, yp3-t28m, ts17, ts28, yp4,
-m7, d30.
+PLAYER is one of: yp3, yp3-s, yp3-a, yp3-a2, yp3-v, yp3-c, yp3-t28m,
+ts17, ts28, yp4, m7, d30.
 
 If the card was not finished:
   rockslop-cli sync PLAYER
@@ -1025,6 +1025,8 @@ fn yp3_by_hand(model: Option<Board>) -> String {
     match model {
         Some(Board::Yp3S) => format!("{held} Unplug it, and slide its power switch, on the bottom edge, to off. Then hold Left, the left side of the round pad. {tail}"),
         Some(Board::Yp3A) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Right, the right side of the round pad. {tail}"),
+        // (its owner says Left; not tried by anyone else)
+        Some(Board::Yp3A2) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Left, the left side of the round pad. If the player isn't found, try again with Right. {tail}"),
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
         Some(Board::Yp3T28m | Board::Yp3T24m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
@@ -1035,7 +1037,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
             "{held} Unplug it, switch it off, then hold its download key. Which key depends on the model:\n\
              YP3, with no switch and no keys on its edges: switch it off by holding the centre key, then hold Down, the bottom of the pad.\n\
              YP3-S, with a slide switch on the bottom edge: slide it to off, then hold Left, the left side of the pad.\n\
-             YP3-A, with a slide switch on the top edge: slide it to off, then hold Right, the right side of the pad.\n\
+             YP3-A, with a slide switch on the top edge: slide it to off, then hold Right, the right side of the pad. If it isn't found that way, Left: some that look the same take that.\n\
              YP3-V, with power and volume keys on the right edge: hold Power to switch it off, then hold volume up.\n\
              YP3-C, with a clip on the back and three keys under the screen: hold the centre key to switch it off, then hold M, the lowest key on the right edge.\n\
              {tail}"
@@ -1686,7 +1688,7 @@ fn feel(b: Board) -> &'static str {
     match b {
         Board::Yp3 => "no switch and no keys on its edges, only a reset pinhole on the right one",
         Board::Yp3S => "a slide switch on the bottom edge",
-        Board::Yp3A => "a slide switch on the top edge, and an aluminum case",
+        Board::Yp3A | Board::Yp3A2 => "a slide switch on the top edge, and an aluminum case",
         Board::Yp3V => "a round pad on the front, and power and volume keys on the right edge",
         Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
@@ -1725,7 +1727,7 @@ fn which_model(models: &[Board], failed: bool, new: bool) -> String {
     }
     let touch = models.iter().any(|b| rockslop::device::board::TOUCH.contains(b));
     if !touch {
-        s += "  t to test its keys: rockslop names two to press\n";
+        s += "  t to test its keys: rockslop names two to four to press\n";
     }
     s += match (new, touch) {
         (true, false) => "  s if its screen is a touchscreen\n  n for none of these, or not sure: nothing is written\n",
@@ -2189,7 +2191,7 @@ mod tests {
         for b in Board::of(Kind::Yp3) {
             assert!(!feel(b).is_empty(), "{b:?}");
         }
-        for m in Board::of(Kind::Yp3).filter(|b| !rockslop::device::board::TOUCH.contains(b)) {
+        for m in Board::by_eye(Kind::Yp3).filter(|b| !rockslop::device::board::TOUCH.contains(b)) {
             assert!(yp3_by_hand(None).contains(&format!("{}, with", m.name())));
         }
         (0..KEY_ASK.len()).for_each(|i| spoken(key_place(i)));

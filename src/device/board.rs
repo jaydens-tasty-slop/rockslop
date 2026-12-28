@@ -39,6 +39,10 @@ pub enum Board {
     /// side and three keys on the front: its own keys and card detect
     /// (F-0317, F-0318; rockbox issue 60), not supported yet
     Yp3C,
+    /// looks just like a YP3-A, with a panel, a reset pin and a card detect
+    /// of its own (F-0324 to F-0326; rockbox issue 65): only its stock, or
+    /// its keys, tell the two apart, never its owner or a picture
+    Yp3A2,
     Ts17,
     Ts28,
     Yp4,
@@ -64,7 +68,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 12] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
+    pub const ALL: [Board; 13] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -76,6 +80,7 @@ impl Board {
             Board::Yp3T24m => "yp3-t24m",
             Board::Yp3V => "yp3-v",
             Board::Yp3C => "yp3-c",
+            Board::Yp3A2 => "yp3-a2",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -92,7 +97,7 @@ impl Board {
     pub fn target(self) -> &'static str {
         match self {
             Board::Yp3T28m | Board::Yp3T24m => "yp3t28m",
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C => "yp3",
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C | Board::Yp3A2 => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -119,6 +124,7 @@ impl Board {
             Board::Yp3T24m => "YP3-T24M",
             Board::Yp3V => "YP3-V",
             Board::Yp3C => "YP3-C",
+            Board::Yp3A2 => "YP3-A2",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -137,13 +143,13 @@ impl Board {
             Board::D30 => Some("NVPONE A30"),
             Board::Yp3A => Some("ZYZY"),
             Board::Yp3T24m => Some("Jolike M4"),
-            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp4 => None,
+            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp4 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 => Kind::Yp4,
         }
@@ -154,7 +160,7 @@ impl Board {
     /// card is never found (the D30's wasn't).
     pub fn rockbox_pid(self) -> u16 {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C => super::yp3::PID_ROCKBOX,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 => super::yp3::PID_ROCKBOX,
             Board::Ts17 => super::ts17::PID_ROCKBOX,
             Board::Ts28 => super::ts17::PID_ROCKBOX_TS28,
             Board::Yp4 => super::sl6806::PID_ROCKBOX_YP4,
@@ -178,7 +184,7 @@ impl Board {
     /// release's package for its target names it (MANIFEST `boards=`). Its
     /// port is new, so its family's packages before that weren't.
     pub fn waits(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C)
+        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2)
     }
 
     /// Whether rockslop offers it (on the select and link screens, in the
@@ -196,9 +202,20 @@ impl Board {
         match self {
             Board::Yp3V => Some(16),
             Board::Yp3C => Some(60),
+            Board::Yp3A2 => Some(65),
             Board::Yp3T24m => Some(52),
             _ => None,
         }
+    }
+
+    /// The model it can't be told from by looking at it.
+    pub fn twin(self) -> Option<Board> {
+        (self == Board::Yp3A2).then_some(Board::Yp3A)
+    }
+
+    /// The models somebody can pick by eye.
+    pub fn by_eye(kind: Kind) -> impl Iterator<Item = Board> {
+        Board::of(kind).filter(|b| b.twin().is_none())
     }
 
     pub fn from_id(id: &str) -> Option<Board> {
@@ -230,10 +247,14 @@ pub const TOUCH: [Board; 2] = [Board::Yp3T28m, Board::Yp3T24m];
 /// apart: what its owner is asked.
 pub const BUTTONS: [Board; 5] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3V, Board::Yp3C];
 
+/// `BUTTONS`, and the YP3-A2 with a package for it: the key test may find
+/// one, though nobody is asked to tell it from a YP3-A.
+pub fn buttons(pkg: &[String]) -> Vec<Board> {
+    BUTTONS.into_iter().chain([Board::Yp3A2].into_iter().filter(|b| pkg.iter().any(|p| p == b.id()))).collect()
+}
+
 /// `Ident::why` of a guess: nothing on the player said it.
 pub(crate) const NO_RECORD: &str = "no device record";
-/// And of a player in `backup::other_player`.
-const OTHER: &str = "the partition table of a model there is no Rockbox for yet";
 
 impl Ident {
     /// The models the player's own flash names (its partition table, device
@@ -353,7 +374,6 @@ pub fn fake(kind: Kind, id: Ident) -> Ident {
 /// decides after the backup (`from_image`).
 pub fn from_probe(kind: Kind, table: &[u8], settings: &[u8]) -> Ident {
     match backup::boards_of_table(kind, table)[..] {
-        _ if backup::other_player(kind, table) => Ident { kind, boards: Vec::new(), why: OTHER.into() },
         [] => from_settings(kind, settings),
         [b] => Ident { kind, boards: vec![b], why: format!("the {}'s partition table", b.name()) },
         ref bs => Ident { kind, boards: bs.to_vec(), why: format!("a partition table the {} share", names(bs)) },
@@ -398,7 +418,10 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     let unknown = if stock { "stock firmware rockslop doesn't know" } else { what };
     let none = |why: String| Ident { kind, boards: Vec::new(), why };
     match backup::boot(kind, img) {
-        _ if backup::other_player(kind, super::flag::table_of(kind, img)) => none(format!("{what}, {OTHER}")),
+        // (its look, its keys and its owner would all say YP3-A)
+        _ if stock && new_loader(kind, img) && signs(img) == Some(true) => {
+            Ident { kind, boards: vec![Board::Yp3A2], why: "a stock version rockslop hasn't seen, set up for the YP3-A2".into() }
+        }
         // a boot loader rockslop knows, and only its stock is new. The device
         // record says which model, or its owner does (`ask_model`)
         _ if new_version(kind, img) => {
@@ -447,15 +470,41 @@ fn flag_unit(kind: Kind, img: &[u8]) -> &[u8] {
 /// (a table names the stock installed last).
 const T24M_LEN: u32 = 0x1c7488;
 
+/// A boot loader rockslop knows, with a partition table it doesn't.
+fn new_loader(kind: Kind, img: &[u8]) -> bool {
+    kind == Kind::Yp3 && backup::boot(kind, img) == Boot::Unknown && backup::known_loader(img)
+}
+
+/// Whether stock in the firmware window is set up for a YP3-A2: its panel's
+/// reset pin (which no other board's stock on file has), its keys and its
+/// charge setting (F-0327, F-0328). None: not that pin, or no such set-up
+/// there (Rockbox may have written over it); Some(false): the pin without
+/// the rest, another board.
+fn signs(img: &[u8]) -> Option<bool> {
+    // (the boot loader has the same run of pads, on every board: never there)
+    let (a, b) = Kind::Yp3.geometry().writable;
+    let firm = img.get(a as usize..b as usize)?;
+    let after = |run: &[u8]| -> Vec<usize> { firm.windows(run.len()).enumerate().filter(|(_, w)| *w == run).map(|(i, _)| i + run.len()).collect() };
+    let word = |at: usize| firm.get(at..at + 4).map(|w| u32::from_le_bytes(w.try_into().unwrap()));
+    let pin = after(&[0x00, 0x0e, 0x03, 0x00, 0x00, 0x16, 0x03, 0x00, 0x00, 0x1e, 0x03, 0x00]).into_iter().filter(|at| at % 4 == 0).any(|at| {
+        // GPIO3.10's word follows, or comes after one more; then the reset's
+        (0..2).any(|k| word(at + 4 * k) == Some(0x35600) && word(at + 4 * k + 4) == Some(0x120cb))
+    });
+    if !pin {
+        return None;
+    }
+    let keys = after(&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00]).iter().any(|at| word(*at) == Some(0x200));
+    let charge = matches!(after(&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02])[..], [at] if word(at) == Some(200_000));
+    Some(keys && charge)
+}
+
 /// Whether a YP3-family player is only a stock version rockslop hasn't
 /// seen: its boot loader is one it knows, and its partition table, which
 /// isn't, has a FIRM where every model's is. Not with a device record of a
 /// model rockslop doesn't know: that is another board.
 pub fn new_version(kind: Kind, img: &[u8]) -> bool {
-    kind == Kind::Yp3
-        && backup::boot(kind, img) == Boot::Unknown
-        && backup::known_loader(img)
-        && !backup::other_player(kind, super::flag::table_of(kind, img))
+    new_loader(kind, img)
+        && signs(img).is_none()
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
         && record_known(img)
 }
@@ -469,6 +518,7 @@ pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
         && matches!(backup::boot(kind, img), Boot::Is(_) | Boot::Shared(_))
         && backup::known(kind, img).is_none()
         && backup::is_stock(kind, img)
+        && signs(img).is_none()
         && record_known(img);
     new.then(|| from_settings(kind, flag_unit(kind, img)).told().to_vec())
 }
@@ -492,6 +542,17 @@ pub fn has_touch(img: &[u8]) -> Option<bool> {
         Some("T90026" | "90026" | "T90209" | "90225") => Some(false),
         _ => backup::boards_of_table(Kind::Yp3, table).first().map(|b| TOUCH.contains(b)),
     }
+}
+
+/// The refusal for a model with no Rockbox package yet: no release will do.
+pub fn no_port(b: Board) -> String {
+    err!(
+        E159,
+        "the {} isn't supported yet: no Rockbox package is for it. Its port is followed in {}/{}. Nothing was written",
+        b.name(),
+        crate::ISSUES,
+        b.port_issue().unwrap_or_default()
+    )
 }
 
 /// "YP3 and YP3-A".
@@ -605,10 +666,9 @@ mod tests {
             assert_eq!(id.why, "a partition table the YP3 and YP3-A share");
             assert_eq!(fits(&["yp3".into(), "yp3-s".into(), "yp3-a".into(), "yp3-v".into()], &id), Ok(()));
         }
-        // rockbox issue 65's board: never another model's, whatever its
-        // record says
+        // never the YP3-A it looks like, whatever its record says
         for s in [&none, &yp3] {
-            assert!(!from_probe(Kind::Yp3, &table(0x1CB8C0), s).known());
+            assert_eq!(from_probe(Kind::Yp3, &table(0x1CB8C0), s).boards, [Board::Yp3A2]);
         }
         // an unknown build: the record, or no record
         assert_eq!(from_probe(Kind::Yp3, &table(0x180000), &yp3).boards, [Board::Yp3]);

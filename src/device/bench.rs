@@ -423,7 +423,7 @@ mod tests {
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
 
-    const YP3S: [Board; 6] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C];
+    const YP3S: [Board; 7] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Yp3A2];
 
     /// Bytes that are nobody's firmware.
     fn noise(seed: u32, n: usize) -> Vec<u8> {
@@ -588,6 +588,11 @@ mod tests {
     /// The packages of a family, as releases are made: the image where its
     /// firmware goes, and pins on the boot region of the board it is for.
     fn packages(kind: Kind, shapes: &[Shape], dir: &Path) -> Vec<(String, PathBuf)> {
+        packages_for(kind, shapes, dir, &YP3S.map(|b| b.id()).join(","))
+    }
+
+    /// The same, the YP3 family's for these models.
+    fn packages_for(kind: Kind, shapes: &[Shape], dir: &Path, yp3s: &str) -> Vec<(String, PathBuf)> {
         let of = |ids: &str, at: u32, pins: &[(u32, u32)], like: &Shape| {
             let mut data = noise(500, 0x5000);
             words(&mut data, 0, &[0x0100_1000, 0x1000_1001]);
@@ -612,7 +617,7 @@ mod tests {
         };
         let like = |n: &str| shapes.iter().find(|s| s.name.starts_with(n)).unwrap();
         match kind {
-            Kind::Yp3 => vec![of(&YP3S.map(|b| b.id()).join(","), 0xE000, &[(0, 0xD000), (0xD000, 0xD018)], like("YP3 "))],
+            Kind::Yp3 => vec![of(yp3s, 0xE000, &[(0, 0xD000), (0xD000, 0xD018)], like("YP3 "))],
             Kind::Ts17 => vec![of("ts17,ts28", ts17::APP, &[(0, 0x1000)], like("TS17"))],
             Kind::Yp4 => vec![of("yp4", 0x10000, &[(0, 0x10000)], like("YP4 ")), of("m7", 0xc000, &[(0, 0xc000)], like("M7 "))],
         }
@@ -1756,9 +1761,10 @@ mod tests {
             let f = flag::on(Kind::Yp3, &p.flash).unwrap();
             ((f.board, f.how), asked.into_iter().filter(|a| !matches!(a, ModelStep::Ask { .. })).collect::<Vec<_>>())
         };
-        let low = [("RIGHT", 0x000), ("LEFT", 0x382)];
-        let ours_a = [("RIGHT", 0x001), ("LEFT", 0x3a3)];
-        let ours_s = [("RIGHT", 0x446), ("LEFT", 0x01c)];
+        let low = [("RIGHT", 0x000), ("LEFT", 0x382), ("UP", 0x7bb), ("DOWN", 0xa45)];
+        let ours_a = [("RIGHT", 0x001), ("LEFT", 0x3a3), ("UP", 0x800), ("DOWN", 0xaa2)];
+        // (its Up and Down are never asked for)
+        let ours_s = [("RIGHT", 0x446), ("LEFT", 0x01c), ("UP", 0xfff), ("DOWN", 0xfff)];
         for (idle, keys, is, not) in [(0xd87, low, Yp3A, Yp3S), (0xff4, ours_a, Yp3A, Yp3S), (0xff0, ours_s, Yp3S, Yp3A)] {
             assert_eq!(run(idle, &keys, None, is, vec![Pick(is)]), ((is, Gui), vec![]));
             assert_eq!(run(idle, &keys, None, not, vec![Pick(not), Yes]), ((is, Tested), vec![ModelStep::Looks { like: is, pick: Some(not), leave: false }]));
@@ -1987,42 +1993,97 @@ mod tests {
         println!("back to stock: every byte as it was");
     }
 
-    /// Rockbox issue 65's board has a YP3's boot loader and a YP3-A's keys,
-    /// and is neither: an unknown player, whatever was picked, by its stock's
-    /// table or by a device record of a name rockslop doesn't know. With
-    /// FLASH ANYWAY it installs, and its stock goes back.
+    /// The YP3-A2 looks like a YP3-A, and only its flash or its keys tell:
+    /// its stock is known whatever was picked; without a package for it
+    /// there's no Rockbox yet; with one, the flag says YP3-A2, and its stock
+    /// goes back. With its stock gone the keys tell it from a YP3-A.
+    #[test]
+    fn a_yp3_a2_is_no_yp3_a() {
+        use Board::{Yp3A, Yp3A2, Yp3S};
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("a2"));
+        let a2 = all.iter().find(|s| s.name.starts_with("YP3-A2")).unwrap();
+        let of = |name: &str, ids: &str| {
+            let d = dir.join(name);
+            std::fs::create_dir_all(&d).unwrap();
+            packages_for(Kind::Yp3, &all, &d, ids).remove(0).1
+        };
+        let (without, with) = (of("without", "yp3,yp3-s,yp3-a"), of("with", "yp3,yp3-s,yp3-a,yp3-a2"));
+        let (a2s, as_) = ([("RIGHT", 0x053), ("LEFT", 0x3fa), ("UP", 0xa17), ("DOWN", 0xbeb)], [("RIGHT", 0x001), ("LEFT", 0x3a3), ("UP", 0x800), ("DOWN", 0xaa2)]);
+        let go = |flash: &[u8], package: &PathBuf, pick, keys: &[(&'static str, u32)], answers: Vec<ModelInput>, data: &str| {
+            let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: Some(pick), pick: Some((pick, How::Gui)), ask: Some(How::Gui), lang: None };
+            run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, answers, keys, false, &dir.join(data), &stands)
+        };
+        let flag = |p: &Player| flag::on(Kind::Yp3, &p.flash).map(|f| (f.board, f.how));
+        for pick in [Yp3A, Yp3S, Board::Yp3, Yp3A2] {
+            let (r, p, ..) = go(&a2.flash, &without, pick, &[], vec![], "stock");
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E159") && e.contains("/65")) && p.writes.is_empty(), "{pick:?}: {r:?}");
+        }
+        let (r, p, asked, _) = go(&a2.flash, &with, Yp3A2, &[], vec![], "stock");
+        assert_eq!((r, flag(&p), asked.len()), (Ok(()), Some((Yp3A2, How::Known)), 0));
+        // an older rockslop's flag on it, and a pick: still a YP3-A2
+        let mut old = p.flash.clone();
+        old[0x1FB000..0x1FC000].fill(0xff);
+        let firm = flag::firm_len(flag::table_of(Kind::Yp3, &old)).unwrap();
+        lay(&mut old, 0x1FB000, &flag::Flag { board: Yp3A, how: How::Gui, firm }.encode());
+        assert_eq!(flag::on(Kind::Yp3, &old).map(|f| f.board), Some(Yp3A));
+        let (r, q, asked, _) = go(&old, &with, Yp3A, &[], vec![], "old");
+        assert!(r == Ok(()) && flag(&q).map(|f| f.0) == Some(Yp3A2) && asked.is_empty(), "{r:?} {:?}", flag(&q));
+        let c = Cmd::Restore { kind: Kind::Yp3, image: named_stock(&dir.join("stock")).remove(0), force: false, unsummed: false };
+        let (r, back) = run(Player::new(Kind::Yp3, "5-1", p.flash.clone()), c, false, &dir.join("stock"), &stands);
+        assert!(r == Ok(()) && back.flash == a2.flash, "{r:?}");
+        // a table rockslop doesn't know, with no word on the model
+        let mut new = a2.flash.clone();
+        words(&mut new, 0xD018, &[0x1c0000]);
+        lay(&mut new, 0x20000, b"another build");
+        for (keys, is) in [(&a2s, Yp3A2), (&as_, Yp3A)] {
+            let test = || vec![ModelInput::Pick(Yp3A), ModelInput::Yes];
+            let (r, p, asked, _) = go(&new, &with, Yp3A, keys, test(), "new");
+            assert!(r == Ok(()) && flag(&p).map(|f| f.0) == Some(is), "{is:?}: {r:?} {:?}", flag(&p));
+            assert!(asked.iter().all(|q| !matches!(q, ModelStep::Ask { models, .. } if models.contains(&Yp3A2))));
+            // and no Rockbox yet without a package for it, tested or picked
+            for first in [ModelInput::Pick(Yp3A), ModelInput::Test] {
+                let (r, p, ..) = go(&new, &without, Yp3A, keys, vec![first, ModelInput::Yes], "new2");
+                let no = r.as_ref().is_err_and(|e| e.starts_with("E159")) && p.writes.is_empty();
+                assert!(if is == Yp3A2 { no } else { r == Ok(()) && flag(&p).map(|f| f.0) == Some(Yp3A) }, "{is:?} {first:?}: {r:?}");
+            }
+        }
+        // its stock's set-up in another build: known by that, if all of it is
+        let pads = [0x30e00u32, 0x31600, 0x31e00, 0x15080, 0x35600, 0x120cb];
+        lay(&mut new, 0x60000, &pads.map(u32::to_le_bytes).concat());
+        let (r, p, ..) = go(&new, &with, Yp3A, &as_, vec![ModelInput::Pick(Yp3A)], "pads");
+        assert!(r.is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty(), "the pin alone: another board");
+        lay(&mut new, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &0x200u32.to_le_bytes()].concat());
+        lay(&mut new, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &200_000u32.to_le_bytes()].concat());
+        let (r, p, asked, _) = go(&new, &with, Yp3A, &as_, vec![], "pads");
+        assert!(r == Ok(()) && flag(&p).map(|f| f.0) == Some(Yp3A2) && asked.is_empty(), "{r:?} {:?}", flag(&p));
+    }
+
+    /// A device record of a model rockslop doesn't know: the warning,
+    /// whatever was picked. With FLASH ANYWAY it installs, and its stock
+    /// goes back.
     #[test]
     fn another_board_gets_the_warning() {
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("another"));
-        let a = all.iter().find(|s| s.name.starts_with("YP3-A")).unwrap();
         let package = packages(Kind::Yp3, &all, &dir).remove(0).1;
-        for (len, record) in [(0x1cb8c0, None), (0x1cb8c0, Some("YP3")), (0x1cb8c0, Some("T90026")), (0x1c0000, Some("YP3"))] {
-            let mut s = Shape { name: format!("{len:x} {record:?}"), kind: Kind::Yp3, flash: a.flash.clone(), boot_end: a.boot_end };
-            words(&mut s.flash, 0xD000, &[3, 3, 0, 0, u32::from_le_bytes(*b"FIRM"), 0xE000, len]);
-            lay(&mut s.flash, 0x20000, b"a firmware of its own");
-            if let Some(r) = record {
-                lay(&mut s.flash, 0x1FC000, &store(r));
+        let mut s = all.iter().find(|s| s.name.starts_with("YP3-A")).unwrap().clone();
+        words(&mut s.flash, 0xD018, &[0x1c0000]);
+        lay(&mut s.flash, 0x20000, b"a firmware of its own");
+        lay(&mut s.flash, 0x1FC000, &store("T90099"));
+        for pick in [Board::Yp3, Board::Yp3S, Board::Yp3A] {
+            for ask in [None, Some(How::Gui)] {
+                let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model: Some(pick), pick: Some((pick, How::Gui)), ask, lang: None };
+                let (r, p, asked, _) = run_asked(Player::new(s.kind, "5-1", s.flash.clone()), c, vec![], &[], false, &dir, &stands);
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty() && asked.is_empty(), "{pick:?}: {r:?}");
             }
-            let data = dir.join(s.name.replace(['(', ')', '"', ' '], ""));
-            let go = |any_board, ask, pick| {
-                let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(pick), pick: Some((pick, How::Gui)), ask, lang: None };
-                run_asked(Player::new(s.kind, "5-1", s.flash.clone()), c, vec![ModelInput::Test, ModelInput::Yes], &[("RIGHT", 0x001), ("LEFT", 0x3a3)], false, &data, &stands)
-            };
-            for pick in [Board::Yp3, Board::Yp3S, Board::Yp3A] {
-                for ask in [None, Some(How::Gui)] {
-                    let (r, p, asked, _) = go(false, ask, pick);
-                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty() && asked.is_empty(), "{} {pick:?}: {r:?}", s.name);
-                }
-            }
-            let (r, p, _, _) = go(true, Some(How::Gui), Board::Yp3A);
-            assert_eq!(r, Ok(()), "{}", s.name);
-            assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..] && p.flash != s.flash);
-            assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| f.board), Some(Board::Yp3A));
-            let c = Cmd::Restore { kind: Kind::Yp3, image: named_stock(&data).remove(0), force: false, unsummed: false };
-            let (r, back) = run(Player::new(s.kind, "5-1", p.flash), c, false, &data, &stands);
-            assert!(r == Ok(()) && back.flash == s.flash, "{}: {r:?}", s.name);
         }
+        let (r, p) = job(&s, flash(Kind::Yp3, package, true), false, &dir, &stands);
+        assert_eq!(r, Ok(()));
+        assert!(p.flash[..0xE000] == s.flash[..0xE000] && p.flash[0x1FC000..] == s.flash[0x1FC000..] && p.flash != s.flash);
+        let c = Cmd::Restore { kind: Kind::Yp3, image: named_stock(&dir).remove(0), force: false, unsummed: false };
+        let (r, back) = run(Player::new(s.kind, "5-1", p.flash), c, false, &dir, &stands);
+        assert!(r == Ok(()) && back.flash == s.flash, "{r:?}");
     }
 
     /// A real package on a real player's flash, a YP3's or the YP4
@@ -2194,8 +2255,9 @@ mod tests {
     fn a_report_without_its_kit_can_be_judged() {
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("report"));
-        // the refusals that go by the player, whatever the package
-        const PLAYER: [&str; 9] = ["E158", "E159", "E163", "E167", "E264", "E265", "E268", "E269", "E304"];
+        // the refusals that go by the player, whatever the package (E159
+        // goes by the package too)
+        const PLAYER: [&str; 8] = ["E158", "E163", "E167", "E264", "E265", "E268", "E269", "E304"];
         let line = |b: &str, k: &str| b.lines().find(|l| l.starts_with(&format!("- {k}: "))).unwrap_or_default().to_string();
         for s in &all {
             let r = there(&dir, &stands, || report_of(s.kind, &s.flash, &dir));
@@ -2205,8 +2267,7 @@ mod tests {
             for (_, p) in packages(s.kind, &all, &dir) {
                 let (got, _) = job(s, flash(s.kind, p, false), false, &dir.join("data"), &stands);
                 let code = got.err().and_then(|e| PLAYER.iter().find(|c| e.starts_with(**c)).copied());
-                // (these packages are for the models with no release, too)
-                assert_eq!(said.filter(|c| *c != "E159"), code, "{}: {verdict}", s.name);
+                assert_eq!(said, code, "{}: {verdict}", s.name);
             }
             assert_eq!(said.is_none(), verdict.contains("install: none"), "{verdict}");
             let mut other = s.flash.clone();

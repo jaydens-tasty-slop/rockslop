@@ -395,6 +395,8 @@ pub static QUESTIONS: [Question; 13] = [
 
 /// A board's leaf: its name, brand and what to check it against.
 pub fn leaf_of(b: Board) -> &'static Leaf {
+    // (a model nobody can tell from another by looking has that one's)
+    let b = b.twin().unwrap_or(b);
     LEAVES.iter().copied().find(|l| l.what == What::Board(b)).expect("every board is a leaf")
 }
 
@@ -497,7 +499,8 @@ mod tests {
 
     #[test]
     fn every_board_is_one_leaf() {
-        for b in Board::ALL {
+        assert_eq!(leaf_of(Board::Yp3A2).id, "yp3-a");
+        for b in Board::ALL.into_iter().filter(|b| b.twin().is_none()) {
             let mine: Vec<&Leaf> = LEAVES.iter().copied().filter(|l| l.what == What::Board(b)).collect();
             assert_eq!(mine.len(), 1, "{b:?}");
             assert_eq!(leaf_of(b).what, What::Board(b));

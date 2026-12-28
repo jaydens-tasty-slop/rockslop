@@ -1709,7 +1709,7 @@ impl App {
                 }
                 // Up and Down go through the list, Left and Right a family
                 // at a time; Enter picks
-                let all = &Board::ALL;
+                let all: Vec<Board> = [Kind::Yp3, Kind::Ts17, Kind::Yp4].into_iter().flat_map(Board::by_eye).collect();
                 let at = all.iter().position(|&b| b == self.focus).unwrap_or(0);
                 let first = |k: Kind| all.iter().position(|b| b.kind() == k).unwrap_or(0);
                 let to = if is_key_pressed(KeyCode::Down) {
@@ -1984,12 +1984,15 @@ impl App {
             Kind::Yp3 => {
                 // the boot key: the ROM reads one pin, wired to another key
                 // on each board; the S and A switch off with a slide switch
+                let right = format!("{} \u{b7} YP3-A2: {}", tr("right of the round pad"), tr("LEFT"));
                 let (key, sub, feat) = match self.link_board {
                     // a model whose screen was wrong: which key it has,
                     // nobody knows
                     _ if !self.tried.is_empty() => (tr("HOLD ITS KEY"), "YP3: Down \u{b7} YP3-S: Left \u{b7} YP3-A: Right \u{b7} YP3-C: M", Feature::Down),
                     Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
-                    Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
+                    // (its owner says Left; not tried by anyone else)
+                    Board::Yp3A2 => (tr("HOLD ITS KEY"), "YP3-A2: Left / Right", Feature::Left),
+                    Board::Yp3A => (tr("HOLD RIGHT"), right.as_str(), Feature::Right),
                     // Vol+ on the side, and Power above it
                     Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
                     // on the side, under the volume keys
@@ -1998,7 +2001,7 @@ impl App {
                     // when the model isn't known) takes Vol+
                     _ => (tr("HOLD DOWN"), tr("bottom of the wheel (volume keys on the side? hold VOL+)"), Feature::Down),
                 };
-                if matches!(self.link_board, Board::Yp3S | Board::Yp3A) {
+                if matches!(self.link_board, Board::Yp3S | Board::Yp3A | Board::Yp3A2) {
                     steps.push(st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None));
                 } else if matches!(self.link_board, Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m) {
                     steps.push(st(tr("POWER OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None));
@@ -2082,6 +2085,7 @@ impl App {
                         (Kind::Yp3, _) if self.tried.is_empty() && self.link_board != Board::Yp3 => {
                             let key = match self.link_board {
                                 Board::Yp3S => tr("LEFT"),
+                                Board::Yp3A2 => "LEFT / RIGHT",
                                 Board::Yp3A => tr("RIGHT"),
                                 Board::Yp3C => "M",
                                 _ => "VOL+",
@@ -4058,7 +4062,7 @@ impl App {
         let mut n = 0;
         let mut chosen = None;
         // closer together where they'd push the box below into the bottom row
-        let pitch = ((sz.y - 56.0 - list.y - 3.0 * 32.0 - 148.0) / Board::ALL.len() as f32).clamp(28.0, 38.0);
+        let pitch = ((sz.y - 56.0 - list.y - 3.0 * 32.0 - 148.0) / Board::ALL.into_iter().filter(|b| b.twin().is_none()).count() as f32).clamp(28.0, 38.0);
         for f in 0..3 {
             let kind = kind_of(f);
             let fa = window(st, 0.2 + f as f32 * 0.12, 0.5);
@@ -4066,7 +4070,7 @@ impl App {
             let w = text::draw_spaced(&self.g, Face::Semi, &fam, vec2(list.x, y + 14.0), 11.0, pal::alpha(pal::scale(pal::CYAN, 0.85), fa), Align::Left, 2.0);
             text::draw_fit(&self.g, Face::Mono, chips[f], vec2(list.x + list.w, y + 14.0), 10.0, pal::alpha(pal::DIM, fa), Align::Right, list.w - w - 14.0);
             y += 24.0;
-            for b in Board::of(kind) {
+            for b in Board::by_eye(kind) {
                 let ra = window(st, 0.3 + n as f32 * 0.05, 0.4);
                 let r = Rect::new(list.x, y, list.w, pitch - 4.0);
                 let over = ra > 0.5 && self.ui.over(r);
@@ -4227,7 +4231,7 @@ impl App {
         // YP4's is told from the D30 by the user
         if kind != Kind::Ts17 {
             let ta = window(st, 0.25, 0.5);
-            let shown: Vec<Board> = Board::of(kind).filter(|&b| self.shown(b)).collect();
+            let shown: Vec<Board> = Board::by_eye(kind).filter(|&b| self.shown(b)).collect();
             let wide = |b: Board| ui::button_width(&self.g, b.name(), 28.0).max(72.0);
             let head = text::spaced_width(&self.g, Face::Semi, tr("WHICH ONE?"), 10.0, 2.0) + 14.0;
             let row = shown.iter().map(|&b| wide(b) + 8.0).sum::<f32>() + 6.0;
@@ -6086,7 +6090,7 @@ impl App {
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("WHICH MODEL IS IT?"), pal::AMBER, a, self.time);
         let (x, w) = (r.x + 22.0, r.w - 44.0);
         let mut y = r.y + 54.0;
-        let models = if self.next_models.is_empty() { self.flag_models() } else { self.next_models.clone() };
+        let models = if self.next_models.is_empty() { self.flag_models().into_iter().filter(|b| b.twin().is_none()).collect() } else { self.next_models.clone() };
         let say = if self.next_models.is_empty() {
             tr("The firmware is the same for every model: only the model Rockbox is told changes. rockslop needs the player in download mode for that, and rewrites nothing else.")
         } else {
