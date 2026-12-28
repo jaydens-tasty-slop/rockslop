@@ -2164,9 +2164,7 @@ mod tests {
             std::fs::write(&package, package_of(&m, &[(&format!("flash/0x{firm:08x}.bin"), &core)])).unwrap();
             let mut want = s.flash.clone();
             want[firm..firm + core.len()].copy_from_slice(&core);
-            if flag::writes(Kind::Yp4, Board::from_id(id)) {
-                flagged(&mut want, Board::from_id(id).unwrap(), Known);
-            }
+            flagged(&mut want, Board::from_id(id).unwrap(), Known);
             let install = || flash(Kind::Yp4, package.clone(), false);
             let data = dir.join("data");
             let steady = job(s, install(), false, &data, &stands).0;
@@ -2295,7 +2293,6 @@ mod tests {
     /// over other data, nor on a player rockslop doesn't know.
     #[test]
     fn the_yp4_familys_flag() {
-        flag::YP4_TOO.set(true);
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("yp4-flag"));
         let data = dir.join("data");
@@ -2353,16 +2350,13 @@ mod tests {
         assert!(r.unwrap_err().starts_with("E156") && q.writes.is_empty());
         let (_, q) = run(Player::new(Kind::Yp4, "5-1", new.clone()), Cmd::Flash { kind: Kind::Yp4, package: p, any_board: true, model: None, pick: None, ask: None, lang: None }, false, &data, &stands);
         assert_eq!(on(&q.flash), Some((Board::Yp4, Gui)));
-        flag::YP4_TOO.set(false);
     }
 
-    /// Of the YP4 family only the models flag::writes names (a real one has
-    /// had it) get the flag: their own and nothing else, and data stays. No
-    /// install on the others writes that sector, whatever it holds and
-    /// whoever is picked.
+    /// Each model of the YP4 family gets its own flag and nothing else in
+    /// that sector, over stock's zeros, blank flash or another flag; data
+    /// that is there stays.
     #[test]
     fn the_flag_of_the_yp4_family_by_model() {
-        assert!(flag::writes(Kind::Yp3, None) && !flag::writes(Kind::Yp4, None));
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("yp4-no-flag"));
         let data = dir.join("data");
@@ -2391,22 +2385,16 @@ mod tests {
                     let (r, q) = run(Player::new(Kind::Yp4, "5-1", cur.clone()), c, false, &data, &stands);
                     let mut want = cur.clone();
                     want[firm..firm + core.len()].copy_from_slice(&core);
-                    if flag::writes(Kind::Yp4, Some(board)) {
-                        let there = &q.flash[0x3F7000..0x3F8000];
-                        if what == "data" {
-                            assert!(there == &cur[0x3F7000..0x3F8000], "{what}");
-                        } else {
-                            let on = flag::on(Kind::Yp4, &q.flash);
-                            assert!(on.is_some_and(|f| f.board == board) && there[0x24..].iter().all(|&b| b == 0xff), "{what}, {model:?}: {r:?}");
-                            println!("{name}, {what}, {model:?}, any {any_board}: {:?}", on.unwrap().how);
-                        }
-                        want[0x3F7000..0x3F8000].copy_from_slice(there);
-                        assert!(q.flash == want, "{what}, {model:?}, {any_board}: {r:?}");
-                        assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || (w.0 >= 0x3F7000 && w.1 <= 0x3F8000)), "{what}");
-                        continue;
+                    let there = &q.flash[0x3F7000..0x3F8000];
+                    if what == "data" {
+                        assert!(there == &cur[0x3F7000..0x3F8000], "{what}");
+                    } else {
+                        let on = flag::on(Kind::Yp4, &q.flash);
+                        assert!(on.is_some_and(|f| f.board == board) && there[0x24..].iter().all(|&b| b == 0xff), "{name}, {what}, {model:?}: {r:?}");
                     }
+                    want[0x3F7000..0x3F8000].copy_from_slice(there);
                     assert!(q.flash == want && !q.writes.is_empty(), "{name}, {what}, {model:?}, {any_board}: {r:?}");
-                    assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || w.0 >= 0x3F8000), "{name}, {what}");
+                    assert!(q.writes.iter().all(|w| w.1 <= 0x3F7000 || (w.0 >= 0x3F7000 && w.1 <= 0x3F8000)), "{name}, {what}");
                 }
             }
         }
@@ -2439,9 +2427,7 @@ mod tests {
                 let img = langslot::image(&crate::pkg::Package::open(&p).unwrap(), lang, slot).unwrap();
                 assert!(q.flash[0x3e0000..0x3f0000] == img[..], "{name}, {lang}: {r:?}");
                 let mut past = cur.clone();
-                if flag::writes(Kind::Yp4, Board::from_id(id)) {
-                    flagged(&mut past, Board::from_id(id).unwrap(), Known);
-                }
+                flagged(&mut past, Board::from_id(id).unwrap(), Known);
                 assert!(q.flash[0x3f0000..] == past[0x3f0000..] && q.flash[firm + core.len()..0x3e0000] == cur[firm + core.len()..0x3e0000], "{name}, {lang}: past it");
                 cur = q.flash;
             }
@@ -2601,9 +2587,7 @@ mod tests {
                 assert!(p.flash[firm..0x240000] == core[..], "{name}: {r:?}");
                 assert!(p.flash[..firm] == s.flash[..firm] && {
                     let mut rest = s.flash.clone();
-                    if flag::writes(Kind::Yp4, Board::from_id(id)) {
-                        flagged(&mut rest, Board::from_id(id).unwrap(), Known);
-                    }
+                    flagged(&mut rest, Board::from_id(id).unwrap(), Known);
                     p.flash[0x240000..] == rest[0x240000..]
                 }, "{name}: past the image");
             }

@@ -1385,9 +1385,7 @@ impl Real {
         // (only over blank flash or another flag: nothing else there is ours)
         if kind == Kind::Yp4 && flag::read(kind, flag::sector_of(kind, &want)) != flag::Reading::Other {
             let f = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose_yp4(&id.boards, &named.boards, had, picked, &pkg.boards(), firm));
-            if flag::writes(kind, f.map(|f| f.board)) {
-                self.put_flag(&mut d, kind, &want, f, ev)?;
-            }
+            self.put_flag(&mut d, kind, &want, f, ev)?;
         }
 
         let mut out = Outcome { backup: Some(bk.path.clone()), model: written_flag, fresh: written_flag.is_some_and(|f| (new || told != [f.board]) && had.map(|h| h.board) != Some(f.board)), keys: d.keys(), ..Default::default() };
