@@ -1974,7 +1974,7 @@ impl App {
                     Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
                     Board::Yp3A => (tr("HOLD RIGHT"), tr("right of the round pad"), Feature::Right),
                     // Vol+ on the side, and Power above it
-                    Board::Yp3V => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
+                    Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
                     // on the side, under the volume keys
                     Board::Yp3C => (tr("HOLD M"), tr("keep holding"), Feature::Menu),
                     // a look-alike with volume keys on the side (the YP3-V,
@@ -1983,7 +1983,7 @@ impl App {
                 };
                 if matches!(self.link_board, Board::Yp3S | Board::Yp3A) {
                     steps.push(st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None));
-                } else if self.link_board == Board::Yp3V {
+                } else if matches!(self.link_board, Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m) {
                     steps.push(st(tr("POWER OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None));
                 } else {
                     steps.push(st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None));
@@ -2062,11 +2062,22 @@ impl App {
             Screen::Link => match seen {
                 None => {
                     let how = match (self.kind(), self.from_os()) {
+                        (Kind::Yp3, _) if self.tried.is_empty() && self.link_board != Board::Yp3 => {
+                            let key = match self.link_board {
+                                Board::Yp3S => tr("LEFT"),
+                                Board::Yp3A => tr("RIGHT"),
+                                Board::Yp3C => "M",
+                                _ => "VOL+",
+                            };
+                            &tf("Power the player off first, then hold {0} before the cable goes in, and keep holding.", &[&key])
+                        }
                         (Kind::Yp3, _) => tr("Power the player off first, then hold DOWN before the cable goes in, and keep holding."),
                         (Kind::Yp4, _) => match self.rom_keys() {
                             Some(k) => &tf("Power the player off first, then hold {0} before the cable goes in, and keep holding.", &[&k]),
                             None => tr("Power the player off first, then hold M before the cable goes in, and keep holding."),
                         },
+                        // (Power is not proven on it)
+                        (Kind::Ts17, true) if self.model() == Some(Board::Ts28) => &tf("Power the player off first, then hold {0} before the cable goes in, and keep holding.", &[&"VOL+"]),
                         (Kind::Ts17, true) => tr("Hold POWER while you plug the cable in, and keep holding for about 4 seconds."),
                         (Kind::Ts17, false) => tr("Switch the player on first: hold POWER on its bottom edge."),
                     };

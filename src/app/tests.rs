@@ -999,6 +999,33 @@ fn the_image_given_goes_back() {
     assert!(given(&b.sent()));
 }
 
+/// The steps into download mode, and the hint beside them, name the
+/// model's own key: the T28M and T24M have neither wheel nor centre key.
+#[test]
+fn download_steps_name_the_models_key() {
+    let mut b = Bench::new(false);
+    let a = &mut b.app;
+    a.go(Screen::Link);
+    for (m, key) in [
+        (Board::Yp3, "HOLD DOWN"),
+        (Board::Yp3S, "HOLD LEFT"),
+        (Board::Yp3A, "HOLD RIGHT"),
+        (Board::Yp3V, "HOLD VOL+"),
+        (Board::Yp3T28m, "HOLD VOL+"),
+        (Board::Yp3T24m, "HOLD VOL+"),
+        (Board::Yp3C, "HOLD M"),
+    ] {
+        a.link_board = m;
+        let steps = a.link_plan().0;
+        assert!(steps.iter().any(|s| s.title == key), "{m:?}");
+        assert_eq!(steps.iter().filter(|s| s.title.starts_with("HOLD")).count(), 1, "{m:?}");
+        let centre = steps.iter().any(|s| s.sub.contains("centre key"));
+        assert_eq!(centre, matches!(m, Board::Yp3 | Board::Yp3C), "{m:?}");
+        let body = a.tip().expect("a hint").body;
+        assert!(body.contains(&format!("hold {} before", key.trim_start_matches("HOLD "))), "{m:?}: {body}");
+    }
+}
+
 /// RETRY of a failed restore is one press.
 #[test]
 fn a_restore_again() {

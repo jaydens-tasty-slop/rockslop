@@ -276,3 +276,17 @@ its `OPEN` list is what can still lose a boot region, with
 - The key test and the screen question have only run in simulation, or with
   key readings fed in: a real press of a right and a wrong pick is due.
 - `port_issue` of the YP3-C goes once a normal release lists it.
+
+## From the review of 2026-12-28 (for the release after this one)
+- F6: closing the window during a write ends the program at once: refuse
+  it, with a line, while a job writes.
+- F7: E170 to E180 (the language slot's) aren't in ERRORS.md; the test for
+  unique numbers also misses `langslot.rs` and `device/flag.rs`. Let it
+  compare the numbers with ERRORS.md too.
+- F8: `flash PLAYER IMAGE --effing-send-it` can be a first flash without
+  the waiver: ask there, or say so in the README.
+- A Windows set to ignore a device's serial (a registry setting) shows the
+  YP3 without one: E286. Then only another way of reading it would help
+  (the hub's descriptor request).
+- After the full release: the review's clean-ups, one table for each
+  model's keys first.

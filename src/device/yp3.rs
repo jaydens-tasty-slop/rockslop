@@ -65,6 +65,13 @@ pub const SERIAL_SL6806: &str = "20220320000001";
 /// And so does the YP4's stock firmware, as a USB disk, with this one.
 pub const SERIAL_SL6806_STOCK: &str = "20221008000002";
 
+/// The SL6801's download mode, for sure: every one seen so far, on Linux,
+/// Windows and macOS, gave this very serial. Nothing is sent to a player
+/// that gives another or none.
+pub fn is_sl6801(serial: Option<&str>) -> bool {
+    serial == Some(SERIAL_SL6801)
+}
+
 /// An SL6806 player's serial, in download mode or stock's.
 pub fn is_sl6806(serial: Option<&str>) -> bool {
     matches!(serial, Some(SERIAL_SL6806 | SERIAL_SL6806_STOCK))
@@ -154,12 +161,24 @@ pub fn sector_failed(addr: u32, why: &str) -> String {
 
 impl Yp3 {
     pub fn open() -> Result<Yp3, String> {
-        let mut bot = Bot::new(Pipe::open(VID, PID_ROM, |s| !is_sl6806(s))?, false, true);
-        bot.drain();
+        // one without a serial (so far) is opened only to ask it again
+        let pipe = match Pipe::open(VID, PID_ROM, is_sl6801) {
+            Err(e) if e.starts_with("E210") => Pipe::open(VID, PID_ROM, |s| !is_sl6806(s))?,
+            p => p?,
+        };
+        let mut bot = Bot::new(pipe, false, true);
         let serial = bot.serial();
         if is_sl6806(serial.as_deref()) {
             return Err(err!(E267, "this is a YP4-family player (YP4, M7 or D30), not a YP3: pick the YP4 family. Nothing was written"));
         }
+        if !is_sl6801(serial.as_deref()) {
+            return Err(err!(
+                E286,
+                "the player in download mode doesn't say which chip it has (serial {}), and what rockslop sends a YP3 would damage a YP4, M7 or D30: nothing was sent to it. Unplug it, then hold its key and plug it in again, into another USB port if this comes back",
+                serial.as_deref().unwrap_or("unknown")
+            ));
+        }
+        bot.drain();
         Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new(), tested: None })
     }
 

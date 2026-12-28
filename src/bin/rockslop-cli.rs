@@ -967,11 +967,11 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
             said = Some(s);
             match (kind, s) {
                 (_, Some((Mode::Rom, true))) => {
-                    println!("{} found in download mode. If you are holding a key, let go.", kind.name());
+                    println!("{} found in download mode. If you are holding a key, let go.", called(kind, model));
                     return Ok(());
                 }
                 (_, Some((_, false))) => {
-                    return Err(err!(E202, "{} is connected but this user may not open it: {}", kind.name(), permission_hint()))
+                    return Err(err!(E202, "{} is connected but this user may not open it: {}", called(kind, model), permission_hint()))
                 }
                 (Kind::Yp3, None) => {
                     println!("waiting for the {} in download mode", model.map_or("YP3", Board::name));
@@ -979,13 +979,10 @@ fn wait_rom(o: &Opts, h: &mut Hub, kind: Kind, model: Option<Board>) -> Result<(
                 }
                 (Kind::Yp3, Some((Mode::Rockbox, _))) if !kicked => println!("the {} is running Rockbox: asking it to restart in download mode", model.map_or("YP3", Board::name)),
                 (Kind::Yp3, Some((m, _))) => say(&format!("The {} is running {}. {}", model.map_or("YP3", Board::name), mode_name(m), yp3_by_hand(model))),
-                (Kind::Ts17, None) => println!("waiting for the TS17: connect it over USB, switched on"),
+                (Kind::Ts17, None) => println!("waiting for the {}: connect it over USB, switched on", called(kind, model)),
                 (Kind::Ts17, Some((Mode::Stock, _))) => println!("found an Actions player in its own firmware. Many makers' players look like that on USB."),
                 (Kind::Ts17, Some((m, _))) => {
-                    say(&format!(
-                        "The TS17 is running {}. Unplug it and switch it off. Then hold Down, the bottom of the ring of keys, or the power key, on the bottom edge. Plug in USB, and keep holding until rockslop says it is found. (Or in Rockbox: System > Debug > Reboot to USB download mode.)",
-                        mode_name(m)
-                    ))
+                    say(&format!("The {} is running {}. {}", called(kind, told), mode_name(m), lark_by_hand(told)));
                 }
                 (Kind::Yp4, None) => say(&format!("Waiting for the player. {}", m_usb(model))),
                 (Kind::Yp4, Some((m, _))) => say(&format!("The {} is running {}. Unplug it. {}", told.map_or("player", Board::name), mode_name(m), m_usb(told))),
@@ -1043,6 +1040,31 @@ fn yp3_by_hand(model: Option<Board>) -> String {
              {tail}"
         ),
     }
+}
+
+/// The player's name in a question or an answer: the TS17's family by its
+/// model, where that is known (the YP3 family's isn't, before its flash is
+/// read, whatever was named).
+fn called(kind: Kind, model: Option<Board>) -> &'static str {
+    match (kind, model) {
+        (Kind::Ts17, None) => "TS17 or TS28",
+        (Kind::Ts17, Some(b)) => b.name(),
+        _ => kind.name(),
+    }
+}
+
+/// How a TS17 or TS28 running Rockbox gets to download mode by hand: each
+/// has its own key (`ts17::HELP`, `HELP_TS28`), both when the model isn't
+/// known.
+fn lark_by_hand(model: Option<Board>) -> String {
+    let ts17 = "Down, the bottom of the ring of keys, or the power key, on the bottom edge";
+    let ts28 = "volume up, the upper key on the right edge";
+    let key = match model {
+        Some(Board::Ts28) => format!("hold {ts28}"),
+        Some(_) => format!("hold {ts17}"),
+        None => format!("hold its download key. On the TS17: {ts17}. On the TS28: {ts28}"),
+    };
+    format!("Unplug it and switch it off. Then {key}. Plug in USB, and keep holding until rockslop says it is found. (Or in Rockbox: System > Debug > Reboot to USB download mode.)")
 }
 
 /// How a YP4-family player gets to download mode: its own key, or all
@@ -1305,8 +1327,10 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
         let name = model.map_or(kind.name(), Board::name);
         arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", file_name(path)))?;
     } else {
-        wait_rom(o, &mut h, kind, model)?;
-        confirm(o, &format!("Back up and flash {} with {}", kind.name(), file_name(path)))?;
+        // (a TS17's and a TS28's packages differ: the target is the model)
+        let its = model.or_else(|| Board::from_id(pkg.get("target").unwrap_or("")).filter(|_| kind == Kind::Ts17));
+        wait_rom(o, &mut h, kind, its)?;
+        confirm(o, &format!("Back up and flash {} with {}", called(kind, its), file_name(path)))?;
     }
     // `yp3` names the family as often as the model: only another name is a
     // pick for the model flag
@@ -1362,12 +1386,21 @@ fn reader(o: &Opts, path: &Path) -> Result<(), String> {
     if let Some(r) = &offer.record {
         println!("         rockslop set it up before: {r}");
     }
-    confirm(o, &format!("Copy the {}'s card files onto {}", kind.name(), offer.label))?;
+    confirm(o, &format!("Copy the {}'s card files onto {}", target_called(&pkg, kind), offer.label))?;
     h.send(Cmd::SyncTo { kind, package: path.to_path_buf(), mount: offer.mount });
     run(&mut h, true, Some(path))?;
     println!("put the card back in the player, then switch it on");
     same_version(&pkg);
     Ok(())
+}
+
+/// The player a package is for, by its target: a family's name where the
+/// package is the whole family's.
+fn target_called(pkg: &Package, kind: Kind) -> &'static str {
+    match Board::from_id(pkg.get("target").unwrap_or("")) {
+        Some(b) if kind != Kind::Yp3 => b.name(),
+        _ => kind.name(),
+    }
 }
 
 /// After a copy of only the card: nothing here saw the player's firmware.
@@ -1384,8 +1417,8 @@ fn sync(o: &Opts, path: &Path) -> Result<(), String> {
         println!("this package has nothing for the card");
         return Ok(());
     }
-    println!("for a {} whose flash holds this firmware already, running Rockbox and plugged in", kind.name());
-    confirm(o, &format!("Update the {}'s card from {}", kind.name(), file_name(path)))?;
+    println!("for a {} whose flash holds this firmware already, running Rockbox and plugged in", target_called(&pkg, kind));
+    confirm(o, &format!("Update the {}'s card from {}", target_called(&pkg, kind), file_name(path)))?;
     let mut h = hub(o);
     h.send(Cmd::Sync { kind, package: path.to_path_buf() });
     run(&mut h, true, Some(path))?;
@@ -1512,7 +1545,7 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
             format!("Return the {name} to stock")
         }
     };
-    let what = what(if kind == Kind::Yp4 { model.map_or(kind.name(), Board::name) } else { kind.name() });
+    let what = what(if kind == Kind::Yp4 { model.map_or(kind.name(), Board::name) } else { called(kind, model) });
     let mut h = hub(o);
     if kind == Kind::Yp4 {
         arm_yp4(o, &mut h, model, &what)?;
@@ -2139,12 +2172,18 @@ mod tests {
             let how = match b.kind() {
                 Kind::Yp3 => yp3_by_hand(Some(b)),
                 Kind::Yp4 => m_usb(Some(b)),
-                Kind::Ts17 => continue,
+                Kind::Ts17 => lark_by_hand(Some(b)),
             };
             assert!((how.contains("edge") || how.contains("round pad")) && how.contains("rockslop says"), "{b:?}: {how}");
             spoken(&how);
         }
         assert!(yp3_by_hand(Some(Board::Yp3T28m)).contains("volume up"));
+        // each of the TS17's family by its own name and key only
+        let (ts17, ts28, either) = (lark_by_hand(Some(Board::Ts17)), lark_by_hand(Some(Board::Ts28)), lark_by_hand(None));
+        assert!(ts17.contains("hold Down") && !ts17.contains("volume up"));
+        assert!(ts28.contains("hold volume up") && !ts28.contains("Down") && !ts28.contains("power key"));
+        assert!(either.contains("On the TS17: Down") && either.contains("On the TS28: volume up"));
+        assert_eq!((called(Kind::Ts17, Some(Board::Ts28)), called(Kind::Ts17, None), called(Kind::Yp3, Some(Board::Yp3S))), ("TS28", "TS17 or TS28", "YP3"));
         for b in Board::of(Kind::Yp3) {
             assert!(!feel(b).is_empty(), "{b:?}");
         }

@@ -21,10 +21,14 @@ pub struct Player {
     pub flash: Vec<u8>,
     /// every erase and program: (start, end), whatever it changed
     pub writes: Vec<(u32, u32)>,
+    /// files and folders forced to this computer's disk before the first
+    pub flushed: (usize, usize),
     /// the cable goes, or the cell, after this many erases and programs
     pub cut: Option<usize>,
     /// commands it was sent
     pub heard: usize,
+    /// the serial it gives, where that isn't its chip's own
+    pub serial: Option<Option<&'static str>>,
     /// an SL6806's ROM that goes silent at every so manieth command, until
     /// a USB reset (0: never), and how often it did
     pub silent_every: usize,
@@ -59,10 +63,15 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), cut: None, heard: 0, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new() }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), flushed: (0, 0), cut: None, heard: 0, serial: None, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new() }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
+        let (vid, pid, own) = self.own_ids();
+        (vid, pid, self.serial.unwrap_or(own))
+    }
+
+    fn own_ids(&self) -> (u16, u16, Option<&'static str>) {
         match (self.kind, self.mode) {
             (k, Mode::Rockbox) => (ROCKBOX_VID, k.rockbox_pids()[0], None),
             (Kind::Yp3, Mode::Rom) => (yp3::VID, yp3::PID_ROM, Some(yp3::SERIAL_SL6801)),
@@ -95,6 +104,9 @@ impl Player {
     }
 
     fn write(&mut self, addr: u32, data: &[u8]) {
+        if self.writes.is_empty() {
+            self.flushed = super::sdcard::FLUSHED.get();
+        }
         self.writes.push((addr, addr + data.len() as u32));
         self.flash[addr as usize..addr as usize + data.len()].copy_from_slice(data);
     }
@@ -372,7 +384,7 @@ pub fn open(vid: u16, pid: u16, want: &dyn Fn(Option<&str>) -> bool) -> Option<R
         let (v, d, s) = p.borrow().ids();
         (v, d) == (vid, pid) && want(s)
     };
-    there().map(|v| v.into_iter().find(hit).map(Wire).ok_or_else(|| format!("{vid:04x}:{pid:04x} not connected")))
+    there().map(|v| v.into_iter().find(hit).map(Wire).ok_or_else(|| format!("E210: {vid:04x}:{pid:04x} not connected")))
 }
 
 impl Wire {
@@ -2537,6 +2549,82 @@ mod tests {
             assert!(r.is_ok(), "{name}: {r:?}");
             assert!(p.flash == s.flash, "{name}: the whole flash is stock's again");
         }
+    }
+
+    /// The backup, its checksum and their folder are on this computer's disk,
+    /// not only in its memory, before the first erase, on every family.
+    #[test]
+    fn the_backup_is_on_the_disk_before_the_first_erase() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("flushed"));
+        for kind in [Kind::Yp3, Kind::Ts17, Kind::Yp4] {
+            let package = packages(kind, &all, &dir).remove(0).1;
+            let mut wrote = false;
+            for s in all.iter().filter(|s| s.kind == kind) {
+                crate::device::sdcard::FLUSHED.set((0, 0));
+                let data = dir.join(format!("data-{}", all.iter().position(|x| std::ptr::eq(x, s)).unwrap()));
+                let (_, p) = run(Player::new(kind, "5-1", s.flash.clone()), flash(kind, package.clone(), false), false, &data, &stands);
+                if !p.writes.is_empty() {
+                    wrote = true;
+                    assert!(p.flushed.0 >= 2 && p.flushed.1 >= 1, "{}: {:?}", s.name, p.flushed);
+                }
+            }
+            assert!(wrote, "{kind:?}: nothing was installed");
+        }
+    }
+
+    /// A download mode of the id the SL6801 and SL6806 share that gives no
+    /// serial, or one nobody knows: it is listed, and nothing is sent to it,
+    /// neither unasked nor by a job, brakes off or not. Once it gives the
+    /// SL6801's, it is a YP3; a YP3 beside it is still looked after.
+    #[test]
+    fn nothing_is_sent_to_an_unknown_chip() {
+        let (all, stands) = shapes();
+        let (s, stands, dir) = (all[0].clone(), Rc::new(stands), scratch("unknown-chip"));
+        let package = packages(Kind::Yp3, &all, &dir).remove(0).1;
+        let image = dir.join("image.bin");
+        std::fs::write(&image, &s.flash).unwrap();
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let ev = Sink(tx);
+        let on = |players: Vec<Rc<RefCell<Player>>>, brakes_off| {
+            BENCH.with(|b| *b.borrow_mut() = Some(Bench { players, port: None, data: dir.join("data"), stands: stands.clone(), brakes_off }))
+        };
+        for (kind, serial) in [(Kind::Yp3, None), (Kind::Yp4, None), (Kind::Yp4, Some("20220320000002")), (Kind::Yp3, Some("2020111100000"))] {
+            let flash_of = if kind == Kind::Yp3 { s.flash.clone() } else { all.iter().find(|x| x.kind == kind).unwrap().flash.clone() };
+            let p = Rc::new(RefCell::new(Player { serial: Some(serial), ..Player::new(kind, "5-1", flash_of.clone()) }));
+            for brakes_off in [false, true] {
+                on(vec![p.clone()], brakes_off);
+                let mut real = Real::new();
+                assert_eq!(real.scan(&ev).iter().map(|s| (s.kind, s.mode)).collect::<Vec<_>>(), [(Kind::Yp3, crate::device::Mode::Rom)], "{serial:?}");
+                let jobs = [
+                    Cmd::Probe(Kind::Yp3),
+                    Cmd::Boot(Kind::Yp3),
+                    Cmd::FindStock(Kind::Yp3),
+                    flash(Kind::Yp3, package.clone(), brakes_off),
+                    Cmd::Restore { kind: Kind::Yp3, image: image.clone(), force: brakes_off, unsummed: false },
+                ];
+                for job in jobs {
+                    let what = format!("{kind:?} {serial:?} {job:?}");
+                    let e = real.run(job, &ev).unwrap_err();
+                    assert!(e.starts_with("E286"), "{what}: {e}");
+                }
+                assert_eq!(p.borrow().heard, 0, "{kind:?} {serial:?}");
+                assert!(p.borrow().writes.is_empty() && p.borrow().flash == flash_of);
+            }
+            let sure = Rc::new(RefCell::new(Player::new(Kind::Yp3, "5-2", s.flash.clone())));
+            on(vec![p.clone(), sure.clone()], false);
+            Real::new().scan(&ev);
+            assert!(p.borrow().heard == 0 && sure.borrow().heard > 0, "{kind:?} {serial:?}: the YP3 beside it");
+        }
+        let p = Rc::new(RefCell::new(Player { serial: Some(None), ..Player::new(Kind::Yp3, "5-1", s.flash.clone()) }));
+        on(vec![p.clone()], false);
+        let mut real = Real::new();
+        real.scan(&ev);
+        assert_eq!(p.borrow().heard, 0);
+        p.borrow_mut().serial = None;
+        real.scan(&ev);
+        assert!(p.borrow().heard > 0, "its serial read at a second look: its charger is looked at then, not a minute later");
+        BENCH.with(|b| *b.borrow_mut() = None);
     }
 
     /// Two players alike, one named by its port (`usb::PORT_VAR`): the

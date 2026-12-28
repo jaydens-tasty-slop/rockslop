@@ -281,8 +281,16 @@ fn statvfs_space(p: &Path) -> Option<Space> {
     Some(Space { free: s.f_bavail as u64 * unit, total: s.f_blocks as u64 * unit, cluster: unit.clamp(512, 1 << 20) })
 }
 
+#[cfg(test)]
+thread_local! {
+    /// Files and folders flushed on this thread.
+    pub static FLUSHED: std::cell::Cell<(usize, usize)> = const { std::cell::Cell::new((0, 0)) };
+}
+
 /// Flush a written file to the card.
 pub fn sync_file(f: &std::fs::File) -> std::io::Result<()> {
+    #[cfg(test)]
+    FLUSHED.with(|c| c.set((c.get().0 + 1, c.get().1)));
     f.sync_all()
 }
 
@@ -291,6 +299,8 @@ pub fn sync_file(f: &std::fs::File) -> std::io::Result<()> {
 /// with half of one written is damaged, and Linux then won't write to it.
 /// (Windows has no such call; its removable disks aren't cached so.)
 pub fn sync_dir(dir: &Path) {
+    #[cfg(test)]
+    FLUSHED.with(|c| c.set((c.get().0, c.get().1 + 1)));
     #[cfg(unix)]
     let _ = std::fs::File::open(dir).and_then(|d| d.sync_all());
     #[cfg(not(unix))]

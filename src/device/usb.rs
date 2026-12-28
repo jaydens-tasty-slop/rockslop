@@ -148,17 +148,21 @@ pub struct Attached {
 }
 
 thread_local! {
-    /// Serials by (bus, address): read once per arrival.
-    static SERIALS: std::cell::RefCell<std::collections::HashMap<(u8, u8), Option<String>>> = Default::default();
+    /// Serials by (bus, address), and when they were asked for.
+    static SERIALS: std::cell::RefCell<std::collections::HashMap<(u8, u8), (Option<String>, Instant)>> = Default::default();
 }
 
 /// A device's serial, from the kernel's copy where there is one (Linux:
 /// no request reaches the device, no permission needed), else asked once
-/// per arrival.
+/// per arrival; a download mode that gave none is asked again now and then,
+/// as only the serial tells its chip.
 fn serial_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> Option<String> {
     let key = (d.bus_number(), d.address());
-    if let Some(s) = SERIALS.with(|m| m.borrow().get(&key).cloned()) {
-        return s;
+    let shared = (desc.vendor_id(), desc.product_id()) == (super::yp3::VID, super::yp3::PID_ROM);
+    if let Some((s, t)) = SERIALS.with(|m| m.borrow().get(&key).cloned()) {
+        if s.is_some() || !shared || t.elapsed() < Duration::from_secs(2) {
+            return s;
+        }
     }
     let mut s = None;
     if cfg!(target_os = "linux") {
@@ -175,7 +179,7 @@ fn serial_of(d: &rusb::Device<Context>, desc: &rusb::DeviceDescriptor) -> Option
         if m.len() > 64 {
             m.clear();
         }
-        m.insert(key, s.clone());
+        m.insert(key, (s.clone(), Instant::now()));
     });
     s
 }

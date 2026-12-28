@@ -275,6 +275,11 @@ impl Backend for Real {
             if self.guarded.get(&s.kind).map(|t| t.elapsed() < Duration::from_secs(60)) == Some(true) {
                 continue;
             }
+            // its chip not known for sure: it isn't touched (it is asked for
+            // its serial again, so a later look may know)
+            if s.kind == Kind::Yp3 && !usb::list().iter().any(|a| (a.vid, a.pid) == (yp3::VID, yp3::PID_ROM) && yp3::is_sl6801(a.serial.as_deref())) {
+                continue;
+            }
             self.guarded.insert(s.kind, Instant::now());
             let Ok(_lock) = dev_lock(s.kind) else { continue };
             let r = match s.kind {
@@ -560,11 +565,7 @@ impl Real {
                 }
                 ev.probe("USB", format!("301a:2800 {inq}"), Some(true));
                 let serial = y.serial.clone().unwrap_or_default();
-                ev.probe(
-                    "CHIP",
-                    format!("SL6801 (serial {serial})"),
-                    Some(serial.starts_with("2020111100")).filter(|_| !serial.is_empty()),
-                );
+                ev.probe("CHIP", format!("SL6801 (serial {serial})"), Some(yp3::is_sl6801(Some(&serial))));
                 let info = y.info()?;
                 ev.probe("PAYLOAD", "svc @0x806000 ONLINE", Some(true));
                 if info[8] != yp3::CPUID {

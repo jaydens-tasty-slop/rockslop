@@ -844,19 +844,35 @@ pub fn save_sector(kind: Kind, at: u32, data: &[u8]) -> Result<PathBuf, String> 
     store(free_name(|s| format!("sector-0x{at:x}-{}-{s}.bin", kind.id())).1, data)
 }
 
-/// A file in the backup folder, read back, with its checksum beside it.
+/// Write a file and force it to the disk: the erase that follows may be the
+/// last this computer does before its power goes. (A folder on a file system
+/// that has no such call, some network drives', is taken as it is.)
+fn write_through(p: &Path, data: &[u8]) -> std::io::Result<()> {
+    let mut f = std::fs::File::create(p)?;
+    std::io::Write::write_all(&mut f, data)?;
+    match sdcard::sync_file(&f) {
+        Err(e) if !matches!(e.kind(), std::io::ErrorKind::Unsupported | std::io::ErrorKind::InvalidInput) => Err(e),
+        _ => Ok(()),
+    }
+}
+
+/// A file in the backup folder, read back, with its checksum beside it,
+/// all of it on the disk (the folder's entries too) when this returns.
 fn store(name: String, image: &[u8]) -> Result<PathBuf, String> {
     let d = dir();
+    let made: Vec<_> = d.ancestors().take_while(|a| !a.exists()).filter_map(Path::parent).map(Path::to_path_buf).collect();
     std::fs::create_dir_all(&d).map_err(|e| err!(E410, "backup folder {}: {e}", d.display()))?;
+    made.iter().for_each(|up| sdcard::sync_dir(up));
     let path = d.join(&name);
     let tmp = d.join(format!(".{name}.part"));
-    std::fs::write(&tmp, image).map_err(|e| err!(E411, "write backup: {e}"))?;
+    write_through(&tmp, image).map_err(|e| err!(E411, "write backup: {e}"))?;
     if !std::fs::read(&tmp).map(|r| r == image).unwrap_or(false) {
         let _ = std::fs::remove_file(&tmp);
         return Err(err!(E412, "backup did not read back from disk"));
     }
     std::fs::rename(&tmp, &path).map_err(|e| err!(E413, "backup: {e}"))?;
-    std::fs::write(sidecar(&path), sum_line(&name, image)).map_err(|e| err!(E414, "backup checksum: {e}"))?;
+    write_through(&sidecar(&path), sum_line(&name, image).as_bytes()).map_err(|e| err!(E414, "backup checksum: {e}"))?;
+    sdcard::sync_dir(&d);
     Ok(path)
 }
 
