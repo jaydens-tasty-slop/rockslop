@@ -213,12 +213,17 @@ async fn run(args: Vec<String>) {
     // wait, so this changes nothing.
     const MIN_FRAME: std::time::Duration = std::time::Duration::from_micros(13_333);
     let mut frame_start = std::time::Instant::now();
+    prevent_quit();
     loop {
         let dt = if shot.is_some() { 1.0 / fps } else { get_frame_time().min(0.05) };
         if shot.is_none() {
             app.g.pace(get_frame_time());
         }
         app.update(dt);
+        // (the window's close button, or the Mac's Quit)
+        if is_quit_requested() && app.may_close() {
+            miniquad::window::order_quit();
+        }
         if let Some(c) = &clock {
             c.store((app.time as f64 * 1e6) as u64, std::sync::atomic::Ordering::Relaxed);
         }

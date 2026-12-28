@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = EREDURIK EZ DATOR BAT
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = rockslop-ek ezagutzen dituen ereduek ez dute pantaila zuzena ematen: beste erreproduzitzaile bat da. Aztertu, bere Rockbox izan dezan, eta itzuli jatorrizkora.
+the window stays open while rockslop writes to the player
+= leihoa irekita geratzen da rockslopek erreproduzigailuan idazten duen bitartean

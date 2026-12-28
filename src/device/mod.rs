@@ -942,6 +942,7 @@ mod tests {
             ("device/mod.rs", include_str!("mod.rs")),
             ("device/backup.rs", include_str!("backup.rs")),
             ("device/bot.rs", include_str!("bot.rs")),
+            ("device/flag.rs", include_str!("flag.rs")),
             ("device/rdm.rs", include_str!("rdm.rs")),
             ("device/real.rs", include_str!("real.rs")),
             ("device/sdcard.rs", include_str!("sdcard.rs")),
@@ -951,6 +952,7 @@ mod tests {
             ("device/ts17.rs", include_str!("ts17.rs")),
             ("device/usb.rs", include_str!("usb.rs")),
             ("device/yp3.rs", include_str!("yp3.rs")),
+            ("langslot.rs", include_str!("../langslot.rs")),
             ("pkg.rs", include_str!("../pkg.rs")),
             ("triage.rs", include_str!("../triage.rs")),
             ("releases.rs", include_str!("../releases.rs")),
@@ -958,7 +960,12 @@ mod tests {
         ];
         let mut seen = std::collections::HashMap::new();
         for (file, src) in srcs {
-            let code = src.split("#[cfg(test)]\nmod tests").next().unwrap();
+            // (without its test modules, wherever they are)
+            let mut parts = src.split("#[cfg(test)]\nmod ");
+            let mut code = parts.next().unwrap().to_string();
+            for p in parts {
+                code += p.split_once("\n}\n").map_or("", |(_, after)| after);
+            }
             for (i, pat) in code.match_indices(concat!("err", "!(")) {
                 let line = &code[code[..i].rfind('\n').map_or(0, |n| n + 1)..i];
                 if line.trim_start().starts_with("//") {
@@ -968,12 +975,17 @@ mod tests {
                 let b = n.as_bytes();
                 let ok = b.len() == 4 && b[0] == b'E' && (b'1'..=b'9').contains(&b[1]) && b[2..].iter().all(u8::is_ascii_digit);
                 assert!(ok, "{file}: {n:?} is not an error number like E214");
-                if let Some(other) = seen.insert(n, file) {
+                if let Some(other) = seen.insert(n.to_string(), file) {
                     panic!("{n} is raised in {other} and again in {file}: share one helper");
                 }
             }
         }
         assert!(seen.len() > 80, "only {} error numbers found", seen.len());
+        // each has its row in ERRORS.md, once
+        for n in seen.keys() {
+            let rows = include_str!("../../ERRORS.md").matches(&format!("\n| {n} |")).count();
+            assert_eq!(rows, 1, "{n} (raised in {}): rows in ERRORS.md", seen[n]);
+        }
     }
 
     fn failure(backend: Box<dyn Backend>, cmd: Cmd) -> String {

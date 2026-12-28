@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = אף דגם לא מתאים
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = אף דגם ש-rockslop מכיר לא נותן לנגן הזה תצוגה תקינה: זה נגן אחר. בצע TRIAGE, כדי שיוכל לקבל Rockbox משלו, והחזר אותו לקושחה המקורית.
+the window stays open while rockslop writes to the player
+= החלון נשאר פתוח בזמן ש-rockslop כותב לנגן

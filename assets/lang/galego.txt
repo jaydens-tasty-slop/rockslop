@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = NINGÚN MODELO SERVE
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Ningún dos modelos que coñece rockslop mostra ben a pantalla neste reprodutor: é outro. Fai o TRIAGE, para que poida ter o seu propio Rockbox, e devólveo ao orixinal.
+the window stays open while rockslop writes to the player
+= a xanela segue aberta mentres rockslop escribe no reprodutor

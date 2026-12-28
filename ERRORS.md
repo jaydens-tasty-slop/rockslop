@@ -54,6 +54,17 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E167 | YP3 family, a stock version or partition table rockslop hasn't seen: the sector for the model flag (0x1FB000) isn't free: it holds other data, or lies in a partition. Nothing was written. | Triage it. No switch goes past this. |
 | E168 | YP3 family: the package is for a touchscreen model (YP3-T28M, YP3-T24M) and the player has no touchscreen. Nothing was written. | Take the package for the player's own model. No switch goes past this. |
 | E162 | YP3 family, WRONG MODEL? PICK ANOTHER or `rockslop-cli board-flag set`: the player's flash (its partition table or device record) names a model that runs another Rockbox than the one picked (a YP3-T28M, and a YP3's flag). Nothing was written. | Pick the player's own model. No brakes: a warning. |
+| E170 | The package's MANIFEST describes a language slot that makes no sense (`lang_slot`, `lang_ids`). | The package is broken. Build it again. |
+| E171 | A language file in the package isn't one this rockslop can read. | Get a newer rockslop, or report it (REPORT A BUG). |
+| E172 | A language file in the package is cut short. | Download the package again. If it stays, report it. |
+| E173 | A language file in the package lacks strings the player's Rockbox needs. | Report it (REPORT A BUG). Pick another language meanwhile. |
+| E174 | A language's name in the package is empty or too long. | Report it (REPORT A BUG). |
+| E175 | The language is too big for the place the player has for it. | Pick another language, and report it (REPORT A BUG). |
+| E176 | A file that the package should have isn't in it. | Download it again. If it stays, report it. |
+| E177 | The package puts the language past the end of the player's flash. Refused. | Do not use this package: report it (REPORT A BUG). |
+| E178 | A language was asked for, but this release's Rockbox is English only. | Leave the language out, or get a newer release. |
+| E179 | CLI: the release doesn't have the language asked for. | Use one of the names the message lists. |
+| E180 | CLI: the language's image could not be written to a file. | Check the folder and the disk's free space. |
 | E201 | CLI: the player did not appear in download mode in time. | Follow the steps again, or raise `--wait`. |
 | E202 | CLI: the player is there, but this user may not open it. | Linux: install the udev rule. macOS: use sudo. Windows (TS17): install WinUSB with Zadig (README, Platform setup, Windows). |
 | E205 | Another tool has the player open. | Close the other tool. |

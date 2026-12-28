@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = NOBEN MODEL NE USTREZA
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Noben model, ki ga rockslop pozna, temu predvajalniku ne da pravilne slike: gre za drug predvajalnik. Naredite triažo, da lahko dobi svoj Rockbox, in ga vrnite na tovarniški firmware.
+the window stays open while rockslop writes to the player
+= okno ostane odprto, dokler rockslop zapisuje v predvajalnik

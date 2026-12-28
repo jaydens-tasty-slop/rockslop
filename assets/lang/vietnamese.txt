@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = KHÔNG MẪU NÀO KHỚP
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Không mẫu nào rockslop biết cho máy này màn hình đúng: đây là một máy khác. Hãy phân tích máy để nó có thể có Rockbox riêng, rồi đưa máy về firmware gốc.
+the window stays open while rockslop writes to the player
+= cửa sổ vẫn mở trong khi rockslop ghi vào máy nghe nhạc

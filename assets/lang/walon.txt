@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = NOL MODÈLE NI CONVENT
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Nol des modèles ki rockslop cnoxhe ni dene ene boune waitchete a cist aparey: c' est èn ôte aparey. Fijhoz l' triaje, po k' i poye aveur si prôpe Rockbox, et rmetoz-l a l' oridjine.
+the window stays open while rockslop writes to the player
+= li fniesse dimeure drovowe tins ki rockslop sicrît so l' aparey

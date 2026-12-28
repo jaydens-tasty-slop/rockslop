@@ -1070,3 +1070,5 @@ Something changed since you said yes, so rockslop wrote nothing. Check the scree
 In its own firmware. Many makers' players look like this on USB: go on only if yours is a {0}.
 # before an unknown player goes to download mode; the way out follows it
 First, how to get out again. rockslop doesn't know your player, so it can't promise that this works.
+# the window was asked to close in the middle of a write (the log says it)
+the window stays open while rockslop writes to the player

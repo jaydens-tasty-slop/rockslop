@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = INGEN MODELL PASSER
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Ingen av modellene rockslop kjenner, gir denne spilleren riktig skjerm: det er en annen spiller. Kjør triage, så den kan få sin egen Rockbox, og sett den tilbake til original.
+the window stays open while rockslop writes to the player
+= vinduet forblir åpent mens rockslop skriver til spilleren

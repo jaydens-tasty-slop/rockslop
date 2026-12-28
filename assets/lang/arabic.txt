@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = لا طراز يناسب
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = لا يعطي أي طراز يعرفه rockslop هذا المشغل شاشة سليمة: إنه مشغل آخر. افحصه ليحصل على Rockbox خاص به، ثم أعده للأصلي.
+the window stays open while rockslop writes to the player
+= تبقى النافذة مفتوحة بينما يكتب rockslop على المشغّل

@@ -182,6 +182,23 @@ fn restore_wants_a_checksum() {
     std::fs::remove_dir_all(&d).unwrap();
 }
 
+/// A raw image may be a first flash: `flash PLAYER IMAGE --effing-send-it`
+/// wants the waiver signed, which --yes doesn't do; a restore never asks.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_raw_image_needs_the_waiver() {
+    let d = scratch("raw");
+    let a = yp3_backup(&d, "yp3-11111111-20261201-000000-stock.bin", 1);
+    let a = a.to_str().unwrap();
+    let (ok, out) = demo(&d, &["--yes", "--effing-send-it", "flash", "yp3", a]);
+    assert!(!ok && out.contains("E805: ") && !out.contains("Writing to the player"), "{out}");
+    let (ok, out) = demo(&d, &["--yes", "--no-backsies", "--effing-send-it", "flash", "yp3", a]);
+    assert!(ok && !out.contains("E805"), "{out}");
+    let (ok, out) = demo(&d, &["--yes", "--effing-send-it", "restore", "yp3", a]);
+    assert!(ok && !out.contains("E805"), "{out}");
+    std::fs::remove_dir_all(&d).unwrap();
+}
+
 /// `restore` with no image: of several backups the player is read first,
 /// then it asks, or stops with the list; one alone is taken; and one that
 /// is damaged is said, and no reason to give up looking.

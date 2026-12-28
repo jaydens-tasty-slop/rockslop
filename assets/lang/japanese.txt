@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = 合う型番がない
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = rockslop が知るどの型番でも画面が正しく出ないので、別のプレーヤーです。専用の Rockbox を作れるようトリアージして、標準に戻してください。
+the window stays open while rockslop writes to the player
+= rockslop がプレーヤーに書き込んでいる間、ウィンドウは開いたままです

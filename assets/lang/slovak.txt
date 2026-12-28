@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = ŽIADNY MODEL NESEDÍ
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Žiadny z modelov, ktoré rockslop pozná, nedáva na tomto prehrávači správny obraz: je to iný prehrávač. Spravte triáž, aby mohol dostať vlastný Rockbox, a vráťte ho na pôvodný firmware.
+the window stays open while rockslop writes to the player
+= okno zostane otvorené, kým rockslop zapisuje do prehrávača

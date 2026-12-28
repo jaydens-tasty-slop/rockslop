@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = WALANG MODELONG TUGMA
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Wala sa mga modelong kilala ng rockslop ang nagbibigay ng tamang screen sa player na ito: ibang player ito. I-triage ito para magkaroon ng sariling Rockbox, at ibalik ito sa stock.
+the window stays open while rockslop writes to the player
+= mananatiling bukas ang window habang nagsusulat ang rockslop sa player

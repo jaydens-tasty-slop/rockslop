@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = EGY MODELL SEM JÓ
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = A rockslop által ismert modellek egyikével sem jó a képernyő: ez egy másik lejátszó. Végezz rajta triázst, hogy saját Rockbox-ot kaphasson, és állítsd vissza a gyárira.
+the window stays open while rockslop writes to the player
+= az ablak nyitva marad, amíg a rockslop a lejátszóra ír

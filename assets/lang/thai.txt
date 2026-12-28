@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = ไม่มีรุ่นที่ตรง
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = ไม่มีรุ่นใดที่ rockslop รู้จักแสดงหน้าจอของเครื่องนี้ได้ถูกต้อง: เป็นเครื่องรุ่นอื่น ให้คัดกรอง เพื่อให้มี Rockbox ของตัวเอง แล้วคืนเครื่องเป็นต้นฉบับ
+the window stays open while rockslop writes to the player
+= หน้าต่างจะเปิดค้างไว้ขณะที่ rockslop กำลังเขียนลงเครื่องเล่น

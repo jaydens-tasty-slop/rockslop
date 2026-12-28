@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = CAP MODEL ENCAIXA
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Cap model que rockslop coneix dona una pantalla correcta: és un altre reproductor. Diagnostica'l perquè pugui tenir el seu Rockbox, i torna'l a l'original.
+the window stays open while rockslop writes to the player
+= la finestra es queda oberta mentre rockslop escriu al reproductor

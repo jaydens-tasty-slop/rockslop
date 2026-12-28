@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = ΔΕΝ ΤΑΙΡΙΑΖΕΙ ΜΟΝΤΕΛΟ
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Κανένα μοντέλο που ξέρει το rockslop δεν δίνει σωστή οθόνη σε αυτή τη συσκευή: είναι άλλη. Κάνε TRIAGE, για να αποκτήσει δικό της Rockbox, και επίστρεψέ τη στο εργοστασιακό.
+the window stays open while rockslop writes to the player
+= το παράθυρο μένει ανοιχτό όσο το rockslop γράφει στη συσκευή

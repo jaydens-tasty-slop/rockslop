@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = NEVIENS MODELIS NEDER
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Neviens rockslop zināms modelis šim atskaņotājam nedod pareizu ekrānu: tas ir cits atskaņotājs. Veic TRIAGE, lai tas var iegūt savu Rockbox, un atgriez to rūpnīcas stāvoklī.
+the window stays open while rockslop writes to the player
+= logs paliek atvērts, kamēr rockslop raksta atskaņotājā

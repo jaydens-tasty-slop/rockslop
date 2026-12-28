@@ -169,7 +169,8 @@ checking it has had. Then come three points:
 You tick each point, then hold **HOLD TO SIGN**. There are no backsies.
 The signature is kept in rockslop's data folder (`waiver`, beside
 `backups/`). `rockslop-cli flash` asks too: you type `NO BACKSIES`, or
-pass `--no-backsies`. `--yes` doesn't sign the waiver. The demo shows the
+pass `--no-backsies`; an image with `--effing-send-it` too. `--yes`
+doesn't sign the waiver. The demo shows the
 waiver on every flash and never saves the signature. Returning to stock
 never asks.
 

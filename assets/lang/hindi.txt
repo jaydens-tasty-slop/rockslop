@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = कोई मॉडल फ़िट नहीं
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = rockslop के जाने किसी भी मॉडल पर इस प्लेयर की स्क्रीन सही नहीं आती: यह कोई और प्लेयर है। इसका TRIAGE करें, ताकि इसे अपना Rockbox मिल सके, और इसे स्टॉक पर लौटाएँ।
+the window stays open while rockslop writes to the player
+= जब तक rockslop प्लेयर पर लिख रहा है, विंडो खुली रहेगी

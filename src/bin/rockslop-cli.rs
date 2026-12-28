@@ -373,7 +373,8 @@ fn main() -> ExitCode {
         // writes one, with its checks off
         Some("flash") if o.send_it && args.len() == 3 && kind_arg(args.get(1)).is_some() && is_image(&args[2]) => {
             let model = Board::from_id(&args[1].to_ascii_lowercase());
-            restore(&o, kind_arg(args.get(1)).unwrap(), model, Some(PathBuf::from(&args[2])))
+            // (it may be a first flash: the waiver, as for a package)
+            waiver(&o).and_then(|_| restore(&o, kind_arg(args.get(1)).unwrap(), model, Some(PathBuf::from(&args[2]))))
         }
         Some("flash") if args.len() <= 3 && target_arg(args.get(1)).is_some() && !Path::new(&args[1]).exists() => {
             package_for(&o, &args).and_then(|(p, named)| flash(&o, &p, named))

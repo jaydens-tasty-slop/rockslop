@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = 没有匹配的型号
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = rockslop 已知的型号都无法让这台播放器正常显示：它是另一种播放器。请诊断它，让它能有自己的 Rockbox，然后恢复原厂。
+the window stays open while rockslop writes to the player
+= rockslop 正在写入播放器，窗口会保持打开

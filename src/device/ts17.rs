@@ -325,7 +325,7 @@ pub fn stock_says() -> Vec<(&'static str, Result<String, String>)> {
     let text = |b: &[u8]| String::from_utf8_lossy(b).chars().map(|c| if c.is_control() { '.' } else { c }).collect::<String>().trim().to_string();
     let mut ask = |cdb: &[u8], len: u8, n: usize| {
         let d = bot.exec(cdb, len, Data::In(n), Duration::from_secs(2))?;
-        if d.len() < n.min(8) { Err(err!(E218, "usb read: empty")) } else { Ok(d) }
+        if d.len() < n.min(8) { Err(super::usb::empty()) } else { Ok(d) }
     };
     let ident = ask(&[0xcc, 0, 0, 0, 0, 0], 6, 11).map(|d| text(&d));
     let disk = ask(&[0x12, 0, 0, 0, 36, 0], 6, 36).map(|d| {

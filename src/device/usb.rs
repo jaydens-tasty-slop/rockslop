@@ -578,6 +578,11 @@ pub fn wait_for(vid: u16, pid: u16, timeout: Duration, mut tick: impl FnMut(f32)
     false
 }
 
+/// The player answered with nothing.
+pub(super) fn empty() -> String {
+    err!(E218, "usb read: empty")
+}
+
 fn usb_err(what: &str, e: rusb::Error) -> String {
     // Windows opens only a device on the WinUSB driver: one on any other
     // driver, or none, is "not supported"
@@ -701,7 +706,7 @@ impl Link {
             }
             let mut buf = vec![0u8; (n - self.pending.len() + 13).div_ceil(self.mps) * self.mps + self.mps * 8];
             match self.h.read_bulk(self.ep_in, &mut buf, left) {
-                Ok(0) => return Err(err!(E218, "usb read: empty")),
+                Ok(0) => return Err(empty()),
                 Ok(k) => self.pending.extend_from_slice(&buf[..k]),
                 Err(e) => return Err(usb_err("usb read", e)),
             }

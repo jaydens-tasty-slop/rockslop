@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = MIKÄÄN MALLI EI SOVI
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Millään rockslopin tuntemalla mallilla näyttö ei näy oikein: se on jokin muu soitin. Tee sille TRIAGE, jotta se voi saada oman Rockboxin, ja palauta se tehdastilaan.
+the window stays open while rockslop writes to the player
+= ikkuna pysyy auki, kun rockslop kirjoittaa soittimeen

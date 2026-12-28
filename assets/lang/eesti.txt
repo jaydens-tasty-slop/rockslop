@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = ÜKSKI MUDEL EI SOBI
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Ükski rockslopile tuntud mudel ei anna õiget ekraanipilti: see on teine mängija. Diagnoosi see, et see saaks oma Rockboxi, ja vii tagasi tehasesse.
+the window stays open while rockslop writes to the player
+= aken jääb avatuks, kuni rockslop mängijasse kirjutab

@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = ЖОДНА МОДЕЛЬ НЕ ПІДХОДИТЬ
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Жодна з відомих rockslop моделей не дає на цьому плеєрі правильного зображення: це інший плеєр. Зробіть тріаж, щоб він міг отримати власний Rockbox, і поверніть штатну прошивку.
+the window stays open while rockslop writes to the player
+= вікно лишається відкритим, поки rockslop записує в плеєр

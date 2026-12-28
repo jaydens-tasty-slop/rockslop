@@ -498,6 +498,12 @@ impl Job {
     fn waiting(&self) -> bool {
         self.need_card || self.need_disk || self.need_rom || self.several || self.need_restart || self.model.is_some()
     }
+
+    /// writing to the player's flash or its card, now
+    fn writes(&self) -> bool {
+        let writing = matches!(self.phase, Some(Phase::Write | Phase::Check | Phase::Sync | Phase::Eject));
+        writing && !self.waiting() && self.ended.is_none()
+    }
 }
 
 /// The SD sync as the card panel shows it.
@@ -1121,6 +1127,17 @@ impl App {
             Screen::Unknown => self.hub.send(Cmd::Survey(true)),
             Screen::Boot | Screen::Quiz => {}
         }
+    }
+
+    /// The window was asked to close: not in the middle of a write, which
+    /// would leave the player or its card half done.
+    pub fn may_close(&mut self) -> bool {
+        let stay = self.hub.busy && self.job.writes();
+        if stay {
+            self.say(Lvl::Warn, tr("the window stays open while rockslop writes to the player"));
+            self.audio.sfx(Sfx::Error);
+        }
+        !stay
     }
 
     fn say(&mut self, l: Lvl, s: impl Into<String>) {

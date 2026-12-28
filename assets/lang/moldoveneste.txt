@@ -1449,3 +1449,5 @@ NO MODEL FITS
 = NU MERGE NICIUN MODEL
 None of the models rockslop knows gives this player a right screen: it is another player. Triage it, so it can get its own Rockbox, and return it to stock.
 = Niciun model cunoscut de rockslop nu dă acestui player un ecran corect: este alt player. Diagnosticați-l, ca să poată primi un Rockbox al lui, și readuceți-l la original.
+the window stays open while rockslop writes to the player
+= fereastra rămâne deschisă cât timp rockslop scrie pe aparat

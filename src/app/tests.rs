@@ -414,6 +414,28 @@ fn the_screen_after_a_pick() {
     assert!(b.app.screen_ask == ScreenAsk::Off && b.app.tried.is_empty() && !b.app.repick_open);
 }
 
+/// The window closes at any time but in the middle of a write to the
+/// player or its card.
+#[test]
+fn the_window_stays_open_during_a_write() {
+    let mut b = Bench::new(false);
+    assert!(b.app.may_close());
+    b.app.hub.busy = true;
+    use Phase::*;
+    for (p, may) in [(Connect, true), (Backup, true), (Verify, true), (Write, false), (Check, false), (Reboot, true), (Sync, false), (Eject, false), (Done, true)] {
+        b.app.job.phase = Some(p);
+        let said = b.app.log.len();
+        assert_eq!(b.app.may_close(), may, "{p:?}");
+        assert_eq!(b.app.log.len() > said, !may, "{p:?}: it says why");
+    }
+    // the card step waiting for a card, and a job that failed in a write
+    b.app.job.phase = Some(Sync);
+    b.app.job.need_card = true;
+    assert!(b.app.may_close());
+    b.app.job = Job { phase: Some(Write), ended: Some(1.0), ..Default::default() };
+    assert!(b.app.may_close());
+}
+
 /// A stock version rockslop doesn't list: once a model's screen is right,
 /// its owner may report it, once.
 #[test]
