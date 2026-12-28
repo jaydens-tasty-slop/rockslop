@@ -256,7 +256,8 @@ impl Report {
     /// model rockslop knows, a bug report.
     pub fn url(&self) -> String {
         match &self.known {
-            Some(m) => crate::issue_url(&format!("{m}: "), &self.body),
+            // (cut at the end, if it must be: what decides an install is first)
+            Some(m) => crate::issue_form_url(None, "body", &format!("{m}: "), &self.body),
             None => crate::issue_form_url(Some("new-player.yml"), "rockslop", &self.title, &self.body),
         }
     }
@@ -388,22 +389,35 @@ impl Archive {
             s += "What went wrong? (what you did, and what happened)\n\n";
         }
         s += &format!("Triage from rockslop {} ({} {}, {} UTC)\n\n", crate::VERSION, std::env::consts::OS, std::env::consts::ARCH, self.stamp);
+        // the file's name only: its folder names the user's account
+        let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        s += &format!("Please attach {file}: drag the file itself in, its name alone doesn't bring it (rockslop shows where it saved it).\n\n");
+        // (a serial that isn't a chip's own, the same on each, may be the unit's)
+        let mut u = u.clone();
+        let own = u.serial.as_deref().is_some_and(|s| ![yp3::SERIAL_SL6801, yp3::SERIAL_SL6806, yp3::SERIAL_SL6806_STOCK].contains(&s));
+        if own {
+            u.serial = Some("left out here".into());
+        }
         s += &format!("- USB: {}\n", u.describe());
-        s += &format!("- What: {}\n", self.class.label(u));
+        s += &format!("- What: {}\n", self.class.label(&u));
+        // what decides an install first: a long text is cut from its end
+        let place = |k: &str| crate::device::prints::FIRST.iter().position(|f| *f == k);
+        let mut first: Vec<_> = self.facts.iter().filter_map(|(k, v)| Some((place(k)?, k, v))).collect();
+        first.sort_by_key(|f| f.0);
+        for (_, k, v) in first {
+            s += &format!("- {k}: {v}\n");
+        }
         for (q, a) in &self.answers {
             s += &format!("- {q} {a}\n");
         }
-        for (k, v) in &self.facts {
+        for (k, v) in self.facts.iter().filter(|f| place(&f.0).is_none()) {
             s += &format!("- {k}: {v}\n");
         }
         for (n, d, _) in &self.files {
             s += &format!("- {n}: {} bytes, sha256 {}\n", d.len(), &hex(&sha256(d))[..16]);
         }
-        // the file's name only: its folder names the user's account
-        let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        s += &format!("\nPlease attach {file} (rockslop shows where it saved it).\n");
         if self.has_firmware() {
-            s += &format!("{KIT_PRIVATE} If you'd rather not post that publicly, email it to {KIT_EMAIL} instead, with the issue's number in the subject.\n");
+            s += &format!("\n{KIT_PRIVATE} If you'd rather not post that publicly, email it to {KIT_EMAIL} instead, with the issue's number in the subject.\n");
         }
         s
     }

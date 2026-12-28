@@ -550,6 +550,46 @@ pub fn boot(kind: Kind, img: &[u8]) -> Boot {
     }
 }
 
+/// Whether rockslop knows a part of a boot region, and whose it is.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Known {
+    Of(Vec<Board>),
+    No,
+    /// a family rockslop has no list for
+    NoList,
+}
+
+/// The SL6806 boot regions of `BOOTS` in their two parts: the boot loader
+/// below the table, and the table (`table_line`). For triage's report; a
+/// player is still only known by the whole.
+const SL6806_PARTS: &[(Board, &str, &str)] = &[
+    (Board::Yp4, "0576b660d86b481c5c0807d6eaaee02d3e7cfbb9fa35d2ba7f54419e7ddb8b30", "b813ca82fa7c0aa5232e9bf284ddfde2c5b931e74aec1c31ffba7d4aa1476917"),
+    (Board::D30, "0576b660d86b481c5c0807d6eaaee02d3e7cfbb9fa35d2ba7f54419e7ddb8b30", "6536c08cb008489205f7b5cfe99d3a8109d77a22b5f2bda78e2ad84f4da311c8"),
+    (Board::M7, "cd43935c6cfe659fae1de385781184545c2c6c4d8f391fed7c09fe177af8c6d0", "074b1a7e72b631eae6305bbe8bf48bc076bb3c0b2d577429b48f63dbdfbe18a5"),
+];
+
+/// Whose an image's boot loader is, and whose its partition table, each by
+/// itself: which of the two is new.
+pub fn parts_known(kind: Kind, img: &[u8]) -> (Known, Known) {
+    use super::prints::either;
+    let sum = |a: usize, b: usize| img.get(a..b).map(digest);
+    match kind {
+        Kind::Yp3 => {
+            let row = |k: usize, h: Option<String>| either(each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && h.as_deref() == Some(r[k].2)).map(|(b, _)| *b)));
+            (row(0, sum(0, 0xD000)), row(1, sum(0xD000, 0xD01C)))
+        }
+        Kind::Yp4 => {
+            let loader = super::sl6806::partitions(img).and_then(|(at, _)| sum(0, at as usize));
+            let table = table_line(kind, img).map(|t| digest(&t));
+            let row = |h: Option<String>, of: fn(&(Board, &'static str, &'static str)) -> &'static str| either(SL6806_PARTS.iter().filter(|p| h.as_deref() == Some(of(p))).map(|p| p.0).collect());
+            // (the whole known, so are both)
+            let whole = |k| if let (Known::No, Boot::Is(b)) = (&k, boot(kind, img)) { Known::Of(vec![b]) } else { k };
+            (whole(row(loader, |p| p.1)), whole(row(table, |p| p.2)))
+        }
+        Kind::Ts17 => (if super::ts17::other_loader(img).is_none() { Known::Of(vec![Board::Ts17, Board::Ts28]) } else { Known::No }, Known::NoList),
+    }
+}
+
 /// Whether an SL6801 image's boot loader (below the partition table) is
 /// one rockslop knows, whatever its table says.
 pub fn known_loader(img: &[u8]) -> bool {

@@ -70,6 +70,10 @@ just say "this is a YP3-S: install") or build a new one remotely.
   the stock RE: no panel reads from triage until a read-back path is
   proven. Speaker and whether the slide switch cuts the battery are
   questions for the quiz, not the key test.
+- The pasted report judges an install without the kit (src/device/prints.rs).
+  Still missing there: the SL6806's and the Lark's key levels (no key test
+  yet), their panel records, the SL6806's version name (only its build time)
+  and the Lark's version.
 
 ## Bug: the card sync can take another player's card (Ts17, 2026-12-18)
 `rockslop-cli flash PACKAGE --yes` (f3ecad7, on the bench laptop) flashed

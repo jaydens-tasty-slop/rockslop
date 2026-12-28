@@ -27,11 +27,16 @@ pub const TABLE: u32 = 0xD000;
 /// up to 8 of 16 bytes, each a name, an offset and a length (a slot with
 /// no name is skipped).
 pub fn entries(img: &[u8]) -> Vec<([u8; 4], u32, u32)> {
+    entries_at(img, TABLE)
+}
+
+/// The same of a table at `table`.
+pub fn entries_at(img: &[u8], table: u32) -> Vec<([u8; 4], u32, u32)> {
     let word = |a: usize| img.get(a..a + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     (0..8)
-        .map(|i| TABLE as usize + 16 + 16 * i)
+        .filter_map(|i| (table as usize).checked_add(16 + 16 * i))
         .filter_map(|e| {
-            let name: [u8; 4] = img.get(e..e + 4)?.try_into().ok()?;
+            let name: [u8; 4] = img.get(e..e.checked_add(4)?)?.try_into().ok()?;
             name.iter().all(u8::is_ascii_alphanumeric).then_some((name, word(e + 4)?, word(e + 8)?))
         })
         .collect()

@@ -9,7 +9,7 @@ body:
     id: rockslop
     attributes:
       label: What rockslop saw
-      description: rockslop fills this in when it opens this form. It holds no firmware, no Bluetooth address and nothing else that is only your player's.
+      description: rockslop fills this in when it opens this form. It holds no firmware, no Bluetooth address and nothing else that is only your player's. Leave it as it is. There is no file to attach.
       render: text
     validations:
       required: true

@@ -411,6 +411,118 @@ fn charger_safe(kind: Kind) {
 /// a package's (`TABLE`). On another layout the boot loader reaches into
 /// what would be written, and the boot ROM won't start a broken one
 /// (clean-room facts F-0298..F-0300): never, whatever the brakes.
+/// The refusals of a CPU, and of a flash chip, that aren't the family's.
+fn wrong_cpu(what: &str) -> String {
+    err!(E262, "CPU check failed: {what}")
+}
+
+fn wrong_flash(what: &str) -> String {
+    err!(E263, "FLASH check failed: {what}")
+}
+
+/// The probe's look at where a player's flash (its start, `head`; the TS17
+/// family's descrambled) puts the firmware: what it found, or what is wrong
+/// and the refusal. (The YP3 family's is checked after the backup.)
+fn nor(kind: Kind, head: &[u8]) -> Result<String, (String, String)> {
+    let failed = |v: &str| format!("NOR check failed: {v}");
+    match kind {
+        Kind::Yp3 => Ok("2 MiB".into()),
+        Kind::Yp4 => match sl6806::window(head) {
+            Some((lo, hi)) => Ok(format!("4 MiB, FIRM @ 0x{lo:X}, PSMP @ 0x{hi:X}")),
+            None => {
+                let v = "no boot header and partition table rockslop knows";
+                Err((v.into(), err!(E268, "{}", failed(v))))
+            }
+        },
+        // the firmware goes in fw0_sys: refuse a player whose table puts it
+        // anywhere else (another model, another layout)
+        Kind::Ts17 => match head.get(0x1000..).and_then(|t| (t.get(..4)? == b"ACPT").then(|| ts17::partition(t, "fw0_sys"))) {
+            None => {
+                let v = "no ACPT partition table at 0x1000";
+                Err((v.into(), err!(E264, "{}", failed(v))))
+            }
+            Some(Some((off, size))) if (off, off.wrapping_add(size)) == ts17::WRITABLE => Ok("4 MiB, fw0_sys @ 0x14000".into()),
+            Some(p) => {
+                let v = match p {
+                    Some((o, s)) => format!("fw0_sys at 0x{o:X} +0x{s:X}, not 0x{:X} +0x{:X}", ts17::SYS, ts17::WRITABLE.1 - ts17::SYS),
+                    None => "no fw0_sys in the partition table".into(),
+                };
+                let e = err!(E265, "{}", failed(&v));
+                Err((v, e))
+            }
+        },
+    }
+}
+
+/// Where rockslop may write on this player.
+fn window_of(kind: Kind, cur: &[u8]) -> Result<(u32, u32), String> {
+    backup::window(kind, cur).ok_or_else(|| err!(E269, "this player's partition table isn't one rockslop knows: nothing was written"))
+}
+
+/// The refusal for a model with no Rockbox package yet.
+fn no_port(b: board::Board) -> String {
+    err!(
+        E159,
+        "the {} isn't supported yet: no Rockbox package is for it. Its port is followed in {}/{}. Nothing was written",
+        b.name(),
+        crate::ISSUES,
+        b.port_issue().unwrap_or_default()
+    )
+}
+
+/// `id`, if it is a TS17 or TS28 (as the flash has it: `named`), unknown if
+/// its boot loader isn't theirs. The other families' as it is. Every
+/// maker's Actions players answer alike on USB, and others have this chip:
+/// only the flash says which player it is.
+fn lark_only(named: &board::Ident, id: board::Ident, cur: &[u8]) -> Result<board::Ident, String> {
+    if named.kind != Kind::Ts17 {
+        return Ok(id);
+    }
+    if !named.known() {
+        return Err(err!(E163, "this Actions player is not a TS17 or TS28 ({}): their Rockbox can't run on it. Nothing was written", named.why));
+    }
+    Ok(match ts17::other_loader(cur) {
+        Some(sum) => board::Ident { boards: Vec::new(), why: format!("{}, but a boot loader rockslop doesn't know, sha256 {}", id.why, &sum[..16]), ..id },
+        None => id,
+    })
+}
+
+/// Which of `flash`'s checks stops an ordinary install on this player, for
+/// triage's report (`id`: what its flash says it is; `chip`: the refusal of
+/// its flash chip or CPU, if one isn't known). Only those that go by
+/// the player, not by the package.
+pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<String>) -> String {
+    let names = |b: &[board::Board]| b.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or ");
+    let checks = move || -> Result<String, String> {
+        chip.map_or(Ok(()), Err)?;
+        let head = if kind == Kind::Ts17 { ts17::head_in_cells(cur) } else { cur.to_vec() };
+        nor(kind, &head).map_err(|e| e.1)?;
+        window_of(kind, cur)?;
+        let mut named = id.clone();
+        let new_stock = board::new_stock(kind, cur);
+        if let Some(b) = &new_stock {
+            named.boards = b.clone();
+        }
+        let id = lark_only(&named, named.clone(), cur)?;
+        same_layout(kind, cur, None)?;
+        let new = new_stock.is_some() || board::new_version(kind, cur);
+        if new || kind == Kind::Yp3 && in_partition(cur, flag::SECTOR, flag::END) {
+            flag_room(cur)?;
+        }
+        match &id.boards[..] {
+            [] if new => Ok("none: a new stock version, and its owner is asked which model it is".into()),
+            [] => Err(board::unknown(&id)),
+            [b] if b.port_issue().is_some() => Err(no_port(*b)),
+            b => Ok(format!("none, with a package for the {}", names(b))),
+        }
+    };
+    match checks() {
+        Ok(s) => format!("what stops an ordinary install: {s}"),
+        // (MODEL has the why)
+        Err(e) => format!("what stops an ordinary install: {}", e.replace(&format!(" ({})", id.why), "").replace(". Nothing was written", "")),
+    }
+}
+
 fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String> {
     let at = yp3::table_elsewhere(cur);
     if kind != Kind::Yp3 || at == img.and_then(yp3::table_elsewhere) {
@@ -552,7 +664,7 @@ impl Real {
             ev.probe(k, v.clone(), Some(false));
             v
         };
-        let cpu_fail = |id: u32| err!(E262, "CPU check failed: {}", fail("CPU", format!("CPUID {id:08x}")));
+        let cpu_fail = |id: u32| wrong_cpu(&fail("CPU", format!("CPUID {id:08x}")));
         let low_battery = |mv: u32| err!(E270, "battery too low to flash safely ({})", mv_text(Some(mv)));
         match d {
             Dev::Yp3(y) => {
@@ -574,7 +686,7 @@ impl Real {
                     Some((name, _)) => ev.probe("FLASH", format!("{name} 2 MiB ({:02x} {:02x} {:02x})", j[0], j[1], j[2]), Some(true)),
                     None => {
                         let v = format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]);
-                        ev.past(err!(E263, "FLASH check failed: {}", fail("FLASH", v)))?;
+                        ev.past(wrong_flash(&fail("FLASH", v)))?;
                     }
                 }
                 // which board: the table's header, else the settings
@@ -621,23 +733,15 @@ impl Real {
                 ev.probe("CPU", format!("CORTEX-M4F r0p1 (0x{cpuid:08X})"), Some(true));
                 t.nor_setup(false)?;
                 let head = t.read_chunk(0)?;
-                if &head[0x1000..0x1004] != b"ACPT" {
-                    ev.past(err!(E264, "NOR check failed: {}", fail("NOR", "no ACPT partition table at 0x1000".into())))?;
-                }
                 // the TS28 has the same chip and layout: only its model name differs
                 // which model: the TS17, the TS28, or another (the flash
                 // refuses that unless the user goes ahead)
                 model_line(&board::lark(ts17::model(&head).as_deref()), ev);
-                // the firmware goes in fw0_sys: refuse a player whose table
-                // puts it anywhere else (another model, another layout)
-                match ts17::partition(&head[0x1000..], "fw0_sys") {
-                    Some((off, size)) if (off, off + size) == ts17::WRITABLE => ev.probe("NOR", "4 MiB, fw0_sys @ 0x14000", Some(true)),
-                    p => {
-                        let v = match p {
-                            Some((o, s)) => format!("fw0_sys at 0x{o:X} +0x{s:X}, not 0x{:X} +0x{:X}", ts17::SYS, ts17::WRITABLE.1 - ts17::SYS),
-                            None => "no fw0_sys in the partition table".into(),
-                        };
-                        ev.past(err!(E265, "NOR check failed: {}", fail("NOR", v)))?;
+                match nor(Kind::Ts17, &head) {
+                    Ok(v) => ev.probe("NOR", v, Some(true)),
+                    Err((v, e)) => {
+                        fail("NOR", v);
+                        ev.past(e)?;
                     }
                 }
                 let (mv, charging, stopped) = t.charger_guard()?;
@@ -657,9 +761,12 @@ impl Real {
                 ev.probe("USB", format!("301a:2800 SMTLINK (serial {})", r.serial().unwrap_or_default()), Some(true));
                 ev.probe("CHIP", "SL6806", Some(true));
                 let head = r.header()?;
-                match sl6806::window(&head) {
-                    Some((lo, hi)) => ev.probe("NOR", format!("4 MiB, FIRM @ 0x{lo:X}, PSMP @ 0x{hi:X}"), Some(true)),
-                    None => return Err(err!(E268, "NOR check failed: {}", fail("NOR", "no boot header and partition table rockslop knows".into()))),
+                match nor(Kind::Yp4, &head) {
+                    Ok(v) => ev.probe("NOR", v, Some(true)),
+                    Err((v, e)) => {
+                        fail("NOR", v);
+                        return Err(e);
+                    }
                 }
                 let mut unit = Vec::new();
                 let (lo, hi) = Kind::Yp4.geometry().unit;
@@ -1159,7 +1266,7 @@ impl Real {
 
         let cur = self.dump(&mut d, ev)?;
         let bk = self.keep_backup(kind, &cur, ev)?;
-        let win = backup::window(kind, &cur).ok_or_else(|| err!(E269, "this player's partition table isn't one rockslop knows: nothing was written"))?;
+        let win = window_of(kind, &cur)?;
         // which board, from the whole flash: is the package for it? (a YP4
         // and a D30 look the same there, and a YP3 and a YP3-A in a build
         // both run: the model the user picked decides)
@@ -1184,16 +1291,7 @@ impl Real {
             id = board::Ident { boards: vec![m], why: format!("{}, picked as the {}", id.why, m.name()), ..id };
         }
         model_line(&id, ev);
-        if kind == Kind::Ts17 {
-            // every maker's Actions players answer alike on USB, and others
-            // have this chip: only the flash says which player it is
-            if !named.known() {
-                return Err(err!(E163, "this Actions player is not a TS17 or TS28 ({}): their Rockbox can't run on it. Nothing was written", named.why));
-            }
-            if let Some(sum) = ts17::other_loader(&cur) {
-                id = board::Ident { boards: Vec::new(), why: format!("{}, but a boot loader rockslop doesn't know, sha256 {}", id.why, &sum[..16]), ..id };
-            }
-        }
+        let mut id = lark_only(&named, id, &cur)?;
         same_layout(kind, &cur, None)?;
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
@@ -1259,13 +1357,7 @@ impl Real {
             Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
             Err(None) => ev.past(board::unknown(&id))?,
             // a model with no build yet: no release will do
-            Err(Some(b)) if b.port_issue().is_some() => ev.past(err!(
-                E159,
-                "the {} isn't supported yet: no Rockbox package is for it. Its port is followed in {}/{}. Nothing was written",
-                b.name(),
-                crate::ISSUES,
-                b.port_issue().unwrap_or_default()
-            ))?,
+            Err(Some(b)) if b.port_issue().is_some() => ev.past(no_port(b))?,
             Err(Some(b)) => ev.past(err!(
                 E156,
                 "this package is not for the {} (it is for {}): get a newer release. Nothing was written",
@@ -1611,13 +1703,17 @@ impl Real {
             Some(kind) => {
                 let _l = dev_lock(kind)?;
                 let mut d = self.connect(kind, false, ev)?;
-                facts(&mut d, &mut a, ev)?;
+                let chip = facts(&mut d, &mut a, ev)?;
                 let g = kind.geometry();
                 ev.send(Event::Layout { sectors: g.size / g.sector, sector_size: g.sector });
                 let img = self.dump(&mut d, ev)?;
                 let id = board::from_image(kind, &img);
                 ev.probe("MODEL", format!("{} ({})", id.label(), id.why), None);
                 a.model(&id);
+                for (k, v) in super::prints::of(kind, &img) {
+                    a.fact(k, v);
+                }
+                a.fact("VERDICT", verdict(kind, &img, &id, chip));
                 a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
                 boot_rom(&mut d, &mut a, ev)?;
                 helpers(&mut d, &mut a, ev)?;
@@ -1677,8 +1773,11 @@ fn actions_stock(usb: &usb::Plugged, a: &mut triage::Archive, ev: &Sink) -> Resu
 }
 
 /// What the player says about itself, for triage: read only, no pass or
-/// fail (the helpers the reads take go to RAM, as for any backup).
-fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+/// fail (the helpers the reads take go to RAM, as for any backup). Returns
+/// what an install would refuse of them, if anything (`verdict`).
+fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<Option<String>, String> {
+    let cpu_is = |id: u32, want: u32| (id != want).then(|| wrong_cpu(&format!("CPUID {id:08x}")));
+    let mut stop = None;
     ev.phase(Phase::Probe);
     let mut put = |k: &str, v: String| {
         ev.probe(k, v.clone(), None);
@@ -1688,9 +1787,12 @@ fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> 
         Dev::Yp3(y) => {
             put("USB", y.inquiry()?);
             put("SERIAL", y.serial.clone().unwrap_or_default());
-            put("CPU", format!("CPUID 0x{:08X}", y.info()?[8]));
+            let cpu = y.info()?[8];
+            put("CPU", format!("CPUID 0x{cpu:08X}"));
             let j = y.jedec()?;
-            put("FLASH", format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]));
+            let jedec = format!("JEDEC {:02x} {:02x} {:02x}", j[0], j[1], j[2]);
+            stop = cpu_is(cpu, yp3::CPUID).or_else(|| yp3::chip(j).is_none().then(|| wrong_flash(&jedec)));
+            put("FLASH", jedec);
             // the third byte is the size's log2: the payload reads 2 MiB
             if (0x16..0x20).contains(&j[2]) {
                 a.todo(&format!("flash: the chip is {} MiB; rockslop's payload reads only its first 2 MiB", 1u32 << (j[2] - 20)));
@@ -1699,11 +1801,13 @@ fn facts(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> 
         Dev::Ts17(t) => {
             put("CHIP", format!("0x{:04X}", t.identify()?));
             t.install()?;
-            put("CPU", format!("CPUID 0x{:08X}", t.read32(0xE000_ED00)?));
+            let cpu = t.read32(0xE000_ED00)?;
+            put("CPU", format!("CPUID 0x{cpu:08X}"));
+            stop = cpu_is(cpu, ts17::CPUID);
         }
         Dev::Yp4(r) => put("SERIAL", r.serial().unwrap_or_default()),
     }
-    Ok(())
+    Ok(stop)
 }
 
 /// The chip's boot ROM, where a read path rockslop has reaches it: the
@@ -1747,11 +1851,15 @@ fn helpers(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String
             if let Err(e) = keys(y, a, ev) {
                 ev.send(Event::Keys(None));
                 ev.warn(format!("key test: {e}"));
+                a.fact("KEY LEVELS", "not measured: the key test stopped");
                 a.todo(&format!("keys: the key test stopped ({e})"));
             }
             a.todo(triage::LATER_SL6801);
         }
-        Dev::Ts17(_) | Dev::Yp4(_) => a.todo(triage::LATER),
+        Dev::Ts17(_) | Dev::Yp4(_) => {
+            a.fact("KEY LEVELS", "not measured: no key test for this chip yet");
+            a.todo(triage::LATER);
+        }
     }
     Ok(())
 }
@@ -1772,6 +1880,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     let Some((rest, steps)) = r? else {
         back?;
         ev.warn("key test: not started, so left out");
+        a.fact("KEY LEVELS", "not measured: the key test wasn't started");
         a.todo("keys: the key test wasn't started");
         return Ok(());
     };
@@ -1782,10 +1891,11 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     if let Some(n) = named {
         a.fact("OTHER KEYS", n);
     }
-    // the model flag another model's than the keys: the owner picked wrong
     let idle = sl6801_triage::idle(&rest);
     let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
     let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), vol_up: press("vol+"), vol_down: press("vol-") });
+    a.fact("KEY LEVELS", sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name)));
+    // the model flag another model's than the keys: the owner picked wrong
     if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?)) {
         if f.board != k {
             let s = format!("Rockbox is set to the {}, but the keys are a {}'s: rockslop-cli board-flag set {}", f.board.name(), k.name(), k.id());
@@ -1876,12 +1986,7 @@ fn one_key(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls, id
         _ => None,
     };
     let read = match got {
-        Some(Some(p)) => format!(
-            "{}{}{}",
-            p.ladder.map_or("ladder at rest".into(), |l| format!("0x{l:03x}")),
-            if p.pad_up { " pad low" } else { "" },
-            if p.pad_dn { " pad high" } else { "" }
-        ),
+        Some(Some(p)) => p.read(),
         Some(None) => "not on the player".into(),
         None => "not seen".into(),
     };

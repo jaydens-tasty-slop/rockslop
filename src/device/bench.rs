@@ -2118,6 +2118,77 @@ mod tests {
         assert!(!r.firmware && !r.body.contains("TS17"), "{}", r.body);
     }
 
+    /// Triage's report as `Real::triage` puts it together from a flash.
+    fn report_of(kind: Kind, img: &[u8], data: &Path) -> crate::triage::Report {
+        let id = crate::device::board::from_image(kind, img);
+        let mut a = crate::triage::Archive::new(&crate::triage::in_download_mode(kind), &[("Does it have a touchscreen?".into(), "NO".into())]);
+        a.fact("CPU", "CPUID 0x410FC241");
+        a.model(&id);
+        for (k, v) in crate::device::prints::of(kind, img) {
+            a.fact(k, v);
+        }
+        a.fact("VERDICT", super::super::real::verdict(kind, img, &id, None));
+        a.fact("KEY LEVELS", ["up", "down", "left", "right", "center", "vol+", "vol-", "m", "power", "other 1"].map(|k| format!("{k} ladder at rest pad high")).join(", "));
+        a.add("flash.bin", img.to_vec(), "the whole SPI NOR");
+        a.save(data).unwrap()
+    }
+
+    /// The report alone says what an install would: the check it names is
+    /// the one that refuses the player, which part of the boot region is
+    /// new is said, nothing in it comes from the unit's own sectors, and
+    /// the link has room for it all.
+    #[test]
+    fn a_report_without_its_kit_can_be_judged() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("report"));
+        // the refusals that go by the player, whatever the package
+        const PLAYER: [&str; 9] = ["E158", "E159", "E163", "E167", "E264", "E265", "E268", "E269", "E304"];
+        let line = |b: &str, k: &str| b.lines().find(|l| l.starts_with(&format!("- {k}: "))).unwrap_or_default().to_string();
+        for s in &all {
+            let r = there(&dir, &stands, || report_of(s.kind, &s.flash, &dir));
+            let verdict = line(&r.body, "VERDICT");
+            let said = PLAYER.iter().find(|c| verdict.contains(**c)).copied();
+            println!("{:<44} {verdict}", s.name);
+            for (_, p) in packages(s.kind, &all, &dir) {
+                let (got, _) = job(s, flash(s.kind, p, false), false, &dir.join("data"), &stands);
+                let code = got.err().and_then(|e| PLAYER.iter().find(|c| e.starts_with(**c)).copied());
+                // (these packages are for the models with no release, too)
+                assert_eq!(said.filter(|c| *c != "E159"), code, "{}: {verdict}", s.name);
+            }
+            assert_eq!(said.is_none(), verdict.contains("install: none"), "{verdict}");
+            let mut other = s.flash.clone();
+            let (a, b) = s.kind.geometry().unit;
+            lay(&mut other, a as usize, &noise(99, (b - a) as usize));
+            let same = there(&dir, &stands, || report_of(s.kind, &other, &dir));
+            let facts = |b: &str| b.lines().filter(|l| l.starts_with("- ") && !l.starts_with("- flash.bin")).map(str::to_string).collect::<Vec<_>>();
+            assert_eq!(facts(&r.body), facts(&same.body), "{}: nothing of the unit's own", s.name);
+            let url = r.url();
+            assert!(url.len() < 6500 && url.contains("VERDICT") && !url.contains("clipboard"), "{}: {}", s.name, url.len());
+        }
+        let of = |n: &str, k: &str| {
+            let s = all.iter().find(|s| s.name.starts_with(n)).unwrap();
+            line(&there(&dir, &stands, || report_of(s.kind, &s.flash, &dir)).body, k)
+        };
+        println!("{}", there(&dir, &stands, || report_of(Kind::Yp3, &all[0].flash, &dir)).body);
+        let (loader, build) = (of("YP3 (", "BOOT LOADER"), of("YP3 (", "BUILD"));
+        assert!(loader.contains("known: YP3") && loader.contains("YP3-S") && !loader.contains("YP3-V"), "{loader}");
+        assert!(build.contains("listed: yp3_2.0.43"), "{build}");
+        assert!(of("unknown build", "MODEL").contains("a boot loader and a partition table rockslop doesn't know"));
+        assert!(of("known boot loader, FIRM at 0x10000", "MODEL").contains("a partition table rockslop doesn't know, with a boot loader it knows"));
+        assert!(of("known boot loader, FIRM at 0x10000", "PARTITIONS").contains("FIRM 0x10000+0x170000, PSMP 0x1fc000+0x4000"));
+        assert!(of("table at 0x11000", "TABLE").contains("at 0x11000"));
+        assert!(of("YP4 (", "BOOT LOADER").contains("known: YP4") && of("TS28", "RECORD").contains("model text xlx_TS28"));
+    }
+
+    /// `ROCKSLOP_REPORT_OF=FILE`: the report a flash dump gives, printed.
+    #[test]
+    fn a_real_dumps_report() {
+        let Some(p) = std::env::var_os("ROCKSLOP_REPORT_OF") else { return };
+        let img = std::fs::read(p).unwrap();
+        let kind = [Kind::Yp3, Kind::Yp4, Kind::Ts17].into_iter().find(|k| k.geometry().size as usize == img.len() && (*k != Kind::Yp4 || img.starts_with(b"HLKJ"))).expect("a whole flash");
+        println!("{}", report_of(kind, &img, &scratch("report-of")).body);
+    }
+
     /// The charger guard, which looks at every player left in download
     /// mode, and the other jobs: nothing is loaded into another chip.
     #[test]

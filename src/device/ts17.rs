@@ -110,20 +110,45 @@ pub fn check_app(plain: &[u8]) -> Result<(), String> {
 /// the entry count (u16 at 8) and size (u16 at 10, 24); each entry is an
 /// 8-byte name, four type/flag bytes, then offset and size (u32 LE).
 pub fn partition(table: &[u8], name: &str) -> Option<(u32, u32)> {
+    partitions(table)?.into_iter().find(|p| p.0 == name).map(|p| (p.1, p.2))
+}
+
+/// All of its entries: name, offset, size.
+fn partitions(table: &[u8]) -> Option<Vec<(String, u32, u32)>> {
+    let u32_at = |e: &[u8], o: usize| u32::from_le_bytes([e[o], e[o + 1], e[o + 2], e[o + 3]]);
+    let entries = table.get(16..table_len(table)?)?.chunks_exact(24);
+    Some(
+        entries
+            .map(|e| {
+                let n = &e[..8];
+                let n = &n[..n.iter().position(|&b| b == 0).unwrap_or(8)];
+                (String::from_utf8_lossy(n).into_owned(), u32_at(e, 12), u32_at(e, 16))
+            })
+            .collect(),
+    )
+}
+
+/// Its header and entries, in bytes.
+fn table_len(table: &[u8]) -> Option<usize> {
     if table.get(..4)? != b"ACPT" {
         return None;
     }
     let u16_at = |o: usize| table.get(o..o + 2).map(|b| u16::from_le_bytes([b[0], b[1]]) as usize);
     let (count, size) = (u16_at(8)?, u16_at(10)?);
-    if size != 24 {
-        return None;
-    }
-    let u32_at = |e: &[u8], o: usize| u32::from_le_bytes([e[o], e[o + 1], e[o + 2], e[o + 3]]);
-    table.get(16..16 + count * size)?.chunks_exact(size).find_map(|e| {
-        let n = &e[..8];
-        let n = &n[..n.iter().position(|&b| b == 0).unwrap_or(8)];
-        (n == name.as_bytes()).then(|| (u32_at(e, 12), u32_at(e, 16)))
-    })
+    (size == 24).then_some(16 + count * size)
+}
+
+/// A dump's first 0x1400 bytes, descrambled: the head the probe reads.
+pub fn head_in_cells(img: &[u8]) -> Vec<u8> {
+    Rdm::new().decode(img.get(..0x1400).unwrap_or(&[]), XIP_RUN)
+}
+
+/// A dump's partition table, descrambled: its bytes and its entries.
+pub fn table_in_cells(img: &[u8]) -> Option<(Vec<u8>, Vec<(String, u32, u32)>)> {
+    let mut t = Rdm::new().decode(img.get(0x1000..0x1200)?, XIP_RUN);
+    let parts = partitions(&t)?;
+    t.truncate(table_len(&t)?);
+    Some((t, parts))
 }
 pub const CPUID: u32 = 0x410F_C241;
 

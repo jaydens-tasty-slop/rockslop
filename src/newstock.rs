@@ -51,7 +51,7 @@ impl NewStock {
 
 /// The version stock names itself by: "yp3_2.0.43", and the build time
 /// after it, if it is there in plain text.
-fn version(firm: &[u8]) -> Option<String> {
+pub(crate) fn version(firm: &[u8]) -> Option<String> {
     let at = firm.windows(5).position(|w| w.starts_with(b"yp3_") && w[4].is_ascii_digit())?;
     let run = |from: usize, ok: &dyn Fn(u8) -> bool, most: usize| firm[from..].iter().take(most).take_while(|b| ok(**b)).count();
     let name = 4 + run(at + 4, &|b| b.is_ascii_digit() || b == b'.', 12);

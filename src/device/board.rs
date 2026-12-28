@@ -380,7 +380,8 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             None => none(format!("the {}'s boot loader and partition table, {unknown}", names(&bs))),
         },
         Boot::Unknown => none(format!(
-            "{what}, a boot loader or partition table rockslop doesn't know: another model, or a stock version it hasn't seen{}",
+            "{what}, {}: another model, or a stock version it hasn't seen{}",
+            super::prints::new_part(kind, img),
             looks_like(kind, img)
         )),
         Boot::Unchecked => {
@@ -429,9 +430,14 @@ pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
     new.then(|| from_settings(kind, flag_unit(kind, img)).told().to_vec())
 }
 
+/// The device record in a YP3-family image.
+pub fn record_of(img: &[u8]) -> Option<String> {
+    device_record(flag_unit(Kind::Yp3, img))
+}
+
 /// No device record, or one of a model rockslop knows.
 fn record_known(img: &[u8]) -> bool {
-    device_record(flag_unit(Kind::Yp3, img)).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
+    record_of(img).is_none_or(|t| ["T90026", "T90008", "T90209"].contains(&t.as_str()))
 }
 
 /// Whether a YP3-family player has a touchscreen, as far as its flash

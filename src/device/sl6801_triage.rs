@@ -325,6 +325,14 @@ pub struct Press {
     pub pad_dn: bool,
 }
 
+impl Press {
+    /// "0x433", "ladder at rest pad low".
+    pub fn read(&self) -> String {
+        let ladder = self.ladder.map_or("ladder at rest".into(), |l| format!("0x{l:03x}"));
+        format!("{ladder}{}{}", if self.pad_up { " pad low" } else { "" }, if self.pad_dn { " pad high" } else { "" })
+    }
+}
+
 /// The key's press from the samples of its step: the ladder's median
 /// while held, the pad's movement. None if it was never held (two samples
 /// away from rest).
@@ -371,6 +379,19 @@ pub struct Step {
     pub key: String,
     pub got: crate::device::KeyGot,
     pub samples: Vec<Sample>,
+}
+
+/// What each key measures, in a line: Right and Left tell the YP3, YP3-S and
+/// YP3-A apart. `looks`: the one model they fit, if they do.
+pub fn key_levels(i: &Idle, steps: &[Step], ladder: bool, looks: Option<&str>) -> String {
+    use crate::device::KeyGot;
+    let mut v = vec![if ladder { format!("at rest 0x{:03x}", i.at.ladder) } else { "the ladder's ADC didn't start".into() }];
+    for s in steps.iter().filter(|s| s.got != KeyGot::NotOnPlayer) {
+        let read = press(&s.samples, i).filter(|_| s.got == KeyGot::Seen).map_or("not seen".into(), |p| p.read());
+        v.push(format!("{} {read}", s.key));
+    }
+    v.push(looks.map_or("no one model's".into(), |b| format!("as the {b}'s")));
+    v.join(", ")
 }
 
 /// The capture as CSV; a summary, key by key; the KEYS fact; and, if the
@@ -490,6 +511,11 @@ mod tests {
         ];
         assert!(away(&steps[3].samples[7], &i) && !away(&steps[3].samples[15], &i), "the latch doesn't hold a press");
         let (csv, sum, fact, named) = report(&rest, &steps, true, [0, 0, 0, 1 << 12]);
+        let l = key_levels(&idle(&rest), &steps, true, Some("YP3"));
+        println!("{l}");
+        for want in ["at rest 0xc9", "up 0x78f", "pad low", "pad high", "other 1 0x300", "not seen", "as the YP3's"] {
+            assert!(l.contains(want), "{want}: {l}");
+        }
         for want in ["up       ladder 0x78f", "GPIO3.12 high (pulled down)", "GPIO3.12 low (pulled up)", "PMU[0x2a] 0x4e", "latched 0x40", "not on this player", "pressed, nothing seen", "other 1  ladder 0x300"] {
             assert!(sum.contains(want), "{want}: {sum}");
         }
