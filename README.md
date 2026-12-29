@@ -308,14 +308,14 @@ on the card: a YP4, M7 or D30 speaks its menus once the card is filled.
 | player | how |
 |---|---|
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
-| YP3-V | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
+| YP3-V, YP3-T28M, YP3-T24M | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
 | YP3-TS | unplug it and slide the ON/OFF switch off. Then hold **Vol+** while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
 | YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | YP3-A2 | looks just like a YP3-A. The same, holding **Left**; if it isn't found, **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
-| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**, the P20 (no Rockbox for it yet) **Vol+**, **Vol-** and the round key on the front together. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
+| YP4, M7, D30, P20 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**, the P20 (no Rockbox for it yet) **Vol+**, **Vol-** and the round key on the front together. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.
@@ -327,7 +327,7 @@ player doesn't switch itself off, so don't leave it like that:
 | player | how |
 |---|---|
 | YP3 | hold the centre key 10 seconds or more: it restarts into its firmware. Or unplug USB and press the reset pinhole without holding any key: it stays off until you hold the centre key. (Plugged in, a reset can land it back in download mode: unplug first.) Unplugging alone doesn't end download mode. |
-| YP3-S, YP3-A | hold the centre key 10 seconds or more: it restarts into its firmware. Or slide the switch off, unplug USB, then slide it on. Unplugging alone doesn't end download mode. |
+| YP3-S, YP3-A, YP3-A2 | hold the centre key 10 seconds or more: it restarts into its firmware. Or slide the switch off, unplug USB, then slide it on. Unplugging alone doesn't end download mode. |
 | YP3-T28M | unplug USB, then press the reset pinhole without holding any key: it stays off. Hold **Power** to switch it on. |
 | YP4, M7, D30 | unplug USB, then hold its power key 10 seconds or more (the YP4: the centre of the d-pad; the M7 and D30: **Power**): it restarts into its firmware. (Unplugging alone left the YP4 in download mode.) |
 | TS17, TS28 | unplug USB, then press the reset pinhole, or hold the power key about 10 seconds: it restarts into its firmware. |

@@ -2030,9 +2030,9 @@ impl App {
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
             Kind::Yp4 => {
-                steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), None, None));
-                steps.push(st(tr("HOLD M"), tr("keep holding"), None, None));
-                steps.push(st(tr("CONNECT USB"), tr("keep holding M until it links"), Some(Feature::Usb), None));
+                steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), Some(Feature::Power), None));
+                steps.push(st(tr("HOLD M"), tr("keep holding"), Some(Feature::Menu), None));
+                steps.push(st(tr("CONNECT USB"), tr("keep holding M until it links"), Some(Feature::Usb), Some(Feature::Menu)));
             }
             // the TS28's rescue key is Vol+ (Power is not proven on it)
             Kind::Ts17 if os && self.model() == Some(Board::Ts28) => {
@@ -2087,11 +2087,11 @@ impl App {
                 None => {
                     let how = match (self.kind(), self.from_os()) {
                         (Kind::Yp3, _) if self.tried.is_empty() && self.link_board != Board::Yp3 => {
-                            let key = match self.link_board {
-                                Board::Yp3S => tr("LEFT"),
-                                Board::Yp3A2 => "LEFT / RIGHT",
-                                Board::Yp3A => tr("RIGHT"),
-                                Board::Yp3C => "M",
+                            let key = match self.link_board.keys().0 {
+                                BootKey::Left => tr("LEFT"),
+                                BootKey::LeftElseRight => "LEFT / RIGHT",
+                                BootKey::Right => tr("RIGHT"),
+                                BootKey::M => "M",
                                 _ => "VOL+",
                             };
                             &tf("Power the player off first, then hold {0} before the cable goes in, and keep holding.", &[&key])

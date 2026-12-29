@@ -288,9 +288,6 @@ its `OPEN` list is what can still lose a boot region, with
 - A Windows set to ignore a device's serial (a registry setting) shows the
   YP3 without one: E286. Then only another way of reading it would help
   (the hub's descriptor request).
-- The review's clean-ups: each model's keys are in one table now
-  (`Board::keys`; the GUI's steps go by it, a test holds the CLI's words to
-  it); the pictures' key places and the README's table are still their own.
 - YP3-A2 (rockbox issue 65): its download key is from its owner's word
   (Left), and nobody has installed on one yet. `port_issue` goes once a
   normal release lists it.

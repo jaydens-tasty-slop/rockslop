@@ -2234,6 +2234,25 @@ mod tests {
             assert!(how.contains(key) && how.contains(off), "{b:?}: {how}");
         }
         assert!(yp3_by_hand(Some(Board::Yp3T28m)).contains("volume up"));
+        // and so does the README's table: each model has a row, with its key
+        let readme = include_str!("../../README.md");
+        let table = readme.split("\n## Download mode\n").nth(1).unwrap().split("\nThe GUI shows").next().unwrap();
+        for b in Board::ALL {
+            let of = |l: &&str| l.split('|').nth(1).is_some_and(|c| c.split(',').any(|n| n.trim() == b.name()));
+            let row = table.lines().find(of).unwrap_or_else(|| panic!("{b:?}: no row"));
+            let key = match b.keys().0 {
+                BootKey::Down => "**Down**",
+                BootKey::Left => "**Left**",
+                BootKey::LeftElseRight => "**Left**; if it isn't found, **Right**",
+                BootKey::Right => "**Right**",
+                BootKey::VolUp => "**Vol+**",
+                BootKey::M => "**M**",
+                BootKey::PowerVolDown => "**Power + Vol-**",
+                BootKey::VolDown => "**Vol-**",
+                BootKey::FrontBothVol => "and the round key on the front together",
+            };
+            assert!(row.contains(key), "{b:?}: {row}");
+        }
         // each of the TS17's family by its own name and key only
         let (ts17, ts28, either) = (lark_by_hand(Some(Board::Ts17)), lark_by_hand(Some(Board::Ts28)), lark_by_hand(None));
         assert!(ts17.contains("hold Down") && !ts17.contains("volume up"));

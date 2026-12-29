@@ -1702,6 +1702,27 @@ mod tests {
             let p = Player::of(b);
             assert_eq!((p.kind, p.board), (b.kind(), Some(b)));
             check(b.id(), &build(b), &p, &[Feature::Usb, Feature::Headphone, Feature::Sd, Feature::Screen]);
+            // and the keys its steps to download mode light
+            use rockslop::device::board::{BootKey, Off};
+            let (boot, off) = b.keys();
+            let (boot, off) = (
+                match boot {
+                    BootKey::Down => Feature::Down,
+                    BootKey::Left | BootKey::LeftElseRight => Feature::Left,
+                    BootKey::Right => Feature::Right,
+                    BootKey::M => Feature::Menu,
+                    BootKey::FrontBothVol => Feature::Select,
+                    BootKey::VolUp | BootKey::VolDown | BootKey::PowerVolDown => Feature::Vol,
+                },
+                match off {
+                    // (the YP4's centre is its power key)
+                    Off::Centre if b == Board::Yp4 => Feature::Power,
+                    Off::Centre => Feature::Select,
+                    Off::Switch => Feature::Slide,
+                    Off::Power => Feature::Power,
+                },
+            );
+            check(b.id(), &build(b), &p, &[boot, off]);
         }
         assert_eq!(Player::new(Kind::Yp4).board, Some(Board::Yp4));
         use Feature::*;
