@@ -78,6 +78,8 @@ pub struct Leaf {
     pub looks: &'static [&'static str],
     /// the brand it's sold under (a board's is `Board::brand`)
     pub brand: Option<&'static str>,
+    /// whether its page has photos yet (without, the GUI doesn't offer it)
+    pub photos: bool,
 }
 
 /// What the quiz's result means today.
@@ -128,7 +130,7 @@ pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool
 }
 
 const fn board(b: Board, id: &'static str, name: &'static str, looks: &'static [&'static str]) -> Leaf {
-    Leaf { id, name, what: What::Board(b), model: b, looks, brand: b.brand() }
+    Leaf { id, name, what: What::Board(b), model: b, looks, brand: b.brand(), photos: !matches!(b, Board::Yp3Ts | Board::P20) }
 }
 
 pub static YP3: Leaf = board(
@@ -305,6 +307,7 @@ pub static S5: Leaf = Leaf {
     model: Board::Yp3T28m,
     looks: &["touchscreen", "micro-USB port", "3 keys on the edge", "plastic case with a clip"],
     brand: Some("QNGEE S5"),
+    photos: true,
 };
 pub static US212D: Leaf = Leaf {
     id: "us212d",
@@ -313,6 +316,7 @@ pub static US212D: Leaf = Leaf {
     model: Board::M7,
     looks: &["aluminum case", "USB-C port", "flat touch keys on the glass", "2 keys on the side and an ON/OFF switch", "speaker on the back"],
     brand: Some("Skibiles"),
+    photos: true,
 };
 pub static YP3_A_LOOKALIKE: Leaf = Leaf {
     id: "yp3-a-lookalike",
@@ -327,6 +331,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
         "microSD slot on top",
     ],
     brand: Some("NVPONE"),
+    photos: true,
 };
 
 /// Every place the quiz can end, in lineup order.

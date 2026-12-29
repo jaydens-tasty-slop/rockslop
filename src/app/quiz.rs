@@ -582,6 +582,9 @@ impl App {
             y += 22.0;
         }
         // its photos: the plain way to be sure
+        if !l.photos {
+            return;
+        }
         y += 6.0;
         let see = format!("{} \u{2197}", tr("SEE PICTURES"));
         let sa = window(since, 1.0, 0.5) * ap;

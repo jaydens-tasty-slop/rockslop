@@ -543,7 +543,7 @@ fn quiz(o: &Opts) -> Result<(), String> {
     for line in l.looks {
         println!("  {line}");
     }
-    println!("Not sure? {} describes the {}, with photos.", l.page(), l.name);
+    println!("Not sure? {} describes the {}{}.", l.page(), l.name, if l.photos { ", with photos" } else { "" });
     if let What::Board(b) = l.what {
         println!("Or let rockslop look: rockslop-cli probe {} names the model over USB, and writes nothing.", b.kind().id());
     }
