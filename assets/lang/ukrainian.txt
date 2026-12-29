@@ -617,8 +617,6 @@ the screen reacts to a finger
 = екран реагує на палець
 Is there a camera on the back?
 = Чи є камера ззаду?
-a small round lens
-= маленька кругла лінза
 Which USB port does it have?
 = Який USB-порт має?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = товщий і старіший: одним боком
 How many keys are on its edges?
 = Скільки кнопок на краях?
-count every key you can press on the sides, top and bottom
-= порахуй усі кнопки збоку, зверху й знизу
 all on the right edge
 = усі на правому краї
 5 on the sides, plus power

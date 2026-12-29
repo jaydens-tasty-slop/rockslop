@@ -617,8 +617,6 @@ the screen reacts to a finger
 = zaslon se odziva na prst
 Is there a camera on the back?
 = Ali je zadaj kamera?
-a small round lens
-= majhna okrogla leča
 Which USB port does it have?
 = Kakšna USB vrata ima?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = debelejša in starejša: samo v eno smer
 How many keys are on its edges?
 = Koliko tipk je na robovih?
-count every key you can press on the sides, top and bottom
-= preštej vse tipke ob straneh, zgoraj in spodaj
 all on the right edge
 = vse na desnem robu
 5 on the sides, plus power

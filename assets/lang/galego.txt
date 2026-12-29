@@ -617,8 +617,6 @@ the screen reacts to a finger
 = a pantalla reacciona ao dedo
 Is there a camera on the back?
 = Hai unha cámara na parte traseira?
-a small round lens
-= unha lente redonda pequena
 Which USB port does it have?
 = Que porto USB ten?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = máis groso e antigo: só dun lado
 How many keys are on its edges?
 = Cantas teclas hai nos bordos?
-count every key you can press on the sides, top and bottom
-= conta todas as que se poden premer nos lados, arriba e abaixo
 all on the right edge
 = todas no bordo dereito
 5 on the sides, plus power

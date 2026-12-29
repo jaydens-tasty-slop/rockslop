@@ -617,8 +617,6 @@ the screen reacts to a finger
 = ekranas reaguoja į pirštą
 Is there a camera on the back?
 = Ar gale yra kamera?
-a small round lens
-= mažas apvalus lęšiukas
 Which USB port does it have?
 = Kokį USB lizdą jis turi?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = storesnis ir senesnis: tik viena puse
 How many keys are on its edges?
 = Kiek klavišų yra jo kraštuose?
-count every key you can press on the sides, top and bottom
-= suskaičiuok visus paspaudžiamus klavišus šonuose, viršuje ir apačioje
 all on the right edge
 = visi dešiniajame krašte
 5 on the sides, plus power

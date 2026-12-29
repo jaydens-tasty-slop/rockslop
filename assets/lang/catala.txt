@@ -617,8 +617,6 @@ the screen reacts to a finger
 = la pantalla reacciona al dit
 Is there a camera on the back?
 = Hi ha una càmera al darrere?
-a small round lens
-= una petita lent rodona
 Which USB port does it have?
 = Quin port USB té?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = més gruixut i antic: una sola cara
 How many keys are on its edges?
 = Quantes tecles hi ha als costats?
-count every key you can press on the sides, top and bottom
-= compta totes les tecles que pots prémer als laterals, a dalt i a baix
 all on the right edge
 = totes a la vora dreta
 5 on the sides, plus power

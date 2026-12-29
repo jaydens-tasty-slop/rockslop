@@ -617,8 +617,6 @@ the screen reacts to a finger
 = displej reaguje na prst
 Is there a camera on the back?
 = Je vzadu kamera?
-a small round lens
-= malá kulatá čočka
 Which USB port does it have?
 = Jaký USB port má?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = tlustší a starší: jen jedním směrem
 How many keys are on its edges?
 = Kolik tlačítek je na jeho hranách?
-count every key you can press on the sides, top and bottom
-= spočítej všechna tlačítka na bocích, nahoře i dole
 all on the right edge
 = všechna na pravé hraně
 5 on the sides, plus power

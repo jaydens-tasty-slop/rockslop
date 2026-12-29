@@ -617,8 +617,6 @@ the screen reacts to a finger
 = الشاشة تستجيب للإصبع
 Is there a camera on the back?
 = هل توجد كاميرا في الخلف؟
-a small round lens
-= عدسة صغيرة مستديرة
 Which USB port does it have?
 = أي منفذ USB فيه؟
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = أسمك وأقدم: وجه واحد فقط
 How many keys are on its edges?
 = كم مفتاحًا على حوافه؟
-count every key you can press on the sides, top and bottom
-= عدّ كل مفتاح يمكنك ضغطه على الجانبين والأعلى والأسفل
 all on the right edge
 = كلها على الحافة اليمنى
 5 on the sides, plus power

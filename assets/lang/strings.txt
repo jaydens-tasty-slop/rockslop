@@ -693,7 +693,10 @@ NO
 Does it have a touchscreen?
 the screen reacts to a finger
 Is there a camera on the back?
-a small round lens
+a small round lens; it may fold up
+# on the front, under the camera question's YES
+Is there a round key below the screen?
+it has a camera on it
 Which USB port does it have?
 look at the end of the cable that goes in the player
 USB-C
@@ -704,7 +707,7 @@ MINI-USB
 thicker and older: one way up
 # answered with a number: 3 or 6
 How many keys are on its edges?
-count every key you can press on the sides, top and bottom
+count every key you can press on the sides, top and bottom, but not a slide switch
 all on the right edge
 5 on the sides, plus power
 Are the front keys flat touch keys that don't click?
@@ -719,6 +722,9 @@ Are there separate M and Back keys next to the round pad?
 two keys of their own, above the pad
 # after YES to volume keys on the side: the YP3-C has one
 Is there a clip on the back?
+# a power switch you slide, not a key
+Is there an ON/OFF slide switch on the bottom edge?
+between the headphone jack and the USB port: a switch stays where you push it
 # the YP3-T28M and the YP3-T24M: the same player with another screen size
 How big is the screen?
 measure the lit part, from corner to corner
@@ -785,6 +791,15 @@ a clip on the back
 metal case
 power, Vol+ and Vol- keys
 sold as the Jolike M4
+2.4" touchscreen, with a wide black border below it
+ON/OFF slide switch on the bottom edge
+Vol+, lock and Vol- on the right edge
+black case
+speaker holes on the back
+a small touchscreen with round corners
+a round key with a camera on it below the screen
+a camera on the back that folds up
+no brand on the player
 three keys in a row under the screen
 Vol+, Vol- and M on the right edge
 USB-C port on the bottom, headphones on top

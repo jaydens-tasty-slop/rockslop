@@ -617,8 +617,6 @@ the screen reacts to a finger
 = स्क्रीन उँगली से चलती है
 Is there a camera on the back?
 = क्या पीछे कैमरा है?
-a small round lens
-= एक छोटा गोल लेंस
 Which USB port does it have?
 = इसमें कौन सा USB पोर्ट है?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = मोटा और पुराना: एक ही तरफ़ लगता है
 How many keys are on its edges?
 = किनारों पर कितने बटन हैं?
-count every key you can press on the sides, top and bottom
-= बगल, ऊपर और नीचे के हर बटन को गिनें
 all on the right edge
 = सब दाएँ किनारे पर
 5 on the sides, plus power

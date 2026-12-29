@@ -617,8 +617,6 @@ the screen reacts to a finger
 = la ekrano reagas al fingro
 Is there a camera on the back?
 = Ĉu estas kamerao malantaŭe?
-a small round lens
-= malgranda ronda lenso
 Which USB port does it have?
 = Kian USB-pordon ĝi havas?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = pli dika kaj pli malnova: nur unu direkte
 How many keys are on its edges?
 = Kiom da klavoj estas sur ĝiaj randoj?
-count every key you can press on the sides, top and bottom
-= kalkulu ĉiun klavon, kiun vi povas premi sur la flankoj, supre kaj malsupre
 all on the right edge
 = ĉiuj sur la dekstra rando
 5 on the sides, plus power

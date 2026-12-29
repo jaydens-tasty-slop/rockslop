@@ -617,8 +617,6 @@ the screen reacts to a finger
 = หน้าจอตอบสนองต่อนิ้ว
 Is there a camera on the back?
 = มีกล้องด้านหลังไหม?
-a small round lens
-= เลนส์กลมเล็ก ๆ
 Which USB port does it have?
 = มีพอร์ต USB แบบไหน?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = หนากว่าและเก่ากว่า: เสียบได้ด้านเดียว
 How many keys are on its edges?
 = มีปุ่มที่ขอบกี่ปุ่ม?
-count every key you can press on the sides, top and bottom
-= นับทุกปุ่มที่กดได้ด้านข้าง ด้านบนและด้านล่าง
 all on the right edge
 = ทั้งหมดอยู่ขอบขวา
 5 on the sides, plus power

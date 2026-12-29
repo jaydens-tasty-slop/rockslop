@@ -617,8 +617,6 @@ the screen reacts to a finger
 = ekrāns reaģē uz pirkstu
 Is there a camera on the back?
 = Vai aizmugurē ir kamera?
-a small round lens
-= maza apaļa lēca
 Which USB port does it have?
 = Kāds USB ports tam ir?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = biezāks un vecāks: tikai vienā virzienā
 How many keys are on its edges?
 = Cik taustiņu ir malās?
-count every key you can press on the sides, top and bottom
-= saskaiti visus nospiežamos sānos, augšā un apakšā
 all on the right edge
 = visi labajā malā
 5 on the sides, plus power

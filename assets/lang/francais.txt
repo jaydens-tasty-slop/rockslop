@@ -617,8 +617,6 @@ the screen reacts to a finger
 = l'écran réagit au doigt
 Is there a camera on the back?
 = Y a-t-il une caméra au dos ?
-a small round lens
-= un petit objectif rond
 Which USB port does it have?
 = Quel port USB a-t-il ?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = plus épais et ancien : un seul sens
 How many keys are on its edges?
 = Combien de touches sur ses tranches ?
-count every key you can press on the sides, top and bottom
-= comptez chaque touche sur les côtés, le haut et le bas
 all on the right edge
 = toutes sur la tranche droite
 5 on the sides, plus power

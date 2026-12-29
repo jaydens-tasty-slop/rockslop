@@ -617,8 +617,6 @@ the screen reacts to a finger
 = 画面が指に反応する
 Is there a camera on the back?
 = 背面にカメラはありますか？
-a small round lens
-= 小さな丸いレンズ
 Which USB port does it have?
 = USBポートはどれですか？
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = 厚くて古い形：向きは一つだけ
 How many keys are on its edges?
 = 側面にキーはいくつありますか？
-count every key you can press on the sides, top and bottom
-= 側面・上・下の押せるキーをすべて数えてください
 all on the right edge
 = すべて右側面
 5 on the sides, plus power

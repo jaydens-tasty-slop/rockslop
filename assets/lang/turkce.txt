@@ -617,8 +617,6 @@ the screen reacts to a finger
 = ekran parmağa tepki verir
 Is there a camera on the back?
 = Arkada kamera var mı?
-a small round lens
-= küçük yuvarlak bir mercek
 Which USB port does it have?
 = Hangi USB girişi var?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = daha kalın ve eski: tek yöne takılır
 How many keys are on its edges?
 = Kenarlarında kaç tuş var?
-count every key you can press on the sides, top and bottom
-= yanlarda, üstte ve altta basabildiğin her tuşu say
 all on the right edge
 = hepsi sağ kenarda
 5 on the sides, plus power

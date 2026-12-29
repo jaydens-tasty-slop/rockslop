@@ -2023,6 +2023,12 @@ impl App {
                 steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(Feature::Vol)));
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
             }
+            Kind::Yp4 if self.link_board == Board::P20 => {
+                steps.push(st(tr("SWITCH OFF"), tr("unplugged: the player must be off"), None, None));
+                steps.push(st(tr("HOLD ITS KEY"), self.link_board.rom_key().unwrap_or_default(), Some(Feature::Select), Some(Feature::Vol)));
+                steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(Feature::Select)));
+                steps.push(st(tr("RELEASE"), tr("once linked"), None, None));
+            }
             Kind::Yp4 => {
                 steps.push(st(tr("SWITCH OFF"), tr("the player must be off"), None, None));
                 steps.push(st(tr("HOLD M"), tr("keep holding"), None, None));
@@ -4067,7 +4073,7 @@ impl App {
         let mut n = 0;
         let mut chosen = None;
         // closer together where they'd push the box below into the bottom row
-        let pitch = ((sz.y - 56.0 - list.y - 3.0 * 32.0 - 148.0) / Board::ALL.into_iter().filter(|b| b.twin().is_none()).count() as f32).clamp(28.0, 38.0);
+        let pitch = ((sz.y - 56.0 - list.y - 3.0 * 32.0 - 148.0) / Board::ALL.into_iter().filter(|b| b.twin().is_none()).count() as f32).clamp(24.0, 38.0);
         for f in 0..3 {
             let kind = kind_of(f);
             let fa = window(st, 0.2 + f as f32 * 0.12, 0.5);
@@ -5532,7 +5538,7 @@ impl App {
                 };
                 say(self, &mut y, what, 13.0, pal::ICE);
                 y += 6.0;
-                let touch = models.iter().any(|b| rockslop::device::board::TOUCH.contains(b));
+                let touch = models.iter().any(|b| b.touch());
                 for b in models {
                     buttons.push((tf("IT'S A {0}", &[&b.name()]), Tone::Secondary, ModelInput::Pick(b)));
                 }

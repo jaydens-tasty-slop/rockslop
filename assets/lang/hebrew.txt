@@ -617,8 +617,6 @@ the screen reacts to a finger
 = המסך מגיב לאצבע
 Is there a camera on the back?
 = האם יש מצלמה מאחור?
-a small round lens
-= עדשה עגולה קטנה
 Which USB port does it have?
 = איזה חיבור USB יש לו?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = עבה וישן יותר: כיוון אחד
 How many keys are on its edges?
 = כמה כפתורים יש בצדדים?
-count every key you can press on the sides, top and bottom
-= ספרו כל כפתור בצדדים, למעלה ולמטה
 all on the right edge
 = כולם בצד ימין
 5 on the sides, plus power

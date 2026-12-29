@@ -617,8 +617,6 @@ the screen reacts to a finger
 = η οθόνη αντιδρά στο δάχτυλο
 Is there a camera on the back?
 = Υπάρχει κάμερα στο πίσω μέρος;
-a small round lens
-= ένας μικρός στρογγυλός φακός
 Which USB port does it have?
 = Ποια θύρα USB έχει;
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = πιο χοντρή και παλιά: μόνο με έναν τρόπο
 How many keys are on its edges?
 = Πόσα πλήκτρα έχει στις άκρες;
-count every key you can press on the sides, top and bottom
-= μέτρα κάθε πλήκτρο στα πλάγια, πάνω και κάτω
 all on the right edge
 = όλα στη δεξιά άκρη
 5 on the sides, plus power

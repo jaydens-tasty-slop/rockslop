@@ -617,8 +617,6 @@ the screen reacts to a finger
 = 화면이 손가락에 반응함
 Is there a camera on the back?
 = 뒷면에 카메라가 있나요?
-a small round lens
-= 작고 둥근 렌즈
 Which USB port does it have?
 = USB 포트는 무엇인가요?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = 더 두껍고 오래된 형태: 한 방향만
 How many keys are on its edges?
 = 가장자리에 키가 몇 개 있나요?
-count every key you can press on the sides, top and bottom
-= 옆면, 위, 아래의 누를 수 있는 키를 모두 세세요
 all on the right edge
 = 모두 오른쪽 가장자리
 5 on the sides, plus power

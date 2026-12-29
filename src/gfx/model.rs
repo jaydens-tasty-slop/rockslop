@@ -166,6 +166,11 @@ const PREV: Strokes = &[&[(1.1, 0.8), (0.1, 0.0), (1.1, -0.8)], &[(0.1, 0.8), (-
 const NEXT: Strokes = &[&[(-1.1, 0.8), (-0.1, 0.0), (-1.1, -0.8)], &[(-0.1, 0.8), (0.9, 0.0), (-0.1, -0.8)], &[(1.1, 0.8), (1.1, -0.8)]];
 const PLAY_PAUSE: Strokes = &[&[(-0.9, 0.7), (0.1, 0.0), (-0.9, -0.7), (-0.9, 0.7)], &[(0.5, 0.7), (0.5, -0.7)], &[(0.9, 0.7), (0.9, -0.7)]];
 const PLAY: Strokes = &[&[(-0.55, 0.8), (0.75, 0.0), (-0.55, -0.8), (-0.55, 0.8)]];
+/// a camera: its body with the bump for the finder, and the lens
+const CAMERA: Strokes = &[
+    &[(-0.9, -0.65), (-0.9, 0.5), (-0.45, 0.5), (-0.3, 0.75), (0.3, 0.75), (0.45, 0.5), (0.9, 0.5), (0.9, -0.65), (-0.9, -0.65)],
+    &[(0.35, -0.05), (0.18, 0.25), (-0.18, 0.25), (-0.35, -0.05), (-0.18, -0.35), (0.18, -0.35), (0.35, -0.05)],
+];
 /// the open triangles of up and down keys
 const UP: Strokes = &[&[(-0.75, -0.5), (0.75, -0.5), (0.0, 0.7), (-0.75, -0.5)]];
 const DOWN: Strokes = &[&[(-0.75, 0.5), (0.75, 0.5), (0.0, -0.7), (-0.75, 0.5)]];
@@ -214,6 +219,10 @@ fn letter(c: char) -> (f32, Strokes) {
         'S' => (0.6, &[&[(0.6, 0.85), (0.45, 1.0), (0.15, 1.0), (0.0, 0.85), (0.0, 0.65), (0.6, 0.35), (0.6, 0.15), (0.45, 0.0), (0.15, 0.0), (0.0, 0.15)]]),
         'T' => (0.7, &[&[(0.0, 1.0), (0.7, 1.0)], &[(0.35, 1.0), (0.35, 0.0)]]),
         'U' => (0.7, &[&[(0.0, 1.0), (0.0, 0.25), (0.12, 0.05), (0.35, 0.0), (0.58, 0.05), (0.7, 0.25), (0.7, 1.0)]]),
+        'F' => (0.6, &[&[(0.6, 1.0), (0.0, 1.0), (0.0, 0.0)], &[(0.0, 0.5), (0.5, 0.5)]]),
+        'W' => (1.0, &[&[(0.0, 1.0), (0.25, 0.0), (0.5, 0.8), (0.75, 0.0), (1.0, 1.0)]]),
+        'Z' => (0.65, &[&[(0.0, 1.0), (0.65, 1.0), (0.0, 0.0), (0.65, 0.0)]]),
+        '/' => (0.45, &[&[(0.0, 0.0), (0.45, 1.0)]]),
         'V' => (0.75, &[&[(0.0, 1.0), (0.375, 0.0), (0.75, 1.0)]]),
         _ => (0.6, &[]),
     }
@@ -655,9 +664,14 @@ impl Build {
 
     /// A side key `len` along its edge, proud of it.
     fn key(&mut self, s: Spot, len: f32, thick: f32, f: Feature) {
+        self.pill_key(s, len, thick, f);
+        self.anchor(f, s.out(0.05).p, s.n);
+    }
+
+    /// The same, not pointed at: its twin is.
+    fn pill_key(&mut self, s: Spot, len: f32, thick: f32, f: Feature) {
         self.trace(s, &pill(len, thick, 6), 0.05, true, Part::Button(f));
         self.trace(s, &pill(len + 0.1, thick + 0.08, 6), 0.004, true, Part::Minor);
-        self.anchor(f, s.out(0.05).p, s.n);
     }
 
     /// Round side keys that do one thing (Vol+ and Vol-): pointed at
@@ -1088,6 +1102,39 @@ fn yp3_t28m() -> Build {
     b
 }
 
+/// YP3-TS (the Zenwire K1; its owner's photos on rockbox issue 66): black,
+/// a 2.4" touchscreen high in the glass, so the border below it is wide;
+/// Vol+, lock and Vol- down the right edge, microSD high on the left, an
+/// ON/OFF slide switch on the bottom between USB-C and the jack; on the
+/// back three staggered rows of speaker holes and the brand. Scaled by its
+/// panel; the thickness is a guess.
+fn yp3_ts() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(4.9, 6.9, 0.95),
+        shape: Shape::slab(0.5, 0.22),
+        glass: (vec2(0.0, 0.0), vec2(2.2, 3.2), 0.32),
+        lcd: (vec2(0.0, 0.3), vec2(3.66, 4.88)),
+        split: None,
+    });
+    // (Vol+ is the one pointed at: it is the download key)
+    b.key(b.at(Side::Right, b.down(0.43), 0.0), 0.67, 0.3, Feature::Vol);
+    b.key(b.at(Side::Right, b.down(0.6), 0.0), 0.67, 0.3, Feature::Power);
+    b.pill_key(b.at(Side::Right, b.down(0.77), 0.0), 0.67, 0.3, Feature::Vol);
+    b.sd(b.at(Side::Left, b.down(0.335), 0.0), 1.15);
+    b.usb_c(b.at(Side::Bottom, -0.9, 0.0));
+    b.slide(b.at(Side::Bottom, 0.3, 0.0), 0.6, 0.32);
+    b.jack(b.at(Side::Bottom, 1.3, 0.0));
+    let mut at = Vec::new();
+    for j in -1..=1 {
+        let cols = if j == 0 { 7 } else { 6 };
+        at.extend((0..cols).map(|i| vec2((i as f32 - (cols - 1) as f32 / 2.0) * 0.24, j as f32 * 0.2)));
+    }
+    b.grill_at(b.at(Side::Back, 0.0, b.down(0.097)), &at);
+    b.text(b.at(Side::Back, 0.0, b.down(0.41)), 0.26, "ZENWIRE", Part::Glyph);
+    b.text(b.at(Side::Back, 0.3, b.down(0.905)), 0.17, "ON/OFF", Part::Glyph);
+    b
+}
+
 /// TS17: two-tone, the top part round the glass in a colour; a ring of M,
 /// prev, next and Back round play; power between USB-C and the jack on
 /// the bottom, the volume rocker on the right, microSD on the left, the
@@ -1231,6 +1278,34 @@ fn d30() -> Build {
     b
 }
 
+/// P20 (no name on it; its owner's photos on rockbox issue 67): a black
+/// pill, a 2" touchscreen with round corners under a glass rounder still,
+/// and a round key with a camera on it below. On the back the camera in a
+/// flap that folds up over the top edge, and two rows of speaker holes.
+/// Scaled by its panel. No photo shows the edges: the thickness, the keys,
+/// the card slot and the ports are where the D30 has them, a guess.
+fn p20() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(4.05, 6.9, 1.1),
+        shape: Shape::slab(1.2, 0.35),
+        glass: (vec2(0.0, 0.95), vec2(1.84, 2.32), 1.05),
+        lcd: (vec2(0.0, 1.1), vec2(3.2, 3.95)),
+        split: None,
+    });
+    b.front_key(vec2(0.0, b.down(0.85)), 0.55, Feature::Select, Mark::Sym(CAMERA));
+    b.key(b.at(Side::Left, b.down(0.333), 0.0), 0.9, 0.3, Feature::Power);
+    b.sd(b.at(Side::Left, b.down(0.6), 0.0), 1.1);
+    b.rocker(b.at(Side::Right, b.down(0.42), 0.0), 2.06, 0.3);
+    b.usb_c(b.at(Side::Bottom, -0.5, 0.0));
+    b.jack(b.at(Side::Bottom, 0.65, 0.0));
+    let s = b.at(Side::Back, 0.0, b.down(0.155));
+    b.camera(s);
+    // the flap round it, from the top edge down
+    b.trace(s, &[vec2(-0.7, 0.7), vec2(-0.7, -0.66), vec2(0.7, -0.66), vec2(0.7, 0.7)], 0.004, false, Part::Face);
+    b.grill(b.at(Side::Back, 0.0, b.down(0.795)), 6, 2, 0.19, false);
+    b
+}
+
 // ---------------------------------------------------------------- others
 // Players rockslop doesn't install on (the website's failed ports), for
 // telling a unit from them.
@@ -1332,6 +1407,7 @@ fn build(board: Board) -> Build {
         Board::Yp3A | Board::Yp3A2 => yp3_a(),
         // (TODO: a picture of its own: 2.4" screen, metal case)
         Board::Yp3T28m | Board::Yp3T24m => yp3_t28m(),
+        Board::Yp3Ts => yp3_ts(),
         Board::Yp3V => yp3_v(),
         Board::Yp3C => yp3_c(),
         Board::Ts17 => ts17(),
@@ -1339,6 +1415,7 @@ fn build(board: Board) -> Build {
         Board::Yp4 => yp4(),
         Board::M7 => m7(),
         Board::D30 => d30(),
+        Board::P20 => p20(),
     }
 }
 
@@ -1634,6 +1711,9 @@ mod tests {
         assert!(Player::of(v).dims != Player::of(Board::Yp3).dims);
         let c = Board::Yp3C;
         check(c.id(), &build(c), &Player::of(c), &[Power, Vol, Menu, Reset, Speaker, Select, Left, Right]);
+        for (b, needs) in [(Board::Yp3Ts, &[Slide, Power, Vol, Speaker][..]), (Board::P20, &[Select, Camera, Vol, Speaker])] {
+            check(b.id(), &build(b), &Player::of(b), needs);
+        }
         for (id, needs) in [
             ("s5", &[Usb, Headphone, Sd, Screen, Vol, Power][..]),
             ("us212d", &[Usb, Headphone, Screen, Speaker, Slide, Menu, Back, Select]),

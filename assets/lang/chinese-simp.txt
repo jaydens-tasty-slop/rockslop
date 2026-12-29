@@ -617,8 +617,6 @@ the screen reacts to a finger
 = 屏幕会对手指有反应
 Is there a camera on the back?
 = 背面有摄像头吗？
-a small round lens
-= 一个小圆镜头
 Which USB port does it have?
 = 它是哪种 USB 接口？
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = 更厚更老：只能一个方向
 How many keys are on its edges?
 = 边缘上有几个按键？
-count every key you can press on the sides, top and bottom
-= 数一数侧面、顶部和底部所有能按的键
 all on the right edge
 = 都在右边缘
 5 on the sides, plus power

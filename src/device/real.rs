@@ -1363,7 +1363,12 @@ impl Real {
         // no partition of its own, and on a table rockslop doesn't list free
         if kind == Kind::Yp3 {
             match board::has_touch(&cur) {
-                Some(true) if !serves(&pkg, true) => return Err(super::touch()),
+                Some(true) if !serves(&pkg, true) => {
+                    return Err(match id.boards[..] {
+                        [b] if b.port_issue().is_some() => board::no_port(b),
+                        _ => super::touch(),
+                    })
+                }
                 Some(false) if !serves(&pkg, false) => return Err(super::buttons()),
                 _ => {}
             }
@@ -2374,7 +2379,7 @@ fn flag_room(cur: &[u8]) -> Result<(), String> {
 /// Whether a package is for a YP3-family model with a touchscreen, or one
 /// without (`touch`). One that names no model it knows is for either.
 fn serves(pkg: &Package, touch: bool) -> bool {
-    let its: Vec<bool> = pkg.boards().iter().filter_map(|p| board::Board::from_id(p)).map(|b| board::TOUCH.contains(&b)).collect();
+    let its: Vec<bool> = pkg.boards().iter().filter_map(|p| board::Board::from_id(p)).map(board::Board::touch).collect();
     its.is_empty() || its.contains(&touch)
 }
 

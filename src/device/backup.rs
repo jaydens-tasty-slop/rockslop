@@ -525,9 +525,17 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // the YP3-A2: FIRM length 0x1cb8c0, TONE at 0x1da000 (rockbox issue 65's
     // two kits; F-0324)
     (Board::Yp3A2, &[SL6801_BOOT, (0xD000, 0xD01C, "26ca17fa126fc1b9821a9eb14ea9d65aa9bc195bc89052fe88477d2acfbe6ee0")]),
+    // the YP3-TS: the YP3-V's boot loader, FIRM length 0x1de1d8, TONE at
+    // 0x1ed000 (rockbox issue 66's kit; F-0330)
+    (Board::Yp3Ts, &[
+        (0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"),
+        (0xD000, 0xD01C, "2e5c2ce2571d14da236ea87951628f32b36a58c76d393afe6b7449be54490bc7"),
+    ]),
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
+    // the D30's boot loader, a table of its own (rockbox issue 67's kit)
+    (Board::P20, &[(0x0, 0x10000, "601e96ddce1b51147b5b28720cc6abac92f258307484489d94c86d439f03a5a1")]),
 ];
 
 /// The SHA-256 `BOOTS` and `KNOWN` go by. (The tests have no stock
@@ -661,11 +669,13 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3C, "yp3_2.0.43 2312051634", "a199807e43ccbd0f943d237460f785e1e4c6b7d890d14c56a347284fa7443027"),
     (Board::Yp3A2, "yp3_2.0.43 2404030933", "3b0a847b3cbc707438979c65c9dec780c3651a71b368a57cb78a77f4cadd7297"),
     (Board::Yp3C, "FIRM 0x194b40 build", "107df2effbfa2f63660ac0f7a2835ea774af79955d41fb94ddca169046a4bfcb"),
+    (Board::Yp3Ts, "yp3_2.0.46 2606251846 (Zenwire K1)", "59b3db15f2b055f0bcc4eb2ab516444fad76f19ba28242bdd8223b21e0c1d8ca"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
     // SL6806: FIRM up to the staging sector (`known_window`)
     (Board::Yp4, "YP4 1.3.3", "0d1f283f36f949fb5ce42e6ceda2820703b30920885ae62acb20dca9d4a5a4d1"),
     (Board::M7, "M7 1.3.7", "2b63bee039bd62486c56f7664885b5050ccef915b5a094f2ee10993373a7fe30"),
     (Board::D30, "D30 1.3.0", "1e91e47f2831dcc7cf7e4c6e6bc163705bd7d211d7350799cd1581b5ef045d17"),
+    (Board::P20, "P20 1.3.6", "62dafec7abd0503fe934533022a699687d38cf968696262d72b278d93dbdf1b8"),
 ];
 
 /// Where a restore writes on the unit an image is from: the family's
@@ -708,6 +718,7 @@ const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3C, "yp3_2.0.43 2312051634", "541b650c741cb9dce48b114ea2884088be394c93ca463ba308656c551f9e4cd3"),
     (Board::Yp3A2, "yp3_2.0.43 2404030933", "e2b7ef19c1e5561e96a04860b85b20ee4d682ad3b38d3788c680f768854cc130"),
     (Board::Yp3C, "FIRM 0x194b40 build", "bebb72f0a167507e4ebe37cd49c8c51a97b3c0546b33a704d4e27691b17df5a5"),
+    (Board::Yp3Ts, "yp3_2.0.46 2606251846 (Zenwire K1)", "65f0e71428927fd4eb0bffc333a461d67b6f0957f822ef85742c39fccced2aa3"),
 ];
 
 /// The window `(a, b)` with only its partition table's entries kept, the

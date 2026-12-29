@@ -34,7 +34,9 @@ stock:
   download mode has the YP3's USB id; rockslop tells them apart by its
   serial. rockslop knows each one's stock firmware (YP4 1.3.3, M7 1.3.7,
   D30 1.3.0), and tells them apart by their partition tables too, which
-  it never writes, so also with Rockbox on them. A table it doesn't know
+  it never writes, so also with Rockbox on them. The **P20** has the D30's
+  boot loader and names with another screen: only its table tells, and it
+  has no Rockbox yet, so rockslop installs nothing on it. A table it doesn't know
   (a YP4 or D30 from another stock version, say) leaves the model you
   pick to decide. rockslop drives their flash with the boot ROM's own
   commands, and writes only from each unit's firmware partition (FIRM)
@@ -307,12 +309,13 @@ on the card: a YP4, M7 or D30 speaks its menus once the card is filled.
 |---|---|
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-V | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
+| YP3-TS | unplug it and slide the ON/OFF switch off. Then hold **Vol+** while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
 | YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
 | YP3-A2 | looks just like a YP3-A. The same, holding **Left**; if it isn't found, **Right**. |
 | TS28 | as the TS17 from stock. With Rockbox on it: switch it off, then hold **Vol+** (the upper key on the right side) or **Power** while connecting. |
-| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
+| YP4, M7, D30 | switch it off, then hold its key while connecting USB, and keep holding until it is found (about 2 s): the YP4 **M**, the M7 **Power + Vol-**, the D30 **Vol-**, the P20 (no Rockbox for it yet) **Vol+**, **Vol-** and the round key on the front together. Its download mode may close if left alone, so rockslop asks for it again when you press FLASH, and starts the moment it answers. A flash cut short loses nothing for good: the download mode is in the chip's ROM, so connect it again holding its key and flash again. rockslop can't restart it: when rockslop is done, unplug it, then hold its power key (on the YP4, the centre of the d-pad) 10 seconds or more, and it restarts into its firmware. |
 | TS17 | connect it, switched on. Stock firmware is kicked into download mode automatically. If Rockbox is already running, or the player won't start, unplug it and switch it off, then hold **Down** on the D-pad (or **Power**) while connecting and keep holding about 3 s: the screen stays dark. Or, in Rockbox, pick System > Debug (Keep Out!) > *Reboot to USB download mode*. |
 
 The GUI shows these steps on screen. The CLI prints them.

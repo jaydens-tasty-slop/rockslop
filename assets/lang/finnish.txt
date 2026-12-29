@@ -617,8 +617,6 @@ the screen reacts to a finger
 = näyttö reagoi sormeen
 Is there a camera on the back?
 = Onko takana kamera?
-a small round lens
-= pieni pyöreä linssi
 Which USB port does it have?
 = Mikä USB-portti siinä on?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = paksumpi ja vanhempi: vain yhteen suuntaan
 How many keys are on its edges?
 = Montako näppäintä reunoilla on?
-count every key you can press on the sides, top and bottom
-= laske kaikki sivuilla, ylä- ja alareunassa
 all on the right edge
 = kaikki oikeassa reunassa
 5 on the sides, plus power

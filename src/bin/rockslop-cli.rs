@@ -1030,6 +1030,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
         Some(Board::Yp3T28m | Board::Yp3T24m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
+        Some(Board::Yp3Ts) => format!("Unplug it, and slide its power switch, on the bottom edge, to off. Then hold the volume up key, the upper one on the right edge. {tail}"),
         Some(_) => format!(
             "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
         ),
@@ -1075,12 +1076,13 @@ fn lark_by_hand(model: Option<Board>) -> String {
 fn m_usb(model: Option<Board>) -> String {
     let place = |b: Board| match b {
         Board::Yp4 => "M, the separate key above and to the left of the round pad",
+        Board::P20 => "the round key below the screen and both volume keys, all three together",
         Board::M7 => "Power, on the left edge, and volume down, on the right edge, together",
         _ => "volume down, on the right edge",
     };
     let key = match model.filter(|b| b.rom_key().is_some()) {
         Some(b) => format!("hold {}", place(b)),
-        None => format!("hold its download key. On the YP4: {}. On the M7: {}. On the D30: {}", place(Board::Yp4), place(Board::M7), place(Board::D30)),
+        None => format!("hold its download key. On the YP4: {}. On the M7: {}. On the D30: {}. On the P20: {}", place(Board::Yp4), place(Board::M7), place(Board::D30), place(Board::P20)),
     };
     format!("Switch the player off, then {key}. While you hold, plug in USB, and keep holding until rockslop says it is found.")
 }
@@ -1724,6 +1726,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
         Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
+        Board::Yp3Ts => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
         _ => "",
     }
 }
@@ -1756,7 +1759,7 @@ fn which_model(models: &[Board], failed: bool, new: bool) -> String {
     for (n, b) in models.iter().enumerate() {
         s += &format!("  {} for the {}: {}\n", n + 1, b.name(), feel(*b));
     }
-    let touch = models.iter().any(|b| rockslop::device::board::TOUCH.contains(b));
+    let touch = models.iter().any(|b| b.touch());
     if !touch {
         s += "  t to test its keys: rockslop names two to four to press\n";
     }
@@ -2209,7 +2212,7 @@ mod tests {
                 Kind::Yp4 => m_usb(Some(b)),
                 Kind::Ts17 => lark_by_hand(Some(b)),
             };
-            assert!((how.contains("edge") || how.contains("round pad")) && how.contains("rockslop says"), "{b:?}: {how}");
+            assert!((how.contains("edge") || how.contains("round pad") || how.contains("round key")) && how.contains("rockslop says"), "{b:?}: {how}");
             spoken(&how);
         }
         // the words here name the key and the switch-off of the one table
@@ -2240,7 +2243,7 @@ mod tests {
         for b in Board::of(Kind::Yp3) {
             assert!(!feel(b).is_empty(), "{b:?}");
         }
-        for m in Board::by_eye(Kind::Yp3).filter(|b| !rockslop::device::board::TOUCH.contains(b)) {
+        for m in Board::by_eye(Kind::Yp3).filter(|b| !b.touch()) {
             assert!(yp3_by_hand(None).contains(&format!("{}, with", m.name())));
         }
         (0..KEY_ASK.len()).for_each(|i| spoken(key_place(i)));

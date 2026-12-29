@@ -513,6 +513,11 @@ mod tests {
         s
     }
 
+    /// A P20: the D30's kind, its table as rockbox issue 67's.
+    fn p20(name: &str, loader: u32) -> Shape {
+        hlkj(name, Kind::Yp4, loader, b"HLKJ", 0xf000, 0xf000, &[(b"FIRM", 0x10000, 0x1aa030), (b"PICS", 0x1fb000, 0x165b2c), (b"FONT", 0x361000, 0x89fe9), (b"TONE", 0x3f7000, 0x31a9), (b"PSMP", 0x3fc000, 0x4000)])
+    }
+
     /// An Actions flash: `parts` is its partition table (None: none), and
     /// `boot_end` where fw0_sys starts.
     fn lark(name: &str, model: &str, sys: Option<(u32, u32)>, boot_end: u32) -> Shape {
@@ -560,6 +565,7 @@ mod tests {
             let s = match board {
                 Board::Yp4 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x286000),
                 Board::D30 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x2c0000),
+                Board::P20 => p20(&name, seed),
                 Board::M7 => sl6806(&name, seed, b"HLKJ", 0xb000, 0xc000, 0x286000),
                 _ => sl6801(&name, seed, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x17_0000 + 0x1000 * i as u32)),
             };
@@ -1529,8 +1535,11 @@ mod tests {
         }
         assert_eq!(tried.iter().any(|t| t.boot), open, "{}: is it still open?", s.name);
         // the simulation does get as far as writing: each known model but
-        // the D30 (it has no build) takes its own package
-        if known && !name.starts_with("D30") {
+        // the D30 (it has no build) takes its own package, and one with no
+        // Rockbox yet nobody's
+        if ["YP3-TS", "P20"].iter().any(|b| name.starts_with(b)) {
+            assert!(!tried.iter().any(|t| t.what.starts_with("install") && t.wrote && !t.forced), "{}: an install went in", s.name);
+        } else if known && !name.starts_with("D30") {
             assert!(tried.iter().any(|t| t.what.starts_with("install") && !t.forced && t.wrote && t.ended.is_ok()), "{}: no install went in", s.name);
         }
         // the layout of rockbox issues 42 and 44: E304, whatever the switches
@@ -1777,6 +1786,21 @@ mod tests {
         assert_eq!(run(&s24, t24m(), vec![Pick(Board::Yp3T24m)], false).3, Some((Board::Yp3T24m, How::Gui)));
         refused(run(&s24, t24m(), vec![Pick(Board::Yp3T28m)], false), "E156");
         refused(run(like("YP3-T28M"), t24m(), vec![], false), "E156");
+        // a YP3-TS, listed or a new version by its record or its signs, never
+        // gets the YP3's, a T28M's or a T24M's
+        let mut signs = new((0xE000, 0x1c0000), None);
+        lay(&mut signs.flash, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
+        lay(&mut signs.flash, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[0x150, 7, 0, 0x790, 9, 0].map(u32::to_le_bytes).concat()].concat());
+        lay(&mut signs.flash, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &300_000u32.to_le_bytes()].concat());
+        for s in [like("YP3-TS"), &new((0xE000, 0x1c0000), Some("T90013")), &signs] {
+            let id = there(&dir, &stands, || super::super::board::from_image(Kind::Yp3, &s.flash));
+            assert_eq!(id.boards, [Board::Yp3Ts], "{}", id.why);
+            refused(run(s, t28m(), vec![], false), "E159");
+            refused(run(s, t24m(), vec![], false), "E159");
+            for off in [false, true] {
+                refused(run(s, gui(Board::Yp3, off), vec![], off), "E159");
+            }
+        }
         // a device record of another model: not only a new version
         refused(run(&new((0xE000, 0x1b0000), Some("T90123")), gui(Board::Yp3, false), vec![], false), "E158");
 
@@ -2239,7 +2263,8 @@ mod tests {
     /// A real package on a real player's flash, a YP3's or the YP4
     /// family's, as `rockslop-cli flash MODEL PACKAGE` does it: what
     /// changes, and the flag. `ROCKSLOP_DRY=MODEL,FLASH.bin,PACKAGE.tar.xz[,OUT.bin]
-    /// cargo test --release --lib a_dry_run -- --ignored --nocapture`
+    /// cargo test --release --lib a_dry_run -- --ignored --nocapture`;
+    /// `ROCKSLOP_FORCE=1`: with `--any-board`.
     #[test]
     #[ignore]
     fn a_dry_run_on_a_real_flash() {
@@ -2255,7 +2280,8 @@ mod tests {
         };
         // (`yp3` names the family as often as the model: no pick, as the CLI)
         let pick = (board != Board::Yp3).then_some((board, How::Cli));
-        let c = Cmd::Flash { kind, package: v[2].into(), any_board: false, model: Some(board), pick, ask: None, lang: None };
+        let any_board = std::env::var_os("ROCKSLOP_FORCE").is_some();
+        let c = Cmd::Flash { kind, package: v[2].into(), any_board, model: Some(board), pick, ask: None, lang: None };
         on(&was);
         let (r, p) = run(Player::new(kind, "5-1", was.clone()), c, false, &scratch("dry"), &Rc::new(HashMap::new()));
         println!("{r:?}");
@@ -2392,13 +2418,24 @@ mod tests {
         // TONE's part there may as well be blank: it is still TONE's
         let mut blank = p20.clone();
         blank[0x3f7000..0x3f8000].fill(0xff);
-        for (flash, package, what) in [(&p20, &langs, "TONE"), (&p20, &plain, "TONE"), (&blank, &plain, "TONE"), (&with(0x89fe9, 0x3f9000), &langs, "FONT")] {
+        for flash in [&p20, &all.iter().find(|s| s.name.starts_with("P20")).unwrap().flash] {
+            assert_eq!(crate::device::sl6806::boards(flash), ["p20"]);
+        }
+        for (flash, package, what) in [(&with(0x89fe9, 0x3f8000), &langs, "TONE"), (&with(0x89fe9, 0x3f8000), &plain, "TONE"), (&with(0x89fe9, 0x3f9000), &langs, "FONT")] {
             let (r, p, _) = go(flash, install(package, false));
             assert!(r.is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty());
             let (r, p, warned) = go(flash, install(package, true));
             let e = r.unwrap_err();
             assert!(e.starts_with("E305") && e.contains(what) && p.writes.is_empty(), "{what}: {e}");
             assert!(warned.iter().any(|w| w == SCREEN_RISK));
+        }
+        // a P20, known by its whole boot region or not, never gets a D30's
+        // Rockbox: not forced, not without brakes
+        for flash in [&p20, &blank, &all.iter().find(|s| s.name.starts_with("P20")).unwrap().flash] {
+            for (any_board, off) in [(false, false), (true, false), (true, true)] {
+                let (r, p, _) = run_by(Real::new(), Player::new(Kind::Yp4, "5-1", flash.clone()), install(&plain, any_board), off, &dir.join("data"), &stands);
+                assert!(p.writes.is_empty() && r.is_err_and(|e| ["E158", "E159", "E305"].iter().any(|n| e.starts_with(n))), "{any_board} {off}");
+            }
         }
         // free in both: on, warned, and every byte comes back
         let free = with(0x1000, 0x3f9000);

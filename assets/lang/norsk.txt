@@ -617,8 +617,6 @@ the screen reacts to a finger
 = skjermen reagerer på en finger
 Is there a camera on the back?
 = Er det et kamera på baksiden?
-a small round lens
-= en liten rund linse
 Which USB port does it have?
 = Hvilken USB-port har den?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = tykkere og eldre: én vei opp
 How many keys are on its edges?
 = Hvor mange taster er det på kantene?
-count every key you can press on the sides, top and bottom
-= tell alle tastene du kan trykke på sidene, oppe og nede
 all on the right edge
 = alle på høyre kant
 5 on the sides, plus power

@@ -275,6 +275,12 @@ its `OPEN` list is what can still lose a boot region, with
 - The card copy can take 12 minutes for 113 MB on a slow card: say so, with
   what is left, so nobody unplugs it.
 - The YP3-T24M is shown with the YP3-T28M's picture: it needs its own.
+- YP3-TS (rockbox issue 66) and P20 (rockbox issue 67), named since 12/29,
+  no Rockbox yet: their pages on the site (SEE PICTURES opens them); the
+  P20's edges in its model are the D30's, a guess, until its owner's photo;
+  the YP3-TS's case material. With their first packages: the P20's own TONE
+  place (`sl6806::TONE_P20`) and its flag, always written; the YP3-TS may
+  use the language slot inside its own FIRM.
 - The key test and the screen question have only run in simulation, or with
   key readings fed in: a real press of a right and a wrong pick is due.
 

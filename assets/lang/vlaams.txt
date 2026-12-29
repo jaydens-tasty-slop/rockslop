@@ -617,8 +617,6 @@ the screen reacts to a finger
 = het scherm reageert op een vinger
 Is there a camera on the back?
 = Zit er een camera aan de achterkant?
-a small round lens
-= een kleine ronde lens
 Which USB port does it have?
 = Welke USB-poort heeft hij?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = dikker en ouder: één kant boven
 How many keys are on its edges?
 = Hoeveel toetsen zitten er op de randen?
-count every key you can press on the sides, top and bottom
-= tel alle toetsen op de zijkanten, boven en onder
 all on the right edge
 = allemaal op de rechterrand
 5 on the sides, plus power

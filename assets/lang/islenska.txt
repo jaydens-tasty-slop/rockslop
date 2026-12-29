@@ -617,8 +617,6 @@ the screen reacts to a finger
 = skjárinn bregst við fingri
 Is there a camera on the back?
 = Er myndavél á bakinu?
-a small round lens
-= lítil kringlótt linsa
 Which USB port does it have?
 = Hvaða USB tengi er á honum?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = þykkara og eldra: bara einn veg
 How many keys are on its edges?
 = Hvað eru margir takkar á köntunum?
-count every key you can press on the sides, top and bottom
-= teldu alla takka á hliðum, efst og neðst
 all on the right edge
 = allir á hægri kanti
 5 on the sides, plus power

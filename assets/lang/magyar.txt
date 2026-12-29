@@ -617,8 +617,6 @@ the screen reacts to a finger
 = a képernyő reagál az ujjra
 Is there a camera on the back?
 = Van kamera a hátoldalán?
-a small round lens
-= egy kis kerek lencse
 Which USB port does it have?
 = Milyen USB-csatlakozója van?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = vastagabb és régebbi: egyféleképp dugható be
 How many keys are on its edges?
 = Hány gomb van az oldalain?
-count every key you can press on the sides, top and bottom
-= számold meg az összes megnyomható gombot oldalt, felül és alul
 all on the right edge
 = mind a jobb szélen
 5 on the sides, plus power

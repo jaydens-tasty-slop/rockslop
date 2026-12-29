@@ -617,8 +617,6 @@ the screen reacts to a finger
 = pantailak behatzari erantzuten dio
 Is there a camera on the back?
 = Kamera bat dago atzealdean?
-a small round lens
-= lente txiki zirkular bat
 Which USB port does it have?
 = Zer USB ataka du?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = lodiagoa eta zaharragoa: alde batetik bakarrik
 How many keys are on its edges?
 = Zenbat tekla daude ertzetan?
-count every key you can press on the sides, top and bottom
-= zenbatu alboetan, goian eta behean sakatu ditzakezun tekla guztiak
 all on the right edge
 = guztiak eskuineko ertzean
 5 on the sides, plus power

@@ -192,6 +192,19 @@ pub static YP3_T24M: Leaf = board(
         "sold as the Jolike M4",
     ],
 );
+pub static YP3_TS: Leaf = board(
+    Board::Yp3Ts,
+    "yp3-ts",
+    "YP3-TS",
+    &[
+        "2.4\" touchscreen, with a wide black border below it",
+        "ON/OFF slide switch on the bottom edge",
+        "Vol+, lock and Vol- on the right edge",
+        "black case",
+        "speaker holes on the back",
+        "microSD slot on the left edge",
+    ],
+);
 pub static YP3_V: Leaf = board(
     Board::Yp3V,
     "yp3-v",
@@ -272,6 +285,19 @@ pub static D30: Leaf = board(
         "microSD slot on the left edge",
     ],
 );
+pub static P20: Leaf = board(
+    Board::P20,
+    "p20",
+    "P20",
+    &[
+        "a small touchscreen with round corners",
+        "a round key with a camera on it below the screen",
+        "a camera on the back that folds up",
+        "black case",
+        "speaker holes on the back",
+        "no brand on the player",
+    ],
+);
 pub static S5: Leaf = Leaf {
     id: "s5",
     name: "S5",
@@ -304,7 +330,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 15] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &TS28, &D30, &S5];
+pub static LEAVES: [&Leaf; 17] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &YP3_TS, &TS28, &D30, &P20, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -322,20 +348,20 @@ const USB_ASK: &str = "Which USB port does it have?";
 const USB_HINT: &str = "look at the end of the cable that goes in the player";
 
 /// The tree: the first question is the start.
-pub static QUESTIONS: [Question; 13] = [
+pub static QUESTIONS: [Question; 15] = [
     // 0
     Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
     // 1
-    Question { ask: "Is there a camera on the back?", hint: "a small round lens", part: Part::Camera, answers: &yes_no(Next::Is(&D30), Next::Ask(2)) },
+    Question { ask: "Is there a camera on the back?", hint: "a small round lens; it may fold up", part: Part::Camera, answers: &yes_no(Next::Ask(14), Next::Ask(2)) },
     // 2
     Question { ask: USB_ASK, hint: USB_HINT, part: Part::Usb, answers: &usb(Next::Ask(3), Next::Is(&S5), Next::Unknown) },
     // 3
     Question {
         ask: "How many keys are on its edges?",
-        hint: "count every key you can press on the sides, top and bottom",
+        hint: "count every key you can press on the sides, top and bottom, but not a slide switch",
         part: Part::Edge,
         answers: &[
-            Answer { label: "3", hint: "all on the right edge", next: Next::Ask(12) },
+            Answer { label: "3", hint: "all on the right edge", next: Next::Ask(13) },
             Answer { label: "6", hint: "5 on the sides, plus power", next: Next::Is(&TS28) },
         ],
     },
@@ -391,6 +417,15 @@ pub static QUESTIONS: [Question; 13] = [
             Answer { label: "2.4\"", hint: "about 61 mm", next: Next::Is(&YP3_T24M) },
         ],
     },
+    // 13
+    Question {
+        ask: "Is there an ON/OFF slide switch on the bottom edge?",
+        hint: "between the headphone jack and the USB port: a switch stays where you push it",
+        part: Part::Slide,
+        answers: &yes_no(Next::Is(&YP3_TS), Next::Ask(12)),
+    },
+    // 14
+    Question { ask: "Is there a round key below the screen?", hint: "it has a camera on it", part: Part::Keys, answers: &yes_no(Next::Is(&P20), Next::Is(&D30)) },
 ];
 
 /// A board's leaf: its name, brand and what to check it against.
@@ -404,6 +439,8 @@ pub fn leaf_of(b: Board) -> &'static Leaf {
 pub fn mark(b: Board) -> &'static str {
     let looks = leaf_of(b).looks;
     let at = match b {
+        Board::Yp3Ts => looks.iter().position(|l| l.contains("switch")),
+        Board::P20 => looks.iter().position(|l| l.contains("round key")),
         Board::Yp3S | Board::Yp3A | Board::Yp3V => looks.iter().position(|l| l.contains("power")),
         Board::Yp3 => looks.iter().position(|l| l.contains("reset")),
         _ => None,

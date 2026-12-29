@@ -38,11 +38,12 @@ pub const WRITABLE: (u32, u32) = (0x10000, 0x3fc000);
 /// The sector the ROM's WRITERAM programs: the gap between TONE and
 /// PSMP, outside every partition (blank in the YP4's stock).
 pub const STAGE: u32 = 0x3fb000;
-/// Where stock's TONE starts on the YP4, M7 and D30. The player of rockbox
-/// issue 67 has the D30's boot loader and names, but another panel and
-/// charge current, and its TONE at 0x3f7000: the table alone tells
-/// (Y4-F-0256 to 0259), with Rockbox on it as well.
+/// Where stock's TONE starts on the YP4, M7 and D30. The P20 has the D30's
+/// boot loader and names, but another panel and charge current, and its
+/// TONE at `TONE_P20`: the table alone tells (Y4-F-0256 to 0259), with
+/// Rockbox on it as well.
 pub const TONE: u32 = 0x3f9000;
+pub const TONE_P20: u32 = 0x3f7000;
 
 /// The ROM commands rockslop sends, and no others (smtlink_dump's
 /// encodings). yp4 found 04 hangs the ROM, 06 erases the whole chip, 0x83
@@ -328,10 +329,12 @@ pub fn partitions(img: &[u8]) -> Option<(u32, Vec<Part>)> {
 /// entries; their stock layouts (YP4 1.3.3, D30 1.3.0: one version each
 /// seen) put FONT at 0x286000 and 0x2c0000. rockslop never writes the
 /// table, so that still tells with Rockbox on the player; another FONT
-/// offset leaves both. Board ids as packages name them.
+/// offset leaves both. The P20 has the D30's boot loader and its TONE
+/// elsewhere (`TONE`). Board ids as packages name them.
 pub fn boards(img: &[u8]) -> &'static [&'static str] {
     match partitions(img) {
         Some((0xb000, _)) => &["m7"],
+        Some((0xf000, parts)) if parts.iter().any(|p| p.name == "TONE" && p.offset == TONE_P20) => &["p20"],
         Some((0xf000, parts)) => match parts.iter().find(|p| p.name == "FONT").map(|p| p.offset) {
             Some(0x286000) => &["yp4"],
             Some(0x2c0000) => &["d30"],

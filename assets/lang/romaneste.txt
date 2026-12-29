@@ -617,8 +617,6 @@ the screen reacts to a finger
 = ecranul reacționează la deget
 Is there a camera on the back?
 = Are cameră pe spate?
-a small round lens
-= o lentilă mică și rotundă
 Which USB port does it have?
 = Ce port USB are?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = mai gros și mai vechi: într-un singur sens
 How many keys are on its edges?
 = Câte taste are pe margini?
-count every key you can press on the sides, top and bottom
-= numără toate tastele pe care le poți apăsa pe laterale, sus și jos
 all on the right edge
 = toate pe marginea dreaptă
 5 on the sides, plus power

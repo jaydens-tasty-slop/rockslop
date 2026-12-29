@@ -617,8 +617,6 @@ the screen reacts to a finger
 = màn hình phản ứng với ngón tay
 Is there a camera on the back?
 = Có camera ở mặt sau không?
-a small round lens
-= một ống kính tròn nhỏ
 Which USB port does it have?
 = Cổng USB nào?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = dày và cũ hơn: chỉ một mặt
 How many keys are on its edges?
 = Có bao nhiêu phím ở các cạnh?
-count every key you can press on the sides, top and bottom
-= đếm mọi phím bấm được ở hai bên, trên và dưới
 all on the right edge
 = tất cả ở cạnh phải
 5 on the sides, plus power

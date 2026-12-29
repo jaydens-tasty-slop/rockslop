@@ -617,8 +617,6 @@ the screen reacts to a finger
 = l' waitchete rispond å doigt
 Is there a camera on the back?
 = Nia-t-i ene camerå padrî?
-a small round lens
-= ene ptite rondje lintile
 Which USB port does it have?
 = Ké pôrt USB a-t-i?
 look at the end of the cable that goes in the player
@@ -637,8 +635,6 @@ thicker and older: one way up
 = pus spès et pus vî: ene sakî costé
 How many keys are on its edges?
 = Combén di bouts a-t-i so ses bwérds?
-count every key you can press on the sides, top and bottom
-= cwitez tos les bouts ki vos poloz clitchî so les costés, divins et dizo
 all on the right edge
 = tos so l' bwérd droet
 5 on the sides, plus power
