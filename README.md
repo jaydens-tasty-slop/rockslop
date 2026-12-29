@@ -16,7 +16,10 @@ stock:
   a release onto the models it lists. A player whose boot region or
   firmware rockslop has never seen is an unknown one, whatever it looks
   like: a big warning, triage first, and you can still go ahead
-  (FLASH ANYWAY; `--any-board` in the CLI). A new stock version on a boot
+  (FLASH ANYWAY; `--any-board` in the CLI). On a player like the YP4, M7
+  or D30 that can damage the screen for good, as it may be another one, and
+  going back to stock doesn't undo that. rockslop stops by itself where the
+  player's own firmware has data in the places it would use. A new stock version on a boot
   loader rockslop knows is an ordinary install: rockslop asks which model
   it is, and writes only inside the player's own firmware partition. One
   that rockslop knows to be another board's, or whose device record gives a

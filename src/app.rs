@@ -3531,15 +3531,22 @@ impl App {
         let w = sz.x.min(620.0);
         let tw = w - 52.0;
         let q = tr("It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.");
-        let lines = ui::wrap(&self.g, Face::Mono, q, 13.0, tw);
-        let h = 196.0 + lines.len().min(6) as f32 * 18.0;
+        let mut lines = ui::wrap(&self.g, Face::Mono, q, 13.0, tw);
+        lines.truncate(6);
+        // TODO(ship): tr() it, with its translations
+        let risk = if self.kind() == Kind::Yp4 { ui::wrap(&self.g, Face::Mono, rockslop::device::SCREEN_RISK, 13.0, tw) } else { Vec::new() };
+        let safe = lines.len();
+        lines.splice(0..0, risk);
+        let risky = lines.len() - safe;
+        let h = 196.0 + lines.len() as f32 * 18.0;
         let p = Rect::new((sz.x - w).max(0.0) / 2.0, sz.y / 2.0 - h / 2.0, w, h);
         ui::panel(p, pal::RED, a);
         ui::hazard(Rect::new(p.x + 18.0, p.y + 12.0, p.w - 36.0, 6.0), t * 20.0, a * 0.9);
         ui::header(&self.g, vec2(p.x + 26.0, p.y + 40.0), tw, tr("FLASH ANYWAY?"), pal::RED, a, t);
         text::glitch_title(&self.g, tr("THIS IS A BAD IDEA"), vec2(p.x + 26.0, p.y + 76.0), 22.0, pal::RED, Align::Left, 0.12, t, 4.0, tw);
-        for (k, l) in lines.iter().take(6).enumerate() {
-            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 104.0 + k as f32 * 18.0), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+        for (k, l) in lines.iter().enumerate() {
+            let c = if k < risky { pal::RED } else { pal::ICE };
+            text::draw(&self.g, Face::Mono, l, vec2(p.x + 26.0, p.y + 104.0 + k as f32 * 18.0), 13.0, pal::alpha(c, a), Align::Left);
         }
         let (bw, by) = ((tw - 14.0) / 2.0, p.y + p.h - 66.0);
         let ba = window(st, 0.4, 0.4);

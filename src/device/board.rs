@@ -605,6 +605,14 @@ fn signs(img: &[u8]) -> Option<bool> {
     s.reset4?.then(|| s.fits() == Some(Board::Yp3A2))
 }
 
+/// Stock whose three signs are all there and are no model's, and no device
+/// record to say otherwise: another board (rockbox issue 66's has the YP3-V's
+/// boot loader, F-0330 to F-0332).
+fn no_ones(img: &[u8]) -> bool {
+    let s = set_up(img);
+    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none() && record_of(img).is_none()
+}
+
 /// Whether a YP3-family player is only a stock version rockslop hasn't
 /// seen: its boot loader is one it knows, and its partition table, which
 /// isn't, has a FIRM where every model's is. Not with a device record of a
@@ -612,6 +620,7 @@ fn signs(img: &[u8]) -> Option<bool> {
 pub fn new_version(kind: Kind, img: &[u8]) -> bool {
     new_loader(kind, img)
         && signs(img).is_none()
+        && !no_ones(img)
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
         && record_known(img)
 }
@@ -626,6 +635,7 @@ pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
         && backup::known(kind, img).is_none()
         && backup::is_stock(kind, img)
         && signs(img).is_none()
+        && !no_ones(img)
         && record_known(img);
     new.then(|| from_settings(kind, flag_unit(kind, img)).told().to_vec())
 }

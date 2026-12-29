@@ -1352,6 +1352,9 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let model = named.or_else(|| Board::from_id(pkg.get("target").unwrap_or("")).filter(|_| kind == Kind::Yp4));
     if kind == Kind::Yp4 {
         let name = model.map_or(kind.name(), Board::name);
+        if o.any_board {
+            say(&format!("--any-board: if rockslop doesn't know this player, it goes on all the same. {}", rockslop::device::SCREEN_RISK));
+        }
         arm_yp4(o, &mut h, model, &format!("Back up and flash the {name} with {}", file_name(path)))?;
     } else {
         // (a TS17's and a TS28's packages differ: the target is the model)
@@ -1369,7 +1372,8 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask, lang: o.player_lang.clone() });
     run(&mut h, true, Some(path)).map_err(|e| {
         if e.starts_with("E158") || e.starts_with("E303") {
-            format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board")
+            let risk = if kind == Kind::Yp4 { format!("\n{}", rockslop::device::SCREEN_RISK) } else { String::new() };
+            format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board{risk}")
         } else if let Some(b) = Board::ALL.into_iter().find(|b| e.starts_with("E159") && e.contains(&format!("the {} isn't", b.name())) && has_test_build(*b)) {
             format!("{e}\nthere is a test build for it: rockslop-cli flash {}", b.id())
         } else {
@@ -1507,6 +1511,9 @@ fn restore(o: &Opts, kind: Kind, model: Option<Board>, image: Option<PathBuf>) -
     let mut image = match image {
         Some(p) if o.send_it => {
             say(&format!("--effing-send-it: {} goes on as it is. No checks on what it is: model, unit, stock or not, boot loader. The player's flash is backed up first, and only its firmware window is written (never the boot loader, table or settings). If it doesn't start, the way back is its backup, from download mode.", p.display()));
+            if kind == Kind::Yp4 {
+                say(&format!("If the image is another model's: {}", rockslop::device::SCREEN_RISK));
+            }
             Some(p)
         }
         Some(p) => {

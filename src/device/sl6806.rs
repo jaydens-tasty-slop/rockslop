@@ -38,6 +38,11 @@ pub const WRITABLE: (u32, u32) = (0x10000, 0x3fc000);
 /// The sector the ROM's WRITERAM programs: the gap between TONE and
 /// PSMP, outside every partition (blank in the YP4's stock).
 pub const STAGE: u32 = 0x3fb000;
+/// Where stock's TONE starts on the YP4, M7 and D30. The player of rockbox
+/// issue 67 has the D30's boot loader and names, but another panel and
+/// charge current, and its TONE at 0x3f7000: the table alone tells
+/// (Y4-F-0256 to 0259), with Rockbox on it as well.
+pub const TONE: u32 = 0x3f9000;
 
 /// The ROM commands rockslop sends, and no others (smtlink_dump's
 /// encodings). yp4 found 04 hangs the ROM, 06 erases the whole chip, 0x83

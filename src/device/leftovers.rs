@@ -266,7 +266,7 @@ mod tests {
 
     impl Bench {
         fn new(name: &str) -> Bench {
-            let d = std::env::temp_dir().join(format!("rockslop-test-{name}-{}", std::process::id()));
+            let d = std::env::temp_dir().join(format!("rockslop-test-left-{name}-{}", std::process::id()));
             let _ = std::fs::remove_dir_all(&d);
             std::fs::create_dir_all(d.join("card")).unwrap();
             Bench(d)

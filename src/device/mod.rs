@@ -878,6 +878,9 @@ pub fn hex_feed(ev: &Sink, addr: u32, data: &[u8], every: usize) {
 /// and the unit's calibration stay out of reach), a package over the
 /// model flag's sector, which of two players or cards, or the flash
 /// failing.
+/// Before another model's firmware goes on a YP4-family player: rockslop
+/// can't tell which panel it has.
+pub const SCREEN_RISK: &str = "It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.";
 pub const NO_BRAKES_FLAG: &str = "--all-gas-no-brakes-brick-my-player";
 static NO_BRAKES: AtomicBool = AtomicBool::new(false);
 /// The front end asks before each check is gone past (`Event::Past`), and

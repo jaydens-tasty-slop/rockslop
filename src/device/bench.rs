@@ -507,7 +507,7 @@ mod tests {
     }
 
     fn sl6806(name: &str, loader: u32, magic: &[u8; 4], table: u32, firm: u32, font: u32) -> Shape {
-        let mut s = hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"PSMP", 0x3fc000, 0x4000)]);
+        let mut s = hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"TONE", 0x3f9000, 0x1571), (b"PSMP", 0x3fc000, 0x4000)]);
         // (zeros where the model flag goes)
         s.flash[0x3F7000..0x3F8000].fill(0);
         s
@@ -1106,6 +1106,40 @@ mod tests {
         }
     }
 
+    /// Another player's image, forced: not over a boot loader rockslop
+    /// doesn't know, nor where the player's own firmware starts elsewhere.
+    /// Its own backup goes back all the same.
+    #[test]
+    fn a_forced_image_keeps_off_unknown_boot_loaders() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("forced-over"));
+        let yp3 = all.iter().find(|s| s.name.starts_with("YP3 (")).unwrap();
+        let (dump, own) = (dir.join("yp3.bin"), dir.join("own.bin"));
+        std::fs::write(&dump, &yp3.flash).unwrap();
+        let go = |now: &[u8], image: &Path, off| run(Player::new(Kind::Yp3, "5-1", now.to_vec()), Cmd::Restore { kind: Kind::Yp3, image: image.into(), force: true, unsummed: true }, off, &dir.join("data"), &stands);
+        for (loader, magic, table, firm, passes, off_passes) in [
+            (1000, b"HLKJ", 0xD000, (0xE000, 0x1b0000), true, true),
+            (1000, b"HLKJ", 0xD000, (0x12000, 0x1a0000), false, false),
+            (77, b"HLKJ", 0xD000, (0xE000, 0x1b0000), false, true),
+            (77, b"HLKJ", 0xD000, (0x12000, 0x1a0000), false, false),
+            (77, b"XXXX", 0x11000, (0x12000, 0x170000), false, false),
+        ] {
+            let s = sl6801("x", loader, magic, table, table, firm);
+            for (off, passes) in [(false, passes), (true, off_passes)] {
+                let (r, p) = go(&s.flash, &dump, off);
+                let what = format!("loader {loader}, table {table:#x}, FIRM {:#x}, no brakes {off}: {r:?}", firm.0);
+                assert_eq!(r.is_ok(), passes, "{what}");
+                assert!(passes || p.writes.is_empty() && r.unwrap_err().starts_with("E306"), "{what}");
+                assert!(p.flash[..0xE000] == s.flash[..0xE000], "{what}");
+            }
+            std::fs::write(&own, &s.flash).unwrap();
+            let mut now = s.flash.clone();
+            now[0x40000..0x48000].fill(0x5a);
+            let (r, p) = go(&now, &own, false);
+            assert!(r.is_ok() && p.flash == s.flash, "its own: {r:?}");
+        }
+    }
+
     /// Two backups in one second are two files.
     #[test]
     fn no_backup_is_written_over() {
@@ -1450,11 +1484,7 @@ mod tests {
     /// off or on a restore told to write whatever it is; never otherwise.
     /// TODO: the user decides what those switches may go past (TODO.md, "No
     /// brakes"). Shut one, and take it off this list.
-    const OPEN: [&str; 5] = [
-        // (these two by a restore alone: an install stays inside FIRM)
-        "known boot loader, FIRM at 0x10000",
-        "unknown build, FIRM at 0x10000",
-        "unknown header, table at 0x11000",
+    const OPEN: [&str; 2] = [
         "Lark, fw0_sys at 0x18000",
         "Lark, no partition table",
     ];
@@ -2166,6 +2196,17 @@ mod tests {
             assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {key:#x}: {}", id.why);
             assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-"), "{}", id.why);
         }
+        // no record, on a table of its own: a model's signs make it a new
+        // version of its stock; no model's, as rockbox issue 66's, another
+        // board
+        for (charge, key, new_one) in [(150_000u32, 0x5c0u32, true), (300_000, 0x150, false)] {
+            let mut f = new.clone();
+            f[0x1FC000..].fill(0xff);
+            lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
+            lay(&mut f, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[key, 7, 0, 0xd00, 9, 0].map(u32::to_le_bytes).concat()].concat());
+            lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
+            assert_eq!(there(&dir, &stands, || crate::device::board::new_version(Kind::Yp3, &f)), new_one, "{charge} {key:#x}");
+        }
     }
 
     /// A device record of a model rockslop doesn't know: the warning,
@@ -2313,6 +2354,78 @@ mod tests {
         assert_eq!(r, Ok(()));
         assert!(p.flash == stock, "every byte as it was");
         println!("back to stock, every byte as it was");
+    }
+
+    /// The player of rockbox issue 67: the D30's boot loader, but a table
+    /// of its own, with TONE where the model flag goes on the YP4, M7 and
+    /// D30, and FONT where the language does. Forced or not, nothing is
+    /// written; on an unknown table that leaves both free a forced install
+    /// goes on, and says what a wrong screen set-up can do.
+    #[test]
+    fn a_table_with_data_in_our_places() {
+        use crate::device::SCREEN_RISK;
+        let (all, stands) = shapes();
+        let stands = Rc::new(stands);
+        let dir = scratch("our-places");
+        let d30 = all.iter().find(|s| s.name.starts_with("D30")).unwrap();
+        let with = |font: u32, tone: u32| {
+            let mut s = hlkj("another", Kind::Yp4, 77, b"HLKJ", 0xf000, 0xf000, &[(b"FIRM", 0x10000, 0x1aa030), (b"PICS", 0x1fb000, 0x165b2c), (b"FONT", 0x361000, font), (b"TONE", tone, 0x1571), (b"PSMP", 0x3fc000, 0x4000)]);
+            s.flash[..0xf000].copy_from_slice(&d30.flash[..0xf000]);
+            s.flash
+        };
+        let mut data = noise(500, 0x5000);
+        words(&mut data, 0, &[0x0100_1000, 0x1000_1001]);
+        lay(&mut data, 0x40, b"Rockbox");
+        let package = |slot: &str| {
+            let p = dir.join(format!("p{}.tar.xz", slot.len()));
+            std::fs::write(&p, package_of(&format!("format=2\ntarget=d30\nboards=d30\nversion=bench\n{slot}"), &[("flash/0x00010000.bin", &data)])).unwrap();
+            p
+        };
+        let slot = "lang_ids=0x1\nlang_slot=0x3e0000,0x10000,0xfe0000\n";
+        let (plain, langs) = (package(""), package(slot));
+        let go = |flash: &[u8], cmd: Cmd| {
+            let (r, p, ev) = run_by(Real::new(), Player::new(Kind::Yp4, "5-1", flash.to_vec()), cmd, false, &dir.join("data"), &stands);
+            (r, p, ev.into_iter().filter_map(|e| if let Event::Log(Lvl::Warn, w) = e { Some(w) } else { None }).collect::<Vec<_>>())
+        };
+        let install = |p: &Path, any_board| Cmd::Flash { kind: Kind::Yp4, package: p.into(), any_board, model: Some(Board::D30), pick: Some((Board::D30, How::Cli)), ask: None, lang: None };
+        let p20 = with(0x89fe9, 0x3f7000);
+        // TONE's part there may as well be blank: it is still TONE's
+        let mut blank = p20.clone();
+        blank[0x3f7000..0x3f8000].fill(0xff);
+        for (flash, package, what) in [(&p20, &langs, "TONE"), (&p20, &plain, "TONE"), (&blank, &plain, "TONE"), (&with(0x89fe9, 0x3f9000), &langs, "FONT")] {
+            let (r, p, _) = go(flash, install(package, false));
+            assert!(r.is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty());
+            let (r, p, warned) = go(flash, install(package, true));
+            let e = r.unwrap_err();
+            assert!(e.starts_with("E305") && e.contains(what) && p.writes.is_empty(), "{what}: {e}");
+            assert!(warned.iter().any(|w| w == SCREEN_RISK));
+        }
+        // free in both: on, warned, and every byte comes back
+        let free = with(0x1000, 0x3f9000);
+        let (_, p, warned) = go(&free, install(&plain, true));
+        assert!(!p.writes.is_empty() && p.flash[..0x10000] == free[..0x10000] && p.flash[0x3f7000..] == free[0x3f7000..]);
+        assert!(warned.iter().any(|w| w == SCREEN_RISK));
+        // another model's dump over it: warned as well; and back
+        let dump = dir.join("d30.bin");
+        std::fs::write(&dump, &d30.flash).unwrap();
+        let back = |image: &Path, force| Cmd::Restore { kind: Kind::Yp4, image: image.into(), force, unsummed: true };
+        let (r, p, _) = go(&p20, back(&dump, false));
+        assert!(r.is_err() && p.writes.is_empty());
+        let (r, p, warned) = go(&p20, back(&dump, true));
+        assert_eq!(r, Ok(()));
+        assert!(warned.iter().any(|w| w.ends_with(SCREEN_RISK)));
+        assert!(p.flash[..0x10000] == p20[..0x10000] && p.flash[0x3fc000..] == p20[0x3fc000..]);
+        let own = dir.join("own.bin");
+        std::fs::write(&own, &p20).unwrap();
+        for force in [false, true] {
+            let (r, q, warned) = go(&p.flash, back(&own, force));
+            assert_eq!(r, Ok(()));
+            assert!(q.flash == p20, "every byte as it was");
+            assert!(!warned.iter().any(|w| w.ends_with(SCREEN_RISK)), "its own image");
+        }
+        // a D30 itself has both places free
+        let (r, p, _) = go(&d30.flash, install(&plain, false));
+        assert!(r.as_ref().is_ok_and(|_| !p.writes.is_empty()), "{r:?}");
     }
 
     /// Another maker's Actions player (their stock firmwares share one USB

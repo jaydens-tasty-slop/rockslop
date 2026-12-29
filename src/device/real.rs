@@ -495,7 +495,7 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
         let id = lark_only(&named, named.clone(), cur)?;
         same_layout(kind, cur, None)?;
         let new = new_stock.is_some() || board::new_version(kind, cur);
-        if new || kind == Kind::Yp3 && in_partition(cur, flag::SECTOR, flag::END) {
+        if new || kind == Kind::Yp3 && in_partition(kind, cur, flag::SECTOR, flag::END).is_some() {
             flag_room(cur)?;
         }
         match &id.boards[..] {
@@ -1342,7 +1342,12 @@ impl Real {
                 ev.warn(format!("this player is the {}, not the {} picked: installing for the {}", id.label(), model.map_or("", |m| m.name()), id.label()));
             }
             Ok(()) => {}
-            Err(None) if any_board => ev.warn(format!("{}: flashing anyway, as asked", id.label())),
+            Err(None) if any_board => {
+                ev.warn(format!("{}: flashing anyway, as asked", id.label()));
+                if kind == Kind::Yp4 {
+                    ev.warn(super::SCREEN_RISK);
+                }
+            }
             Err(None) => ev.past(board::unknown(&id))?,
             // a model with no build yet: no release will do
             Err(Some(b)) if b.port_issue().is_some() => ev.past(board::no_port(b))?,
@@ -1362,9 +1367,19 @@ impl Real {
                 Some(false) if !serves(&pkg, false) => return Err(super::buttons()),
                 _ => {}
             }
-            if unlisted || in_partition(&cur, flag::SECTOR, flag::END) {
+            if unlisted || in_partition(kind, &cur, flag::SECTOR, flag::END).is_some() {
                 flag_room(&cur)?;
             }
+        }
+        // a player of the YP4 family whose table is another board's, or
+        // whose stock has data in either: forced or not
+        if kind == Kind::Yp4 {
+            let tone = sl6806::partitions(&cur).and_then(|t| t.1.into_iter().find(|p| p.name == "TONE")).map(|p| p.offset);
+            if tone != Some(sl6806::TONE) {
+                return Err(another_table(&format!("its TONE is {}, not at 0x{:06x}", tone.map_or("missing".into(), |t| format!("at 0x{t:06x}")), sl6806::TONE)));
+            }
+            let slot = pkg.lang_slot().transpose()?.map(|s| (s.offset, s.offset + s.size, "the player's language"));
+            own_places(kind, &cur, flag::place(kind).map(|(a, b)| (a, b, "the model flag")).into_iter().chain(slot))?;
         }
         // what goes on the card for the way back
         // (this unit's, or one with its exact boot region: never another
@@ -1620,6 +1635,13 @@ impl Real {
         same_layout(kind, &cur, Some(&img))?;
         let win = if force || super::no_brakes() {
             // whatever the image is, only this player's own window
+            // (its own image always goes back)
+            if backup::fits(kind, &img, &cur, &id.boards).is_err() {
+                over_another(kind, &cur)?;
+                if kind == Kind::Yp4 {
+                    ev.warn(format!("this image isn't this player's. {}", super::SCREEN_RISK));
+                }
+            }
             ev.warn("no model, unit or boot checks (--effing-send-it, or no brakes): writing it as asked");
             // the way back from whatever this is
             self.keep_backup(kind, &cur, ev)?;
@@ -2239,7 +2261,7 @@ fn lang_seg(
     let Some(now) = cur.get(slot.offset as usize..slot.offset as usize + slot.size as usize) else {
         return Err(err!(E177, "the package's language slot (0x{:06x}, {} bytes) lies past the player's flash", slot.offset, slot.size));
     };
-    let taken = in_partition(cur, slot.offset, slot.offset + slot.size);
+    let taken = in_partition(kind, cur, slot.offset, slot.offset + slot.size).is_some();
     let free = !taken && (langslot::name_in(now).is_some() || now.iter().all(|&b| b == 0xff));
     if taken || new_table && !free {
         ev.warn("rockslop hasn't seen its partition table, and something else is where the language goes: it stays, and the player shows English");
@@ -2290,15 +2312,56 @@ fn inside_firm(kind: Kind, cur: &[u8], segs: &[(crate::pkg::Seg, Vec<u8>)]) -> R
     Err(err!(E302, "{why}: nothing goes past that. Nothing was written"))
 }
 
-/// Whether a range touches a partition of the player's own table.
-fn in_partition(cur: &[u8], from: u32, to: u32) -> bool {
-    yp3::entries(cur).iter().any(|&(_, at, len)| at < to && from < at.saturating_add(len))
+/// The partition of the player's own table that a range touches, if any.
+fn in_partition(kind: Kind, cur: &[u8], from: u32, to: u32) -> Option<String> {
+    let parts: Vec<(String, u32, u32)> = match kind {
+        Kind::Yp3 => yp3::entries(cur).into_iter().map(|(n, at, len)| (String::from_utf8_lossy(&n).into(), at, len)).collect(),
+        Kind::Yp4 => sl6806::partitions(cur).map(|t| t.1).unwrap_or_default().into_iter().map(|p| (p.name, p.offset, p.length)).collect(),
+        Kind::Ts17 => Vec::new(),
+    };
+    parts.into_iter().find(|(_, at, len)| *at < to && from < at.saturating_add(*len)).map(|p| p.0)
+}
+
+/// Another player's image forced onto a YP3-family player: only where its
+/// boot loader is one rockslop knows (no brakes: a warning) and its own
+/// firmware starts where every model's does, so the boot loader and what it
+/// starts stay out of the way.
+fn over_another(kind: Kind, cur: &[u8]) -> Result<(), String> {
+    if kind != Kind::Yp3 {
+        return Ok(());
+    }
+    let firm = yp3::entries(cur).into_iter().find(|e| &e.0 == b"FIRM").map(|e| e.1);
+    let why = if firm != Some(kind.geometry().writable.0) {
+        "its own firmware doesn't start where the image's does"
+    } else if !backup::known_loader(cur) && !super::no_brakes() {
+        "rockslop doesn't know its boot loader"
+    } else {
+        return Ok(());
+    };
+    Err(err!(E306, "this image isn't this player's, and {why}: it could end up not starting at all. Nothing was written. TRIAGE IT, so it can be supported"))
+}
+
+/// A YP4-family player whose partition table no package's model has.
+fn another_table(why: &str) -> String {
+    err!(E305, "this player's partition table is another model's than the package is for ({why}). It may have another screen, and charge its battery differently. Nothing was written. TRIAGE IT, so it can be supported")
+}
+
+/// The places rockslop picked itself on a family (not the package's image)
+/// have to lie outside every partition of the player's own table, whatever
+/// they hold now.
+fn own_places(kind: Kind, cur: &[u8], places: impl Iterator<Item = (u32, u32, &'static str)>) -> Result<(), String> {
+    for (a, b, what) in places {
+        if let Some(name) = in_partition(kind, cur, a, b) {
+            return Err(another_table(&format!("its {name} is where {what} would go, 0x{a:06x}..0x{b:06x}")));
+        }
+    }
+    Ok(())
 }
 
 /// On a stock version rockslop hasn't seen, the model flag's sector must be
 /// free: outside every partition, and erased or holding a flag already.
 fn flag_room(cur: &[u8]) -> Result<(), String> {
-    let why = if in_partition(cur, flag::SECTOR, flag::END) {
+    let why = if in_partition(Kind::Yp3, cur, flag::SECTOR, flag::END).is_some() {
         "is part of the player's own partitions"
     } else if flag::read(Kind::Yp3, flag::sector_of(Kind::Yp3, cur)) == flag::Reading::Other {
         "holds other data"
