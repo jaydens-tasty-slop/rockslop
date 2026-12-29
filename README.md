@@ -270,7 +270,9 @@ the other build's plugins, codecs and voice go, and its themes stay for the
 way back.
 
 A plugin that you added to `.rockbox/rocks` stays, but Rockbox only starts one
-made for the very build it runs. And a file of ours that you changed is
+made for the very build it runs: for any other it says "Incompatible version".
+That goes for plugins a test or development build of ours left there too, as
+rockslop doesn't know those files. And a file of ours that you changed is
 written over when the new package has it as well: save your own version of a
 theme under a name of its own.
 

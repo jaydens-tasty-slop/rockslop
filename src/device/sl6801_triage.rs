@@ -205,8 +205,10 @@ fn pulls_of(y: &mut Yp3, probed: &[(u32, u32)]) -> Result<Pulls, String> {
             let dir = bank(b) + 0x14 + 4 * (n / 16);
             let d = y.read32(dir)?;
             let dsh = 2 * (n % 16);
-            setup.push((mux, m, m & !(0xf << sh)));
+            // the direction first, and put back last: a pad that becomes
+            // plain while it is still set as an output would drive its line
             setup.push((dir, d, d & !(3 << dsh)));
+            setup.push((mux, m, m & !(0xf << sh)));
         }
         for half in 0..2u32 {
             let pads = (mask[b as usize] >> (16 * half)) & 0xffff;
@@ -224,10 +226,12 @@ fn pulls_of(y: &mut Yp3, probed: &[(u32, u32)]) -> Result<Pulls, String> {
             }
         }
     }
-    for &(addr, _, probe) in &setup {
-        y.write32(addr, probe)?;
+    let p = Pulls { mask, words, setup };
+    if let Err(e) = p.setup.iter().try_for_each(|&(addr, _, probe)| y.write32(addr, probe).map(drop)) {
+        let _ = pulls_back(y, &p);
+        return Err(e);
     }
-    Ok(Pulls { mask, words, setup })
+    Ok(p)
 }
 
 /// The pulls, dir and mux as found (the reverse order of `pulls`).
@@ -243,10 +247,19 @@ pub fn pulls_back(y: &mut Yp3, p: &Pulls) -> Result<(), String> {
 
 /// The card detect pads, pulled up: GPIO1.6 (the YP3-S's and the YP3-A2's)
 /// and GPIO3.12 (the YP3-A's); a card in the slot is taken to pull its
-/// board's low (F-0326). Only on a player whose keys are one of those
+/// board's low (F-0326). A real YP3-A with a card in read low on both, so
+/// GPIO1.6 tells nothing until it has been seen high. Only on a player whose keys are one of those
 /// three's: on other boards GPIO1.6 is the speaker amplifier's enable or the
-/// touch controller's reset. None: a pad serves another function.
+/// touch controller's reset. The pads are inputs for it, never outputs, and
+/// are put back as they were. None: a pad serves another function, or is an
+/// output now, and is left alone.
 pub fn card_detect(y: &mut Yp3) -> Result<Option<(bool, bool)>, String> {
+    for (b, n) in [(1, 6), (3, 12)] {
+        let mux = y.read32(bank(b) + 4 * (n / 8))? >> (4 * (n % 8)) & 0xf;
+        if mux == 0 && y.read32(bank(b) + 0x14 + 4 * (n / 16))? >> (2 * (n % 16)) & 3 != 0 {
+            return Ok(None);
+        }
+    }
     let p = pulls_of(y, &[(1, 6), (3, 12)])?;
     let read = p.words.iter().try_for_each(|&(addr, _, up, _)| y.write32(addr, up).map(drop)).and_then(|_| {
         std::thread::sleep(Duration::from_millis(5));
@@ -259,15 +272,9 @@ pub fn card_detect(y: &mut Yp3) -> Result<Option<(bool, bool)>, String> {
 
 /// What that says, for the report.
 pub fn card_detect_says(low: Option<(bool, bool)>) -> String {
-    let Some((s, a)) = low else { return "not read: a pad serves another function".into() };
+    let Some((s, a)) = low else { return "not read: a pad serves another function, or is an output".into() };
     let l = |low| if low { "low" } else { "high" };
-    let what = match (s, a) {
-        (true, false) => "as a YP3-S's or YP3-A2's with a card in",
-        (false, true) => "as a YP3-A's with a card in",
-        (false, false) => "no card in, or its detect is elsewhere",
-        (true, true) => "both low, as on no known board",
-    };
-    format!("GPIO1.6 {}, GPIO3.12 {}: {what}", l(s), l(a))
+    format!("GPIO1.6 {}, GPIO3.12 {}, both pulled up (the levels alone: they don't tell a model yet)", l(s), l(a))
 }
 
 fn levels(y: &mut Yp3) -> Result<[u32; 4], String> {
@@ -513,9 +520,8 @@ mod tests {
 
     #[test]
     fn card_detect_in_words() {
-        assert!(card_detect_says(Some((true, false))).contains("YP3-A2's with"));
-        assert_eq!(card_detect_says(Some((false, true))), "GPIO1.6 high, GPIO3.12 low: as a YP3-A's with a card in");
-        assert!(card_detect_says(Some((false, false))).contains("no card in") && card_detect_says(None).starts_with("not read"));
+        assert_eq!(card_detect_says(Some((false, true))), "GPIO1.6 high, GPIO3.12 low, both pulled up (the levels alone: they don't tell a model yet)");
+        assert!(card_detect_says(None).starts_with("not read"));
     }
 
     #[test]

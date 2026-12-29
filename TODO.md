@@ -292,7 +292,10 @@ its `OPEN` list is what can still lose a boot region, with
   bands, panel reset; F-0327, F-0328) are in triage's report, and stop a
   device record they contradict. They name no player by themselves: one stock
   build can sit on two boards.
-- Triage's CARD DETECT line (GPIO1.6, GPIO3.12) has run in simulation only.
+- Triage's CARD DETECT line (GPIO1.6, GPIO3.12): a real YP3-A with its card in
+  reads low on both (12/29), where only GPIO3.12 was expected. Not yet known:
+  whether its GPIO1.6 is held low, or the reading can't show a high. A YP3-S
+  has to tell; until then the line proves nothing about a board.
 - An owner's own version of a theme of ours, under our name, is written over
   by an update (it always was; the README says so).
 - `packaging/released.py`: run it over all public packages before the next

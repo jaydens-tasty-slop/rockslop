@@ -51,7 +51,18 @@ pub struct Player {
     /// the YP3 family's key ladder, now
     pub ladder: std::sync::Arc<std::sync::atomic::AtomicU32>,
     /// its other registers, as written
-    words: HashMap<u32, u32>,
+    pub words: HashMap<u32, u32>,
+    /// the pads (bank, number) something on the board holds low: a card in
+    /// its slot
+    pub low: Vec<(u32, u32)>,
+    /// pads that became an output
+    pub driven: Vec<(u32, u32)>,
+}
+
+/// The SL6801's GPIO banks: a pad's field of `bits` bits in the words at `at`.
+fn pad(words: &HashMap<u32, u32>, at: u32, (b, n): (u32, u32), bits: u32) -> u32 {
+    let per = 32 / bits;
+    words.get(&(0x4008_1000 + 0x40 * b + at + 4 * (n / per))).copied().unwrap_or(0) >> (bits * (n % per)) & ((1 << bits) - 1)
 }
 
 impl Player {
@@ -63,7 +74,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), flushed: (0, 0), cut: None, heard: 0, serial: None, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new() }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), flushed: (0, 0), cut: None, heard: 0, serial: None, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new(), low: Vec::new(), driven: Vec::new() }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -180,9 +191,21 @@ impl Player {
                 std::thread::sleep(std::time::Duration::from_millis(5));
                 w[3] = self.ladder.load(std::sync::atomic::Ordering::Relaxed);
             }
+            // a bank's levels: a plain input's, by its pull and the board
+            1 if (0x4008_1000..0x4008_1100).contains(&a[2]) && a[2] % 0x40 == 0x10 => {
+                let b = (a[2] - 0x4008_1010) / 0x40;
+                w[3] = (0..32).filter(|n| {
+                    let p = (b, *n);
+                    let up = pad(&self.words, 0x24, p, 2) == 2 && pad(&self.words, 0x2c, p, 2) == 2;
+                    pad(&self.words, 0, p, 4) == 0 && pad(&self.words, 0x14, p, 2) == 0 && up && !self.low.contains(&p)
+                }).fold(0, |w, n| w | 1 << n);
+            }
             1 => w[3] = self.words.get(&a[2]).copied().unwrap_or(0),
             2 => {
+                let out = |w: &HashMap<u32, u32>| -> Vec<(u32, u32)> { (0..4).flat_map(|b| (0..32).map(move |n| (b, n))).filter(|p| pad(w, 0, *p, 4) == 0 && pad(w, 0x14, *p, 2) != 0).collect() };
+                let was = out(&self.words);
                 self.words.insert(a[2], a[3]);
+                self.driven.extend(out(&self.words).into_iter().filter(|p| !was.contains(p)));
                 w[3] = a[3];
             }
             3 => w[3] = self.regs.get(&a[2]).copied().unwrap_or(0),
@@ -1803,6 +1826,67 @@ mod tests {
         }
         // a YP3 is not checked
         assert_eq!(run(0xe80, &[], None, Yp3, vec![Pick(Yp3)]), ((Yp3, Gui), vec![]));
+    }
+
+    /// Triage's look at the card detect pads: each board's own is low with a
+    /// card in; no pad becomes an output on the way, and every register is
+    /// as it was after it. A pad in use stays as it is.
+    #[test]
+    fn the_card_detect_pads() {
+        use crate::device::{sl6801_triage as t, yp3::Yp3};
+        let dir = scratch("card-detect");
+        let set = |w: &mut HashMap<u32, u32>, at: u32, (b, n): (u32, u32), bits: u32, v: u32| {
+            let per = 32 / bits;
+            let word = w.entry(0x4008_1000 + 0x40 * b + at + 4 * (n / per)).or_insert(0);
+            *word = *word & !(((1 << bits) - 1) << (bits * (n % per))) | v << (bits * (n % per));
+        };
+        let (s, a) = ((1, 6), (3, 12));
+        // (what the pads are when found: function, direction)
+        let look = |low: &[(u32, u32)], found: [(u32, u32); 2], keys: bool| {
+            let mut p = Player::new(Kind::Yp3, "5-1", vec![0xff; 0x200000]);
+            // all else in use, with odd settings that have to come through
+            for b in 0..4 {
+                for i in 0..4 {
+                    p.words.insert(0x4008_1000 + 0x40 * b + 4 * i, 0xffff_ffff);
+                    p.words.insert(0x4008_1014 + 0x40 * b + 4 * i, 0x9249_2492 ^ b << i);
+                    p.words.insert(0x4008_1024 + 0x40 * b + 4 * i, 0x6db6_db6d ^ i << b);
+                }
+            }
+            for (pad, (mux, out)) in [s, a].into_iter().zip(found) {
+                set(&mut p.words, 0, pad, 4, mux);
+                set(&mut p.words, 0x14, pad, 2, out);
+            }
+            p.low = low.to_vec();
+            let was = p.words.clone();
+            let p = Rc::new(RefCell::new(p));
+            BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off: false, port: None, data: dir.to_path_buf(), stands: Rc::new(HashMap::new()) }));
+            let mut y = Yp3::open().unwrap();
+            let r = if keys {
+                // the key capture's own pad, the same way
+                let q = t::pulls(&mut y).unwrap();
+                t::sample(&mut y, std::time::Instant::now(), false, &q).unwrap();
+                t::pulls_back(&mut y, &q).unwrap();
+                None
+            } else {
+                t::card_detect(&mut y).unwrap()
+            };
+            drop(y);
+            BENCH.with(|b| *b.borrow_mut() = None);
+            let p = p.borrow();
+            assert!(p.words == was, "every register as it was");
+            assert!(p.driven.is_empty() && p.writes.is_empty(), "driven: {:?}", p.driven);
+            r
+        };
+        for out in 0..4 {
+            let off = [(0xf, out); 2];
+            assert_eq!(look(&[s], off, false), Some((true, false)), "a YP3-S or YP3-A2 with a card in");
+            assert_eq!(look(&[a], off, false), Some((false, true)), "a YP3-A with a card in");
+            assert_eq!(look(&[], off, false), Some((false, false)), "no card");
+            look(&[], off, true);
+        }
+        assert_eq!(look(&[s], [(0, 0), (0xf, 0)], false), Some((true, false)), "an input already");
+        assert_eq!(look(&[s], [(0, 1), (0xf, 0)], false), None, "an output now");
+        assert_eq!(look(&[s], [(3, 0), (0xf, 0)], false), None, "another function");
     }
 
     /// Other data where the flag goes (rockslop issue 9) is in the backup

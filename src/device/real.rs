@@ -3539,6 +3539,29 @@ mod tests {
         board::Board::kind_of_target(Package::open(p).unwrap().get("target").unwrap()).unwrap()
     }
 
+    /// Triage's look at the card detect pads on a real YP3-S or YP3-A in
+    /// download mode, and that the GPIO's registers are as they were after
+    /// it. Nothing is written to flash or card.
+    /// `ROCKSLOP_USB_PORT=5-3.3 cargo test --release --lib a_real_card_detect -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn a_real_card_detect() {
+        let port = usb::only_port().expect("ROCKSLOP_USB_PORT, the one player's");
+        let _l = dev_lock(Kind::Yp3).unwrap();
+        let mut y = Yp3::open().unwrap();
+        // (the banks' levels, at 0x10 of each, are inputs: they may move)
+        let regs = |y: &mut Yp3| -> Vec<(u32, u32)> { (0x4008_1000..0x4008_1100).step_by(4).filter(|a| a % 0x40 != 0x10).map(|a| (a, y.read32(a).unwrap())).collect() };
+        let was = regs(&mut y);
+        let of = |at: u32| was.iter().find(|r| r.0 == at).unwrap().1;
+        println!("{port}: GPIO1.6 function {:x}, direction {}; GPIO3.12 function {:x}, direction {}", of(0x4008_1040) >> 24 & 0xf, of(0x4008_1054) >> 12 & 3, of(0x4008_10c4) >> 16 & 0xf, of(0x4008_10d4) >> 24 & 3);
+        let r = sl6801_triage::card_detect(&mut y);
+        let now = regs(&mut y);
+        println!("{}", sl6801_triage::card_detect_says(r.unwrap()));
+        let differ: Vec<_> = was.iter().zip(&now).filter(|(a, b)| a != b).collect();
+        println!("{} registers compared, differing: {differ:x?}", was.len());
+        assert!(differ.is_empty());
+    }
+
     /// Two real packages' card files, on a folder: the old one's on an empty
     /// card, the new one's over them, and the new one's again.
     /// With ROCKSLOP_CARD_NOLIST, as if an older rockslop had filled the card.
