@@ -70,10 +70,10 @@ impl Dev {
 /// that port's file alone, and the family's shared with whoever is on
 /// other ports; a tool that takes the whole family still keeps out, and
 /// is kept out.
-struct DevLock(#[allow(dead_code)] Option<std::fs::File>, #[allow(dead_code)] Option<usb::PortLock>);
+pub(crate) struct DevLock(#[allow(dead_code)] Option<std::fs::File>, #[allow(dead_code)] Option<usb::PortLock>);
 
 #[cfg(unix)]
-fn dev_lock(kind: Kind) -> Result<DevLock, String> {
+pub(crate) fn dev_lock(kind: Kind) -> Result<DevLock, String> {
     // (a simulated player isn't one the dev tools drive)
     #[cfg(test)]
     if super::bench::on() {
@@ -95,7 +95,7 @@ fn lock_in(family: &str, port: Option<&str>) -> Result<DevLock, String> {
 }
 
 #[cfg(not(unix))]
-fn dev_lock(_kind: Kind) -> Result<DevLock, String> {
+pub(crate) fn dev_lock(_kind: Kind) -> Result<DevLock, String> {
     Ok(DevLock(None, None))
 }
 

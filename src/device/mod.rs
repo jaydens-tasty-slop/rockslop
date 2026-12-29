@@ -19,6 +19,7 @@ pub mod sim;
 pub mod screen;
 pub mod sl6801_triage;
 pub mod sl6806;
+pub mod touchtest;
 #[cfg(windows)]
 pub mod spt;
 pub mod ts17;
