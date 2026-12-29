@@ -22,7 +22,7 @@ use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
 use rockslop::device::board::{self, Board, BootKey, Ident, Off};
-use rockslop::device::{flag, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
+use rockslop::device::{flag, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEYS_FRONT, KEY_ASK, KEY_TOUCH};
 use rockslop::{langslot, newstock};
 use rockslop::pkg::Package;
 use rockslop::quiz::Verdict;
@@ -474,6 +474,8 @@ struct Job {
     flag_only: Option<Board>,
     /// how each key asked for went, in order (then the keys not listed)
     keys_got: Vec<KeyGot>,
+    /// the front's touch keys were asked for, in place of its front keys
+    touch: bool,
     /// the YP4 family's download mode closed: connect again, holding M
     need_rom: bool,
     /// the YP4 family, flashed: the user restarts it into Rockbox, and
@@ -1428,6 +1430,7 @@ impl App {
                         Some(KeyStep::Wait) => Some((0, 0)),
                         Some(KeyStep::Rest(_)) => Some((1, 0)),
                         Some(KeyStep::Ask(i, _)) => Some((2, i)),
+                        Some(KeyStep::Touch(i, _)) => Some((5, i)),
                         Some(KeyStep::Other(n, _)) => Some((3, n)),
                         None => None,
                     };

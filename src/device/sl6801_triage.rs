@@ -487,7 +487,7 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
             }
             KeyGot::NotOnPlayer => "not on this player".into(),
             KeyGot::NothingSeen => "pressed, nothing seen".into(),
-            KeyGot::Touch => "a touch key, by the owner's word: not asked for".into(),
+            KeyGot::Touch => "a touch key, by the owner's word: no pad shows it".into(),
         };
         let mut line = format!("{:<8} {what}", st.key);
         if let Some(s) = st.samples.iter().rev().find(|s| s.pmu31 != latched) {
@@ -506,7 +506,7 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
         }
     }
     let mut fact = Vec::new();
-    for (list, what) in [(&seen, "seen"), (&missed, "pressed, nothing seen"), (&none, "not on this player"), (&touch, "touch keys, by the owner's word, not asked for")] {
+    for (list, what) in [(&seen, "seen"), (&missed, "pressed, nothing seen"), (&none, "not on this player"), (&touch, "touch keys, by the owner's word")] {
         if !list.is_empty() {
             fact.push(format!("{what}: {}", list.join(", ")));
         }
@@ -575,7 +575,7 @@ mod tests {
         let touch = ["up", "down"].map(|k| Step { key: k.into(), got: KeyGot::Touch, samples: Vec::new() });
         let steps: Vec<Step> = touch.into_iter().chain([step("vol+", KeyGot::Seen, &|s| s.ladder = 0x300)]).collect();
         let (csv, sum, fact, _) = report(&rest, &steps, true, [0; 4]);
-        assert_eq!(fact, "seen: vol+; touch keys, by the owner's word, not asked for: up, down");
+        assert_eq!(fact, "seen: vol+; touch keys, by the owner's word: up, down; 0 other keys");
         assert!(sum.contains("up       a touch key"), "{sum}");
         assert_eq!(csv.lines().count(), 1 + 20 + 20);
         let l = key_levels(&idle(&rest), &steps, true, None);

@@ -13,6 +13,7 @@ use super::keytest;
 use super::rdm::{Rdm, XIP_RUN};
 use super::sdcard::{self, Look};
 use super::sl6801_triage;
+use super::touchtest;
 use super::sl6806::{self, Rom};
 use super::ts17::{self, Ts17};
 use super::usb;
@@ -1729,9 +1730,10 @@ impl Real {
                     a.fact(k, v);
                 }
                 a.fact("VERDICT", verdict(kind, &img, &id, chip));
+                let loader = kind == Kind::Yp3 && backup::known_loader(&img);
                 a.add("flash.bin", img, "the whole SPI NOR, as a backup reads it");
                 boot_rom(&mut d, &mut a, ev)?;
-                helpers(&mut d, &mut a, ev)?;
+                helpers(&mut d, &mut a, loader, ev)?;
             }
             None => {
                 ev.warn("not in download mode for a chip rockslop reads: the archive holds what USB tells");
@@ -1851,7 +1853,8 @@ fn boot_rom(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), Strin
 /// inputs with pulls on and off, every ADC channel and the LCD controller's
 /// id; then the active tests with the user (each button in turn, a red
 /// screen, the backlight, a tone). Each adds its results to the archive.
-fn helpers(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+/// `loader`: the boot loader is one of the YP3 family's that rockslop knows.
+fn helpers(d: &mut Dev, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result<(), String> {
     match d {
         // each best effort: what the dumps before them read is saved anyway
         Dev::Yp3(y) => {
@@ -1863,7 +1866,7 @@ fn helpers(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String
                     a.todo(&format!("registers: the snapshot stopped ({e})"));
                 }
             }
-            if let Err(e) = keys(y, a, ev) {
+            if let Err(e) = keys(y, a, loader, ev) {
                 ev.send(Event::Keys(None));
                 ev.warn(format!("key test: {e}"));
                 a.fact("KEY LEVELS", "not measured: the key test stopped");
@@ -1881,17 +1884,26 @@ fn helpers(d: &mut Dev, a: &mut triage::Archive, ev: &Sink) -> Result<(), String
 
 /// Triage's key capture on the SL6801: the keys at rest, then each one
 /// pressed once while rockslop samples the pads, the ladder and the PMU.
-fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
+/// Touch keys are looked for where the YP3-B27 has them, and only with the
+/// family's `loader`: elsewhere those pins could be anything's.
+fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result<(), String> {
     let ladder = sl6801_triage::ladder_on(y)?;
     if !ladder {
         ev.warn("the key ladder's ADC didn't start: keys on it won't show");
     }
     let pulls = sl6801_triage::pulls(y)?;
     let t0 = Instant::now();
-    let r = capture(y, ev, t0, ladder, &pulls);
+    let mut front = None;
+    let r = capture(y, ev, t0, ladder, &pulls, loader, &mut front);
     // the pulls as found, whatever happened
     let back = sl6801_triage::pulls_back(y, &pulls);
     ev.send(Event::Keys(None));
+    if let Some(f) = &front {
+        let (line, all) = f.as_ref().map_or_else(|e| (format!("not read: {e}"), format!("not read: {e}\n")), |k| k.say());
+        ev.probe("TOUCH KEYS", line.clone(), None);
+        a.fact("TOUCH KEYS", line);
+        a.add("touch-keys.txt", format!("# Touch keys: register 0x31 of a chip at I2C 0x2C (GPIO1.11, GPIO1.13), two bytes a reading; nothing was set up in it\n{all}").into_bytes(), "what the front's touch keys say");
+    }
     let Some((rest, steps)) = r? else {
         back?;
         ev.warn("key test: not started, so left out");
@@ -2076,9 +2088,9 @@ fn answer(ev: &Sink, step: KeyStep, to: &[KeyInput]) -> Option<KeyInput> {
 
 /// The key capture: whether the front keys click, the user's START, the
 /// keys at rest, each of `KEY_ASK` in turn (touch keys left out: a chip
-/// reads them, no pad), then keys not listed until the user says there are
-/// no more. None: never started.
-fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls) -> Result<Option<(Samples, Vec<sl6801_triage::Step>)>, String> {
+/// reads them, no pad; if one answers, `chip`, it is asked), then keys not
+/// listed until the user says there are no more. None: never started.
+fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls, loader: bool, chip: &mut Option<Result<touchtest::Keys, String>>) -> Result<Option<(Samples, Vec<sl6801_triage::Step>)>, String> {
     let Some(front) = answer(ev, KeyStep::Front, &[KeyInput::Click, KeyInput::Touch]) else { return Ok(None) };
     if answer(ev, KeyStep::Wait, &[KeyInput::Start]).is_none() {
         return Ok(None);
@@ -2094,9 +2106,27 @@ fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_tri
     }
     let idle = sl6801_triage::idle(&rest);
     let mut steps = Vec::new();
+    if front == KeyInput::Touch && loader {
+        let mut said = (usize::MAX, 0);
+        let step = |k, left| {
+            if said != (k, left) {
+                said = (k, left);
+                ev.send(Event::Keys(Some(KeyStep::Touch(k, left))));
+            }
+            key_input()
+        };
+        let got = touchtest::keys(y, keys_ask(), step, |g| ev.send(Event::KeyGot(g)));
+        if let Err(e) = &got {
+            ev.warn(format!("touch keys: {e}"));
+        }
+        *chip = Some(got);
+    }
+    let asked = matches!(chip, Some(Ok(c)) if !c.keys.is_empty());
     for (k, name) in KEY_ASK.iter().enumerate() {
         if front == KeyInput::Touch && k < KEYS_FRONT {
-            ev.send(Event::KeyGot(KeyGot::Touch));
+            if !asked {
+                ev.send(Event::KeyGot(KeyGot::Touch));
+            }
             steps.push(sl6801_triage::Step { key: name.to_lowercase(), got: KeyGot::Touch, samples: Vec::new() });
             continue;
         }

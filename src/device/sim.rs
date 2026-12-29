@@ -827,9 +827,15 @@ impl Sim {
                         def
                     };
                     let touch = front == KeyInput::Touch;
+                    for k in (0..KEY_TOUCH.len()).filter(|_| touch) {
+                        let got = wait(KeyStep::Touch(k, keys_ask()), KeyGot::Seen);
+                        ev.send(Event::KeyGot(got));
+                    }
+                    if touch {
+                        a.fact("TOUCH KEYS", "a chip answers at I2C 0x2C, at rest 0000, up 04, down 01, left 02, right 10, centre 08, menu 20, back 40");
+                    }
                     for k in 0..KEY_ASK.len() {
                         if touch && k < KEYS_FRONT {
-                            ev.send(Event::KeyGot(KeyGot::Touch));
                             continue;
                         }
                         let got = wait(KeyStep::Ask(k, keys_ask()), if k < 5 { KeyGot::Seen } else { KeyGot::NotOnPlayer });
@@ -840,7 +846,7 @@ impl Sim {
                     wait(KeyStep::Other(1, keys_ask()), KeyGot::Seen);
                     ev.send(Event::Keys(None));
                     let fact = if touch {
-                        "not on this player: vol+, vol-, power; touch keys, by the owner's word, not asked for: up, down, left, right, centre; 1 other key"
+                        "not on this player: vol+, vol-, power; touch keys, by the owner's word: up, down, left, right, centre; 1 other key"
                     } else {
                         "seen: up, down, left, right, centre; not on this player: vol+, vol-, power; 1 other key"
                     };

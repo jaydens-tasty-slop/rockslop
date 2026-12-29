@@ -90,7 +90,7 @@ use rockslop::consent;
 use rockslop::device::board::Board;
 use rockslop::releases::Flavour;
 use rockslop::device::sdcard::{self, Look};
-use rockslop::device::{backup, flag, real::Real, screen, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, Seen, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK};
+use rockslop::device::{backup, flag, real::Real, screen, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, ModelInput, ModelStep, keys_ask, KeyGot, KeyInput, KeyStep, Kind, Lvl, Mode, Phase, Seen, KEYS_ASK_SPOKEN, KEYS_REST, KEY_ASK, KEY_TOUCH};
 use rockslop::err;
 use rockslop::pkg::Package;
 use rockslop::quiz::{said, Next, Verdict, What, QUESTIONS};
@@ -1934,6 +1934,15 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                             }
                             your_turn(&format!("Press {}: {}.", KEY_ASK[i], key_place(i)));
                         }
+                        Some(KeyStep::Touch(i, s)) if s == keys_ask() => {
+                            if !std::mem::replace(&mut told_keys, true) {
+                                say(&format!("rockslop names each touch key on the front, and waits {} seconds for it. Touch it once, then let go. If you touched it and rockslop doesn't go on, press Enter here. If the player has no such key, type n, then Enter.", keys_ask()));
+                            }
+                            your_turn(&match KEY_TOUCH[i] {
+                                "UP" | "DOWN" | "LEFT" | "RIGHT" | "CENTRE" => format!("Touch {}: {}.", KEY_TOUCH[i], key_place(i)),
+                                k => format!("Touch {k}."),
+                            });
+                        }
                         Some(KeyStep::Other(n, s)) if s == keys_ask() => {
                             your_turn(if n == 0 {
                                 "Has it any other key? Press it once, then let go, and note which it was: the issue asks. If there are no more, press Enter here. If you pressed one and rockslop doesn't go on, type p, then Enter."
@@ -2057,8 +2066,8 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 (Some(KeyStep::Front), _) => Some(KeyInput::Click),
                 (Some(KeyStep::Wait), "s") => Some(KeyInput::NoMore),
                 (Some(KeyStep::Wait), _) => Some(KeyInput::Start),
-                (Some(KeyStep::Ask(..)), "n") => Some(KeyInput::NotOnPlayer),
-                (Some(KeyStep::Ask(..)), _) => Some(KeyInput::NothingSeen),
+                (Some(KeyStep::Ask(..) | KeyStep::Touch(..)), "n") => Some(KeyInput::NotOnPlayer),
+                (Some(KeyStep::Ask(..) | KeyStep::Touch(..)), _) => Some(KeyInput::NothingSeen),
                 (Some(KeyStep::Other(..)), "p") => Some(KeyInput::NothingSeen),
                 (Some(KeyStep::Other(..)), _) => Some(KeyInput::NoMore),
                 _ => None,

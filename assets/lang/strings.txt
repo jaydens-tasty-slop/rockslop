@@ -891,6 +891,10 @@ POWER
 # saw nothing (the next key comes)
 NOT ON THIS PLAYER
 I PRESSED IT, NOTHING HAPPENED
+# the same for touch keys; MENU and BACK are two of them
+TOUCH {0}
+MENU
+on the player's front, once, then let go: rockslop goes on when it sees it · {0} s
 ANOTHER KEY NOT LISTED
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
 NO MORE KEYS

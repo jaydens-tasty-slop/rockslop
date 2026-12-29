@@ -566,11 +566,41 @@ fn new_loader(kind: Kind, img: &[u8]) -> bool {
 pub struct SetUp {
     /// the charge setting, mA
     pub charge: Option<u32>,
-    /// the key ladder's first key: its upper limit
-    pub key: Option<u32>,
+    /// the key ladder's table: each key's upper limit, then 0s
+    pub keys: Option<Limits>,
     /// the panel's reset on GPIO1.4 (else GPIO1.10)
     pub reset4: Option<bool>,
 }
+
+pub type Limits = [u32; 16];
+
+/// A key table's limits, as in `SetUp`. (Rows side by side with one key
+/// number are one: so are two that are no key.)
+const fn limits<const N: usize>(of: [u32; N]) -> Limits {
+    let (mut l, mut i) = ([0; 16], 0);
+    while i < N {
+        l[i] = of[i];
+        i += 1;
+    }
+    l
+}
+
+/// Each model's set-up in its own stock: charge setting, key table, panel
+/// reset on GPIO1.4. All the limits count: four boards start with 0x150.
+const SET_UPS: [(Board, u32, Limits, bool); 8] = [
+    (Board::Yp3, 150, limits([0x5c0, 0xc90, 0xd00, 0xf50, 0xff0]), false),
+    (Board::Yp3S, 200, limits([0x150, 0x250, 0x5a0, 0x850, 0xb90, 0xfe0]), false),
+    (Board::Yp3A, 300, limits([0x50, 0x250, 0x410, 0x6a0, 0x860, 0x900, 0xb10, 0xf00]), false),
+    (Board::Yp3A2, 200, limits([0x200, 0x5a0, 0xa50, 0xd00, 0xfe0]), true),
+    (Board::Yp3V, 150, limits([0x590, 0x690, 0x900, 0xc90, 0xf00]), false),
+    (Board::Yp3C, 150, limits([0x250, 0x380, 0x700, 0x900, 0xb90, 0xd90, 0xff0]), false),
+    (Board::Yp3T28m, 300, limits([0x390, 0xc90, 0xd00, 0xf40, 0xff0]), false),
+    (Board::Yp3T24ms, 300, limits([0x150, 0x790, 0xd00, 0xf00, 0xff0]), false),
+];
+
+/// The same for a board known only by its stock: no build is for it, and no
+/// player of it has been read yet (the YP3-B27, F-0333 to F-0335).
+const OTHERS: [(&str, u32, Limits, bool); 1] = [("YP3-B27", 150, limits([0x150, 0x490, 0xd00, 0xf50, 0xfe0]), false)];
 
 pub fn set_up(img: &[u8]) -> SetUp {
     // (the boot loader has the same run of pads, on every board: never there)
@@ -588,45 +618,52 @@ pub fn set_up(img: &[u8]) -> SetUp {
         }
     });
     // rows of upper limit, key, flag; rows side by side for one key are one
-    let key = after(&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00]).into_iter().find_map(|at| {
-        let rows: Vec<(u32, u32)> = (0..16).map_while(|i| Some((word(at + 12 * i)?, word(at + 12 * i + 4)?))).collect();
-        let first = rows.first().filter(|r| r.0 > 0)?;
-        let one: Vec<u32> = rows.iter().take_while(|r| r.1 == first.1).map(|r| r.0).collect();
-        one.is_sorted().then(|| one[one.len() - 1]).filter(|l| *l < 0x1000)
+    let keys = after(&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00]).into_iter().find_map(|at| {
+        let (mut l, mut n, mut last) = ([0; 16], 0, None);
+        for i in 0..16 {
+            let (limit, key) = (word(at + 12 * i)?, word(at + 12 * i + 4)?);
+            // (the table ends, or never was one)
+            if limit >= 0x1000 || n > 0 && limit <= l[n - 1] || limit == 0 {
+                break;
+            }
+            n += (last != Some(key)) as usize;
+            (l[n - 1], last) = (limit, Some(key));
+        }
+        (n > 0).then_some(l)
     });
     let charge = match after(&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02])[..] {
         [at] => word(at).filter(|c| [150_000, 200_000, 300_000].contains(c)).map(|c| c / 1000),
         _ => None,
     };
-    SetUp { charge, key, reset4: reset }
+    SetUp { charge, keys, reset4: reset }
 }
 
 impl SetUp {
     /// The model all three signs fit. It says which stock is there, not what
     /// the board is: one build may turn up on two boards.
     pub fn fits(&self) -> Option<Board> {
-        match (self.charge?, self.key?, self.reset4?) {
-            (150, 0x5c0, false) => Some(Board::Yp3),
-            (200, 0x150, false) => Some(Board::Yp3S),
-            (300, 0x50, false) => Some(Board::Yp3A),
-            (200, 0x200, true) => Some(Board::Yp3A2),
-            (150, 0x590, false) => Some(Board::Yp3V),
-            (150, 0x250, false) => Some(Board::Yp3C),
-            (300, 0x390, false) => Some(Board::Yp3T28m),
-            (300, 0x150, false) => Some(Board::Yp3T24ms),
-            _ => None,
-        }
+        self.of(&SET_UPS)
+    }
+
+    /// The other board they fit, one no build is for.
+    pub fn other(&self) -> Option<&'static str> {
+        self.of(&OTHERS)
+    }
+
+    fn of<T: Copy>(&self, all: &[(T, u32, Limits, bool)]) -> Option<T> {
+        let its = (self.charge?, self.keys?, self.reset4?);
+        all.iter().find(|s| its == (s.1, s.2, s.3)).map(|s| s.0)
     }
 
     /// For a report.
     pub fn say(&self) -> String {
         let or = |v: Option<String>| v.unwrap_or("not found".into());
         format!(
-            "charge {}, first key {}, panel reset {}: {}",
+            "charge {}, key limits {}, panel reset {}: {}",
             or(self.charge.map(|c| format!("{c} mA"))),
-            or(self.key.map(|k| format!("up to 0x{k:03x}"))),
+            or(self.keys.map(|l| l.iter().take_while(|l| **l > 0).map(|l| format!("{l:03x}")).collect::<Vec<_>>().join(" "))),
             or(self.reset4.map(|r| if r { "GPIO1.4" } else { "GPIO1.10" }.into())),
-            self.fits().map_or("no one model's".into(), |b| format!("as the {}'s", b.name()))
+            self.fits().map(Board::name).or(self.other()).map_or("no one model's".into(), |b| format!("as the {b}'s"))
         )
     }
 }
@@ -641,13 +678,14 @@ fn signs(img: &[u8]) -> Option<bool> {
 }
 
 /// Stock whose three signs are all there and are no model's: another board,
-/// also when its device record is a YP3's (rockbox issue 68's stock takes
-/// the YP3's version numbers; its record isn't known). A touchscreen's
+/// also when its device record is a YP3's (the YP3-B27's stock takes the
+/// YP3's version numbers; its record isn't known). A touchscreen's
 /// record still names those: a YP3-T24M's signs aren't known. Nor is a
 /// YP3-T24MS's only a new version of a model its owner could name.
 fn no_ones(img: &[u8]) -> bool {
     let s = set_up(img);
-    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none_or(|b| b == Board::Yp3T24ms) && !from_settings(Kind::Yp3, flag_unit(Kind::Yp3, img)).told().iter().any(|b| b.touch())
+    let all = s.charge.is_some() && s.keys.is_some() && s.reset4.is_some();
+    all && s.fits().is_none_or(|b| b == Board::Yp3T24ms) && !from_settings(Kind::Yp3, flag_unit(Kind::Yp3, img)).told().iter().any(|b| b.touch())
 }
 
 /// Whether a YP3-family player is only a stock version rockslop hasn't
@@ -722,6 +760,9 @@ fn looks_like(kind: Kind, img: &[u8]) -> String {
         Kind::Ts17 => lark(ts17::model_in_cells(img).as_deref()),
         Kind::Yp3 => from_settings(kind, flag_unit(kind, img)),
     };
+    if let Some(b) = (kind == Kind::Yp3).then(|| set_up(img).other()).flatten() {
+        return format!(" (it is set up as a {b}, a board that has no Rockbox yet)");
+    }
     match hint.boards.as_slice() {
         [] => format!(" ({})", hint.why),
         bs => format!(" (it looks like the {}: {})", bs.iter().map(|b| b.name()).collect::<Vec<_>>().join(" or "), hint.why),

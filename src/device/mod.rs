@@ -193,6 +193,8 @@ pub enum KeyStep {
     Rest(u32),
     /// press `KEY_ASK[i]`; seconds left before it moves on
     Ask(usize, u32),
+    /// touch `KEY_TOUCH[i]` once; seconds left before it moves on
+    Touch(usize, u32),
     /// press another key, not listed (the nth, from 0); seconds left
     Other(usize, u32),
 }
@@ -201,6 +203,8 @@ pub enum KeyStep {
 pub const KEY_ASK: [&str; 8] = ["UP", "DOWN", "LEFT", "RIGHT", "CENTRE", "VOL+", "VOL-", "POWER"];
 /// Of those, the front's: the first so many.
 pub const KEYS_FRONT: usize = 5;
+/// A front of touch keys, asked for if a chip answers for them.
+pub const KEY_TOUCH: [&str; 7] = ["UP", "DOWN", "LEFT", "RIGHT", "CENTRE", "MENU", "BACK"];
 
 /// How one key of the capture went.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

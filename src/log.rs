@@ -4,7 +4,7 @@
 //! 1 MiB is moved to `rockslop.log.1` when the next run starts. Off until a
 //! front end calls `open` (the simulator and the tests leave it off).
 
-use crate::device::{backup, keys_ask, Event, KeyGot, KeyStep, Lvl, KEYS_REST, KEY_ASK};
+use crate::device::{backup, keys_ask, Event, KeyGot, KeyStep, Lvl, KEYS_REST, KEY_ASK, KEY_TOUCH};
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -96,6 +96,7 @@ pub fn event(e: &Event) {
         Event::Keys(Some(KeyStep::Wait)) => line("KEYS", "waiting for START"),
         Event::Keys(Some(KeyStep::Rest(s))) if *s == KEYS_REST => line("KEYS", "hands off"),
         Event::Keys(Some(KeyStep::Ask(k, s))) if *s == keys_ask() => line("KEYS", &format!("press {}", KEY_ASK[*k])),
+        Event::Keys(Some(KeyStep::Touch(k, s))) if *s == keys_ask() => line("KEYS", &format!("touch {}", KEY_TOUCH[*k])),
         Event::Keys(Some(KeyStep::Other(n, s))) if *s == keys_ask() => line("KEYS", &format!("another key not listed ({})", n + 1)),
         Event::KeyGot(g) => line(
             "KEYS",

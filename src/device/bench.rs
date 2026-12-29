@@ -200,11 +200,19 @@ impl Player {
                     pad(&self.words, 0, p, 4) == 0 && pad(&self.words, 0x14, p, 2) == 0 && up && !self.low.contains(&p)
                 }).fold(0, |w, n| w | 1 << n);
             }
+            // the I2C controller: nobody on the bus answers
+            1 if a[2] == 0x4008_9010 => w[3] = 0x8000,
             1 => w[3] = self.words.get(&a[2]).copied().unwrap_or(0),
             2 => {
                 let out = |w: &HashMap<u32, u32>| -> Vec<(u32, u32)> { (0..4).flat_map(|b| (0..32).map(move |n| (b, n))).filter(|p| pad(w, 0, *p, 4) == 0 && pad(w, 0x14, *p, 2) != 0).collect() };
                 let was = out(&self.words);
-                self.words.insert(a[2], a[3]);
+                // (its commands are done at once, and so is its reset)
+                let done = match a[2] {
+                    0x4008_9000 => 1 << 31,
+                    0x4008_9004 => 1 << 31 | 0xf,
+                    _ => 0,
+                };
+                self.words.insert(a[2], a[3] & !done);
                 self.driven.extend(out(&self.words).into_iter().filter(|p| !was.contains(p)));
                 w[3] = a[3];
             }
@@ -1639,7 +1647,9 @@ mod tests {
         BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() }));
         let (tx, rx) = std::sync::mpsc::channel();
         let there = std::thread::spawn(move || {
+            // (`warned` ends with a triage's report)
             let (mut answers, mut asked, mut warned, mut last) = (answers.into_iter(), Vec::new(), Vec::new(), None);
+            let mut report = Vec::new();
             for e in rx {
                 match e {
                     Event::Model(Some(step)) => {
@@ -1647,11 +1657,17 @@ mod tests {
                         asked.push(step);
                     }
                     Event::Log(Lvl::Warn, w) => warned.push(w),
+                    Event::Keys(Some(KeyStep::Front)) => {
+                        let touch = keys.iter().any(|x| x.0 == "TOUCH");
+                        KEY_INPUT.store(if touch { KeyInput::Touch } else { KeyInput::Click } as u8, Relaxed);
+                    }
+                    Event::Triaged(r) => report.push(r.body),
                     Event::Keys(Some(KeyStep::Wait)) => KEY_INPUT.store(KeyInput::Start as u8, Relaxed),
                     Event::Keys(Some(KeyStep::Other(..))) => KEY_INPUT.store(KeyInput::NoMore as u8, Relaxed),
                     // (it is asked again each second)
                     Event::Keys(Some(KeyStep::Ask(k, _))) if last != Some(k) => {
                         last = Some(k);
+                        assert!(k >= crate::device::KEYS_FRONT || !keys.iter().any(|x| x.0 == "TOUCH"), "a touch key asked for");
                         match keys.iter().find(|x| x.0 == KEY_ASK[k]) {
                             Some(x) => {
                                 std::thread::sleep(std::time::Duration::from_millis(30));
@@ -1665,6 +1681,7 @@ mod tests {
                     _ => {}
                 }
             }
+            warned.extend(report);
             (asked, warned)
         });
         let r = Real::new().run(cmd, &Sink(tx));
@@ -1790,7 +1807,7 @@ mod tests {
         // gets the YP3's, a T28M's or a T24M's
         let mut signs = new((0xE000, 0x1c0000), None);
         lay(&mut signs.flash, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
-        lay(&mut signs.flash, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[0x150, 7, 0, 0x790, 9, 0].map(u32::to_le_bytes).concat()].concat());
+        lay(&mut signs.flash, 0x60100, &key_table(&[0x150, 0x790, 0xd00, 0xf00, 0xff0]));
         lay(&mut signs.flash, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &300_000u32.to_le_bytes()].concat());
         for s in [like("YP3-T24MS"), &new((0xE000, 0x1c0000), Some("T90013")), &signs] {
             let id = there(&dir, &stands, || super::super::board::from_image(Kind::Yp3, &s.flash));
@@ -1877,6 +1894,26 @@ mod tests {
             assert_eq!(r, Ok(()));
             assert!(p.flash == flash);
             assert_eq!(warned.iter().any(|w| w.contains("set to the YP3-A, but the keys are a YP3-S's: rockslop-cli board-flag set yp3-s")), wrong, "{warned:?}");
+        }
+        // touch keys on the front: not asked for, looked for on their bus
+        // (where no chip answers here), and nothing on the player changes
+        let mut keys = ours_s.to_vec();
+        keys.push(("TOUCH", 0));
+        for known in [true, false] {
+            let mut flash = s.flash.clone();
+            flash[0x100] ^= !known as u8;
+            let usb = crate::triage::in_download_mode(Kind::Yp3);
+            let (r, p, _, mut said) = run_asked(Player::new(Kind::Yp3, "5-1", flash.clone()), Cmd::Triage { usb, answers: Vec::new() }, vec![], &keys, false, &dir, &stands);
+            assert_eq!(r, Ok(()));
+            let body = said.pop().unwrap();
+            assert!(p.flash == flash && p.writes.is_empty());
+            assert!(body.contains("touch keys, by the owner's word: up, down, left, right, centre"), "{body}");
+            assert!(!body.contains("as the YP3-S's\n") || !body.contains("KEY LEVELS: at rest 0xff0, as"), "{body}");
+            assert_eq!(body.contains("TOUCH KEYS: no answer at I2C 0x2C"), known, "{body}");
+            assert_eq!(p.words.contains_key(&0x4008_9004), known, "another loader's board: its pins are left alone");
+            // (the ladder's ADC has a clock gate in the same words)
+            let was = |a: u32| p.words.get(&a).copied().unwrap_or(0) & !(1 << 20);
+            assert_eq!([0x4008_1044, 0x4008_1054, 0x4008_106c, 0x4008_0078, 0x4008_0068, 0x4008_00c0].map(was), [0; 6], "as found");
         }
         // a YP3 is not checked
         assert_eq!(run(0xe80, &[], None, Yp3, vec![Pick(Yp3)]), ((Yp3, Gui), vec![]));
@@ -2191,10 +2228,20 @@ mod tests {
         lay(&mut new, 0x60000, &pads.map(u32::to_le_bytes).concat());
         let (r, p, ..) = go(&new, &with, Yp3A, &as_, vec![ModelInput::Pick(Yp3A)], "pads");
         assert!(r.is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty(), "the pin alone: another board");
-        lay(&mut new, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &0x200u32.to_le_bytes()].concat());
+        lay(&mut new, 0x60100, &key_table(&[0x200, 0x5a0, 0xa50, 0xd00, 0xfe0]));
         lay(&mut new, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &200_000u32.to_le_bytes()].concat());
         let (r, p, asked, _) = go(&new, &with, Yp3A, &as_, vec![], "pads");
         assert!(r == Ok(()) && flag(&p).map(|f| f.0) == Some(Yp3A2) && asked.is_empty(), "{r:?} {:?}", flag(&p));
+    }
+
+    const YP3_KEYS: [u32; 5] = [0x5c0, 0xc90, 0xd00, 0xf50, 0xff0];
+
+    /// A stock's key table with these limits: the mark before it, two rows
+    /// for the first key (as some have), and none after its last.
+    fn key_table(limits: &[u32]) -> Vec<u8> {
+        let rows = [(limits[0] / 2, 7)].into_iter().chain(limits.iter().zip(7..).map(|(l, k)| (*l, k))).chain([(0xffff_ffff, 0)]);
+        let rows = rows.flat_map(|(l, k)| [l, k, 0]).flat_map(u32::to_le_bytes);
+        [0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00].into_iter().chain(rows).collect()
     }
 
     /// A stock version rockslop hasn't seen, whose set-up is another model's
@@ -2210,18 +2257,31 @@ mod tests {
         lay(&mut new, 0x1FC000, &crate::device::board::store("T90026"));
         let id = |f: &[u8]| there(&dir, &stands, || crate::device::board::from_image(Kind::Yp3, f));
         assert_eq!(id(&new).boards, [Board::Yp3], "{}", id(&new).why);
-        for (charge, key, agrees) in [(150_000u32, 0x5c0u32, true), (200_000, 0x150, false), (300_000, 0x50, false), (150_000, 0x111, false)] {
+        let yp3s = [0x150u32, 0x250, 0x5a0, 0x850, 0xb90, 0xfe0];
+        let yp3a = [0x50u32, 0x250, 0x410, 0x6a0, 0x860, 0x900, 0xb10, 0xf00];
+        // the last ones: the YP3-B27's; the YP3's but for one limit; the
+        // YP3-S's with the YP3's charge
+        let b27 = [0x150u32, 0x490, 0xd00, 0xf50, 0xfe0];
+        let sets: [(u32, &[u32], bool, bool); 6] = [
+            (150_000, &YP3_KEYS, true, false),
+            (200_000, &yp3s, false, false),
+            (300_000, &yp3a, false, false),
+            (150_000, &b27, false, true),
+            (150_000, &[0x5c0, 0xc90, 0xd00, 0xf40, 0xff0], false, true),
+            (150_000, &yp3s, false, true),
+        ];
+        for (charge, keys, agrees, no_ones) in sets {
             let mut f = new.clone();
             lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
-            // (two rows for the first key, as some stocks have)
-            lay(&mut f, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[key / 2, 7, 0, key, 7, 1, 0xd00, 9, 0].map(u32::to_le_bytes).concat()].concat());
+            lay(&mut f, 0x60100, &key_table(keys));
             lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
             let id = id(&f);
-            assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {key:#x}: {}", id.why);
-            assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-") == (key != 0x111), "{}", id.why);
+            assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {keys:x?}: {}", id.why);
+            assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-") != no_ones, "{}", id.why);
+            assert_eq!(id.why.contains("set up as a YP3-B27"), keys == b27, "{}", id.why);
             // set up as no model's: another board, whoever it is taken for;
             // refused with nothing asked
-            if key == 0x111 {
+            if no_ones {
                 let (package, _) = sized(all.iter().find(|s| s.name.starts_with("YP3 (")).unwrap(), "yp3,yp3-s,yp3-a", 0xE000, &dir);
                 for model in [None, Some(Board::Yp3)] {
                     let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model, pick: model.map(|m| (m, How::Gui)), ask: Some(How::Gui), lang: None };
@@ -2233,13 +2293,13 @@ mod tests {
         // no record, on a table of its own: a model's signs make it a new
         // version of its stock; no model's, as rockbox issue 66's, another
         // board
-        for (charge, key, new_one) in [(150_000u32, 0x5c0u32, true), (300_000, 0x150, false)] {
+        for (charge, keys, new_one) in [(150_000u32, &YP3_KEYS, true), (300_000, &[0x150, 0x790, 0xd00, 0xf00, 0xff0], false)] {
             let mut f = new.clone();
             f[0x1FC000..].fill(0xff);
             lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
-            lay(&mut f, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[key, 7, 0, 0xd00, 9, 0].map(u32::to_le_bytes).concat()].concat());
+            lay(&mut f, 0x60100, &key_table(keys));
             lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
-            assert_eq!(there(&dir, &stands, || crate::device::board::new_version(Kind::Yp3, &f)), new_one, "{charge} {key:#x}");
+            assert_eq!(there(&dir, &stands, || crate::device::board::new_version(Kind::Yp3, &f)), new_one, "{charge} {keys:x?}");
         }
     }
 

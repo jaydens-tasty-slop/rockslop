@@ -944,6 +944,7 @@ impl App {
                             (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID)
                         }
                         KeyStep::Ask(i, s) => (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
+                        KeyStep::Touch(i, s) => (tf("TOUCH {0}", &[&tr(KEY_TOUCH[i])]), tf("on the player's front, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
                         KeyStep::Other(_, s) => (
                             tr("ANOTHER KEY NOT LISTED").to_string(),
                             tf("press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s", &[&secs(s)]),
@@ -963,11 +964,17 @@ impl App {
                     if !matches!(k, KeyStep::Front | KeyStep::Wait | KeyStep::Rest(_)) {
                         y += 8.0;
                         let mut cx = x;
+                        // (the front's touch keys, once asked for, in place of
+                        // the front keys)
+                        self.job.touch |= matches!(k, KeyStep::Touch(..));
+                        let front = if self.job.touch { &KEY_TOUCH[..] } else { &KEY_ASK[..KEYS_FRONT] };
+                        let names: Vec<&str> = front.iter().chain(&KEY_ASK[KEYS_FRONT..]).copied().collect();
                         let now = match k {
-                            KeyStep::Ask(i, _) => Some(i),
+                            KeyStep::Touch(i, _) => Some(i),
+                            KeyStep::Ask(i, _) => Some(i + names.len() - KEY_ASK.len()),
                             _ => None,
                         };
-                        let mut chips: Vec<(String, Color)> = KEY_ASK
+                        let mut chips: Vec<(String, Color)> = names
                             .iter()
                             .enumerate()
                             .map(|(i, name)| {
@@ -981,7 +988,7 @@ impl App {
                                 (tr(name).to_string(), c)
                             })
                             .collect();
-                        let others = self.job.keys_got.len().saturating_sub(KEY_ASK.len());
+                        let others = self.job.keys_got.len().saturating_sub(names.len());
                         if others > 0 {
                             chips.push((tf("+{0} OTHER", &[&others.to_string()]), pal::ACID));
                         }
@@ -1000,7 +1007,7 @@ impl App {
                         KeyStep::Front => vec![(tr("NO, THEY'RE TOUCH KEYS"), KeyInput::Touch, Tone::Secondary), (tr("YES, THEY CLICK"), KeyInput::Click, Tone::Secondary)],
                         KeyStep::Wait => vec![(tr("START"), KeyInput::Start, Tone::Primary)],
                         KeyStep::Rest(_) => vec![],
-                        KeyStep::Ask(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary)],
+                        KeyStep::Ask(..) | KeyStep::Touch(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary)],
                         KeyStep::Other(..) => vec![(tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary), (tr("NO MORE KEYS"), KeyInput::NoMore, Tone::Primary)],
                     };
                     // one under the other, the last in the footer's row
