@@ -10,6 +10,7 @@ pub mod board;
 pub mod bot;
 pub mod flag;
 pub mod keytest;
+pub mod leftovers;
 pub mod prints;
 pub mod rdm;
 pub mod real;

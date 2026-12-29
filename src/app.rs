@@ -21,7 +21,7 @@ mod screen;
 use macroquad::prelude::*;
 use rockslop::consent;
 use rockslop::device::backup::{self, Backup};
-use rockslop::device::board::{self, Board, Ident};
+use rockslop::device::board::{self, Board, BootKey, Ident, Off};
 use rockslop::device::{flag, sdcard::{self, Offer}, sim::Sim, ts17, Cmd, Event, FlagAction, Hub, KeyGot, KeyInput, KeyStep, Lvl, Mode, ModelInput, ModelStep, Outcome, Phase, Sect, KEY_ASK};
 use rockslop::{langslot, newstock};
 use rockslop::pkg::Package;
@@ -1985,29 +1985,27 @@ impl App {
                 // the boot key: the ROM reads one pin, wired to another key
                 // on each board; the S and A switch off with a slide switch
                 let right = format!("{} \u{b7} YP3-A2: {}", tr("right of the round pad"), tr("LEFT"));
-                let (key, sub, feat) = match self.link_board {
+                let (boot, off) = self.link_board.keys();
+                let (key, sub, feat) = match boot {
                     // a model whose screen was wrong: which key it has,
                     // nobody knows
                     _ if !self.tried.is_empty() => (tr("HOLD ITS KEY"), "YP3: Down \u{b7} YP3-S: Left \u{b7} YP3-A: Right \u{b7} YP3-C: M", Feature::Down),
-                    Board::Yp3S => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
-                    // (its owner says Left; not tried by anyone else)
-                    Board::Yp3A2 => (tr("HOLD ITS KEY"), "YP3-A2: Left / Right", Feature::Left),
-                    Board::Yp3A => (tr("HOLD RIGHT"), right.as_str(), Feature::Right),
+                    BootKey::Left => (tr("HOLD LEFT"), tr("left of the round pad"), Feature::Left),
+                    BootKey::LeftElseRight => (tr("HOLD ITS KEY"), "YP3-A2: Left / Right", Feature::Left),
+                    BootKey::Right => (tr("HOLD RIGHT"), right.as_str(), Feature::Right),
                     // Vol+ on the side, and Power above it
-                    Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
+                    BootKey::VolUp => (tr("HOLD VOL+"), tr("keep holding"), Feature::Vol),
                     // on the side, under the volume keys
-                    Board::Yp3C => (tr("HOLD M"), tr("keep holding"), Feature::Menu),
+                    BootKey::M => (tr("HOLD M"), tr("keep holding"), Feature::Menu),
                     // a look-alike with volume keys on the side (the YP3-V,
                     // when the model isn't known) takes Vol+
                     _ => (tr("HOLD DOWN"), tr("bottom of the wheel (volume keys on the side? hold VOL+)"), Feature::Down),
                 };
-                if matches!(self.link_board, Board::Yp3S | Board::Yp3A | Board::Yp3A2) {
-                    steps.push(st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None));
-                } else if matches!(self.link_board, Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m) {
-                    steps.push(st(tr("POWER OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None));
-                } else {
-                    steps.push(st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None));
-                }
+                steps.push(match off {
+                    Off::Switch => st(tr("SWITCH OFF"), tr("unplugged: slide the power switch off"), None, None),
+                    Off::Power => st(tr("POWER OFF"), tr("hold POWER until the screen goes dark"), Some(Feature::Power), None),
+                    Off::Centre => st(tr("POWER OFF"), tr("unplugged: hold the centre key"), Some(Feature::Select), None),
+                });
                 steps.push(st(key, sub, Some(feat), None));
                 steps.push(st(tr("CONNECT USB"), tr("keep holding"), Some(Feature::Usb), Some(feat)));
                 steps.push(st(tr("RELEASE"), tr("once linked"), None, None));

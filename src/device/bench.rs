@@ -2059,6 +2059,31 @@ mod tests {
         assert!(r == Ok(()) && flag(&p).map(|f| f.0) == Some(Yp3A2) && asked.is_empty(), "{r:?} {:?}", flag(&p));
     }
 
+    /// A stock version rockslop hasn't seen, whose set-up is another model's
+    /// than the device record says: neither names the player, its owner is
+    /// asked. Where they agree, or one is missing, the record does.
+    #[test]
+    fn a_set_up_against_the_record() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("set-up"));
+        let mut new = all.iter().find(|s| s.name.starts_with("YP3 (")).unwrap().flash.clone();
+        words(&mut new, 0xD018, &[0x1c0000]);
+        lay(&mut new, 0x20000, b"another build");
+        lay(&mut new, 0x1FC000, &crate::device::board::store("T90026"));
+        let id = |f: &[u8]| there(&dir, &stands, || crate::device::board::from_image(Kind::Yp3, f));
+        assert_eq!(id(&new).boards, [Board::Yp3], "{}", id(&new).why);
+        for (charge, key, agrees) in [(150_000u32, 0x5c0u32, true), (200_000, 0x150, false), (300_000, 0x50, false), (150_000, 0x111, true)] {
+            let mut f = new.clone();
+            lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
+            // (two rows for the first key, as some stocks have)
+            lay(&mut f, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[key / 2, 7, 0, key, 7, 1, 0xd00, 9, 0].map(u32::to_le_bytes).concat()].concat());
+            lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
+            let id = id(&f);
+            assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {key:#x}: {}", id.why);
+            assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-"), "{}", id.why);
+        }
+    }
+
     /// A device record of a model rockslop doesn't know: the warning,
     /// whatever was picked. With FLASH ANYWAY it installs, and its stock
     /// goes back.
@@ -2133,6 +2158,76 @@ mod tests {
         let (r, p) = run(Player::new(Kind::Yp3, "5-1", now), c, false, &scratch("back"), &Rc::new(HashMap::new()));
         assert_eq!(r, Ok(()));
         assert!(p.flash == was, "every byte as it was");
+        println!("back to stock, every byte as it was");
+    }
+
+    /// The whole route on a real player's stock flash with a real package
+    /// that has languages and a voice: the install with a language, the
+    /// card, an update in another language, and back to stock.
+    /// `ROCKSLOP_ROUTE=MODEL,STOCK.bin,PACKAGE.tar.xz,LANG,LANG2`
+    #[test]
+    #[ignore]
+    fn a_real_route_with_language_and_speech() {
+        use crate::langslot;
+        let var = std::env::var("ROCKSLOP_ROUTE").expect("ROCKSLOP_ROUTE=MODEL,STOCK.bin,PACKAGE.tar.xz,LANG,LANG2");
+        let v: Vec<&str> = var.split(',').collect();
+        let (board, stock) = (Board::from_id(v[0]).unwrap(), std::fs::read(v[1]).unwrap());
+        let kind = board.kind();
+        let mut pkg = crate::pkg::Package::open(Path::new(v[2])).unwrap();
+        pkg.verify(|_, _| {}).unwrap();
+        let slot = pkg.lang_slot().unwrap().unwrap();
+        let images = pkg.read_flash().unwrap();
+        let dir = scratch("route");
+        let data = dir.join("data");
+        let stands = Rc::new(HashMap::new());
+        let (flag_at, flag_end) = flag::place(kind).unwrap();
+        let mut now = stock.clone();
+        for (lang, update) in [(v[3], false), (v[3], true), (v[4], true), ("english", true)] {
+            let c = Cmd::Flash { kind, package: v[2].into(), any_board: false, model: Some(board), pick: Some((board, How::Cli)), ask: None, lang: Some(lang.into()) };
+            let (r, p) = run(Player::new(kind, "5-1", now.clone()), c, false, &data, &stands);
+            // (the simulated player has no USB disk: the card step is below)
+            println!("{lang}{}: {} writes, {r:?}", if update { ", over Rockbox" } else { ", over stock" }, p.writes.len());
+            // the package's images, the slot, the flag; every other byte is
+            // the player's own
+            let mut want = now.clone();
+            for (seg, d) in &images {
+                lay(&mut want, seg.offset as usize, d);
+            }
+            lay(&mut want, slot.offset as usize, &langslot::image(&pkg, lang, slot).unwrap());
+            want[flag_at as usize..flag_end as usize].copy_from_slice(&p.flash[flag_at as usize..flag_end as usize]);
+            let sectors = |f: &[u8]| (0..f.len() / 0x1000).filter(|i| f[i * 0x1000..][..0x1000] != p.flash[i * 0x1000..][..0x1000]).collect::<Vec<_>>();
+            // (an image's last sector is filled up with FF)
+            for i in sectors(&want) {
+                let end = images.iter().map(|(s, d)| s.offset as usize + d.len()).find(|e| e / 0x1000 == i && e % 0x1000 != 0);
+                let at = i * 0x1000;
+                assert!(end.is_some_and(|e| p.flash[at..e] == want[at..e] && p.flash[e..at + 0x1000].iter().all(|b| *b == 0xff)), "sector {at:#x}");
+            }
+            let on = flag::on(kind, &p.flash).map(|f| f.board);
+            assert_eq!(on, Some(board));
+            let named = langslot::name_in(&p.flash[slot.offset as usize..][..slot.size as usize]);
+            println!("  slot: {named:?}, flag: {on:?}, {} sectors differ from stock", sectors(&stock).len());
+            assert_eq!(named.as_deref(), (lang != "english").then_some(lang));
+            now = p.flash;
+        }
+        // the card: the voice, every language, and no setting of ours
+        let card = dir.join("card");
+        std::fs::create_dir_all(&card).unwrap();
+        let fill = || super::super::real::fill_test_card(kind, Path::new(v[2]), &card).unwrap();
+        println!("card: {:?}", fill());
+        let voice = std::fs::read(card.join(".rockbox/langs/english.voice")).unwrap();
+        assert!(Some(sha256(&voice)) == pkg.sum("card/.rockbox/langs/english.voice") && voice.len() > 1 << 20);
+        assert!(pkg.languages().iter().all(|l| card.join(format!(".rockbox/langs/{l}.lng")).is_file()));
+        println!("  voice {} bytes, {} languages, config.cfg: {}", voice.len(), pkg.languages().len(), card.join(".rockbox/config.cfg").exists());
+        // a listener's settings come through an update
+        let cfg = b"talk menu: off\ntalk dir: spell\nvolume: -20\n";
+        std::fs::write(card.join(".rockbox/config.cfg"), cfg).unwrap();
+        fill();
+        assert!(std::fs::read(card.join(".rockbox/config.cfg")).unwrap() == cfg);
+        // and back: every byte
+        let c = Cmd::Restore { kind, image: v[1].into(), force: false, unsummed: true };
+        let (r, p) = run(Player::new(kind, "5-1", now), c, false, &data, &stands);
+        assert_eq!(r, Ok(()));
+        assert!(p.flash == stock, "every byte as it was");
         println!("back to stock, every byte as it was");
     }
 

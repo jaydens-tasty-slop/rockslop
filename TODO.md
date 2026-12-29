@@ -277,19 +277,23 @@ its `OPEN` list is what can still lose a boot region, with
 - The YP3-T24M is shown with the YP3-T28M's picture: it needs its own.
 - The key test and the screen question have only run in simulation, or with
   key readings fed in: a real press of a right and a wrong pick is due.
-- `port_issue` of the YP3-C goes once a normal release lists it.
 
 ## From the review of 2026-12-28 (for the release after this one)
 - A Windows set to ignore a device's serial (a registry setting) shows the
   YP3 without one: E286. Then only another way of reading it would help
   (the hub's descriptor request).
-- After the full release: the review's clean-ups, one table for each
-  model's keys first.
+- The review's clean-ups: each model's keys are in one table now
+  (`Board::keys`; the GUI's steps go by it, a test holds the CLI's words to
+  it); the pictures' key places and the README's table are still their own.
 - YP3-A2 (rockbox issue 65): its download key is from its owner's word
   (Left), and nobody has installed on one yet. `port_issue` goes once a
   normal release lists it.
-- Tell a board from its stock before the first install, and keep the answer
-  with the backup: the charge setting, the key bands and the panel's reset
-  pad (F-0327, F-0328); all three have to fit one board.
-- Triage: read GPIO1.6 and GPIO3.12 with the card in and out beside the key
-  test (F-0326): that tells a YP3-A2 from a YP3-A too.
+- The signs of a board in its stock (`board::set_up`: charge setting, key
+  bands, panel reset; F-0327, F-0328) are in triage's report, and stop a
+  device record they contradict. They name no player by themselves: one stock
+  build can sit on two boards.
+- Triage's CARD DETECT line (GPIO1.6, GPIO3.12) has run in simulation only.
+- An owner's own version of a theme of ours, under our name, is written over
+  by an update (it always was; the README says so).
+- `packaging/released.py`: run it over all public packages before the next
+  release of rockslop, so cards from before the list are cleaned up too.

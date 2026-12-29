@@ -1202,10 +1202,27 @@ fn package_for(o: &Opts, args: &[String]) -> Result<(PathBuf, Option<Board>), St
     // (`yp3` and `yp4` name the family as often as the model)
     if !its.iter().any(|m| *m == b || b.id() == b.kind().id() && m.kind() == b.kind()) {
         let its: Vec<&str> = its.iter().map(|m| m.name()).collect();
-        return Err(err!(E813, "{} is not for the {} (it is for {}). Nothing was done", file_name(Path::new(at)), b.name(), if its.is_empty() { "no player rockslop knows".into() } else { its.join(", ") }));
+        let its = if its.is_empty() { "no player rockslop knows".into() } else { its.join(", ") };
+        return Err(not_for(&file_name(Path::new(at)), b, &format!("it is for {its}")));
     }
     // (the family's name on a package for another of its models is no pick)
     Ok((at.into(), named.filter(|b| its.contains(b))))
+}
+
+/// The refusal of release `tag` for model `b`, which it isn't for.
+/// `other`: another release is.
+fn not_in(b: Board, tag: &str, other: bool) -> String {
+    if other {
+        return not_for(tag, b, &format!("without a version, rockslop picks one that is: rockslop-cli flash {}", b.id()));
+    }
+    match b.port_issue() {
+        Some(_) => rockslop::device::board::no_port(b),
+        None => not_for(tag, b, "no release for it is out"),
+    }
+}
+
+fn not_for(what: &str, b: Board, but: &str) -> String {
+    err!(E813, "{what} is not for the {} ({but}). Nothing was done", b.name())
 }
 
 /// Release `version` (the latest without one) of `kind`'s package,
@@ -1234,6 +1251,13 @@ fn fetch(target: &str, model: Option<Board>, version: Option<&str>, flavour: Opt
         None => list.pick(target, model, flavour, listed.as_deref()).ok_or_else(|| err!(E807, "no {name} release yet: {}", rockslop::releases::page()))?,
     };
     let (r, a) = found;
+    // a model no package is for yet: said before 35 MB, not after. (The
+    // models unread: the package says it once it's here.)
+    if let Some(b) = model.filter(|b| b.waits() && r.only.as_deref() != Some(b.id())) {
+        if rockslop::releases::boards(r, a).is_ok_and(|l| !b.listed(Some(&l))) {
+            return Err(not_in(b, &r.tag, version.is_some() && (test.is_some() || list.deciding(target).and_then(|(r, a)| rockslop::releases::boards(r, a).ok()).is_some_and(|l| b.listed(Some(&l))))));
+        }
+    }
     if let (Some(_), Some(b)) = (&r.only, model) {
         println!("a test build, for the {} only: no release is for it yet", b.name());
     }
@@ -2180,6 +2204,24 @@ mod tests {
             };
             assert!((how.contains("edge") || how.contains("round pad")) && how.contains("rockslop says"), "{b:?}: {how}");
             spoken(&how);
+        }
+        // the words here name the key and the switch-off of the one table
+        use rockslop::device::board::{BootKey, Off};
+        for b in Board::of(Kind::Yp3) {
+            let (how, (key, off)) = (yp3_by_hand(Some(b)), b.keys());
+            let key = match key {
+                BootKey::Down => "hold Down",
+                BootKey::Left | BootKey::LeftElseRight => "hold Left",
+                BootKey::Right => "hold Right",
+                BootKey::VolUp => "hold the volume up key",
+                _ => "hold M",
+            };
+            let off = match off {
+                Off::Centre => "hold the centre key",
+                Off::Switch => "slide its power switch",
+                Off::Power => "Power, on the right edge",
+            };
+            assert!(how.contains(key) && how.contains(off), "{b:?}: {how}");
         }
         assert!(yp3_by_hand(Some(Board::Yp3T28m)).contains("volume up"));
         // each of the TS17's family by its own name and key only

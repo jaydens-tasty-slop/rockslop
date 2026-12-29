@@ -40,8 +40,8 @@ stock:
   first, and refuses if it isn't. rockslop can't restart them: after the
   flash you unplug the player and hold its power key, and once you plug
   it back in, Rockbox shows its card over USB and the card files go on.
-  (`rockslop-cli reader`, or USE A CARD READER after a failed card step,
-  does the card in a card reader instead.)
+  If that doesn't work, a card reader does the same: see
+  [With a card reader](#with-a-card-reader).
 
 The YP3 family has an **accessible** build in releases that carry one
 (`rockbox-yp3access-<tag>`): it speaks its menus, in English, on a black
@@ -51,8 +51,9 @@ remembered. The voice is on the card, so the player is silent until the
 card is filled.
 
 Switching between the two is an ordinary flash: the firmware is rewritten,
-and on the card only stale plugins and codecs are removed, so settings,
-themes and playlists stay. One exception: a build that can't load the
+and on the card only what an older package left is removed (see
+[What a flash does](#what-a-flash-does)), so settings, themes and playlists
+stay. One exception: a build that can't load the
 other's themes names their settings in its package (`reset=`), and a
 switch to it drops them from `config.cfg` (and Rockbox's pending
 `config.cfg.new`). A build that loads its settings again when USB lets go
@@ -250,6 +251,51 @@ D-pad's Down button (or the power button), plug in USB, and keep holding
 about 3 seconds. The screen stays dark; rockslop will find it. Holding the
 power button about 7 seconds restarts the player.
 
+### What an update removes from the card
+
+Files an older package of ours put there and the new one doesn't have, if
+nobody changed them and nothing on the card uses them: retired plugins,
+fonts no theme needs any more. Everything else stays: your music, settings,
+playlists and saved games, and also plugins, themes and fonts you added or
+edited, wherever they are. A font or picture of ours stays too while a
+setting or a theme in `.rockbox`, or a `.cfg` in the card's top folder, names
+it.
+
+rockslop knows its own files by a list it keeps on the card
+(`.rockbox/rockslop-files.txt`), with a checksum for each. A card from before
+there was a list is compared with the files of the public releases.
+
+Switching between the ordinary and the accessible build is no update: only
+the other build's plugins, codecs and voice go, and its themes stay for the
+way back.
+
+A plugin that you added to `.rockbox/rocks` stays, but Rockbox only starts one
+made for the very build it runs. And a file of ours that you changed is
+written over when the new package has it as well: save your own version of a
+theme under a name of its own.
+
+### With a card reader
+
+For every player, when its disk doesn't show up over USB, or if you prefer
+it. The firmware goes into the player over USB either way; only the card's
+files take this route.
+
+1. Flash the player as usual. If the card step fails, the firmware is in
+   already.
+2. Switch the player off (the YP4, M7 and D30: unplug USB and hold the power
+   key 10 seconds or more, let Rockbox start, then switch it off) and take the
+   card out.
+3. Press **USE A CARD READER**, or run `rockslop-cli reader PLAYER`
+   (`rockslop-cli reader yp4`), and only then put the card in the reader:
+   rockslop takes the card that turns up after it began to wait, and asks
+   before it writes to it.
+4. When it says so, put the card back and switch the player on.
+
+The card must be FAT32, and its files must be from the same version as the
+firmware: `rockslop-cli reader yp4 VERSION` takes another one than the newest.
+A language you picked is in the player's flash, not on the card. The voice is
+on the card: a YP4, M7 or D30 speaks its menus once the card is filled.
+
 ## Download mode
 
 | player | how |
@@ -327,8 +373,10 @@ rockslop-cli triage [--as-is] [--new]  # a player rockslop doesn't know: read it
     --no-backsies  (sign the first flash's waiver without typing it)
 ```
 
-**The model flag.** One Rockbox package runs on every YP3-family model, so
-an install writes the model into the player's flash (last, after the images
+**The model flag.** The YP4, M7 and D30 get one as well (sector `0x3F7000`),
+so Rockbox never lights another model's panel; there the package names the
+model, and nothing is asked. One YP3 Rockbox package runs on every model of
+that family, so an install writes the model into the player's flash (last, after the images
 check out) for Rockbox to trust before it guesses. A stock build only one
 model carries needs no question. A build several models run, or one rockslop
 doesn't know, asks which model it is: choose it directly, or **TEST ITS KEYS**

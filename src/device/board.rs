@@ -50,16 +50,62 @@ pub enum Board {
     D30,
 }
 
+/// The key held while USB goes in that starts a model's download mode.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BootKey {
+    Down,
+    Left,
+    /// its owner's word is Left; not tried by anyone else
+    LeftElseRight,
+    Right,
+    VolUp,
+    M,
+    PowerVolDown,
+    VolDown,
+}
+
+/// How a model is switched off.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Off {
+    /// hold the centre key
+    Centre,
+    /// a slide switch
+    Switch,
+    /// hold Power
+    Power,
+}
+
 impl Board {
-    /// The YP4 family's download-mode key, held while USB goes in (the
-    /// site's player pages); None outside the family.
-    pub fn rom_key(self) -> Option<&'static str> {
+    /// Each model's keys, in one place (the site's player pages): the
+    /// download key and how it switches off. The GUI's steps and the CLI's
+    /// words go by these.
+    pub fn keys(self) -> (BootKey, Off) {
         match self {
-            Board::Yp4 => Some("M"),
-            Board::M7 => Some("POWER + VOL-"),
-            Board::D30 => Some("VOL-"),
-            _ => None,
+            Board::Yp3 => (BootKey::Down, Off::Centre),
+            Board::Yp3S => (BootKey::Left, Off::Switch),
+            Board::Yp3A => (BootKey::Right, Off::Switch),
+            Board::Yp3A2 => (BootKey::LeftElseRight, Off::Switch),
+            Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m => (BootKey::VolUp, Off::Power),
+            Board::Yp3C => (BootKey::M, Off::Centre),
+            Board::Ts17 => (BootKey::Down, Off::Power),
+            Board::Ts28 => (BootKey::VolUp, Off::Power),
+            Board::Yp4 => (BootKey::M, Off::Centre),
+            Board::M7 => (BootKey::PowerVolDown, Off::Power),
+            Board::D30 => (BootKey::VolDown, Off::Power),
         }
+    }
+
+    /// The YP4 family's download-mode key in capitals; None outside the
+    /// family.
+    pub fn rom_key(self) -> Option<&'static str> {
+        if self.kind() != Kind::Yp4 {
+            return None;
+        }
+        Some(match self.keys().0 {
+            BootKey::PowerVolDown => "POWER + VOL-",
+            BootKey::VolDown => "VOL-",
+            _ => "M",
+        })
     }
 
     /// The same for a model that may not be known (a restore from the CLI
@@ -201,7 +247,6 @@ impl Board {
     pub fn port_issue(self) -> Option<u32> {
         match self {
             Board::Yp3V => Some(16),
-            Board::Yp3C => Some(60),
             Board::Yp3A2 => Some(65),
             Board::Yp3T24m => Some(52),
             _ => None,
@@ -429,7 +474,12 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             let len = super::flag::firm_len(super::flag::table_of(kind, img)).unwrap_or(0);
             let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
             let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
-            Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) }
+            // its set-up is another model's than its record says: neither is
+            // believed, its owner is asked
+            match set_up(img).fits() {
+                Some(b) if !id.told().is_empty() && !id.told().contains(&b) => none(format!("{new}, {}, but set up for the {}", id.why, b.name())),
+                _ => Ident { kind, boards: id.told().to_vec(), why: format!("{new}, {}", id.why) },
+            }
         }
         Boot::Is(b) => match backup::known(kind, img) {
             Some((s, v)) if s == b => Ident { kind, boards: vec![b], why: format!("stock {v}") },
@@ -475,27 +525,84 @@ fn new_loader(kind: Kind, img: &[u8]) -> bool {
     kind == Kind::Yp3 && backup::boot(kind, img) == Boot::Unknown && backup::known_loader(img)
 }
 
-/// Whether stock in the firmware window is set up for a YP3-A2: its panel's
-/// reset pin (which no other board's stock on file has), its keys and its
-/// charge setting (F-0327, F-0328). None: not that pin, or no such set-up
-/// there (Rockbox may have written over it); Some(false): the pin without
-/// the rest, another board.
-fn signs(img: &[u8]) -> Option<bool> {
+/// What stock in the firmware window sets up, as far as it can be found
+/// there: signs of the board that stock was built for (F-0327, F-0328).
+/// (Rockbox writes over some or all of it.)
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct SetUp {
+    /// the charge setting, mA
+    pub charge: Option<u32>,
+    /// the key ladder's first key: its upper limit
+    pub key: Option<u32>,
+    /// the panel's reset on GPIO1.4 (else GPIO1.10)
+    pub reset4: Option<bool>,
+}
+
+pub fn set_up(img: &[u8]) -> SetUp {
     // (the boot loader has the same run of pads, on every board: never there)
     let (a, b) = Kind::Yp3.geometry().writable;
-    let firm = img.get(a as usize..b as usize)?;
+    let Some(firm) = img.get(a as usize..b as usize) else { return SetUp::default() };
     let after = |run: &[u8]| -> Vec<usize> { firm.windows(run.len()).enumerate().filter(|(_, w)| *w == run).map(|(i, _)| i + run.len()).collect() };
     let word = |at: usize| firm.get(at..at + 4).map(|w| u32::from_le_bytes(w.try_into().unwrap()));
-    let pin = after(&[0x00, 0x0e, 0x03, 0x00, 0x00, 0x16, 0x03, 0x00, 0x00, 0x1e, 0x03, 0x00]).into_iter().filter(|at| at % 4 == 0).any(|at| {
+    let reset = after(&[0x00, 0x0e, 0x03, 0x00, 0x00, 0x16, 0x03, 0x00, 0x00, 0x1e, 0x03, 0x00]).into_iter().filter(|at| at % 4 == 0).find_map(|at| {
         // GPIO3.10's word follows, or comes after one more; then the reset's
-        (0..2).any(|k| word(at + 4 * k) == Some(0x35600) && word(at + 4 * k + 4) == Some(0x120cb))
+        let k = (0..2).find(|k| word(at + 4 * k) == Some(0x35600))?;
+        match word(at + 4 * k + 4)? {
+            0x120cb => Some(true),
+            0x150cb => Some(false),
+            _ => None,
+        }
     });
-    if !pin {
-        return None;
+    // rows of upper limit, key, flag; rows side by side for one key are one
+    let key = after(&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00]).into_iter().find_map(|at| {
+        let rows: Vec<(u32, u32)> = (0..16).map_while(|i| Some((word(at + 12 * i)?, word(at + 12 * i + 4)?))).collect();
+        let first = rows.first().filter(|r| r.0 > 0)?;
+        let one: Vec<u32> = rows.iter().take_while(|r| r.1 == first.1).map(|r| r.0).collect();
+        one.is_sorted().then(|| one[one.len() - 1]).filter(|l| *l < 0x1000)
+    });
+    let charge = match after(&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02])[..] {
+        [at] => word(at).filter(|c| [150_000, 200_000, 300_000].contains(c)).map(|c| c / 1000),
+        _ => None,
+    };
+    SetUp { charge, key, reset4: reset }
+}
+
+impl SetUp {
+    /// The model all three signs fit. It says which stock is there, not what
+    /// the board is: one build may turn up on two boards.
+    pub fn fits(&self) -> Option<Board> {
+        match (self.charge?, self.key?, self.reset4?) {
+            (150, 0x5c0, false) => Some(Board::Yp3),
+            (200, 0x150, false) => Some(Board::Yp3S),
+            (300, 0x50, false) => Some(Board::Yp3A),
+            (200, 0x200, true) => Some(Board::Yp3A2),
+            (150, 0x590, false) => Some(Board::Yp3V),
+            (150, 0x250, false) => Some(Board::Yp3C),
+            (300, 0x390, false) => Some(Board::Yp3T28m),
+            _ => None,
+        }
     }
-    let keys = after(&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00]).iter().any(|at| word(*at) == Some(0x200));
-    let charge = matches!(after(&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02])[..], [at] if word(at) == Some(200_000));
-    Some(keys && charge)
+
+    /// For a report.
+    pub fn say(&self) -> String {
+        let or = |v: Option<String>| v.unwrap_or("not found".into());
+        format!(
+            "charge {}, first key {}, panel reset {}: {}",
+            or(self.charge.map(|c| format!("{c} mA"))),
+            or(self.key.map(|k| format!("up to 0x{k:03x}"))),
+            or(self.reset4.map(|r| if r { "GPIO1.4" } else { "GPIO1.10" }.into())),
+            self.fits().map_or("no one model's".into(), |b| format!("as the {}'s", b.name()))
+        )
+    }
+}
+
+/// Whether stock in the firmware window is set up for a YP3-A2: its panel's
+/// reset pin (which no other board's stock on file has), its keys and its
+/// charge setting. None: not that pin, or no such set-up there; Some(false):
+/// the pin without the rest, another board.
+fn signs(img: &[u8]) -> Option<bool> {
+    let s = set_up(img);
+    s.reset4?.then(|| s.fits() == Some(Board::Yp3A2))
 }
 
 /// Whether a YP3-family player is only a stock version rockslop hasn't

@@ -7,7 +7,8 @@
 //! the GPIO3.0 pad to analog), as Rockbox does at start-up, and probes
 //! GPIO3.12 as a plain input with its pull-up and pull-down in turn (as
 //! the YP3's Left/Right scan does), putting its mux, dir and pulls back
-//! after: registers in the SoC, never flash or the PMU.
+//! after: registers in the SoC, never flash or the PMU. On a player with the
+//! YP3-S's or YP3-A's keys it looks at GPIO1.6 the same way: the card detect.
 
 use super::yp3::Yp3;
 use std::fmt::Write;
@@ -186,10 +187,14 @@ const PROBED: &[(u32, u32)] = &[(3, 12)];
 /// another function is left alone. Returns the pads taken, with their pull
 /// words; `pulls_back` puts it all back.
 pub fn pulls(y: &mut Yp3) -> Result<Pulls, String> {
+    pulls_of(y, PROBED)
+}
+
+fn pulls_of(y: &mut Yp3, probed: &[(u32, u32)]) -> Result<Pulls, String> {
     let mut mask = [0u32; 4];
     let (mut words, mut setup) = (Vec::new(), Vec::new());
     for b in 0..4u32 {
-        for &(_, n) in PROBED.iter().filter(|&&(pb, _)| pb == b) {
+        for &(_, n) in probed.iter().filter(|&&(pb, _)| pb == b) {
             let mux = bank(b) + 4 * (n / 8);
             let m = y.read32(mux)?;
             let sh = 4 * (n % 8);
@@ -234,6 +239,35 @@ pub fn pulls_back(y: &mut Yp3, p: &Pulls) -> Result<(), String> {
         y.write32(addr, was)?;
     }
     Ok(())
+}
+
+/// The card detect pads, pulled up: GPIO1.6 (the YP3-S's and the YP3-A2's)
+/// and GPIO3.12 (the YP3-A's); a card in the slot is taken to pull its
+/// board's low (F-0326). Only on a player whose keys are one of those
+/// three's: on other boards GPIO1.6 is the speaker amplifier's enable or the
+/// touch controller's reset. None: a pad serves another function.
+pub fn card_detect(y: &mut Yp3) -> Result<Option<(bool, bool)>, String> {
+    let p = pulls_of(y, &[(1, 6), (3, 12)])?;
+    let read = p.words.iter().try_for_each(|&(addr, _, up, _)| y.write32(addr, up).map(drop)).and_then(|_| {
+        std::thread::sleep(Duration::from_millis(5));
+        levels(y)
+    });
+    pulls_back(y, &p)?;
+    let l = read?;
+    Ok((p.mask[1] != 0 && p.mask[3] != 0).then_some((l[1] & 1 << 6 == 0, l[3] & 1 << 12 == 0)))
+}
+
+/// What that says, for the report.
+pub fn card_detect_says(low: Option<(bool, bool)>) -> String {
+    let Some((s, a)) = low else { return "not read: a pad serves another function".into() };
+    let l = |low| if low { "low" } else { "high" };
+    let what = match (s, a) {
+        (true, false) => "as a YP3-S's or YP3-A2's with a card in",
+        (false, true) => "as a YP3-A's with a card in",
+        (false, false) => "no card in, or its detect is elsewhere",
+        (true, true) => "both low, as on no known board",
+    };
+    format!("GPIO1.6 {}, GPIO3.12 {}: {what}", l(s), l(a))
 }
 
 fn levels(y: &mut Yp3) -> Result<[u32; 4], String> {
@@ -476,6 +510,13 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn card_detect_in_words() {
+        assert!(card_detect_says(Some((true, false))).contains("YP3-A2's with"));
+        assert_eq!(card_detect_says(Some((false, true))), "GPIO1.6 high, GPIO3.12 low: as a YP3-A's with a card in");
+        assert!(card_detect_says(Some((false, false))).contains("no card in") && card_detect_says(None).starts_with("not read"));
+    }
 
     #[test]
     fn keys_from_samples() {

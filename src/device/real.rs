@@ -1883,6 +1883,9 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
     let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") });
     a.fact("KEY LEVELS", sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name)));
+    if matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
+        a.fact("CARD DETECT", sl6801_triage::card_detect(y).map_or_else(|e| format!("not read: {e}"), sl6801_triage::card_detect_says));
+    }
     // the model flag another model's than the keys: the owner picked wrong
     if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?)) {
         if f.board != k {
@@ -2511,10 +2514,18 @@ fn fill(
         ev.past(sdcard::not_fat(&card.fs))?;
     }
     let total = pkg.card_bytes();
-    // Plugins and codecs are tied to the core's exact build: stale ones
-    // left from an older build would refuse to load, so they go.
     let keep: std::collections::HashSet<&str> = pkg.files.iter().map(|f| f.path.as_str()).collect();
-    let stale = stale_binaries(&card.mount, &keep);
+    // What an older package of ours put there and the new one lacks goes
+    // (plugins and codecs wouldn't start any more); the owner's own stays.
+    let last = std::fs::read_to_string(card.mount.join(RECORD)).ok();
+    let ours = leftovers::Ours::read(&card.mount, last.is_some());
+    let switch = last.is_some_and(|n| n.lines().find_map(|l| l.strip_prefix("flavour=")) != pkg.get("flavour"));
+    let mut old = leftovers::find(&card.mount, pkg, &ours, switch);
+    // the accessible build's voice file, 2.5 MB no other build can speak
+    if switch {
+        old.go.extend(old.other.extract_if(.., |f| f.0 == VOICE).map(|f| f.0));
+    }
+    let stale: Vec<PathBuf> = old.go.iter().map(|rel| card.mount.join(rel)).collect();
     // The firmware is in flash. A copy on the card (Rockbox's own packaging
     // puts one there) makes Rockbox offer, once USB lets go, to reboot into
     // it from the card, which these players can't do ("ROLO error").
@@ -2525,9 +2536,9 @@ fn fill(
         let fs = if card.fs.is_empty() { "filesystem unknown" } else { card.fs.as_str() };
         ev.dim(format!("card: {fs}, {} MiB free of {} MiB, {} KiB clusters", sp.free >> 20, sp.total >> 20, sp.cluster >> 10));
         let gone: Vec<&Path> = stale.iter().map(|p| p.as_path()).chain(old_boot.as_deref()).collect();
-        let (need, old) = room(&card.mount, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &gone, &sp);
-        if sp.free + old < need + (1 << 20) {
-            return Err(err!(E510, "the card needs {} MiB free; it has {} MiB", need >> 20, (sp.free + old) >> 20));
+        let (need, back) = room(&card.mount, pkg.files.iter().map(|f| (f.path.as_str(), f.size)), &pkg.dirs, &gone, &sp);
+        if sp.free + back < need + (1 << 20) {
+            return Err(err!(E510, "the card needs {} MiB free; it has {} MiB", need >> 20, (sp.free + back) >> 20));
         }
     }
     // After one cut short, a file that looks right may share its clusters
@@ -2539,20 +2550,33 @@ fn fill(
     if old_boot.as_ref().is_some_and(|p| sdcard::remove(p).is_ok()) {
         ev.dim(format!("removed {boot}: the firmware is in flash, not on the card"));
     }
+    if let Err(e) = leftovers::start(&card.mount, pkg, &ours) {
+        ev.dim(format!("could not note this package's files on the card: {e}"));
+    }
     let mut removed = 0;
-    for p in &stale {
-        match sdcard::remove(p) {
+    for rel in &old.go {
+        match leftovers::remove(&card.mount, rel, pkg) {
             Ok(()) => removed += 1,
-            Err(e) => ev.warn(format!("could not remove {} from the card ({e}): it is from another build, and won't start", p.strip_prefix(&card.mount).unwrap_or(p).display())),
+            Err(e) if leftovers::binary(rel) => ev.warn(format!("could not remove {rel} from the card ({e}): it is from another build, and won't start")),
+            Err(e) => ev.dim(format!("could not remove {rel}, from an older build: {e}")),
         }
     }
     if removed > 0 {
-        ev.dim(format!("removed {removed} stale plugin/codec files"));
+        ev.dim(format!("removed {removed} files an older build left"));
+    }
+    for (kept, why) in [(&old.stay, "a setting or theme uses them"), (&old.other, "they are for a switch back")] {
+        if let Some((first, _)) = kept.first() {
+            ev.dim(format!("{} files of another build stay, as {why}: {first}{}", kept.len(), if kept.len() > 1 { "..." } else { "" }));
+        }
+    }
+    if old.theirs > 0 {
+        ev.dim(format!("{} plugins or codecs aren't rockslop's: they stay, and start only if they are for this build", old.theirs));
     }
     // The accessible build's voice file, 2.5 MB no other build can speak.
-    // (Only that build's own: a voice file the user put there stays.)
+    // (Only that build's own: a voice file the user put there stays. Where
+    // there is a list, it has gone already.)
     let note = std::fs::read_to_string(card.mount.join(RECORD)).unwrap_or_default();
-    if !keep.contains(VOICE) && note.lines().any(|l| l == "flavour=accessible") && sdcard::remove(&card.mount.join(VOICE)).is_ok() {
+    if !ours.listed() && !keep.contains(VOICE) && note.lines().any(|l| l == "flavour=accessible") && sdcard::remove(&card.mount.join(VOICE)).is_ok() {
         ev.dim(format!("removed {VOICE}: only the accessible build speaks from it"));
     }
     // a switch to another build: what it can't use goes back to its default
@@ -2585,6 +2609,7 @@ fn fill(
     let mut done = 0u64;
     let mut sums: Vec<(String, [u8; 32])> = Vec::new();
     let (mut same, mut same_bytes, mut written) = (0usize, 0u64, 0usize);
+    let mut fresh = std::collections::HashSet::new();
     let wrote = Rc::new(Cell::new(false));
     let mount = card.mount.clone();
     pkg.for_each_card_file(
@@ -2598,6 +2623,7 @@ fn fill(
             ev.progress(done as f32 / total.max(1) as f32 * 0.7);
             if wrote.get() {
                 written += 1;
+                fresh.insert(rel.to_string());
             }
             if wrote.get() || cut_short {
                 sums.push((rel.to_string(), sum));
@@ -2657,6 +2683,9 @@ fn fill(
             ev.ok(format!("stock firmware found on the card: {}", b.path.display()));
         }
     }
+    if let Err(e) = leftovers::finish(&card.mount, pkg, &ours, &fresh, &old) {
+        ev.dim(format!("could not note this package's files on the card: {e}"));
+    }
     if let Err(e) = write_record(&card.mount, |k| pkg.get(k)) {
         ev.warn(format!("could not note the build on the card ({e}): the next switch resets the theme again"));
     }
@@ -2675,6 +2704,16 @@ fn fill(
         ev.warn("restart the player before changing any setting: that loads the reset theme");
     }
     Ok((written + same, total, reset))
+}
+
+/// A package's card step on a folder, for tests.
+#[cfg(test)]
+pub(super) fn fill_test_card(kind: Kind, package: &Path, mount: &Path) -> Result<(usize, u64, usize), String> {
+    let ev = Sink(std::sync::mpsc::channel().0);
+    let pkg = card_package(kind, package, &ev)?;
+    // no volume or disk: nothing for eject to act on
+    let card = sdcard::Card { mount: mount.into(), volume: String::new(), disk: String::new(), fs: "vfat".into() };
+    fill_card(kind, &pkg, None, card, true, false, &ev)
 }
 
 /// Wait for a card to turn up in a card reader: a volume that wasn't there
@@ -2826,7 +2865,7 @@ fn drop_settings(cfg: &[u8], keys: &[String]) -> (Vec<u8>, usize) {
 
 /// A folder and those above it, as create_dir_all, each new one flushed to
 /// the card.
-fn make_dirs(dir: &Path) -> std::io::Result<()> {
+pub(super) fn make_dirs(dir: &Path) -> std::io::Result<()> {
     if dir.is_dir() {
         return Ok(());
     }
@@ -3045,31 +3084,6 @@ fn misread(bad: &[&str], of: usize, first: &str) -> String {
         n => format!("{n} of {of} files did not read back correctly from the card (the first: {first})"),
     };
     err!(E541, "{what}")
-}
-
-/// The plugins and codecs on the card that aren't the package's.
-fn stale_binaries(mount: &Path, keep: &std::collections::HashSet<&str>) -> Vec<PathBuf> {
-    fn walk(root: &Path, dir: &Path, keep: &std::collections::HashSet<&str>, out: &mut Vec<PathBuf>) {
-        let Ok(rd) = std::fs::read_dir(dir) else { return };
-        for e in rd.flatten() {
-            let p = e.path();
-            if p.is_dir() {
-                walk(root, &p, keep, out);
-                continue;
-            }
-            let Ok(rel) = p.strip_prefix(root) else { continue };
-            let rel = rel.to_string_lossy().replace('\\', "/");
-            let binary = rel.ends_with(".rock") || rel.ends_with(".codec") || rel.ends_with(".ovl");
-            if binary && !keep.contains(rel.as_str()) {
-                out.push(p);
-            }
-        }
-    }
-    let mut out = Vec::new();
-    for sub in [".rockbox/rocks", ".rockbox/codecs"] {
-        walk(mount, &mount.join(sub), keep, &mut out);
-    }
-    out
 }
 
 #[cfg(test)]
@@ -3397,6 +3411,8 @@ mod tests {
         std::fs::create_dir_all(mount.join(".rockbox/rocks")).unwrap();
         std::fs::write(mount.join(".rockbox/rocks/kept.rock"), b"plugin").unwrap();
         std::fs::write(mount.join(".rockbox/rocks/old.rock"), b"stale").unwrap();
+        let listed = |rel: &str| std::fs::write(mount.join(leftovers::LIST), format!("{}  {rel}\n", crate::pkg::hex(&sha256(b"stale")))).unwrap();
+        listed(".rockbox/rocks/old.rock");
         let files: [(&str, &[u8]); 3] =
             [("flash/0x0000e000.bin", b"core"), ("card/.rockbox/rocks/kept.rock", b"plugin"), ("card/.rockbox/fallback.fnt", b"font")];
         std::fs::write(&path, crate::pkg::tests::package_of("format=2\ntarget=yp3\nboards=yp3\nversion=x\n", &files)).unwrap();
@@ -3422,6 +3438,7 @@ mod tests {
             let held = mount.join(".rockbox/rocks/held");
             std::fs::create_dir_all(&held).unwrap();
             std::fs::write(held.join("old.rock"), b"stale").unwrap();
+            listed(".rockbox/rocks/held/old.rock");
             let mode = |m| std::fs::set_permissions(&held, std::fs::Permissions::from_mode(m)).unwrap();
             mode(0o555);
             let r = fill_card(Kind::Yp3, &pkg, None, card("vfat"), true, false, &ev);
@@ -3524,6 +3541,7 @@ mod tests {
 
     /// Two real packages' card files, on a folder: the old one's on an empty
     /// card, the new one's over them, and the new one's again.
+    /// With ROCKSLOP_CARD_NOLIST, as if an older rockslop had filled the card.
     /// `ROCKSLOP_CARD=OLD.tar.xz,NEW.tar.xz cargo test --release --lib real_packages_fill -- --ignored --nocapture`
     #[test]
     #[ignore]
@@ -3552,10 +3570,18 @@ mod tests {
                 },
             )
             .unwrap();
+            // a card from before rockslop kept a list: the public table knows
+            if name == "old" && std::env::var_os("ROCKSLOP_CARD_NOLIST").is_some() {
+                std::fs::remove_file(dir.join(leftovers::LIST)).unwrap();
+            }
             println!("{name}: {files} files, {bytes} bytes, {same} already there; on 32 KiB clusters {} KiB, {} KiB of it given back", need >> 10, had >> 10);
             left = files - same;
         }
         assert_eq!(left, 0, "a second sync writes nothing");
+        // (the old one's files that are still there: none is anyone's)
+        for f in old.files.iter().filter(|f| !new.files.iter().any(|n| n.path.eq_ignore_ascii_case(&f.path))) {
+            println!("only in the old one: {} ({} bytes), {}", f.path, f.size, if dir.join(&f.path).exists() { "STAYS" } else { "removed" });
+        }
         for f in new.files.iter().filter(|f| !old.files.iter().any(|o| o.path == f.path)) {
             println!("only in the new one: {} ({} bytes)", f.path, f.size);
         }

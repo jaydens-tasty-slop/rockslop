@@ -95,6 +95,9 @@ pub fn of(kind: Kind, img: &[u8]) -> Vec<(&'static str, String)> {
         let text = if kind == Kind::Yp3 { crate::newstock::version(b) } else { None };
         out.push(("VERSION", format!("{}, build time {}", text.unwrap_or_else(|| "no name found".into()), time.map_or("none".into(), |t| t.to_string()))));
     }
+    if kind == Kind::Yp3 && !rockbox {
+        out.push(("SET UP", board::set_up(img).say()));
+    }
     match kind {
         Kind::Yp3 => out.push(("RECORD", board::record_of(img).unwrap_or_else(|| "none".into()))),
         Kind::Ts17 => out.push(("RECORD", ts17::model_in_cells(img).map_or("no model text".into(), |m| format!("model text {m}")))),
