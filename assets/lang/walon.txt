@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = li flash di cist aparey est arindjeye ôtrumint (li tåve des pårtixhions est a 0x{0}): çoula rascrireut ene pårteye do tcherdjeu d' enondaedje, eyet l' aparey ni s' enondreut pus. Ri n' a stî scrit
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = li flash di cist aparey est arindjeye ôtrumint (li tåve des pårtixhions est a 0x{0}): çoula rascrireut ene pårteye do tcherdjeu d' enondaedje, eyet l' aparey ni s' enondreut pus. Ri n' a stî scrit. Li TRIAJE lit l' aparey sins rén scrire, po on rapoirt di bug: c' est insi k' on fêt si Rockbox.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= ci paket ci est po ls aparey avou l' tåve des pårtixhions a 0x{0}, et l' cene di cist aparey est a 0x{1}: Rockbox ni s' î enondreut nén. Ri n' a stî scrit
 ACCESSIBLE BUILD
 = BUILD AKSESSIBE
 speaks its menus (in English), black and white screen

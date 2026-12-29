@@ -16,9 +16,12 @@
 //! writes it there (a restore brings the zeros back). Each of its models
 //! has a Rockbox of its own, so there it says which package fits a player
 //! whose flash doesn't tell.
+//!
+//! The MP230, with the YP3 family's chip and another flash layout, has a
+//! Rockbox of its own and no flag (`Board::flagged`).
 
 use super::board::Board;
-use super::yp3::{crc32, SECTOR as SIZE, TABLE, WRITABLE};
+use super::yp3::{self, crc32, SECTOR as SIZE, WRITABLE};
 use super::Kind;
 use crate::err;
 
@@ -85,7 +88,7 @@ pub enum Reading {
 }
 
 /// The FIRM partition's length, from the partition table sector (or an
-/// image from 0xD000 on).
+/// image from its table on).
 pub fn firm_len(table: &[u8]) -> Option<u32> {
     let word = |a: usize| table.get(a..a + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]));
     (table.get(0x10..0x14)? == b"FIRM").then(|| word(0x18)).flatten()
@@ -95,11 +98,11 @@ pub fn firm_len(table: &[u8]) -> Option<u32> {
 /// boot header says).
 pub fn table_of(kind: Kind, img: &[u8]) -> &[u8] {
     let at = match kind {
-        Kind::Yp3 => Some(TABLE),
+        Kind::Yp3 => Some(yp3::table_at(img)),
         Kind::Yp4 => super::sl6806::partitions(img).map(|p| p.0),
         Kind::Ts17 => None,
     };
-    at.and_then(|a| img.get(a as usize..(a + SIZE) as usize)).unwrap_or(&[])
+    at.and_then(|a| img.get(a as usize..a.checked_add(SIZE)? as usize)).unwrap_or(&[])
 }
 
 /// The flag sector of a whole-flash image.
@@ -147,6 +150,10 @@ impl Flag {
 /// The flag of a whole-flash image that still holds: its firmware is the
 /// one it was written for.
 pub fn on(kind: Kind, img: &[u8]) -> Option<Flag> {
+    // (another layout's Rockbox reads none)
+    if kind == Kind::Yp3 && yp3::table_elsewhere(img).is_some() {
+        return None;
+    }
     match read(kind, sector_of(kind, img)) {
         Reading::Flag(f) if f.current(table_of(kind, img)) => Some(f),
         _ => None,
@@ -199,7 +206,11 @@ pub fn foreign(named: &[Board], b: Board) -> Option<String> {
         return None;
     }
     let names = named.iter().map(|k| k.name()).collect::<Vec<_>>().join(" / ");
-    Some(err!(E162, "this player is the {names}: a model flag for the {} is not for it. Nothing was written", b.name()))
+    Some(not_for(&names, b))
+}
+
+pub fn not_for(names: &str, b: Board) -> String {
+    err!(E162, "this player is the {names}: a model flag for the {} is not for it. Nothing was written", b.name())
 }
 
 /// What an install has to ask about the model.
@@ -222,9 +233,10 @@ pub enum Question {
 /// isn't the flag's model (but where the flag is a known build's: the
 /// firmware itself says that one). A model nobody can tell by eye (the
 /// YP3-A2) is what its flash says, whatever was picked or flagged: the
-/// pick, or an older rockslop's flag, is only its look.
+/// pick, or an older rockslop's flag, is only its look. So is the MP230,
+/// which has no flag.
 pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, Question) {
-    if matches!(boards, [b] if b.by_flash()) {
+    if matches!(boards, [b] if b.by_flash() || b.kind() == Kind::Yp3 && !b.flagged()) {
         // (its stock says YP3-M800, but its owner set it to the YP3-B27 for
         // its colours: the panel is what counts)
         let set = had.filter(|f| boards == [Board::Yp3M800] && f.board == Board::Yp3B27);
@@ -250,7 +262,7 @@ pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) ->
 /// own detection is left to it. Only the build's own model is ever
 /// recorded as known: that is what lets Rockbox charge at its current.
 pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option<Flag> {
-    let family = |b: &Board| b.kind() == Kind::Yp3;
+    let family = |b: &Board| b.flagged();
     let pick = pick.filter(|(b, _)| family(b));
     match (boards, pick) {
         ([b], None) if family(b) => Some(Flag { board: *b, how: How::Known, firm }),

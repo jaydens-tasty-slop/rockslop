@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = denne afspillers flash er inddelt anderledes (partitionstabellen ligger ved 0x{0}): dette ville overskrive en del af dens bootloader, og den ville ikke starte igen. Intet blev skrevet
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = denne afspillers flash er inddelt anderledes (partitionstabellen ligger ved 0x{0}): dette ville overskrive en del af dens bootloader, og den ville ikke starte igen. Intet blev skrevet. UNDERSØG DEN læser afspilleren uden at skrive noget, til en fejlrapport: sådan bliver dens egen Rockbox til.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= denne pakke er til afspillere med partitionstabellen ved 0x{0}, og denne afspillers ligger ved 0x{1}: Rockbox ville ikke starte på den. Intet blev skrevet
 ACCESSIBLE BUILD
 = TILGÆNGELIGT BUILD
 speaks its menus (in English), black and white screen

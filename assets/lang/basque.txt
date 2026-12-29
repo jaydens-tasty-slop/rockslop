@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = erreproduzitzaile honen flash memoria beste era batera antolatuta dago (partizio-taula 0x{0} helbidean): honek abio-kargatzailearen zati bat gainidatziko luke, eta ez litzateke berriro abiaraziko. Ez da ezer idatzi
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = erreproduzitzaile honen flash memoria beste era batera antolatuta dago (partizio-taula 0x{0} helbidean): honek abio-kargatzailearen zati bat gainidatziko luke, eta ez litzateke berriro abiaraziko. Ez da ezer idatzi. AZTERTU-k erreproduzitzailea irakurtzen du ezer idatzi gabe, akats-txosten baterako: horrela egiten da bere Rockbox propioa.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= pakete hau partizio-taula 0x{0} helbidean duten erreproduzitzaileentzat da, eta honena 0x{1} helbidean dago: Rockbox ez litzateke bertan abiaraziko. Ez da ezer idatzi
 ACCESSIBLE BUILD
 = BUILD IRISGARRIA
 speaks its menus (in English), black and white screen

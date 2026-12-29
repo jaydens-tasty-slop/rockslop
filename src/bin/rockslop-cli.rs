@@ -1025,6 +1025,8 @@ fn yp3_by_hand(model: Option<Board>) -> String {
     match model {
         Some(Board::Yp3S) => format!("{held} Unplug it, and slide its power switch, on the bottom edge, to off. Then hold Left, the left side of the round pad. {tail}"),
         Some(Board::Yp3A) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Right, the right side of the round pad. {tail}"),
+        // (Right by F-0298, a guess; how it switches off isn't known)
+        Some(Board::Mp230) => format!("{held} Unplug it, and switch it off. Then hold Right, the right side of the round pad. {tail}"),
         // (its owner says Left; not tried by anyone else)
         Some(Board::Yp3A2) => format!("{held} Unplug it, and slide its power switch, on the top edge, to off. Then hold Left, the left side of the round pad. If the player isn't found, try again with Right. {tail}"),
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
@@ -1731,6 +1733,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3M800 | Board::Yp3B27 => "a flat front whose keys don't click, and a slot for a strap in a corner of the case",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
         Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
+        Board::Mp230 => "a round pad; its own firmware's version screen says MP230",
         Board::Yp3T24ms => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
         _ => "",
     }
@@ -2251,6 +2254,8 @@ mod tests {
                 _ => "hold M",
             };
             let off = match off {
+                // (its switch is a guess: the words don't promise one)
+                _ if b == Board::Mp230 => "switch it off",
                 Off::Centre => "hold the centre key",
                 Off::Switch => "slide its power switch",
                 // (no photo shows which edge)

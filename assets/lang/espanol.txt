@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = la flash de este reproductor está organizada de otra forma (la tabla de particiones está en 0x{0}): esto sobrescribiría parte del cargador de arranque y no volvería a arrancar. No se escribió nada
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = la flash de este reproductor está organizada de otra forma (la tabla de particiones está en 0x{0}): esto sobrescribiría parte del cargador de arranque y no volvería a arrancar. No se escribió nada. DIAGNOSTICAR lee el reproductor sin escribir nada, para un informe de error: así se crea su propio Rockbox.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= este paquete es para reproductores con la tabla de particiones en 0x{0}, y la de este está en 0x{1}: Rockbox no arrancaría en él. No se escribió nada
 ACCESSIBLE BUILD
 = COMPILACIÓN ACCESIBLE
 speaks its menus (in English), black and white screen

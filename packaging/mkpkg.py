@@ -64,9 +64,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # The package layout's version (rockslop's pkg::FORMAT): bump both together
 # when a flasher that ignored a change would do the wrong thing.
-FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
+# rockslop refuses formats it doesn't read
+FORMAT = 2  # 2: TS17 Rockbox at 0x15000, no stub
+FORMAT_NEW = 3  # 3: a layout=; the others stay readable for older rockslop
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-t28m", "yp3-t24m"), "ts17": ("ts17",), "ts28": ("ts28",),
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-t28m", "yp3-t24m"), "yp3mp230": ("yp3-mp230",), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_FIRM = 0xE000                   # release firmware, then the XIP codecs
@@ -94,6 +96,16 @@ YP3_BOOT = [
 BOOT_OF = {
     "yp3-v": [(0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"), YP3_BOOT[1]],
 }
+# The MP230's layout: its boot loader is longer, its table at 0x11000 and FIRM
+# at 0x12000 (clean-room facts F-0298..F-0300, F-0343). Its image has other
+# load and entry words in FIRM's header, and MANIFEST says layout=.
+MP230_TABLE = 0x11000
+MP230_FIRM = (0x12000, 0x154000)    # Rockbox, then its codecs
+MP230_WORDS = (0x804C40, 0x804C41)  # FIRM + 0x10
+MP230_BOOT = [
+    (0x60, 0x109F8, "e38602828b673099d2b73046365bf8cdef5399a5c97189ca432efd846ecf5253"),
+    (MP230_TABLE, 0x18, "0f6bc7e6dfc302e2a38fbf57c911f82a05295b75f13b0f7085ccbb08e9159d6d"),
+]
 YP3_FIRM_HEADER = 0x30              # the FIRM header's first word: its size
 TS17_SYS = 0x14000                  # fw0_sys: the rescue stub, then Rockbox
 TS17_SYS_MAX = 0x1A7000
@@ -110,7 +122,7 @@ TS17_APP_BASE = 0x10001000          # TS17_APP as XIP maps it
 SL6806_FIRM = {"yp4": 0x10000, "d30": 0x10000, "m7": 0xC000}
 SL6806_END = 0x3E0000               # the image's end: the language slot
 SL6806_SLOT_END = 0x3F0000          # the slot's own; the model flag is past it
-WRITABLE = {"yp3": (0xE000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000),
+WRITABLE = {"yp3": (0xE000, 0x1FC000), "yp3mp230": (0x12000, 0x1FC000), "ts17": (TS17_APP, 0x1BB000), "ts28": (TS17_APP, 0x1BB000),
             **{t: (f, SL6806_END) for t, f in SL6806_FIRM.items()}}
 BOOTFILES = {f".rockbox/rockbox.{t}" for t in WRITABLE}   # Rockbox's BOOTFILE
 
@@ -234,6 +246,21 @@ def yp3_flash(a):
     return [(YP3_FIRM, region)], YP3_BOOT
 
 
+def mp230_flash(a):
+    """From the whole flash its build leaves (release.sh PLAYER=yp3mp230:
+    flash.bin, erased but for Rockbox and its codecs)."""
+    img = Path(a.bin).read_bytes()
+    lo, hi = MP230_FIRM
+    if len(img) != YP3_IMAGE:
+        die("yp3mp230: --bin is the build's whole 2 MiB flash.bin")
+    if img[:lo].strip(b"\xff") or img[hi:].strip(b"\xff"):
+        die(f"{a.bin} has data outside {lo:#x}..{hi:#x}, where the MP230's image goes")
+    if struct.unpack_from("<I", img, lo)[0] != YP3_FIRM_HEADER or struct.unpack_from("<II", img, lo + 0x10) != MP230_WORDS:
+        die(f"{a.bin} has no image for the MP230's boot loader at {lo:#x}")
+    region = img[lo:hi].rstrip(b"\xff")
+    return [(lo, region + b"\xff" * (-len(region) % 4096))], MP230_BOOT
+
+
 def ts17_flash(a):
     if a.elf:
         tc = os.environ.get("TC", "arm-none-eabi-")
@@ -276,7 +303,7 @@ def raw_flash(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("kind", choices=("yp3", "ts17", "ts28", "yp4", "m7", "d30", "raw"))
+    p.add_argument("kind", choices=("yp3", "yp3mp230", "ts17", "ts28", "yp4", "m7", "d30", "raw"))
     p.add_argument("-o", "--out", required=True)
     p.add_argument("--version", required=True)
     p.add_argument("--title", default="")
@@ -287,7 +314,7 @@ def main():
     p.add_argument("--base", help="yp3: a 2 MiB flash image, checked against YP3_BOOT")
     p.add_argument("--codecs")
     p.add_argument("--placer")
-    p.add_argument("--target", choices=tuple(WRITABLE))
+    p.add_argument("--target", choices=tuple(t for t in WRITABLE if t != "yp3mp230"))
     p.add_argument("--flavour", choices=("accessible",),
                    help="the YP3 family's build that speaks: name the release asset "
                         "rockbox-yp3access-<tag>.tar.xz. Every other build has no flavour")
@@ -307,6 +334,11 @@ def main():
         if not a.elf:
             die("yp3 needs --elf")
         target, (segs, expect) = "yp3", yp3_flash(a)
+    elif a.kind == "yp3mp230":
+        if not a.bin or a.elf or a.boards or a.flavour:
+            die("yp3mp230 needs --bin, the build's flash.bin (and is for the MP230 alone: no --boards)")
+        a.boards = "yp3-mp230"
+        target, (segs, expect) = a.kind, mp230_flash(a)
     elif a.kind in ("ts17", "ts28"):
         if bool(a.elf) == bool(a.bin):
             die(f"{a.kind} needs one of --elf or --bin")
@@ -350,7 +382,12 @@ def main():
 
     epoch = int(os.environ.get("SOURCE_DATE_EPOCH", datetime.datetime.now(datetime.timezone.utc).timestamp()))
     built = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).strftime("%Y-%m-%d")
-    manifest = [f"format={FORMAT}", f"target={target}", f"version={a.version}", f"built={built}"]
+    mp230 = target == "yp3mp230"
+    # (the MP230's names its family, as the YP3-T28M's: the asset's name says
+    # which build)
+    manifest = [f"format={FORMAT_NEW if mp230 else FORMAT}", f"target={'yp3' if mp230 else target}", f"version={a.version}", f"built={built}"]
+    if mp230:
+        manifest.append(f"layout={MP230_TABLE:#x}")
     if a.title:
         manifest.append(f"title={a.title}")
     boards = []

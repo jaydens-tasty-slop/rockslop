@@ -610,6 +610,7 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 # E309, a player with touch keys Rockbox can't read; TRIAGE IT and RETURN TO STOCK are buttons
 this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 the package has no firmware image
 this accessible build has no voice file, so the player would be silent
 the card needs {0} MiB free; it has {1} MiB

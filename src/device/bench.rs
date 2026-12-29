@@ -254,6 +254,10 @@ impl Player {
             8 => {
                 let s = self.ram(yp3::STAGE, ss).to_vec();
                 assert_eq!(yp3::crc32(&s), a[3], "the sector as sent");
+                // (the payload that keeps off this player's table does it)
+                if yp3::lowest(&self.flash) > yp3::WRITABLE.0 {
+                    assert!(self.ram(yp3::LOAD, yp3::SVC_12000.len()) == yp3::SVC_12000, "the payload for this layout");
+                }
                 self.write(a[2], &s);
             }
             9 => {
@@ -538,6 +542,13 @@ mod tests {
         hlkj(name, Kind::Yp3, loader, magic, says, table, &[(b"FIRM", firm.0, firm.1), (b"PSMP", 0x1FC000, 0x4000)])
     }
 
+    /// The MP230 (F-0298, F-0300): its header's words, table and FIRM.
+    fn mp230(name: &str, loader: u32) -> Shape {
+        let mut s = sl6801(name, loader, b"HLKJ", yp3::TABLE_MP230, yp3::TABLE_MP230, (0x12000, 0x16f050));
+        words(&mut s.flash, 0, &yp3::HEADER_MP230);
+        s
+    }
+
     fn sl6806(name: &str, loader: u32, magic: &[u8; 4], table: u32, firm: u32, font: u32) -> Shape {
         let mut s = hlkj(name, Kind::Yp4, loader, magic, table, table, &[(b"FIRM", firm, 0x1aa000), (b"PICS", 0x1db000, 0xab000), (b"FONT", font, 0x1000), (b"TONE", 0x3f9000, 0x1571), (b"PSMP", 0x3fc000, 0x4000)]);
         // (zeros where the model flag goes)
@@ -598,6 +609,7 @@ mod tests {
                 Board::Yp4 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x286000),
                 Board::D30 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x2c0000),
                 Board::P20 => p20(&name, seed),
+                Board::Mp230 => mp230(&name, seed),
                 Board::M7 => sl6806(&name, seed, b"HLKJ", 0xb000, 0xc000, 0x286000),
                 _ => sl6801(&name, seed, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x17_0000 + 0x1000 * i as u32)),
             };
@@ -608,8 +620,11 @@ mod tests {
             for (a, b, h) in ranges.iter() {
                 stands.insert(hex(&sha256(&s.flash[*a as usize..*b as usize])), h.to_string());
             }
-            let known = backup::KNOWN.iter().find(|k| k.0 == *board).expect("each board has a known stock build");
-            stands.insert(window_hash(&s), known.2.to_string());
+            // (the MP230's stock is told by its own checksum)
+            match backup::KNOWN.iter().find(|k| k.0 == *board) {
+                Some(known) => drop(stands.insert(window_hash(&s), known.2.to_string())),
+                None => assert_eq!(*board, Board::Mp230, "each board has a known stock build"),
+            }
             out.push(s);
         }
         let ts17 = lark("TS17", "xlx_58209_TS17_01", Some((0x14000, 0x1a7000)), 0x14000);
@@ -681,9 +696,131 @@ mod tests {
         };
         let like = |n: &str| shapes.iter().find(|s| s.name.starts_with(n)).unwrap();
         match kind {
-            Kind::Yp3 => vec![of(yp3s, 0xE000, &[(0, 0xD000), (0xD000, 0xD018)], like("YP3 "))],
+            Kind::Yp3 => vec![of(yp3s, 0xE000, &[(0, 0xD000), (0xD000, 0xD018)], like("YP3 ")), (Board::Mp230.id().into(), mp230_package(shapes, dir, "mp230", &[]))],
             Kind::Ts17 => vec![of("ts17,ts28", ts17::APP, &[(0, 0x1000)], like("TS17"))],
             Kind::Yp4 => vec![of("yp4", 0x10000, &[(0, 0x10000)], like("YP4 ")), of("m7", 0xc000, &[(0, 0xc000)], like("M7 "))],
+        }
+    }
+
+    /// An MP230's package, with these lines of its MANIFEST or words of its
+    /// image otherwise.
+    fn mp230_package(shapes: &[Shape], dir: &Path, name: &str, but: &[(&str, &str)]) -> PathBuf {
+        let s = shapes.iter().find(|s| s.name.starts_with("MP230")).unwrap();
+        let mut data = noise(501, 0x6000);
+        let entry = if but.iter().any(|b| b.0 == "image") { [0x80_4c00, 0x80_4c01] } else { [0x80_4c40, 0x80_4c41] };
+        words(&mut data, 0, &[0x30, 0]);
+        words(&mut data, 0x10, &entry);
+        lay(&mut data, 0x40, b"Rockbox");
+        let mut m = String::new();
+        for (k, v) in [("format", "3"), ("target", "yp3"), ("layout", "0x11000"), ("boards", "yp3-mp230"), ("version", "bench"), ("lang_ids", "0x1"), ("lang_slot", "0x1e3000,0x10000,0xde3000")] {
+            let v = but.iter().find(|b| b.0 == k).map_or(v, |b| b.1);
+            m += &if v.is_empty() { String::new() } else { format!("{k}={v}\n") };
+        }
+        for (a, b) in [(0x60, 0x10a58), (0x11000, 0x11018)] {
+            m += &format!("expect={a:#x} {:#x} {}\n", b - a, hex(&sha256(&s.flash[a..b])));
+        }
+        let p = dir.join(format!("{name}.tar.xz"));
+        std::fs::write(&p, package_of(&m, &[("flash/0x00012000.bin", &data)])).unwrap();
+        p
+    }
+
+    /// The MP230: its own package alone goes on, from 0x12000 up and with no
+    /// model flag, and its stock comes back whole. Every other pairing of
+    /// player and package is refused, whatever the switches; and one that is
+    /// an MP230 but for a word gets nothing.
+    #[test]
+    fn an_mp230() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("mp230"));
+        let s = all.iter().find(|s| s.name.starts_with("MP230")).unwrap();
+        let a = all.iter().find(|s| s.name.starts_with("YP3-A (")).unwrap();
+        let own = mp230_package(&all, &dir, "own", &[]);
+        let theirs = packages(Kind::Yp3, &all, &dir).remove(0).1;
+        let data = dir.join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        // as the app installs it, whatever model was picked
+        let go = |flash: &[u8], pick: Board, lang: Option<&str>| {
+            let c = Cmd::Flash { kind: Kind::Yp3, package: own.clone(), any_board: false, model: Some(pick), pick: Some((pick, How::Gui)), ask: Some(How::Gui), lang: lang.map(str::to_string) };
+            run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, vec![], &[], false, &data, &stands)
+        };
+        for pick in [Board::Mp230, Board::Yp3A, Board::Yp3] {
+            let (r, p, asked, _) = go(&s.flash, pick, None);
+            assert_eq!((r, asked.len()), (Ok(()), 0), "{pick:?}");
+            assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000), "{pick:?}: {:x?}", p.writes);
+            assert_eq!(p.writes[0].0, 0x12000, "the sector that marks it unfinished goes first");
+            assert_eq!(p.flash[0x18000..], s.flash[0x18000..], "no flag, and the rest is stock's");
+            let kept = named_stock(&data);
+            assert_eq!(kept.len(), 1, "one backup, of stock");
+            // an update writes nothing that is there already
+            let (r, q, ..) = go(&p.flash, pick, None);
+            assert!(r == Ok(()) && q.writes.is_empty(), "{r:?} {:x?}", q.writes);
+            let back = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
+            let (r, q, o) = run_told(Player::new(Kind::Yp3, "5-1", p.flash), back, false, &data, &stands);
+            assert!(r == Ok(()) && q.flash == s.flash && o.is_some_and(|o| o.stock), "{r:?}");
+            assert_eq!(q.writes.last().unwrap().0, 0x12000, "and comes away last");
+        }
+        // cut at any sector, the install and the way back both still go on
+        let rockbox = go(&s.flash, Board::Mp230, None).1.flash;
+        let kept = named_stock(&data).remove(0);
+        for cut in 0..6 {
+            let (r, p) = job_cut(s, flash(Kind::Yp3, own.clone(), false), Some(cut), &data, &stands);
+            assert!(r.is_err() && p.flash[..0x12000] == s.flash[..0x12000]);
+            let half = Shape { flash: p.flash, ..s.clone() };
+            let (r, p) = job(&half, flash(Kind::Yp3, own.clone(), false), false, &data, &stands);
+            assert!(r == Ok(()) && p.flash == rockbox, "again, after {cut}: {r:?}");
+            assert_eq!(named_stock(&data), [kept.clone()], "half an install is no stock");
+            let (r, p) = job(&half, Cmd::Restore { kind: Kind::Yp3, image: kept.clone(), force: false, unsummed: false }, false, &data, &stands);
+            assert!(r == Ok(()) && p.flash == s.flash, "back, after {cut}: {r:?}");
+        }
+        // nobody else's, nor on anybody else: no switch goes past it
+        let refused = |s: &Shape, package: &Path, any: bool, off: bool, codes: &[&str]| {
+            let (r, p) = job(s, flash(Kind::Yp3, package.into(), any), off, &data, &stands);
+            assert!(r.as_ref().is_err_and(|e| codes.iter().any(|c| e.starts_with(c))) && p.writes.is_empty(), "{}, {}, {any} {off}: {r:?}", s.name, package.display());
+        };
+        let words_of = mp230_package(&all, &dir, "words", &[("image", "")]);
+        let no_layout = mp230_package(&all, &dir, "no-layout", &[("layout", "")]);
+        let odd = mp230_package(&all, &dir, "odd", &[("layout", "here")]);
+        let for_all = mp230_package(&all, &dir, "for-all", &[("boards", "yp3,yp3-a,yp3-mp230")]);
+        for any in [false, true] {
+            for off in [false, true] {
+                refused(a, &own, any, off, if off { &["E307"] } else { &["E156"] });
+                refused(s, &theirs, any, off, if off { &["E307"] } else { &["E159"] });
+                for p in [&words_of, &no_layout, &odd] {
+                    refused(s, p, any, off, &["E307"]);
+                }
+                refused(a, &for_all, any, off, &["E307"]);
+                // its layout, and one word or byte of the boot loader or the
+                // table another: the K177, or a version nobody has read
+                for (at, what) in [(0x08, "entry"), (0x14, "CRC"), (0x4000, "payload"), (0x11018, "FIRM's length"), (0x1101c, "FIRM's CRC")] {
+                    let mut o = Shape { name: what.into(), ..s.clone() };
+                    o.flash[at] ^= 1;
+                    refused(&o, &own, any, off, &["E304"]);
+                    refused(&o, &theirs, any, off, &["E304"]);
+                }
+            }
+        }
+        // its header's own word (0x1c) is the unit's, and changes nothing
+        let mut unit = s.clone();
+        unit.flash[0x1c] ^= 1;
+        assert_eq!(job(&unit, flash(Kind::Yp3, own.clone(), false), false, &dir.join("unit"), &stands).0, Ok(()));
+        // a model flag: neither on it nor for it
+        for (s, b) in [(s, Board::Yp3A), (a, Board::Mp230)] {
+            for off in [false, true] {
+                let (r, p) = job(s, Cmd::Flag(FlagAction::Set(b, How::Cli)), off, &data, &stands);
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E162")) && p.writes.is_empty(), "{}: {r:?}", s.name);
+            }
+        }
+        // another model's flash, sent anyway, and its on another's
+        let img = |s: &Shape, n: &str| {
+            let p = dir.join(n);
+            keep(&p, &s.flash);
+            p
+        };
+        for (on, image) in [(s, img(a, "a.img")), (a, img(s, "s.img"))] {
+            for off in [false, true] {
+                let (r, p) = job(on, Cmd::Restore { kind: Kind::Yp3, image: image.clone(), force: true, unsummed: false }, off, &data, &stands);
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E304")) && p.writes.is_empty(), "{}: {r:?}", on.name);
+            }
         }
     }
 
@@ -3537,8 +3674,9 @@ mod tests {
             let data = dir.join(format!("{}", s.name.replace(['(', ')', ' '], "")));
             // (the same images, for the made-up boot loader)
             std::fs::create_dir_all(&data).unwrap();
-            let mut m = format!("expect=0x0 0xd000 {}\n", hex(&sha256(&s.flash[..0xd000])));
-            for k in ["format", "target", "boards", "version", "lang_ids", "lang_slot"] {
+            let lo = s.boot_end as usize;
+            let mut m = format!("expect=0x0 {:#x} {}\n", lo - 0x1000, hex(&sha256(&s.flash[..lo - 0x1000])));
+            for k in ["format", "target", "layout", "boards", "version", "lang_ids", "lang_slot"] {
                 m += &pkg.get(k).map(|v| format!("{k}={v}\n")).unwrap_or_default();
             }
             let members: Vec<_> = images.iter().map(|(seg, d)| (format!("flash/0x{:08x}.bin", seg.offset), d)).collect();
@@ -3560,9 +3698,13 @@ mod tests {
                 end = end.max(at + d.len());
                 println!("{}: image {at:#x}..{:#x} is in", s.name, at + d.len());
             }
-            assert!(p.flash[..0xe000] == s.flash[..0xe000] && p.flash[0x1fc000..] == s.flash[0x1fc000..], "{}", s.name);
+            assert!(p.flash[..lo] == s.flash[..lo] && p.flash[0x1fc000..] == s.flash[0x1fc000..], "{}", s.name);
             let other: Vec<_> = p.writes.iter().filter(|w| w.0 as usize >= end).map(|w| format!("{:#x}", w.0)).collect();
             println!("{}: sectors written past it: {}", s.name, other.join(" "));
+            // (to start in an emulator)
+            if let Ok(to) = std::env::var("ROCKSLOP_KEEP") {
+                std::fs::write(Path::new(&to).join(format!("{}.bin", Board::from_id(&boards[0]).unwrap().id())), &p.flash).unwrap();
+            }
             // the same package again, over Rockbox: an update
             let own = named_stock(&data).remove(0);
             let now = Shape { flash: p.flash, ..s.clone() };

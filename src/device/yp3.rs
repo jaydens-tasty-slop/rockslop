@@ -27,7 +27,7 @@ pub const TABLE: u32 = 0xD000;
 /// up to 8 of 16 bytes, each a name, an offset and a length (a slot with
 /// no name is skipped).
 pub fn entries(img: &[u8]) -> Vec<([u8; 4], u32, u32)> {
-    entries_at(img, TABLE)
+    entries_at(img, table_at(img))
 }
 
 /// The same of a table at `table`.
@@ -49,11 +49,52 @@ pub fn table_elsewhere(img: &[u8]) -> Option<u32> {
     (img.starts_with(b"HLKJ") && at != TABLE).then_some(at)
 }
 
+/// Where a flash image's partition table is.
+pub fn table_at(img: &[u8]) -> u32 {
+    table_elsewhere(img).unwrap_or(TABLE)
+}
+
+/// The MP230's partition table. Its boot loader is longer than the
+/// family's (F-0298): it ends at 0x10a57, and FIRM starts at 0x12000.
+pub const TABLE_MP230: u32 = 0x11000;
+
+/// The first words of the MP230's boot loader header (F-0298, F-0303):
+/// magic, load address, entry, the payload's offset, length and CRC-16.
+pub const HEADER_MP230: [u32; 6] = [0x4a4b_4c48, 0x81_fc00, 0x82_0041, 0x60, 0x1_09f8, 0xbfda];
+
+pub fn mp230_header(img: &[u8]) -> bool {
+    let word = |i: usize| img.get(4 * i..4 * i + 4).map(|b| u32::from_le_bytes(b.try_into().unwrap()));
+    (0..HEADER_MP230.len()).all(|i| word(i) == Some(HEADER_MP230[i])) && word(8) == Some(TABLE_MP230)
+}
+
+/// The lowest address to write on a player whose flash starts with `head`:
+/// past its boot loader and partition table, and never below `WRITABLE`.
+pub fn lowest(head: &[u8]) -> u32 {
+    table_at(head).saturating_add(SECTOR).clamp(WRITABLE.0, WRITABLE.1)
+}
+
+/// Where a flash image's firmware may be written. None: a table further up
+/// than the family's, with no FIRM right behind it.
+pub fn window(img: &[u8]) -> Option<(u32, u32)> {
+    let lo = lowest(img);
+    let ok = lo == WRITABLE.0 || entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == lo);
+    ok.then_some((lo, WRITABLE.1))
+}
+
+/// Where the partition table is on the players a Rockbox image is made for,
+/// by the load and entry words in its header: the boot loader copies its
+/// start from another place on each (F-0300).
+pub fn made_for(image: &[u8]) -> u32 {
+    let word = |a: usize| image.get(a..a + 4).map(|b| u32::from_le_bytes(b.try_into().unwrap()));
+    if (word(0x10), word(0x14)) == (Some(0x80_4c40), Some(0x80_4c41)) { TABLE_MP230 } else { TABLE }
+}
+
 /// Where an SL6801 image's firmware starts: the sector after its partition
 /// table, wherever that is.
 pub fn firmware_at(img: &[u8]) -> u32 {
-    table_elsewhere(img).unwrap_or(TABLE).saturating_add(SECTOR)
+    table_at(img).saturating_add(SECTOR)
 }
+
 pub const CPUID: u32 = 0x410F_C241;
 /// The NOR chips rockslop writes, by their RDID bytes: the P25Q16H most
 /// units carry (docs/hardware.md), and the GigaDevice GD25Q16 on some
@@ -90,7 +131,7 @@ pub fn is_sl6806(serial: Option<&str>) -> bool {
 
 pub(super) const CMD_WRITERAM: u8 = 9;
 pub(super) const CMD_RUNRAM: u8 = 10;
-const LOAD: u32 = 0x806000;
+pub(super) const LOAD: u32 = 0x806000;
 pub(super) const ENTRY: u32 = 0x806001;
 pub(super) const ARGS: u32 = 0x806c00;
 const RESULT: u32 = 0x806c40;
@@ -101,6 +142,8 @@ pub(super) const REPLY_MAGIC: u32 = 0x5052_3359;
 pub(super) const TINY_AT: u32 = 0x800de8 + 8 + 64;
 
 const SVC: &[u8] = include_bytes!("../../payloads/yp3/svc.bin");
+/// The same, refusing to write below 0x12000 instead of 0xE000.
+pub(super) const SVC_12000: &[u8] = include_bytes!("../../payloads/yp3/svc-12000.bin");
 
 /// smtlink_dump.c read_mem for the 6801: copy `len` bytes from the address
 /// in the CDB to the reply buffer (memcpy at ROM 0xb2a).
@@ -141,6 +184,8 @@ pub struct Yp3 {
     bot: Bot,
     tiny_loaded: bool,
     svc_loaded: bool,
+    /// the lowest address to write (`lowest`), once its header is read
+    low: Option<u32>,
     pub serial: Option<String>,
     /// the payload's number for the NOR chip, once read (`jedec`); an
     /// unknown chip gets the P25Q16H's checks, which refuse anything else
@@ -192,7 +237,7 @@ impl Yp3 {
             ));
         }
         bot.drain();
-        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new(), asked: std::time::Instant::now(), tested: None })
+        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, low: None, serial, chip: None, keys: Vec::new(), asked: std::time::Instant::now(), tested: None })
     }
 
     /// A command that may run twice (it reads, or puts the same bytes at the
@@ -256,9 +301,10 @@ impl Yp3 {
 
     fn load_svc(&mut self) -> Result<(), String> {
         if !self.svc_loaded {
-            self.write_mem(LOAD, SVC)?;
-            let back = self.read_mem(LOAD, SVC.len())?;
-            if back != SVC {
+            let svc = if self.low.is_some_and(|l| l > WRITABLE.0) { SVC_12000 } else { SVC };
+            self.write_mem(LOAD, svc)?;
+            let back = self.read_mem(LOAD, svc.len())?;
+            if back != svc {
                 return Err(err!(E230, "payload did not read back from RAM"));
             }
             self.svc_loaded = true;
@@ -433,11 +479,25 @@ impl Yp3 {
         self.read_mem(STAGE, SECTOR as usize)
     }
 
+    /// The player's own lowest address to write: from its boot loader's
+    /// header, and from then on with the payload that keeps to it too.
+    fn low(&mut self) -> Result<u32, String> {
+        if let Some(l) = self.low {
+            return Ok(l);
+        }
+        let l = lowest(&self.read_sector(0)?);
+        self.low = Some(l);
+        if l > WRITABLE.0 {
+            self.svc_loaded = false;
+        }
+        Ok(l)
+    }
+
     /// Erase + program + verify one sector on the player. Ok(false) if it
     /// already matched.
     pub fn write_sector(&mut self, addr: u32, data: &[u8]) -> Result<bool, String> {
         assert_eq!(data.len(), SECTOR as usize);
-        if addr < WRITABLE.0 || addr >= WRITABLE.1 {
+        if addr < self.low()? || addr >= WRITABLE.1 {
             return Err(err!(E310, "refusing to write protected sector 0x{addr:06x}"));
         }
         let chip = match self.chip {

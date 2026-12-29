@@ -141,7 +141,10 @@ pub struct Unit {
 /// family has none to go by).
 pub fn table_line(kind: Kind, img: &[u8]) -> Option<Vec<u8>> {
     match kind {
-        Kind::Yp3 => img.get(0xD000..0xD01C).map(<[u8]>::to_vec),
+        Kind::Yp3 => {
+            let at = super::yp3::table_at(img) as usize;
+            img.get(at..at.checked_add(0x1C)?).map(<[u8]>::to_vec)
+        }
         Kind::Yp4 => {
             let (at, parts) = super::sl6806::partitions(img)?;
             img.get(at as usize..at as usize + 16 + 16 * parts.len()).map(<[u8]>::to_vec)
@@ -338,7 +341,19 @@ pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
         Kind::Yp4 => window(kind, img).map_or(kind.geometry().writable.0, |w| w.0),
     } as usize;
     let first = img.get(at..at + kind.geometry().sector as usize).unwrap_or_default();
-    !rockbox_in(kind, img) && !marks_unfinished(kind, first) && !(kind == Kind::Yp4 && whole(img) == Some(false))
+    !rockbox_in(kind, img) && !marks_unfinished(kind, first) && !(kind == Kind::Yp4 && whole(img) == Some(false)) && firm_sum(kind, img) != Some(false)
+}
+
+/// MP230: whether FIRM matches the CRC-16 its table entry gives (it does on
+/// the one with stock that was read, F-0300; not so on the family's).
+fn firm_sum(kind: Kind, img: &[u8]) -> Option<bool> {
+    if kind != Kind::Yp3 || boot(kind, img) != Boot::Is(Board::Mp230) {
+        return None;
+    }
+    let (_, at, len) = super::yp3::entries(img).into_iter().find(|e| &e.0 == b"FIRM")?;
+    let crc = img.get(super::yp3::TABLE_MP230 as usize + 0x1C..)?.get(..4)?;
+    let is = super::sl6806::crc16(img.get(at as usize..at.checked_add(len)? as usize)?).to_le_bytes();
+    Some(crc[..2] == is || crc[2..] == is)
 }
 
 /// Whether the first sector rockslop writes of a player's firmware is one
@@ -387,7 +402,7 @@ fn firmware(kind: Kind, img: &[u8]) -> String {
 /// each other, and their dates don't either (the computer's clock may have
 /// been wrong): the user picks.
 fn altered(kind: Kind, img: &[u8], fp: u32, here: &[(Backup, Vec<u8>)]) -> bool {
-    let table = |i: &[u8]| table_line(kind, i).map(|t| (t, i.get(0xD01C..0xD020).filter(|_| kind == Kind::Yp3).map(<[u8]>::to_vec)));
+    let table = |i: &[u8]| table_line(kind, i).map(|t| (t, (kind == Kind::Yp3).then(|| i.get(super::yp3::table_at(i) as usize + 0x1C..)?.get(..4).map(<[u8]>::to_vec)).flatten()));
     let Some(mine) = table(img).filter(|_| known(kind, img).is_none()) else { return false };
     here.iter().any(|(b, i)| b.fingerprint == fp && known(kind, i).is_some() && table(i).as_ref() == Some(&mine))
 }
@@ -446,7 +461,7 @@ fn has_table(kind: Kind, img: &[u8]) -> bool {
     match kind {
         // (another layout's own stock can go back to it too)
         Kind::Yp3 => {
-            let at = super::yp3::table_elsewhere(img).unwrap_or(super::yp3::TABLE) as usize;
+            let at = super::yp3::table_at(img) as usize;
             at.checked_add(0x14).and_then(|end| img.get(at + 0x10..end)) == Some(b"FIRM")
         }
         Kind::Ts17 => img.get(0x1000..0x1000 + BOOT_RUN).is_some_and(|c| Rdm::new().decode(c, BOOT_RUN).starts_with(b"ACPT")),
@@ -571,6 +586,13 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
     // the D30's boot loader, a table of its own (rockbox issue 67's kit)
+    // its loader's payload, and its table with stock's FIRM length and CRC:
+    // the K177's layout is the same, so nothing less will do (F-0343;
+    // `boot` checks the header's words too, but for the unit's own)
+    (Board::Mp230, &[
+        (0x60, 0x10a58, "e38602828b673099d2b73046365bf8cdef5399a5c97189ca432efd846ecf5253"),
+        (super::yp3::TABLE_MP230, 0x11020, "d9b907b87f0b83a73f72dee6c2314d8821faa1aa5e21a33f1caf59c4d5654470"),
+    ]),
     (Board::P20, &[(0x0, 0x10000, "601e96ddce1b51147b5b28720cc6abac92f258307484489d94c86d439f03a5a1")]),
 ];
 
@@ -589,7 +611,8 @@ pub fn boot(kind: Kind, img: &[u8]) -> Boot {
         return Boot::Unchecked;
     }
     let hit = |ranges: &[(u32, u32, &str)]| ranges.iter().all(|&(a, b, h)| img.get(a as usize..b as usize).is_some_and(|r| digest(r) == h));
-    let boards = each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && hit(r)).map(|(b, _)| *b));
+    let header = |b: Board| b != Board::Mp230 || super::yp3::mp230_header(img);
+    let boards = each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && header(*b) && hit(r)).map(|(b, _)| *b));
     match boards[..] {
         [] => Boot::Unknown,
         [b] => Boot::Is(b),
@@ -622,8 +645,12 @@ pub fn parts_known(kind: Kind, img: &[u8]) -> (Known, Known) {
     let sum = |a: usize, b: usize| img.get(a..b).map(digest);
     match kind {
         Kind::Yp3 => {
-            let row = |k: usize, h: Option<String>| either(each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && h.as_deref() == Some(r[k].2)).map(|(b, _)| *b)));
-            (row(0, sum(0, 0xD000)), row(1, sum(0xD000, 0xD01C)))
+            let row = |k: usize, hs: [((u32, u32), Option<String>); 2]| {
+                let its = |r: &(u32, u32, &str)| hs.iter().any(|(at, h)| (r.0, r.1) == *at && h.as_deref() == Some(r.2));
+                either(each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && its(&r[k])).map(|(b, _)| *b)))
+            };
+            let at = |a: u32, b: u32| ((a, b), sum(a as usize, b as usize));
+            (row(0, [at(0, 0xD000), at(0x60, 0x10a58)]), row(1, [at(0xD000, 0xD01C), at(0x11000, 0x11020)]))
         }
         Kind::Yp4 => {
             let loader = super::sl6806::partitions(img).and_then(|(at, _)| sum(0, at as usize));
@@ -640,18 +667,22 @@ pub fn parts_known(kind: Kind, img: &[u8]) -> (Known, Known) {
 /// Whether an SL6801 image's boot loader (below the partition table) is
 /// one rockslop knows, whatever its table says.
 pub fn known_loader(img: &[u8]) -> bool {
-    let Some(h) = img.get(..super::yp3::TABLE as usize).map(digest) else { return false };
-    BOOTS.iter().any(|(b, r)| b.kind() == Kind::Yp3 && r[0].2 == h)
+    let sum = |a: usize, b: usize| img.get(a..b).map(digest);
+    let (h, other) = (sum(0, super::yp3::TABLE as usize), sum(0x60, 0x10a58));
+    BOOTS.iter().any(|(b, r)| b.kind() == Kind::Yp3 && if *b == Board::Mp230 { other.as_deref() } else { h.as_deref() } == Some(r[0].2))
 }
 
 /// The boards whose stock builds have this table header (the SL6801's
-/// sector at 0xD000): its FIRM entry gives stock's own length, which
+/// sector at 0xD000, the MP230's at 0x11000): its FIRM entry gives stock's own length, which
 /// nothing rewrites, so it holds with Rockbox on the unit too. Usually one;
 /// more where boards share a build. A hint for the probe: the boot loader
 /// is checked once the whole flash is read.
 pub fn boards_of_table(kind: Kind, sector: &[u8]) -> Vec<Board> {
-    let Some(h) = sector.get(..0x1C).map(digest) else { return Vec::new() };
-    each_once(BOOTS.iter().filter(|(b, r)| b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && x == h)).map(|(b, _)| *b))
+    let of = |n: usize| sector.get(..n).map(digest);
+    let (h, longer) = (of(0x1C), of(0x20));
+    each_once(BOOTS.iter().filter(|(b, r)| {
+        b.kind() == kind && r.iter().any(|&(a, e, x)| (a, e) == (0xD000, 0xD01C) && h.as_deref() == Some(x) || (a, e) == (0x11000, 0x11020) && longer.as_deref() == Some(x))
+    }).map(|(b, _)| *b))
 }
 
 /// The boards, in order, each once.
@@ -721,7 +752,8 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
 pub fn window(kind: Kind, img: &[u8]) -> Option<(u32, u32)> {
     match kind {
         Kind::Yp4 => super::sl6806::window(img),
-        _ => Some(kind.geometry().writable),
+        Kind::Yp3 => super::yp3::window(img),
+        Kind::Ts17 => Some(kind.geometry().writable),
     }
 }
 

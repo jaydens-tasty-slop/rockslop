@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = 此播放器的快閃記憶體配置不同（分割表位於 0x{0}）：這會改寫部分開機程式，播放器將無法再啟動。未寫入任何資料
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = 此播放器的快閃記憶體配置不同（分割表位於 0x{0}）：這會改寫部分開機程式，播放器將無法再啟動。未寫入任何資料。診斷它會讀取播放器而不寫入任何內容，用於錯誤回報：它自己的 Rockbox 就是這樣做出來的。
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= 此套件適用於分割表位於 0x{0} 的播放器，而此播放器的位於 0x{1}：Rockbox 將無法啟動。未寫入任何資料
 ACCESSIBLE BUILD
 = 語音版本
 speaks its menus (in English), black and white screen

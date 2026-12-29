@@ -56,6 +56,10 @@ pub enum Board {
     /// F-0333 to F-0335, rockbox issue 68). Nobody has sent its flash yet:
     /// known by its stock's set-up, never offered, and only a flag's model
     Yp3B27,
+    /// the YP3-A's hardware, as far as its stock tells, behind a boot loader
+    /// and partition table of its own (F-0298 to F-0303; rockbox issue 42):
+    /// its Rockbox is an image for 0x12000, and nobody else's
+    Mp230,
     Ts17,
     Ts28,
     Yp4,
@@ -107,6 +111,8 @@ impl Board {
             Board::Yp3A2 => (BootKey::LeftElseRight, Off::Switch),
             Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3M800 | Board::Yp3B27 => (BootKey::VolUp, Off::Power),
             Board::Yp3T24ms => (BootKey::VolUp, Off::Switch),
+            // (Right: F-0298, a guess; the switch as on the YP3-A)
+            Board::Mp230 => (BootKey::Right, Off::Switch),
             Board::Yp3C => (BootKey::M, Off::Centre),
             Board::Ts17 => (BootKey::Down, Off::Power),
             Board::Ts28 => (BootKey::VolUp, Off::Power),
@@ -137,7 +143,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 17] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3T24ms, Board::Yp3M800, Board::Yp3B27, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30, Board::P20];
+    pub const ALL: [Board; 18] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3T24ms, Board::Yp3M800, Board::Yp3B27, Board::Mp230, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30, Board::P20];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -153,6 +159,7 @@ impl Board {
             Board::Yp3T24ms => "yp3-t24ms",
             Board::Yp3M800 => "yp3-m800",
             Board::Yp3B27 => "yp3-b27",
+            Board::Mp230 => "yp3-mp230",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -171,6 +178,7 @@ impl Board {
         match self {
             Board::Yp3T28m | Board::Yp3T24m | Board::Yp3T24ms => "yp3t28m",
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3M800 | Board::Yp3B27 => "yp3",
+            Board::Mp230 => "yp3mp230",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -202,6 +210,7 @@ impl Board {
             Board::Yp3T24ms => "YP3-T24MS",
             Board::Yp3M800 => "YP3-M800",
             Board::Yp3B27 => "YP3-B27",
+            Board::Mp230 => "MP230",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -224,13 +233,13 @@ impl Board {
             Board::Yp3T24ms => Some("Zenwire K1 / P1"),
             Board::Yp3M800 => Some("DODOSOUL M800"),
             Board::Yp3B27 => Some("AiMoonsa B27"),
-            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp4 | Board::P20 => None,
+            Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Mp230 | Board::Yp4 | Board::P20 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 | Board::Mp230 => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 | Board::P20 => Kind::Yp4,
         }
@@ -241,7 +250,7 @@ impl Board {
     /// card is never found (the D30's wasn't).
     pub fn rockbox_pid(self) -> u16 {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 => super::yp3::PID_ROCKBOX,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 | Board::Mp230 => super::yp3::PID_ROCKBOX,
             Board::Ts17 => super::ts17::PID_ROCKBOX,
             Board::Ts28 => super::ts17::PID_ROCKBOX_TS28,
             Board::Yp4 => super::sl6806::PID_ROCKBOX_YP4,
@@ -266,7 +275,7 @@ impl Board {
     /// release's package for its target names it (MANIFEST `boards=`). Its
     /// port is new, so its family's packages before that weren't.
     pub fn waits(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 | Board::P20)
+        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::Yp3M800 | Board::Yp3B27 | Board::Mp230 | Board::P20)
     }
 
     /// Whether rockslop offers it (on the select and link screens, in the
@@ -288,6 +297,7 @@ impl Board {
             Board::Yp3T24ms => Some(66),
             Board::Yp3M800 => Some(72),
             Board::Yp3B27 => Some(68),
+            Board::Mp230 => Some(42),
             Board::P20 => Some(67),
             _ => None,
         }
@@ -297,6 +307,12 @@ impl Board {
     /// Rockbox than the rest.
     pub fn touch(self) -> bool {
         matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3T24ms)
+    }
+
+    /// Whether its Rockbox reads the YP3 family's model flag. The MP230's is
+    /// made for that one board.
+    pub fn flagged(self) -> bool {
+        self.kind() == Kind::Yp3 && self != Board::Mp230
     }
 
     /// The model it can't be told from by looking at it.
@@ -314,9 +330,10 @@ impl Board {
         self.twin().is_some() || self == Board::Yp3M800
     }
 
-    /// The models somebody can pick by eye.
+    /// The models somebody can pick by eye (the MP230's flash tells it: what
+    /// it looks like isn't known well enough).
     pub fn by_eye(kind: Kind) -> impl Iterator<Item = Board> {
-        Board::of(kind).filter(|b| b.twin().is_none())
+        Board::of(kind).filter(|&b| b.twin().is_none() && b != Board::Mp230)
     }
 
     pub fn from_id(id: &str) -> Option<Board> {
@@ -469,7 +486,7 @@ pub fn fake(kind: Kind, id: Ident) -> Ident {
     }
 }
 
-/// At probe time on the YP3 family, from two sectors: the table's (0xD000)
+/// At probe time on the YP3 family, from two sectors: the table's
 /// names the board of a stock build rockslop knows, with Rockbox on it or
 /// not; else the settings sector's device record hints. The whole flash
 /// decides after the backup (`from_image`).
@@ -520,6 +537,9 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     let unknown = if stock { "stock firmware rockslop doesn't know" } else { what };
     let none = |why: String| Ident { kind, boards: Vec::new(), why };
     match backup::boot(kind, img) {
+        // (its flash layout names it, whatever its firmware is, and only
+        // the image for that layout can go on it)
+        Boot::Is(Board::Mp230) => Ident { kind, boards: vec![Board::Mp230], why: format!("{what}, the MP230's boot loader and partition table") },
         // (its look, its keys and its owner would all say YP3-A)
         _ if stock && new_loader(kind, img) && signs(img) == Some(true) => {
             Ident { kind, boards: vec![Board::Yp3A2], why: "a stock version rockslop hasn't seen, set up for the YP3-A2".into() }
@@ -799,6 +819,7 @@ pub fn front_keys() -> String {
 /// its device record gives, if any, for an install to go on or ask.
 pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
     let new = kind == Kind::Yp3
+        && backup::boot(kind, img) != Boot::Is(Board::Mp230)
         && matches!(backup::boot(kind, img), Boot::Is(_) | Boot::Shared(_))
         && backup::known(kind, img).is_none()
         && backup::is_stock(kind, img)

@@ -487,6 +487,7 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
         chip.map_or(Ok(()), Err)?;
         let head = if kind == Kind::Ts17 { ts17::head_in_cells(cur) } else { cur.to_vec() };
         nor(kind, &head).map_err(|e| e.1)?;
+        same_layout(kind, cur, None)?;
         window_of(kind, cur)?;
         let mut named = id.clone();
         let new_stock = board::new_stock(kind, cur);
@@ -494,7 +495,6 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
             named.boards = b.clone();
         }
         let id = lark_only(&named, named.clone(), cur)?;
-        same_layout(kind, cur, None)?;
         let new = new_stock.is_some() || board::new_version(kind, cur);
         if new || kind == Kind::Yp3 && in_partition(kind, cur, flag::SECTOR, flag::END).is_some() {
             flag_room(cur)?;
@@ -519,7 +519,12 @@ const TRIAGE_IT: &str = ". TRIAGE IT reads the player without writing anything, 
 
 fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String> {
     let at = yp3::table_elsewhere(cur);
-    if kind != Kind::Yp3 || at == img.and_then(yp3::table_elsewhere) {
+    // (an install: the MP230's own layout has packages too, `for_layout`)
+    let fine = match img {
+        Some(i) => at == yp3::table_elsewhere(i),
+        None => at.is_none() || backup::boot(kind, cur) == backup::Boot::Is(board::Board::Mp230),
+    };
+    if kind != Kind::Yp3 || fine {
         return Ok(());
     }
     Err(err!(
@@ -528,6 +533,17 @@ fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String>
         at.unwrap_or(yp3::TABLE),
         if img.is_none() { TRIAGE_IT } else { "" }
     ))
+}
+
+/// A package or an image for players with their partition table at `made`,
+/// on this one: no switch goes past it. The boot loader would copy
+/// Rockbox's start from the wrong place, or be written over itself.
+fn for_layout(cur: &[u8], made: u32) -> Result<(), String> {
+    let at = yp3::table_at(cur);
+    if at == made {
+        return Ok(());
+    }
+    Err(err!(E307, "this package is for players with their partition table at 0x{made:06x}, and this one's is at 0x{at:06x}: Rockbox would not start on it. Nothing was written"))
 }
 
 fn kick(kind: Kind, ev: &Sink) -> Result<(), String> {
@@ -687,7 +703,8 @@ impl Real {
                 // which board: the table's header, else the settings
                 // sector's record (a hint; the whole flash decides after
                 // the backup)
-                let table = y.read_sector(0xD000)?;
+                let at = yp3::table_at(&y.read_sector(0)?);
+                let table = y.read_sector(if at % yp3::SECTOR == 0 && at < Kind::Yp3.geometry().unit.0 { at } else { yp3::TABLE })?;
                 let mut settings = Vec::new();
                 let (lo, hi) = Kind::Yp3.geometry().unit;
                 for a in (lo..hi).step_by(yp3::SECTOR as usize) {
@@ -840,7 +857,7 @@ impl Real {
                     };
                     hex_feed(ev, addr, &data[..256], 4);
                     img.extend_from_slice(&data);
-                    let w = addr >= g.writable.0 && addr < g.writable.1;
+                    let w = addr >= yp3::lowest(&img) && addr < g.writable.1;
                     ev.sector(i, if w { Sect::Same } else { Sect::Protected });
                     ev.progress((i + 1) as f32 / n as f32);
                 }
@@ -1097,6 +1114,14 @@ impl Real {
         self.probe(&mut d, ev)?;
         let Dev::Yp3(y) = &mut d else { unreachable!("the YP3 family") };
         let table = y.read_sector(yp3::TABLE)?;
+        if let FlagAction::Set(b, _) = action {
+            // (no switch: the MP230's Rockbox reads no flag, nobody else's is for it)
+            let head = y.read_sector(0)?;
+            if !b.flagged() || yp3::table_elsewhere(&head).is_some() {
+                let its = if yp3::mp230_header(&head) { board::Board::Mp230.name().to_string() } else { board::from_probe(kind, &table, &y.read_sector(kind.geometry().unit.0)?).label() };
+                return Err(flag::not_for(&its, b));
+            }
+        }
         let sector = y.read_sector(flag::SECTOR)?;
         let (mut picked, mut says) = (false, Vec::new());
         let flag = match action {
@@ -1265,6 +1290,7 @@ impl Real {
 
         let cur = self.dump(&mut d, ev)?;
         let bk = self.keep_backup(kind, &cur, ev)?;
+        same_layout(kind, &cur, None)?;
         let win = window_of(kind, &cur)?;
         // which board, from the whole flash: is the package for it? (a YP4
         // and a D30 look the same there, and a YP3 and a YP3-A in a build
@@ -1291,7 +1317,6 @@ impl Real {
         }
         model_line(&id, ev);
         let mut id = lark_only(&named, id, &cur)?;
-        same_layout(kind, &cur, None)?;
         // a YP3-M800 is what its flash says, not a pick: one that says
         // nothing is refused, not taken at its owner's word
         let as_m800 = |p: Option<(board::Board, flag::How)>| p.is_some_and(|p| p.0 == board::Board::Yp3M800) && told != [board::Board::Yp3M800];
@@ -1408,6 +1433,7 @@ impl Real {
         // other's Rockbox; and the model flag's place must be free in
         // no partition of its own, and on a table rockslop doesn't list free
         if kind == Kind::Yp3 {
+            for_layout(&cur, pkg.layout())?;
             match board::has_touch(&cur) {
                 Some(true) if !serves(&pkg, true) => {
                     return Err(match id.boards[..] {
@@ -1512,6 +1538,9 @@ impl Real {
         // the firmware goes inside the player's own firmware partition, or
         // not at all: no switch goes past that
         if kind == Kind::Yp3 {
+            for (_, image) in segs.iter().filter(|(s, _)| s.offset == win.0) {
+                for_layout(&cur, yp3::made_for(image))?;
+            }
             let firm = inside_firm(kind, &cur, &segs)?;
             if new || table_differs {
                 ev.info(format!("a partition table rockslop hasn't seen: every write lies inside the player's own firmware partition ({firm})"));
@@ -1534,7 +1563,8 @@ impl Real {
         let written = self.program(&mut d, kind, win, &cur, &want, ev)?;
         let mut written_flag = None;
         ev.dim(format!("{written} sectors rewritten"));
-        if kind == Kind::Yp3 {
+        // (the MP230 has none)
+        if kind == Kind::Yp3 && yp3::table_elsewhere(&cur).is_none() {
             written_flag = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, if new { &[] } else { &named.boards }));
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
@@ -2459,7 +2489,7 @@ fn over_another(kind: Kind, cur: &[u8]) -> Result<(), String> {
         return Ok(());
     }
     let firm = yp3::entries(cur).into_iter().find(|e| &e.0 == b"FIRM").map(|e| e.1);
-    let why = if firm != Some(kind.geometry().writable.0) {
+    let why = if firm != backup::window(kind, cur).map(|w| w.0) {
         "its own firmware doesn't start where the image's does"
     } else if !backup::known_loader(cur) && !super::no_brakes() {
         "rockslop doesn't know its boot loader"

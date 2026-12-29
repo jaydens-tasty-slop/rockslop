@@ -274,7 +274,7 @@ impl App {
         let all: Vec<String> = Board::of(Kind::Yp3).map(|b| b.id().to_string()).collect();
         let of = |ids: &[String]| -> Vec<Board> {
             let v = rockslop::device::model_choices(&[], ids);
-            v.into_iter().filter(|b| flag::foreign(self.named(), *b).is_none()).collect()
+            v.into_iter().filter(|b| b.flagged() && flag::foreign(self.named(), *b).is_none()).collect()
         };
         let own = self.pkg.as_ref().map(|p| of(&p.boards)).unwrap_or_default();
         if own.is_empty() { of(&all) } else { own }

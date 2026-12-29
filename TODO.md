@@ -176,24 +176,19 @@ player's port; nothing real may be on it):
   addresses or stock bytes.
 
 ## New stock builds from users (2026-12-22)
-- MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another
-  flash layout, partition table at 0x11000. Refused with E304,
-  brakes off too: its boot loader runs past 0xE000 (F-0298). An image for
-  it has to start at 0x12000 with its own load words (F-0300). The MP230 is
-  probably the YP3-A's board or one wired the same (F-0301, a guess), but
-  charges at 200, not 300 (F-0302). Known by word 0x20 plus "FIRM" in the
-  table there, nothing at run time (F-0303). Before anything is ever written
-  to this layout: the loader's payload (0x60..0x10a57) and the table up to
-  FIRM's length (0x11000..0x11017) must have F-0343's hashes, header words
-  0x04 to 0x14 and 0x20 checked by value. Leave out header word 0x1c and its
-  CRC (they differ between units) and 0x11018, 0x1101c (stock's version).
-  Another payload is another loader version, not another board: write
-  nothing, and ask for a kit. The hashes come from one unit's dump. The
-  language slot 0x1e3000 and the flag 0x1fb000 are free there, but the
-  loader's card update can overwrite them if the file is long enough: the
-  flag needs a check value. The K177 unit's Up key reads
-  in the MP230's Down band: another board until its kit is here. No table
-  rows until there is an image for the layout.
+- MP230 (rockbox issue 42): partition table at 0x11000, FIRM at 0x12000. Takes
+  only a package with `layout=0x11000`, writes from 0x12000 up, no model flag.
+  Run on the simulated player and in Shamrock alone, no real one. Known by its
+  boot loader's payload, header words and whole table line (F-0343): one
+  unit's, with one stock version. Another MP230 may well say E304: ask for a
+  triage kit and add its row to `BOOTS`. Not in the quiz (its flash tells, its
+  looks don't). Open: whether Right is its download key (a guess), how it is
+  switched off, and a photo for its picture (the YP3-A's now). `port_issue`
+  and the "(No Rockbox for it yet.)" in README.md go with its first release;
+  mkpkg.py makes the package: `yp3mp230 --bin flash.bin --card card`.
+- K177_yp3_1.6.23 (rockbox issue 44): the MP230's flash layout, E304 whatever
+  the switches. Its Up key reads in the MP230's Down band: another board until
+  its kit is here.
 - YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
   T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
   Rockbox on it: no stock hash until the owner's first backup.

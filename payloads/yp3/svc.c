@@ -44,7 +44,9 @@
 #define PMU_IN     0x4008510cu
 #define PMU_STATUS 0x40085110u
 
+#ifndef FLASH_MIN                   /* build.sh's second build, for another layout */
 #define FLASH_MIN  0x0000e000u      /* never below: bootloader + partition table */
+#endif
 #define FLASH_MAX  0x001fc000u      /* never at/above: settings/calibration */
 #define SECTOR     4096u
 #define PAGE       256u

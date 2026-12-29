@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = flash tohto prehrávača je rozvrhnutá inak (tabuľka oddielov je na 0x{0}): tým by sa prepísala časť zavádzača a prehrávač by sa už nespustil. Nič sa nezapísalo
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = flash tohto prehrávača je rozvrhnutá inak (tabuľka oddielov je na 0x{0}): tým by sa prepísala časť zavádzača a prehrávač by sa už nespustil. Nič sa nezapísalo. TRIÁŽ prečíta prehrávač bez zápisu, pre hlásenie chyby: tak vzniká jeho vlastný Rockbox.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= tento balíček je pre prehrávače s tabuľkou oddielov na 0x{0}, a tento ju má na 0x{1}: Rockbox by sa na ňom nespustil. Nič sa nezapísalo
 ACCESSIBLE BUILD
 = PRÍSTUPNÝ BUILD
 speaks its menus (in English), black and white screen

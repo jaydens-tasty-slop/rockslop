@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = la fulmmemoro de ĉi tiu ludilo estas alie aranĝita (la subdiska tabelo estas ĉe 0x{0}): tio anstataŭigus parton de la startŝargilo, kaj ĝi ne plu startus. Nenio estis skribita
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = la fulmmemoro de ĉi tiu ludilo estas alie aranĝita (la subdiska tabelo estas ĉe 0x{0}): tio anstataŭigus parton de la startŝargilo, kaj ĝi ne plu startus. Nenio estis skribita. DIAGNOZI legas la ludilon sen skribi ion, por cimraporto: tiel ĝia propra Rockbox naskiĝas.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= ĉi tiu pakaĵo estas por ludiloj kun la subdiska tabelo ĉe 0x{0}, kaj tiu de ĉi tiu estas ĉe 0x{1}: Rockbox ne startus sur ĝi. Nenio estis skribita
 ACCESSIBLE BUILD
 = ALIREBLA KONSTRUO
 speaks its menus (in English), black and white screen

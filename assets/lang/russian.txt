@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = флеш-память этого плеера размечена иначе (таблица разделов по адресу 0x{0}): это затёрло бы часть загрузчика, и плеер больше не запустился бы. Ничего не записано
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = флеш-память этого плеера размечена иначе (таблица разделов по адресу 0x{0}): это затёрло бы часть загрузчика, и плеер больше не запустился бы. Ничего не записано. ДИАГНОСТИКА читает плеер, ничего не записывая, для отчёта об ошибке: так делается его собственный Rockbox.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= этот пакет для плееров с таблицей разделов по адресу 0x{0}, а у этого она по адресу 0x{1}: Rockbox на нём не запустился бы. Ничего не записано
 ACCESSIBLE BUILD
 = ДОСТУПНАЯ СБОРКА
 speaks its menus (in English), black and white screen

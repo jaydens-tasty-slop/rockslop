@@ -1379,6 +1379,8 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 = η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα. Το TRIAGE διαβάζει τη συσκευή χωρίς να γράψει τίποτα, για αναφορά σφάλματος: έτσι φτιάχνεται το δικό της Rockbox.
+this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
+= αυτό το πακέτο είναι για συσκευές με τον πίνακα διαμερισμάτων στο 0x{0}, και αυτής είναι στο 0x{1}: το Rockbox δεν θα ξεκινούσε σε αυτήν. Δεν γράφτηκε τίποτα
 ACCESSIBLE BUILD
 = ΠΡΟΣΒΑΣΙΜΗ ΕΚΔΟΣΗ
 speaks its menus (in English), black and white screen

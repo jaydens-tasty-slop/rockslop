@@ -1450,7 +1450,8 @@ fn build(board: Board) -> Build {
     match board {
         Board::Yp3 => yp3(),
         Board::Yp3S => yp3_s(),
-        Board::Yp3A | Board::Yp3A2 => yp3_a(),
+        // (the MP230's own look isn't known: its keys are the YP3-A's)
+        Board::Yp3A | Board::Yp3A2 | Board::Mp230 => yp3_a(),
         // (TODO: a picture of its own: 2.4" screen, metal case)
         Board::Yp3T28m | Board::Yp3T24m => yp3_t28m(),
         Board::Yp3T24ms => yp3_t24ms(),

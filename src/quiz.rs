@@ -207,6 +207,8 @@ pub static YP3_T24MS: Leaf = board(
         "microSD slot on the left edge",
     ],
 );
+/// Not in the quiz: nothing to see tells it from a YP3-A, only its flash.
+pub static MP230: Leaf = board(Board::Mp230, "yp3-mp230", "MP230", &["a round click wheel and a centre key, and no other keys"]);
 pub static YP3_V: Leaf = board(
     Board::Yp3V,
     "yp3-v",
@@ -448,7 +450,7 @@ pub static QUESTIONS: [Question; 16] = [
 pub fn leaf_of(b: Board) -> &'static Leaf {
     // (a model nobody can tell from another by looking has that one's)
     let b = b.twin().unwrap_or(b);
-    LEAVES.iter().copied().find(|l| l.what == What::Board(b)).expect("every board is a leaf")
+    LEAVES.iter().copied().chain([&MP230]).find(|l| l.what == What::Board(b)).expect("every board is a leaf")
 }
 
 /// The one line of a board's that tells it from the rest of its family.
@@ -552,8 +554,8 @@ mod tests {
 
     #[test]
     fn every_board_is_one_leaf() {
-        assert_eq!(leaf_of(Board::Yp3A2).id, "yp3-a");
-        for b in Board::ALL.into_iter().filter(|b| b.twin().is_none()) {
+        assert_eq!((leaf_of(Board::Yp3A2).id, leaf_of(Board::Mp230).id), ("yp3-a", "yp3-mp230"));
+        for b in Board::ALL.into_iter().filter(|b| b.twin().is_none() && *b != Board::Mp230) {
             let mine: Vec<&Leaf> = LEAVES.iter().copied().filter(|l| l.what == What::Board(b)).collect();
             assert_eq!(mine.len(), 1, "{b:?}");
             assert_eq!(leaf_of(b).what, What::Board(b));

@@ -310,6 +310,7 @@ on the card: a YP4, M7 or D30 speaks its menus once the card is filled.
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-V, YP3-M800, YP3-T28M, YP3-T24M | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
 | YP3-T24MS | unplug it and slide the ON/OFF switch off. Then hold **Vol+** while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
+| MP230 | unplug it and switch it off. Then hold **Right** on the round pad while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
 | YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |
@@ -616,7 +617,7 @@ Microsoft's OpenGL compatibility pack from the Microsoft Store.
 A package is a plain `.tar.xz`:
 
 ```
-MANIFEST              format=2, target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
+MANIFEST              format=2 (3: with a layout=), target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       flavour=accessible  (the YP3 family's build that speaks),
                       reset=wps,sbs,...  (config.cfg settings dropped on a

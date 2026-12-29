@@ -15,7 +15,9 @@
 //! whose boot loader is another's has `expect.<model>=` lines of its own
 //! (`expect.yp3-v=...`): a player identified as that one model is held to
 //! those instead. A flasher that doesn't read them holds it to the plain
-//! ones, and refuses it: no format bump.
+//! ones, and refuses it: no format bump. `layout=0x11000` says where the
+//! partition table is on the player it is for, on the YP3 family (0xD000
+//! without it): a player with its table elsewhere never gets it.
 //!
 //! `format` is the package layout's version. This flasher reads
 //! `OLDEST_FORMAT..=FORMAT`; a newer package says to update the flasher,
@@ -30,6 +32,9 @@
 //! a player has none: device/ts17.rs). Format 1 put the stub in the
 //! package, at 0x14000; those TS17 packages are refused. YP3 packages are
 //! the same in both.
+//!
+//! Format 3: a `voice/` folder with the voice file, or a `layout=`. Either
+//! would go wrong in a rockslop that ignored it; other packages stay at 2.
 
 use crate::err;
 use sha2::{Digest, Sha256};
@@ -370,6 +375,12 @@ impl Package {
 
     pub fn get(&self, key: &str) -> Option<&str> {
         get(&self.meta, key)
+    }
+
+    /// Where the partition table is on the YP3-family players it is for
+    /// (MANIFEST `layout=`; 0: it says nothing one can read).
+    pub fn layout(&self) -> u32 {
+        self.get("layout").map_or(crate::device::yp3::TABLE, |v| num(v).and_then(|v| v.try_into().ok()).unwrap_or(0))
     }
 
     /// The boards it is for (MANIFEST `boards=yp3,yp3-s,yp3-a`). A package
