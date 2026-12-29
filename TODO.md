@@ -280,6 +280,13 @@ its `OPEN` list is what can still lose a boot region, with
   the YP3-T24MS's thickness. With their first packages: the P20's own TONE
   place (`sl6806::TONE_P20`) and its flag, always written; the YP3-T24MS may
   use the language slot inside its own FIRM.
+- Touch keys (the YP3-B27, rockbox issue 68) have never been seen on a real
+  player. On a real YP3-S, which has none, triage says "no answer" and puts
+  the bus back (12/29). Not known: whether the B27's chip has power in
+  download mode, and whether it shows a touch without stock's set-up; Menu's
+  and Back's bits are guesses.
+- Triage leaves the key ladder's ADC clock on (gate bit 20) and GPIO3.0
+  analog: put them back too.
 - The key test and the screen question have only run in simulation, or with
   key readings fed in: a real press of a right and a wrong pick is due.
 

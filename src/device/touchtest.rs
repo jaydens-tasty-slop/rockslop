@@ -229,8 +229,29 @@ fn on_bus<R: Regs, T>(r: &mut R, reset: bool, rate: u32, work: impl FnOnce(&mut 
     let gate_on = |r: &mut dyn FnMut(u32) -> Result<u32, String>| -> Result<bool, String> { Ok(r(GATE.0)? & GATE.2 != 0 && r(GATE.1)? & GATE.2 != 0) };
     let was_on = gate_on(&mut |a| r.get(a))?;
     let clock = r.get(CLOCK)?;
-    // the direction before the mux, and the other way round after
-    let mut set = [pad(11, 3, 1, 2), pad(13, 3, 1, 2)].concat();
+    // the bus's two pads, first as plain inputs with the full pull-up, for a
+    // look whether anything holds a line low
+    let (mux, dir, b) = (BANK + 4, BANK + 0x14, BANK + 0x2c);
+    for n in [11, 13] {
+        let (m, d) = (r.get(mux)? >> (4 * (n % 8)) & 0xf, r.get(dir)? >> (2 * n) & 3);
+        // (free, analog or off, or the I2C controller's already)
+        if !matches!(m, 0 | 3 | 0xf) || m == 0 && d != 0 {
+            return Err(err!(E902, "GPIO1.{n} serves something else, so the touch chip's bus is left alone"));
+        }
+    }
+    let lines = 1 << 11 | 1 << 13;
+    let look: Vec<_> = [11, 13].into_iter().flat_map(|n| {
+        let [d, a, _, m] = pad(n, 0, 0, 2);
+        [d, a, (b, 3 << (2 * n), 2 << (2 * n)), m]
+    }).collect();
+    // then the controller's. Direction code 1 (the YP3-T28M's; its meaning
+    // isn't known) only once they are: a plain pad with it might drive its
+    // line. The touch keys' read does without it, as most boards' tuner on
+    // the same pads
+    let mut set: Vec<_> = [11, 13].into_iter().flat_map(|n| {
+        let [d, a, b, m] = pad(n, 3, reset as u32, 2);
+        [a, b, m, d]
+    }).collect();
     if reset {
         set.extend(pad(RST, 1, 0, 0));
     }
@@ -251,14 +272,17 @@ fn on_bus<R: Regs, T>(r: &mut R, reset: bool, rate: u32, work: impl FnOnce(&mut 
         }
         r.put(CLOCK, clock | 1)?;
         ctrl = Some(r.get(I2C)?);
-        // (the reset pin's level first: high, the chip runs)
-        if reset {
-            r.put(BANK + 0x34, 1 << RST)?;
-        }
-        for &(a, mask, v) in &set {
+        for &(a, mask, v) in &look {
             let now = r.get(a)?;
             r.put(a, now & !mask | v)?;
         }
+        r.wait(5);
+        let low = !r.get(BANK + 0x10)? & lines;
+        if low != 0 {
+            let which = [(11, "SDA"), (13, "SCL")].into_iter().filter(|(n, _)| low >> n & 1 != 0).map(|(_, s)| s).collect::<Vec<_>>().join(" and ");
+            return Err(err!(E902, "the touch chip's bus is held low ({which}), so nothing was asked"));
+        }
+        // the controller is reset before it gets the pads
         let c = r.get(I2C)?;
         r.put(I2C, c | RESET)?;
         if !(0..50).any(|_| r.get(I2C).is_ok_and(|c| c & RESET == 0)) {
@@ -267,6 +291,14 @@ fn on_bus<R: Regs, T>(r: &mut R, reset: bool, rate: u32, work: impl FnOnce(&mut 
         r.put(STATUS, 0xc000)?;
         let c = r.get(I2C)?;
         r.put(I2C, c & !0xf | rate)?;
+        // (the reset pin's level first: high, the chip runs)
+        if reset {
+            r.put(BANK + 0x34, 1 << RST)?;
+        }
+        for &(a, mask, v) in &set {
+            let now = r.get(a)?;
+            r.put(a, now & !mask | v)?;
+        }
         r.wait(50);
         work(r)
     })();
@@ -276,7 +308,13 @@ fn on_bus<R: Regs, T>(r: &mut R, reset: bool, rate: u32, work: impl FnOnce(&mut 
     if reset {
         keep(r.put(BANK + 0x34, 1 << RST));
     }
-    for &(a, mask, v) in was.iter().rev() {
+    // (no direction while a pad's function changes: see above)
+    if ctrl.is_some() {
+        for &(a, mask, _) in was.iter().filter(|w| w.0 == dir) {
+            keep(r.get(a).and_then(|now| r.put(a, now & !mask)));
+        }
+    }
+    for &(a, mask, v) in was.iter().filter(|w| w.0 != dir).chain(was.iter().filter(|w| w.0 == dir)) {
         keep(r.get(a).and_then(|now| r.put(a, now & !mask | v)));
     }
     if let Some(c) = ctrl {
@@ -313,6 +351,8 @@ mod tests {
         pulses: Vec<bool>,
         took: Vec<u32>,
         ended: usize,
+        /// lines of the bus that something holds low
+        held: u32,
         /// the YP3-B27's chip instead: its readings, one after the other
         keys: Option<std::collections::VecDeque<u8>>,
     }
@@ -324,7 +364,8 @@ mod tests {
         fn command(&mut self, c: u32) {
             let up = self.pulses.last().is_none_or(|l| *l);
             // the bus works only with its clock, its pads and a rate
-            let pads = self.at(BANK + 4) & 0x00f0_f000 == 0x0030_3000 && self.at(BANK + 0x14) & 0x0cc0_0000 == 0x0440_0000;
+            let dir = if self.keys.is_some() { 0 } else { 0x0440_0000 };
+            let pads = self.at(BANK + 4) & 0x00f0_f000 == 0x0030_3000 && self.at(BANK + 0x14) & 0x0cc0_0000 == dir;
             assert!(pads && self.at(CLOCK) & 1 != 0 && self.at(I2C) & 0xf == if self.keys.is_some() { 7 } else { 8 });
             if c & START != 0 {
                 assert_eq!(self.tx >> 1, if self.keys.is_some() { KEYS } else { CHIP });
@@ -360,6 +401,12 @@ mod tests {
                 STATUS => self.status,
                 RX => self.rx,
                 CMD => 0,
+                // plain inputs with the full pull-up
+                a if a == BANK + 0x10 => {
+                    let up = self.at(BANK + 4) & 0x00f0_f000 == 0 && self.at(BANK + 0x24) & self.at(BANK + 0x2c) & 0x0cc0_0000 == 0x0880_0000;
+                    assert!(up);
+                    !self.held & 0x2800
+                }
                 a => self.at(a),
             })
         }
@@ -375,6 +422,10 @@ mod tests {
                     let ok = [GATE.0, GATE.1, CLOCK].contains(&a) || (BANK..BANK + 0x34).contains(&a) && a != BANK + 0x10;
                     assert!(ok, "a write to {a:#x}");
                     self.w.insert(a, v);
+                    // never a plain pad with a direction: it might drive
+                    for n in [11, 13] {
+                        assert!(self.at(BANK + 4) >> (4 * (n - 8)) & 0xf != 0 || self.at(BANK + 0x14) >> (2 * n) & 3 == 0, "GPIO1.{n} an output");
+                    }
                 }
             }
             Ok(())
@@ -389,6 +440,8 @@ mod tests {
             for i in 0..13 {
                 f.w.insert(BANK + 4 * i, 0xf0f0_9753 ^ i << 7);
             }
+            // the bus's pads off, with a direction left in one
+            f.w.insert(BANK + 4, 0xf0f0_f757);
             f.w.insert(CLOCK, 0x30);
             let bit = if gate { GATE.2 } else { 0 };
             f.w.insert(GATE.0, 0x8 | bit);
@@ -420,6 +473,8 @@ mod tests {
             for i in 0..13 {
                 f.w.insert(BANK + 4 * i, 0xf0f0_9753 ^ i << 7);
             }
+            // the bus's pads off, with a direction left in one
+            f.w.insert(BANK + 4, 0xf0f0_f757);
             f.w.insert(CLOCK, 0x30);
             f.w.insert(GATE.0, 8);
             f.w.insert(GATE.1, 8);
@@ -446,12 +501,39 @@ mod tests {
         println!("{line}\n{all}");
         assert_eq!(line, "a chip answers at I2C 0x2C, at rest 5500, up 04, down 01, left 02/06, right: touched, nothing seen, centre 08, menu 20, back: not on this player");
         assert!(all.contains("left     5502 5506 5500\n"));
+        // a line held low: nothing is sent
+        for held in [1 << 11, 1 << 13] {
+            let mut f = Fake { held, ..base(Some(&play)) };
+            let was = f.w.clone();
+            let e = keys(&mut f, 20, |_, _| panic!("asked"), |_| panic!("asked")).unwrap_err();
+            assert!(e.contains(if held == 1 << 11 { "low (SDA)" } else { "low (SCL)" }) && f.w == was && f.ended == 0 && f.took.is_empty(), "{e}");
+        }
+        // a pad in use: not touched
+        let mut f = base(Some(&play));
+        f.w.insert(BANK + 4, 0xf0f0_c7d7);
+        let was = f.w.clone();
+        assert!(keys(&mut f, 20, |_, _| None, |_| ()).unwrap_err().contains("GPIO1.11 serves something else") && f.w == was);
         // no power, or no such chip: nobody is asked for a key
         let mut f = base(None);
         let was = f.w.clone();
         let k = keys(&mut f, 20, |_, _| panic!("asked"), |_| panic!("asked")).unwrap();
         assert!(k == Keys::default() && f.w == was);
         assert!(k.say().0.starts_with("no answer at I2C 0x2C"));
+    }
+
+    /// What the touch keys' read must leave as it was, on a real player: run
+    /// before and after a triage, and compare. It only reads.
+    #[test]
+    #[ignore]
+    fn a_real_players_pads() {
+        use crate::device::{usb, Kind};
+        usb::only_port().expect("ROCKSLOP_USB_PORT, the one player's");
+        let _l = crate::device::real::dev_lock(Kind::Yp3).unwrap();
+        let mut y = Yp3::open().unwrap();
+        for a in (0..0x34).step_by(4).map(|o| BANK + o).chain([GATE.0, GATE.1, CLOCK]) {
+            println!("{a:08x} {:08x}", y.read32(a).unwrap());
+        }
+        println!("PMU 17 {:02x}", y.pmu_read(0x17).unwrap());
     }
 
     /// The one question on a real YP3-T28M in download mode, on the port
