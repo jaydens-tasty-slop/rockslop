@@ -78,8 +78,6 @@ pub struct Leaf {
     pub looks: &'static [&'static str],
     /// the brand it's sold under (a board's is `Board::brand`)
     pub brand: Option<&'static str>,
-    /// whether its page has photos yet (without, the GUI doesn't offer it)
-    pub photos: bool,
 }
 
 /// What the quiz's result means today.
@@ -130,7 +128,7 @@ pub fn offered(b: Board, list: Option<&List>, listed: Option<&[String]>) -> bool
 }
 
 const fn board(b: Board, id: &'static str, name: &'static str, looks: &'static [&'static str]) -> Leaf {
-    Leaf { id, name, what: What::Board(b), model: b, looks, brand: b.brand(), photos: !matches!(b, Board::Yp3Ts | Board::P20) }
+    Leaf { id, name, what: What::Board(b), model: b, looks, brand: b.brand() }
 }
 
 pub static YP3: Leaf = board(
@@ -194,15 +192,15 @@ pub static YP3_T24M: Leaf = board(
         "sold as the Jolike M4",
     ],
 );
-pub static YP3_TS: Leaf = board(
-    Board::Yp3Ts,
-    "yp3-ts",
-    "YP3-TS",
+pub static YP3_T24MS: Leaf = board(
+    Board::Yp3T24ms,
+    "yp3-t24ms",
+    "YP3-T24MS",
     &[
         "2.4\" touchscreen, with a wide black border below it",
         "ON/OFF slide switch on the bottom edge",
         "Vol+, lock and Vol- on the right edge",
-        "black case",
+        "black aluminum frame and a glass back",
         "speaker holes on the back",
         "microSD slot on the left edge",
     ],
@@ -307,7 +305,6 @@ pub static S5: Leaf = Leaf {
     model: Board::Yp3T28m,
     looks: &["touchscreen", "micro-USB port", "3 keys on the edge", "plastic case with a clip"],
     brand: Some("QNGEE S5"),
-    photos: true,
 };
 pub static US212D: Leaf = Leaf {
     id: "us212d",
@@ -316,7 +313,6 @@ pub static US212D: Leaf = Leaf {
     model: Board::M7,
     looks: &["aluminum case", "USB-C port", "flat touch keys on the glass", "2 keys on the side and an ON/OFF switch", "speaker on the back"],
     brand: Some("Skibiles"),
-    photos: true,
 };
 pub static YP3_A_LOOKALIKE: Leaf = Leaf {
     id: "yp3-a-lookalike",
@@ -331,11 +327,10 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
         "microSD slot on top",
     ],
     brand: Some("NVPONE"),
-    photos: true,
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 17] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &YP3_TS, &TS28, &D30, &P20, &S5];
+pub static LEAVES: [&Leaf; 17] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &YP3_T24MS, &TS28, &D30, &P20, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -427,7 +422,7 @@ pub static QUESTIONS: [Question; 15] = [
         ask: "Is there an ON/OFF slide switch on the bottom edge?",
         hint: "between the headphone jack and the USB port: a switch stays where you push it",
         part: Part::Slide,
-        answers: &yes_no(Next::Is(&YP3_TS), Next::Ask(12)),
+        answers: &yes_no(Next::Is(&YP3_T24MS), Next::Ask(12)),
     },
     // 14
     Question { ask: "Is there a round key below the screen?", hint: "it has a camera on it", part: Part::Keys, answers: &yes_no(Next::Is(&P20), Next::Is(&D30)) },
@@ -444,7 +439,7 @@ pub fn leaf_of(b: Board) -> &'static Leaf {
 pub fn mark(b: Board) -> &'static str {
     let looks = leaf_of(b).looks;
     let at = match b {
-        Board::Yp3Ts => looks.iter().position(|l| l.contains("switch")),
+        Board::Yp3T24ms => looks.iter().position(|l| l.contains("switch")),
         Board::P20 => looks.iter().position(|l| l.contains("round key")),
         Board::Yp3S | Board::Yp3A | Board::Yp3V => looks.iter().position(|l| l.contains("power")),
         Board::Yp3 => looks.iter().position(|l| l.contains("reset")),

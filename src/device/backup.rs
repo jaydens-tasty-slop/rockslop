@@ -525,9 +525,9 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     // the YP3-A2: FIRM length 0x1cb8c0, TONE at 0x1da000 (rockbox issue 65's
     // two kits; F-0324)
     (Board::Yp3A2, &[SL6801_BOOT, (0xD000, 0xD01C, "26ca17fa126fc1b9821a9eb14ea9d65aa9bc195bc89052fe88477d2acfbe6ee0")]),
-    // the YP3-TS: the YP3-V's boot loader, FIRM length 0x1de1d8, TONE at
+    // the YP3-T24MS: the YP3-V's boot loader, FIRM length 0x1de1d8, TONE at
     // 0x1ed000 (rockbox issue 66's kit; F-0330)
-    (Board::Yp3Ts, &[
+    (Board::Yp3T24ms, &[
         (0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"),
         (0xD000, 0xD01C, "2e5c2ce2571d14da236ea87951628f32b36a58c76d393afe6b7449be54490bc7"),
     ]),
@@ -669,7 +669,7 @@ pub(super) const KNOWN: &[(Board, &str, &str)] = &[
     (Board::Yp3C, "yp3_2.0.43 2312051634", "a199807e43ccbd0f943d237460f785e1e4c6b7d890d14c56a347284fa7443027"),
     (Board::Yp3A2, "yp3_2.0.43 2404030933", "3b0a847b3cbc707438979c65c9dec780c3651a71b368a57cb78a77f4cadd7297"),
     (Board::Yp3C, "FIRM 0x194b40 build", "107df2effbfa2f63660ac0f7a2835ea774af79955d41fb94ddca169046a4bfcb"),
-    (Board::Yp3Ts, "yp3_2.0.46 2606251846 (Zenwire K1)", "59b3db15f2b055f0bcc4eb2ab516444fad76f19ba28242bdd8223b21e0c1d8ca"),
+    (Board::Yp3T24ms, "yp3_2.0.46 2606251846 (Zenwire K1)", "59b3db15f2b055f0bcc4eb2ab516444fad76f19ba28242bdd8223b21e0c1d8ca"),
     (Board::Ts17, "TS17, 2026 units", "00d56c7165c63e1812a549b968310f978ee558bff6db5e2457615765bb9cf249"),
     // SL6806: FIRM up to the staging sector (`known_window`)
     (Board::Yp4, "YP4 1.3.3", "0d1f283f36f949fb5ce42e6ceda2820703b30920885ae62acb20dca9d4a5a4d1"),
@@ -718,7 +718,7 @@ const KNOWN_ENTRIES: &[(Board, &str, &str)] = &[
     (Board::Yp3C, "yp3_2.0.43 2312051634", "541b650c741cb9dce48b114ea2884088be394c93ca463ba308656c551f9e4cd3"),
     (Board::Yp3A2, "yp3_2.0.43 2404030933", "e2b7ef19c1e5561e96a04860b85b20ee4d682ad3b38d3788c680f768854cc130"),
     (Board::Yp3C, "FIRM 0x194b40 build", "bebb72f0a167507e4ebe37cd49c8c51a97b3c0546b33a704d4e27691b17df5a5"),
-    (Board::Yp3Ts, "yp3_2.0.46 2606251846 (Zenwire K1)", "65f0e71428927fd4eb0bffc333a461d67b6f0957f822ef85742c39fccced2aa3"),
+    (Board::Yp3T24ms, "yp3_2.0.46 2606251846 (Zenwire K1)", "65f0e71428927fd4eb0bffc333a461d67b6f0957f822ef85742c39fccced2aa3"),
 ];
 
 /// The window `(a, b)` with only its partition table's entries kept, the

@@ -1102,13 +1102,14 @@ fn yp3_t28m() -> Build {
     b
 }
 
-/// YP3-TS (the Zenwire K1; its owner's photos on rockbox issue 66): black,
+/// YP3-T24MS (the Zenwire K1; its owner's photos and
+/// words on rockbox issue 66): a black aluminium frame, glass on both sides,
 /// a 2.4" touchscreen high in the glass, so the border below it is wide;
 /// Vol+, lock and Vol- down the right edge, microSD high on the left, an
 /// ON/OFF slide switch on the bottom between USB-C and the jack; on the
 /// back three staggered rows of speaker holes and the brand. Scaled by its
 /// panel; the thickness is a guess.
-fn yp3_ts() -> Build {
+fn yp3_t24ms() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(4.9, 6.9, 0.95),
         shape: Shape::slab(0.5, 0.22),
@@ -1124,6 +1125,9 @@ fn yp3_ts() -> Build {
     b.usb_c(b.at(Side::Bottom, -0.9, 0.0));
     b.slide(b.at(Side::Bottom, 0.3, 0.0), 0.6, 0.32);
     b.jack(b.at(Side::Bottom, 1.3, 0.0));
+    // the back's glass, as large as the front's
+    let plate: Vec<Vec2> = rrect(2.2, 3.2, 0.32, 7).into_iter().map(|(p, _)| p).collect();
+    b.trace(b.at(Side::Back, 0.0, 0.0), &plate, 0.004, true, Part::Face);
     let mut at = Vec::new();
     for j in -1..=1 {
         let cols = if j == 0 { 7 } else { 6 };
@@ -1407,7 +1411,7 @@ fn build(board: Board) -> Build {
         Board::Yp3A | Board::Yp3A2 => yp3_a(),
         // (TODO: a picture of its own: 2.4" screen, metal case)
         Board::Yp3T28m | Board::Yp3T24m => yp3_t28m(),
-        Board::Yp3Ts => yp3_ts(),
+        Board::Yp3T24ms => yp3_t24ms(),
         Board::Yp3V => yp3_v(),
         Board::Yp3C => yp3_c(),
         Board::Ts17 => ts17(),
@@ -1732,7 +1736,7 @@ mod tests {
         assert!(Player::of(v).dims != Player::of(Board::Yp3).dims);
         let c = Board::Yp3C;
         check(c.id(), &build(c), &Player::of(c), &[Power, Vol, Menu, Reset, Speaker, Select, Left, Right]);
-        for (b, needs) in [(Board::Yp3Ts, &[Slide, Power, Vol, Speaker][..]), (Board::P20, &[Select, Camera, Vol, Speaker])] {
+        for (b, needs) in [(Board::Yp3T24ms, &[Slide, Power, Vol, Speaker][..]), (Board::P20, &[Select, Camera, Vol, Speaker])] {
             check(b.id(), &build(b), &Player::of(b), needs);
         }
         for (id, needs) in [

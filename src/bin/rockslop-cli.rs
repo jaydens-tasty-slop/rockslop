@@ -543,7 +543,7 @@ fn quiz(o: &Opts) -> Result<(), String> {
     for line in l.looks {
         println!("  {line}");
     }
-    println!("Not sure? {} describes the {}{}.", l.page(), l.name, if l.photos { ", with photos" } else { "" });
+    println!("Not sure? {} describes the {}, with photos.", l.page(), l.name);
     if let What::Board(b) = l.what {
         println!("Or let rockslop look: rockslop-cli probe {} names the model over USB, and writes nothing.", b.kind().id());
     }
@@ -1030,7 +1030,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
         Some(Board::Yp3T28m | Board::Yp3T24m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
-        Some(Board::Yp3Ts) => format!("Unplug it, and slide its power switch, on the bottom edge, to off. Then hold the volume up key, the upper one on the right edge. {tail}"),
+        Some(Board::Yp3T24ms) => format!("Unplug it, and slide its power switch, on the bottom edge, to off. Then hold the volume up key, the upper one on the right edge. {tail}"),
         Some(_) => format!(
             "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
         ),
@@ -1726,7 +1726,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
         Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
-        Board::Yp3Ts => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
+        Board::Yp3T24ms => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
         _ => "",
     }
 }

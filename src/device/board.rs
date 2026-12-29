@@ -46,7 +46,7 @@ pub enum Board {
     /// a touchscreen player with a slide switch (sold as the Zenwire K1, and
     /// as P1): its own panel, touch part and key bands (F-0330 to F-0332;
     /// rockbox issue 66). Not supported yet
-    Yp3Ts,
+    Yp3T24ms,
     Ts17,
     Ts28,
     Yp4,
@@ -97,7 +97,7 @@ impl Board {
             Board::Yp3A => (BootKey::Right, Off::Switch),
             Board::Yp3A2 => (BootKey::LeftElseRight, Off::Switch),
             Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m => (BootKey::VolUp, Off::Power),
-            Board::Yp3Ts => (BootKey::VolUp, Off::Switch),
+            Board::Yp3T24ms => (BootKey::VolUp, Off::Switch),
             Board::Yp3C => (BootKey::M, Off::Centre),
             Board::Ts17 => (BootKey::Down, Off::Power),
             Board::Ts28 => (BootKey::VolUp, Off::Power),
@@ -128,7 +128,7 @@ impl Board {
         model.and_then(Board::rom_key).unwrap_or("M")
     }
 
-    pub const ALL: [Board; 15] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3Ts, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30, Board::P20];
+    pub const ALL: [Board; 15] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3T24m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3T24ms, Board::Ts17, Board::Ts28, Board::Yp4, Board::M7, Board::D30, Board::P20];
 
     /// As packages list it (`boards=yp3,yp3-s`) and the website names it.
     pub fn id(self) -> &'static str {
@@ -141,7 +141,7 @@ impl Board {
             Board::Yp3V => "yp3-v",
             Board::Yp3C => "yp3-c",
             Board::Yp3A2 => "yp3-a2",
-            Board::Yp3Ts => "yp3-ts",
+            Board::Yp3T24ms => "yp3-t24ms",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
             Board::Yp4 => "yp4",
@@ -158,7 +158,7 @@ impl Board {
     /// YP3's, and would take the T28M's packages for its own.
     pub fn target(self) -> &'static str {
         match self {
-            Board::Yp3T28m | Board::Yp3T24m | Board::Yp3Ts => "yp3t28m",
+            Board::Yp3T28m | Board::Yp3T24m | Board::Yp3T24ms => "yp3t28m",
             Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3V | Board::Yp3C | Board::Yp3A2 => "yp3",
             Board::Ts17 => "ts17",
             Board::Ts28 => "ts28",
@@ -188,7 +188,7 @@ impl Board {
             Board::Yp3V => "YP3-V",
             Board::Yp3C => "YP3-C",
             Board::Yp3A2 => "YP3-A2",
-            Board::Yp3Ts => "YP3-TS",
+            Board::Yp3T24ms => "YP3-T24MS",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -208,14 +208,14 @@ impl Board {
             Board::D30 => Some("NVPONE A30"),
             Board::Yp3A => Some("ZYZY"),
             Board::Yp3T24m => Some("Jolike M4"),
-            Board::Yp3Ts => Some("Zenwire K1 / P1"),
+            Board::Yp3T24ms => Some("Zenwire K1 / P1"),
             Board::Yp3 | Board::Yp3S | Board::Yp3T28m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp4 | Board::P20 => None,
         }
     }
 
     pub fn kind(self) -> Kind {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3Ts => Kind::Yp3,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms => Kind::Yp3,
             Board::Ts17 | Board::Ts28 => Kind::Ts17,
             Board::Yp4 | Board::M7 | Board::D30 | Board::P20 => Kind::Yp4,
         }
@@ -226,7 +226,7 @@ impl Board {
     /// card is never found (the D30's wasn't).
     pub fn rockbox_pid(self) -> u16 {
         match self {
-            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3Ts => super::yp3::PID_ROCKBOX,
+            Board::Yp3 | Board::Yp3S | Board::Yp3A | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms => super::yp3::PID_ROCKBOX,
             Board::Ts17 => super::ts17::PID_ROCKBOX,
             Board::Ts28 => super::ts17::PID_ROCKBOX_TS28,
             Board::Yp4 => super::sl6806::PID_ROCKBOX_YP4,
@@ -251,7 +251,7 @@ impl Board {
     /// release's package for its target names it (MANIFEST `boards=`). Its
     /// port is new, so its family's packages before that weren't.
     pub fn waits(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3Ts | Board::P20)
+        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3V | Board::Yp3C | Board::Yp3A2 | Board::Yp3T24ms | Board::P20)
     }
 
     /// Whether rockslop offers it (on the select and link screens, in the
@@ -270,7 +270,7 @@ impl Board {
             Board::Yp3V => Some(16),
             Board::Yp3A2 => Some(65),
             Board::Yp3T24m => Some(52),
-            Board::Yp3Ts => Some(66),
+            Board::Yp3T24ms => Some(66),
             Board::P20 => Some(67),
             _ => None,
         }
@@ -279,7 +279,7 @@ impl Board {
     /// Whether a YP3-family model has a touchscreen: it needs another
     /// Rockbox than the rest.
     pub fn touch(self) -> bool {
-        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3Ts)
+        matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3T24ms)
     }
 
     /// The model it can't be told from by looking at it.
@@ -464,7 +464,7 @@ pub fn from_settings(kind: Kind, settings: &[u8]) -> Ident {
             Some(t @ ("T90026" | "90026")) => Ident { kind, boards: vec![Board::Yp3], why: format!("device record {t}") },
             // (both carry it)
             Some("T90008") => Ident { kind, boards: TOUCH.to_vec(), why: "device record T90008".into() },
-            Some("T90013") => Ident { kind, boards: vec![Board::Yp3Ts], why: "device record T90013".into() },
+            Some("T90013") => Ident { kind, boards: vec![Board::Yp3T24ms], why: "device record T90013".into() },
             Some("T90209") => Ident { kind, boards: vec![Board::Yp3C], why: "device record T90209".into() },
             Some("90225") => Ident { kind, boards: vec![Board::Yp3V], why: "device record 90225".into() },
             Some(t) => Ident { kind, boards: Vec::new(), why: format!("device record {t}") },
@@ -498,8 +498,8 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
             Ident { kind, boards: vec![Board::Yp3A2], why: "a stock version rockslop hasn't seen, set up for the YP3-A2".into() }
         }
         // (as told by its stock's three signs, its record gone)
-        _ if stock && new_loader(kind, img) && set_up(img).fits() == Some(Board::Yp3Ts) => {
-            Ident { kind, boards: vec![Board::Yp3Ts], why: "a stock version rockslop hasn't seen, set up for the YP3-TS".into() }
+        _ if stock && new_loader(kind, img) && set_up(img).fits() == Some(Board::Yp3T24ms) => {
+            Ident { kind, boards: vec![Board::Yp3T24ms], why: "a stock version rockslop hasn't seen, set up for the YP3-T24MS".into() }
         }
         // a boot loader rockslop knows, and only its stock is new. The device
         // record says which model, or its owner does (`ask_model`)
@@ -613,7 +613,7 @@ impl SetUp {
             (150, 0x590, false) => Some(Board::Yp3V),
             (150, 0x250, false) => Some(Board::Yp3C),
             (300, 0x390, false) => Some(Board::Yp3T28m),
-            (300, 0x150, false) => Some(Board::Yp3Ts),
+            (300, 0x150, false) => Some(Board::Yp3T24ms),
             _ => None,
         }
     }
@@ -641,11 +641,11 @@ fn signs(img: &[u8]) -> Option<bool> {
 }
 
 /// Stock whose three signs are all there and are no model's, and no device
-/// record to say otherwise: another board. Nor is a YP3-TS's only a new
+/// record to say otherwise: another board. Nor is a YP3-T24MS's only a new
 /// version of a model its owner could name.
 fn no_ones(img: &[u8]) -> bool {
     let s = set_up(img);
-    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none_or(|b| b == Board::Yp3Ts) && record_of(img).is_none()
+    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none_or(|b| b == Board::Yp3T24ms) && record_of(img).is_none()
 }
 
 /// Whether a YP3-family player is only a stock version rockslop hasn't

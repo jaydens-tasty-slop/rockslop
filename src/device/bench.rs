@@ -1537,7 +1537,7 @@ mod tests {
         // the simulation does get as far as writing: each known model but
         // the D30 (it has no build) takes its own package, and one with no
         // Rockbox yet nobody's
-        if ["YP3-TS", "P20"].iter().any(|b| name.starts_with(b)) {
+        if ["YP3-T24MS", "P20"].iter().any(|b| name.starts_with(b)) {
             assert!(!tried.iter().any(|t| t.what.starts_with("install") && t.wrote && !t.forced), "{}: an install went in", s.name);
         } else if known && !name.starts_with("D30") {
             assert!(tried.iter().any(|t| t.what.starts_with("install") && !t.forced && t.wrote && t.ended.is_ok()), "{}: no install went in", s.name);
@@ -1786,15 +1786,15 @@ mod tests {
         assert_eq!(run(&s24, t24m(), vec![Pick(Board::Yp3T24m)], false).3, Some((Board::Yp3T24m, How::Gui)));
         refused(run(&s24, t24m(), vec![Pick(Board::Yp3T28m)], false), "E156");
         refused(run(like("YP3-T28M"), t24m(), vec![], false), "E156");
-        // a YP3-TS, listed or a new version by its record or its signs, never
+        // a YP3-T24MS, listed or a new version by its record or its signs, never
         // gets the YP3's, a T28M's or a T24M's
         let mut signs = new((0xE000, 0x1c0000), None);
         lay(&mut signs.flash, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
         lay(&mut signs.flash, 0x60100, &[&[0x00, 0xb0, 0x71, 0x0b, 0x38, 0x04, 0x00, 0x00][..], &[0x150, 7, 0, 0x790, 9, 0].map(u32::to_le_bytes).concat()].concat());
         lay(&mut signs.flash, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &300_000u32.to_le_bytes()].concat());
-        for s in [like("YP3-TS"), &new((0xE000, 0x1c0000), Some("T90013")), &signs] {
+        for s in [like("YP3-T24MS"), &new((0xE000, 0x1c0000), Some("T90013")), &signs] {
             let id = there(&dir, &stands, || super::super::board::from_image(Kind::Yp3, &s.flash));
-            assert_eq!(id.boards, [Board::Yp3Ts], "{}", id.why);
+            assert_eq!(id.boards, [Board::Yp3T24ms], "{}", id.why);
             refused(run(s, t28m(), vec![], false), "E159");
             refused(run(s, t24m(), vec![], false), "E159");
             for off in [false, true] {
