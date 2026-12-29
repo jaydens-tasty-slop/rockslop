@@ -168,7 +168,16 @@ changes nothing on the player; Rockbox guesses at every start.
   it has to start at 0x12000 with its own load words (F-0300). The MP230 is
   probably the YP3-A's board or one wired the same (F-0301, a guess), but
   charges at 200, not 300 (F-0302). Known by word 0x20 plus "FIRM" in the
-  table there, nothing at run time (F-0303). The K177 unit's Up key reads
+  table there, nothing at run time (F-0303). Before anything is ever written
+  to this layout: the loader's payload (0x60..0x10a57) and the table up to
+  FIRM's length (0x11000..0x11017) must have F-0343's hashes, header words
+  0x04 to 0x14 and 0x20 checked by value. Leave out header word 0x1c and its
+  CRC (they differ between units) and 0x11018, 0x1101c (stock's version).
+  Another payload is another loader version, not another board: write
+  nothing, and ask for a kit. The hashes come from one unit's dump. The
+  language slot 0x1e3000 and the flag 0x1fb000 are free there, but the
+  loader's card update can overwrite them if the file is long enough: the
+  flag needs a check value. The K177 unit's Up key reads
   in the MP230's Down band: another board until its kit is here. No table
   rows until there is an image for the layout.
 - YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
