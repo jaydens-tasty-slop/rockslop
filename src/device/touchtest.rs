@@ -3,8 +3,8 @@
 //! known (never a guess on another board: a wrong pin would be driven).
 //! The host works the chip's I2C controller a register at a time through
 //! rockslop's payload; nothing is written to flash, the PMU or the chip,
-//! but for the number of the register to read. (Its sleep register is never
-//! written: only a reset wakes it.)
+//! but for the number of the register to read. (Its sleep register, 0xA5, is
+//! never written or read: only a reset wakes it.)
 //!
 //! From Rockbox's YP3 port (GPL-2.0-or-later, github.com/jaydens-tasty-slop/
 //! rockbox): the bus set-up and transfers of fmradio-i2c-yp3.c and
@@ -93,7 +93,10 @@ fn out(r: &mut impl Regs, byte: u32, c: u32) -> Result<bool, String> {
 }
 
 /// `n` bytes from register `reg` on; None if the chip doesn't answer.
+/// Never over its sleep register: reading that alone puts it to sleep until
+/// the next reset (seen on the real one).
 fn read(r: &mut impl Regs, reg: u32, n: usize) -> Result<Option<Vec<u8>>, String> {
+    assert!(!(reg..reg + n as u32).contains(&0xa5));
     if !out(r, CHIP << 1, START)? || !out(r, reg, STOP)? || !out(r, CHIP << 1 | 1, START)? {
         return Ok(None);
     }
