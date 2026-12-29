@@ -427,7 +427,7 @@ pub struct Step {
 pub fn key_levels(i: &Idle, steps: &[Step], ladder: bool, looks: Option<&str>) -> String {
     use crate::device::KeyGot;
     let mut v = vec![if ladder { format!("at rest 0x{:03x}", i.at.ladder) } else { "the ladder's ADC didn't start".into() }];
-    for s in steps.iter().filter(|s| s.got != KeyGot::NotOnPlayer) {
+    for s in steps.iter().filter(|s| !matches!(s.got, KeyGot::NotOnPlayer | KeyGot::Touch)) {
         let read = press(&s.samples, i).filter(|_| s.got == KeyGot::Seen).map_or("not seen".into(), |p| p.read());
         v.push(format!("{} {read}", s.key));
     }
@@ -474,7 +474,7 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
     if i.noisy != [0; 4] || i.noisy_dn != [0; 4] {
         let _ = writeln!(sum, "# pads that changed at rest, left out: pulled up {:08x?}, pulled down {:08x?}", i.noisy, i.noisy_dn);
     }
-    let (mut seen, mut none, mut missed, mut others) = (Vec::new(), Vec::new(), Vec::new(), 0);
+    let (mut seen, mut none, mut missed, mut touch, mut others) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), 0);
     let mut latched = at.pmu31;
     for st in steps {
         let what = match st.got {
@@ -487,6 +487,7 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
             }
             KeyGot::NotOnPlayer => "not on this player".into(),
             KeyGot::NothingSeen => "pressed, nothing seen".into(),
+            KeyGot::Touch => "a touch key, by the owner's word: not asked for".into(),
         };
         let mut line = format!("{:<8} {what}", st.key);
         if let Some(s) = st.samples.iter().rev().find(|s| s.pmu31 != latched) {
@@ -499,12 +500,13 @@ pub fn report(rest: &[Sample], steps: &[Step], ladder: bool, probed: [u32; 4]) -
             KeyGot::Seen if other => others += 1,
             KeyGot::Seen => seen.push(st.key.as_str()),
             KeyGot::NotOnPlayer => none.push(st.key.as_str()),
+            KeyGot::Touch => touch.push(st.key.as_str()),
             KeyGot::NothingSeen if other => others += 1,
             KeyGot::NothingSeen => missed.push(st.key.as_str()),
         }
     }
     let mut fact = Vec::new();
-    for (list, what) in [(&seen, "seen"), (&missed, "pressed, nothing seen"), (&none, "not on this player")] {
+    for (list, what) in [(&seen, "seen"), (&missed, "pressed, nothing seen"), (&none, "not on this player"), (&touch, "touch keys, by the owner's word, not asked for")] {
         if !list.is_empty() {
             fact.push(format!("{what}: {}", list.join(", ")));
         }
@@ -569,5 +571,14 @@ mod tests {
         assert_eq!(fact, "seen: up, left, right, centre; pressed, nothing seen: power; not on this player: vol+; 1 other key");
         assert!(named.unwrap().starts_with("1 = ?"));
         assert_eq!(csv.lines().count(), 1 + 20 + 7 * 20);
+        // the front's are touch keys: said in each part, and no readings
+        let touch = ["up", "down"].map(|k| Step { key: k.into(), got: KeyGot::Touch, samples: Vec::new() });
+        let steps: Vec<Step> = touch.into_iter().chain([step("vol+", KeyGot::Seen, &|s| s.ladder = 0x300)]).collect();
+        let (csv, sum, fact, _) = report(&rest, &steps, true, [0; 4]);
+        assert_eq!(fact, "seen: vol+; touch keys, by the owner's word, not asked for: up, down");
+        assert!(sum.contains("up       a touch key"), "{sum}");
+        assert_eq!(csv.lines().count(), 1 + 20 + 20);
+        let l = key_levels(&idle(&rest), &steps, true, None);
+        assert!(!l.contains("up") && l.contains("vol+ 0x300"), "{l}");
     }
 }

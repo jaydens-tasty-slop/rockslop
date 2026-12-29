@@ -800,12 +800,16 @@ impl Sim {
                     // the key capture, played: the user's START (or 3 s),
                     // rest, each key (the YP3's five seen, the rest not on
                     // it, unless the user answers first), one other key
-                    ev.send(Event::Keys(Some(KeyStep::Wait)));
-                    for _ in 0..30 {
-                        if key_input() == Some(KeyInput::Start) {
-                            break;
+                    let mut front = KeyInput::Click;
+                    for step in [KeyStep::Front, KeyStep::Wait] {
+                        ev.send(Event::Keys(Some(step)));
+                        for _ in 0..30 {
+                            if let Some(k) = key_input() {
+                                front = if step == KeyStep::Front { k } else { front };
+                                break;
+                            }
+                            self.nap(100);
                         }
-                        self.nap(100);
                     }
                     for s in (1..=KEYS_REST).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
@@ -822,7 +826,12 @@ impl Sim {
                         }
                         def
                     };
+                    let touch = front == KeyInput::Touch;
                     for k in 0..KEY_ASK.len() {
+                        if touch && k < KEYS_FRONT {
+                            ev.send(Event::KeyGot(KeyGot::Touch));
+                            continue;
+                        }
                         let got = wait(KeyStep::Ask(k, keys_ask()), if k < 5 { KeyGot::Seen } else { KeyGot::NotOnPlayer });
                         ev.send(Event::KeyGot(got));
                     }
@@ -830,7 +839,11 @@ impl Sim {
                     ev.send(Event::KeyGot(got));
                     wait(KeyStep::Other(1, keys_ask()), KeyGot::Seen);
                     ev.send(Event::Keys(None));
-                    let fact = "seen: up, down, left, right, centre; not on this player: vol+, vol-, power; 1 other key";
+                    let fact = if touch {
+                        "not on this player: vol+, vol-, power; touch keys, by the owner's word, not asked for: up, down, left, right, centre; 1 other key"
+                    } else {
+                        "seen: up, down, left, right, centre; not on this player: vol+, vol-, power; 1 other key"
+                    };
                     ev.probe("KEYS", fact, None);
                     a.fact("KEYS", fact);
                     a.fact("OTHER KEYS", "1 = ? (write in each key's name, in the order you pressed them)");

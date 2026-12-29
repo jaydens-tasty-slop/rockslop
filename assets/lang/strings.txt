@@ -865,6 +865,10 @@ TRIAGE FAILED
 # asks for each key by name, one at a time, and goes on when it sees it;
 # then asks for keys not listed until NO MORE KEYS. {0} = seconds left
 KEY TEST
+# asked first; two buttons answer it
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+YES, THEY CLICK
+NO, THEY'RE TOUCH KEYS
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 START
 HANDS OFF THE KEYS

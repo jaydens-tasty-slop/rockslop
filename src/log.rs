@@ -92,6 +92,7 @@ pub fn event(e: &Event) {
         Event::Bus(all) => line("BUS", &all.iter().map(|p| p.id()).collect::<Vec<_>>().join(" ")),
         Event::Triaged(r) => line("TRIAGE", &format!("saved {}", r.path.display())),
         // the countdown: its start is enough
+        Event::Keys(Some(KeyStep::Front)) => line("KEYS", "do the front keys click?"),
         Event::Keys(Some(KeyStep::Wait)) => line("KEYS", "waiting for START"),
         Event::Keys(Some(KeyStep::Rest(s))) if *s == KEYS_REST => line("KEYS", "hands off"),
         Event::Keys(Some(KeyStep::Ask(k, s))) if *s == keys_ask() => line("KEYS", &format!("press {}", KEY_ASK[*k])),
@@ -102,6 +103,7 @@ pub fn event(e: &Event) {
                 KeyGot::Seen => "  seen",
                 KeyGot::NotOnPlayer => "  not on this player",
                 KeyGot::NothingSeen => "  nothing seen",
+                KeyGot::Touch => "  a touch key",
             },
         ),
         Event::Keys(_) => {}

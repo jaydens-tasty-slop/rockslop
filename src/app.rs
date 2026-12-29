@@ -1424,6 +1424,7 @@ impl App {
                     // each step's start (a key asked for: a new one): a
                     // kick; the key test's start, a sound and a flash
                     let which = |s: Option<KeyStep>| match s {
+                        Some(KeyStep::Front) => Some((4, 0)),
                         Some(KeyStep::Wait) => Some((0, 0)),
                         Some(KeyStep::Rest(_)) => Some((1, 0)),
                         Some(KeyStep::Ask(i, _)) => Some((2, i)),
@@ -1433,7 +1434,7 @@ impl App {
                     if k.is_some() && which(k) != which(self.job.keys) {
                         self.kick = self.kick.max(0.5);
                     }
-                    if k == Some(KeyStep::Wait) && self.job.keys.is_none() {
+                    if k == Some(KeyStep::Front) && self.job.keys.is_none() {
                         self.audio.sfx(Sfx::Link);
                         self.flash = 0.3;
                         self.flash_col = pal::AMBER;

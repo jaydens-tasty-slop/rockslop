@@ -183,6 +183,9 @@ pub enum Lvl {
 /// A step of triage's key capture.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KeyStep {
+    /// do the front keys click (`KeyInput::Click`), or are they touch keys
+    /// (`KeyInput::Touch`), which no pad shows?
+    Front,
     /// waiting for the user to start it (`KeyInput::Start`), hands off
     Wait,
     /// hands off: the keys at rest, seconds left
@@ -195,6 +198,8 @@ pub enum KeyStep {
 
 /// The keys triage asks for, in turn (as the GUI names them).
 pub const KEY_ASK: [&str; 8] = ["UP", "DOWN", "LEFT", "RIGHT", "CENTRE", "VOL+", "VOL-", "POWER"];
+/// Of those, the front's: the first so many.
+pub const KEYS_FRONT: usize = 5;
 
 /// How one key of the capture went.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -205,6 +210,8 @@ pub enum KeyGot {
     NotOnPlayer,
     /// the user says they pressed it, or it timed out: nothing changed
     NothingSeen,
+    /// a touch key, by the user's word: not asked for
+    Touch,
 }
 
 /// What the user says to the key capture (the GUI's buttons, the CLI's
@@ -216,6 +223,8 @@ pub enum KeyInput {
     NotOnPlayer = 2,
     NothingSeen = 3,
     NoMore = 4,
+    Click = 5,
+    Touch = 6,
 }
 
 /// The user's last word to the key capture (`Hub::key_input`); the job
@@ -229,6 +238,8 @@ pub fn key_input() -> Option<KeyInput> {
         2 => Some(KeyInput::NotOnPlayer),
         3 => Some(KeyInput::NothingSeen),
         4 => Some(KeyInput::NoMore),
+        5 => Some(KeyInput::Click),
+        6 => Some(KeyInput::Touch),
         _ => None,
     }
 }

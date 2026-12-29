@@ -1907,11 +1907,17 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 // the key capture: the user's part, loud
                 Event::Keys(k) => {
                     match k {
+                        Some(KeyStep::Front) => {
+                            if std::io::stdin().is_terminal() {
+                                your_turn("Key test. Do the keys on the front click when you press them? If they do, press Enter. If they are touch keys, which only need a finger on them, type t, then Enter. To leave the key test out, type s, then Enter.");
+                                lines = Some(read_lines());
+                            } else {
+                                h.key_input(KeyInput::Click);
+                            }
+                        }
                         Some(KeyStep::Wait) => {
                             if std::io::stdin().is_terminal() {
-                                your_turn("Key test. Take your hands off the player, then press Enter to start. rockslop then names each key to press, one at a time. To leave the key test out, type s, then Enter.");
-                                let rx = read_lines();
-                                lines = Some(rx);
+                                your_turn("Take your hands off the player, then press Enter to start. rockslop then names each key to press, one at a time. To leave the key test out, type s, then Enter.");
                             } else {
                                 println!("Key test: starting, as there is no terminal to answer from. rockslop names each key, and waits {} s for it.", keys_ask());
                                 h.key_input(KeyInput::Start);
@@ -1946,6 +1952,7 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                         KeyGot::Seen => "seen",
                         KeyGot::NotOnPlayer => "not on this player",
                         KeyGot::NothingSeen => "nothing seen",
+                        KeyGot::Touch => "a touch key",
                     }
                 ),
                 Event::Triaged(r) => {
@@ -2045,6 +2052,9 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                 continue;
             }
             let input = match (keys, l.as_str()) {
+                (Some(KeyStep::Front), "t") => Some(KeyInput::Touch),
+                (Some(KeyStep::Front), "s") => Some(KeyInput::NoMore),
+                (Some(KeyStep::Front), _) => Some(KeyInput::Click),
                 (Some(KeyStep::Wait), "s") => Some(KeyInput::NoMore),
                 (Some(KeyStep::Wait), _) => Some(KeyInput::Start),
                 (Some(KeyStep::Ask(..)), "n") => Some(KeyInput::NotOnPlayer),

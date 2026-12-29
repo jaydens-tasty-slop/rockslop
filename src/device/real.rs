@@ -1908,7 +1908,9 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, ev: &Sink) -> Result<(), String> {
     }
     let idle = sl6801_triage::idle(&rest);
     let press = |key: &str| steps.iter().find(|s| s.key == key).and_then(|s| sl6801_triage::press(&s.samples, &idle));
-    let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") });
+    // (rockslop knows no model with touch keys)
+    let touch = steps.iter().any(|s| s.got == KeyGot::Touch);
+    let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") }).filter(|_| !touch);
     a.fact("KEY LEVELS", sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name)));
     if matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
         a.fact("CARD DETECT", sl6801_triage::card_detect(y).map_or_else(|e| format!("not read: {e}"), sl6801_triage::card_detect_says));
@@ -2057,22 +2059,29 @@ fn press_keys(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls)
 
 type Samples = Vec<sl6801_triage::Sample>;
 
-/// The key capture: the user's START, the keys at rest, each of
-/// `KEY_ASK` in turn, then keys not listed until the user says there are
+/// Wait for one of the user's answers `to` a step of the key capture. None:
+/// they want no key test, or nobody is there.
+fn answer(ev: &Sink, step: KeyStep, to: &[KeyInput]) -> Option<KeyInput> {
+    ev.send(Event::Keys(Some(step)));
+    let waiting = Instant::now();
+    while waiting.elapsed() <= Duration::from_secs(KEYS_WAIT as u64) {
+        match key_input() {
+            Some(KeyInput::NoMore) => return None,
+            Some(k) if to.contains(&k) => return Some(k),
+            _ => std::thread::sleep(Duration::from_millis(50)),
+        }
+    }
+    None
+}
+
+/// The key capture: whether the front keys click, the user's START, the
+/// keys at rest, each of `KEY_ASK` in turn (touch keys left out: a chip
+/// reads them, no pad), then keys not listed until the user says there are
 /// no more. None: never started.
 fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls) -> Result<Option<(Samples, Vec<sl6801_triage::Step>)>, String> {
-    ev.send(Event::Keys(Some(KeyStep::Wait)));
-    let waiting = Instant::now();
-    loop {
-        match key_input() {
-            Some(KeyInput::Start) => break,
-            Some(KeyInput::NoMore) => return Ok(None),
-            _ => {}
-        }
-        if waiting.elapsed() > Duration::from_secs(KEYS_WAIT as u64) {
-            return Ok(None);
-        }
-        std::thread::sleep(Duration::from_millis(50));
+    let Some(front) = answer(ev, KeyStep::Front, &[KeyInput::Click, KeyInput::Touch]) else { return Ok(None) };
+    if answer(ev, KeyStep::Wait, &[KeyInput::Start]).is_none() {
+        return Ok(None);
     }
     let (mut rest, r0, mut said) = (Vec::new(), Instant::now(), u32::MAX);
     while r0.elapsed() < Duration::from_secs(KEYS_REST as u64) {
@@ -2086,6 +2095,11 @@ fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_tri
     let idle = sl6801_triage::idle(&rest);
     let mut steps = Vec::new();
     for (k, name) in KEY_ASK.iter().enumerate() {
+        if front == KeyInput::Touch && k < KEYS_FRONT {
+            ev.send(Event::KeyGot(KeyGot::Touch));
+            steps.push(sl6801_triage::Step { key: name.to_lowercase(), got: KeyGot::Touch, samples: Vec::new() });
+            continue;
+        }
         let (said, samples) = ask(y, ev, t0, ladder, pulls, &idle, &|s| KeyStep::Ask(k, s))?;
         let got = match said {
             Said::Got(g) => g,

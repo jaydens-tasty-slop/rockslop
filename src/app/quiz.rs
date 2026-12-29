@@ -936,6 +936,7 @@ impl App {
                 if let Some(k) = self.job.keys {
                     let secs = |s: u32| s.to_string();
                     let (title, sub, col) = match k {
+                        KeyStep::Front => (tr("KEY TEST").to_string(), tr("Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.").to_string(), pal::AMBER),
                         KeyStep::Wait => (tr("KEY TEST").to_string(), tr("Hands off the player. Press START, then press each key rockslop names, once, and let go.").to_string(), pal::AMBER),
                         KeyStep::Rest(s) => (tr("HANDS OFF THE KEYS").to_string(), tf("rockslop reads the keys at rest first · {0} s", &[&secs(s)]), pal::AMBER),
                         // the centre and power keys: a long hold resets some players
@@ -959,7 +960,7 @@ impl App {
                         y += 18.0;
                     }
                     // the keys so far: seen, not on it, nothing seen, now
-                    if !matches!(k, KeyStep::Wait | KeyStep::Rest(_)) {
+                    if !matches!(k, KeyStep::Front | KeyStep::Wait | KeyStep::Rest(_)) {
                         y += 8.0;
                         let mut cx = x;
                         let now = match k {
@@ -973,7 +974,7 @@ impl App {
                                 let c = match self.job.keys_got.get(i) {
                                     Some(KeyGot::Seen) => pal::ACID,
                                     Some(KeyGot::NothingSeen) => pal::AMBER,
-                                    Some(KeyGot::NotOnPlayer) => pal::scale(pal::DIM, 0.7),
+                                    Some(KeyGot::NotOnPlayer | KeyGot::Touch) => pal::scale(pal::DIM, 0.7),
                                     None if now == Some(i) => pal::WHITE,
                                     None => pal::DIM,
                                 };
@@ -996,6 +997,7 @@ impl App {
                     }
                     // the user's answers
                     let buttons: Vec<(&str, KeyInput, Tone)> = match k {
+                        KeyStep::Front => vec![(tr("NO, THEY'RE TOUCH KEYS"), KeyInput::Touch, Tone::Secondary), (tr("YES, THEY CLICK"), KeyInput::Click, Tone::Secondary)],
                         KeyStep::Wait => vec![(tr("START"), KeyInput::Start, Tone::Primary)],
                         KeyStep::Rest(_) => vec![],
                         KeyStep::Ask(..) => vec![(tr("NOT ON THIS PLAYER"), KeyInput::NotOnPlayer, Tone::Secondary), (tr("I PRESSED IT, NOTHING HAPPENED"), KeyInput::NothingSeen, Tone::Secondary)],
