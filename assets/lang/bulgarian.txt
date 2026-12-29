@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = С никой от моделите, които rockslop познава, екранът не е наред: това е друг плеър. Направи диагностика, за да получи свой Rockbox, и го върни към заводския.
 the window stays open while rockslop writes to the player
 = прозорецът остава отворен, докато rockslop записва в плейъра
+a small round lens; it may fold up
+= малка кръгла леща; може да се сгъва
+Is there a round key below the screen?
+= Има ли кръгъл бутон под екрана?
+it has a camera on it
+= на него има камера
+count every key you can press on the sides, top and bottom, but not a slide switch
+= преброй всеки бутон, който можеш да натиснеш отстрани, отгоре и отдолу, но без плъзгащия превключвател
+Is there an ON/OFF slide switch on the bottom edge?
+= Има ли плъзгащ превключвател ON/OFF на долния ръб?
+between the headphone jack and the USB port: a switch stays where you push it
+= между жака за слушалки и USB порта: превключвателят остава там, където го бутнеш
+2.4" touchscreen, with a wide black border below it
+= 2.4" сензорен екран с широка черна рамка отдолу
+ON/OFF slide switch on the bottom edge
+= плъзгащ превключвател ON/OFF на долния ръб
+Vol+, lock and Vol- on the right edge
+= Vol+, заключване и Vol- на десния ръб
+black aluminum frame and a glass back
+= черна алуминиева рамка и стъклен гръб
+speaker holes on the back
+= дупчици на говорителя отзад
+a small touchscreen with round corners
+= малък сензорен екран със заоблени ъгли
+a round key with a camera on it below the screen
+= кръгъл бутон с камера върху него под екрана
+a camera on the back that folds up
+= сгъваема камера отзад
+black case
+= черен корпус
+no brand on the player
+= няма марка върху плейъра
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Екранът може да е друг. Фърмуер с настройки за грешен екран може да повреди екрана завинаги и връщането към фабричния не го поправя.

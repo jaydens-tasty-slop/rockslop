@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ningún modelo que rockslop conoce da una pantalla correcta: es otro reproductor. Diagnostícalo para que tenga su propio Rockbox, y vuélvelo al original.
 the window stays open while rockslop writes to the player
 = la ventana sigue abierta mientras rockslop escribe en el reproductor
+a small round lens; it may fold up
+= una pequeña lente redonda; puede ser plegable
+Is there a round key below the screen?
+= ¿Hay una tecla redonda debajo de la pantalla?
+it has a camera on it
+= tiene dibujada una cámara
+count every key you can press on the sides, top and bottom, but not a slide switch
+= cuenta todas las teclas que puedes pulsar en los lados, arriba y abajo, pero no un interruptor deslizante
+Is there an ON/OFF slide switch on the bottom edge?
+= ¿Hay un interruptor deslizante ON/OFF en el borde inferior?
+between the headphone jack and the USB port: a switch stays where you push it
+= entre la salida de auriculares y el puerto USB: un interruptor se queda donde lo deslizas
+2.4" touchscreen, with a wide black border below it
+= pantalla táctil de 2.4", con un borde negro ancho debajo
+ON/OFF slide switch on the bottom edge
+= interruptor deslizante ON/OFF en el borde inferior
+Vol+, lock and Vol- on the right edge
+= Vol+, bloqueo y Vol- en el borde derecho
+black aluminum frame and a glass back
+= marco de aluminio negro y parte trasera de cristal
+speaker holes on the back
+= orificios del altavoz atrás
+a small touchscreen with round corners
+= una pantalla táctil pequeña con esquinas redondas
+a round key with a camera on it below the screen
+= una tecla redonda con una cámara dibujada debajo de la pantalla
+a camera on the back that folds up
+= una cámara plegable en la parte trasera
+black case
+= carcasa negra
+no brand on the player
+= sin marca en el reproductor
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Puede tener otra pantalla. Un firmware configurado para otra pantalla puede dañarla para siempre, y volver al original no lo arregla.

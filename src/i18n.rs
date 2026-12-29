@@ -567,7 +567,7 @@ mod tests {
         }
         // and so is the quiz
         missing.extend(rockslop::quiz::strings().into_iter().filter(|s| !keys.contains(s)).map(String::from));
-        for s in [rockslop::consent::STATEMENT, rockslop::device::ts17::HELP, rockslop::device::ts17::HELP_TS28] {
+        for s in [rockslop::consent::STATEMENT, rockslop::device::SCREEN_RISK, rockslop::device::ts17::HELP, rockslop::device::ts17::HELP_TS28] {
             if !keys.contains(s) {
                 missing.push(s.into());
             }

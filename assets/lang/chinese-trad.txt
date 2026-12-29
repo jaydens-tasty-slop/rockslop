@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop 已知的型號都無法讓這台播放器正常顯示：它是另一種播放器。請診斷它，讓它能有自己的 Rockbox，然後還原原廠。
 the window stays open while rockslop writes to the player
 = rockslop 正在寫入播放器，視窗會保持開啟
+a small round lens; it may fold up
+= 一個小圓鏡頭；可能可以摺疊
+Is there a round key below the screen?
+= 螢幕下方有圓形按鍵嗎？
+it has a camera on it
+= 上面有相機圖案
+count every key you can press on the sides, top and bottom, but not a slide switch
+= 數一數側面、頂部和底部所有能按的鍵，但不算滑動開關
+Is there an ON/OFF slide switch on the bottom edge?
+= 底部邊緣有 ON/OFF 滑動開關嗎？
+between the headphone jack and the USB port: a switch stays where you push it
+= 在耳機孔和 USB 連接埠之間：開關會停在你撥到的位置
+2.4" touchscreen, with a wide black border below it
+= 2.4 吋觸控螢幕，下方有寬黑邊
+ON/OFF slide switch on the bottom edge
+= 底部邊緣有 ON/OFF 滑動開關
+Vol+, lock and Vol- on the right edge
+= 右邊緣有 Vol+、鎖定鍵和 Vol-
+black aluminum frame and a glass back
+= 黑色鋁邊框，玻璃背面
+speaker holes on the back
+= 背面有喇叭孔
+a small touchscreen with round corners
+= 圓角的小觸控螢幕
+a round key with a camera on it below the screen
+= 螢幕下方有帶相機圖案的圓形按鍵
+a camera on the back that folds up
+= 背面有可摺疊的相機
+black case
+= 黑色外殼
+no brand on the player
+= 播放器上沒有品牌
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= 它的螢幕可能不同。螢幕設定不對的韌體可能會永久損壞螢幕，還原原廠韌體也無法修復。

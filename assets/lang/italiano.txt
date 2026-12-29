@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Nessun modello noto a rockslop dà a questo lettore uno schermo corretto: è un altro lettore. Fai il TRIAGE, così potrà avere il suo Rockbox, e riportalo all'originale.
 the window stays open while rockslop writes to the player
 = la finestra resta aperta mentre rockslop scrive sul lettore
+a small round lens; it may fold up
+= una piccola lente rotonda; può essere pieghevole
+Is there a round key below the screen?
+= C'è un tasto rotondo sotto lo schermo?
+it has a camera on it
+= con una fotocamera disegnata sopra
+count every key you can press on the sides, top and bottom, but not a slide switch
+= conta ogni tasto premibile sui lati, sopra e sotto, ma non un interruttore a scorrimento
+Is there an ON/OFF slide switch on the bottom edge?
+= C'è un interruttore a scorrimento ON/OFF sul bordo inferiore?
+between the headphone jack and the USB port: a switch stays where you push it
+= tra la presa cuffie e la porta USB: un interruttore resta dove lo spingi
+2.4" touchscreen, with a wide black border below it
+= touchscreen da 2.4", con un largo bordo nero sotto
+ON/OFF slide switch on the bottom edge
+= interruttore a scorrimento ON/OFF sul bordo inferiore
+Vol+, lock and Vol- on the right edge
+= Vol+, blocco e Vol- sul bordo destro
+black aluminum frame and a glass back
+= telaio in alluminio nero e retro in vetro
+speaker holes on the back
+= fori dell'altoparlante sul retro
+a small touchscreen with round corners
+= un piccolo touchscreen con angoli arrotondati
+a round key with a camera on it below the screen
+= un tasto rotondo con una fotocamera disegnata sopra, sotto lo schermo
+a camera on the back that folds up
+= una fotocamera pieghevole sul retro
+black case
+= scocca nera
+no brand on the player
+= nessuna marca sul lettore
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Può avere uno schermo diverso. Un firmware impostato per lo schermo sbagliato può danneggiarlo per sempre, e tornare a quello originale non lo ripara.

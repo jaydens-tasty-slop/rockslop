@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Không mẫu nào rockslop biết cho máy này màn hình đúng: đây là một máy khác. Hãy phân tích máy để nó có thể có Rockbox riêng, rồi đưa máy về firmware gốc.
 the window stays open while rockslop writes to the player
 = cửa sổ vẫn mở trong khi rockslop ghi vào máy nghe nhạc
+a small round lens; it may fold up
+= một ống kính tròn nhỏ; có thể gập được
+Is there a round key below the screen?
+= Có phím tròn bên dưới màn hình không?
+it has a camera on it
+= trên phím có hình máy ảnh
+count every key you can press on the sides, top and bottom, but not a slide switch
+= đếm mọi phím bấm được ở hai bên, trên và dưới, nhưng không tính công tắc gạt
+Is there an ON/OFF slide switch on the bottom edge?
+= Có công tắc gạt ON/OFF ở cạnh dưới không?
+between the headphone jack and the USB port: a switch stays where you push it
+= giữa lỗ tai nghe và cổng USB: công tắc nằm yên chỗ bạn gạt
+2.4" touchscreen, with a wide black border below it
+= màn hình cảm ứng 2.4", có viền đen rộng bên dưới
+ON/OFF slide switch on the bottom edge
+= công tắc gạt ON/OFF ở cạnh dưới
+Vol+, lock and Vol- on the right edge
+= Vol+, khóa và Vol- ở cạnh phải
+black aluminum frame and a glass back
+= khung nhôm đen và mặt sau bằng kính
+speaker holes on the back
+= lỗ loa ở mặt sau
+a small touchscreen with round corners
+= màn hình cảm ứng nhỏ có góc bo tròn
+a round key with a camera on it below the screen
+= phím tròn có hình máy ảnh bên dưới màn hình
+a camera on the back that folds up
+= camera gập được ở mặt sau
+black case
+= vỏ đen
+no brand on the player
+= không có nhãn hiệu trên máy
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Máy có thể có màn hình khác. Firmware thiết lập cho sai màn hình có thể làm hỏng màn hình vĩnh viễn, và quay lại bản gốc cũng không sửa được.

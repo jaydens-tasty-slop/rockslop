@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = אף דגם ש-rockslop מכיר לא נותן לנגן הזה תצוגה תקינה: זה נגן אחר. בצע TRIAGE, כדי שיוכל לקבל Rockbox משלו, והחזר אותו לקושחה המקורית.
 the window stays open while rockslop writes to the player
 = החלון נשאר פתוח בזמן ש-rockslop כותב לנגן
+a small round lens; it may fold up
+= עדשה עגולה קטנה; ייתכן שהיא מתקפלת
+Is there a round key below the screen?
+= האם יש כפתור עגול מתחת למסך?
+it has a camera on it
+= יש עליו ציור של מצלמה
+count every key you can press on the sides, top and bottom, but not a slide switch
+= ספרו כל כפתור בצדדים, למעלה ולמטה, אבל לא מתג הזזה
+Is there an ON/OFF slide switch on the bottom edge?
+= האם יש מתג הזזה ON/OFF בצד התחתון?
+between the headphone jack and the USB port: a switch stays where you push it
+= בין שקע האוזניות לחיבור ה-USB: מתג נשאר במקום שדחפתם אותו
+2.4" touchscreen, with a wide black border below it
+= מסך מגע 2.4", עם שוליים שחורים רחבים מתחתיו
+ON/OFF slide switch on the bottom edge
+= מתג הזזה ON/OFF בצד התחתון
+Vol+, lock and Vol- on the right edge
+= Vol+, נעילה ו-Vol- בצד ימין
+black aluminum frame and a glass back
+= מסגרת אלומיניום שחורה וגב זכוכית
+speaker holes on the back
+= חורי רמקול מאחור
+a small touchscreen with round corners
+= מסך מגע קטן עם פינות מעוגלות
+a round key with a camera on it below the screen
+= כפתור עגול עם ציור של מצלמה מתחת למסך
+a camera on the back that folds up
+= מצלמה מתקפלת מאחור
+black case
+= גוף שחור
+no brand on the player
+= אין מותג על הנגן
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= ייתכן שיש לו מסך אחר. קושחה שמוגדרת למסך הלא נכון עלולה לקלקל את המסך לתמיד, וחזרה לקושחה המקורית לא מתקנת את זה.

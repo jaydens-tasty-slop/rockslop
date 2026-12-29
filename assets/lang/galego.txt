@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ningún dos modelos que coñece rockslop mostra ben a pantalla neste reprodutor: é outro. Fai o TRIAGE, para que poida ter o seu propio Rockbox, e devólveo ao orixinal.
 the window stays open while rockslop writes to the player
 = a xanela segue aberta mentres rockslop escribe no reprodutor
+a small round lens; it may fold up
+= unha lente redonda pequena; pode ser pregable
+Is there a round key below the screen?
+= Hai unha tecla redonda debaixo da pantalla?
+it has a camera on it
+= ten debuxada unha cámara
+count every key you can press on the sides, top and bottom, but not a slide switch
+= conta todas as que se poden premer nos lados, arriba e abaixo, pero non un interruptor corredizo
+Is there an ON/OFF slide switch on the bottom edge?
+= Hai un interruptor corredizo ON/OFF no bordo inferior?
+between the headphone jack and the USB port: a switch stays where you push it
+= entre a saída de auriculares e o porto USB: un interruptor queda onde o empuxas
+2.4" touchscreen, with a wide black border below it
+= pantalla táctil de 2.4", cun bordo negro ancho debaixo
+ON/OFF slide switch on the bottom edge
+= interruptor corredizo ON/OFF no bordo inferior
+Vol+, lock and Vol- on the right edge
+= Vol+, bloqueo e Vol- no bordo dereito
+black aluminum frame and a glass back
+= marco de aluminio negro e parte traseira de vidro
+speaker holes on the back
+= buratos do altofalante atrás
+a small touchscreen with round corners
+= unha pantalla táctil pequena con esquinas redondas
+a round key with a camera on it below the screen
+= unha tecla redonda cunha cámara debuxada debaixo da pantalla
+a camera on the back that folds up
+= unha cámara pregable atrás
+black case
+= carcasa negra
+no brand on the player
+= sen marca no reprodutor
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Pode ter outra pantalla. Un firmware configurado para outra pantalla pode estragala para sempre, e volver ao orixinal non o arranxa.

@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Κανένα μοντέλο που ξέρει το rockslop δεν δίνει σωστή οθόνη σε αυτή τη συσκευή: είναι άλλη. Κάνε TRIAGE, για να αποκτήσει δικό της Rockbox, και επίστρεψέ τη στο εργοστασιακό.
 the window stays open while rockslop writes to the player
 = το παράθυρο μένει ανοιχτό όσο το rockslop γράφει στη συσκευή
+a small round lens; it may fold up
+= ένας μικρός στρογγυλός φακός· ίσως αναδιπλώνεται
+Is there a round key below the screen?
+= Υπάρχει στρογγυλό πλήκτρο κάτω από την οθόνη;
+it has a camera on it
+= έχει πάνω του μια κάμερα
+count every key you can press on the sides, top and bottom, but not a slide switch
+= μέτρα κάθε πλήκτρο στα πλάγια, πάνω και κάτω, αλλά όχι συρόμενο διακόπτη
+Is there an ON/OFF slide switch on the bottom edge?
+= Υπάρχει συρόμενος διακόπτης ON/OFF στην κάτω άκρη;
+between the headphone jack and the USB port: a switch stays where you push it
+= ανάμεσα στην υποδοχή ακουστικών και τη θύρα USB: ο διακόπτης μένει εκεί που τον σπρώχνεις
+2.4" touchscreen, with a wide black border below it
+= οθόνη αφής 2.4", με φαρδύ μαύρο περιθώριο από κάτω
+ON/OFF slide switch on the bottom edge
+= συρόμενος διακόπτης ON/OFF στην κάτω άκρη
+Vol+, lock and Vol- on the right edge
+= Vol+, κλείδωμα και Vol- στη δεξιά άκρη
+black aluminum frame and a glass back
+= μαύρο πλαίσιο αλουμινίου και γυάλινη πλάτη
+speaker holes on the back
+= τρύπες ηχείου πίσω
+a small touchscreen with round corners
+= μικρή οθόνη αφής με στρογγυλές γωνίες
+a round key with a camera on it below the screen
+= στρογγυλό πλήκτρο με μια κάμερα πάνω του, κάτω από την οθόνη
+a camera on the back that folds up
+= αναδιπλούμενη κάμερα πίσω
+black case
+= μαύρη θήκη
+no brand on the player
+= καμία μάρκα στη συσκευή
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Μπορεί να έχει άλλη οθόνη. Υλικολογισμικό ρυθμισμένο για λάθος οθόνη μπορεί να τη χαλάσει για πάντα, και η επιστροφή στο αρχικό δεν το διορθώνει.

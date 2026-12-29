@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ükski rockslopile tuntud mudel ei anna õiget ekraanipilti: see on teine mängija. Diagnoosi see, et see saaks oma Rockboxi, ja vii tagasi tehasesse.
 the window stays open while rockslop writes to the player
 = aken jääb avatuks, kuni rockslop mängijasse kirjutab
+a small round lens; it may fold up
+= väike ümmargune lääts; see võib olla kokkupandav
+Is there a round key below the screen?
+= Kas ekraani all on ümmargune nupp?
+it has a camera on it
+= sellel on kaamera kujutis
+count every key you can press on the sides, top and bottom, but not a slide switch
+= loe kokku kõik nupud, mida saab vajutada külgedel, üleval ja all, aga mitte liuglülitit
+Is there an ON/OFF slide switch on the bottom edge?
+= Kas alumises servas on ON/OFF-liuglüliti?
+between the headphone jack and the USB port: a switch stays where you push it
+= kõrvaklapipesa ja USB-pordi vahel: lüliti jääb sinna, kuhu selle lükkad
+2.4" touchscreen, with a wide black border below it
+= 2.4" puuteekraan, mille all on lai must äär
+ON/OFF slide switch on the bottom edge
+= ON/OFF-liuglüliti alumises servas
+Vol+, lock and Vol- on the right edge
+= Vol+, lukk ja Vol- paremas servas
+black aluminum frame and a glass back
+= must alumiiniumraam ja klaasist tagakülg
+speaker holes on the back
+= kõlariaugud tagaküljel
+a small touchscreen with round corners
+= väike ümarate nurkadega puuteekraan
+a round key with a camera on it below the screen
+= ümmargune kaamera kujutisega nupp ekraani all
+a camera on the back that folds up
+= kokkupandav kaamera tagaküljel
+black case
+= must korpus
+no brand on the player
+= mängijal pole kaubamärki
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Sellel võib olla teine ekraan. Vale ekraani seadistusega püsivara võib ekraani jäädavalt rikkuda ja algse püsivara taastamine seda ei paranda.

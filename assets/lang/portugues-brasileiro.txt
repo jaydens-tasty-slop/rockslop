@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Nenhum modelo que o rockslop conhece dá a este player uma tela correta: é outro player. Faça a triagem, para que ele possa ter o próprio Rockbox, e volte ao original.
 the window stays open while rockslop writes to the player
 = a janela continua aberta enquanto o rockslop grava no player
+a small round lens; it may fold up
+= uma pequena lente redonda; pode ser dobrável
+Is there a round key below the screen?
+= Há uma tecla redonda abaixo da tela?
+it has a camera on it
+= tem uma câmera desenhada nela
+count every key you can press on the sides, top and bottom, but not a slide switch
+= conte todas as teclas que dá para apertar nos lados, em cima e embaixo, mas não uma chave deslizante
+Is there an ON/OFF slide switch on the bottom edge?
+= Há uma chave deslizante ON/OFF na borda de baixo?
+between the headphone jack and the USB port: a switch stays where you push it
+= entre a saída de fones e a porta USB: a chave fica onde você a empurra
+2.4" touchscreen, with a wide black border below it
+= tela sensível ao toque de 2,4", com uma borda preta larga embaixo
+ON/OFF slide switch on the bottom edge
+= chave deslizante ON/OFF na borda de baixo
+Vol+, lock and Vol- on the right edge
+= Vol+, trava e Vol- na lateral direita
+black aluminum frame and a glass back
+= moldura de alumínio preta e traseira de vidro
+speaker holes on the back
+= furos do alto-falante atrás
+a small touchscreen with round corners
+= uma tela sensível ao toque pequena com cantos arredondados
+a round key with a camera on it below the screen
+= uma tecla redonda com uma câmera desenhada abaixo da tela
+a camera on the back that folds up
+= uma câmera dobrável atrás
+black case
+= caixa preta
+no brand on the player
+= nenhuma marca no player
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Ele pode ter outra tela. Um firmware configurado para a tela errada pode estragá-la para sempre, e voltar ao original não conserta isso.

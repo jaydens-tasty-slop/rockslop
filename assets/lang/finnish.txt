@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Millään rockslopin tuntemalla mallilla näyttö ei näy oikein: se on jokin muu soitin. Tee sille TRIAGE, jotta se voi saada oman Rockboxin, ja palauta se tehdastilaan.
 the window stays open while rockslop writes to the player
 = ikkuna pysyy auki, kun rockslop kirjoittaa soittimeen
+a small round lens; it may fold up
+= pieni pyöreä linssi; se voi olla taitettava
+Is there a round key below the screen?
+= Onko näytön alla pyöreä näppäin?
+it has a camera on it
+= siinä on kameran kuva
+count every key you can press on the sides, top and bottom, but not a slide switch
+= laske kaikki sivuilla, ylä- ja alareunassa, mutta ei liukukytkintä
+Is there an ON/OFF slide switch on the bottom edge?
+= Onko alareunassa ON/OFF-liukukytkin?
+between the headphone jack and the USB port: a switch stays where you push it
+= kuulokeliitännän ja USB-portin välissä: kytkin jää siihen asentoon, mihin sen työnnät
+2.4" touchscreen, with a wide black border below it
+= 2.4" kosketusnäyttö, jonka alla on leveä musta reunus
+ON/OFF slide switch on the bottom edge
+= ON/OFF-liukukytkin alareunassa
+Vol+, lock and Vol- on the right edge
+= Vol+, lukitus ja Vol- oikeassa reunassa
+black aluminum frame and a glass back
+= musta alumiinirunko ja lasinen takakansi
+speaker holes on the back
+= kaiuttimen reiät takana
+a small touchscreen with round corners
+= pieni kosketusnäyttö, jossa on pyöreät kulmat
+a round key with a camera on it below the screen
+= pyöreä näppäin, jossa on kameran kuva, näytön alla
+a camera on the back that folds up
+= taitettava kamera takana
+black case
+= musta kuori
+no brand on the player
+= ei merkkiä soittimessa
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Siinä voi olla eri näyttö. Väärälle näytölle tehty laiteohjelmisto voi vaurioittaa näytön pysyvästi, eikä alkuperäisen palauttaminen korjaa sitä.

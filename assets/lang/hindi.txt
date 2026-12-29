@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop के जाने किसी भी मॉडल पर इस प्लेयर की स्क्रीन सही नहीं आती: यह कोई और प्लेयर है। इसका TRIAGE करें, ताकि इसे अपना Rockbox मिल सके, और इसे स्टॉक पर लौटाएँ।
 the window stays open while rockslop writes to the player
 = जब तक rockslop प्लेयर पर लिख रहा है, विंडो खुली रहेगी
+a small round lens; it may fold up
+= एक छोटा गोल लेंस; यह मुड़ने वाला हो सकता है
+Is there a round key below the screen?
+= क्या स्क्रीन के नीचे गोल बटन है?
+it has a camera on it
+= उस पर कैमरे का चित्र है
+count every key you can press on the sides, top and bottom, but not a slide switch
+= बगल, ऊपर और नीचे के हर बटन को गिनें, पर स्लाइड स्विच को नहीं
+Is there an ON/OFF slide switch on the bottom edge?
+= क्या निचले किनारे पर ON/OFF स्लाइड स्विच है?
+between the headphone jack and the USB port: a switch stays where you push it
+= हेडफ़ोन जैक और USB पोर्ट के बीच: स्विच वहीं रहता है जहाँ धकेलें
+2.4" touchscreen, with a wide black border below it
+= 2.4" टचस्क्रीन, नीचे चौड़ी काली पट्टी
+ON/OFF slide switch on the bottom edge
+= निचले किनारे पर ON/OFF स्लाइड स्विच
+Vol+, lock and Vol- on the right edge
+= दाएँ किनारे पर Vol+, लॉक और Vol-
+black aluminum frame and a glass back
+= काला एल्युमिनियम फ़्रेम और काँच का पिछला हिस्सा
+speaker holes on the back
+= पीछे स्पीकर के छेद
+a small touchscreen with round corners
+= गोल कोनों वाली छोटी टचस्क्रीन
+a round key with a camera on it below the screen
+= स्क्रीन के नीचे कैमरे के चित्र वाला गोल बटन
+a camera on the back that folds up
+= पीछे मुड़ने वाला कैमरा
+black case
+= काला केस
+no brand on the player
+= प्लेयर पर कोई ब्रांड नहीं
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= इसकी स्क्रीन अलग हो सकती है। गलत स्क्रीन के लिए बना फ़र्मवेयर स्क्रीन को हमेशा के लिए ख़राब कर सकता है, और मूल फ़र्मवेयर पर लौटने से वह ठीक नहीं होती।

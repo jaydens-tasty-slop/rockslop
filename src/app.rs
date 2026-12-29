@@ -3539,8 +3539,7 @@ impl App {
         let q = tr("It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.");
         let mut lines = ui::wrap(&self.g, Face::Mono, q, 13.0, tw);
         lines.truncate(6);
-        // TODO(ship): tr() it, with its translations
-        let risk = if self.kind() == Kind::Yp4 { ui::wrap(&self.g, Face::Mono, rockslop::device::SCREEN_RISK, 13.0, tw) } else { Vec::new() };
+        let risk = if self.kind() == Kind::Yp4 { ui::wrap(&self.g, Face::Mono, tr(rockslop::device::SCREEN_RISK), 13.0, tw) } else { Vec::new() };
         let safe = lines.len();
         lines.splice(0..0, risk);
         let risky = lines.len() - safe;

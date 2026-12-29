@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ingen av modellene rockslop kjenner, gir denne spilleren riktig skjerm: det er en annen spiller. Kjør triage, så den kan få sin egen Rockbox, og sett den tilbake til original.
 the window stays open while rockslop writes to the player
 = vinduet forblir åpent mens rockslop skriver til spilleren
+a small round lens; it may fold up
+= en liten rund linse; den kan kanskje foldes opp
+Is there a round key below the screen?
+= Er det en rund tast under skjermen?
+it has a camera on it
+= det er et kamera på den
+count every key you can press on the sides, top and bottom, but not a slide switch
+= tell alle tastene du kan trykke på sidene, oppe og nede, men ikke en skyvebryter
+Is there an ON/OFF slide switch on the bottom edge?
+= Er det en ON/OFF-skyvebryter på den nederste kanten?
+between the headphone jack and the USB port: a switch stays where you push it
+= mellom hodetelefonutgangen og USB-porten: en bryter blir stående der du skyver den
+2.4" touchscreen, with a wide black border below it
+= 2,4" berøringsskjerm med en bred svart kant under
+ON/OFF slide switch on the bottom edge
+= ON/OFF-skyvebryter på den nederste kanten
+Vol+, lock and Vol- on the right edge
+= Vol+, lås og Vol- på høyre kant
+black aluminum frame and a glass back
+= svart aluminiumsramme og bakside av glass
+speaker holes on the back
+= høyttalerhull på baksiden
+a small touchscreen with round corners
+= en liten berøringsskjerm med runde hjørner
+a round key with a camera on it below the screen
+= en rund tast med et kamera på under skjermen
+a camera on the back that folds up
+= et kamera på baksiden som kan foldes opp
+black case
+= svart kabinett
+no brand on the player
+= ikke noe merke på spilleren
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Den kan ha en annen skjerm. Fastvare som er satt opp for feil skjerm, kan ødelegge skjermen for godt, og det hjelper ikke å gå tilbake til originalen.

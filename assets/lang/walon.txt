@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Nol des modèles ki rockslop cnoxhe ni dene ene boune waitchete a cist aparey: c' est èn ôte aparey. Fijhoz l' triaje, po k' i poye aveur si prôpe Rockbox, et rmetoz-l a l' oridjine.
 the window stays open while rockslop writes to the player
 = li fniesse dimeure drovowe tins ki rockslop sicrît so l' aparey
+a small round lens; it may fold up
+= ene ptite rondje lintile; ele pout esse ployåve
+Is there a round key below the screen?
+= Nia-t-i on rond boton dizo l' waitchete?
+it has a camera on it
+= avou ene camerå dsus
+count every key you can press on the sides, top and bottom, but not a slide switch
+= cwitez tos les bouts ki vos poloz clitchî so les costés, divins et dizo, mins nén l' clé a rôler
+Is there an ON/OFF slide switch on the bottom edge?
+= Nia-t-i ene clé a rôler ON/OFF so l' bwérd di dzo?
+between the headphone jack and the USB port: a switch stays where you push it
+= inte li prije casse audio eyet l' pôrt USB: ene clé reste la ki vos l' astoz poussî
+2.4" touchscreen, with a wide black border below it
+= touche-waitchete 2,4", avou on lådje noer bwérd pa dzo
+ON/OFF slide switch on the bottom edge
+= clé a rôler ON/OFF so l' bwérd di dzo
+Vol+, lock and Vol- on the right edge
+= Vol+, seraedje eyet Vol- so l' bwérd droet
+black aluminum frame and a glass back
+= noer cådre d' alumine eyet on dos d' veule
+speaker holes on the back
+= trôs d' l' aoute-parleu padrî
+a small touchscreen with round corners
+= ene pitite touche-waitchete avou des rondès coines
+a round key with a camera on it below the screen
+= on rond boton avou ene camerå dsus dizo l' waitchete
+a camera on the back that folds up
+= ene ployåve camerå padrî
+black case
+= noere boesse
+no brand on the player
+= pont d' måke so l' djouweu
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= I pout awè ene ôte waitchete. On firmware apontyî po l' måva waitchete pout l' sipiyî po d' bon, eyet rivni a l' oridjinå n' el rapontêye nén.

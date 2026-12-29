@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Nė vienas rockslop žinomas modelis neduoda šiam grotuvui teisingo vaizdo: tai kitas grotuvas. Diagnozuokite jį, kad jis gautų savą Rockbox, ir grąžinkite gamyklinį firmware.
 the window stays open while rockslop writes to the player
 = langas lieka atidarytas, kol rockslop rašo į grotuvą
+a small round lens; it may fold up
+= mažas apvalus lęšiukas; jis gali būti atlenkiamas
+Is there a round key below the screen?
+= Ar po ekranu yra apvalus klavišas?
+it has a camera on it
+= ant jo yra kamera
+count every key you can press on the sides, top and bottom, but not a slide switch
+= suskaičiuok visus paspaudžiamus klavišus šonuose, viršuje ir apačioje, bet ne slankųjį jungiklį
+Is there an ON/OFF slide switch on the bottom edge?
+= Ar apatiniame krašte yra slankusis ON/OFF jungiklis?
+between the headphone jack and the USB port: a switch stays where you push it
+= tarp ausinių lizdo ir USB lizdo: jungiklis lieka ten, kur jį pastūmei
+2.4" touchscreen, with a wide black border below it
+= 2,4" jutiklinis ekranas su plačiu juodu kraštu apačioje
+ON/OFF slide switch on the bottom edge
+= slankusis ON/OFF jungiklis apatiniame krašte
+Vol+, lock and Vol- on the right edge
+= Vol+, užraktas ir Vol- dešiniajame krašte
+black aluminum frame and a glass back
+= juodas aliuminio rėmas ir stiklinė nugarėlė
+speaker holes on the back
+= garsiakalbio skylutės gale
+a small touchscreen with round corners
+= mažas jutiklinis ekranas užapvalintais kampais
+a round key with a camera on it below the screen
+= apvalus klavišas su kamera ant jo po ekranu
+a camera on the back that folds up
+= atlenkiama kamera gale
+black case
+= juodas korpusas
+no brand on the player
+= ant grotuvo nėra prekės ženklo
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Jo ekranas gali būti kitoks. Netinkamam ekranui nustatyta programinė aparatinė įranga gali jį negrįžtamai sugadinti, o grįžimas prie gamyklinės to nepataisys.

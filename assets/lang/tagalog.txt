@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Wala sa mga modelong kilala ng rockslop ang nagbibigay ng tamang screen sa player na ito: ibang player ito. I-triage ito para magkaroon ng sariling Rockbox, at ibalik ito sa stock.
 the window stays open while rockslop writes to the player
 = mananatiling bukas ang window habang nagsusulat ang rockslop sa player
+a small round lens; it may fold up
+= maliit na bilog na lente; baka natitiklop ito
+Is there a round key below the screen?
+= May bilog bang key sa ilalim ng screen?
+it has a camera on it
+= may larawan ng camera ito
+count every key you can press on the sides, top and bottom, but not a slide switch
+= bilangin ang bawat key na mapipindot sa gilid, itaas at ibaba, pero hindi ang slide switch
+Is there an ON/OFF slide switch on the bottom edge?
+= May ON/OFF slide switch ba sa ibabang gilid?
+between the headphone jack and the USB port: a switch stays where you push it
+= sa pagitan ng headphone jack at USB port: nananatili ang switch kung saan mo itinulak
+2.4" touchscreen, with a wide black border below it
+= 2.4" touchscreen, may malapad na itim na gilid sa ibaba
+ON/OFF slide switch on the bottom edge
+= ON/OFF slide switch sa ibabang gilid
+Vol+, lock and Vol- on the right edge
+= Vol+, lock at Vol- sa kanang gilid
+black aluminum frame and a glass back
+= itim na aluminum na frame at salaming likod
+speaker holes on the back
+= mga butas ng speaker sa likod
+a small touchscreen with round corners
+= maliit na touchscreen na bilugan ang mga kanto
+a round key with a camera on it below the screen
+= bilog na key na may larawan ng camera sa ilalim ng screen
+a camera on the back that folds up
+= natitiklop na camera sa likod
+black case
+= itim na case
+no brand on the player
+= walang brand sa player
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Baka iba ang screen nito. Ang firmware na nakaayos para sa maling screen ay puwedeng permanenteng makasira sa screen, at hindi iyon naaayos ng pagbalik sa orihinal.

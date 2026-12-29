@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop'un bildiği modellerin hiçbiri bu çalarda doğru görüntü vermiyor: bu başka bir çalar. Kendi Rockbox'ı olabilmesi için triyaj yapın ve onu orijinaline döndürün.
 the window stays open while rockslop writes to the player
 = rockslop çalara yazarken pencere açık kalır
+a small round lens; it may fold up
+= küçük yuvarlak bir mercek; katlanabilir olabilir
+Is there a round key below the screen?
+= Ekranın altında yuvarlak bir tuş var mı?
+it has a camera on it
+= üzerinde bir kamera resmi var
+count every key you can press on the sides, top and bottom, but not a slide switch
+= yanlarda, üstte ve altta basabildiğin her tuşu say, ama kaydırmalı anahtarı sayma
+Is there an ON/OFF slide switch on the bottom edge?
+= Alt kenarda ON/OFF kaydırma anahtarı var mı?
+between the headphone jack and the USB port: a switch stays where you push it
+= kulaklık girişi ile USB girişi arasında: anahtar ittiğin yerde kalır
+2.4" touchscreen, with a wide black border below it
+= 2,4" dokunmatik ekran, altında geniş siyah kenar
+ON/OFF slide switch on the bottom edge
+= alt kenarda ON/OFF kaydırma anahtarı
+Vol+, lock and Vol- on the right edge
+= sağ kenarda Vol+, kilit ve Vol-
+black aluminum frame and a glass back
+= siyah alüminyum çerçeve ve cam arka yüz
+speaker holes on the back
+= arkada hoparlör delikleri
+a small touchscreen with round corners
+= köşeleri yuvarlak küçük bir dokunmatik ekran
+a round key with a camera on it below the screen
+= ekranın altında üzerinde kamera resmi olan yuvarlak bir tuş
+a camera on the back that folds up
+= arkada katlanabilir kamera
+black case
+= siyah kasa
+no brand on the player
+= oynatıcının üzerinde marka yok
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Ekranı farklı olabilir. Yanlış ekrana göre ayarlanmış aygıt yazılımı ekranı kalıcı olarak bozabilir ve orijinaline dönmek bunu düzeltmez.

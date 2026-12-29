@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Neniu modelo konata de rockslop donas ĝustan ekranon: ĝi estas alia ludilo. Diagnozu ĝin, por ke ĝi ricevu sian Rockbox, kaj revenigu ĝin al fabrika.
 the window stays open while rockslop writes to the player
 = la fenestro restas malfermita dum rockslop skribas al la ludilo
+a small round lens; it may fold up
+= malgranda ronda lenso; ĝi eble estas faldebla
+Is there a round key below the screen?
+= Ĉu estas ronda klavo sub la ekrano?
+it has a camera on it
+= sur ĝi estas kamerao
+count every key you can press on the sides, top and bottom, but not a slide switch
+= kalkulu ĉiun klavon, kiun vi povas premi sur la flankoj, supre kaj malsupre, sed ne glitŝaltilon
+Is there an ON/OFF slide switch on the bottom edge?
+= Ĉu estas ON/OFF-gliŝaltilo sur la malsupra rando?
+between the headphone jack and the USB port: a switch stays where you push it
+= inter la aŭdila ingo kaj la USB-pordo: ŝaltilo restas kie vi ŝovis ĝin
+2.4" touchscreen, with a wide black border below it
+= 2.4" tuŝekrano kun larĝa nigra rando sube
+ON/OFF slide switch on the bottom edge
+= ON/OFF-gliŝaltilo sur la malsupra rando
+Vol+, lock and Vol- on the right edge
+= Vol+, ŝloso kaj Vol- sur la dekstra rando
+black aluminum frame and a glass back
+= nigra aluminia kadro kaj vitra dorso
+speaker holes on the back
+= laŭtparolilaj truoj malantaŭe
+a small touchscreen with round corners
+= malgranda tuŝekrano kun rondaj anguloj
+a round key with a camera on it below the screen
+= ronda klavo kun kamerao sur ĝi sub la ekrano
+a camera on the back that folds up
+= faldebla kamerao malantaŭe
+black case
+= nigra kesto
+no brand on the player
+= neniu marko sur la ludilo
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Ĝi eble havas alian ekranon. Firmvaro agordita por malĝusta ekrano povas difekti la ekranon por ĉiam, kaj reveno al la originala ne riparas tion.

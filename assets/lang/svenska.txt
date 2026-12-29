@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ingen modell som rockslop känner till ger spelaren en riktig skärmbild: det är en annan spelare. Gör en triage, så att den kan få en egen Rockbox, och återställ den till original.
 the window stays open while rockslop writes to the player
 = fönstret förblir öppet medan rockslop skriver till spelaren
+a small round lens; it may fold up
+= en liten rund lins; den kan vara uppfällbar
+Is there a round key below the screen?
+= Finns det en rund knapp under skärmen?
+it has a camera on it
+= det är en kamera på den
+count every key you can press on the sides, top and bottom, but not a slide switch
+= räkna alla knappar du kan trycka på sidorna, upptill och nedtill, men inte en skjutbrytare
+Is there an ON/OFF slide switch on the bottom edge?
+= Finns det en ON/OFF-skjutbrytare på nedre kanten?
+between the headphone jack and the USB port: a switch stays where you push it
+= mellan hörlursuttaget och USB-porten: en brytare stannar där du skjuter den
+2.4" touchscreen, with a wide black border below it
+= 2,4" pekskärm med en bred svart kant under
+ON/OFF slide switch on the bottom edge
+= ON/OFF-skjutbrytare på nedre kanten
+Vol+, lock and Vol- on the right edge
+= Vol+, lås och Vol- på högra kanten
+black aluminum frame and a glass back
+= svart aluminiumram och baksida av glas
+speaker holes on the back
+= högtalarhål på baksidan
+a small touchscreen with round corners
+= en liten pekskärm med runda hörn
+a round key with a camera on it below the screen
+= en rund knapp med en kamera på under skärmen
+a camera on the back that folds up
+= en uppfällbar kamera på baksidan
+black case
+= svart skal
+no brand on the player
+= inget märke på spelaren
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Den kan ha en annan skärm. Firmware som är inställd för fel skärm kan förstöra skärmen för gott, och det hjälper inte att gå tillbaka till originalet.

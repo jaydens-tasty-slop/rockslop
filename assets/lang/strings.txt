@@ -969,6 +969,7 @@ THIS IS A BAD IDEA
 it probably won't work
 TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
 FLASH ANYWAY?
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
 It probably won't work: Rockbox may not even start on a player rockslop doesn't know. The backup is taken first, and download mode should still bring it back. TRIAGE IT instead, and its own Rockbox can be made.
 YES, FLASH IT
 # device log lines. {0} = USB ids, a path or a size; {1} = what the device is

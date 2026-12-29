@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Žádný model, který rockslop zná, nedává správný obraz: je to jiný přehrávač. Spusť diagnostiku, ať může dostat vlastní Rockbox, a vrať ho na originál.
 the window stays open while rockslop writes to the player
 = okno zůstane otevřené, dokud rockslop zapisuje do přehrávače
+a small round lens; it may fold up
+= malá kulatá čočka; může být výklopná
+Is there a round key below the screen?
+= Je pod displejem kulaté tlačítko?
+it has a camera on it
+= je na něm fotoaparát
+count every key you can press on the sides, top and bottom, but not a slide switch
+= spočítej všechna tlačítka na bocích, nahoře i dole, ale ne posuvný přepínač
+Is there an ON/OFF slide switch on the bottom edge?
+= Je na spodní hraně posuvný přepínač ON/OFF?
+between the headphone jack and the USB port: a switch stays where you push it
+= mezi konektorem sluchátek a portem USB: přepínač zůstane tam, kam ho posuneš
+2.4" touchscreen, with a wide black border below it
+= dotykový displej 2.4", pod ním široký černý okraj
+ON/OFF slide switch on the bottom edge
+= posuvný přepínač ON/OFF na spodní hraně
+Vol+, lock and Vol- on the right edge
+= Vol+, zámek a Vol- na pravé hraně
+black aluminum frame and a glass back
+= černý hliníkový rám a skleněná záda
+speaker holes on the back
+= otvory reproduktoru vzadu
+a small touchscreen with round corners
+= malý dotykový displej se zaoblenými rohy
+a round key with a camera on it below the screen
+= kulaté tlačítko s fotoaparátem pod displejem
+a camera on the back that folds up
+= výklopná kamera vzadu
+black case
+= černé tělo
+no brand on the player
+= na přehrávači není značka
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Může mít jiný displej. Firmware nastavený pro jiný displej ho může trvale poškodit a návrat k původnímu firmwaru to nespraví.

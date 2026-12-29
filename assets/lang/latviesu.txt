@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Neviens rockslop zināms modelis šim atskaņotājam nedod pareizu ekrānu: tas ir cits atskaņotājs. Veic TRIAGE, lai tas var iegūt savu Rockbox, un atgriez to rūpnīcas stāvoklī.
 the window stays open while rockslop writes to the player
 = logs paliek atvērts, kamēr rockslop raksta atskaņotājā
+a small round lens; it may fold up
+= maza apaļa lēca; tā var būt atlokāma
+Is there a round key below the screen?
+= Vai zem ekrāna ir apaļš taustiņš?
+it has a camera on it
+= uz tā ir kamera
+count every key you can press on the sides, top and bottom, but not a slide switch
+= saskaiti visus nospiežamos sānos, augšā un apakšā, bet ne bīdslēdzi
+Is there an ON/OFF slide switch on the bottom edge?
+= Vai apakšējā malā ir ON/OFF bīdslēdzis?
+between the headphone jack and the USB port: a switch stays where you push it
+= starp austiņu ligzdu un USB portu: slēdzis paliek tur, kur to pabīda
+2.4" touchscreen, with a wide black border below it
+= 2.4" skārienekrāns ar platu melnu malu apakšā
+ON/OFF slide switch on the bottom edge
+= ON/OFF bīdslēdzis apakšējā malā
+Vol+, lock and Vol- on the right edge
+= Vol+, bloķēšana un Vol- labajā malā
+black aluminum frame and a glass back
+= melns alumīnija rāmis un stikla aizmugure
+speaker holes on the back
+= skaļruņa caurumiņi aizmugurē
+a small touchscreen with round corners
+= mazs skārienekrāns ar noapaļotiem stūriem
+a round key with a camera on it below the screen
+= apaļš taustiņš ar kameru uz tā zem ekrāna
+a camera on the back that folds up
+= atlokāma kamera aizmugurē
+black case
+= melns korpuss
+no brand on the player
+= uz atskaņotāja nav zīmola
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Tam var būt cits ekrāns. Programmaparatūra, kas iestatīta nepareizam ekrānam, var to neatgriezeniski sabojāt, un oriģinālās atjaunošana to nelabo.

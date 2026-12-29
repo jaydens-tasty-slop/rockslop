@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop이 아는 어떤 모델로도 화면이 제대로 나오지 않으니 다른 플레이어입니다. 전용 Rockbox가 생길 수 있게 트리아지하고, 정품으로 복원하세요.
 the window stays open while rockslop writes to the player
 = rockslop이 플레이어에 쓰는 동안 창은 열려 있습니다
+a small round lens; it may fold up
+= 작고 둥근 렌즈; 접이식일 수 있음
+Is there a round key below the screen?
+= 화면 아래에 둥근 키가 있나요?
+it has a camera on it
+= 카메라 그림이 있음
+count every key you can press on the sides, top and bottom, but not a slide switch
+= 옆면, 위, 아래의 누를 수 있는 키를 모두 세세요, 슬라이드 스위치는 빼고
+Is there an ON/OFF slide switch on the bottom edge?
+= 아래쪽 가장자리에 ON/OFF 슬라이드 스위치가 있나요?
+between the headphone jack and the USB port: a switch stays where you push it
+= 헤드폰 단자와 USB 포트 사이: 스위치는 민 자리에 그대로 있음
+2.4" touchscreen, with a wide black border below it
+= 2.4" 터치스크린, 아래에 넓은 검은 테두리
+ON/OFF slide switch on the bottom edge
+= 아래쪽 가장자리에 ON/OFF 슬라이드 스위치
+Vol+, lock and Vol- on the right edge
+= 오른쪽 가장자리에 Vol+, 잠금, Vol-
+black aluminum frame and a glass back
+= 검은 알루미늄 프레임과 유리 뒷면
+speaker holes on the back
+= 뒷면에 스피커 구멍
+a small touchscreen with round corners
+= 모서리가 둥근 작은 터치스크린
+a round key with a camera on it below the screen
+= 화면 아래에 카메라 그림이 있는 둥근 키
+a camera on the back that folds up
+= 뒷면에 접이식 카메라
+black case
+= 검은색 케이스
+no brand on the player
+= 플레이어에 브랜드 없음
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= 화면이 다를 수 있습니다. 화면 설정이 맞지 않는 펌웨어는 화면을 영구히 망가뜨릴 수 있고, 순정으로 되돌려도 고쳐지지 않습니다.

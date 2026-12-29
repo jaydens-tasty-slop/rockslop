@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = لا يعطي أي طراز يعرفه rockslop هذا المشغل شاشة سليمة: إنه مشغل آخر. افحصه ليحصل على Rockbox خاص به، ثم أعده للأصلي.
 the window stays open while rockslop writes to the player
 = تبقى النافذة مفتوحة بينما يكتب rockslop على المشغّل
+a small round lens; it may fold up
+= عدسة صغيرة مستديرة؛ وقد تكون قابلة للطي
+Is there a round key below the screen?
+= هل يوجد زر دائري تحت الشاشة؟
+it has a camera on it
+= عليه صورة كاميرا
+count every key you can press on the sides, top and bottom, but not a slide switch
+= عدّ كل مفتاح يمكنك ضغطه على الجانبين والأعلى والأسفل، لكن دون المفتاح المنزلق
+Is there an ON/OFF slide switch on the bottom edge?
+= هل يوجد مفتاح ON/OFF منزلق على الحافة السفلية؟
+between the headphone jack and the USB port: a switch stays where you push it
+= بين منفذ السماعات ومنفذ USB: المفتاح يبقى حيث تدفعه
+2.4" touchscreen, with a wide black border below it
+= شاشة لمس 2.4"، تحتها إطار أسود عريض
+ON/OFF slide switch on the bottom edge
+= مفتاح ON/OFF منزلق على الحافة السفلية
+Vol+, lock and Vol- on the right edge
+= أزرار Vol+ والقفل و Vol- على الحافة اليمنى
+black aluminum frame and a glass back
+= إطار ألمنيوم أسود وظهر زجاجي
+speaker holes on the back
+= ثقوب مكبر الصوت في الخلف
+a small touchscreen with round corners
+= شاشة لمس صغيرة بزوايا مستديرة
+a round key with a camera on it below the screen
+= زر دائري عليه صورة كاميرا تحت الشاشة
+a camera on the back that folds up
+= كاميرا قابلة للطي في الخلف
+black case
+= هيكل أسود
+no brand on the player
+= لا علامة تجارية على المشغّل
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= قد تكون شاشته مختلفة. البرنامج الثابت المُعدّ لشاشة أخرى قد يتلف الشاشة نهائيًا، والعودة إلى البرنامج الأصلي لا تصلح ذلك.

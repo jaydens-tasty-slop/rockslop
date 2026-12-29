@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Niciun model cunoscut de rockslop nu dă acestui player un ecran corect: este alt player. Diagnosticați-l, ca să poată primi un Rockbox al lui, și readuceți-l la original.
 the window stays open while rockslop writes to the player
 = fereastra rămâne deschisă cât timp rockslop scrie pe aparat
+a small round lens; it may fold up
+= o lentilă mică și rotundă; poate fi pliabilă
+Is there a round key below the screen?
+= Există o tastă rotundă sub ecran?
+it has a camera on it
+= are o cameră pe ea
+count every key you can press on the sides, top and bottom, but not a slide switch
+= numără toate tastele pe care le poți apăsa pe laterale, sus și jos, dar nu un comutator glisant
+Is there an ON/OFF slide switch on the bottom edge?
+= Există un comutator glisant ON/OFF pe marginea de jos?
+between the headphone jack and the USB port: a switch stays where you push it
+= între mufa de căști și portul USB: comutatorul rămâne unde l-ai împins
+2.4" touchscreen, with a wide black border below it
+= ecran tactil de 2,4", cu o margine neagră lată dedesubt
+ON/OFF slide switch on the bottom edge
+= comutator glisant ON/OFF pe marginea de jos
+Vol+, lock and Vol- on the right edge
+= Vol+, blocare și Vol- pe marginea dreaptă
+black aluminum frame and a glass back
+= ramă neagră de aluminiu și spate din sticlă
+speaker holes on the back
+= găuri de difuzor pe spate
+a small touchscreen with round corners
+= un ecran tactil mic cu colțuri rotunjite
+a round key with a camera on it below the screen
+= o tastă rotundă cu o cameră pe ea, sub ecran
+a camera on the back that folds up
+= cameră pliabilă pe spate
+black case
+= carcasă neagră
+no brand on the player
+= nicio marcă pe player
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Poate avea alt ecran. Un firmware setat pentru alt ecran îl poate strica definitiv, iar revenirea la cel original nu repară asta.

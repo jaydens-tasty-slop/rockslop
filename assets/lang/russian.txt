@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ни одна известная rockslop модель не даёт на этом плеере верного изображения: это другой плеер. Проведите диагностику, чтобы у него был свой Rockbox, и верните штатную прошивку.
 the window stays open while rockslop writes to the player
 = окно остаётся открытым, пока rockslop записывает в плеер
+a small round lens; it may fold up
+= маленький круглый объектив; может быть откидным
+Is there a round key below the screen?
+= Есть ли круглая кнопка под экраном?
+it has a camera on it
+= на ней нарисована камера
+count every key you can press on the sides, top and bottom, but not a slide switch
+= сосчитай все кнопки, которые можно нажать по бокам, сверху и снизу, но не ползунковый переключатель
+Is there an ON/OFF slide switch on the bottom edge?
+= Есть ли ползунковый переключатель ON/OFF на нижней грани?
+between the headphone jack and the USB port: a switch stays where you push it
+= между разъёмом наушников и портом USB: переключатель остаётся там, куда его сдвинули
+2.4" touchscreen, with a wide black border below it
+= сенсорный экран 2,4" с широкой чёрной рамкой снизу
+ON/OFF slide switch on the bottom edge
+= ползунковый переключатель ON/OFF на нижней грани
+Vol+, lock and Vol- on the right edge
+= Vol+, блокировка и Vol- на правой грани
+black aluminum frame and a glass back
+= чёрная алюминиевая рамка и стеклянная задняя сторона
+speaker holes on the back
+= отверстия динамика сзади
+a small touchscreen with round corners
+= небольшой сенсорный экран со скруглёнными углами
+a round key with a camera on it below the screen
+= круглая кнопка с камерой под экраном
+a camera on the back that folds up
+= откидная камера на задней стороне
+black case
+= чёрный корпус
+no brand on the player
+= на плеере нет марки
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= У него может быть другой экран. Прошивка, настроенная на другой экран, может навсегда его испортить, и возврат к заводской этого не исправит.

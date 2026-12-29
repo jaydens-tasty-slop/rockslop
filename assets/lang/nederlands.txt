@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Geen enkel model dat rockslop kent geeft deze speler een goed beeld: het is een andere speler. Doe de triage, zodat hij een eigen Rockbox kan krijgen, en zet hem terug naar origineel.
 the window stays open while rockslop writes to the player
 = het venster blijft open zolang rockslop naar de speler schrijft
+a small round lens; it may fold up
+= een kleine ronde lens; hij kan inklapbaar zijn
+Is there a round key below the screen?
+= Zit er een ronde toets onder het scherm?
+it has a camera on it
+= er staat een camera op
+count every key you can press on the sides, top and bottom, but not a slide switch
+= tel alle toetsen die je kunt indrukken aan de zijkanten, boven en onder, maar geen schuifschakelaar
+Is there an ON/OFF slide switch on the bottom edge?
+= Zit er een ON/OFF-schuifschakelaar op de onderrand?
+between the headphone jack and the USB port: a switch stays where you push it
+= tussen de koptelefoonaansluiting en de USB-poort: een schakelaar blijft staan waar je hem duwt
+2.4" touchscreen, with a wide black border below it
+= 2,4" touchscreen, met een brede zwarte rand eronder
+ON/OFF slide switch on the bottom edge
+= ON/OFF-schuifschakelaar op de onderrand
+Vol+, lock and Vol- on the right edge
+= Vol+, vergrendeling en Vol- op de rechterrand
+black aluminum frame and a glass back
+= zwart aluminium frame en een glazen achterkant
+speaker holes on the back
+= speakergaatjes aan de achterkant
+a small touchscreen with round corners
+= een klein touchscreen met ronde hoeken
+a round key with a camera on it below the screen
+= een ronde toets met een camera erop onder het scherm
+a camera on the back that folds up
+= een inklapbare camera aan de achterkant
+black case
+= zwarte behuizing
+no brand on the player
+= geen merk op de speler
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Hij kan een ander scherm hebben. Firmware die voor het verkeerde scherm is ingesteld, kan het scherm voorgoed beschadigen, en teruggaan naar de originele firmware maakt dat niet goed.

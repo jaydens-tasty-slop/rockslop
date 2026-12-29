@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Ni s jednim modelom koji rockslop poznaje zaslon ovog uređaja nije ispravan: to je drugi uređaj. Napravi TRIAGE, da može dobiti svoj Rockbox, i vrati ga na tvornički.
 the window stays open while rockslop writes to the player
 = prozor ostaje otvoren dok rockslop zapisuje na uređaj
+a small round lens; it may fold up
+= mala okrugla leća; možda je sklopiva
+Is there a round key below the screen?
+= Ima li okrugla tipka ispod zaslona?
+it has a camera on it
+= na njoj je kamera
+count every key you can press on the sides, top and bottom, but not a slide switch
+= prebrojite sve tipke sa strane, gore i dolje, ali ne klizni prekidač
+Is there an ON/OFF slide switch on the bottom edge?
+= Ima li klizni ON/OFF prekidač na donjem rubu?
+between the headphone jack and the USB port: a switch stays where you push it
+= između priključka za slušalice i USB priključka: prekidač ostaje gdje ga gurnete
+2.4" touchscreen, with a wide black border below it
+= 2.4" dodirni zaslon sa širokim crnim rubom ispod
+ON/OFF slide switch on the bottom edge
+= klizni ON/OFF prekidač na donjem rubu
+Vol+, lock and Vol- on the right edge
+= Vol+, zaključavanje i Vol- na desnom rubu
+black aluminum frame and a glass back
+= crni aluminijski okvir i staklena poleđina
+speaker holes on the back
+= rupice zvučnika straga
+a small touchscreen with round corners
+= mali dodirni zaslon zaobljenih kutova
+a round key with a camera on it below the screen
+= okrugla tipka s kamerom na njoj ispod zaslona
+a camera on the back that folds up
+= sklopiva kamera straga
+black case
+= crno kućište
+no brand on the player
+= nema marke na playeru
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Možda ima drugačiji zaslon. Firmver podešen za pogrešan zaslon može ga trajno oštetiti, a povratak na izvorni to ne popravlja.

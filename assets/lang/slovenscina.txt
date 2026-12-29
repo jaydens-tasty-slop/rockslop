@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Noben model, ki ga rockslop pozna, temu predvajalniku ne da pravilne slike: gre za drug predvajalnik. Naredite triažo, da lahko dobi svoj Rockbox, in ga vrnite na tovarniški firmware.
 the window stays open while rockslop writes to the player
 = okno ostane odprto, dokler rockslop zapisuje v predvajalnik
+a small round lens; it may fold up
+= majhna okrogla leča; morda je zložljiva
+Is there a round key below the screen?
+= Ali je pod zaslonom okrogla tipka?
+it has a camera on it
+= na njej je kamera
+count every key you can press on the sides, top and bottom, but not a slide switch
+= preštej vse tipke ob straneh, zgoraj in spodaj, ne pa drsnega stikala
+Is there an ON/OFF slide switch on the bottom edge?
+= Ali je na spodnjem robu drsno stikalo ON/OFF?
+between the headphone jack and the USB port: a switch stays where you push it
+= med priključkom za slušalke in vrati USB: stikalo ostane tam, kamor ga potisneš
+2.4" touchscreen, with a wide black border below it
+= 2,4" zaslon na dotik s širokim črnim robom spodaj
+ON/OFF slide switch on the bottom edge
+= drsno stikalo ON/OFF na spodnjem robu
+Vol+, lock and Vol- on the right edge
+= Vol+, zaklep in Vol- na desnem robu
+black aluminum frame and a glass back
+= črn aluminijast okvir in steklena hrbtna stran
+speaker holes on the back
+= luknjice zvočnika zadaj
+a small touchscreen with round corners
+= majhen zaslon na dotik z zaobljenimi vogali
+a round key with a camera on it below the screen
+= okrogla tipka s kamero na njej pod zaslonom
+a camera on the back that folds up
+= zložljiva kamera zadaj
+black case
+= črno ohišje
+no brand on the player
+= na predvajalniku ni znamke
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Morda ima drugačen zaslon. Vdelana programska oprema, nastavljena za napačen zaslon, ga lahko trajno poškoduje, vrnitev na izvirno pa tega ne popravi.

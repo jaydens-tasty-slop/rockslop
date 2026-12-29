@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Aucun modèle connu de rockslop ne donne un écran correct à ce lecteur : c'en est un autre. Faites son TRIAGE, pour qu'il puisse avoir son propre Rockbox, et remettez-le à l'origine.
 the window stays open while rockslop writes to the player
 = la fenêtre reste ouverte pendant que rockslop écrit sur le lecteur
+a small round lens; it may fold up
+= un petit objectif rond; il est peut-être repliable
+Is there a round key below the screen?
+= Y a-t-il une touche ronde sous l'écran ?
+it has a camera on it
+= avec un appareil photo dessiné dessus
+count every key you can press on the sides, top and bottom, but not a slide switch
+= comptez chaque touche sur les côtés, le haut et le bas, mais pas un interrupteur coulissant
+Is there an ON/OFF slide switch on the bottom edge?
+= Y a-t-il un interrupteur coulissant ON/OFF sur la tranche du bas ?
+between the headphone jack and the USB port: a switch stays where you push it
+= entre la prise casque et le port USB: un interrupteur reste où on le pousse
+2.4" touchscreen, with a wide black border below it
+= écran tactile 2.4", avec un large bord noir en dessous
+ON/OFF slide switch on the bottom edge
+= interrupteur coulissant ON/OFF sur la tranche du bas
+Vol+, lock and Vol- on the right edge
+= Vol+, verrouillage et Vol- sur la tranche droite
+black aluminum frame and a glass back
+= cadre en aluminium noir et dos en verre
+speaker holes on the back
+= trous de haut-parleur au dos
+a small touchscreen with round corners
+= un petit écran tactile aux coins arrondis
+a round key with a camera on it below the screen
+= une touche ronde avec un appareil photo dessiné dessus, sous l'écran
+a camera on the back that folds up
+= une caméra repliable au dos
+black case
+= boîtier noir
+no brand on the player
+= aucune marque sur le lecteur
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Son écran est peut-être différent. Un firmware réglé pour un autre écran peut l'abîmer définitivement, et le retour au firmware d'origine n'y change rien.

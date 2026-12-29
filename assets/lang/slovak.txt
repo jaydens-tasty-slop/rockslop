@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = Žiadny z modelov, ktoré rockslop pozná, nedáva na tomto prehrávači správny obraz: je to iný prehrávač. Spravte triáž, aby mohol dostať vlastný Rockbox, a vráťte ho na pôvodný firmware.
 the window stays open while rockslop writes to the player
 = okno zostane otvorené, kým rockslop zapisuje do prehrávača
+a small round lens; it may fold up
+= malá okrúhla šošovka; môže byť výklopná
+Is there a round key below the screen?
+= Je pod obrazovkou okrúhle tlačidlo?
+it has a camera on it
+= je na ňom fotoaparát
+count every key you can press on the sides, top and bottom, but not a slide switch
+= spočítaj všetky tlačidlá po stranách, hore aj dole, ale nie posuvný prepínač
+Is there an ON/OFF slide switch on the bottom edge?
+= Je na spodnom okraji posuvný prepínač ON/OFF?
+between the headphone jack and the USB port: a switch stays where you push it
+= medzi konektorom slúchadiel a portom USB: prepínač ostane tam, kam ho posunieš
+2.4" touchscreen, with a wide black border below it
+= 2,4" dotyková obrazovka, pod ňou široký čierny okraj
+ON/OFF slide switch on the bottom edge
+= posuvný prepínač ON/OFF na spodnom okraji
+Vol+, lock and Vol- on the right edge
+= Vol+, zámok a Vol- na pravom okraji
+black aluminum frame and a glass back
+= čierny hliníkový rám a sklený chrbát
+speaker holes on the back
+= otvory reproduktora vzadu
+a small touchscreen with round corners
+= malá dotyková obrazovka so zaoblenými rohmi
+a round key with a camera on it below the screen
+= okrúhle tlačidlo s fotoaparátom pod obrazovkou
+a camera on the back that folds up
+= výklopná kamera vzadu
+black case
+= čierne puzdro
+no brand on the player
+= na prehrávači nie je značka
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Môže mať inú obrazovku. Firmvér nastavený pre nesprávnu obrazovku ju môže natrvalo poškodiť a návrat k pôvodnému to nenapraví.

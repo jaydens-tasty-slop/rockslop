@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop が知るどの型番でも画面が正しく出ないので、別のプレーヤーです。専用の Rockbox を作れるようトリアージして、標準に戻してください。
 the window stays open while rockslop writes to the player
 = rockslop がプレーヤーに書き込んでいる間、ウィンドウは開いたままです
+a small round lens; it may fold up
+= 小さな丸いレンズ；折りたたみ式の場合あり
+Is there a round key below the screen?
+= 画面の下に丸いキーがありますか？
+it has a camera on it
+= カメラの絵が付いています
+count every key you can press on the sides, top and bottom, but not a slide switch
+= 側面・上・下の押せるキーをすべて数えてください。ただしスライドスイッチは除きます
+Is there an ON/OFF slide switch on the bottom edge?
+= 下側面にON/OFFスライドスイッチがありますか？
+between the headphone jack and the USB port: a switch stays where you push it
+= ヘッドホン端子とUSBポートの間：スイッチは押した位置のまま
+2.4" touchscreen, with a wide black border below it
+= 2.4インチタッチスクリーン、下に太い黒枠
+ON/OFF slide switch on the bottom edge
+= 下側面にON/OFFスライドスイッチ
+Vol+, lock and Vol- on the right edge
+= 右側面に Vol+、ロック、Vol-
+black aluminum frame and a glass back
+= 黒いアルミフレームとガラスの背面
+speaker holes on the back
+= 背面にスピーカー穴
+a small touchscreen with round corners
+= 角の丸い小さなタッチスクリーン
+a round key with a camera on it below the screen
+= 画面の下にカメラの絵が付いた丸いキー
+a camera on the back that folds up
+= 背面に折りたたみ式カメラ
+black case
+= 黒い筐体
+no brand on the player
+= 本体にブランド名なし
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= 画面が違う可能性があります。画面の設定が合わないファームウェアは画面を永久に壊すことがあり、純正に戻しても直りません。

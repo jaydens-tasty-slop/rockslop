@@ -1451,3 +1451,37 @@ None of the models rockslop knows gives this player a right screen: it is anothe
 = rockslop-ek ezagutzen dituen ereduek ez dute pantaila zuzena ematen: beste erreproduzitzaile bat da. Aztertu, bere Rockbox izan dezan, eta itzuli jatorrizkora.
 the window stays open while rockslop writes to the player
 = leihoa irekita geratzen da rockslopek erreproduzigailuan idazten duen bitartean
+a small round lens; it may fold up
+= lente txiki zirkular bat; baliteke tolesgarria izatea
+Is there a round key below the screen?
+= Ba al dago tekla biribil bat pantailaren azpian?
+it has a camera on it
+= kamera baten irudia du
+count every key you can press on the sides, top and bottom, but not a slide switch
+= zenbatu alboetan, goian eta behean sakatu ditzakezun tekla guztiak, baina ez etengailu irristagarria
+Is there an ON/OFF slide switch on the bottom edge?
+= Ba al dago ON/OFF irristatze-etengailu bat beheko ertzean?
+between the headphone jack and the USB port: a switch stays where you push it
+= entzungailuen eta USB ataken artean: etengailu bat bultzatu duzun lekuan geratzen da
+2.4" touchscreen, with a wide black border below it
+= 2.4" ukimen-pantaila, azpian ertz beltz zabala duela
+ON/OFF slide switch on the bottom edge
+= ON/OFF irristatze-etengailua beheko ertzean
+Vol+, lock and Vol- on the right edge
+= Vol+, blokeoa eta Vol- eskuineko ertzean
+black aluminum frame and a glass back
+= aluminiozko marko beltza eta beirazko atzealdea
+speaker holes on the back
+= bozgorailuaren zuloak atzealdean
+a small touchscreen with round corners
+= ukimen-pantaila txikia, izkina biribilekin
+a round key with a camera on it below the screen
+= kamera baten irudia duen tekla biribila pantailaren azpian
+a camera on the back that folds up
+= kamera tolesgarria atzealdean
+black case
+= kaxa beltza
+no brand on the player
+= markarik ez erreproduzigailuan
+It may have a different screen. Firmware with the wrong screen set-up can damage the screen for good, and going back to stock doesn't undo that.
+= Beste pantaila bat izan dezake. Pantaila okerrerako prestatutako firmwareak pantaila betiko honda dezake, eta jatorrizkora itzultzeak ez du hori konpontzen.
