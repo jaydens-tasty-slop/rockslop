@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAŽA NI USPELA
 KEY TEST
 = TEST TIPK
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Ali sprednje tipke kliknejo, ko jih pritisneš? Tipke na dotik potrebujejo le prst in se ne premaknejo.
+YES, THEY CLICK
+= DA, KLIKNEJO
+NO, THEY'RE TOUCH KEYS
+= NE, SO NA DOTIK
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Roke stran od predvajalnika. Pritisni START, nato pritisni vsako tipko, ki jo rockslop imenuje, enkrat, in spusti.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NI NA TEM PREDVAJALNIKU
 I PRESSED IT, NOTHING HAPPENED
 = PRITISNIL SEM, NIČ SE NI ZGODILO
+TOUCH {0}
+= DOTAKNI SE: {0}
+MENU
+= MENI
 ANOTHER KEY NOT LISTED
 = DRUGA TIPKA, KI NI NA SEZNAMU
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

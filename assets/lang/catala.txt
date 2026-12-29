@@ -841,6 +841,12 @@ TRIAGE FAILED
 = DIAGNÒSTIC FALLIT
 KEY TEST
 = PROVA DE TECLES
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Les tecles frontals fan clic quan les prems? Les tecles tàctils només necessiten un dit a sobre i no es mouen.
+YES, THEY CLICK
+= SÍ, FAN CLIC
+NO, THEY'RE TOUCH KEYS
+= NO, SÓN TÀCTILS
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Mans fora del reproductor. Prem INICI i després prem cada tecla que rockslop anomeni, una vegada, i deixa-la anar.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NO ÉS A AQUEST REPRODUCTOR
 I PRESSED IT, NOTHING HAPPENED
 = L'HE PREMUDA, NO HA PASSAT RES
+TOUCH {0}
+= TOCA {0}
+MENU
+= MENÚ
 ANOTHER KEY NOT LISTED
 = UNA ALTRA TECLA NO LLISTADA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

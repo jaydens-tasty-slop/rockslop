@@ -841,6 +841,12 @@ TRIAGE FAILED
 = BIGO ANG TRIAGE
 KEY TEST
 = KEY TEST
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Nagki-click ba ang mga key sa harap kapag pinindot? Ang mga touch key ay daliri lang ang kailangan, at hindi gumagalaw.
+YES, THEY CLICK
+= OO, NAGKI-CLICK
+NO, THEY'RE TOUCH KEYS
+= HINDI, TOUCH KEY ANG MGA ITO
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Alisin ang kamay sa player. Pindutin ang START, saka pindutin ang bawat key na pangalanan ng rockslop, isang beses, at bitawan.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = WALA SA PLAYER NA ITO
 I PRESSED IT, NOTHING HAPPENED
 = PININDOT KO, WALANG NANGYARI
+TOUCH {0}
+= HAWAKAN ANG {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = IBANG KEY NA WALA SA LISTAHAN
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE FALLITO
 KEY TEST
 = PROVA TASTI
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= I tasti sul davanti fanno clic quando li premi? Ai tasti touch basta un dito sopra, e non si muovono.
+YES, THEY CLICK
+= SÌ, FANNO CLIC
+NO, THEY'RE TOUCH KEYS
+= NO, SONO TOUCH
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Giù le mani dal lettore. Premi AVVIA, poi premi ogni tasto che rockslop nomina, una volta, e rilascia.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NON È SU QUESTO LETTORE
 I PRESSED IT, NOTHING HAPPENED
 = L'HO PREMUTO, NULLA È SUCCESSO
+TOUCH {0}
+= TOCCA {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = UN ALTRO TASTO NON IN ELENCO
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

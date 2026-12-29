@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE FALLIDO
 KEY TEST
 = PROBA DE TECLAS
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= As teclas do frontal fan clic ao premelas? As teclas táctiles só precisan un dedo enriba e non se moven.
+YES, THEY CLICK
+= SI, FAN CLIC
+NO, THEY'RE TOUCH KEYS
+= NON, SON TÁCTILES
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Mans fóra do reprodutor. Preme INICIAR, despois preme cada tecla que rockslop nomee, unha vez, e solta.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NON ESTÁ NESTE REPRODUTOR
 I PRESSED IT, NOTHING HAPPENED
 = PREMINA, NON PASOU NADA
+TOUCH {0}
+= TOCA {0}
+MENU
+= MENÚ
 ANOTHER KEY NOT LISTED
 = OUTRA TECLA NON LISTADA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

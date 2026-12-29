@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE נכשל
 KEY TEST
 = בדיקת מקשים
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= האם הכפתורים בחזית עושים קליק בלחיצה? לכפתורי מגע מספיקה אצבע עליהם, והם לא זזים.
+YES, THEY CLICK
+= כן, הם עושים קליק
+NO, THEY'RE TOUCH KEYS
+= לא, אלה כפתורי מגע
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = הרימו ידיים מהנגן. לחצו התחל, ואז לחצו כל מקש ש-rockslop מציין, פעם אחת, ושחררו.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = לא קיים בנגן הזה
 I PRESSED IT, NOTHING HAPPENED
 = לחצתי, לא קרה כלום
+TOUCH {0}
+= געו: {0}
+MENU
+= תפריט
 ANOTHER KEY NOT LISTED
 = מקש אחר שלא ברשימה
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

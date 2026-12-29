@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE MISSLYCKADES
 KEY TEST
 = KNAPPTEST
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Klickar knapparna på framsidan när du trycker på dem? Touchknappar behöver bara ett finger på sig och rör sig inte.
+YES, THEY CLICK
+= JA, DE KLICKAR
+NO, THEY'RE TOUCH KEYS
+= NEJ, DET ÄR TOUCHKNAPPAR
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Händerna bort från spelaren. Tryck START, tryck sedan på varje knapp som rockslop nämner, en gång, och släpp.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = FINNS INTE PÅ DEN HÄR SPELAREN
 I PRESSED IT, NOTHING HAPPENED
 = JAG TRYCKTE, INGET HÄNDE
+TOUCH {0}
+= RÖR VID {0}
+MENU
+= MENY
 ANOTHER KEY NOT LISTED
 = EN ANNAN KNAPP SOM INTE FINNS I LISTAN
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

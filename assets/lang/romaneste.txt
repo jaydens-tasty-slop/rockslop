@@ -841,6 +841,12 @@ TRIAGE FAILED
 = DIAGNOSTIC EȘUAT
 KEY TEST
 = TEST TASTE
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Tastele din față fac clic când le apeși? Tastele tactile au nevoie doar de un deget pe ele și nu se mișcă.
+YES, THEY CLICK
+= DA, FAC CLIC
+NO, THEY'RE TOUCH KEYS
+= NU, SUNT TACTILE
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Mâinile jos de pe player. Apasă START, apoi apasă fiecare tastă numită de rockslop, o dată, și dă drumul.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NU EXISTĂ PE ACEST PLAYER
 I PRESSED IT, NOTHING HAPPENED
 = AM APĂSAT, NU S-A ÎNTÂMPLAT NIMIC
+TOUCH {0}
+= ATINGE {0}
+MENU
+= MENIU
 ANOTHER KEY NOT LISTED
 = ALTĂ TASTĂ, NU ESTE ÎN LISTĂ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

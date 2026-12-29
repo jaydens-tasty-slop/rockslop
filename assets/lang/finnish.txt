@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE EPÄONNISTUI
 KEY TEST
 = NÄPPÄINTESTI
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Naksahtavatko etupuolen näppäimet, kun painat niitä? Kosketusnäppäimille riittää sormi päälle, eivätkä ne liiku.
+YES, THEY CLICK
+= KYLLÄ, NE NAKSAHTAVAT
+NO, THEY'RE TOUCH KEYS
+= EI, NE OVAT KOSKETUSNÄPPÄIMIÄ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Kädet irti soittimesta. Paina START, sitten paina jokaista rockslopin nimeämää näppäintä kerran ja päästä irti.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = EI TÄSSÄ SOITTIMESSA
 I PRESSED IT, NOTHING HAPPENED
 = PAINOIN, EI TAPAHTUNUT MITÄÄN
+TOUCH {0}
+= KOSKETA {0}
+MENU
+= VALIKKO
 ANOTHER KEY NOT LISTED
 = TOINEN NÄPPÄIN, JOTA EI LUETELLA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

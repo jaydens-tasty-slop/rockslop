@@ -841,6 +841,12 @@ TRIAGE FAILED
 = AZTERKETAK HUTS EGIN DU
 KEY TEST
 = TEKLA PROBA
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Aurrealdeko teklek klik egiten dute sakatzean? Ukimen-teklek hatza gainean jartzea besterik ez dute behar, eta ez dira mugitzen.
+YES, THEY CLICK
+= BAI, KLIK EGITEN DUTE
+NO, THEY'RE TOUCH KEYS
+= EZ, UKIMEN-TEKLAK DIRA
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Eskuak erreproduzitzailetik kanpo. Sakatu HASI, eta ondoren sakatu rockslop-ek izendatzen duen tekla bakoitza, behin, eta askatu.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = EZ DAGO ERREPRODUZITZAILE HONETAN
 I PRESSED IT, NOTHING HAPPENED
 = SAKATU DUT, EZ DA ZERIK GERTATU
+TOUCH {0}
+= UKITU {0}
+MENU
+= MENUA
 ANOTHER KEY NOT LISTED
 = BESTE TEKLA BAT, ZERRENDAN EZ DAGOENA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

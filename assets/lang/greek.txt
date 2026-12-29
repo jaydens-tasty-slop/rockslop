@@ -841,6 +841,12 @@ TRIAGE FAILED
 = ΤΟ TRIAGE ΑΠΕΤΥΧΕ
 KEY TEST
 = ΔΟΚΙΜΗ ΠΛΗΚΤΡΩΝ
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Κάνουν κλικ τα μπροστινά πλήκτρα όταν τα πατάτε; Τα πλήκτρα αφής θέλουν μόνο ένα δάχτυλο πάνω τους και δεν κινούνται.
+YES, THEY CLICK
+= ΝΑΙ, ΚΑΝΟΥΝ ΚΛΙΚ
+NO, THEY'RE TOUCH KEYS
+= ΟΧΙ, ΕΙΝΑΙ ΑΦΗΣ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Αφήστε τη συσκευή. Πατήστε ΕΝΑΡΞΗ, μετά πατήστε κάθε πλήκτρο που ονομάζει το rockslop, μία φορά, και αφήστε το.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = ΔΕΝ ΥΠΑΡΧΕΙ ΣΕ ΑΥΤΗ ΤΗ ΣΥΣΚΕΥΗ
 I PRESSED IT, NOTHING HAPPENED
 = ΤΟ ΠΑΤΗΣΑ, ΔΕΝ ΕΓΙΝΕ ΤΙΠΟΤΑ
+TOUCH {0}
+= ΑΓΓΙΞΤΕ {0}
+MENU
+= ΜΕΝΟΥ
 ANOTHER KEY NOT LISTED
 = ΑΛΛΟ ΠΛΗΚΤΡΟ ΕΚΤΟΣ ΛΙΣΤΑΣ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

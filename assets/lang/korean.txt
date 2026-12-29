@@ -841,6 +841,12 @@ TRIAGE FAILED
 = 트리아지 실패
 KEY TEST
 = 키 테스트
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= 앞면 키를 누르면 클릭되나요? 터치 키는 손가락만 대면 되고 움직이지 않습니다.
+YES, THEY CLICK
+= 예, 클릭됩니다
+NO, THEY'RE TOUCH KEYS
+= 아니요, 터치 키입니다
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = 플레이어에서 손을 떼세요. 시작을 누른 다음 rockslop이 말하는 각 키를 한 번씩 누르고 떼세요.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = 이 플레이어에는 없음
 I PRESSED IT, NOTHING HAPPENED
 = 눌렀는데 반응 없음
+TOUCH {0}
+= {0} 터치하기
+MENU
+= 메뉴
 ANOTHER KEY NOT LISTED
 = 목록에 없는 다른 키
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

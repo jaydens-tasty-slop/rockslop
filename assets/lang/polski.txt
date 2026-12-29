@@ -841,6 +841,12 @@ TRIAGE FAILED
 = DIAGNOZA NIEUDANA
 KEY TEST
 = TEST PRZYCISKÓW
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Czy przednie przyciski klikają, gdy je naciskasz? Dotykowym wystarczy palec i nie ruszają się.
+YES, THEY CLICK
+= TAK, KLIKAJĄ
+NO, THEY'RE TOUCH KEYS
+= NIE, SĄ DOTYKOWE
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Ręce precz od odtwarzacza. Naciśnij START, potem naciśnij każdy przycisk, który rockslop nazwie, raz, i puść.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = BRAK NA TYM ODTWARZACZU
 I PRESSED IT, NOTHING HAPPENED
 = NACISNĄŁEM, NIC SIĘ NIE STAŁO
+TOUCH {0}
+= DOTKNIJ: {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = INNY PRZYCISK SPOZA LISTY
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE MISTÓKST
 KEY TEST
 = HNAPPAPRÓF
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Smella takkarnir framan á þegar þú ýtir á þá? Snertitakkar þurfa bara fingur á sig og hreyfast ekki.
+YES, THEY CLICK
+= JÁ, ÞEIR SMELLA
+NO, THEY'RE TOUCH KEYS
+= NEI, ÞETTA ERU SNERTITAKKAR
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Hendur af spilaranum. Ýttu á BYRJA, ýttu svo á hvern hnapp sem rockslop nefnir, einu sinni, og slepptu.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = EKKI Á ÞESSUM SPILARA
 I PRESSED IT, NOTHING HAPPENED
 = ÉG ÝTTI, EKKERT GERÐIST
+TOUCH {0}
+= SNERTU {0}
+MENU
+= VALMYND
 ANOTHER KEY NOT LISTED
 = ANNAR HNAPPUR SEM ER EKKI Á LISTANUM
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

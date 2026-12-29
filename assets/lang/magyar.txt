@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIÁZS SIKERTELEN
 KEY TEST
 = GOMBTESZT
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Kattannak az előlapi gombok, ha megnyomod őket? Az érintőgombokhoz elég hozzáérni az ujjaddal, és nem mozdulnak.
+YES, THEY CLICK
+= IGEN, KATTANNAK
+NO, THEY'RE TOUCH KEYS
+= NEM, ÉRINTŐGOMBOK
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Kezeket le a lejátszóról. Nyomd meg a START gombot, majd nyomd meg egyenként azokat a gombokat, amelyeket a rockslop megnevez, egyszer, és engedd el.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NINCS ILYEN GOMB EZEN A LEJÁTSZÓN
 I PRESSED IT, NOTHING HAPPENED
 = MEGNYOMTAM, SEMMI NEM TÖRTÉNT
+TOUCH {0}
+= ÉRINTSD MEG: {0}
+MENU
+= MENÜ
 ANOTHER KEY NOT LISTED
 = MÁSIK GOMB, AMI NINCS A LISTÁN
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

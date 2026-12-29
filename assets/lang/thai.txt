@@ -841,6 +841,12 @@ TRIAGE FAILED
 = การคัดกรองล้มเหลว
 KEY TEST
 = ทดสอบปุ่ม
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= ปุ่มด้านหน้าคลิกเมื่อกดไหม? ปุ่มสัมผัสแค่แตะนิ้วก็พอ และไม่ขยับ
+YES, THEY CLICK
+= ใช่ ปุ่มคลิก
+NO, THEY'RE TOUCH KEYS
+= ไม่ใช่ เป็นปุ่มสัมผัส
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = ปล่อยมือจากเครื่อง กด เริ่ม แล้วกดแต่ละปุ่มที่ rockslop เอ่ยชื่อ ปุ่มละหนึ่งครั้ง แล้วปล่อย
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = ไม่มีบนเครื่องนี้
 I PRESSED IT, NOTHING HAPPENED
 = กดแล้ว ไม่มีอะไรเกิดขึ้น
+TOUCH {0}
+= แตะ {0}
+MENU
+= เมนู
 ANOTHER KEY NOT LISTED
 = ปุ่มอื่นที่ไม่อยู่ในรายการ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

@@ -841,6 +841,12 @@ TRIAGE FAILED
 = فشل الفحص
 KEY TEST
 = اختبار المفاتيح
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= هل تُصدر المفاتيح الأمامية نقرة عند الضغط عليها؟ مفاتيح اللمس يكفيها وضع إصبع عليها ولا تتحرك.
+YES, THEY CLICK
+= نعم، تُصدر نقرة
+NO, THEY'RE TOUCH KEYS
+= لا، إنها مفاتيح لمس
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = ارفع يديك عن المشغّل. اضغط ابدأ، ثم اضغط كل مفتاح يسمّيه rockslop مرة واحدة، ثم اتركه.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = غير موجود في هذا المشغّل
 I PRESSED IT, NOTHING HAPPENED
 = ضغطته ولم يحدث شيء
+TOUCH {0}
+= المس {0}
+MENU
+= القائمة
 ANOTHER KEY NOT LISTED
 = مفتاح آخر غير مدرج
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

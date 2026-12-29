@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRİYAJ BAŞARISIZ
 KEY TEST
 = TUŞ TESTİ
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Ön tuşlar basınca tıklıyor mu? Dokunmatik tuşlara parmağın değmesi yeter ve oynamazlar.
+YES, THEY CLICK
+= EVET, TIKLIYORLAR
+NO, THEY'RE TOUCH KEYS
+= HAYIR, DOKUNMATİKLER
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Çalardan elini çek. BAŞLAT'a bas, sonra rockslop'un adını verdiği her tuşa bir kez bas ve bırak.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = BU ÇALARDA YOK
 I PRESSED IT, NOTHING HAPPENED
 = BASTIM, BİR ŞEY OLMADI
+TOUCH {0}
+= DOKUN: {0}
+MENU
+= MENÜ
 ANOTHER KEY NOT LISTED
 = LİSTEDE OLMAYAN BAŞKA BİR TUŞ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

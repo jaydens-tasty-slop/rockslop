@@ -944,7 +944,7 @@ impl App {
                             (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player: tap it once, don't hold it. rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID)
                         }
                         KeyStep::Ask(i, s) => (tf("PRESS {0}", &[&tr(KEY_ASK[i])]), tf("on the player, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
-                        KeyStep::Touch(i, s) => (tf("TOUCH {0}", &[&tr(KEY_TOUCH[i])]), tf("on the player's front, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
+                        KeyStep::Touch(i, s) => (tf("TOUCH {0}", &[&tr(KEY_TOUCH[i])]), tf("on the player, once, then let go: rockslop goes on when it sees it · {0} s", &[&secs(s)]), pal::ACID),
                         KeyStep::Other(_, s) => (
                             tr("ANOTHER KEY NOT LISTED").to_string(),
                             tf("press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s", &[&secs(s)]),

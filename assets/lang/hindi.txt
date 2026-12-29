@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE विफल
 KEY TEST
 = बटन परीक्षण
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= क्या आगे के बटन दबाने पर क्लिक करते हैं? टच बटन पर बस उँगली रखनी होती है, और वे हिलते नहीं।
+YES, THEY CLICK
+= हाँ, क्लिक करते हैं
+NO, THEY'RE TOUCH KEYS
+= नहीं, टच बटन हैं
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = प्लेयर से हाथ हटाएँ। शुरू दबाएँ, फिर rockslop जो भी बटन बताए उसे एक बार दबाएँ और छोड़ दें।
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = इस प्लेयर पर नहीं है
 I PRESSED IT, NOTHING HAPPENED
 = मैंने दबाया, कुछ नहीं हुआ
+TOUCH {0}
+= {0} छुएँ
+MENU
+= मेनू
 ANOTHER KEY NOT LISTED
 = एक और बटन, सूची में नहीं
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

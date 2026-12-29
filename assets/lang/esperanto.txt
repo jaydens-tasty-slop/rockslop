@@ -841,6 +841,12 @@ TRIAGE FAILED
 = DIAGNOZO MALSUKCESIS
 KEY TEST
 = KLAVA TESTO
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Ĉu la antaŭaj klavoj klakas kiam vi premas ilin? Tuŝklavoj bezonas nur fingron sur si, kaj ne moviĝas.
+YES, THEY CLICK
+= JES, ILI KLAKAS
+NO, THEY'RE TOUCH KEYS
+= NE, ILI ESTAS TUŜKLAVOJ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = For la manojn de la ludilo. Premu KOMENCI, poste premu ĉiun klavon kiun rockslop nomas, unufoje, kaj lasu ĝin.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NE ESTAS SUR ĈI TIU LUDILO
 I PRESSED IT, NOTHING HAPPENED
 = MI PREMIS, NENIO OKAZIS
+TOUCH {0}
+= TUŜU {0}
+MENU
+= MENUO
 ANOTHER KEY NOT LISTED
 = ALIA KLAVO NE LISTIGITA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

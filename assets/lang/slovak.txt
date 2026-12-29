@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIÁŽ ZLYHALA
 KEY TEST
 = TEST TLAČIDIEL
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Cvaknú predné tlačidlá, keď ich stlačíš? Dotykovým stačí priložiť prst a nehýbu sa.
+YES, THEY CLICK
+= ÁNO, CVAKNÚ
+NO, THEY'RE TOUCH KEYS
+= NIE, SÚ DOTYKOVÉ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Ruky preč od prehrávača. Stlač START, potom stlač každé tlačidlo, ktoré rockslop pomenuje, raz, a pusti.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NA TOMTO PREHRÁVAČI NIE JE
 I PRESSED IT, NOTHING HAPPENED
 = STLAČIL SOM, NIČ SA NESTALO
+TOUCH {0}
+= DOTKNI SA: {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = ĎALŠIE TLAČIDLO MIMO ZOZNAMU
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

@@ -841,6 +841,12 @@ TRIAGE FAILED
 = ДИАГНОСТИКАТА НЕУСПЕШНА
 KEY TEST
 = ТЕСТ НА БУТОНИТЕ
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Щракват ли предните бутони, когато ги натиснете? Сензорните бутони искат само допир с пръст и не се движат.
+YES, THEY CLICK
+= ДА, ЩРАКВАТ
+NO, THEY'RE TOUCH KEYS
+= НЕ, СЕНЗОРНИ СА
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Не пипайте плейъра. Натиснете СТАРТ, после натиснете всеки бутон, който rockslop назове, веднъж, и пуснете.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = НЯМА ГО НА ТОЗИ ПЛЕЙЪР
 I PRESSED IT, NOTHING HAPPENED
 = НАТИСНАХ ГО, НИЩО НЕ СТАНА
+TOUCH {0}
+= ДОКОСНЕТЕ {0}
+MENU
+= МЕНЮ
 ANOTHER KEY NOT LISTED
 = ДРУГ БУТОН, КОЙТО Е ИЗВЪН СПИСЪКА
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

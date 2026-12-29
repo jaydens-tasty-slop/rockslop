@@ -841,6 +841,12 @@ TRIAGE FAILED
 = DIAGNOSE FEHLGESCHLAGEN
 KEY TEST
 = TASTENTEST
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Klicken die Tasten auf der Vorderseite, wenn du sie drückst? Touch-Tasten brauchen nur einen Finger darauf und bewegen sich nicht.
+YES, THEY CLICK
+= JA, SIE KLICKEN
+NO, THEY'RE TOUCH KEYS
+= NEIN, ES SIND TOUCH-TASTEN
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Finger weg vom Player. Drück START, dann drück jede Taste, die rockslop nennt, einmal, und lass los.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NICHT AM PLAYER
 I PRESSED IT, NOTHING HAPPENED
 = GEDRÜCKT, NICHTS PASSIERT
+TOUCH {0}
+= {0} BERÜHREN
+MENU
+= MENÜ
 ANOTHER KEY NOT LISTED
 = WEITERE TASTE, NICHT IN DER LISTE
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

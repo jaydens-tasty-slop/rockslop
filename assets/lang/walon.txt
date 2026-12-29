@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAJE FALÎ
 KEY TEST
 = ESSAY DES BOUTS
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Les bouts do dvant clitchèt-i cwand vos les clitchîz? Les bouts a toutchî n' ont dandjî ki d' on doet, et n' bodjnut nén.
+YES, THEY CLICK
+= HÉ, I CLITCHÈT
+NO, THEY'RE TOUCH KEYS
+= NÉ, C' EST DES BOUTS A TOUTCHÎ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Mins foû do l' aparey. Clitchîz START, adon clitchîz tchaeke bout ki rockslop nome, ene fwa, et lâchîz.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NÉN SO CGU APAREY
 I PRESSED IT, NOTHING HAPPENED
 = DJ' L' Z-Î CLITCHÎ, RÉN N' A BOUDJÎ
+TOUCH {0}
+= TOUTCHÎZ {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = ON ÔTE BOUT NÉN SPITÉ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

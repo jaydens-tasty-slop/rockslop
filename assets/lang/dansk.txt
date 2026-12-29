@@ -841,6 +841,12 @@ TRIAGE FAILED
 = UNDERSØGELSE FEJLEDE
 KEY TEST
 = TASTTEST
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Klikker tasterne på forsiden, når du trykker på dem? Berøringstaster skal kun have en finger på sig og bevæger sig ikke.
+YES, THEY CLICK
+= JA, DE KLIKKER
+NO, THEY'RE TOUCH KEYS
+= NEJ, DET ER BERØRINGSTASTER
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Hænderne væk fra afspilleren. Tryk på START, og tryk derefter på hver tast, rockslop nævner, én gang, og slip.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = FINDES IKKE PÅ DENNE AFSPILLER
 I PRESSED IT, NOTHING HAPPENED
 = JEG TRYKKEDE, INTET SKETE
+TOUCH {0}
+= BERØR {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = EN ANDEN TAST, DER IKKE STÅR PÅ LISTEN
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

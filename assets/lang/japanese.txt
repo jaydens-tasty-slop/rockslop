@@ -841,6 +841,12 @@ TRIAGE FAILED
 = トリアージ失敗
 KEY TEST
 = キーテスト
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= 前面のキーは押すとクリックしますか？タッチキーは指で触れるだけで、動きません。
+YES, THEY CLICK
+= はい、クリックします
+NO, THEY'RE TOUCH KEYS
+= いいえ、タッチキーです
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = プレーヤーから手を離してください。スタートを押し、rockslop が示す各キーを1回ずつ押して離してください。
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = このプレーヤーにはない
 I PRESSED IT, NOTHING HAPPENED
 = 押したが何も起きない
+TOUCH {0}
+= {0} に触れる
+MENU
+= メニュー
 ANOTHER KEY NOT LISTED
 = リストにない別のキー
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

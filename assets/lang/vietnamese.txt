@@ -841,6 +841,12 @@ TRIAGE FAILED
 = PHÂN TÍCH LỖI
 KEY TEST
 = KIỂM TRA PHÍM
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Các phím mặt trước có kêu tách khi bấm không? Phím cảm ứng chỉ cần chạm ngón tay và không lún xuống.
+YES, THEY CLICK
+= CÓ, PHÍM KÊU TÁCH
+NO, THEY'RE TOUCH KEYS
+= KHÔNG, LÀ PHÍM CẢM ỨNG
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Bỏ tay khỏi máy. Bấm BẮT ĐẦU, rồi bấm từng phím mà rockslop nêu tên, một lần, rồi thả.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = KHÔNG CÓ TRÊN MÁY NÀY
 I PRESSED IT, NOTHING HAPPENED
 = ĐÃ BẤM, KHÔNG CÓ GÌ XẢY RA
+TOUCH {0}
+= CHẠM {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = PHÍM KHÁC KHÔNG CÓ TRONG DANH SÁCH
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

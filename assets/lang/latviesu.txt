@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE NEIZDEVĀS
 KEY TEST
 = TAUSTIŅU TESTS
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Vai priekšpuses taustiņi noklikšķ, kad tos nospied? Skārientaustiņiem pietiek ar pirkstu, un tie nekustas.
+YES, THEY CLICK
+= JĀ, TIE KLIKŠĶ
+NO, THEY'RE TOUCH KEYS
+= NĒ, TIE IR SKĀRIENTAUSTIŅI
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Rokas nost no atskaņotāja. Nospied SĀKT, tad nospied katru taustiņu, ko nosauc rockslop, vienreiz, un atlaid.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = ŠAJĀ ATSKAŅOTĀJĀ NAV
 I PRESSED IT, NOTHING HAPPENED
 = NOSPIEDU, NEKAS NENOTIKA
+TOUCH {0}
+= PIESKARIES: {0}
+MENU
+= IZVĒLNE
 ANOTHER KEY NOT LISTED
 = CITS TAUSTIŅŠ, KAS NAV SARAKSTĀ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGE MISLUKT
 KEY TEST
 = TOETSENTEST
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Klikken de toetsen op de voorkant als je ze indrukt? Aanraaktoetsen hebben alleen een vinger nodig en bewegen niet.
+YES, THEY CLICK
+= JA, ZE KLIKKEN
+NO, THEY'RE TOUCH KEYS
+= NEE, HET ZIJN AANRAAKTOETSEN
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Handen van de speler. Druk op START, druk dan op elke toets die rockslop noemt, één keer, en laat los.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NIET OP DEZE SPELER
 I PRESSED IT, NOTHING HAPPENED
 = INGEDRUKT, NIKS GEBEURD
+TOUCH {0}
+= RAAK {0} AAN
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = NOG EEN TOETS, NIET IN DE LIJST
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

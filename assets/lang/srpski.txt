@@ -841,6 +841,12 @@ TRIAGE FAILED
 = ТРИЈАЖА НЕУСПЕЛА
 KEY TEST
 = ТЕСТ ТАСТЕРА
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= Да ли предњи тастери кликну кад их притиснеш? Тастерима на додир треба само прст и не померају се.
+YES, THEY CLICK
+= ДА, КЛИКНУ
+NO, THEY'RE TOUCH KEYS
+= НЕ, НА ДОДИР СУ
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Склони руке с плејера. Притисни СТАРТ, па притисни сваки тастер који rockslop именује, једном, и пусти.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = НЕМА НА ОВОМ ПЛЕЈЕРУ
 I PRESSED IT, NOTHING HAPPENED
 = ПРИТИСНУО САМ, НИШТА СЕ НИЈЕ ДЕСИЛО
+TOUCH {0}
+= ДОДИРНИ {0}
+MENU
+= МЕНИ
 ANOTHER KEY NOT LISTED
 = ЈОШ ЈЕДАН ТАСТЕР, НИЈЕ НА ЛИСТИ
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

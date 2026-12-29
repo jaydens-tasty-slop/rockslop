@@ -841,6 +841,12 @@ TRIAGE FAILED
 = TRIAGEM FALHOU
 KEY TEST
 = TESTE DE TECLAS
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= As teclas da frente fazem clique quando você aperta? As teclas de toque só precisam de um dedo em cima e não se mexem.
+YES, THEY CLICK
+= SIM, FAZEM CLIQUE
+NO, THEY'RE TOUCH KEYS
+= NÃO, SÃO DE TOQUE
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = Tire as mãos do player. Aperte INICIAR, depois aperte cada tecla que o rockslop nomear, uma vez, e solte.
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = NÃO TEM NESTE PLAYER
 I PRESSED IT, NOTHING HAPPENED
 = APERTEI, NADA ACONTECEU
+TOUCH {0}
+= TOQUE EM {0}
+MENU
+= MENU
 ANOTHER KEY NOT LISTED
 = OUTRA TECLA FORA DA LISTA
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s

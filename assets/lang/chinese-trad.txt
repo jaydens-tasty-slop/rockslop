@@ -841,6 +841,12 @@ TRIAGE FAILED
 = 診斷失敗
 KEY TEST
 = 按鍵測試
+Do the keys on the front click when you press them? Touch keys only need a finger on them, and don't move.
+= 按下正面的按鍵時會發出喀嗒聲嗎？觸控鍵只需手指觸碰，不會移動。
+YES, THEY CLICK
+= 是，有喀嗒聲
+NO, THEY'RE TOUCH KEYS
+= 否，是觸控鍵
 Hands off the player. Press START, then press each key rockslop names, once, and let go.
 = 請把手移開。按「開始」，然後按 rockslop 點名的每個鍵，各按一次，然後放開。
 START
@@ -875,6 +881,10 @@ NOT ON THIS PLAYER
 = 此播放器上沒有
 I PRESSED IT, NOTHING HAPPENED
 = 我按了，沒有反應
+TOUCH {0}
+= 請觸碰 {0}
+MENU
+= 選單
 ANOTHER KEY NOT LISTED
 = 另一個未列出的按鍵
 press a key rockslop hasn't named, once, then let go, and note which it was: the issue asks for them in order · {0} s
