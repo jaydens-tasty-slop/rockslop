@@ -640,12 +640,14 @@ fn signs(img: &[u8]) -> Option<bool> {
     s.reset4?.then(|| s.fits() == Some(Board::Yp3A2))
 }
 
-/// Stock whose three signs are all there and are no model's, and no device
-/// record to say otherwise: another board. Nor is a YP3-T24MS's only a new
-/// version of a model its owner could name.
+/// Stock whose three signs are all there and are no model's: another board,
+/// also when its device record is a YP3's (rockbox issue 68's stock takes
+/// the YP3's version numbers; its record isn't known). A touchscreen's
+/// record still names those: a YP3-T24M's signs aren't known. Nor is a
+/// YP3-T24MS's only a new version of a model its owner could name.
 fn no_ones(img: &[u8]) -> bool {
     let s = set_up(img);
-    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none_or(|b| b == Board::Yp3T24ms) && record_of(img).is_none()
+    s.charge.and(s.key).and(s.reset4).is_some() && s.fits().is_none_or(|b| b == Board::Yp3T24ms) && !from_settings(Kind::Yp3, flag_unit(Kind::Yp3, img)).told().iter().any(|b| b.touch())
 }
 
 /// Whether a YP3-family player is only a stock version rockslop hasn't

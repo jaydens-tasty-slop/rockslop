@@ -2210,7 +2210,7 @@ mod tests {
         lay(&mut new, 0x1FC000, &crate::device::board::store("T90026"));
         let id = |f: &[u8]| there(&dir, &stands, || crate::device::board::from_image(Kind::Yp3, f));
         assert_eq!(id(&new).boards, [Board::Yp3], "{}", id(&new).why);
-        for (charge, key, agrees) in [(150_000u32, 0x5c0u32, true), (200_000, 0x150, false), (300_000, 0x50, false), (150_000, 0x111, true)] {
+        for (charge, key, agrees) in [(150_000u32, 0x5c0u32, true), (200_000, 0x150, false), (300_000, 0x50, false), (150_000, 0x111, false)] {
             let mut f = new.clone();
             lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
             // (two rows for the first key, as some stocks have)
@@ -2218,7 +2218,17 @@ mod tests {
             lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
             let id = id(&f);
             assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {key:#x}: {}", id.why);
-            assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-"), "{}", id.why);
+            assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-") == (key != 0x111), "{}", id.why);
+            // set up as no model's: another board, whoever it is taken for;
+            // refused with nothing asked
+            if key == 0x111 {
+                let (package, _) = sized(all.iter().find(|s| s.name.starts_with("YP3 (")).unwrap(), "yp3,yp3-s,yp3-a", 0xE000, &dir);
+                for model in [None, Some(Board::Yp3)] {
+                    let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: false, model, pick: model.map(|m| (m, How::Gui)), ask: Some(How::Gui), lang: None };
+                    let (r, p, asked, _) = run_asked(Player::new(Kind::Yp3, "5-1", f.clone()), c, vec![], &[], false, &dir, &stands);
+                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E158")) && p.writes.is_empty() && asked.is_empty(), "{model:?}: {r:?}");
+                }
+            }
         }
         // no record, on a table of its own: a model's signs make it a new
         // version of its stock; no model's, as rockbox issue 66's, another

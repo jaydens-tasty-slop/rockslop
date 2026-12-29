@@ -276,8 +276,7 @@ its `OPEN` list is what can still lose a boot region, with
   what is left, so nobody unplugs it.
 - The YP3-T24M is shown with the YP3-T28M's picture: it needs its own.
 - YP3-T24MS (rockbox issue 66) and P20 (rockbox issue 67), named since 12/29,
-  no Rockbox yet: the
-  P20's edges in its model are the D30's, a guess, until its owner's photo;
+  no Rockbox yet: the P20's edges in its model are the D30's, a guess;
   the YP3-T24MS's thickness. With their first packages: the P20's own TONE
   place (`sl6806::TONE_P20`) and its flag, always written; the YP3-T24MS may
   use the language slot inside its own FIRM.
