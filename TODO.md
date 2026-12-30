@@ -161,6 +161,20 @@ changes nothing on the player; Rockbox guesses at every start.
   Only builds since 12/22 (TS17) and 12/24 (TS28) answer: keep the key steps as the
   fallback. Unmount its card first. ts28 will try it before the TS28's 1.0.
 
+## Before every release
+In simulation, with the public packages, `ROCKSLOP_USB_PORT=5-1` (the made-up
+player's port; nothing real may be on it):
+- The strict suite, `CI=1 cargo test --release`: also every text in every
+  language.
+- `a_real_package_on_made_up_players` (each YP3-family model: install, update,
+  back to stock), `real_packages_keep_the_model` on our own stock backups,
+  `a_real_lark_package_there_and_back`.
+- A restore with the player's own boot loader but another partition table is
+  refused, forced or not (`stock_with_its_table_elsewhere`).
+- `packaging/released.py`'s table holds every card file of the public packages.
+- What becomes public: no names, home paths, device records, Bluetooth
+  addresses or stock bytes.
+
 ## New stock builds from users (2026-12-22)
 - MP230 (rockbox issue 42) and K177_yp3_1.6.23 (rockbox issue 44): another
   flash layout, partition table at 0x11000. Refused with E304,
