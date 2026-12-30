@@ -1447,6 +1447,18 @@ even after a key press
 = i nakon pritiska tipke
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox je postavljen na krivi model. Odaberi model svog uređaja: najvjerojatniji je prvi. Mijenja se samo model, a za to rockslop treba uređaj u načinu preuzimanja.
+DO ALL ITS KEYS WORK?
+= RADE LI SVE TIPKE?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Isprobaj svaku tipku u izbornicima Rockboxa: gore, dolje, lijevo, desno, srednju, glasnoću i dodirne tipke sprijeda, ako ih ima.
+YES, ALL OF THEM
+= DA, SVE
+NO, NOT ALL
+= NE, NE SVE
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Hoćeš li nam reći što radi, a što ne? Šalje se samo ovo, na GitHub, gdje to svatko može pročitati. Tamo ti treba račun, a tekst možeš promijeniti prije slanja.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= ovo je YP3-CPR: Rockbox još ne može čitati njegove prednje dodirne tipke, pa ne bi mogao koristiti izbornike. TRIAGE pomaže da prorade. Ako je Rockbox već na njemu: VRATI NA TVORNIČKI. Ništa nije zapisano
 THIS VERSION IS NEW TO US
 = OVA VERZIJA NAM JE NOVA
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

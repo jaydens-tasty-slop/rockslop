@@ -1447,6 +1447,18 @@ even after a key press
 = kể cả sau khi nhấn phím
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox đang đặt sai mẫu. Chọn đúng mẫu máy của bạn: mẫu có khả năng nhất đứng đầu. Chỉ mẫu máy thay đổi, và rockslop cần máy ở chế độ tải xuống để làm việc đó.
+DO ALL ITS KEYS WORK?
+= MỌI PHÍM ĐỀU HOẠT ĐỘNG CHỨ?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Hãy thử từng phím trong menu của Rockbox: lên, xuống, trái, phải, phím giữa, âm lượng và các phím cảm ứng ở mặt trước, nếu có.
+YES, ALL OF THEM
+= CÓ, TẤT CẢ
+NO, NOT ALL
+= KHÔNG, KHÔNG PHẢI TẤT CẢ
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Bạn cho chúng tôi biết cái gì hoạt động và cái gì không nhé? Chỉ chừng này được gửi, lên GitHub, nơi ai cũng đọc được. Bạn cần tài khoản ở đó và có thể sửa nội dung trước khi gửi.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= đây là YP3-CPR: Rockbox chưa đọc được các phím cảm ứng ở mặt trước, nên bạn sẽ không dùng được menu. PHÂN TÍCH giúp chúng hoạt động được. Nếu máy đã có Rockbox: VỀ LẠI GỐC. Chưa ghi gì cả
 THIS VERSION IS NEW TO US
 = PHIÊN BẢN NÀY CÒN MỚI VỚI CHÚNG TÔI
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

@@ -1447,6 +1447,18 @@ even after a key press
 = även efter en knapptryckning
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox är inställt på fel modell. Välj den modell din spelare är: den troligaste står först. Bara modellen ändras, och för det behöver rockslop spelaren i nedladdningsläge.
+DO ALL ITS KEYS WORK?
+= FUNGERAR ALLA KNAPPAR?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Prova varje knapp i Rockbox menyer: upp, ner, vänster, höger, mittknappen, volymen och eventuella pekknappar på framsidan.
+YES, ALL OF THEM
+= JA, ALLA
+NO, NOT ALL
+= NEJ, INTE ALLA
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Vill du berätta för oss vad som fungerar och vad som inte gör det? Bara detta skickas, på GitHub, där alla kan läsa det. Du behöver ett konto där och kan ändra texten innan du skickar.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= det här är en YP3-CPR: Rockbox kan inte läsa pekknapparna på framsidan än, så du skulle inte kunna använda menyerna. TRIAGE hjälper till att få dem att fungera. Om Rockbox redan finns på den: TILLBAKA TILL ORIGINAL. Inget skrevs
 THIS VERSION IS NEW TO US
 = DEN HÄR VERSIONEN ÄR NY FÖR OSS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

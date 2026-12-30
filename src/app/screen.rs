@@ -13,6 +13,9 @@ pub(super) enum ScreenAsk {
     Asked(Board),
     /// every model tried, and none of them right
     Stuck,
+    /// its screen is right, on a stock version rockslop doesn't list: do
+    /// all its keys work?
+    Keys,
     /// a model is right, on a stock version rockslop doesn't list: would
     /// the user report it?
     Report,
@@ -25,7 +28,7 @@ impl App {
         self.known = o.known.clone();
         if let (Some(new), Some(f)) = (&o.new, o.model) {
             let rockbox = self.pkg.as_ref().map(|p| p.version.clone()).unwrap_or_default();
-            self.news = Some(newstock::Report { new: new.clone(), picked: f.board, screens: Vec::new(), keys: Vec::new(), rockbox });
+            self.news = Some(newstock::Report { new: new.clone(), picked: f.board, screens: Vec::new(), keys: Vec::new(), keys_work: None, rockbox });
         }
         if let Some(n) = &mut self.news {
             n.keys.extend(o.keys.iter().cloned());
@@ -51,7 +54,7 @@ impl App {
         if s == Shows::Right {
             self.tried.clear();
             if self.news.as_ref().is_some_and(|n| !newstock::asked(n.new.unit)) {
-                self.screen_ask = ScreenAsk::Report;
+                self.screen_ask = ScreenAsk::Keys;
             }
             return;
         }
@@ -61,6 +64,36 @@ impl App {
             self.screen_ask = ScreenAsk::Stuck;
         } else {
             self.repick_open = true;
+        }
+    }
+
+    /// Whether all its keys work; then the report, whichever it is.
+    pub(super) fn keys_work(&mut self, all: bool) {
+        rockslop::log::line("KEYS", if all { "all work in Rockbox" } else { "not all work in Rockbox" });
+        if let Some(n) = &mut self.news {
+            n.keys_work = Some(all);
+        }
+        self.screen_ask = ScreenAsk::Report;
+    }
+
+    fn keys_panel(&mut self, r: Rect, a: f32) {
+        ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("DO ALL ITS KEYS WORK?"), pal::AMBER, a, self.time);
+        let (x, w) = (r.x + 22.0, r.w - 44.0);
+        let mut y = r.y + 54.0;
+        let say = tr("Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.");
+        for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(6) {
+            text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
+            y += 18.0;
+        }
+        y += 8.0;
+        for (k, label) in [tr("YES, ALL OF THEM"), tr("NO, NOT ALL"), tr("NOT NOW")].into_iter().enumerate() {
+            if ui::button(&mut self.ui, &self.g, Rect::new(x, y, w, 40.0), label, Tone::Secondary, a, true) {
+                match k {
+                    2 => self.screen_ask = ScreenAsk::Off,
+                    _ => self.keys_work(k == 0),
+                }
+            }
+            y += 50.0;
         }
     }
 
@@ -74,7 +107,7 @@ impl App {
         ui::header(&self.g, vec2(r.x + 22.0, r.y + 26.0), r.w - 44.0, tr("THIS VERSION IS NEW TO US"), pal::AMBER, a, self.time);
         let (x, w) = (r.x + 22.0, r.w - 44.0);
         let mut y = r.y + 54.0;
-        let say = tr("Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.");
+        let say = if n.title().starts_with("Works") { tr("Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.") } else { tr("Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.") };
         for l in ui::wrap(&self.g, Face::Mono, say, 13.0, w).iter().take(5) {
             text::draw(&self.g, Face::Mono, l, vec2(x, y), 13.0, pal::alpha(pal::ICE, a), Align::Left);
             y += 18.0;
@@ -124,8 +157,10 @@ impl App {
     pub(super) fn screen_panel(&mut self, r: Rect, a: f32) {
         ui::fill_convex(&ui::chamfer(r, 14.0), Color::new(0.0, 0.0, 0.02, 0.97 * a));
         ui::panel(r, pal::AMBER, a);
-        if self.screen_ask == ScreenAsk::Report {
-            return self.report_panel(r, a);
+        match self.screen_ask {
+            ScreenAsk::Keys => return self.keys_panel(r, a),
+            ScreenAsk::Report => return self.report_panel(r, a),
+            _ => {}
         }
         let stuck = self.screen_ask == ScreenAsk::Stuck;
         let head = if stuck { tr("NO MODEL FITS") } else { tr("WHAT DOES ITS SCREEN SHOW?") };

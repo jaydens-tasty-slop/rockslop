@@ -1447,6 +1447,18 @@ even after a key press
 = også efter et tastetryk
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox er sat til den forkerte model. Vælg din afspillers model: den mest sandsynlige står først. Kun modellen ændres, og rockslop kræver downloadtilstand.
+DO ALL ITS KEYS WORK?
+= VIRKER ALLE TASTERNE?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Prøv alle taster i Rockbox' menuer: op, ned, venstre, højre, midtertasten, lydstyrke og eventuelle touch-taster på forsiden.
+YES, ALL OF THEM
+= JA, ALLE
+NO, NOT ALL
+= NEJ, IKKE ALLE
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Vil du fortælle os, hvad der virker, og hvad der ikke gør? Kun dette sendes, på GitHub, hvor alle kan læse det. Du skal have en konto der og kan ændre teksten, før du sender den.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= dette er en YP3-CPR: Rockbox kan endnu ikke læse touch-tasterne på forsiden, så du kunne ikke bruge menuerne. UNDERSØG DEN hjælper med at få dem til at virke. Er Rockbox allerede på den: TILBAGE TIL ORIGINAL. Intet blev skrevet
 THIS VERSION IS NEW TO US
 = DENNE VERSION ER NY FOR OS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

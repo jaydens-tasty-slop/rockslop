@@ -1447,6 +1447,18 @@ even after a key press
 = kahit pumindot na ng key
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Mali ang modelong nakatakda sa Rockbox. Piliin ang modelo ng player mo: nasa una ang pinakamalamang. Modelo lang ang nagbabago, at kailangan ng rockslop ang player sa download mode para dito.
+DO ALL ITS KEYS WORK?
+= GUMAGANA BA ANG LAHAT NG KEY?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Subukan ang bawat key sa mga menu ng Rockbox: pataas, pababa, kaliwa, kanan, ang gitnang key, volume, at anumang touch key sa harap.
+YES, ALL OF THEM
+= OO, LAHAT
+NO, NOT ALL
+= HINDI, HINDI LAHAT
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Sasabihin mo ba sa amin kung ano ang gumagana at ano ang hindi? Ito lang ang ipinapadala, sa GitHub, kung saan mababasa ng lahat. Kailangan mo ng account doon, at mababago mo ang teksto bago ipadala.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= YP3-CPR ito: hindi pa nababasa ng Rockbox ang mga touch key sa harap nito, kaya hindi mo magagamit ang mga menu. Tumutulong ang TRIAGE para gumana ang mga ito. Kung may Rockbox na ito: BUMALIK SA STOCK. Walang naisulat
 THIS VERSION IS NEW TO US
 = BAGO SA AMIN ANG BERSYONG ITO
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

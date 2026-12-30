@@ -1447,6 +1447,18 @@ even after a key press
 = minme après aveur tchôkî so on boton
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox est metou so on mwais modèle. Tchoezixhoz l' ci d' voste aparey: li pus probåve est l' prumî. Seulmint l' modèle candje, et rockslop a dandjî di l' aparey e mode tcherdjaedje po çoula.
+DO ALL ITS KEYS WORK?
+= EST-CE KI TOTES LES TOTCHES ROTÈT ?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Sayîz tchaeke totche dins les menus da Rockbox: hôt, bas, hintche, droete, li cene do mitan, li volume, eyet les totches a aduzer pa dvant, s' i gn a.
+YES, ALL OF THEM
+= OYI, TOTES
+NO, NOT ALL
+= NONA, NÉN TOTES
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Nos dirîz ce ki va et ce ki n' va nén ? C' est tot çou k' est evoyî, so GitHub, wice ki tot l' monde pout lére. I vos fåt on conte la, et vos poloz candjî l' tecse divant d' l' evoyî.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= c' est on YP3-CPR: Rockbox ni sait nén co lére ses totches a aduzer pa dvant, dabôr vos n' sårîz nén vos siervi des menus. TRIAJE aide a les fé roter. Si Rockbox est ddja dssus: RIVENU A L' ORIDJINE. Ri n' a stî scrit
 THIS VERSION IS NEW TO US
 = CISSE VÊRSION EST NOVE POR NOS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

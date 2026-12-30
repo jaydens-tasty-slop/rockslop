@@ -1447,6 +1447,18 @@ even after a key press
 = 按键后也是黑的
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox 设置的型号不对。请选择你的播放器型号：最可能的排在最前。只更改型号，为此 rockslop 需要播放器处于下载模式。
+DO ALL ITS KEYS WORK?
+= 所有按键都能用吗？
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= 在 Rockbox 菜单中试试每个按键：上、下、左、右、中间键、音量键，以及正面的触摸键（如果有）。
+YES, ALL OF THEM
+= 是，全部能用
+NO, NOT ALL
+= 不，不是全部
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 愿意告诉我们哪些能用、哪些不能用吗？发送的只有这些内容，发到 GitHub，所有人都能看到。你需要有那里的账号，发送前可以修改文字。
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= 这是 YP3-CPR：Rockbox 还无法读取它正面的触摸键，因此你无法使用菜单。“诊断它”有助于让它们可用。如果已经装了 Rockbox，请选择“恢复原厂”。未写入任何数据
 THIS VERSION IS NEW TO US
 = 这个版本我们还没见过
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

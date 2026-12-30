@@ -1447,6 +1447,18 @@ even after a key press
 = 키를 눌러도 그대로
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox가 잘못된 모델로 설정되어 있습니다. 플레이어의 모델을 고르세요. 가장 유력한 것이 맨 앞입니다. 모델만 바뀌며, 이를 위해 rockslop은 플레이어가 다운로드 모드여야 합니다.
+DO ALL ITS KEYS WORK?
+= 모든 키가 작동하나요?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Rockbox 메뉴에서 모든 키를 눌러 보세요: 위, 아래, 왼쪽, 오른쪽, 가운데 키, 음량, 그리고 앞면에 터치 키가 있으면 그것도.
+YES, ALL OF THEM
+= 예, 모두 작동합니다
+NO, NOT ALL
+= 아니요, 일부만 작동합니다
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 무엇이 되고 무엇이 안 되는지 알려 주시겠어요? 누구나 읽을 수 있는 GitHub에 이 내용만 보냅니다. GitHub 계정이 필요하며, 보내기 전에 글을 고칠 수 있습니다.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= 이 플레이어는 YP3-CPR입니다: Rockbox가 아직 앞면 터치 키를 읽지 못해 메뉴를 사용할 수 없습니다. "트리아지" 기능이 키를 작동시키는 데 도움이 됩니다. 이미 Rockbox가 설치되어 있으면 "정품 복원" 버튼을 누르세요. 아무것도 기록되지 않았습니다
 THIS VERSION IS NEW TO US
 = 처음 보는 버전입니다
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

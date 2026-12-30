@@ -1447,6 +1447,18 @@ even after a key press
 = gombnyomás után is
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = A Rockbox rossz modellre van állítva. Válaszd azt, ami a lejátszód: a legvalószínűbb az első. Csak a modell változik, és ehhez a rockslop-nak letöltő módban kell látnia a lejátszót.
+DO ALL ITS KEYS WORK?
+= MINDEN GOMB MŰKÖDIK?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Próbálj ki minden gombot a Rockbox menüiben: fel, le, balra, jobbra, a középső gomb, a hangerő és az előlap érintőgombjai, ha vannak.
+YES, ALL OF THEM
+= IGEN, MINDEGYIK
+NO, NOT ALL
+= NEM, NEM MIND
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Elmondod nekünk, mi működik és mi nem? Csak ennyi megy el, a GitHub-ra, ahol bárki elolvashatja. Fiók kell hozzá, és küldés előtt átírhatod a szöveget.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= ez egy YP3-CPR: a Rockbox még nem tudja olvasni az előlapi érintőgombjait, ezért nem tudnád használni a menüket. Ez segít működésre bírni őket: TRIÁZS. Ha már Rockbox van rajta: VISSZA A GYÁRIRA. Semmi sem íródott
 THIS VERSION IS NEW TO US
 = EZ A VERZIÓ ÚJ NEKÜNK
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

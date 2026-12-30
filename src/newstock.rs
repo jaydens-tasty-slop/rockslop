@@ -75,6 +75,8 @@ pub struct Report {
     pub screens: Vec<(Board, Shows)>,
     /// the keys' readings, if they were tested
     pub keys: Vec<String>,
+    /// whether all its keys work in Rockbox, by its owner's word
+    pub keys_work: Option<bool>,
     pub rockbox: String,
 }
 
@@ -89,9 +91,29 @@ impl Report {
         self.screens.iter().map(|(b, s)| format!("{}: {}", b.name(), word(*s))).collect::<Vec<_>>().join(", ")
     }
 
+    /// Whether rockslop read a press of any key it asked for. A front whose
+    /// touch keys Rockbox can't read shows by this alone: its screen may
+    /// well be right (the YP3-CPR's was).
+    pub fn key_seen(&self) -> bool {
+        self.keys.iter().any(|k| !k.starts_with("at rest") && (k.contains("0x") || k.contains("pad")))
+    }
+
+    /// Whether this may go in rockslop's list of known stocks, or why not.
+    pub fn for_the_list(&self) -> Result<(), &'static str> {
+        match () {
+            _ if self.worked().is_none() => Err("no screen was right"),
+            _ if self.keys_work != Some(true) => Err("not all keys are said to work"),
+            _ if !self.key_seen() => Err("no key press was read"),
+            _ if self.new.stock.is_none() => Err("its stock wasn't read"),
+            _ => Ok(()),
+        }
+    }
+
     pub fn title(&self) -> String {
         let short = format!("stock {:x}", self.new.firm.1);
         match self.worked() {
+            Some(b) if self.keys_work == Some(false) => format!("Screen right, keys not: {}, {short}", b.name()),
+            Some(b) if !self.keys.is_empty() && !self.key_seen() => format!("Screen right, no key seen: {}, {short}", b.name()),
             Some(b) => format!("Works: {}, {short}", b.name()),
             None => format!("No model fits: {short}"),
         }
@@ -110,6 +132,8 @@ impl Report {
             s += &format!("screen as {}: {}\n", b.name(), word(*shows));
         }
         s += &format!("keys: {}\n", if self.keys.is_empty() { "not tested".into() } else { self.keys.join(", ") });
+        s += &format!("all keys work in Rockbox: {}\n", self.keys_work.map_or("not asked", |y| if y { "yes" } else { "no" }));
+        s += &format!("for the list of known stocks: {}\n", self.for_the_list().map_or_else(|why| format!("no, {why}"), |_| "yes".into()));
         s + &format!("Rockbox: {}\nrockslop: {}\n", self.rockbox, crate::VERSION)
     }
 
@@ -173,12 +197,25 @@ mod tests {
         put(0x20000, b"yp3_2.0.0 2604221652\0");
         let unit = 0xdead_beef;
         let new = NewStock::of(&img, unit, true).unwrap();
-        let r = Report { new: new.clone(), picked: Board::Yp3S, screens: vec![(Board::Yp3S, Shows::Garbled), (Board::Yp3A, Shows::Right)], keys: vec!["RIGHT 0x001".into()], rockbox: "abc-261226".into() };
+        let r = Report { new: new.clone(), picked: Board::Yp3S, screens: vec![(Board::Yp3S, Shows::Garbled), (Board::Yp3A, Shows::Right)], keys: vec!["RIGHT 0x001".into()], keys_work: Some(true), rockbox: "abc-261226".into() };
         assert_eq!(r.title(), "Works: YP3-A, stock 1b0000");
         let t = r.text();
         assert!(t.contains("model picked: YP3-S\nmodel that worked: YP3-A\nscreen as YP3-S: garbled\nscreen as YP3-A: right\n"), "{t}");
         assert!(t.contains("stock version: yp3_2.0.0 2604221652\n") && t.contains("keys: RIGHT 0x001\n"));
         assert!(!t.to_lowercase().contains("deadbeef") && !t.contains('/') && !t.contains('\\'), "{t}");
+        // only a stock whose keys were read, and work, may be listed
+        assert!(r.for_the_list().is_ok() && t.contains("for the list of known stocks: yes\n"));
+        for (keys, work, title) in [
+            (vec!["at rest 0xdaf", "RIGHT not pressed in time"], Some(true), "Screen right, no key seen: YP3-A, stock 1b0000"),
+            (vec!["at rest 0xdaf", "RIGHT pressed, but nothing seen"], Some(true), "Screen right, no key seen: YP3-A, stock 1b0000"),
+            (vec!["at rest 0xff0", "RIGHT 0x001"], Some(false), "Screen right, keys not: YP3-A, stock 1b0000"),
+            (vec!["at rest 0xff0", "RIGHT 0x001"], None, "Works: YP3-A, stock 1b0000"),
+            (vec![], Some(true), "Works: YP3-A, stock 1b0000"),
+        ] {
+            let r = Report { keys: keys.iter().map(|k| k.to_string()).collect(), keys_work: work, ..r.clone() };
+            assert_eq!(r.title(), title);
+            assert!(r.for_the_list().is_err() && r.text().contains("for the list of known stocks: no, "), "{keys:?}");
+        }
         // another unit with the same stock: the same text
         img[0x1FC000..].fill(0x77);
         img[0x1FB000..0x1FB024].fill(0x33);

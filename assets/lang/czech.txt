@@ -1447,6 +1447,18 @@ even after a key press
 = i po stisknutí tlačítka
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox má nastaven špatný model. Vyber model svého přehrávače: nejpravděpodobnější je první. Mění se jen model a rockslop k tomu potřebuje režim stahování.
+DO ALL ITS KEYS WORK?
+= FUNGUJÍ VŠECHNA TLAČÍTKA?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Vyzkoušej v nabídkách Rockboxu každé tlačítko: nahoru, dolů, doleva, doprava, prostřední, hlasitost a případná dotyková tlačítka vpředu.
+YES, ALL OF THEM
+= ANO, VŠECHNA
+NO, NOT ALL
+= NE, NE VŠECHNA
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Řekneš nám, co funguje a co ne? Odesílá se jen toto, na GitHub, kde si to může přečíst každý. Potřebuješ tam účet a text můžeš před odesláním upravit.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= toto je YP3-CPR: Rockbox zatím neumí číst jeho přední dotyková tlačítka, takže by nešlo ovládat nabídky. DIAGNOSTIKA je pomůže zprovoznit. Pokud už v něm Rockbox je: ZPĚT NA ORIGINÁL. Nic nebylo zapsáno
 THIS VERSION IS NEW TO US
 = TUTO VERZI JEŠTĚ NEZNÁME
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

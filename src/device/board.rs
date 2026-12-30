@@ -506,7 +506,11 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
         _ if new_version(kind, img) => {
             let id = from_settings(kind, flag_unit(kind, img));
             let len = super::flag::firm_len(super::flag::table_of(kind, img)).unwrap_or(0);
-            let like = if len == T24M_LEN { ", the length the YP3-T24M's has" } else { "" };
+            let like = match len {
+                T24M_LEN => ", the length the YP3-T24M's has",
+                _ if cpr_table(kind, img) => ", the YP3-CPR's, which has touch keys on the front",
+                _ => "",
+            };
             let new = format!("{what}, a stock version rockslop hasn't seen (firmware length 0x{len:x}{like})");
             // its set-up is another model's than its record says: neither is
             // believed, its owner is asked
@@ -698,6 +702,26 @@ pub fn new_version(kind: Kind, img: &[u8]) -> bool {
         && !no_ones(img)
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
         && record_known(img)
+}
+
+/// The partition table (up to FIRM's length, 0x1b0d88) of the YP3-CPR: a
+/// YP3-S's screen, but touch keys on the front, which Rockbox doesn't read
+/// (rockbox issues 69 and 70, one player). Nobody has its flash yet, so
+/// whether a YP3-S has this table too isn't known: one whose Right key is
+/// seen is taken for a new version like any other.
+const CPR_TABLE: &str = "cd38cdb0f3828ac8990612d50340591b5bd63e72540ef1114721b328e9c4a8a1";
+
+/// Whether a player has the YP3-CPR's partition table.
+pub fn cpr_table(kind: Kind, img: &[u8]) -> bool {
+    new_version(kind, img) && img.get(0xD000..0xD01C).is_some_and(|t| backup::digest(t) == CPR_TABLE)
+}
+
+/// The refusal for a YP3-CPR. The user may go ahead anyway, as a YP3-S.
+pub fn front_keys() -> String {
+    err!(
+        E309,
+        "this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written"
+    )
 }
 
 /// A boot loader and partition table rockslop lists, with stock it

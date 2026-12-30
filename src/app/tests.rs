@@ -456,7 +456,10 @@ fn a_new_version_is_reported_once() {
     b.app.repicked(Board::Yp3A);
     b.until("the flag", |a| a.screen == Screen::Complete);
     b.app.shows(Shows::Right);
-    assert_eq!(b.app.screen_ask, ScreenAsk::Report);
+    assert_eq!(b.app.screen_ask, ScreenAsk::Keys, "the screen alone doesn't make it work");
+    b.app.keys_work(false);
+    assert_eq!((b.app.screen_ask, b.app.news.as_ref().unwrap().title().as_str()), (ScreenAsk::Report, "Screen right, keys not: YP3-A, stock 1a4c00"));
+    b.app.keys_work(true);
     let n = b.app.news.clone().unwrap();
     assert_eq!(n.title(), "Works: YP3-A, stock 1a4c00");
     assert!(n.text().contains("model picked: YP3-S\nmodel that worked: YP3-A\n") && n.text().contains("keys: RIGHT 0x001\n"));

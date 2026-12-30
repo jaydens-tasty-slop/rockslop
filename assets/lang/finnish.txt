@@ -1447,6 +1447,18 @@ even after a key press
 = myös näppäimen painamisen jälkeen
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockboxiin on asetettu väärä malli. Valitse soittimesi malli: todennäköisin on ensimmäisenä. Vain malli muuttuu, ja rockslop tarvitsee siihen soittimen lataustilassa.
+DO ALL ITS KEYS WORK?
+= TOIMIVATKO KAIKKI NÄPPÄIMET?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Kokeile jokaista näppäintä Rockboxin valikoissa: ylös, alas, vasen, oikea, keskinäppäin, äänenvoimakkuus ja mahdolliset etupuolen kosketusnäppäimet.
+YES, ALL OF THEM
+= KYLLÄ, KAIKKI
+NO, NOT ALL
+= EI, EIVÄT KAIKKI
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Kerrotko meille, mikä toimii ja mikä ei? Vain tämä lähetetään GitHubiin, jossa kaikki voivat lukea sen. Tarvitset sinne tilin, ja voit muokata tekstiä ennen lähettämistä.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= tämä on YP3-CPR: Rockbox ei osaa vielä lukea sen etupuolen kosketusnäppäimiä, joten valikoita ei voisi käyttää. TRIAGE auttaa saamaan ne toimimaan. Jos siinä on jo Rockbox: PALAUTA TEHDAS. Mitään ei kirjoitettu
 THIS VERSION IS NEW TO US
 = TÄMÄ VERSIO ON MEILLE UUSI
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

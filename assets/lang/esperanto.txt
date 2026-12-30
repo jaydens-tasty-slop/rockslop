@@ -1447,6 +1447,18 @@ even after a key press
 = eĉ post klavopremo
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox estas agordita al malĝusta modelo. Elektu tiun de via ludilo: la plej verŝajna estas unua. Ŝanĝiĝas nur la modelo, kaj rockslop bezonas por tio elŝutan modon.
+DO ALL ITS KEYS WORK?
+= ĈU ĈIUJ KLAVOJ FUNKCIAS?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Provu ĉiun klavon en la menuoj de Rockbox: supren, malsupren, maldekstren, dekstren, la mezan, laŭtecon, kaj tuŝklavojn sur la fronto, se ĝi havas ilin.
+YES, ALL OF THEM
+= JES, ĈIUJ
+NO, NOT ALL
+= NE, NE ĈIUJ
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ĉu vi diros al ni, kio funkcias kaj kio ne? Sendiĝas nur ĉi tio, ĉe GitHub, kie ĉiuj povas legi ĝin. Vi bezonas konton tie, kaj povas ŝanĝi la tekston antaŭ ol sendi.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= ĉi tio estas YP3-CPR: Rockbox ankoraŭ ne povas legi ĝiajn frontajn tuŝklavojn, do vi ne povus uzi la menuojn. DIAGNOZI helpas funkciigi ilin. Se Rockbox jam estas en ĝi: REEN AL FABRIKA. Nenio estis skribita
 THIS VERSION IS NEW TO US
 = ĈI TIU VERSIO ESTAS NOVA POR NI
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

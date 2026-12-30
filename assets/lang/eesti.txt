@@ -1447,6 +1447,18 @@ even after a key press
 = ka pärast nupuvajutust
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox on seatud valele mudelile. Vali oma mängija mudel: tõenäoseim on esimene. Muutub ainult mudel ja rockslop vajab selleks laadimisrežiimi.
+DO ALL ITS KEYS WORK?
+= KAS KÕIK NUPUD TÖÖTAVAD?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Proovi Rockboxi menüüdes iga nuppu: üles, alla, vasakule, paremale, keskmine, helitugevus ja esikülje puutenupud, kui neid on.
+YES, ALL OF THEM
+= JAH, KÕIK
+NO, NOT ALL
+= EI, MITTE KÕIK
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Kas ütled meile, mis töötab ja mis mitte? Saadetakse ainult see, GitHubi, kus kõik saavad seda lugeda. Sul on seal kontot vaja ja teksti saad enne saatmist muuta.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= see on YP3-CPR: Rockbox ei oska selle esikülje puutenuppe veel lugeda, nii et menüüsid ei saaks kasutada. DIAGNOOSI aitab need tööle saada. Kui Rockbox on juba peal: TAGASI TEHASESSE. Midagi ei kirjutatud
 THIS VERSION IS NEW TO US
 = SEE VERSIOON ON MEILE UUS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

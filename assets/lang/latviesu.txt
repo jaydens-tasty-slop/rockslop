@@ -1447,6 +1447,18 @@ even after a key press
 = arī pēc taustiņa nospiešanas
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox ir iestatīts uz nepareizu modeli. Izvēlies sava atskaņotāja modeli: ticamākais ir pirmais. Mainās tikai modelis, un tam rockslop vajag atskaņotāju lejupielādes režīmā.
+DO ALL ITS KEYS WORK?
+= VAI STRĀDĀ VISI TAUSTIŅI?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Izmēģini katru taustiņu Rockbox izvēlnēs: augšup, lejup, pa kreisi, pa labi, vidējo, skaļumu un priekšpuses skārientaustiņus, ja tādi ir.
+YES, ALL OF THEM
+= JĀ, VISI
+NO, NOT ALL
+= NĒ, NE VISI
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Vai pastāstīsi mums, kas strādā un kas ne? Tiek nosūtīts tikai šis, uz GitHub, kur to var lasīt visi. Tur vajag kontu, un pirms sūtīšanas vari mainīt tekstu.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= šis ir YP3-CPR: Rockbox vēl neprot nolasīt tā priekšpuses skārientaustiņus, tāpēc izvēlnes nevarētu lietot. TRIAGE palīdz panākt, lai tie strādā. Ja Rockbox tajā jau ir: ATGRIEZT RŪPN.. Nekas netika rakstīts
 THIS VERSION IS NEW TO US
 = ŠĪ VERSIJA MUMS IR JAUNA
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

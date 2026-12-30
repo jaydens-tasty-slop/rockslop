@@ -1447,6 +1447,18 @@ even after a key press
 = ook na een druk op een toets
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox staat op het verkeerde model. Kies het model van je speler: het waarschijnlijkste staat eerst. Alleen het model verandert, en daarvoor heeft rockslop de speler in downloadmodus nodig.
+DO ALL ITS KEYS WORK?
+= WERKEN ALLE TOETSEN?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Probeer elke toets in de menu's van Rockbox: omhoog, omlaag, links, rechts, de middelste, het volume en eventuele aanraaktoetsen vooraan.
+YES, ALL OF THEM
+= JA, ALLEMAAL
+NO, NOT ALL
+= NEE, NIET ALLEMAAL
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Vertel je ons wat werkt en wat niet? Alleen dit wordt verstuurd, op GitHub, waar iedereen het kan lezen. Je hebt daar een account nodig, en kunt de tekst vooraf aanpassen.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= dit is een YP3-CPR: Rockbox kan de aanraaktoetsen vooraan nog niet lezen, dus je zou de menu's niet kunnen gebruiken. TRIAGE helpt om ze aan de praat te krijgen. Staat Rockbox er al op: TERUG NAAR ORIGINEEL. Er is niets geschreven
 THIS VERSION IS NEW TO US
 = DEZE VERSIE IS NIEUW VOOR ONS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

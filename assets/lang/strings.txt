@@ -608,6 +608,8 @@ this player's flash at 0x{0} is not what the package was built for; nothing was 
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 # the same of an install; the last sentence is the one under THIS IS A BAD IDEA
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+# E309, a player with touch keys Rockbox can't read; TRIAGE IT and RETURN TO STOCK are buttons
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
 the package has no firmware image
 this accessible build has no voice file, so the player would be silent
 the card needs {0} MiB free; it has {1} MiB
@@ -1034,6 +1036,11 @@ even after a key press
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 # after an install on a stock version rockslop doesn't know, once the screen
 # is right: the text of a GitHub issue is under it, in English
+DO ALL ITS KEYS WORK?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+YES, ALL OF THEM
+NO, NOT ALL
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
 THIS VERSION IS NEW TO US
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
 OPEN THE FORM

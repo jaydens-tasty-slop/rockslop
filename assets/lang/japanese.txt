@@ -1447,6 +1447,18 @@ even after a key press
 = キーを押しても変わらない
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox の型番設定が違います。お使いの型番を選んでください。可能性が高い順です。変わるのは型番だけで、そのため rockslop はプレーヤーがダウンロード モードである必要があります。
+DO ALL ITS KEYS WORK?
+= すべてのキーが使えますか？
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Rockbox のメニューですべてのキーを試してください：上、下、左、右、中央キー、音量キー、前面にタッチキーがあればそれも。
+YES, ALL OF THEM
+= はい、すべて使えます
+NO, NOT ALL
+= いいえ、使えないキーがあります
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= 何が動いて何が動かないか、教えてもらえますか？送るのはこの内容だけで、誰でも読める GitHub に送ります。GitHub のアカウントが必要で、送る前に文章を変更できます。
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= これは YP3-CPR です：Rockbox は前面のタッチキーをまだ読み取れないため、メニューを操作できません。「トリアージ」は、キーを使えるようにするのに役立ちます。すでに Rockbox が入っている場合は「標準に戻す」を選んでください。何も書き込まれていません
 THIS VERSION IS NEW TO US
 = 初めて見るバージョンです
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

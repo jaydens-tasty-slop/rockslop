@@ -1447,6 +1447,18 @@ even after a key press
 = net paspaudus klavišą
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox nustatytas ne tam modeliui. Pasirinkite, koks yra jūsų grotuvas: labiausiai tikėtinas yra pirmas. Keičiasi tik modelis, o tam rockslop reikia, kad grotuvas būtų atsisiuntimo režime.
+DO ALL ITS KEYS WORK?
+= AR VEIKIA VISI MYGTUKAI?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Išbandyk kiekvieną mygtuką Rockbox meniu: aukštyn, žemyn, kairėn, dešinėn, vidurinį, garsumo ir priekinius jutiklinius mygtukus, jei jų yra.
+YES, ALL OF THEM
+= TAIP, VISI
+NO, NOT ALL
+= NE, NE VISI
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ar papasakosi mums, kas veikia, o kas ne? Siunčiama tik tai, į GitHub, kur tai gali skaityti visi. Ten reikia paskyros, o tekstą prieš siųsdami galite pakeisti.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= tai YP3-CPR: Rockbox dar nemoka nuskaityti jo priekinių jutiklinių mygtukų, todėl negalėtum naudotis meniu. DIAGNOZUOK padeda juos paleisti. Jei Rockbox jame jau yra: GRĮŽTI Į GAMYKL.. Nieko neįrašyta
 THIS VERSION IS NEW TO US
 = ŠI VERSIJA MUMS NAUJA
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

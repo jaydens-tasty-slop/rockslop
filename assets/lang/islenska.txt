@@ -1447,6 +1447,18 @@ even after a key press
 = líka eftir að ýtt er á takka
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox er stillt á ranga gerð. Veldu gerð spilarans þíns: sú líklegasta er fyrst. Aðeins gerðin breytist og til þess þarf rockslop spilarann í niðurhalshami.
+DO ALL ITS KEYS WORK?
+= VIRKA ALLIR HNAPPAR?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Prófaðu alla hnappa í valmyndum Rockbox: upp, niður, vinstri, hægri, miðjuhnappinn, hljóðstyrk og snertihnappa að framan, ef þeir eru til staðar.
+YES, ALL OF THEM
+= JÁ, ALLIR
+NO, NOT ALL
+= NEI, EKKI ALLIR
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Viltu segja okkur hvað virkar og hvað ekki? Aðeins þetta er sent, á GitHub, þar sem allir geta lesið það. Þú þarft aðgang þar og getur breytt textanum áður en þú sendir hann.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= þetta er YP3-CPR: Rockbox getur ekki enn lesið snertihnappana að framan, svo þú gætir ekki notað valmyndirnar. TRIAGE hjálpar til við að fá þá til að virka. Ef Rockbox er þegar á honum: AFTUR Í UPPRUNA. Engu var skrifað
 THIS VERSION IS NEW TO US
 = VIÐ ÞEKKJUM EKKI ÞESSA ÚTGÁFU
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

@@ -1447,6 +1447,18 @@ even after a key press
 = даже после нажатия кнопки
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = В Rockbox задана не та модель. Выберите модель вашего плеера: самая вероятная идёт первой. Меняется только модель, и для этого rockslop нужен плеер в режиме загрузки.
+DO ALL ITS KEYS WORK?
+= ВСЕ КНОПКИ РАБОТАЮТ?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Попробуй каждую кнопку в меню Rockbox: вверх, вниз, влево, вправо, среднюю, громкость и сенсорные кнопки спереди, если они есть.
+YES, ALL OF THEM
+= ДА, ВСЕ
+NO, NOT ALL
+= НЕТ, НЕ ВСЕ
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Расскажешь нам, что работает, а что нет? Отправляется только это, на GitHub, где прочесть может каждый. Там нужна учётная запись; текст перед отправкой можно изменить.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= это YP3-CPR: Rockbox пока не умеет читать его передние сенсорные кнопки, так что пользоваться меню не получится. ДИАГНОСТИКА помогает заставить их работать. Если Rockbox на нём уже есть: ВЕРНУТЬ ШТАТНУЮ. Ничего не записано
 THIS VERSION IS NEW TO US
 = ЭТА ВЕРСИЯ НАМ ЕЩЁ НЕ ЗНАКОМА
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

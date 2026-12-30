@@ -500,6 +500,7 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
             flag_room(cur)?;
         }
         match &id.boards[..] {
+            [] if board::cpr_table(kind, cur) => Err(board::front_keys()),
             [] if new => Ok("none: a new stock version, and its owner is asked which model it is".into()),
             [] => Err(board::unknown(&id)),
             b => Ok(format!("none, with a package for the {}", names(b))),
@@ -1303,6 +1304,21 @@ impl Real {
         // (forced past its other checks, a player with a table rockslop
         // doesn't know still gets those of its partitions)
         let unlisted = new || kind == Kind::Yp3 && backup::boot(kind, &cur) == backup::Boot::Unknown;
+        // a YP3-CPR: its front keys do nothing in Rockbox. One whose Right
+        // is seen is no such player; forced, it goes on as the YP3-S, whose
+        // screen it has, and nothing is asked
+        let as_yp3s = any_board && board::cpr_table(kind, &cur);
+        if let (false, true, Dev::Yp3(y)) = (any_board, board::cpr_table(kind, &cur), &mut d) {
+            if ask.is_none() || !right_seen(y, ev)? {
+                ev.past(board::front_keys())?;
+            }
+        }
+        let (ask, asking) = if as_yp3s { (None, flag::Question::None) } else { (ask, asking) };
+        if as_yp3s {
+            pick = Some((board::Board::Yp3S, picked.map_or(flag::How::Cli, |p| p.1)));
+            id = board::Ident { boards: vec![board::Board::Yp3S], why: format!("{}, taken as the YP3-S", id.why), ..id };
+            ev.warn("a YP3-CPR: flashing it as a YP3-S, as asked. Its front keys won't work in Rockbox");
+        }
         if new {
             flag_room(&cur)?;
             if ask.is_none() && pick.is_none() && id.boards.is_empty() && !(any_board && new_stock.is_some()) {
@@ -1498,7 +1514,8 @@ impl Real {
         out.other = d.other(written_flag, out.fresh);
         out.known.clone_from(&told);
         self.owed.remove(&kind);
-        if new {
+        // (a YP3-CPR's is known, and doesn't work)
+        if new && !as_yp3s {
             out.new = crate::newstock::NewStock::of(&cur, backup::fingerprint(kind, &cur), bk.stock);
         }
         if kind == Kind::Yp3 && !pkg.files.is_empty() {
@@ -1990,6 +2007,19 @@ fn key_check(y: &mut Yp3, b: board::Board, ev: &Sink) -> Result<Option<board::Bo
     Ok(is)
 }
 
+/// Whether Right, pressed once, shows on the pads or the ladder: a touch key
+/// doesn't.
+fn right_seen(y: &mut Yp3, ev: &Sink) -> Result<bool, String> {
+    if !sl6801_triage::ladder_on(y)? {
+        ev.warn("the key ladder's ADC didn't start: the key check can't tell");
+        return Ok(false);
+    }
+    pressed(y, ev, |y, ev, t0, pulls| {
+        let idle = at_rest(y, ev, t0, pulls)?;
+        Ok(one_key(y, ev, t0, pulls, &idle, "RIGHT")?.flatten().is_some())
+    })
+}
+
 /// `f`, with the pads' pulls put back after it, whatever happened.
 fn pressed<T>(y: &mut Yp3, ev: &Sink, f: impl FnOnce(&mut Yp3, &Sink, Instant, &sl6801_triage::Pulls) -> Result<T, String>) -> Result<T, String> {
     let pulls = sl6801_triage::pulls(y)?;
@@ -2024,16 +2054,14 @@ fn one_key(y: &mut Yp3, ev: &Sink, t0: Instant, pulls: &sl6801_triage::Pulls, id
         return Ok(Some(Some(sl6801_triage::Press { ladder: Some(l), pad_up: false, pad_dn: false })));
     }
     let (said, samples) = ask(y, ev, t0, true, pulls, idle, &|s| KeyStep::Ask(k, s))?;
-    let got = match said {
-        Said::Got(KeyGot::NotOnPlayer) => Some(None),
-        Said::Got(KeyGot::Seen) => sl6801_triage::press(&samples, idle).map(Some),
-        _ => None,
+    let (got, none) = match said {
+        Said::Got(KeyGot::NotOnPlayer) => (Some(None), "not on the player"),
+        Said::Got(KeyGot::Seen) => (sl6801_triage::press(&samples, idle).map(Some), "pressed, but nothing seen"),
+        Said::Got(_) => (None, "pressed, but nothing seen"),
+        Said::Timeout => (None, "not pressed in time"),
+        Said::NoMore => (None, "skipped"),
     };
-    let read = match got {
-        Some(Some(p)) => p.read(),
-        Some(None) => "not on the player".into(),
-        None => "not seen".into(),
-    };
+    let read = got.flatten().map_or(none.into(), |p| p.read());
     ev.info(format!("key {name}: {read} (at rest 0x{:03x})", idle.at.ladder));
     if y.keys.is_empty() {
         y.keys.push(format!("at rest 0x{:03x}", idle.at.ladder));

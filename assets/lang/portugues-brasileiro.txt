@@ -1447,6 +1447,18 @@ even after a key press
 = mesmo depois de apertar uma tecla
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = O Rockbox está configurado para o modelo errado. Escolha o do seu player: o mais provável é o primeiro. Só o modelo muda, e para isso o rockslop precisa do player em modo download.
+DO ALL ITS KEYS WORK?
+= TODOS OS BOTÕES FUNCIONAM?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Teste cada botão nos menus do Rockbox: cima, baixo, esquerda, direita, o do centro, o volume e os botões de toque na frente, se houver.
+YES, ALL OF THEM
+= SIM, TODOS
+NO, NOT ALL
+= NÃO, NEM TODOS
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Quer nos contar o que funciona e o que não? Só isto é enviado, no GitHub, onde todos podem ler. Você precisa de uma conta lá e pode mudar o texto antes de enviar.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= este é um YP3-CPR: o Rockbox ainda não consegue ler os botões de toque da frente, então você não poderia usar os menus. TRIAGEM ajuda a fazê-los funcionar. Se ele já tem Rockbox: VOLTAR AO ORIGINAL. Nada foi gravado
 THIS VERSION IS NEW TO US
 = ESTA VERSÃO É NOVA PARA NÓS
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

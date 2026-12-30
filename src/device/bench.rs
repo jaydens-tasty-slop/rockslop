@@ -1840,6 +1840,58 @@ mod tests {
         refused(run(&new((0xE000, 0x1ee000), None), gui(Board::Yp3, false), vec![Pick(Board::Yp3)], false), "E167");
     }
 
+    /// A YP3-CPR (rockbox issues 69 and 70): its Right is a touch key, which
+    /// nothing shows, so an ordinary install stops. Forced, it goes on as a
+    /// YP3-S, its backup first, asks nothing and is reported to nobody; and
+    /// its stock goes back. One with its table whose Right is seen is asked
+    /// for its model, as any new version.
+    #[test]
+    fn a_yp3_cpr() {
+        use flag::How::Gui;
+        let (all, stands) = shapes();
+        let dir = scratch("cpr");
+        let (package, _) = sized(all.iter().find(|s| s.name.starts_with("YP3 ")).unwrap(), "yp3,yp3-s,yp3-a", 0xE000, &dir);
+        let s = sl6801("YP3-CPR", 1000, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x1b0d88));
+        let mut stands = stands;
+        stands.insert(hex(&sha256(&s.flash[0xD000..0xD01C])), "cd38cdb0f3828ac8990612d50340591b5bd63e72540ef1114721b328e9c4a8a1".into());
+        let stands = Rc::new(stands);
+        let go = |flash: &[u8], idle: u32, keys: &[(&'static str, u32)], any_board: bool, ask, answers, data: &Path| {
+            let p = Player::new(Kind::Yp3, "5-1", flash.to_vec());
+            p.ladder.store(idle, std::sync::atomic::Ordering::Relaxed);
+            std::fs::create_dir_all(data).unwrap();
+            let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(Board::Yp3S), pick: Some((Board::Yp3S, Gui)), ask, lang: None };
+            run_asked(p, c, answers, keys, false, data, &stands)
+        };
+        // not on the player, by its owner's word; or nobody to ask
+        for ask in [Some(Gui), None] {
+            let (r, p, asked, _) = go(&s.flash, 0xdaf, &[], false, ask, vec![], &dir.join("no"));
+            let e = r.unwrap_err();
+            assert!(e.starts_with("E309") && e.contains("TRIAGE IT") && e.contains("RETURN TO STOCK"), "{e}");
+            assert!(p.writes.is_empty() && asked.is_empty());
+        }
+        assert!(there(&dir, &stands, || super::super::real::verdict(Kind::Yp3, &s.flash, &super::super::board::from_image(Kind::Yp3, &s.flash), None)).contains("E309"));
+        // anyway
+        let data = dir.join("anyway");
+        let (r, p, asked, warned) = go(&s.flash, 0xdaf, &[], true, Some(Gui), vec![], &data);
+        assert_eq!((r, asked), (Ok(()), vec![]));
+        assert!(warned.iter().any(|w| w.contains("front keys won't work")), "{warned:?}");
+        let f = flag::on(Kind::Yp3, &p.flash).unwrap();
+        assert_eq!((f.board, f.how), (Board::Yp3S, Gui), "never a known build's: that sets the charge current");
+        assert!(p.flash[..0xE000] == s.flash[..0xE000]);
+        let kept = named_stock(&data);
+        assert_eq!(kept.len(), 1);
+        // the same again with Rockbox on it: its table still tells
+        assert!(go(&p.flash, 0xdaf, &[], false, Some(Gui), vec![], &data).0.is_err_and(|e| e.starts_with("E309")));
+        let back = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
+        let (r, p) = run(Player::new(Kind::Yp3, "5-1", p.flash), back, false, &data, &stands);
+        assert!(r == Ok(()) && p.flash == s.flash, "{r:?}");
+        // its Right is seen: a YP3-S for all rockslop knows, and its owner says
+        let (r, p, asked, _) = go(&s.flash, 0xff0, &[("RIGHT", 0x1c)], false, Some(Gui), vec![ModelInput::Pick(Board::Yp3S)], &dir.join("seen"));
+        assert_eq!(r, Ok(()));
+        assert!(matches!(asked[..], [ModelStep::Ask { new: true, .. }]), "{asked:?}");
+        assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| f.board), Some(Board::Yp3S));
+    }
+
     /// The keys of a YP3-S or YP3-A against its pick, as pressed: at our
     /// players' levels, and at those of a YP3-A with a further load on its
     /// ladder (made-up flash; its table is one rockslop hasn't seen).
@@ -2178,6 +2230,34 @@ mod tests {
         assert!(r.is_ok(), "{r:?}");
         assert!(p.flash == std::fs::read(&stock).unwrap(), "every byte is the stock's again");
         println!("back to stock: every byte as it was");
+    }
+
+    /// A real TS17 or TS28 package on that player's own stock image: the
+    /// install, the same again as an update, and back to stock.
+    /// `ROCKSLOP_LARK=STOCK.bin,PACKAGE.tar.xz`
+    #[test]
+    #[ignore]
+    fn a_real_lark_package_there_and_back() {
+        let var = std::env::var("ROCKSLOP_LARK").expect("ROCKSLOP_LARK=STOCK.bin,PACKAGE.tar.xz");
+        let (stock, package) = var.split_once(',').unwrap();
+        let (was, stands, dir) = (std::fs::read(stock).unwrap(), Rc::new(HashMap::new()), scratch("lark"));
+        let images = crate::pkg::Package::open(Path::new(package)).unwrap().read_flash().unwrap();
+        let mut now = was.clone();
+        for step in ["install", "update"] {
+            let (r, p) = run(Player::new(Kind::Ts17, "5-1", now), flash(Kind::Ts17, package.into(), false), false, &dir, &stands);
+            assert!(r.is_ok() || r == Err("no card on the bench".into()), "{step}: {r:?}");
+            let changed: Vec<usize> = (0..was.len() / 0x1000).filter(|i| was[i * 0x1000..][..0x1000] != p.flash[i * 0x1000..][..0x1000]).collect();
+            println!("{step}: {} writes, sectors changed from stock: {} ({:#x}..{:#x})", p.writes.len(), changed.len(), changed[0] * 0x1000, (changed[changed.len() - 1] + 1) * 0x1000);
+            let end = images.iter().map(|(s, d)| s.offset as usize + d.len()).max().unwrap();
+            // rockslop's stub, then the package's image, and nothing else
+            assert_eq!((changed[0] * 0x1000, images[0].0.offset), (ts17::SYS as usize, ts17::APP), "{step}");
+            assert!(changed.last().unwrap() * 0x1000 < end, "{step}: past the package's image");
+            now = p.flash;
+        }
+        let c = Cmd::Restore { kind: Kind::Ts17, image: stock.into(), force: false, unsummed: true };
+        let (r, p) = run(Player::new(Kind::Ts17, "5-1", now), c, false, &dir, &stands);
+        assert!(r == Ok(()) && p.flash == was, "{r:?}");
+        println!("back to stock, every byte");
     }
 
     /// The YP3-A2 looks like a YP3-A, and only its flash or its keys tell:
@@ -3194,7 +3274,7 @@ mod tests {
             let members: Vec<_> = images.iter().map(|(seg, d)| (format!("flash/0x{:08x}.bin", seg.offset), d)).collect();
             let file = data.join("package.tar.xz");
             std::fs::write(&file, package_of(&m, &members.iter().map(|(n, d)| (n.as_str(), &d[..])).collect::<Vec<_>>())).unwrap();
-            let (r, p) = job(s, flash(Kind::Yp3, file, false), false, &data, &stands);
+            let (r, p) = job(s, flash(Kind::Yp3, file.clone(), false), false, &data, &stands);
             let its = boards.iter().any(|b| s.name.starts_with(&format!("{} (", Board::from_id(b).unwrap().name())));
             if !its {
                 assert!(p.writes.is_empty() && r.as_ref().is_err_and(|e| e.starts_with("E156") || e.starts_with("E159")), "{}: {r:?}", s.name);
@@ -3213,12 +3293,16 @@ mod tests {
             assert!(p.flash[..0xe000] == s.flash[..0xe000] && p.flash[0x1fc000..] == s.flash[0x1fc000..], "{}", s.name);
             let other: Vec<_> = p.writes.iter().filter(|w| w.0 as usize >= end).map(|w| format!("{:#x}", w.0)).collect();
             println!("{}: sectors written past it: {}", s.name, other.join(" "));
+            // the same package again, over Rockbox: an update
             let own = named_stock(&data).remove(0);
-            let on = Shape { flash: p.flash, ..s.clone() };
-            let (r, p) = job(&on, Cmd::Restore { kind: Kind::Yp3, image: own, force: false, unsummed: false }, false, &data, &stands);
+            let now = Shape { flash: p.flash, ..s.clone() };
+            let (r, p) = job(&now, flash(Kind::Yp3, file.clone(), false), false, &data, &stands);
+            assert!(r.is_ok() || r == Err("no card on the bench".into()), "{}: {r:?}", s.name);
+            assert!(p.flash == now.flash, "{}: an update to itself changes nothing", s.name);
+            let (r, p) = job(&now, Cmd::Restore { kind: Kind::Yp3, image: own, force: false, unsummed: false }, false, &data, &stands);
             assert_eq!(r, Ok(()), "{}", s.name);
             assert!(p.flash == s.flash, "{}: every byte is the stock's again", s.name);
-            println!("{}: back to stock, every byte", s.name);
+            println!("{}: updated, and back to stock, every byte", s.name);
         }
         assert!(on > 0, "a model of {boards:?} is on the bench");
     }

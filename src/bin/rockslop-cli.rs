@@ -1373,7 +1373,7 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let ask = (kind == Kind::Yp3 && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask, lang: o.player_lang.clone() });
     run(&mut h, true, Some(path)).map_err(|e| {
-        if e.starts_with("E158") || e.starts_with("E303") {
+        if ["E158", "E303", "E309"].iter().any(|c| e.starts_with(c)) {
             let risk = if kind == Kind::Yp4 { format!("\n{}", rockslop::device::SCREEN_RISK) } else { String::new() };
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board{risk}")
         } else if e.starts_with("E304") {
@@ -2009,8 +2009,8 @@ fn run_for(h: &mut Hub, job: bool, package: Option<&Path>, fit: &mut Vec<backup:
                     if let (Some(new), Some(f)) = (out.new, out.model) {
                         // (for whoever opens it: once it's right)
                         let rockbox = package.and_then(|p| Package::open(p).ok()).and_then(|p| p.get("version").map(str::to_string)).unwrap_or_default();
-                        let r = rockslop::newstock::Report { new, picked: f.board, screens: Vec::new(), keys: out.keys, rockbox };
-                        println!("rockslop hasn't seen this stock version before. If Rockbox works on the player, you can tell us on GitHub, where everyone can read it. This is all that is sent:\n{}To send it, open:\n{}", r.text(), r.url());
+                        let r = rockslop::newstock::Report { new, picked: f.board, screens: Vec::new(), keys: out.keys, keys_work: None, rockbox };
+                        println!("rockslop hasn't seen this stock version before. If its screen is right and all its keys work in Rockbox, you can tell us on GitHub, where everyone can read it. This is all that is sent:\n{}To send it, open:\n{}", r.text(), r.url());
                     }
                     return Ok(());
                 }

@@ -1447,6 +1447,18 @@ even after a key press
 = bir tuşa basıldıktan sonra bile
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox yanlış modele ayarlı. Çalarınızın modelini seçin: en olası olan ilk sırada. Yalnızca model değişir ve rockslop bunun için çaların indirme modunda olmasını ister.
+DO ALL ITS KEYS WORK?
+= BÜTÜN TUŞLAR ÇALIŞIYOR MU?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Rockbox menülerinde her tuşu dene: yukarı, aşağı, sol, sağ, orta tuş, ses ve varsa ön yüzdeki dokunmatik tuşlar.
+YES, ALL OF THEM
+= EVET, HEPSİ
+NO, NOT ALL
+= HAYIR, HEPSİ DEĞİL
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Neyin çalışıp neyin çalışmadığını bize söyler misin? Yalnızca bu, herkesin okuyabildiği GitHub'a gönderilir. Orada hesap gerekir; göndermeden önce metni değiştirebilirsiniz.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= bu bir YP3-CPR: Rockbox ön yüzdeki dokunmatik tuşlarını henüz okuyamıyor, bu yüzden menüleri kullanamazsın. TRİYAJ onların çalışmasına yardımcı olur. İçinde zaten Rockbox varsa: ORİJİNALE DÖN. Hiçbir şey yazılmadı
 THIS VERSION IS NEW TO US
 = BU SÜRÜM BİZİM İÇİN YENİ
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

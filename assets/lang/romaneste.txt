@@ -1447,6 +1447,18 @@ even after a key press
 = chiar și după apăsarea unei taste
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox este setat pe modelul greșit. Alegeți modelul playerului dvs.: cel mai probabil este primul. Se schimbă doar modelul, iar pentru asta rockslop are nevoie ca playerul să fie în mod download.
+DO ALL ITS KEYS WORK?
+= MERG TOATE TASTELE?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Încearcă fiecare tastă în meniurile Rockbox: sus, jos, stânga, dreapta, tasta din mijloc, volumul și tastele tactile din față, dacă are.
+YES, ALL OF THEM
+= DA, TOATE
+NO, NOT ALL
+= NU, NU TOATE
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ne spui ce merge și ce nu? Doar atât se trimite, pe GitHub, unde oricine poate citi. Aveți nevoie de un cont acolo și puteți schimba textul înainte de trimitere.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= acesta este un YP3-CPR: Rockbox încă nu poate citi tastele tactile din față, așa că n-ai putea folosi meniurile. DIAGNOSTICHEAZĂ ajută să le facem să meargă. Dacă are deja Rockbox: ÎNAPOI LA ORIGINAL. Nu s-a scris nimic
 THIS VERSION IS NEW TO US
 = VERSIUNEA ASTA E NOUĂ PENTRU NOI
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

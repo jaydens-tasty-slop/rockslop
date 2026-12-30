@@ -1447,6 +1447,18 @@ even after a key press
 = बटन दबाने के बाद भी
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox गलत मॉडल पर सेट है। अपने प्लेयर वाला मॉडल चुनें: सबसे संभावित पहले है। बस मॉडल बदलता है, और इसके लिए rockslop को प्लेयर डाउनलोड मोड में चाहिए।
+DO ALL ITS KEYS WORK?
+= क्या सभी बटन काम करते हैं?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Rockbox के मेनू में हर बटन आज़माएँ: ऊपर, नीचे, बाएँ, दाएँ, बीच का बटन, वॉल्यूम, और सामने के टच बटन, अगर हों।
+YES, ALL OF THEM
+= हाँ, सभी
+NO, NOT ALL
+= नहीं, सभी नहीं
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= क्या आप हमें बताएँगे कि क्या काम करता है और क्या नहीं? बस यही GitHub पर भेजा जाता है, जहाँ सब पढ़ सकते हैं। वहाँ खाता चाहिए, और भेजने से पहले आप टेक्स्ट बदल सकते हैं।
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= यह YP3-CPR है: Rockbox अभी इसके सामने के टच बटन नहीं पढ़ सकता, इसलिए आप मेनू इस्तेमाल नहीं कर पाएँगे। TRIAGE उन्हें चालू करने में मदद करता है। अगर इसमें Rockbox पहले से है, तो स्टॉक पर लौटें। कुछ नहीं लिखा गया
 THIS VERSION IS NEW TO US
 = यह वर्शन हमारे लिए नया है
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

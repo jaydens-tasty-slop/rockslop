@@ -1447,6 +1447,18 @@ even after a key press
 = แม้กดปุ่มแล้ว
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox ตั้งเป็นรุ่นที่ผิด เลือกรุ่นที่ตรงกับเครื่องของคุณ: รุ่นที่น่าจะใช่ที่สุดอยู่แรก เปลี่ยนแค่รุ่นเท่านั้น และ rockslop ต้องให้เครื่องอยู่ในโหมดดาวน์โหลด
+DO ALL ITS KEYS WORK?
+= ปุ่มทุกปุ่มใช้ได้ไหม
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= ลองกดทุกปุ่มในเมนูของ Rockbox: ขึ้น ลง ซ้าย ขวา ปุ่มกลาง ปุ่มเสียง และปุ่มสัมผัสด้านหน้า ถ้ามี
+YES, ALL OF THEM
+= ใช่ ทุกปุ่ม
+NO, NOT ALL
+= ไม่ ไม่ใช่ทุกปุ่ม
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= ช่วยบอกเราหน่อยไหมว่าอะไรใช้ได้และอะไรใช้ไม่ได้ ส่งเฉพาะข้อมูลนี้ไปที่ GitHub ซึ่งทุกคนอ่านได้ คุณต้องมีบัญชีที่นั่น และแก้ข้อความก่อนส่งได้
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= นี่คือ YP3-CPR: Rockbox ยังอ่านปุ่มสัมผัสด้านหน้าไม่ได้ คุณจึงใช้เมนูไม่ได้ “คัดกรอง” ช่วยให้ปุ่มใช้งานได้ในอนาคต ถ้ามี Rockbox อยู่ในเครื่องแล้ว ให้เลือก “กลับเป็นต้นฉบับ” ยังไม่ได้เขียนอะไร
 THIS VERSION IS NEW TO US
 = เรายังไม่รู้จักเวอร์ชันนี้
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

@@ -1447,6 +1447,18 @@ even after a key press
 = дори след натискане на бутон
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox е настроен за грешен модел. Избери модела на своя плеър: най-вероятният е първи. Сменя се само моделът и за това rockslop иска режим на изтегляне.
+DO ALL ITS KEYS WORK?
+= РАБОТЯТ ЛИ ВСИЧКИ БУТОНИ?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= Пробвай всеки бутон в менютата на Rockbox: нагоре, надолу, наляво, надясно, средния, силата на звука и сензорните бутони отпред, ако има.
+YES, ALL OF THEM
+= ДА, ВСИЧКИ
+NO, NOT ALL
+= НЕ, НЕ ВСИЧКИ
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= Ще ни кажеш ли какво работи и какво не? Изпраща се само това, в GitHub, където всеки може да го чете. Трябва ти акаунт там и можеш да смениш текста, преди да го изпратиш.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= това е YP3-CPR: Rockbox още не може да чете сензорните му бутони отпред, така че няма да можеш да ползваш менютата. ДИАГНОСТИКА помага да заработят. Ако Rockbox вече е на него: КЪМ ЗАВОДСКИ. Нищо не е записано
 THIS VERSION IS NEW TO US
 = ТАЗИ ВЕРСИЯ Е НОВА ЗА НАС
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.

@@ -1447,6 +1447,18 @@ even after a key press
 = גם אחרי לחיצה על מקש
 Rockbox is set to the wrong model. Pick the one your player is: the likeliest is first. Only the model changes, and rockslop needs the player in download mode for that.
 = Rockbox מוגדר לדגם שגוי. בחר את הדגם של הנגן שלך: הסביר ביותר מופיע ראשון. רק הדגם משתנה, ולשם כך rockslop צריך את הנגן במצב הורדה.
+DO ALL ITS KEYS WORK?
+= כל המקשים עובדים?
+Try every key in Rockbox's menus: up, down, left, right, the centre key, volume, and any touch keys on the front.
+= נסה כל מקש בתפריטים של Rockbox: למעלה, למטה, שמאלה, ימינה, המקש המרכזי, עוצמת הקול, ומקשי מגע בחזית אם יש.
+YES, ALL OF THEM
+= כן, כולם
+NO, NOT ALL
+= לא, לא כולם
+Tell us what works and what doesn't? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
+= תספר לנו מה עובד ומה לא? רק זה נשלח, ל-GitHub, שם כולם יכולים לקרוא. צריך חשבון שם, ואפשר לשנות את הטקסט לפני השליחה.
+this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
+= זה YP3-CPR: ‏Rockbox עוד לא יודע לקרוא את מקשי המגע שבחזית, ולכן לא תוכל להשתמש בתפריטים. TRIAGE עוזר לגרום להם לעבוד. אם Rockbox כבר מותקן בו: חזרה למקורי. לא נכתב דבר
 THIS VERSION IS NEW TO US
 = הגרסה הזו חדשה לנו
 Tell us it works? This is all that is sent, on GitHub, where everyone can read it. You need an account there, and can change the text before you send it.
