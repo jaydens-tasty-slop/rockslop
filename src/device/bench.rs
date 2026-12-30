@@ -797,6 +797,15 @@ mod tests {
                     refused(&o, &own, any, off, &["E304"]);
                     refused(&o, &theirs, any, off, &["E304"]);
                 }
+                // rockbox issue 71's player: the MP230's boot loader and FIRM
+                // length, with another stock, so another checksum of it
+                let mut o = Shape { name: "the MP230's loader, unknown stock".into(), ..s.clone() };
+                lay(&mut o.flash, 0x12000, &noise(71, 0x100000));
+                words(&mut o.flash, 0x12004, &[2_403_221_802]);
+                words(&mut o.flash, 0x1101c, &[0x1234]);
+                for p in [&own, &theirs, &for_all] {
+                    refused(&o, p, any, off, &["E304"]);
+                }
             }
         }
         // its header's own word (0x1c) is the unit's, and changes nothing
