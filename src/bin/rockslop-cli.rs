@@ -1376,6 +1376,8 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
         if e.starts_with("E158") || e.starts_with("E303") {
             let risk = if kind == Kind::Yp4 { format!("\n{}", rockslop::device::SCREEN_RISK) } else { String::new() };
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board{risk}")
+        } else if e.starts_with("E304") {
+            format!("{e}\nto triage it: rockslop-cli triage")
         } else if let Some(b) = Board::ALL.into_iter().find(|b| e.starts_with("E159") && e.contains(&format!("the {} isn't", b.name())) && has_test_build(*b)) {
             format!("{e}\nthere is a test build for it: rockslop-cli flash {}", b.id())
         } else {

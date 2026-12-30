@@ -280,7 +280,8 @@ pub fn what(kind: Kind, b: &Backup) -> String {
                 false if rockbox_in(kind, &img) => "Rockbox in it",
                 false => "not whole stock firmware",
             };
-            format!("{model}, {holds}")
+            let v = version(kind, &img).filter(|_| holds == "stock").map_or(String::new(), |v| format!(" {v}"));
+            format!("{model}, {holds}{v}")
         }
     }
 }
@@ -332,7 +333,9 @@ pub fn is_stock(kind: Kind, img: &[u8]) -> bool {
     }
     let at = match kind {
         Kind::Ts17 => super::ts17::RESCUE,
-        Kind::Yp3 | Kind::Yp4 => window(kind, img).map_or(kind.geometry().writable.0, |w| w.0),
+        // (another flash layout's firmware starts further up)
+        Kind::Yp3 => super::yp3::firmware_at(img),
+        Kind::Yp4 => window(kind, img).map_or(kind.geometry().writable.0, |w| w.0),
     } as usize;
     let first = img.get(at..at + kind.geometry().sector as usize).unwrap_or_default();
     !rockbox_in(kind, img) && !marks_unfinished(kind, first) && !(kind == Kind::Yp4 && whole(img) == Some(false))
@@ -393,6 +396,36 @@ fn altered(kind: Kind, img: &[u8], fp: u32, here: &[(Backup, Vec<u8>)]) -> bool 
 /// itself, and by the unit's own backups here.
 pub fn is_stock_now(kind: Kind, img: &[u8], fp: u32) -> bool {
     known(kind, img).is_some() || is_stock(kind, img) && !altered(kind, img, fp, &stocks(kind))
+}
+
+/// When stock was built, by its image's header: the word at 4, YYMMDDhhmm in
+/// decimal (F-0289). `firm`: the image, from its first byte.
+pub fn build_time(kind: Kind, firm: &[u8]) -> Option<u32> {
+    let w = firm.get(4..8).filter(|_| kind != Kind::Ts17)?;
+    Some(u32::from_le_bytes(w.try_into().unwrap())).filter(|t| (1_000_000_000..u32::MAX).contains(t))
+}
+
+/// The version a YP3-family image's stock names itself by.
+fn version(kind: Kind, img: &[u8]) -> Option<String> {
+    let end = kind.geometry().writable.1 as usize;
+    crate::newstock::version(img.get(super::yp3::firmware_at(img) as usize..end).filter(|_| kind == Kind::Yp3)?)
+}
+
+/// What the firmware on a player is, for its owner (`stock`: `is_stock_now`).
+/// Rockbox only with its name in it: whatever else rockslop doesn't know is
+/// no sign that somebody changed it.
+pub fn firmware_is(kind: Kind, img: &[u8], stock: bool) -> String {
+    let at = if kind == Kind::Yp3 { super::yp3::firmware_at(img) } else { window(kind, img).map_or(0, |w| w.0) };
+    let built = || {
+        let time = build_time(kind, img.get(at as usize..).unwrap_or_default()).map_or(String::new(), |t| format!(", built {t}"));
+        version(kind, img).map_or(String::new(), |v| format!(" ({v})")) + &time
+    };
+    match stock {
+        true if known(kind, img).is_some() => "STOCK".into(),
+        true => format!("STOCK, a version rockslop doesn't know{}", built()),
+        false if rockbox_in(kind, img) => "ROCKBOX".into(),
+        false => format!("UNKNOWN FIRMWARE{}", built()),
+    }
 }
 
 /// Rockbox's name anywhere in it: raw, or (TS17) in the firmware window as
@@ -635,7 +668,8 @@ fn each_once(boards: impl Iterator<Item = Board>) -> Vec<Board> {
 /// text and where its table puts the firmware.)
 pub fn boot_same(kind: Kind, a: &[u8], b: &[u8]) -> bool {
     let end = match kind {
-        Kind::Yp3 => Some(0xD01C),
+        // (a table elsewhere is in what a restore writes: all of its sector)
+        Kind::Yp3 => Some(super::yp3::table_elsewhere(a).map_or(0xD01C, |_| super::yp3::firmware_at(a) as usize)),
         Kind::Yp4 => window(kind, a).map(|w| w.0 as usize),
         Kind::Ts17 => {
             let of = |i: &[u8]| (super::ts17::model_in_cells(i), super::ts17::firmware_in_cells(i));

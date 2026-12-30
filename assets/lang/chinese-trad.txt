@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = 無法清除播放器的語言設定 ({0})：請在 設置 > 語言設定 中選擇語言
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = 此播放器的快閃記憶體配置不同（分割表位於 0x{0}）：這會改寫部分開機程式，播放器將無法再啟動。未寫入任何資料
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= 此播放器的快閃記憶體配置不同（分割表位於 0x{0}）：這會改寫部分開機程式，播放器將無法再啟動。未寫入任何資料。診斷它會讀取播放器而不寫入任何內容，用於錯誤回報：它自己的 Rockbox 就是這樣做出來的。
 ACCESSIBLE BUILD
 = 語音版本
 speaks its menus (in English), black and white screen

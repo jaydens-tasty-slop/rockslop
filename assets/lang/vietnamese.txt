@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = không xóa được cài đặt ngôn ngữ của máy ({0}): hãy chọn ngôn ngữ trong Cài đặt > Ngôn ngữ
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = bộ nhớ flash của máy này được bố trí khác (bảng phân vùng ở 0x{0}): việc này sẽ ghi đè một phần trình khởi động và máy sẽ không khởi động lại được. Chưa ghi gì cả
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= bộ nhớ flash của máy này được bố trí khác (bảng phân vùng ở 0x{0}): việc này sẽ ghi đè một phần trình khởi động và máy sẽ không khởi động lại được. Chưa ghi gì cả. PHÂN TÍCH đọc máy mà không ghi gì, cho báo cáo lỗi: Rockbox riêng của nó được làm như vậy.
 ACCESSIBLE BUILD
 = BẢN DỰNG TRỢ NĂNG
 speaks its menus (in English), black and white screen

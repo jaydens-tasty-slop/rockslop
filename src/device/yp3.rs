@@ -48,6 +48,12 @@ pub fn table_elsewhere(img: &[u8]) -> Option<u32> {
     let at = u32::from_le_bytes(img.get(0x20..0x24)?.try_into().ok()?);
     (img.starts_with(b"HLKJ") && at != TABLE).then_some(at)
 }
+
+/// Where an SL6801 image's firmware starts: the sector after its partition
+/// table, wherever that is.
+pub fn firmware_at(img: &[u8]) -> u32 {
+    table_elsewhere(img).unwrap_or(TABLE).saturating_add(SECTOR)
+}
 pub const CPUID: u32 = 0x410F_C241;
 /// The NOR chips rockslop writes, by their RDID bytes: the P25Q16H most
 /// units carry (docs/hardware.md), and the GigaDevice GD25Q16 on some

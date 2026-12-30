@@ -508,9 +508,13 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
     match checks() {
         Ok(s) => format!("what stops an ordinary install: {s}"),
         // (MODEL has the why)
-        Err(e) => format!("what stops an ordinary install: {}", e.replace(&format!(" ({})", id.why), "").replace(". Nothing was written", "")),
+        Err(e) => format!("what stops an ordinary install: {}", e.replace(TRIAGE_IT, "").replace(&format!(" ({})", id.why), "").replace(". Nothing was written", "")),
     }
 }
+
+/// What to do about a player that is refused for good, after E304's words
+/// (a restore of another player's image is refused without it).
+const TRIAGE_IT: &str = ". TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.";
 
 fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String> {
     let at = yp3::table_elsewhere(cur);
@@ -519,8 +523,9 @@ fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String>
     }
     Err(err!(
         E304,
-        "this player's flash is laid out differently (its partition table is at 0x{:06x}): this would overwrite part of its boot loader, and it would not start again. Nothing was written",
-        at.unwrap_or(yp3::TABLE)
+        "this player's flash is laid out differently (its partition table is at 0x{:06x}): this would overwrite part of its boot loader, and it would not start again. Nothing was written{}",
+        at.unwrap_or(yp3::TABLE),
+        if img.is_none() { TRIAGE_IT } else { "" }
     ))
 }
 
@@ -906,7 +911,7 @@ impl Real {
         let fp = backup::fingerprint(kind, img);
         let stock = backup::is_stock_now(kind, img, fp);
         ev.probe("UNIT", format!("fingerprint {fp:08x}"), None);
-        ev.probe("FIRMWARE", if stock { "STOCK" } else { "ROCKBOX / MODIFIED" }, None);
+        ev.probe("FIRMWARE", backup::firmware_is(kind, img, stock), None);
         if let Some(b) = backup::find_same(kind, fp, img) {
             ev.ok(format!("identical backup already on file: {}", b.path.display()));
             // (by what it holds, whatever an older version named it)
@@ -3214,8 +3219,12 @@ mod tests {
         assert_eq!(same_layout(Kind::Ts17, &theirs, None), Ok(()));
         // its words are a key to translate by
         let e = same_layout(Kind::Yp3, &theirs, None).unwrap_err();
-        let key = e["E304: ".len()..].replace("0x011000", "0x{0}");
-        assert!(include_str!("../../assets/lang/strings.txt").lines().any(|l| l == key), "{key}");
+        let back = same_layout(Kind::Yp3, &theirs, Some(&ours)).unwrap_err();
+        assert!(e.ends_with(TRIAGE_IT) && e.starts_with(&back) && e.len() > back.len());
+        for e in [e, back] {
+            let key = e["E304: ".len()..].replace("0x011000", "0x{0}");
+            assert!(include_str!("../../assets/lang/strings.txt").lines().any(|l| l == key), "{key}");
+        }
     }
 
     /// The dev tools' locks: alone on the family without a port; with one,

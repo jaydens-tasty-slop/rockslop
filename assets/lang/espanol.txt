@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = no se pudo borrar el ajuste de idioma del reproductor ({0}): elige el idioma en Configuración > Idioma
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = la flash de este reproductor está organizada de otra forma (la tabla de particiones está en 0x{0}): esto sobrescribiría parte del cargador de arranque y no volvería a arrancar. No se escribió nada
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= la flash de este reproductor está organizada de otra forma (la tabla de particiones está en 0x{0}): esto sobrescribiría parte del cargador de arranque y no volvería a arrancar. No se escribió nada. DIAGNOSTICAR lee el reproductor sin escribir nada, para un informe de error: así se crea su propio Rockbox.
 ACCESSIBLE BUILD
 = COMPILACIÓN ACCESIBLE
 speaks its menus (in English), black and white screen

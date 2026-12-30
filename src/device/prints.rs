@@ -90,8 +90,7 @@ pub fn of(kind: Kind, img: &[u8]) -> Vec<(&'static str, String)> {
         },
     ));
     if let Some(b) = bytes.filter(|_| !rockbox && kind != Kind::Ts17) {
-        // the image header's build time, YYMMDDhhmm in decimal (F-0289)
-        let time = b.get(4..8).map(|w| u32::from_le_bytes([w[0], w[1], w[2], w[3]])).filter(|t| (1_000_000_000..u32::MAX).contains(t));
+        let time = backup::build_time(kind, b);
         let text = if kind == Kind::Yp3 { crate::newstock::version(b) } else { None };
         out.push(("VERSION", format!("{}, build time {}", text.unwrap_or_else(|| "no name found".into()), time.map_or("none".into(), |t| t.to_string()))));
     }

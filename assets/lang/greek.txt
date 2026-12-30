@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = η ρύθμιση γλώσσας της συσκευής δεν καθαρίστηκε ({0}): διάλεξε γλώσσα από Ρυθμίσεις > Γλώσσα
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= η flash της συσκευής έχει άλλη διάταξη (ο πίνακας διαμερισμάτων είναι στο 0x{0}): αυτό θα έγραφε πάνω σε μέρος του φορτωτή εκκίνησης και η συσκευή δεν θα ξεκινούσε ξανά. Δεν γράφτηκε τίποτα. Το TRIAGE διαβάζει τη συσκευή χωρίς να γράψει τίποτα, για αναφορά σφάλματος: έτσι φτιάχνεται το δικό της Rockbox.
 ACCESSIBLE BUILD
 = ΠΡΟΣΒΑΣΙΜΗ ΕΚΔΟΣΗ
 speaks its menus (in English), black and white screen

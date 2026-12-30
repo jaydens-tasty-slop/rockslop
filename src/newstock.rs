@@ -49,8 +49,9 @@ impl NewStock {
     }
 }
 
-/// The version stock names itself by: "yp3_2.0.43", and the build time
-/// after it, if it is there in plain text.
+/// The version stock names itself by: "yp3_2.0.43", with the prefix some
+/// have ("K177_", "N177_": all that tells those two apart, F-0353), and the
+/// build time after it, if it is there in plain text.
 pub(crate) fn version(firm: &[u8]) -> Option<String> {
     let at = firm.windows(5).position(|w| w.starts_with(b"yp3_") && w[4].is_ascii_digit())?;
     let run = |from: usize, ok: &dyn Fn(u8) -> bool, most: usize| firm[from..].iter().take(most).take_while(|b| ok(**b)).count();
@@ -59,7 +60,10 @@ pub(crate) fn version(firm: &[u8]) -> Option<String> {
     if firm.get(end) == Some(&b' ') && run(end + 1, &|b| b.is_ascii_digit(), 11) == 10 {
         end += 11;
     }
-    Some(String::from_utf8_lossy(&firm[at..end]).into_owned())
+    let before = firm[..at].strip_suffix(b"_").unwrap_or_default();
+    let prefix = before.iter().rev().take(8).take_while(|b| b.is_ascii_uppercase() || b.is_ascii_digit()).count();
+    let start = if (1..8).contains(&prefix) { at - 1 - prefix } else { at };
+    Some(String::from_utf8_lossy(&firm[start..end]).into_owned())
 }
 
 /// What the install came to.
@@ -151,6 +155,9 @@ mod tests {
         assert_eq!(v("yp3_2.0.0").as_deref(), Some("yp3_2.0.0"));
         assert_eq!(v("yp3_2.0.0 24").as_deref(), Some("yp3_2.0.0"));
         assert_eq!(v("yp3_music.bin"), None);
+        assert_eq!(v("K177_yp3_1.6.23").as_deref(), Some("K177_yp3_1.6.23"));
+        assert_eq!(v("_yp3_1.6.23").as_deref(), Some("yp3_1.6.23"));
+        assert_eq!(v("ABCDEFGHIJ_yp3_1.6.23").as_deref(), Some("yp3_1.6.23"));
     }
 
     /// The text says what every player with the version shares, and nothing

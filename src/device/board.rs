@@ -604,7 +604,7 @@ const OTHERS: [(&str, u32, Limits, bool); 1] = [("YP3-B27", 150, limits([0x150, 
 
 pub fn set_up(img: &[u8]) -> SetUp {
     // (the boot loader has the same run of pads, on every board: never there)
-    let (a, b) = Kind::Yp3.geometry().writable;
+    let (a, b) = (super::yp3::firmware_at(img), Kind::Yp3.geometry().writable.1);
     let Some(firm) = img.get(a as usize..b as usize) else { return SetUp::default() };
     let after = |run: &[u8]| -> Vec<usize> { firm.windows(run.len()).enumerate().filter(|(_, w)| *w == run).map(|(i, _)| i + run.len()).collect() };
     let word = |at: usize| firm.get(at..at + 4).map(|w| u32::from_le_bytes(w.try_into().unwrap()));

@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = nem sikerült törölni a lejátszó nyelvi beállítását ({0}): válaszd ki a nyelvet a Beállítások > Nyelv menüben
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = a lejátszó flash memóriája másképp van felosztva (a partíciós tábla helye 0x{0}): ez felülírná a rendszerbetöltő egy részét, és a lejátszó nem indulna el többé. Semmi sem íródott
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= a lejátszó flash memóriája másképp van felosztva (a partíciós tábla helye 0x{0}): ez felülírná a rendszerbetöltő egy részét, és a lejátszó nem indulna el többé. Semmi sem íródott. A TRIÁZS úgy olvassa a lejátszót, hogy semmit nem ír rá, hibajelentéshez: így készül a saját Rockboxa.
 ACCESSIBLE BUILD
 = AKADÁLYMENTES BUILD
 speaks its menus (in English), black and white screen

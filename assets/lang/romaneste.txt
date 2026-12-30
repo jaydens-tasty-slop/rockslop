@@ -1377,6 +1377,8 @@ could not clear the player's language setting ({0}): pick the language in Settin
 = nu s-a putut șterge setarea de limbă a playerului ({0}): alege limba din Setări > Limbă
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 = memoria flash a acestui player este organizată altfel (tabela de partiții este la 0x{0}): s-ar suprascrie o parte din bootloader și playerul nu ar mai porni. Nu s-a scris nimic
+this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
+= memoria flash a acestui player este organizată altfel (tabela de partiții este la 0x{0}): s-ar suprascrie o parte din bootloader și playerul nu ar mai porni. Nu s-a scris nimic. DIAGNOSTICHEAZĂ citește playerul fără să scrie nimic, pentru un raport de bug: așa se face Rockbox-ul lui.
 ACCESSIBLE BUILD
 = BUILD ACCESIBIL
 speaks its menus (in English), black and white screen

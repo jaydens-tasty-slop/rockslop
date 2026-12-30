@@ -605,6 +605,9 @@ mod tests {
         // what rockslop doesn't know
         out.extend([
             sl6801("table at 0x11000", 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x170000)),
+            // rockbox issue 71's: the MP230's boot loader and FIRM length,
+            // stock of its own
+            sl6801(MP230S_LOADER, 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x179970)),
             sl6801("table at 0x9000", 2, b"HLKJ", 0x9000, 0x9000, (0xA000, 0x170000)),
             sl6801("unknown build", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x171800)),
             sl6801("known boot loader, FIRM at 0x10000", 1000, b"HLKJ", 0xD000, 0xD000, (0x10000, 0x170000)),
@@ -690,6 +693,10 @@ mod tests {
 
     /// One job by `real`, and all it said.
     fn run_by(mut real: Real, p: Player, cmd: Cmd, brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<Event>) {
+        // (one that asks for a key takes whatever answer is there, another
+        // test's too)
+        let asks = matches!(cmd, Cmd::Flag(FlagAction::Set(_, flag::How::Gui)) | Cmd::Triage { .. } | Cmd::Flash { ask: Some(_), .. });
+        let _jobs = asks.then(super::super::job_lock);
         let p = Rc::new(RefCell::new(p));
         let bench = Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() };
         BENCH.with(|b| *b.borrow_mut() = Some(bench));
@@ -1494,6 +1501,9 @@ mod tests {
         Scratch(d)
     }
 
+    /// Rockbox issue 71's player, among the `shapes`.
+    const MP230S_LOADER: &str = "MP230's loader, unknown stock";
+
     /// Layouts whose boot region can still be written over, with the brakes
     /// off or on a restore told to write whatever it is; never otherwise.
     /// TODO: the user decides what those switches may go past (TODO.md, "No
@@ -1551,7 +1561,7 @@ mod tests {
             assert!(tried.iter().any(|t| t.what.starts_with("install") && !t.forced && t.wrote && t.ended.is_ok()), "{}: no install went in", s.name);
         }
         // the layout of rockbox issues 42 and 44: E304, whatever the switches
-        if name == "table at 0x11000" {
+        if ["table at 0x11000", MP230S_LOADER].contains(&name) {
             for t in tried.iter().filter(|t| t.what.starts_with("install")) {
                 assert!(t.ended.as_ref().is_err_and(|e| e.starts_with("E304")), "{}: {:?}", t.what, t.ended);
             }
@@ -1642,6 +1652,8 @@ mod tests {
     fn run_asked(p: Player, cmd: Cmd, answers: Vec<ModelInput>, keys: &[(&'static str, u32)], brakes_off: bool, data: &Path, stands: &Rc<HashMap<String, String>>) -> (Result<(), String>, Player, Vec<ModelStep>, Vec<String>) {
         use std::sync::atomic::Ordering::Relaxed;
         let _jobs = super::super::job_lock();
+        // (as a Hub does: the last job may have left one)
+        KEY_INPUT.store(0, Relaxed);
         let (ladder, keys, idle) = (p.ladder.clone(), keys.to_vec(), p.ladder.load(Relaxed));
         let p = Rc::new(RefCell::new(p));
         BENCH.with(|b| *b.borrow_mut() = Some(Bench { players: vec![p.clone()], brakes_off, port: None, data: data.into(), stands: stands.clone() }));
@@ -2593,6 +2605,73 @@ mod tests {
             let s = all.iter().find(|s| s.name == name).unwrap();
             let (_, writes) = try_on(s, ts17::CHIP, &released, false);
             assert_eq!(writes > 0, name == "TS17", "a TS17 package");
+        }
+    }
+
+    /// The MP230's boot loader with stock rockslop doesn't know (rockbox
+    /// issue 71): called stock, and kept as stock to go back to; no install
+    /// goes on it, forced or not; and triage runs to its end, keys and
+    /// registers too, without a write. Its touch keys' pins are left alone:
+    /// no loader rockslop knows says it is the family's board.
+    #[test]
+    fn stock_with_its_table_elsewhere() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("elsewhere"));
+        let mut s = all.iter().find(|s| s.name == MP230S_LOADER).unwrap().clone();
+        // (as on a real one: where the family's firmware starts there is
+        // boot loader, here with no word that could be a build time)
+        words(&mut s.flash, 0xE004, &[0]);
+        words(&mut s.flash, 0x12004, &[2_403_221_802]);
+        lay(&mut s.flash, 0x2cea0, b"\0K177_yp3_1.6.23\0");
+        let firmware = |img: &[u8], data: &Path| {
+            let c = flash(Kind::Yp3, packages(Kind::Yp3, &all, &dir).remove(0).1, true);
+            let (r, p, ev) = run_by(Real::new(), Player::new(Kind::Yp3, "5-1", img.to_vec()), c, false, data, &stands);
+            assert!(p.writes.is_empty());
+            (r, ev.into_iter().find_map(|e| if let Event::Probe(k, v, _) = e { (k == "FIRMWARE").then_some(v) } else { None }).unwrap())
+        };
+        let data = dir.join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        let (r, said) = firmware(&s.flash, &data);
+        assert_eq!(said, "STOCK, a version rockslop doesn't know (K177_yp3_1.6.23), built 2403221802");
+        let e = r.unwrap_err();
+        assert!(e.starts_with("E304") && e.contains("TRIAGE IT"), "{e}");
+        let kept = named_stock(&data);
+        assert_eq!(kept.len(), 1, "one backup, named stock");
+        let list = there(&data, &stands, || backup::list(Kind::Yp3).iter().map(|b| backup::what(Kind::Yp3, b)).collect::<Vec<_>>());
+        assert!(list.len() == 1 && list[0].ends_with("stock K177_yp3_1.6.23"), "{list:?}");
+        let back = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
+        let mut half = s.flash.clone();
+        lay(&mut half, 0x40000, &noise(9, 0x1000));
+        let (r, p) = run(Player::new(Kind::Yp3, "5-1", half), back, false, &data, &stands);
+        assert!(r == Ok(()) && p.flash == s.flash, "its own stock goes back: {r:?}");
+        // another's image, its boot loader the same and its table not
+        let mut theirs = s.flash.clone();
+        words(&mut theirs, 0x11018, &[0x170000]);
+        let image = dir.join("theirs.img");
+        keep(&image, &theirs);
+        for (force, off) in [(false, false), (true, false), (true, true)] {
+            let (r, p) = job(&s, Cmd::Restore { kind: Kind::Yp3, image: image.clone(), force, unsummed: false }, off, &data, &stands);
+            assert!(r.is_err() && p.writes.is_empty(), "{force} {off}: {r:?}");
+        }
+        // Rockbox by its name alone; nothing else is called changed
+        let mut rockbox = s.flash.clone();
+        lay(&mut rockbox, 0x30000, b"Rockbox");
+        assert_eq!(firmware(&rockbox, &dir.join("rockbox")).1, "ROCKBOX");
+        let mut odd = s.flash.clone();
+        words(&mut odd, 0x12004, &[0]);
+        assert_eq!(firmware(&odd, &dir.join("odd")).1, "UNKNOWN FIRMWARE (K177_yp3_1.6.23)");
+
+        let usb = crate::triage::in_download_mode(Kind::Yp3);
+        let keys = [("RIGHT", 0x01c), ("LEFT", 0x446), ("UP", 0x200)];
+        let p = Player::new(Kind::Yp3, "5-1", s.flash.clone());
+        p.ladder.store(0xff0, std::sync::atomic::Ordering::Relaxed);
+        let (r, p, _, mut said) = run_asked(p, Cmd::Triage { usb, answers: Vec::new() }, vec![], &keys, false, &dir, &stands);
+        assert_eq!(r, Ok(()));
+        assert!(p.flash == s.flash && p.writes.is_empty());
+        assert!(!p.words.contains_key(&0x4008_9004), "the touch keys' pins are left alone");
+        let body = said.pop().unwrap();
+        for has in ["KEY LEVELS: at rest 0xff0", "keys.txt", "registers.txt", "flash.bin", "E304", "build time 2403221802"] {
+            assert!(body.contains(has), "{has}: {body}");
         }
     }
 
