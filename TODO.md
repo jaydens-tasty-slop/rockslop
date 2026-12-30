@@ -307,9 +307,10 @@ its `OPEN` list is what can still lose a boot region, with
   told apart by stock's key table alone (f00, f50). Rockbox's own image holds
   one of the two runs of words `left_behind` looks for, so only what lies past
   0x150000 counts: look again if an image ever grows past that. `port_issue`
-  goes for the M800 once a normal release lists it. Its edges in the picture
-  are the M7's, a guess: ask its owner for photos of them, and of where Power,
-  Vol+, Vol- and the card are. The B27 waits for its owner's kit: then its
+  goes for the M800 once a normal release lists it. Its photos show only the
+  front and back: which key on the right edge is Power, and where the card and
+  the jack are, is a guess in its picture until its owner sends the sides.
+  The B27 waits for its owner's kit: then its
   boot region, its stock, the quiz.
 - Touch keys have been seen on one real player, a YP3-M800, in download mode:
   all seven, Menu and Back too (its triage kit). On a real YP3-S, which has

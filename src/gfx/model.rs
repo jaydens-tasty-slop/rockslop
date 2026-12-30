@@ -1257,9 +1257,11 @@ fn m7() -> Build {
 /// YP3-M800 (its owner's photos on rockbox issue 72): a flat black metal
 /// slab, a long slot for a strap through its top left corner, the glass
 /// below that; the M7's touch keys without its pad, a ring in the middle;
-/// USB-C at the left of the bottom edge; on the back the brand and two rows
-/// of speaker holes. Scaled by its 1.77" panel.
-/// TODO: its edges are the M7's, a guess: no photo shows them.
+/// USB-C at the left of the bottom edge; on the right edge a short key level
+/// with Menu and Back, and one or two level with the ring; on the back the
+/// brand and two rows of speaker holes. Scaled by its 1.77" panel.
+/// TODO: the photos show only its front and back. Guesses: that the short key
+/// is Power and the rest Vol+ and Vol-, and the card's and the jack's places.
 fn yp3_m800() -> Build {
     let mut b = Build::new(&Body {
         size: vec3(3.8, 9.2, 0.8),
@@ -1282,9 +1284,9 @@ fn yp3_m800() -> Build {
     for side in [Side::Front, Side::Back] {
         b.hole(b.at(side, -1.12, 4.36), 0.98, 0.2);
     }
-    b.key(b.at(Side::Left, b.down(0.59), 0.0), 0.7, 0.3, Feature::Power);
+    b.key(b.at(Side::Right, -0.6, 0.0), 0.6, 0.3, Feature::Power);
     b.sd(b.at(Side::Left, b.down(0.825), 0.0), 1.1);
-    b.rocker(b.at(Side::Right, b.down(0.665), 0.0), 2.0, 0.3);
+    b.rocker(b.at(Side::Right, -2.2, 0.0), 1.6, 0.3);
     b.usb_c(b.at(Side::Bottom, -0.94, 0.0));
     b.jack(b.at(Side::Bottom, 1.03, 0.0));
     b.grill(b.at(Side::Back, 0.0, b.down(0.43)), 9, 2, 0.22, false);
