@@ -126,6 +126,7 @@ To report one, press **REPORT A BUG** (on every screen, and on the error screen)
 | E309 | YP3 family: a YP3-CPR, by its partition table (firmware length 0x1b0d88): a YP3-S's screen, but touch keys on the front, which Rockbox can't read yet, so its menus can't be used. A player with this table whose Right key rockslop sees goes on like any new stock version. Nothing was written. | TRIAGE IT, and attach its file to a report. If Rockbox is on it already, RETURN TO STOCK. FLASH ANYWAY (`--any-board`) installs it as a YP3-S. |
 | E310 | YP3: a write to a protected sector was refused. | Should not happen. Report it. |
 | E311 | TS17: a write to a protected sector was refused. | Should not happen. Report it. |
+| E312 | MP230 and K177: triage on this computer read the player's Up key at another level than theirs (0x6a0 to 0x82f), so it may be another player inside. Remembered by its boot loader's header until triage reads Up in place. Nothing was written. | Send the triage file, and wait for an answer. FLASH ANYWAY (`--any-board`) installs all the same; RETURN TO STOCK puts its own firmware back. |
 | E315 | YP3: writing a sector failed (status follows). | Retry. Download mode still works and the backup is on disk. |
 | E316 | TS17: erasing a sector failed. | Retry. Download mode still works and the backup is on disk. |
 | E317 | TS17: programming a sector failed. | Retry. Download mode still works and the backup is on disk. |

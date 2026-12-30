@@ -6238,8 +6238,9 @@ impl App {
         // a player rockslop doesn't know: nothing was written, it is still
         // in download mode, and the user may go ahead
         // or one with a known boot loader and another table (E303), or
-        // with front keys Rockbox doesn't read (E309)
-        let unknown = !self.job.restoring && self.pkg.is_some() && ["E158", "E303", "E309"].iter().any(|c| e.starts_with(c));
+        // with front keys Rockbox doesn't read (E309), or an MP230 whose
+        // Up key isn't one's (E312)
+        let unknown = !self.job.restoring && self.pkg.is_some() && ["E158", "E303", "E309", "E312"].iter().any(|c| e.starts_with(c));
         // or one no switch installs on, for want of room or of a Rockbox for
         // it: only triage
         let triage = unknown || ["E304", "E163", "E302", "E164", "E165", "E167"].iter().any(|c| e.starts_with(c));

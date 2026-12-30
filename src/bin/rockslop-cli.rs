@@ -1377,7 +1377,7 @@ fn flash(o: &Opts, path: &Path, named: Option<Board>) -> Result<(), String> {
     let ask = (kind == Kind::Yp3 && !o.yes && std::io::stdin().is_terminal()).then_some(flag::How::Cli);
     h.send(Cmd::Flash { kind, package: path.to_path_buf(), any_board: o.any_board, model, pick, ask, lang: o.player_lang.clone() });
     run(&mut h, true, Some(path)).map_err(|e| {
-        if ["E158", "E303", "E309"].iter().any(|c| e.starts_with(c)) {
+        if ["E158", "E303", "E309", "E312"].iter().any(|c| e.starts_with(c)) {
             let risk = if kind == Kind::Yp4 { format!("\n{}", rockslop::device::SCREEN_RISK) } else { String::new() };
             format!("{e}\nto flash it anyway, at your own risk (the backup still comes first): add --any-board{risk}")
         } else if e.starts_with("E304") {

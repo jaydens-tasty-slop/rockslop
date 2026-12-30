@@ -539,7 +539,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     match backup::boot(kind, img) {
         // (its flash layout names it, whatever its firmware is, and only
         // the image for that layout can go on it)
-        Boot::Is(Board::Mp230) => Ident { kind, boards: vec![Board::Mp230], why: format!("{what}, the MP230's boot loader and partition table") },
+        Boot::Is(Board::Mp230) => Ident { kind, boards: vec![Board::Mp230], why: format!("{what}, the MP230's boot loader and {} partition table", if backup::is_k177(img) { "the K177's" } else { "its" }) },
         // (its look, its keys and its owner would all say YP3-A)
         _ if stock && new_loader(kind, img) && signs(img) == Some(true) => {
             Ident { kind, boards: vec![Board::Yp3A2], why: "a stock version rockslop hasn't seen, set up for the YP3-A2".into() }
@@ -803,6 +803,15 @@ const CPR_TABLE: &str = "cd38cdb0f3828ac8990612d50340591b5bd63e72540ef1114721b32
 /// Whether a player has the YP3-CPR's partition table.
 pub fn cpr_table(kind: Kind, img: &[u8]) -> bool {
     new_version(kind, img) && img.get(0xD000..0xD01C).is_some_and(|t| backup::digest(t) == CPR_TABLE)
+}
+
+/// The refusal for an MP230 or K177 whose Up key triage read where theirs
+/// isn't. The user may go ahead anyway.
+pub fn up_elsewhere() -> String {
+    err!(
+        E312,
+        "TRIAGE IT read this player's Up key at another level than an MP230's or a K177's: it may be another player inside, and Up may not work in Rockbox. Nothing was written"
+    )
 }
 
 /// The refusal for a YP3-CPR. The user may go ahead anyway, as a YP3-S.

@@ -37,6 +37,13 @@ fn on_ladder(p: &Option<Press>) -> Option<u32> {
     p.and_then(|p| p.ladder).filter(|_| p.is_some_and(|p| !p.pad_up && !p.pad_dn))
 }
 
+/// Whether an MP230's or K177's Up reads where theirs does (F-0302). The
+/// player of rockbox issue 44 says K177 too, and its Up is at 0x9e2. None:
+/// Up wasn't read.
+pub fn up_as_mp230(up: &Option<Press>) -> Option<bool> {
+    up.as_ref().map(|_| on_ladder(up).is_some_and(|l| (0x6a0..0x830).contains(&l)))
+}
+
 /// Whether a press of Right alone is a YP3-S's or a YP3-A's: the two are
 /// told apart by eye, and as the other one every direction is wrong. A
 /// YP3-A2's counts as a YP3-A's: `a_or_a2` tells. None: neither's.

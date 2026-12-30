@@ -186,9 +186,12 @@ player's port; nothing real may be on it):
   switched off, and a photo for its picture (the YP3-A's now). `port_issue`
   and the "(No Rockbox for it yet.)" in README.md go with its first release;
   mkpkg.py makes the package: `yp3mp230 --bin flash.bin --card card`.
-- K177_yp3_1.6.23 (rockbox issue 44): the MP230's flash layout, E304 whatever
-  the switches. Its Up key reads in the MP230's Down band: another board until
-  its kit is here.
+- K177 (rockbox issue 71's dump, K177_yp3_1.6.23): the MP230's board and boot
+  loader with a table row of its own; takes the MP230's package. The backup's
+  version line tells the two apart, as both call themselves MP230. The player
+  of rockbox issue 44 says K177 too, but its Up key reads 0x9e2, in the MP230's
+  Down band: once triage has read that, an install stops with E312. Not seen on
+  a real player.
 - YP3-T24M (rockbox issue 52, the Jolike M4): device record T90008, the
   T28M's, so rockslop says "looks like the YP3-T28M" (E158). Its kit has
   Rockbox on it: no stock hash until the owner's first backup.

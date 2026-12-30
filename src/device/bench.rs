@@ -543,8 +543,8 @@ mod tests {
     }
 
     /// The MP230 (F-0298, F-0300): its header's words, table and FIRM.
-    fn mp230(name: &str, loader: u32) -> Shape {
-        let mut s = sl6801(name, loader, b"HLKJ", yp3::TABLE_MP230, yp3::TABLE_MP230, (0x12000, 0x16f050));
+    fn mp230(name: &str, loader: u32, firm: u32) -> Shape {
+        let mut s = sl6801(name, loader, b"HLKJ", yp3::TABLE_MP230, yp3::TABLE_MP230, (0x12000, firm));
         words(&mut s.flash, 0, &yp3::HEADER_MP230);
         s
     }
@@ -609,7 +609,8 @@ mod tests {
                 Board::Yp4 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x286000),
                 Board::D30 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x2c0000),
                 Board::P20 => p20(&name, seed),
-                Board::Mp230 => mp230(&name, seed),
+                // (the second row is the K177's)
+                Board::Mp230 => mp230(&name, seed, if out.iter().any(|s| s.name.starts_with("MP230")) { 0x179970 } else { 0x16f050 }),
                 Board::M7 => sl6806(&name, seed, b"HLKJ", 0xb000, 0xc000, 0x286000),
                 _ => sl6801(&name, seed, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x17_0000 + 0x1000 * i as u32)),
             };
@@ -646,7 +647,7 @@ mod tests {
             sl6801("table at 0x11000", 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x170000)),
             // rockbox issue 71's: the MP230's boot loader and FIRM length,
             // stock of its own
-            sl6801(MP230S_LOADER, 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x179970)),
+            sl6801(MP230S_LOADER, 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x178000)),
             sl6801("table at 0x9000", 2, b"HLKJ", 0x9000, 0x9000, (0xA000, 0x170000)),
             sl6801("unknown build", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x171800)),
             sl6801("known boot loader, FIRM at 0x10000", 1000, b"HLKJ", 0xD000, 0xD000, (0x10000, 0x170000)),
@@ -831,6 +832,76 @@ mod tests {
                 assert!(r.as_ref().is_err_and(|e| e.starts_with("E304")) && p.writes.is_empty(), "{}: {r:?}", on.name);
             }
         }
+    }
+
+    /// A K177: the MP230's package goes on it and comes off again, and its
+    /// backup says which of the two it was. One whose Up key triage read
+    /// where rockbox issue 44's is: the install stops, unless told to go on,
+    /// until triage reads Up in place, whatever its stock has saved since.
+    #[test]
+    fn a_k177() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("k177"));
+        let mut s = all.iter().filter(|s| s.name.starts_with("MP230") && !s.name.contains("Rockbox")).nth(1).unwrap().clone();
+        lay(&mut s.flash, 0x2cea0, b"\0K177_yp3_1.6.23\0");
+        let crc = crate::device::sl6806::crc16(&s.flash[0x12000..0x12000 + 0x179970]).to_le_bytes();
+        // (its text in, its checksum again: the row's hash goes with it)
+        let was = hex(&sha256(&s.flash[0x11000..0x11020]));
+        lay(&mut s.flash, 0x1101c, &[crc[0], crc[1], 0, 0]);
+        let mut stands = (*stands).clone();
+        let row = stands.get(&was).unwrap().clone();
+        stands.insert(hex(&sha256(&s.flash[0x11000..0x11020])), row);
+        let stands = Rc::new(stands);
+        let own = mp230_package(&all, &dir, "own", &[]);
+        let data = dir.join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        let install = |flash: &[u8], any_board| {
+            let c = Cmd::Flash { kind: Kind::Yp3, package: own.clone(), any_board, model: Some(Board::Mp230), pick: None, ask: Some(How::Gui), lang: None, voice: None };
+            run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, vec![], &[], false, &data, &stands)
+        };
+        let (r, p, asked, _) = install(&s.flash, false);
+        assert_eq!((r, asked.len()), (Ok(()), 0));
+        assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000), "{:x?}", p.writes);
+        let kept = named_stock(&data);
+        assert_eq!(kept.len(), 1);
+        let list = there(&data, &stands, || backup::list(Kind::Yp3).iter().map(|b| backup::what(Kind::Yp3, b)).collect::<Vec<_>>());
+        assert!(list.len() == 1 && list[0].contains("K177_yp3_1.6.23"), "{list:?}");
+        let on = p.flash;
+        let why = there(&data, &stands, || super::super::board::from_image(Kind::Yp3, &on).why);
+        assert!(why.contains("the K177's"), "with Rockbox on it too: {why}");
+        let back = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
+        let (r, p) = run(Player::new(Kind::Yp3, "5-1", on.clone()), back, false, &data, &stands);
+        assert!(r == Ok(()) && p.flash == s.flash, "{r:?}");
+        // the MP230's stock, forced: nothing but its own goes back
+        let image = dir.join("mp230.img");
+        keep(&image, &all.iter().find(|s| s.name.starts_with("MP230")).unwrap().flash);
+        for off in [false, true] {
+            let (r, p) = job(&s, Cmd::Restore { kind: Kind::Yp3, image: image.clone(), force: true, unsummed: false }, off, &data, &stands);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E306")) && p.writes.is_empty(), "{r:?}");
+        }
+        // the family's package: no switch goes past it
+        for off in [false, true] {
+            let (r, p) = job(&s, flash(Kind::Yp3, packages(Kind::Yp3, &all, &dir).remove(0).1, true), off, &data, &stands);
+            assert!(r.is_err() && p.writes.is_empty(), "{r:?}");
+        }
+        let triage = |up: u32| {
+            let p = Player::new(Kind::Yp3, "5-1", s.flash.clone());
+            p.ladder.store(0xff0, std::sync::atomic::Ordering::Relaxed);
+            let usb = crate::triage::in_download_mode(Kind::Yp3);
+            let (r, p, _, mut said) = run_asked(p, Cmd::Triage { usb, answers: Vec::new() }, vec![], &[("UP", up)], false, &data, &stands);
+            assert!(r == Ok(()) && p.writes.is_empty(), "{r:?}");
+            said.pop().unwrap()
+        };
+        assert!(triage(0x9e2).contains("UP KEY: not where"));
+        let mut played = s.flash.clone();
+        lay(&mut played, 0x1fd000, &noise(3, 0x40));
+        for f in [&s.flash, &played, &on] {
+            let (r, p, ..) = install(f, false);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E312")) && p.writes.is_empty(), "{r:?}");
+        }
+        assert_eq!(install(&s.flash, true).0, Ok(()), "anyway");
+        assert!(!triage(0x816).contains("UP KEY"));
+        assert_eq!(install(&s.flash, false).0, Ok(()));
     }
 
     /// One job on one simulated player: how it ended, and the player after.

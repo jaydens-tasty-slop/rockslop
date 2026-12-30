@@ -1350,6 +1350,10 @@ impl Real {
                 ev.past(board::front_keys())?;
             }
         }
+        // an MP230 or K177 by its flash, but not by its Up key
+        if !any_board && backup::boot(kind, &cur) == backup::Boot::Is(board::Board::Mp230) && crate::newstock::up_elsewhere(&cur) {
+            ev.past(board::up_elsewhere())?;
+        }
         let (ask, asking) = if as_yp3s { (None, flag::Question::None) } else { (ask, asking) };
         if as_yp3s {
             pick = Some((board::Board::Yp3S, picked.map_or(flag::How::Cli, |p| p.1)));
@@ -2021,6 +2025,13 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
     if stopped.is_none() && matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
         a.fact("CARD DETECT", sl6801_triage::card_detect(y).map_or_else(|e| format!("not read: {e}"), sl6801_triage::card_detect_says));
     }
+    let head = y.read_sector(0)?;
+    if let Some(as_theirs) = keytest::up_as_mp230(&press("up")).filter(|_| yp3::mp230_header(&head)) {
+        crate::newstock::set_up_elsewhere(&head, !as_theirs);
+        if !as_theirs {
+            a.fact("UP KEY", "not where an MP230's or a K177's is (0x6a0 to 0x82f)");
+        }
+    }
     // the model flag another model's than the keys: the owner picked wrong
     let set = if stopped.is_none() { flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?) } else { flag::Reading::Other };
     if let (Some(k), flag::Reading::Flag(f)) = (looks, set) {
@@ -2482,14 +2493,14 @@ fn in_partition(kind: Kind, cur: &[u8], from: u32, to: u32) -> Option<String> {
 
 /// Another player's image forced onto a YP3-family player: only where its
 /// boot loader is one rockslop knows (no brakes: a warning) and its own
-/// firmware starts where every model's does, so the boot loader and what it
+/// firmware starts where the family's does (never on an MP230 or K177), so the boot loader and what it
 /// starts stay out of the way.
 fn over_another(kind: Kind, cur: &[u8]) -> Result<(), String> {
     if kind != Kind::Yp3 {
         return Ok(());
     }
     let firm = yp3::entries(cur).into_iter().find(|e| &e.0 == b"FIRM").map(|e| e.1);
-    let why = if firm != backup::window(kind, cur).map(|w| w.0) {
+    let why = if firm != Some(kind.geometry().writable.0) {
         "its own firmware doesn't start where the image's does"
     } else if !backup::known_loader(cur) && !super::no_brakes() {
         "rockslop doesn't know its boot loader"

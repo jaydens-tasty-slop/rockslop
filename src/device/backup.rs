@@ -585,16 +585,29 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
-    // the D30's boot loader, a table of its own (rockbox issue 67's kit)
-    // its loader's payload, and its table with stock's FIRM length and CRC:
-    // the K177's layout is the same, so nothing less will do (F-0343;
-    // `boot` checks the header's words too, but for the unit's own)
+    // its loader's payload, and its table with stock's FIRM length and CRC
+    // (F-0343; `boot` checks the header's words too, but for the unit's own)
     (Board::Mp230, &[
         (0x60, 0x10a58, "e38602828b673099d2b73046365bf8cdef5399a5c97189ca432efd846ecf5253"),
         (super::yp3::TABLE_MP230, 0x11020, "d9b907b87f0b83a73f72dee6c2314d8821faa1aa5e21a33f1caf59c4d5654470"),
     ]),
+    // the K177, the same board and boot loader with stock K177_yp3_1.6.23:
+    // FIRM length 0x179970 (F-0353; rockbox issue 71's dump)
+    (Board::Mp230, &[
+        (0x60, 0x10a58, "e38602828b673099d2b73046365bf8cdef5399a5c97189ca432efd846ecf5253"),
+        (super::yp3::TABLE_MP230, 0x11020, K177_TABLE),
+    ]),
+    // the D30's boot loader, a table of its own (rockbox issue 67's kit)
     (Board::P20, &[(0x0, 0x10000, "601e96ddce1b51147b5b28720cc6abac92f258307484489d94c86d439f03a5a1")]),
 ];
+
+/// The partition table a K177 has, with Rockbox on it too.
+const K177_TABLE: &str = "91c091dac935dc0db79e76392175734c1d9db5e7eb5811bd6b8d942196ba2b60";
+
+pub fn is_k177(img: &[u8]) -> bool {
+    let table = super::yp3::TABLE_MP230 as usize;
+    img.get(table..table + 0x20).is_some_and(|t| digest(t) == K177_TABLE)
+}
 
 /// The SHA-256 `BOOTS` and `KNOWN` go by. (The tests have no stock
 /// firmware: made-up bytes stand in for each row's.)

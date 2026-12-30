@@ -168,6 +168,34 @@ pub fn set_asked(unit: u32) {
     }
 }
 
+fn up_file() -> PathBuf {
+    backup::data_dir().join("up-elsewhere")
+}
+
+/// What stays the same on an MP230 or K177 whatever is installed on it: its
+/// boot loader's header, part of which is the unit's. (Stock rewrites the
+/// settings, which the fingerprint is of.)
+fn header(head: &[u8]) -> String {
+    format!("{:08x}", crc32fast::hash(&head[..head.len().min(0x60)]))
+}
+
+/// Whether triage read this player's Up key where no MP230's is.
+pub fn up_elsewhere(head: &[u8]) -> bool {
+    std::fs::read_to_string(up_file()).is_ok_and(|s| s.lines().any(|l| l == header(head)))
+}
+
+/// What triage read last holds (best effort).
+pub fn set_up_elsewhere(head: &[u8], elsewhere: bool) {
+    if up_elsewhere(head) == elsewhere {
+        return;
+    }
+    let had = std::fs::read_to_string(up_file()).unwrap_or_default();
+    let mut lines: Vec<String> = had.lines().filter(|l| *l != header(head)).map(String::from).collect();
+    lines.extend(elsewhere.then(|| header(head)));
+    let text: String = lines.iter().map(|l| format!("{l}\n")).collect();
+    let _ = std::fs::create_dir_all(backup::data_dir()).and_then(|_| std::fs::write(up_file(), text));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
