@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Hai unha tecla redonda debaixo da pantalla?
 it has a camera on it
 = ten debuxada unha cámara
+Is there a slot for a strap in a corner of the case?
+= Hai unha rañura para unha correa nunha esquina da carcasa?
+a long hole right through the metal
+= un burato alongado que atravesa o metal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = conta todas as que se poden premer nos lados, arriba e abaixo, pero non un interruptor corredizo
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = marco de aluminio negro e parte traseira de vidro
 speaker holes on the back
 = buratos do altofalante atrás
+a slot for a strap in a corner of the case
+= unha rañura para unha correa nunha esquina da carcasa
+no circle around the arrows
+= ningún círculo arredor das frechas
 a small touchscreen with round corners
 = unha pantalla táctil pequena con esquinas redondas
 a round key with a camera on it below the screen

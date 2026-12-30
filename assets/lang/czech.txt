@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Je pod displejem kulaté tlačítko?
 it has a camera on it
 = je na něm fotoaparát
+Is there a slot for a strap in a corner of the case?
+= Je v rohu těla otvor na poutko?
+a long hole right through the metal
+= podélný otvor skrz celý kov
 count every key you can press on the sides, top and bottom, but not a slide switch
 = spočítej všechna tlačítka na bocích, nahoře i dole, ale ne posuvný přepínač
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = černý hliníkový rám a skleněná záda
 speaker holes on the back
 = otvory reproduktoru vzadu
+a slot for a strap in a corner of the case
+= v rohu těla otvor na poutko
+no circle around the arrows
+= kolem šipek není kruh
 a small touchscreen with round corners
 = malý dotykový displej se zaoblenými rohy
 a round key with a camera on it below the screen

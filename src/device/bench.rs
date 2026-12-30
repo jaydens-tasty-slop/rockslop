@@ -454,7 +454,7 @@ mod tests {
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
 
-    const YP3S: [Board; 7] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Yp3A2];
+    const YP3S: [Board; 8] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3M800];
 
     /// Bytes that are nobody's firmware.
     fn noise(seed: u32, n: usize) -> Vec<u8> {
@@ -2326,6 +2326,145 @@ mod tests {
         assert!(r == Ok(()) && flag(&p).map(|f| f.0) == Some(Yp3A2) && asked.is_empty(), "{r:?} {:?}", flag(&p));
     }
 
+    /// The YP3-M800 and the YP3-B27, one design with two panels: only their
+    /// stock tells them apart, by one key limit. The M800 is known by it,
+    /// whatever was picked, on a table rockslop has seen or not; gets no
+    /// ordinary package, forced or not; has its flag before it starts, again
+    /// if it is damaged or gone; and goes back to stock, every byte. A B27
+    /// is refused as an unknown player; forced, never flagged as an M800.
+    #[test]
+    fn a_yp3_m800_and_a_yp3_b27() {
+        use flag::How::{Cli, Gui, Known};
+        use Board::{Yp3, Yp3B27, Yp3M800};
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("m800"));
+        let of = |name: &str, ids: &str| {
+            let d = dir.join(name);
+            std::fs::create_dir_all(&d).unwrap();
+            packages_for(Kind::Yp3, &all, &d, ids).remove(0).1
+        };
+        let (plain, its) = (of("plain", "yp3,yp3-s,yp3-a,yp3-v,yp3-c,yp3-a2"), of("its", "yp3-m800"));
+        let m800 = all.iter().find(|s| s.name.starts_with("YP3-M800")).unwrap().flash.clone();
+        // the device record of the one seen, which may be a B27's too
+        let (m8, b27, t24ms) = ([0x150u32, 0x490, 0xd00, 0xf00, 0xfe0], [0x150u32, 0x490, 0xd00, 0xf50, 0xfe0], [0x150u32, 0x790, 0xd00, 0xf00, 0xff0]);
+        let stock = |keys: &[u32], charge: u32| {
+            let mut f = m800.clone();
+            words(&mut f, 0xD018, &[0x1c0000]);
+            lay(&mut f, 0x1FC000, &store("B27B32"));
+            lay(&mut f, 0x60000, &[0x30e00u32, 0x31600, 0x31e00, 0x35600, 0x150cb].map(u32::to_le_bytes).concat());
+            lay(&mut f, 0x60100, &key_table(keys));
+            lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
+            words(&mut f, 0x19e144, &[0x130c0, 0x13080]);
+            if keys == m8 {
+                words(&mut f, 0x19fd7c, &[0x32598, 0x3359b, 0x33d9b, 0x3459b, 0x34d9b, 0x32d90]);
+            }
+            f
+        };
+        let go = |flash: &[u8], package: &PathBuf, pick: Option<(Board, How)>, any_board, data: &str| {
+            let data = dir.join(data);
+            std::fs::create_dir_all(&data).unwrap();
+            let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: pick.map(|p| p.0), pick, ask: pick.filter(|p| p.1 == Gui).map(|p| p.1), lang: None };
+            let (r, p, asked, _) = run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, vec![], &[], false, &data, &stands);
+            assert!(asked.is_empty(), "{asked:?}");
+            assert!(p.flash[..0xE000] == flash[..0xE000] && p.flash[0x1FC000..] == flash[0x1FC000..]);
+            assert!(r.is_ok() || p.writes.is_empty(), "{r:?}");
+            (r, p.flash)
+        };
+        let flag = |f: &[u8]| flag::on(Kind::Yp3, f).map(|f| (f.board, f.how, f.firm));
+        let picks = [None, Some((Yp3, Gui)), Some((Yp3M800, Gui)), Some((Yp3M800, Cli)), Some((Board::Yp3S, Gui))];
+        let new = stock(&m8, 150_000);
+        for (name, was, firm, how) in [("known", &m800, flag::firm_len(&m800[0xD000..]).unwrap(), Known), ("new", &new, 0x1c0000, Cli)] {
+            for (i, pick) in picks.into_iter().enumerate() {
+                for any in [false, true] {
+                    let (r, _) = go(was, &plain, pick, any, name);
+                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E159") && e.contains("YP3-M800") && e.contains("/72")), "{name} {pick:?}: {r:?}");
+                }
+                let data = format!("{name}{i}");
+                let (r, on) = go(was, &its, pick, false, &data);
+                assert_eq!((r, flag(&on)), (Ok(()), Some((Yp3M800, how, firm))), "{name} {pick:?}");
+                // an update; the flag damaged, gone, or another model's
+                let with = |sector: Vec<u8>| {
+                    let mut f = on.clone();
+                    f[0x1FB000..0x1FC000].fill(0xff);
+                    lay(&mut f, 0x1FB000, &sector);
+                    f
+                };
+                let mut bad = on[0x1FB000..0x1FB024].to_vec();
+                bad[0x11] ^= 0x20;
+                let mut again = vec![on.clone(), with(bad), with(vec![])];
+                if name == "known" {
+                    again.push(with(flag::Flag { board: Yp3, how: Gui, firm }.encode()));
+                }
+                for (k, f) in again.iter().enumerate() {
+                    // (over a damaged one on a table rockslop doesn't list:
+                    // that sector isn't its own to write)
+                    let (r, p) = go(f, &its, pick, false, &data);
+                    if (name, k) == ("new", 1) {
+                        assert!(r.is_err_and(|e| e.starts_with("E167")));
+                        continue;
+                    }
+                    assert_eq!((r, flag(&p).map(|f| f.0)), (Ok(()), Some(Yp3M800)), "{name} {pick:?} {k}");
+                }
+                let kept = named_stock(&dir.join(&data));
+                assert_eq!(kept.len(), 1);
+                let c = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
+                let (r, back) = run(Player::new(Kind::Yp3, "5-1", on.clone()), c, false, &dir.join(&data), &stands);
+                assert!(r == Ok(()) && &back.flash == was, "{name} {pick:?}: {r:?}");
+            }
+        }
+        // set to the B27 for its colours by its owner: it stays so
+        let mut set = go(&m800, &its, None, false, "set").1;
+        let firm = flag::firm_len(&m800[0xD000..]).unwrap();
+        lay(&mut set, 0x1FB000, &flag::Flag { board: Yp3B27, how: Cli, firm }.encode());
+        assert_eq!(flag(&go(&set, &its, Some((Yp3M800, Gui)), false, "set").1), Some((Yp3B27, Cli, firm)));
+        // a B27's stock, and what it leaves
+        let b = stock(&b27, 150_000);
+        for pick in picks {
+            for package in [&plain, &its] {
+                let (r, _) = go(&b, package, pick, false, "b27");
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E158") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
+            }
+            let (r, mut on) = go(&b, &its, pick, true, "b27");
+            assert_eq!((r, flag(&on).map(|f| f.0)), (Ok(()), Some(Yp3B27)), "{pick:?}");
+            on[0x1FB000..0x1FC000].fill(0xff);
+            // (Rockbox is over the key table, and has the M800's card pads in
+            // a table of its own)
+            on[0x60000..0x61000].fill(0);
+            words(&mut on, 0xb9074, &[0x32598, 0x3359b, 0x33d9b, 0x3459b, 0x34d9b, 0x32d90]);
+            let (r, _) = go(&on, &its, pick, false, "b27");
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E158") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
+            assert_eq!(flag(&go(&on, &its, pick, true, "b27").1).map(|f| f.0), Some(Yp3B27));
+        }
+        // a Rockbox that doesn't know it: what was named, but no M800
+        for (pick, is) in [(None, None), (Some((Yp3M800, Cli)), None), (Some((Board::Yp3S, Cli)), Some(Board::Yp3S))] {
+            assert_eq!(flag(&go(&b, &plain, pick, true, "b27").1).map(|f| f.0), is);
+        }
+        // Rockbox over an M800's key table, no flag: told by what is left;
+        // the touch key pads alone say B27, neither says nothing
+        let mut left = go(&new, &its, None, false, "left").1;
+        left[0x1FB000..0x1FC000].fill(0xff);
+        left[0x60000..0x61000].fill(0);
+        let id = |f: &[u8]| there(&dir, &stands, || crate::device::board::from_image(Kind::Yp3, f));
+        assert_eq!(id(&left).boards, [Yp3M800]);
+        assert_eq!(flag(&go(&left, &its, Some((Yp3, Gui)), false, "left").1).map(|f| f.0), Some(Yp3M800));
+        left[0x19fd7c] ^= 1;
+        assert!(id(&left).boards.is_empty() && id(&left).why.contains("YP3-B27"), "{}", id(&left).why);
+        left[0x19e144] ^= 1;
+        assert!(id(&left).boards.is_empty() && !id(&left).why.contains("YP3-B27"));
+        // its owner's word alone is not enough, nor other limits or charge
+        for f in [left, stock(&t24ms, 150_000), stock(&m8, 200_000), stock(&[0x150, 0x490, 0xd00, 0xf40, 0xfe0], 150_000)] {
+            for pick in picks {
+                let (r, _) = go(&f, &its, pick, false, "unclear");
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E158")), "{pick:?}: {r:?}");
+            }
+        }
+        // a YP3 taken for one: its own flash says no
+        let yp3 = all.iter().find(|s| s.name.starts_with("YP3 (")).unwrap();
+        for any in [false, true] {
+            assert!(go(&yp3.flash, &its, Some((Yp3M800, Gui)), any, "yp3").0.is_err_and(|e| e.starts_with("E156")));
+        }
+    }
+
     const YP3_KEYS: [u32; 5] = [0x5c0, 0xc90, 0xd00, 0xf50, 0xff0];
 
     /// A stock's key table with these limits: the mark before it, two rows
@@ -2527,8 +2666,10 @@ mod tests {
         std::fs::create_dir_all(&card).unwrap();
         let fill = || super::super::real::fill_test_card(kind, Path::new(v[2]), &card).unwrap();
         println!("card: {:?}", fill());
-        let voice = std::fs::read(card.join(".rockbox/langs/english.voice")).unwrap();
-        assert!(Some(sha256(&voice)) == pkg.sum("card/.rockbox/langs/english.voice") && voice.len() > 1 << 20);
+        // (the ordinary builds have none)
+        let sum = pkg.sum("card/.rockbox/langs/english.voice");
+        let voice = std::fs::read(card.join(".rockbox/langs/english.voice")).unwrap_or_default();
+        assert!(if sum.is_some() { Some(sha256(&voice)) == sum && voice.len() > 1 << 20 } else { voice.is_empty() });
         assert!(pkg.languages().iter().all(|l| card.join(format!(".rockbox/langs/{l}.lng")).is_file()));
         println!("  voice {} bytes, {} languages, config.cfg: {}", voice.len(), pkg.languages().len(), card.join(".rockbox/config.cfg").exists());
         // a listener's settings come through an update

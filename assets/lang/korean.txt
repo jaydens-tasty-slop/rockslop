@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = 화면 아래에 둥근 키가 있나요?
 it has a camera on it
 = 카메라 그림이 있음
+Is there a slot for a strap in a corner of the case?
+= 케이스 모서리에 스트랩 구멍이 있나요?
+a long hole right through the metal
+= 금속을 완전히 관통하는 긴 구멍
 count every key you can press on the sides, top and bottom, but not a slide switch
 = 옆면, 위, 아래의 누를 수 있는 키를 모두 세세요, 슬라이드 스위치는 빼고
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = 검은 알루미늄 프레임과 유리 뒷면
 speaker holes on the back
 = 뒷면에 스피커 구멍
+a slot for a strap in a corner of the case
+= 케이스 모서리에 스트랩 구멍
+no circle around the arrows
+= 화살표 둘레에 원이 없음
 a small touchscreen with round corners
 = 모서리가 둥근 작은 터치스크린
 a round key with a camera on it below the screen

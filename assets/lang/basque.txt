@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Ba al dago tekla biribil bat pantailaren azpian?
 it has a camera on it
 = kamera baten irudia du
+Is there a slot for a strap in a corner of the case?
+= Ba al dago uhalarentzako zirrikiturik karkasaren izkina batean?
+a long hole right through the metal
+= metala alderik alde zeharkatzen duen zulo luzea
 count every key you can press on the sides, top and bottom, but not a slide switch
 = zenbatu alboetan, goian eta behean sakatu ditzakezun tekla guztiak, baina ez etengailu irristagarria
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = aluminiozko marko beltza eta beirazko atzealdea
 speaker holes on the back
 = bozgorailuaren zuloak atzealdean
+a slot for a strap in a corner of the case
+= uhalarentzako zirrikitua karkasaren izkina batean
+no circle around the arrows
+= zirkulurik ez gezien inguruan
 a small touchscreen with round corners
 = ukimen-pantaila txikia, izkina biribilekin
 a round key with a camera on it below the screen

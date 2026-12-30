@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Да ли има округли тастер испод екрана?
 it has a camera on it
 = на њему је камера
+Is there a slot for a strap in a corner of the case?
+= Да ли у углу кућишта има отвор за каиш?
+a long hole right through the metal
+= дугачка рупа кроз цео метал
 count every key you can press on the sides, top and bottom, but not a slide switch
 = пребројај све тастере са стране, одозго и одоздо, али не и клизни прекидач
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = црни алуминијумски оквир и стаклена полеђина
 speaker holes on the back
 = рупице звучника позади
+a slot for a strap in a corner of the case
+= отвор за каиш у углу кућишта
+no circle around the arrows
+= нема круга око стрелица
 a small touchscreen with round corners
 = мали екран осетљив на додир заобљених углова
 a round key with a camera on it below the screen

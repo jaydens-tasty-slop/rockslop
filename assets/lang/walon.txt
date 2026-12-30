@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Nia-t-i on rond boton dizo l' waitchete?
 it has a camera on it
 = avou ene camerå dsus
+Is there a slot for a strap in a corner of the case?
+= Gn a-t-i on trô po ene coroye dins on cwén del casse?
+a long hole right through the metal
+= on long trô tot å triviè do metå
 count every key you can press on the sides, top and bottom, but not a slide switch
 = cwitez tos les bouts ki vos poloz clitchî so les costés, divins et dizo, mins nén l' clé a rôler
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = noer cådre d' alumine eyet on dos d' veule
 speaker holes on the back
 = trôs d' l' aoute-parleu padrî
+a slot for a strap in a corner of the case
+= on trô po ene coroye dins on cwén del casse
+no circle around the arrows
+= nou ceke åtoû des fletches
 a small touchscreen with round corners
 = ene pitite touche-waitchete avou des rondès coines
 a round key with a camera on it below the screen

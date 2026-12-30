@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Ima li okrugla tipka ispod zaslona?
 it has a camera on it
 = na njoj je kamera
+Is there a slot for a strap in a corner of the case?
+= Ima li u kutu kućišta otvor za remen?
+a long hole right through the metal
+= dugačka rupa kroz cijeli metal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = prebrojite sve tipke sa strane, gore i dolje, ali ne klizni prekidač
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = crni aluminijski okvir i staklena poleđina
 speaker holes on the back
 = rupice zvučnika straga
+a slot for a strap in a corner of the case
+= otvor za remen u kutu kućišta
+no circle around the arrows
+= nema kruga oko strelica
 a small touchscreen with round corners
 = mali dodirni zaslon zaobljenih kutova
 a round key with a camera on it below the screen

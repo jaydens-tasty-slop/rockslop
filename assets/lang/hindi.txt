@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = क्या स्क्रीन के नीचे गोल बटन है?
 it has a camera on it
 = उस पर कैमरे का चित्र है
+Is there a slot for a strap in a corner of the case?
+= क्या केस के एक कोने में डोरी के लिए छेद है?
+a long hole right through the metal
+= धातु के आर-पार एक लंबा छेद
 count every key you can press on the sides, top and bottom, but not a slide switch
 = बगल, ऊपर और नीचे के हर बटन को गिनें, पर स्लाइड स्विच को नहीं
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = काला एल्युमिनियम फ़्रेम और काँच का पिछला हिस्सा
 speaker holes on the back
 = पीछे स्पीकर के छेद
+a slot for a strap in a corner of the case
+= केस के एक कोने में डोरी के लिए छेद
+no circle around the arrows
+= तीरों के चारों ओर कोई गोला नहीं
 a small touchscreen with round corners
 = गोल कोनों वाली छोटी टचस्क्रीन
 a round key with a camera on it below the screen

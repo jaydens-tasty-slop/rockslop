@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Van kerek gomb a képernyő alatt?
 it has a camera on it
 = egy kamera van rajta
+Is there a slot for a strap in a corner of the case?
+= Van nyílás a pántnak a ház egyik sarkában?
+a long hole right through the metal
+= hosszúkás lyuk, végig a fémen át
 count every key you can press on the sides, top and bottom, but not a slide switch
 = számold meg az összes megnyomható gombot oldalt, felül és alul, de a tolókapcsolót ne
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = fekete alumíniumkeret és üveg hátlap
 speaker holes on the back
 = hangszórólyukak a hátoldalon
+a slot for a strap in a corner of the case
+= nyílás a pántnak a ház egyik sarkában
+no circle around the arrows
+= nincs kör a nyilak körül
 a small touchscreen with round corners
 = kis érintőképernyő lekerekített sarkokkal
 a round key with a camera on it below the screen

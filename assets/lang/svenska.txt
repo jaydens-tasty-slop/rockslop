@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Finns det en rund knapp under skärmen?
 it has a camera on it
 = det är en kamera på den
+Is there a slot for a strap in a corner of the case?
+= Finns det ett hål för en rem i ett hörn av höljet?
+a long hole right through the metal
+= ett avlångt hål rakt genom metallen
 count every key you can press on the sides, top and bottom, but not a slide switch
 = räkna alla knappar du kan trycka på sidorna, upptill och nedtill, men inte en skjutbrytare
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = svart aluminiumram och baksida av glas
 speaker holes on the back
 = högtalarhål på baksidan
+a slot for a strap in a corner of the case
+= ett hål för en rem i ett hörn av höljet
+no circle around the arrows
+= ingen cirkel runt pilarna
 a small touchscreen with round corners
 = en liten pekskärm med runda hörn
 a round key with a camera on it below the screen

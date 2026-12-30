@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = هل يوجد زر دائري تحت الشاشة؟
 it has a camera on it
 = عليه صورة كاميرا
+Is there a slot for a strap in a corner of the case?
+= هل توجد فتحة لحزام في زاوية الهيكل؟
+a long hole right through the metal
+= ثقب طويل يخترق المعدن بالكامل
 count every key you can press on the sides, top and bottom, but not a slide switch
 = عدّ كل مفتاح يمكنك ضغطه على الجانبين والأعلى والأسفل، لكن دون المفتاح المنزلق
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = إطار ألمنيوم أسود وظهر زجاجي
 speaker holes on the back
 = ثقوب مكبر الصوت في الخلف
+a slot for a strap in a corner of the case
+= فتحة لحزام في زاوية الهيكل
+no circle around the arrows
+= لا دائرة حول الأسهم
 a small touchscreen with round corners
 = شاشة لمس صغيرة بزوايا مستديرة
 a round key with a camera on it below the screen

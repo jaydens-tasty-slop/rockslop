@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = 屏幕下方有圆形按键吗？
 it has a camera on it
 = 上面有相机图案
+Is there a slot for a strap in a corner of the case?
+= 机身的一角有挂绳孔吗？
+a long hole right through the metal
+= 贯穿金属的长孔
 count every key you can press on the sides, top and bottom, but not a slide switch
 = 数一数侧面、顶部和底部所有能按的键，但不算滑动开关
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = 黑色铝边框，玻璃背面
 speaker holes on the back
 = 背面有扬声器孔
+a slot for a strap in a corner of the case
+= 机身一角有挂绳孔
+no circle around the arrows
+= 箭头周围没有圆圈
 a small touchscreen with round corners
 = 圆角的小触摸屏
 a round key with a camera on it below the screen

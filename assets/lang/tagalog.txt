@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = May bilog bang key sa ilalim ng screen?
 it has a camera on it
 = may larawan ng camera ito
+Is there a slot for a strap in a corner of the case?
+= May butas ba para sa strap sa isang sulok ng case?
+a long hole right through the metal
+= mahabang butas na tagos sa metal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = bilangin ang bawat key na mapipindot sa gilid, itaas at ibaba, pero hindi ang slide switch
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = itim na aluminum na frame at salaming likod
 speaker holes on the back
 = mga butas ng speaker sa likod
+a slot for a strap in a corner of the case
+= may butas para sa strap sa isang sulok ng case
+no circle around the arrows
+= walang bilog sa paligid ng mga arrow
 a small touchscreen with round corners
 = maliit na touchscreen na bilugan ang mga kanto
 a round key with a camera on it below the screen

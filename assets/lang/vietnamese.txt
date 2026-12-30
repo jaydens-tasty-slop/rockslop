@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Có phím tròn bên dưới màn hình không?
 it has a camera on it
 = trên phím có hình máy ảnh
+Is there a slot for a strap in a corner of the case?
+= Có lỗ xỏ dây đeo ở một góc vỏ máy không?
+a long hole right through the metal
+= một lỗ dài xuyên qua lớp kim loại
 count every key you can press on the sides, top and bottom, but not a slide switch
 = đếm mọi phím bấm được ở hai bên, trên và dưới, nhưng không tính công tắc gạt
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = khung nhôm đen và mặt sau bằng kính
 speaker holes on the back
 = lỗ loa ở mặt sau
+a slot for a strap in a corner of the case
+= lỗ xỏ dây đeo ở một góc vỏ máy
+no circle around the arrows
+= không có vòng tròn quanh các mũi tên
 a small touchscreen with round corners
 = màn hình cảm ứng nhỏ có góc bo tròn
 a round key with a camera on it below the screen

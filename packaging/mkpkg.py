@@ -66,7 +66,7 @@ HERE = Path(__file__).resolve().parent
 # when a flasher that ignored a change would do the wrong thing.
 FORMAT = 2  # rockslop refuses formats it doesn't read (2: TS17 Rockbox at 0x15000, no stub)
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-t28m", "yp3-t24m"), "ts17": ("ts17",), "ts28": ("ts28",),
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-t28m", "yp3-t24m"), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_FIRM = 0xE000                   # release firmware, then the XIP codecs

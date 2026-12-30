@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Există o tastă rotundă sub ecran?
 it has a camera on it
 = are o cameră pe ea
+Is there a slot for a strap in a corner of the case?
+= Există o fantă pentru șnur într-un colț al carcasei?
+a long hole right through the metal
+= o gaură alungită care trece prin metal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = numără toate tastele pe care le poți apăsa pe laterale, sus și jos, dar nu un comutator glisant
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = ramă neagră de aluminiu și spate din sticlă
 speaker holes on the back
 = găuri de difuzor pe spate
+a slot for a strap in a corner of the case
+= o fantă pentru șnur într-un colț al carcasei
+no circle around the arrows
+= niciun cerc în jurul săgeților
 a small touchscreen with round corners
 = un ecran tactil mic cu colțuri rotunjite
 a round key with a camera on it below the screen

@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = האם יש כפתור עגול מתחת למסך?
 it has a camera on it
 = יש עליו ציור של מצלמה
+Is there a slot for a strap in a corner of the case?
+= האם יש חריץ לרצועה בפינת המארז?
+a long hole right through the metal
+= חור מוארך שעובר דרך כל המתכת
 count every key you can press on the sides, top and bottom, but not a slide switch
 = ספרו כל כפתור בצדדים, למעלה ולמטה, אבל לא מתג הזזה
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = מסגרת אלומיניום שחורה וגב זכוכית
 speaker holes on the back
 = חורי רמקול מאחור
+a slot for a strap in a corner of the case
+= חריץ לרצועה בפינת המארז
+no circle around the arrows
+= אין עיגול סביב החצים
 a small touchscreen with round corners
 = מסך מגע קטן עם פינות מעוגלות
 a round key with a camera on it below the screen

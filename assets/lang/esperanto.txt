@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Ĉu estas ronda klavo sub la ekrano?
 it has a camera on it
 = sur ĝi estas kamerao
+Is there a slot for a strap in a corner of the case?
+= Ĉu estas truo por rimeno en angulo de la ujo?
+a long hole right through the metal
+= longa truo tute tra la metalo
 count every key you can press on the sides, top and bottom, but not a slide switch
 = kalkulu ĉiun klavon, kiun vi povas premi sur la flankoj, supre kaj malsupre, sed ne glitŝaltilon
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = nigra aluminia kadro kaj vitra dorso
 speaker holes on the back
 = laŭtparolilaj truoj malantaŭe
+a slot for a strap in a corner of the case
+= truo por rimeno en angulo de la ujo
+no circle around the arrows
+= neniu cirklo ĉirkaŭ la sagoj
 a small touchscreen with round corners
 = malgranda tuŝekrano kun rondaj anguloj
 a round key with a camera on it below the screen

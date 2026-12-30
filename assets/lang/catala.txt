@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Hi ha una tecla rodona sota la pantalla?
 it has a camera on it
 = hi té dibuixada una càmera
+Is there a slot for a strap in a corner of the case?
+= Hi ha una ranura per a una corretja en una cantonada de la carcassa?
+a long hole right through the metal
+= un forat allargat que travessa el metall
 count every key you can press on the sides, top and bottom, but not a slide switch
 = compta totes les tecles que pots prémer als laterals, a dalt i a baix, però no un interruptor lliscant
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = marc d'alumini negre i dors de vidre
 speaker holes on the back
 = forats d'altaveu al darrere
+a slot for a strap in a corner of the case
+= una ranura per a una corretja en una cantonada de la carcassa
+no circle around the arrows
+= cap cercle al voltant de les fletxes
 a small touchscreen with round corners
 = una pantalla tàctil petita amb cantonades rodones
 a round key with a camera on it below the screen

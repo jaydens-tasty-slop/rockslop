@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Y a-t-il une touche ronde sous l'écran ?
 it has a camera on it
 = avec un appareil photo dessiné dessus
+Is there a slot for a strap in a corner of the case?
+= Y a-t-il une fente pour une dragonne dans un coin du boîtier ?
+a long hole right through the metal
+= un trou allongé qui traverse le métal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = comptez chaque touche sur les côtés, le haut et le bas, mais pas un interrupteur coulissant
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = cadre en aluminium noir et dos en verre
 speaker holes on the back
 = trous de haut-parleur au dos
+a slot for a strap in a corner of the case
+= une fente pour une dragonne dans un coin du boîtier
+no circle around the arrows
+= pas de cercle autour des flèches
 a small touchscreen with round corners
 = un petit écran tactile aux coins arrondis
 a round key with a camera on it below the screen

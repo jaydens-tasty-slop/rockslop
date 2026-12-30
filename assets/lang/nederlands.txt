@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Zit er een ronde toets onder het scherm?
 it has a camera on it
 = er staat een camera op
+Is there a slot for a strap in a corner of the case?
+= Zit er een gleuf voor een koordje in een hoek van de behuizing?
+a long hole right through the metal
+= een langwerpig gat dwars door het metaal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = tel alle toetsen die je kunt indrukken aan de zijkanten, boven en onder, maar geen schuifschakelaar
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = zwart aluminium frame en een glazen achterkant
 speaker holes on the back
 = speakergaatjes aan de achterkant
+a slot for a strap in a corner of the case
+= een gleuf voor een koordje in een hoek van de behuizing
+no circle around the arrows
+= geen cirkel om de pijlen
 a small touchscreen with round corners
 = een klein touchscreen met ronde hoeken
 a round key with a camera on it below the screen

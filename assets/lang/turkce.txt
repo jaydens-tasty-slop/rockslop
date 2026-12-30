@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Ekranın altında yuvarlak bir tuş var mı?
 it has a camera on it
 = üzerinde bir kamera resmi var
+Is there a slot for a strap in a corner of the case?
+= Kasanın bir köşesinde askı için bir delik var mı?
+a long hole right through the metal
+= metali boydan boya geçen uzun bir delik
 count every key you can press on the sides, top and bottom, but not a slide switch
 = yanlarda, üstte ve altta basabildiğin her tuşu say, ama kaydırmalı anahtarı sayma
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = siyah alüminyum çerçeve ve cam arka yüz
 speaker holes on the back
 = arkada hoparlör delikleri
+a slot for a strap in a corner of the case
+= kasanın bir köşesinde askı deliği
+no circle around the arrows
+= okların çevresinde daire yok
 a small touchscreen with round corners
 = köşeleri yuvarlak küçük bir dokunmatik ekran
 a round key with a camera on it below the screen

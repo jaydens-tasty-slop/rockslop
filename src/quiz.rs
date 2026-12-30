@@ -27,6 +27,8 @@ pub enum Part {
     Menu,
     /// a clip on the back
     Clip,
+    /// a hole for a strap
+    Strap,
 }
 
 /// Where an answer leads.
@@ -228,6 +230,18 @@ pub static YP3_C: Leaf = board(
         "microSD slot on the left edge",
     ],
 );
+pub static YP3_M800: Leaf = board(
+    Board::Yp3M800,
+    "yp3-m800",
+    "YP3-M800",
+    &[
+        "a slot for a strap in a corner of the case",
+        "flat touch keys on the glass",
+        "no circle around the arrows",
+        "USB-C port",
+        "speaker holes on the back",
+    ],
+);
 pub static TS17: Leaf = board(
     Board::Ts17,
     "ts17",
@@ -330,7 +344,7 @@ pub static YP3_A_LOOKALIKE: Leaf = Leaf {
 };
 
 /// Every place the quiz can end, in lineup order.
-pub static LEAVES: [&Leaf; 17] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &YP3_T24MS, &TS28, &D30, &P20, &S5];
+pub static LEAVES: [&Leaf; 18] = [&YP3, &YP3_S, &YP3_A, &YP3_A_LOOKALIKE, &YP3_V, &YP3_C, &TS17, &YP4, &M7, &US212D, &YP3_T28M, &YP3_T24M, &YP3_T24MS, &YP3_M800, &TS28, &D30, &P20, &S5];
 
 const fn yes_no(yes: Next, no: Next) -> [Answer; 2] {
     [Answer { label: "YES", hint: "", next: yes }, Answer { label: "NO", hint: "", next: no }]
@@ -348,7 +362,7 @@ const USB_ASK: &str = "Which USB port does it have?";
 const USB_HINT: &str = "look at the end of the cable that goes in the player";
 
 /// The tree: the first question is the start.
-pub static QUESTIONS: [Question; 15] = [
+pub static QUESTIONS: [Question; 16] = [
     // 0
     Question { ask: "Does it have a touchscreen?", hint: "the screen reacts to a finger", part: Part::Screen, answers: &yes_no(Next::Ask(1), Next::Ask(4)) },
     // 1
@@ -377,7 +391,7 @@ pub static QUESTIONS: [Question; 15] = [
         ask: "Is there an ON/OFF switch, rather than a power key?",
         hint: "a switch stays where you push it",
         part: Part::Slide,
-        answers: &yes_no(Next::Is(&US212D), Next::Is(&M7)),
+        answers: &yes_no(Next::Is(&US212D), Next::Ask(15)),
     },
     // 6
     Question {
@@ -426,6 +440,8 @@ pub static QUESTIONS: [Question; 15] = [
     },
     // 14
     Question { ask: "Is there a round key below the screen?", hint: "it has a camera on it", part: Part::Keys, answers: &yes_no(Next::Is(&P20), Next::Is(&D30)) },
+    // 15
+    Question { ask: "Is there a slot for a strap in a corner of the case?", hint: "a long hole right through the metal", part: Part::Strap, answers: &yes_no(Next::Is(&YP3_M800), Next::Is(&M7)) },
 ];
 
 /// A board's leaf: its name, brand and what to check it against.

@@ -224,8 +224,11 @@ pub enum Question {
 /// YP3-A2) is what its flash says, whatever was picked or flagged: the
 /// pick, or an older rockslop's flag, is only its look.
 pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, Question) {
-    if matches!(boards, [b] if b.twin().is_some()) {
-        return (None, Question::None);
+    if matches!(boards, [b] if b.by_flash()) {
+        // (its stock says YP3-M800, but its owner set it to the YP3-B27 for
+        // its colours: the panel is what counts)
+        let set = had.filter(|f| boards == [Board::Yp3M800] && f.board == Board::Yp3B27);
+        return (set.map(|f| (f.board, f.how)), Question::None);
     }
     let kept = had.filter(|f| f.how != How::Known || boards == [f.board]);
     match (pick, kept) {

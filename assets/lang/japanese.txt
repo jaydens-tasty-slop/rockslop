@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = 画面の下に丸いキーがありますか？
 it has a camera on it
 = カメラの絵が付いています
+Is there a slot for a strap in a corner of the case?
+= 本体の角にストラップ用の穴がありますか？
+a long hole right through the metal
+= 金属を貫通する長い穴
 count every key you can press on the sides, top and bottom, but not a slide switch
 = 側面・上・下の押せるキーをすべて数えてください。ただしスライドスイッチは除きます
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = 黒いアルミフレームとガラスの背面
 speaker holes on the back
 = 背面にスピーカー穴
+a slot for a strap in a corner of the case
+= 本体の角にストラップ用の穴
+no circle around the arrows
+= 矢印のまわりに円がない
 a small touchscreen with round corners
 = 角の丸い小さなタッチスクリーン
 a round key with a camera on it below the screen

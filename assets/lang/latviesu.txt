@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Vai zem ekrāna ir apaļš taustiņš?
 it has a camera on it
 = uz tā ir kamera
+Is there a slot for a strap in a corner of the case?
+= Vai korpusa stūrī ir atvere siksniņai?
+a long hole right through the metal
+= garens caurums cauri visam metālam
 count every key you can press on the sides, top and bottom, but not a slide switch
 = saskaiti visus nospiežamos sānos, augšā un apakšā, bet ne bīdslēdzi
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = melns alumīnija rāmis un stikla aizmugure
 speaker holes on the back
 = skaļruņa caurumiņi aizmugurē
+a slot for a strap in a corner of the case
+= atvere siksniņai korpusa stūrī
+no circle around the arrows
+= ap bultiņām nav apļa
 a small touchscreen with round corners
 = mazs skārienekrāns ar noapaļotiem stūriem
 a round key with a camera on it below the screen

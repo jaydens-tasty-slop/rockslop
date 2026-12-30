@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Er kringlóttur takki undir skjánum?
 it has a camera on it
 = með mynd af myndavél
+Is there a slot for a strap in a corner of the case?
+= Er rauf fyrir ól í einu horni hússins?
+a long hole right through the metal
+= aflangt gat alveg í gegnum málminn
 count every key you can press on the sides, top and bottom, but not a slide switch
 = teldu alla takka á hliðum, efst og neðst, en ekki rennirofa
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = svartur álrammi og bak úr gleri
 speaker holes on the back
 = hátalaragöt á bakinu
+a slot for a strap in a corner of the case
+= rauf fyrir ól í einu horni hússins
+no circle around the arrows
+= enginn hringur utan um örvarnar
 a small touchscreen with round corners
 = lítill snertiskjár með rúnnuðum hornum
 a round key with a camera on it below the screen

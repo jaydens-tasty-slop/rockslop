@@ -701,6 +701,8 @@ a small round lens; it may fold up
 # on the front, under the camera question's YES
 Is there a round key below the screen?
 it has a camera on it
+Is there a slot for a strap in a corner of the case?
+a long hole right through the metal
 Which USB port does it have?
 look at the end of the cable that goes in the player
 USB-C
@@ -800,6 +802,9 @@ ON/OFF slide switch on the bottom edge
 Vol+, lock and Vol- on the right edge
 black aluminum frame and a glass back
 speaker holes on the back
+# the YP3-M800's checklist: the slot is for a wrist strap; the arrows are touch keys
+a slot for a strap in a corner of the case
+no circle around the arrows
 a small touchscreen with round corners
 a round key with a camera on it below the screen
 a camera on the back that folds up

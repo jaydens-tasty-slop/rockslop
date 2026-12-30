@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Есть ли круглая кнопка под экраном?
 it has a camera on it
 = на ней нарисована камера
+Is there a slot for a strap in a corner of the case?
+= Есть ли в углу корпуса отверстие для ремешка?
+a long hole right through the metal
+= длинное сквозное отверстие в металле
 count every key you can press on the sides, top and bottom, but not a slide switch
 = сосчитай все кнопки, которые можно нажать по бокам, сверху и снизу, но не ползунковый переключатель
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = чёрная алюминиевая рамка и стеклянная задняя сторона
 speaker holes on the back
 = отверстия динамика сзади
+a slot for a strap in a corner of the case
+= отверстие для ремешка в углу корпуса
+no circle around the arrows
+= нет круга вокруг стрелок
 a small touchscreen with round corners
 = небольшой сенсорный экран со скруглёнными углами
 a round key with a camera on it below the screen

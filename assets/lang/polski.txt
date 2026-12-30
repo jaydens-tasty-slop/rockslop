@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Czy pod ekranem jest okrągły przycisk?
 it has a camera on it
 = jest na nim aparat
+Is there a slot for a strap in a corner of the case?
+= Czy w rogu obudowy jest otwór na smycz?
+a long hole right through the metal
+= podłużny otwór na wylot przez metal
 count every key you can press on the sides, top and bottom, but not a slide switch
 = policz wszystkie przyciski, które można wcisnąć z boków, u góry i u dołu, ale bez przełącznika suwakowego
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = czarna aluminiowa ramka i szklany tył
 speaker holes on the back
 = otwory głośnika z tyłu
+a slot for a strap in a corner of the case
+= otwór na smycz w rogu obudowy
+no circle around the arrows
+= brak okręgu wokół strzałek
 a small touchscreen with round corners
 = mały ekran dotykowy z zaokrąglonymi rogami
 a round key with a camera on it below the screen

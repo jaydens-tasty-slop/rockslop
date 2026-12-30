@@ -88,7 +88,7 @@ fn features(part: Part) -> &'static [Feature] {
         Part::Slide => &[Feature::Slide],
         Part::Menu => &[Feature::Menu, Feature::Back],
         // (nothing on the models lights for it)
-        Part::Clip => &[],
+        Part::Clip | Part::Strap => &[],
     }
 }
 

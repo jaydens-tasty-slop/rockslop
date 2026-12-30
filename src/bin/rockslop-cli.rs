@@ -147,8 +147,8 @@ Everyday commands:
   rockslop-cli triage
       Look at a player rockslop doesn't know, for a bug report. Writes nothing.
 
-PLAYER is one of: yp3, yp3-s, yp3-a, yp3-a2, yp3-v, yp3-c, yp3-t28m,
-ts17, ts28, yp4, m7, d30.
+PLAYER is one of: yp3, yp3-s, yp3-a, yp3-a2, yp3-v, yp3-c, yp3-m800,
+yp3-t28m, ts17, ts28, yp4, m7, d30.
 
 If the card was not finished:
   rockslop-cli sync PLAYER
@@ -1030,6 +1030,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
         Some(Board::Yp3V) => format!("Unplug it, and switch it off: hold Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
         Some(Board::Yp3C) => format!("Hold the player with the screen facing you and its three keys below it. Unplug it, and switch it off: hold the centre key, the round one. Then hold M, the lowest key on the right edge. {tail}"),
         Some(Board::Yp3T28m | Board::Yp3T24m) => format!("Unplug it, and switch it off with Power, on the right edge. Then hold the volume up key, on the same edge. {tail}"),
+        Some(Board::Yp3M800 | Board::Yp3B27) => format!("Unplug it, and switch it off with Power, on one of its edges. Then hold the volume up key, also on an edge. {tail}"),
         Some(Board::Yp3T24ms) => format!("Unplug it, and slide its power switch, on the bottom edge, to off. Then hold the volume up key, the upper one on the right edge. {tail}"),
         Some(_) => format!(
             "{held} Unplug it, and switch it off: hold the centre key. Then hold Down, the bottom of the round pad (or the volume up key, if it has volume keys on the side). {tail} Or, plugged in, hold Down and press the reset pinhole on the right edge with a pin."
@@ -1041,6 +1042,7 @@ fn yp3_by_hand(model: Option<Board>) -> String {
              YP3-A, with a slide switch on the top edge: slide it to off, then hold Right, the right side of the pad. If it isn't found that way, Left: some that look the same take that.\n\
              YP3-V, with power and volume keys on the right edge: hold Power to switch it off, then hold volume up.\n\
              YP3-C, with a clip on the back and three keys under the screen: hold the centre key to switch it off, then hold M, the lowest key on the right edge.\n\
+             YP3-M800, with a flat front whose keys don't click and a slot for a strap in a corner: switch it off with Power, then hold volume up, both on its edges.\n\
              {tail}"
         ),
     }
@@ -1726,6 +1728,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3A | Board::Yp3A2 => "a slide switch on the top edge, and an aluminum case",
         Board::Yp3V => "a round pad on the front, and power and volume keys on the right edge",
         Board::Yp3C => "a clip on the back, three keys in a row under the screen, and M and volume keys on the right edge",
+        Board::Yp3M800 | Board::Yp3B27 => "a flat front whose keys don't click, and a slot for a strap in a corner of the case",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
         Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
         Board::Yp3T24ms => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
@@ -2250,6 +2253,8 @@ mod tests {
             let off = match off {
                 Off::Centre => "hold the centre key",
                 Off::Switch => "slide its power switch",
+                // (no photo shows which edge)
+                Off::Power if [Board::Yp3M800, Board::Yp3B27].contains(&b) => "Power, on one of its edges",
                 Off::Power => "Power, on the right edge",
             };
             assert!(how.contains(key) && how.contains(off), "{b:?}: {how}");
@@ -2258,7 +2263,8 @@ mod tests {
         // and so does the README's table: each model has a row, with its key
         let readme = include_str!("../../README.md");
         let table = readme.split("\n## Download mode\n").nth(1).unwrap().split("\nThe GUI shows").next().unwrap();
-        for b in Board::ALL {
+        // (but the YP3-B27, which is never offered: nobody has said its key)
+        for b in Board::ALL.into_iter().filter(|b| *b != Board::Yp3B27) {
             let of = |l: &&str| l.split('|').nth(1).is_some_and(|c| c.split(',').any(|n| n.trim() == b.name()));
             let row = table.lines().find(of).unwrap_or_else(|| panic!("{b:?}: no row"));
             let key = match b.keys().0 {

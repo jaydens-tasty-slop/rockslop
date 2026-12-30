@@ -175,6 +175,8 @@ const CAMERA: Strokes = &[
 const UP: Strokes = &[&[(-0.75, -0.5), (0.75, -0.5), (0.0, 0.7), (-0.75, -0.5)]];
 const DOWN: Strokes = &[&[(-0.75, 0.5), (0.75, 0.5), (0.0, -0.7), (-0.75, 0.5)]];
 /// the U-turn arrow of a Back key
+/// up, left, right, down
+const CHEVRONS: [Strokes; 4] = [&[&[(-0.8, -0.4), (0.0, 0.6), (0.8, -0.4)]], &[&[(0.4, 0.8), (-0.6, 0.0), (0.4, -0.8)]], &[&[(-0.4, 0.8), (0.6, 0.0), (-0.4, -0.8)]], &[&[(-0.8, 0.4), (0.0, -0.6), (0.8, 0.4)]]];
 const BACK: Strokes = &[
     &[(-0.5, 0.9), (-0.9, 0.5), (-0.5, 0.1)],
     &[(-0.9, 0.5), (0.25, 0.5), (0.53, 0.43), (0.73, 0.23), (0.8, -0.05), (0.73, -0.33), (0.53, -0.53), (0.25, -0.6), (-0.7, -0.6)],
@@ -1252,6 +1254,44 @@ fn m7() -> Build {
     b
 }
 
+/// YP3-M800 (its owner's photos on rockbox issue 72): a flat black metal
+/// slab, a long slot for a strap through its top left corner, the glass
+/// below that; the M7's touch keys without its pad, a ring in the middle;
+/// USB-C at the left of the bottom edge; on the back the brand and two rows
+/// of speaker holes. Scaled by its 1.77" panel.
+/// TODO: its edges are the M7's, a guess: no photo shows them.
+fn yp3_m800() -> Build {
+    let mut b = Build::new(&Body {
+        size: vec3(3.8, 9.2, 0.8),
+        shape: Shape::slab(0.15, 0.1),
+        glass: (vec2(0.0, -0.22), vec2(1.78, 4.3), 0.1),
+        lcd: (vec2(0.0, 2.05), vec2(2.8, 3.5)),
+        split: None,
+    });
+    for (x, y, st, f) in [
+        (-1.01, -0.6, MENU, Feature::Menu),
+        (1.01, -0.6, BACK, Feature::Back),
+        (0.0, -1.2, CHEVRONS[0], Feature::Up),
+        (-1.03, -2.2, CHEVRONS[1], Feature::Left),
+        (1.03, -2.2, CHEVRONS[2], Feature::Right),
+        (0.0, -3.2, CHEVRONS[3], Feature::Down),
+    ] {
+        b.touch_key(vec2(x, y), st, f);
+    }
+    b.front_key(vec2(0.0, -2.2), 0.16, Feature::Select, Mark::Blank);
+    for side in [Side::Front, Side::Back] {
+        b.hole(b.at(side, -1.12, 4.36), 0.98, 0.2);
+    }
+    b.key(b.at(Side::Left, b.down(0.59), 0.0), 0.7, 0.3, Feature::Power);
+    b.sd(b.at(Side::Left, b.down(0.825), 0.0), 1.1);
+    b.rocker(b.at(Side::Right, b.down(0.665), 0.0), 2.0, 0.3);
+    b.usb_c(b.at(Side::Bottom, -0.94, 0.0));
+    b.jack(b.at(Side::Bottom, 1.03, 0.0));
+    b.grill(b.at(Side::Back, 0.0, b.down(0.43)), 9, 2, 0.22, false);
+    b.text(b.at(Side::Back, 0.0, b.down(0.2)), 0.3, "DODOSOUL", Part::Glyph);
+    b
+}
+
 /// D30: watch-sized (2" by 1 5/8", the user's measure), a metal frame
 /// round a 2" touchscreen; a small hole (not a reset: probably the mic),
 /// power and microSD on the left edge, the volume rocker (13/16") on the
@@ -1414,6 +1454,7 @@ fn build(board: Board) -> Build {
         Board::Yp3T24ms => yp3_t24ms(),
         Board::Yp3V => yp3_v(),
         Board::Yp3C => yp3_c(),
+        Board::Yp3M800 | Board::Yp3B27 => yp3_m800(),
         Board::Ts17 => ts17(),
         Board::Ts28 => ts28(),
         Board::Yp4 => yp4(),

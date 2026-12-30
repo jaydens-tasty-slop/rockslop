@@ -303,11 +303,18 @@ its `OPEN` list is what can still lose a boot region, with
   the YP3-T24MS's thickness. With their first packages: the P20's own TONE
   place (`sl6806::TONE_P20`) and its flag, always written; the YP3-T24MS may
   use the language slot inside its own FIRM.
-- Touch keys (the YP3-B27, rockbox issue 68) have never been seen on a real
-  player. On a real YP3-S, which has none, triage says "no answer" and puts
-  the bus back (12/29). Not known: whether the B27's chip has power in
-  download mode, and whether it shows a touch without stock's set-up; Menu's
-  and Back's bits are guesses.
+- YP3-M800 (rockbox issue 72) and YP3-B27 (issue 68): one design, two panels,
+  told apart by stock's key table alone (f00, f50). Rockbox's own image holds
+  one of the two runs of words `left_behind` looks for, so only what lies past
+  0x150000 counts: look again if an image ever grows past that. `port_issue`
+  goes for the M800 once a normal release lists it. Its edges in the picture
+  are the M7's, a guess: ask its owner for photos of them, and of where Power,
+  Vol+, Vol- and the card are. The B27 waits for its owner's kit: then its
+  boot region, its stock, the quiz.
+- Touch keys have been seen on one real player, a YP3-M800, in download mode:
+  all seven, Menu and Back too (its triage kit). On a real YP3-S, which has
+  none, triage says "no answer" and puts the bus back (12/29). No YP3-B27
+  has been read yet.
 - Triage leaves the key ladder's ADC clock on (gate bit 20) and GPIO3.0
   analog: put them back too.
 - The key test and the screen question have only run in simulation, or with

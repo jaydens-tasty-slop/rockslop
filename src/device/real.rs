@@ -1288,12 +1288,20 @@ impl Real {
         model_line(&id, ev);
         let mut id = lark_only(&named, id, &cur)?;
         same_layout(kind, &cur, None)?;
+        // a YP3-M800 is what its flash says, not a pick: one that says
+        // nothing is refused, not taken at its owner's word
+        let as_m800 = |p: Option<(board::Board, flag::How)>| p.is_some_and(|p| p.0 == board::Board::Yp3M800) && told != [board::Board::Yp3M800];
+        if as_m800(pick) && told.is_empty() && had.is_none() && !any_board {
+            ev.past(board::unknown(&id))?;
+        }
+        let pick = pick.filter(|_| !as_m800(pick) || told.is_empty() && !board::b27(kind, &cur));
         // the YP3 family's model for the flag: one named on the command
         // line, the unit's own flag, or the pick; asked for below, if the
         // build can't say and there's no flag to go by
         let picked = pick;
         let (mut pick, asking) = if kind == Kind::Yp3 { flag::start(&told, had, pick) } else { (None, flag::Question::None) };
-        let asking = if ask.is_some() && kind == Kind::Yp3 { asking } else { flag::Question::None };
+        // (nor asked about, once forced)
+        let asking = if ask.is_some() && kind == Kind::Yp3 && !as_m800(pick) { asking } else { flag::Question::None };
         if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
             ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
         }
@@ -1318,6 +1326,14 @@ impl Real {
             pick = Some((board::Board::Yp3S, picked.map_or(flag::How::Cli, |p| p.1)));
             id = board::Ident { boards: vec![board::Board::Yp3S], why: format!("{}, taken as the YP3-S", id.why), ..id };
             ev.warn("a YP3-CPR: flashing it as a YP3-S, as asked. Its front keys won't work in Rockbox");
+        }
+        // forced on a YP3-B27, a Rockbox that knows the YP3-M800 knows it
+        // too: its own flag, for its own panel
+        let knows_b27 = pkg.boards().iter().filter_map(|p| board::Board::from_id(p)).any(|b| [board::Board::Yp3M800, board::Board::Yp3B27].contains(&b));
+        let as_b27 = any_board && knows_b27 && board::b27(kind, &cur);
+        let asking = if as_b27 { flag::Question::None } else { asking };
+        if as_b27 {
+            pick = Some((board::Board::Yp3B27, picked.map_or(flag::How::Cli, |p| p.1)));
         }
         if new {
             flag_room(&cur)?;

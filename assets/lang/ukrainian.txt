@@ -1481,6 +1481,10 @@ Is there a round key below the screen?
 = Чи є кругла кнопка під екраном?
 it has a camera on it
 = на ній намальована камера
+Is there a slot for a strap in a corner of the case?
+= Чи є в кутку корпусу отвір для ремінця?
+a long hole right through the metal
+= довгий наскрізний отвір у металі
 count every key you can press on the sides, top and bottom, but not a slide switch
 = порахуй усі кнопки збоку, зверху й знизу, але не повзунковий перемикач
 Is there an ON/OFF slide switch on the bottom edge?
@@ -1497,6 +1501,10 @@ black aluminum frame and a glass back
 = чорна алюмінієва рамка і скляна задня сторона
 speaker holes on the back
 = отвори динаміка ззаду
+a slot for a strap in a corner of the case
+= отвір для ремінця в кутку корпусу
+no circle around the arrows
+= немає кола навколо стрілок
 a small touchscreen with round corners
 = невеликий сенсорний екран із заокругленими кутами
 a round key with a camera on it below the screen
