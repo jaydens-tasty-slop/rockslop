@@ -1153,8 +1153,9 @@ impl Real {
                 if let Some(e) = flag::foreign(id.told(), b) {
                     ev.past(e)?;
                 }
-                // (no switch: a layout of its own, or none rockslop knows)
-                if b.own_layout() != (at != yp3::TABLE) || b.own_layout() && named != [b] {
+                // (no switch: a layout of its own, or none rockslop knows; and
+                // a YP3-B27's table names it: another name, another panel)
+                if b.own_layout() != (at != yp3::TABLE) || b.own_layout() && named != [b] || named == [board::Board::Yp3B27] && b != board::Board::Yp3B27 {
                     return Err(flag::not_for(&id.label(), b));
                 }
                 let known = board::faked(kind).unwrap_or_else(|| named.clone());

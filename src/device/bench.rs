@@ -482,7 +482,7 @@ mod tests {
     use crate::pkg::{hex, sha256, tests::package_of};
     use std::path::Path;
 
-    const YP3S: [Board; 8] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3M800];
+    const YP3S: [Board; 9] = [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3T28m, Board::Yp3V, Board::Yp3C, Board::Yp3A2, Board::Yp3M800, Board::Yp3B27];
 
     /// Bytes that are nobody's firmware.
     fn noise(seed: u32, n: usize) -> Vec<u8> {
@@ -2899,6 +2899,31 @@ mod tests {
             let (r, on) = go(&other, &b27s, pick, false, "theirs");
             assert_eq!((r, flag(&on)), (Ok(()), Some((Yp3B27, Known, flag::firm_len(&other[0xD000..]).unwrap()))), "{pick:?}");
             assert_eq!(go(&on, &b27s, pick, false, "theirs"), (Ok(()), on.clone()));
+            // its own stock, unread by rockslop: still named by its table
+            for any in [false, true] {
+                let (r, own) = go(&of_b27.flash, &b27s, pick, any, "own");
+                assert_eq!((r, flag(&own).map(|f| f.0)), (Ok(()), Some(Yp3B27)), "{pick:?} {any}");
+                assert_eq!(go(&on, &b27s, pick, any, "theirs"), (Ok(()), on.clone()));
+                assert_eq!(go(&of_b27.flash, &plain, pick, any, "own").1, of_b27.flash);
+            }
+            // nor does the flag command give it another name, asked or told
+            if let Some((b, how)) = pick {
+                let (r, p) = run(Player::new(Kind::Yp3, "5-1", on.clone()), Cmd::Flag(FlagAction::Set(b, how)), true, &dir.join("theirs"), &stands);
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E162") && e.contains("YP3-B27")) && p.flash == on, "{pick:?}: {r:?}");
+            }
+            // nothing left but its flag, on a table rockslop hasn't seen: its
+            // own package goes in, no other, forced or not, and it keeps its
+            // name whatever was named
+            for how in [Known, Gui, Cli] {
+                let mut bare = other.clone();
+                words(&mut bare, 0xD018, &[0x1c98a8]);
+                lay(&mut bare, 0x1FB000, &flag::Flag { board: Yp3B27, how, firm: 0x1c98a8 }.encode());
+                for (package, any) in [(&b27s, false), (&b27s, true), (&plain, false), (&plain, true)] {
+                    let (r, p) = go(&bare, package, pick, any, "bare");
+                    assert!(r.is_ok() == (package == &b27s), "{pick:?} {how:?} {any}: {r:?}");
+                    assert_eq!(flag(&p).map(|f| f.0), Some(Yp3B27), "{pick:?} {how:?} {any}");
+                }
+            }
             let image = dir.join("theirs.img");
             keep(&image, &other);
             let c = Cmd::Restore { kind: Kind::Yp3, image, force: false, unsummed: true };
@@ -2970,7 +2995,7 @@ mod tests {
             (150_000, &YP3_KEYS, true, false),
             (200_000, &yp3s, false, false),
             (300_000, &yp3a, false, false),
-            (150_000, &b27, false, true),
+            (150_000, &b27, false, false),
             (150_000, &[0x5c0, 0xc90, 0xd00, 0xf40, 0xff0], false, true),
             (150_000, &yp3s, false, true),
         ];
@@ -2981,8 +3006,12 @@ mod tests {
             lay(&mut f, 0x60200, &[&[0x02, 0x01, 0x01, 0x00, 0x01, 0x00, 0x02, 0x02][..], &charge.to_le_bytes()].concat());
             let id = id(&f);
             assert_eq!(id.boards == [Board::Yp3], agrees, "{charge} {keys:x?}: {}", id.why);
+            // (the YP3-B27 is what its set-up says, whatever its record)
+            if keys == b27 {
+                assert_eq!(id.boards, [Board::Yp3B27], "{}", id.why);
+                continue;
+            }
             assert!(agrees || id.boards.is_empty() && id.why.contains("but set up for the YP3-") != no_ones, "{}", id.why);
-            assert_eq!(id.why.contains("set up as a YP3-B27"), keys == b27, "{}", id.why);
             // set up as no model's: another board, whoever it is taken for;
             // refused with nothing asked
             if no_ones {

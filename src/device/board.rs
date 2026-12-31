@@ -851,6 +851,10 @@ pub fn new_stock(kind: Kind, img: &[u8]) -> Option<Vec<Board>> {
     if new && m800(img) {
         return Some(vec![Board::Yp3M800]);
     }
+    // (listed by its table alone, and that is no other model's)
+    if new && backup::boot(kind, img) == Boot::Is(Board::Yp3B27) && set_up(img).fits().is_none() {
+        return Some(vec![Board::Yp3B27]);
+    }
     (new && !no_ones(img) && record_known(img)).then(|| from_settings(kind, flag_unit(kind, img)).told().to_vec())
 }
 
