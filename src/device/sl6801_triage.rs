@@ -592,6 +592,7 @@ mod tests {
         use super::*;
         let nums = |n: &str| -> Vec<u64> { std::env::var(n).expect(n).split(',').map(|x| x.parse().unwrap()).collect() };
         let (pauses, read) = (nums("ROCKSLOP_PAUSES"), nums("ROCKSLOP_READ")[0]);
+        crate::log::open("key test with pauses"); // (says what was sent once more)
         let mut y = Yp3::open().unwrap();
         let t0 = Instant::now();
         let ladder = ladder_on(&mut y).unwrap();
