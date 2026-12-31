@@ -353,6 +353,8 @@ pub fn which_first() -> String {
 pub enum KeyTest<'a> {
     Models(&'a [board::Board]),
     Check(board::Board),
+    /// no test: a question is open, keep the player from falling asleep
+    Awake,
 }
 
 /// The install's question about the model (`q`), before anything is
@@ -384,7 +386,7 @@ pub fn ask_model(
         let _ = model_input();
         ev.send(Event::Model(Some(step)));
     };
-    let wait = |ev: &Sink| -> Result<ModelInput, String> {
+    let wait = |ev: &Sink, test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>| -> Result<ModelInput, String> {
         let t0 = std::time::Instant::now();
         loop {
             if let Some(m) = model_input() {
@@ -397,14 +399,15 @@ pub fn ask_model(
                 ev.warn("nobody answered the question about the model");
                 return Ok(ModelInput::Leave);
             }
+            let _ = test(KeyTest::Awake);
             std::thread::sleep(Duration::from_millis(50));
         }
     };
     // (a model picked stands, unless its owner says otherwise)
-    let looks = |ev: &Sink, b, pick: Option<(board::Board, flag::How)>| -> Result<Option<(board::Board, flag::How)>, String> {
+    let looks = |ev: &Sink, b, pick: Option<(board::Board, flag::How)>, test: &mut dyn FnMut(KeyTest) -> Result<Option<board::Board>, String>| -> Result<Option<(board::Board, flag::How)>, String> {
         put(ev, ModelStep::Looks { like: b, pick: pick.map(|p| p.0), leave: pick.is_none() && !new });
         loop {
-            match wait(ev)? {
+            match wait(ev, test)? {
                 ModelInput::Yes => return Ok(Some((b, flag::How::Tested))),
                 ModelInput::Pick(o) if pick.is_some_and(|p| p.0 == o) => return Ok(pick),
                 ModelInput::Pick(o) if models.contains(&o) => return Ok(Some((o, how))),
@@ -428,7 +431,7 @@ pub fn ask_model(
         flag::Question::Differs { had, pick } => {
             put(ev, ModelStep::Differs { had, pick });
             loop {
-                match wait(ev)? {
+                match wait(ev, test)? {
                     ModelInput::Pick(b) if b == had => break (start, false),
                     ModelInput::Pick(b) if b == pick => break (Some((b, how)), true),
                     ModelInput::Leave => {
@@ -442,7 +445,7 @@ pub fn ask_model(
         flag::Question::Which => loop {
             // (by eye, a YP3-A2 is a YP3-A: its keys tell)
             put(ev, ModelStep::Ask { models: models.iter().copied().filter(|b| b.twin().is_none()).collect(), failed, new });
-            match wait(ev)? {
+            match wait(ev, test)? {
                 ModelInput::Leave if new => return Err(which_first()),
                 ModelInput::Leave => break (None, false),
                 ModelInput::Touch if new => return Err(touch()),
@@ -456,7 +459,7 @@ pub fn ask_model(
                     Some(b) if !models.contains(&b) && b.twin().is_some() => return Err(board::no_port(b)),
                     Some(b) if !models.contains(&b) => failed = true,
                     None => failed = true,
-                    Some(b) => break (looks(ev, b, None)?, false),
+                    Some(b) => break (looks(ev, b, None, test)?, false),
                 },
                 _ => {}
             }
@@ -468,7 +471,7 @@ pub fn ask_model(
             Some(l) if !models.contains(&l) && l.twin().is_some() => return Err(board::no_port(l)),
             Some(l) if models.contains(&l) => {
                 ev.warn(format!("the key check: the keys are the {}'s, not the {}'s", l.name(), b.name()));
-                answer = looks(ev, l, answer)?;
+                answer = looks(ev, l, answer, test)?;
             }
             _ => ev.info(format!("the key check couldn't tell: going on with the {}, as picked", b.name())),
         }

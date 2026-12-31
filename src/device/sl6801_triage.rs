@@ -581,4 +581,54 @@ mod tests {
         let l = key_levels(&idle(&rest), &steps, true, None);
         assert!(!l.contains("up") && l.contains("vol+ 0x300"), "{l}");
     }
+
+    /// Triage's key readings on a real YP3 in download mode (RAM only, no
+    /// key pressed), with pauses of so many seconds before a reading, and
+    /// some minutes on end: what a user who reads a question does.
+    /// `ROCKSLOP_PAUSES=5,60,300 ROCKSLOP_READ=120 ... a_real_key_test_with_pauses -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn a_real_key_test_with_pauses() {
+        use super::*;
+        let nums = |n: &str| -> Vec<u64> { std::env::var(n).expect(n).split(',').map(|x| x.parse().unwrap()).collect() };
+        let (pauses, read) = (nums("ROCKSLOP_PAUSES"), nums("ROCKSLOP_READ")[0]);
+        crate::log::open("key test with pauses"); // (says what was sent once more)
+        let mut y = Yp3::open().unwrap();
+        let t0 = Instant::now();
+        let ladder = ladder_on(&mut y).unwrap();
+        let p = pulls(&mut y).unwrap();
+        let mut fails = 0;
+        let mut some = |y: &mut Yp3, what: &str, secs: u64| {
+            let (from, mut n) = (Instant::now(), 0);
+            loop {
+                let one = Instant::now();
+                match sample(y, t0, ladder, &p) {
+                    Ok(_) => n += 1,
+                    Err(e) => {
+                        fails += 1;
+                        println!("{:7.1} s {what}: reading {} failed after {:.1} s: {e}", t0.elapsed().as_secs_f32(), n + 1, one.elapsed().as_secs_f32());
+                        let again = (1..=5).find(|_| {
+                            std::thread::sleep(Duration::from_millis(300));
+                            sample(y, t0, ladder, &p).is_ok()
+                        });
+                        println!("{:7.1} s   it answers again at try {again:?}", t0.elapsed().as_secs_f32());
+                        if again.is_none() {
+                            break;
+                        }
+                    }
+                }
+                if from.elapsed().as_secs() >= secs {
+                    break;
+                }
+            }
+            println!("{:7.1} s {what}: {n} readings", t0.elapsed().as_secs_f32());
+        };
+        some(&mut y, "on end", read);
+        for s in pauses {
+            std::thread::sleep(Duration::from_secs(s));
+            some(&mut y, &format!("after {s} s of nothing"), 3);
+        }
+        pulls_back(&mut y, &p).unwrap();
+        println!("{fails} failures");
+    }
 }

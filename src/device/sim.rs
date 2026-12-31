@@ -584,6 +584,9 @@ impl Sim {
                 // the demo package is for every model of the family
                 let boards = pkg.as_ref().map_or_else(|| board::Board::of(kind).map(|b| b.id().to_string()).collect(), Package::boards);
                 pick = ask_model(ev, asking, pick, &told, &if new { board::buttons(&boards) } else { model_choices(&told, &boards) }, how, new, &mut |t| {
+                    if matches!(t, KeyTest::Awake) {
+                        return Ok(None);
+                    }
                     for s in (1..=3).rev() {
                         ev.send(Event::Keys(Some(KeyStep::Rest(s))));
                         self.nap(700);

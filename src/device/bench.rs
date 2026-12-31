@@ -33,7 +33,15 @@ pub struct Player {
     /// a USB reset (0: never), and how often it did
     pub silent_every: usize,
     pub silences: usize,
-    /// silent for good after so many commands: no reset helps
+    /// a YP3 on Windows' disk driver: every so manieth command fails there
+    /// (0: never), lost or done in turn; and the next with it, if `twice`
+    pub fails_every: usize,
+    pub fails_twice: bool,
+    /// the sector write that fails there, counted from 1 (0: none)
+    pub fails_write: usize,
+    pub failed: usize,
+    /// silent for good after so many commands: no reset helps (a key that
+    /// puts u32::MAX on the ladder: silent while it's pressed)
     pub deaf_after: usize,
     /// USB resets it got
     pub revived: usize,
@@ -74,7 +82,7 @@ impl Player {
             Kind::Ts17 => HashMap::from([(ts17::BAT_ADC, 3900 * 1024 / 300)]),
             Kind::Yp4 => HashMap::new(),
         };
-        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), flushed: (0, 0), cut: None, heard: 0, serial: None, silent_every: 0, silences: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new(), low: Vec::new(), driven: Vec::new() }
+        Player { kind, port, mode: Mode::Rom, flash, writes: Vec::new(), flushed: (0, 0), cut: None, heard: 0, serial: None, silent_every: 0, silences: 0, fails_every: 0, fails_twice: false, fails_write: 0, failed: 0, deaf_after: usize::MAX, revived: 0, chip: ts17::CHIP, loaded: 0, kicks: 0, silent: false, init: false, ram: vec![0; 0x40000], regs, ladder: std::sync::Arc::new(0xff0.into()), words: HashMap::new(), low: Vec::new(), driven: Vec::new() }
     }
 
     fn ids(&self) -> (u16, u16, Option<&'static str>) {
@@ -149,11 +157,27 @@ impl Player {
         if self.mode != Mode::Rom || self.cut == Some(self.writes.len()) {
             return Err("the device went away".into());
         }
-        if self.kind != Kind::Yp4 && self.heard > self.deaf_after {
+        if self.kind != Kind::Yp4 && (self.heard > self.deaf_after || self.ladder.load(std::sync::atomic::Ordering::Relaxed) == u32::MAX) {
             return Err("no answer".into());
         }
         match self.kind {
-            Kind::Yp3 => self.sl6801(c, data),
+            Kind::Yp3 => {
+                let run = c[0] == 0xc0 && c[1] == yp3::CMD_RUNRAM && le(c, 6) == yp3::ENTRY;
+                let op = if run { self.word(yp3::ARGS + 4) } else { 0 };
+                let fails = match op {
+                    8 => self.fails_write == self.writes.len() + 1,
+                    5 => false,
+                    _ => self.fails_every > 0 && (self.heard % self.fails_every == 0 || self.fails_twice && self.heard > self.fails_every && self.heard % self.fails_every == 1),
+                };
+                if fails {
+                    self.failed += 1;
+                    if self.failed % 2 == 0 {
+                        self.sl6801(c, data)?;
+                    }
+                    return Err("E224: a command through Windows' disk driver failed (Windows error 31)".into());
+                }
+                self.sl6801(c, data)
+            }
             Kind::Yp4 => self.sl6806(c, data),
             Kind::Ts17 => self.adfu(c, data),
         }
@@ -998,6 +1022,33 @@ mod tests {
             assert!(backup::marks_unfinished(kind, &first));
             assert!(backup::marks_unfinished(kind, &[0xff; 0x1000]));
         }
+    }
+
+    /// Another program's commands come between rockslop's on Windows: one
+    /// that fails is sent once more, unless it writes flash.
+    #[test]
+    fn a_disturbed_command_is_sent_again() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("disturbed"));
+        let (name, ids, lo) = FIRM.into_iter().find(|f| f.1 != "yp4" && f.1 != "m7").unwrap();
+        let s = all.iter().find(|x| x.name.starts_with(name)).unwrap();
+        let (package, _) = sized(s, ids, lo, &dir);
+        let go = |p: Player, at: &str| run(p, flash(s.kind, package.clone(), false), false, &dir.join(at), &stands);
+        let new = || Player::new(s.kind, "5-1", s.flash.clone());
+        let (r, whole) = go(new(), "calm");
+        assert_eq!(r, Ok(()));
+        // (odd, so that each kind of command gets its turn)
+        for fails_every in [7, 101, 1009] {
+            let (r, p) = go(Player { fails_every, ..new() }, &format!("every{fails_every}"));
+            assert_eq!(r, Ok(()), "every {fails_every}");
+            assert!(p.failed > 1 && p.flash == whole.flash && p.writes == whole.writes, "every {fails_every}: {}", p.failed);
+        }
+        // not a third time
+        let (r, p) = go(Player { fails_every: 101, fails_twice: true, ..new() }, "twice");
+        assert!(r.is_err_and(|e| e.starts_with("E224")) && p.failed == 2 && p.writes.is_empty());
+        // a sector's write is never sent twice
+        let (r, p) = go(Player { fails_write: 3, ..new() }, "write");
+        assert!(r.is_err_and(|e| e.contains("E224")) && p.failed == 1 && p.writes.len() == 2, "{}", p.writes.len());
     }
 
     /// The switches for runs on real players: they stop a write between two
@@ -2892,6 +2943,17 @@ mod tests {
         assert!(!p.words.contains_key(&0x4008_9004), "the touch keys' pins are left alone");
         let body = said.pop().unwrap();
         for has in ["KEY LEVELS: at rest 0xff0", "keys.txt", "registers.txt", "flash.bin", "E304", "build time 2403221802"] {
+            assert!(body.contains(has), "{has}: {body}");
+        }
+
+        // a key test that stops half-way: the keys before it are in the kit
+        let usb = crate::triage::in_download_mode(Kind::Yp3);
+        let keys = [("UP", 0x200), ("DOWN", u32::MAX)];
+        let (r, p, _, mut said) = run_asked(Player::new(Kind::Yp3, "5-1", s.flash.clone()), Cmd::Triage { usb, answers: Vec::new() }, vec![], &keys, false, &dir, &stands);
+        assert_eq!(r, Ok(()));
+        assert!(p.flash == s.flash && p.writes.is_empty());
+        let body = said.pop().unwrap();
+        for has in ["up 0x200", "(the key test stopped there)", "keys.csv", "flash.bin"] {
             assert!(body.contains(has), "{has}: {body}");
         }
     }

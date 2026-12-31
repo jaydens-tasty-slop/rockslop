@@ -292,9 +292,9 @@ its `OPEN` list is what can still lose a boot region, with
   screen, and spoken progress. Not started.
 
 ## From players (2026-12-27)
-- A backup read that fails once with E224 (Windows error 31) ends the job.
-  Nothing is written yet at that point: read the same sectors once more
-  before giving up.
+- Both key tests from Windows ended with E224 (errors 31 and 121). A command
+  that writes no flash is sent once more now, and the player is asked
+  something each second while a question is open; the cause isn't known yet.
 - The card copy can take 12 minutes for 113 MB on a slow card: say so, with
   what is left, so nobody unplugs it.
 - The YP3-T24M is shown with the YP3-T28M's picture: it needs its own.

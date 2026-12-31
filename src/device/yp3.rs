@@ -149,6 +149,8 @@ pub struct Yp3 {
     pub keys: Vec<String>,
     /// and the model they said it is
     pub tested: Option<super::board::Board>,
+    /// when `awake` last asked it something
+    asked: std::time::Instant,
 }
 
 fn cdb(cmd: u8, len: u32, addr: u32) -> [u8; 16] {
@@ -190,7 +192,32 @@ impl Yp3 {
             ));
         }
         bot.drain();
-        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new(), tested: None })
+        Ok(Yp3 { bot, tiny_loaded: false, svc_loaded: false, serial, chip: None, keys: Vec::new(), asked: std::time::Instant::now(), tested: None })
+    }
+
+    /// A command that may run twice (it reads, or puts the same bytes at the
+    /// same place in RAM). On Windows another program's command to the disk
+    /// can come between two of ours, and ours then fails (E224): once more
+    /// before the job ends over it. Never for a flash write.
+    fn twice<'a>(&mut self, cdb: &[u8], cdb_len: u8, data: impl Fn() -> Data<'a>, timeout: Duration) -> Result<Vec<u8>, String> {
+        match self.bot.exec(cdb, cdb_len, data(), timeout) {
+            Err(e) if e.starts_with("E224") => {
+                crate::log::line("USB", &format!("{e}: once more"));
+                super::pause(Duration::from_millis(300));
+                self.bot.exec(cdb, cdb_len, data(), timeout)
+            }
+            r => r,
+        }
+    }
+
+    /// While a question is open: something asked now and then, or Windows may
+    /// put the player to sleep, and the next command gets no answer. What
+    /// goes wrong here shows at that command.
+    pub fn awake(&mut self) {
+        if self.asked.elapsed() > Duration::from_secs(1) {
+            let _ = self.inquiry();
+            self.asked = std::time::Instant::now();
+        }
     }
 
     /// SCSI INQUIRY: vendor/product string ("SMTLINK DEVICE 2.00").
@@ -198,14 +225,14 @@ impl Yp3 {
         let mut c = [0u8; 16];
         c[0] = 0x12;
         c[4] = 0x24;
-        let d = self.bot.exec(&c, 6, Data::In(0x24), Duration::from_secs(2))?;
+        let d = self.twice(&c, 6, || Data::In(0x24), Duration::from_secs(2))?;
         Ok(String::from_utf8_lossy(&d[8..]).trim_matches(|c: char| c == '\0' || c.is_whitespace()).to_string())
     }
 
     pub fn write_mem(&mut self, addr: u32, data: &[u8]) -> Result<(), String> {
         for (i, chunk) in data.chunks(1024).enumerate() {
             let a = addr + (i * 1024) as u32;
-            self.bot.exec(&cdb(CMD_WRITERAM, chunk.len() as u32, a), 16, Data::Out(chunk), Duration::from_secs(2))?;
+            self.twice(&cdb(CMD_WRITERAM, chunk.len() as u32, a), 16, || Data::Out(chunk), Duration::from_secs(2))?;
         }
         Ok(())
     }
@@ -221,7 +248,7 @@ impl Yp3 {
         while out.len() < n {
             let k = (n - out.len()).min(64);
             let a = addr + out.len() as u32;
-            let d = self.bot.exec(&cdb(CMD_RUNRAM, a, TINY_AT | 1), 16, Data::In(k), Duration::from_secs(2))?;
+            let d = self.twice(&cdb(CMD_RUNRAM, a, TINY_AT | 1), 16, || Data::In(k), Duration::from_secs(2))?;
             out.extend_from_slice(&d);
         }
         Ok(out)
@@ -251,7 +278,11 @@ impl Yp3 {
         if let Some(s) = stage {
             self.write_mem(STAGE, s)?;
         }
-        let mut raw = self.bot.exec(&cdb(CMD_RUNRAM, 0, ENTRY), 16, Data::In(64), timeout)?;
+        let run = cdb(CMD_RUNRAM, 0, ENTRY);
+        let mut raw = match op {
+            Op::FlashSector | Op::Boot | Op::ResetToRom => self.bot.exec(&run, 16, Data::In(64), timeout)?,
+            _ => self.twice(&run, 16, || Data::In(64), timeout)?,
+        };
         let words = |r: &[u8]| -> [u32; 16] {
             let mut w = [0u32; 16];
             for i in 0..16 {
