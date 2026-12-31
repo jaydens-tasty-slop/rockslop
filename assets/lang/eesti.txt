@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = selle mängija välkmälu on teistmoodi jaotatud (partitsioonitabel on aadressil 0x{0}): see kirjutaks osa alglaadurist üle ja mängija ei käivituks enam. Midagi ei kirjutatud. DIAGNOOSI loeb mängijat midagi kirjutamata, vea aruande jaoks: nii saab selle oma Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = see pakett on mängijatele, mille partitsioonitabel on aadressil 0x{0}, aga sellel on see aadressil 0x{1}: Rockbox ei käivituks sellel. Midagi ei kirjutatud
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= selle mängija ÜLES-klahv annab teistsuguse näidu kui YP3-A3 oma: seest võib see olla mõni teine mängija ja Rockboxis võib ÜLES toimida nagu ALLA. Midagi ei kirjutatud
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop peab kõigepealt kontrollima selle mängija ÜLES-klahvi, kuid ei näinud ühtegi vajutust. Midagi ei kirjutatud. Paigalda uuesti ja vajuta ÜLES üks kord, kui seda palutakse
 ACCESSIBLE BUILD
 = LIGIPÄÄSETAV BUILD
 speaks its menus (in English), black and white screen

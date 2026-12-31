@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = इस प्लेयर की फ़्लैश का लेआउट अलग है (पार्टीशन टेबल 0x{0} पर है): इससे बूटलोडर का कुछ हिस्सा मिट जाएगा और प्लेयर फिर चालू नहीं होगा। कुछ नहीं लिखा गया। TRIAGE प्लेयर को बिना कुछ लिखे पढ़ता है, बग रिपोर्ट के लिए: ऐसे ही इसका अपना Rockbox बनता है।
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = यह पैकेज उन प्लेयर के लिए है जिनकी पार्टीशन टेबल 0x{0} पर है, और इसकी 0x{1} पर है: Rockbox इस पर चालू नहीं होगा। कुछ नहीं लिखा गया
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= इस प्लेयर की ऊपर कुंजी का मान YP3-A3 की कुंजी से अलग है: अंदर से यह कोई दूसरा प्लेयर हो सकता है, और Rockbox में ऊपर कुंजी नीचे की तरह काम कर सकती है। कुछ नहीं लिखा गया
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop को पहले इस प्लेयर की ऊपर कुंजी जाँचनी होती है, और उसे कोई दबाव नहीं दिखा। कुछ नहीं लिखा गया। फिर से इंस्टॉल करें, और कहे जाने पर ऊपर कुंजी एक बार दबाएँ
 ACCESSIBLE BUILD
 = सुलभ बिल्ड
 speaks its menus (in English), black and white screen

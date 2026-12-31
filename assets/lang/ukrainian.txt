@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = флешпам’ять цього плеєра розмічено інакше (таблиця розділів за адресою 0x{0}): це перезаписало б частину завантажувача, і плеєр більше не запустився б. Нічого не записано. ТРІАЖ читає плеєр, нічого не пишучи, для звіту про помилку: так створюється його власний Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = цей пакет для плеєрів із таблицею розділів за адресою 0x{0}, а в цього вона за адресою 0x{1}: Rockbox на ньому не запустився б. Нічого не записано
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= кнопка ВГОРУ цього плеєра дає інше значення, ніж у YP3-A3: усередині це може бути інший плеєр, і в Rockbox ВГОРУ може працювати як ВНИЗ. Нічого не записано
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop має спершу перевірити кнопку ВГОРУ цього плеєра, але натискання не побачив. Нічого не записано. Запустіть встановлення ще раз і натисніть ВГОРУ один раз, коли попросять
 ACCESSIBLE BUILD
 = ДОСТУПНА ЗБІРКА
 speaks its menus (in English), black and white screen

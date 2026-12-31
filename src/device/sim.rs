@@ -182,7 +182,7 @@ impl Sim {
             _ => None,
         };
         ev.ok(match (self.flag, had) {
-            (Some(f), _) => format!("model flag: {} ({})", f.board.id(), f.how.text()),
+            (Some(f), _) => format!("model flag: {} ({})", f.id(), f.how.text()),
             (None, Some(_)) => "model flag cleared: Rockbox tells the model itself".into(),
             (None, None) => "no model flag on it: nothing to clear".into(),
         });
@@ -574,7 +574,7 @@ impl Sim {
             pick = started;
             let asking = if ask.is_some() && kind == Kind::Yp3 { asking } else { flag::Question::None };
             if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
-                ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
+                ev.info(format!("its model flag says {} ({})", f.id(), f.how.text()));
             }
             if let Some(w) = pick.filter(|_| kind == Kind::Yp3 && asking == flag::Question::None).and_then(|(m, _)| flag::against(&told, m, ask.unwrap_or(flag::How::Cli))) {
                 ev.warn(w);
@@ -660,7 +660,7 @@ impl Sim {
             let named = self.named(kind).unwrap_or(vec![board::Board::Yp3]);
             self.flag = flag::choose(&told, pick, SIM_FIRM).map(|f| flag::vouch(f, &named));
             match (self.flag, had) {
-                (Some(f), _) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
+                (Some(f), _) => ev.ok(format!("model flag: {} ({})", f.id(), f.how.text())),
                 (None, Some(_)) => ev.ok("model flag cleared: Rockbox tells the model itself"),
                 (None, None) => ev.info("no model flag written: Rockbox tells the model itself"),
             }

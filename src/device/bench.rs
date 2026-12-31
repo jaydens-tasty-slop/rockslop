@@ -747,9 +747,13 @@ mod tests {
         for pick in [Board::Mp230, Board::Yp3A, Board::Yp3] {
             let (r, p, asked, _) = go(&s.flash, pick, None);
             assert_eq!((r, asked.len()), (Ok(()), 0), "{pick:?}");
-            assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000), "{pick:?}: {:x?}", p.writes);
+            assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000 || w.0 >= flag::SECTOR && w.1 <= flag::END), "{pick:?}: {:x?}", p.writes);
             assert_eq!(p.writes[0].0, 0x12000, "the sector that marks it unfinished goes first");
-            assert_eq!(p.flash[0x18000..], s.flash[0x18000..], "no flag, and the rest is stock's");
+            assert_eq!(p.writes.last().unwrap().0, flag::SECTOR, "and the flag last");
+            assert_eq!(p.flash[0x18000..flag::SECTOR as usize], s.flash[0x18000..flag::SECTOR as usize], "the rest is stock's");
+            assert_eq!(p.flash[flag::END as usize..], s.flash[flag::END as usize..]);
+            assert_eq!(&p.flash[flag::SECTOR as usize + 16..][..10], b"yp3-mp230\0");
+            assert_eq!(flag::on(Kind::Yp3, &p.flash), Some(flag::Flag { board: Board::Mp230, how: How::Known, firm: 0x16f050 }));
             let kept = named_stock(&data);
             assert_eq!(kept.len(), 1, "one backup, of stock");
             // an update writes nothing that is there already
@@ -763,7 +767,7 @@ mod tests {
         // cut at any sector, the install and the way back both still go on
         let rockbox = go(&s.flash, Board::Mp230, None).1.flash;
         let kept = named_stock(&data).remove(0);
-        for cut in 0..6 {
+        for cut in 0..7 {
             let (r, p) = job_cut(s, flash(Kind::Yp3, own.clone(), false), Some(cut), &data, &stands);
             assert!(r.is_err() && p.flash[..0x12000] == s.flash[..0x12000]);
             let half = Shape { flash: p.flash, ..s.clone() };
@@ -855,17 +859,41 @@ mod tests {
         let own = mp230_package(&all, &dir, "own", &[]);
         let data = dir.join("data");
         std::fs::create_dir_all(&data).unwrap();
-        let install = |flash: &[u8], any_board| {
+        let install = |flash: &[u8], any_board, up: &[(&'static str, u32)]| {
             let c = Cmd::Flash { kind: Kind::Yp3, package: own.clone(), any_board, model: Some(Board::Mp230), pick: None, ask: Some(How::Gui), lang: None };
-            run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, vec![], &[], false, &data, &stands)
+            let p = Player::new(Kind::Yp3, "5-1", flash.to_vec());
+            p.ladder.store(0xfe6, std::sync::atomic::Ordering::Relaxed);
+            run_asked(p, c, vec![], up, false, &data, &stands)
         };
-        let (r, p, asked, _) = install(&s.flash, false);
+        // before its first install, one press of Up; without it, or with
+        // nobody there to press it, nothing is written
+        for up in [0x69f, 0x830, 0x9e2, 0xaa8] {
+            let (r, p, ..) = install(&s.flash, false, &[("UP", up)]);
+            assert!(r.as_ref().is_err_and(|e| e.starts_with("E312")) && p.writes.is_empty(), "{up:#x}: {r:?}");
+        }
+        let (r, p, ..) = install(&s.flash, false, &[]);
+        assert!(r.as_ref().is_err_and(|e| e.starts_with("E314")) && p.writes.is_empty(), "{r:?}");
+        let (r, p) = job(&s, flash(Kind::Yp3, own.clone(), false), false, &data, &stands);
+        assert!(r.as_ref().is_err_and(|e| e.starts_with("E314")) && p.writes.is_empty(), "{r:?}");
+        let theirs = [("UP", 0x7fe)];
+        let (r, p, asked, _) = install(&s.flash, false, &theirs);
         assert_eq!((r, asked.len()), (Ok(()), 0));
-        assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000), "{:x?}", p.writes);
+        assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000 || w.0 >= flag::SECTOR && w.1 <= flag::END), "{:x?}", p.writes);
+        assert_eq!(&p.flash[flag::SECTOR as usize + 16..][..9], b"yp3-k177\0");
+        assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| (f.board, f.how, f.id())), Some((Board::Mp230, How::Known, "yp3-k177")));
+        // an update asks nothing; the flag alone is written and cleared too
+        let (r, q, ..) = install(&p.flash, false, &[]);
+        assert!(r == Ok(()) && q.writes.is_empty(), "{r:?}");
+        let mut bare = Shape { flash: p.flash.clone(), ..s.clone() };
+        bare.flash[flag::SECTOR as usize..flag::END as usize].fill(0xff);
+        let (r, q) = job(&bare, Cmd::Flag(FlagAction::Set(Board::Mp230, How::Cli)), false, &data, &stands);
+        assert!(r == Ok(()) && q.flash == p.flash, "{r:?}");
+        let (r, q) = job(&Shape { flash: p.flash.clone(), ..s.clone() }, Cmd::Flag(FlagAction::Clear), false, &data, &stands);
+        assert!(r == Ok(()) && q.flash == bare.flash, "{r:?}");
         let kept = named_stock(&data);
         assert_eq!(kept.len(), 1);
         let list = there(&data, &stands, || backup::list(Kind::Yp3).iter().map(|b| backup::what(Kind::Yp3, b)).collect::<Vec<_>>());
-        assert!(list.len() == 1 && list[0].contains("K177_yp3_1.6.23"), "{list:?}");
+        assert!(list.iter().filter(|l| l.contains("K177_yp3_1.6.23")).count() == 1, "{list:?}");
         let on = p.flash;
         let why = there(&data, &stands, || super::super::board::from_image(Kind::Yp3, &on).why);
         assert!(why.contains("is the K177"), "with Rockbox on it too: {why}");
@@ -896,12 +924,14 @@ mod tests {
         let mut played = s.flash.clone();
         lay(&mut played, 0x1fd000, &noise(3, 0x40));
         for f in [&s.flash, &played, &on] {
-            let (r, p, ..) = install(f, false);
+            let up = if std::ptr::eq(f, &on) { vec![] } else { vec![("UP", 0x9e2)] };
+            let (r, p, ..) = install(f, false, &up);
             assert!(r.as_ref().is_err_and(|e| e.starts_with("E312")) && p.writes.is_empty(), "{r:?}");
         }
-        assert_eq!(install(&s.flash, true).0, Ok(()), "anyway");
+        assert_eq!(install(&s.flash, true, &[]).0, Ok(()), "anyway");
         assert!(!triage(0x816).contains("UP KEY"));
-        assert_eq!(install(&s.flash, false).0, Ok(()));
+        assert_eq!(install(&on, false, &[]).0, Ok(()));
+        assert_eq!(install(&s.flash, false, &theirs).0, Ok(()));
     }
 
     /// One job on one simulated player: how it ended, and the player after.
@@ -2964,7 +2994,8 @@ mod tests {
     /// family's, as `rockslop-cli flash MODEL PACKAGE` does it: what
     /// changes, and the flag. `ROCKSLOP_DRY=MODEL,FLASH.bin,PACKAGE.tar.xz[,OUT.bin]
     /// cargo test --release --lib a_dry_run -- --ignored --nocapture`;
-    /// `ROCKSLOP_FORCE=1`: with `--any-board`.
+    /// `ROCKSLOP_FORCE=1`: with `--any-board`; `ROCKSLOP_UP=0x7fe`: with
+    /// someone there, whose Up reads that.
     #[test]
     #[ignore]
     fn a_dry_run_on_a_real_flash() {
@@ -2981,9 +3012,13 @@ mod tests {
         // (`yp3` names the family as often as the model: no pick, as the CLI)
         let pick = (board != Board::Yp3).then_some((board, How::Cli));
         let any_board = std::env::var_os("ROCKSLOP_FORCE").is_some();
-        let c = Cmd::Flash { kind, package: v[2].into(), any_board, model: Some(board), pick, ask: None, lang: None };
+        let up = std::env::var("ROCKSLOP_UP").ok().map(|u| ("UP", u32::from_str_radix(u.trim_start_matches("0x"), 16).unwrap()));
+        let c = Cmd::Flash { kind, package: v[2].into(), any_board, model: Some(board), pick, ask: up.map(|_| How::Cli), lang: None };
         on(&was);
-        let (r, p) = run(Player::new(kind, "5-1", was.clone()), c, false, &scratch("dry"), &Rc::new(HashMap::new()));
+        let p = Player::new(kind, "5-1", was.clone());
+        p.ladder.store(0xfe6, std::sync::atomic::Ordering::Relaxed);
+        let (r, p, _, warned) = run_asked(p, c, vec![], up.as_slice(), false, &scratch("dry"), &Rc::new(HashMap::new()));
+        println!("warned: {warned:?}");
         println!("{r:?}");
         let differ: Vec<usize> = (0..was.len() / 0x1000).filter(|i| was[i * 0x1000..][..0x1000] != p.flash[i * 0x1000..][..0x1000]).collect();
         for run in differ.chunk_by(|a, b| a + 1 == *b) {
@@ -3826,7 +3861,11 @@ mod tests {
             let members: Vec<_> = images.iter().map(|(seg, d)| (format!("flash/0x{:08x}.bin", seg.offset), d)).collect();
             let file = data.join("package.tar.xz");
             std::fs::write(&file, package_of(&m, &members.iter().map(|(n, d)| (n.as_str(), &d[..])).collect::<Vec<_>>())).unwrap();
-            let (r, p) = job(s, flash(Kind::Yp3, file.clone(), false), false, &data, &stands);
+            // (someone there, for a K177's Up)
+            let c = Cmd::Flash { kind: Kind::Yp3, package: file.clone(), any_board: false, model: None, pick: None, ask: Some(How::Cli), lang: None };
+            let p = Player::new(Kind::Yp3, "5-1", s.flash.clone());
+            p.ladder.store(0xfe6, std::sync::atomic::Ordering::Relaxed);
+            let (r, p, ..) = run_asked(p, c, vec![], &[("UP", 0x7fe)], false, &data, &stands);
             let its = boards.iter().any(|b| s.name.starts_with(&format!("{} (", Board::from_id(b).unwrap().name())));
             if !its {
                 assert!(p.writes.is_empty() && r.as_ref().is_err_and(|e| e.starts_with("E156") || e.starts_with("E159")), "{}: {r:?}", s.name);

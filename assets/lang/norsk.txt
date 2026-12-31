@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = flashminnet til denne spilleren er delt inn annerledes (partisjonstabellen ligger på 0x{0}): dette ville skrive over en del av oppstartslasteren, og spilleren ville ikke starte igjen. Ingenting ble skrevet. TRIAGE leser spilleren uten å skrive noe, til en feilrapport: slik lages dens egen Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = denne pakken er for spillere med partisjonstabellen på 0x{0}, og på denne ligger den på 0x{1}: Rockbox ville ikke starte på den. Ingenting ble skrevet
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= OPP-tasten på denne spilleren gir en annen verdi enn på en YP3-A3: det kan være en annen spiller inni, og i Rockbox kan OPP virke som NED. Ingenting ble skrevet
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop må først sjekke OPP-tasten på denne spilleren, og så ikke noe trykk. Ingenting ble skrevet. Installer på nytt, og trykk OPP én gang når du blir bedt om det
 ACCESSIBLE BUILD
 = TILGJENGELIG BUILD
 speaks its menus (in English), black and white screen

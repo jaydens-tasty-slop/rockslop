@@ -111,7 +111,7 @@ impl Board {
             Board::Yp3A2 => (BootKey::LeftElseRight, Off::Switch),
             Board::Yp3V | Board::Yp3T28m | Board::Yp3T24m | Board::Yp3M800 | Board::Yp3B27 => (BootKey::VolUp, Off::Power),
             Board::Yp3T24ms => (BootKey::VolUp, Off::Switch),
-            // (Right: F-0298, a guess; the switch as on the YP3-A)
+            // (Right: its owner says so, rockbox issue 73; the switch as on the YP3-A)
             Board::Mp230 => (BootKey::Right, Off::Switch),
             Board::Yp3C => (BootKey::M, Off::Centre),
             Board::Ts17 => (BootKey::Down, Off::Power),
@@ -309,10 +309,10 @@ impl Board {
         matches!(self, Board::Yp3T28m | Board::Yp3T24m | Board::Yp3T24ms)
     }
 
-    /// Whether its Rockbox reads the YP3 family's model flag. The MP230's is
-    /// made for that one board.
-    pub fn flagged(self) -> bool {
-        self.kind() == Kind::Yp3 && self != Board::Mp230
+    /// Whether its flash is laid out unlike the rest of the YP3 family's: it
+    /// has a Rockbox and flag names of its own (`flag::Flag::id`).
+    pub fn own_layout(self) -> bool {
+        self == Board::Mp230
     }
 
     /// The model it can't be told from by looking at it.
@@ -807,13 +807,18 @@ pub fn cpr_table(kind: Kind, img: &[u8]) -> bool {
     new_version(kind, img) && img.get(0xD000..0xD01C).is_some_and(|t| backup::digest(t) == CPR_TABLE)
 }
 
-/// The refusal for an MP230 or K177 whose Up key triage read where theirs
-/// isn't. The user may go ahead anyway.
+/// The refusal for an MP230 or K177 whose Up key reads where theirs isn't.
+/// The user may go ahead anyway.
 pub fn up_elsewhere() -> String {
     err!(
         E312,
-        "TRIAGE IT read this player's Up key at another level than a YP3-A3's: it may be another player inside, and Up may not work in Rockbox. Nothing was written"
+        "this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written"
     )
+}
+
+/// The refusal for a K177 with its stock whose Up key nobody pressed.
+pub fn no_up() -> String {
+    err!(E314, "rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked")
 }
 
 /// The refusal for a YP3-CPR. The user may go ahead anyway, as a YP3-S.

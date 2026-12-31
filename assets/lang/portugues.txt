@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = a flash deste leitor está organizada de outra forma (a tabela de partições está em 0x{0}): isto substituiria parte do carregador de arranque e o leitor não voltaria a arrancar. Nada foi escrito. TRIAGEM lê o leitor sem gravar nada, para um relatório de bug: é assim que o Rockbox próprio dele é feito.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = este pacote é para leitores com a tabela de partições em 0x{0}, e a deste está em 0x{1}: o Rockbox não arrancaria nele. Nada foi escrito
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= a tecla CIMA deste leitor dá um valor diferente do de um YP3-A3: por dentro pode ser outro leitor, e no Rockbox CIMA pode funcionar como BAIXO. Nada foi escrito
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= o rockslop tem de verificar primeiro a tecla CIMA deste leitor, e não viu nenhuma pressão. Nada foi escrito. Instale outra vez e prima CIMA uma vez quando for pedido
 ACCESSIBLE BUILD
 = COMPIL. ACESSÍVEL
 speaks its menus (in English), black and white screen

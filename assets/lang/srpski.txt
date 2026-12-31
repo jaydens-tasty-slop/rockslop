@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = флеш овог плејера је другачије распоређен (табела партиција је на 0x{0}): ово би преписало део покретачког програма и плејер се више не би покренуо. Ништа није уписано. ТРИЈАЖА чита плејер без писања, за пријаву грешке: тако настаје његов Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = овај пакет је за плејере са табелом партиција на 0x{0}, а код овог је на 0x{1}: Rockbox се на њему не би покренуо. Ништа није уписано
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= тастер ГОРЕ овог плејера даје другачију вредност него код YP3-A3: изнутра то може бити други плејер, а у Rockbox-у ГОРЕ може да ради као ДОЛЕ. Ништа није уписано
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop прво мора да провери тастер ГОРЕ овог плејера, а није видео ниједан притисак. Ништа није уписано. Инсталирај поново и притисни ГОРЕ једном када се то затражи
 ACCESSIBLE BUILD
 = ПРИСТУПАЧНА ИЗГРАДЊА
 speaks its menus (in English), black and white screen

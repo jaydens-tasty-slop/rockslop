@@ -517,6 +517,13 @@ pub(super) fn verdict(kind: Kind, cur: &[u8], id: &board::Ident, chip: Option<St
 /// (a restore of another player's image is refused without it).
 const TRIAGE_IT: &str = ". TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.";
 
+/// Where a YP3-family player's partition table is, by its flash's first
+/// sector (the family's place, where that says nothing one can read).
+fn table_in(head: &[u8]) -> u32 {
+    let at = yp3::table_at(head);
+    if at % yp3::SECTOR == 0 && at < Kind::Yp3.geometry().unit.0 { at } else { yp3::TABLE }
+}
+
 fn same_layout(kind: Kind, cur: &[u8], img: Option<&[u8]>) -> Result<(), String> {
     let at = yp3::table_elsewhere(cur);
     // (an install: the MP230's own layout has packages too, `for_layout`)
@@ -703,8 +710,8 @@ impl Real {
                 // which board: the table's header, else the settings
                 // sector's record (a hint; the whole flash decides after
                 // the backup)
-                let at = yp3::table_at(&y.read_sector(0)?);
-                let table = y.read_sector(if at % yp3::SECTOR == 0 && at < Kind::Yp3.geometry().unit.0 { at } else { yp3::TABLE })?;
+                let at = table_in(&y.read_sector(0)?);
+                let table = y.read_sector(at)?;
                 let mut settings = Vec::new();
                 let (lo, hi) = Kind::Yp3.geometry().unit;
                 for a in (lo..hi).step_by(yp3::SECTOR as usize) {
@@ -1092,7 +1099,7 @@ impl Real {
         match flag {
             Some(f) => {
                 self.set_flag(d, kind, flash, Some(f), ev)?;
-                ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text()));
+                ev.ok(format!("model flag: {} ({})", f.id(), f.how.text()));
             }
             None if matches!(flag::read(kind, flag::sector_of(kind, flash)), flag::Reading::Flag(_)) => {
                 self.set_flag(d, kind, flash, None, ev)?;
@@ -1113,15 +1120,8 @@ impl Real {
         self.guarded.insert(kind, Instant::now());
         self.probe(&mut d, ev)?;
         let Dev::Yp3(y) = &mut d else { unreachable!("the YP3 family") };
-        let table = y.read_sector(yp3::TABLE)?;
-        if let FlagAction::Set(b, _) = action {
-            // (no switch: the MP230's Rockbox reads no flag, nobody else's is for it)
-            let head = y.read_sector(0)?;
-            if !b.flagged() || yp3::table_elsewhere(&head).is_some() {
-                let its = if yp3::mp230_header(&head) { board::Board::Mp230.name().to_string() } else { board::from_probe(kind, &table, &y.read_sector(kind.geometry().unit.0)?).label() };
-                return Err(flag::not_for(&its, b));
-            }
-        }
+        let at = table_in(&y.read_sector(0)?);
+        let table = y.read_sector(at)?;
         let sector = y.read_sector(flag::SECTOR)?;
         let (mut picked, mut says) = (false, Vec::new());
         let flag = match action {
@@ -1138,7 +1138,7 @@ impl Real {
                 // as an install would
                 // (its boot loader and table both, as an install has them)
                 let mut boot = Vec::with_capacity(kind.geometry().writable.0 as usize);
-                for a in (0..yp3::TABLE).step_by(yp3::SECTOR as usize) {
+                for a in (0..at).step_by(yp3::SECTOR as usize) {
                     boot.extend(y.read_sector(a)?);
                 }
                 boot.extend(&table);
@@ -1152,6 +1152,10 @@ impl Real {
                 let id = board::from_probe(kind, &table, &y.read_sector(kind.geometry().unit.0)?);
                 if let Some(e) = flag::foreign(id.told(), b) {
                     ev.past(e)?;
+                }
+                // (no switch: a layout of its own, or none rockslop knows)
+                if b.own_layout() != (at != yp3::TABLE) || b.own_layout() && named != [b] {
+                    return Err(flag::not_for(&id.label(), b));
                 }
                 let known = board::faked(kind).unwrap_or_else(|| named.clone());
                 if let Some(w) = flag::against(&known, b, how) {
@@ -1194,7 +1198,7 @@ impl Real {
                 flash[flag::SECTOR as usize..flag::END as usize].copy_from_slice(&sector);
                 self.set_flag(&mut d, kind, &flash, flag, ev)?;
                 match flag {
-                    Some(f) => ev.ok(format!("model flag: {} ({})", f.board.id(), f.how.text())),
+                    Some(f) => ev.ok(format!("model flag: {} ({})", f.id(), f.how.text())),
                     None => ev.ok("model flag cleared: Rockbox tells the model itself"),
                 }
             }
@@ -1306,7 +1310,7 @@ impl Real {
         // a YP4, M7 or D30 whose flash doesn't tell: the one its flag says,
         // unless another was picked now
         if let Some(f) = had.filter(|f| kind == Kind::Yp4 && model.is_none() && id.boards.len() != 1 && (id.boards.is_empty() || id.boards.contains(&f.board))) {
-            let why = format!("{}, its model flag says {} ({})", id.why, f.board.id(), f.how.text());
+            let why = format!("{}, its model flag says {} ({})", id.why, f.id(), f.how.text());
             // (one rockslop doesn't know stays unknown, but a package for
             // another model than its flag's is refused as such)
             let boards = if id.boards.is_empty() && pkg.boards().iter().any(|p| p == f.board.id()) { Vec::new() } else { vec![f.board] };
@@ -1332,7 +1336,7 @@ impl Real {
         // (nor asked about, once forced)
         let asking = if ask.is_some() && kind == Kind::Yp3 && !as_m800(pick) { asking } else { flag::Question::None };
         if let Some(f) = had.filter(|f| pick == Some((f.board, f.how))) {
-            ev.info(format!("its model flag says {} ({})", f.board.id(), f.how.text()));
+            ev.info(format!("its model flag says {} ({})", f.id(), f.how.text()));
         }
         // a stock version rockslop hasn't seen, on a boot loader it knows:
         // an install like any other once it's said which model it is, as
@@ -1351,8 +1355,23 @@ impl Real {
             }
         }
         // an MP230 or K177 by its flash, but not by its Up key
-        if !any_board && backup::boot(kind, &cur) == backup::Boot::Is(board::Board::Mp230) && crate::newstock::up_elsewhere(&cur) {
-            ev.past(board::up_elsewhere())?;
+        if let (false, backup::Boot::Is(board::Board::Mp230), Dev::Yp3(y)) = (any_board, backup::boot(kind, &cur), &mut d) {
+            // (nobody has read a K177's Up yet: asked for before its first
+            // install)
+            let up = if backup::is_k177(&cur) && backup::is_stock(kind, &cur) {
+                let up = if ask.is_some() { up_pressed(y, ev)? } else { None };
+                if let Some(theirs) = up {
+                    crate::newstock::set_up_elsewhere(&cur, !theirs);
+                }
+                up
+            } else {
+                Some(!crate::newstock::up_elsewhere(&cur))
+            };
+            match up {
+                Some(true) => {}
+                Some(false) => ev.past(board::up_elsewhere())?,
+                None => ev.past(board::no_up())?,
+            }
         }
         let (ask, asking) = if as_yp3s { (None, flag::Question::None) } else { (ask, asking) };
         if as_yp3s {
@@ -1567,8 +1586,7 @@ impl Real {
         let written = self.program(&mut d, kind, win, &cur, &want, ev)?;
         let mut written_flag = None;
         ev.dim(format!("{written} sectors rewritten"));
-        // (the MP230 has none)
-        if kind == Kind::Yp3 && yp3::table_elsewhere(&cur).is_none() {
+        if kind == Kind::Yp3 {
             written_flag = flag::firm_len(flag::table_of(kind, &cur)).and_then(|firm| flag::choose(&told, pick, firm)).map(|f| flag::vouch(f, if new { &[] } else { &named.boards }));
             self.put_flag(&mut d, kind, &want, written_flag, ev)?;
         }
@@ -2104,6 +2122,19 @@ fn right_seen(y: &mut Yp3, ev: &Sink) -> Result<bool, String> {
     pressed(y, ev, |y, ev, t0, pulls| {
         let idle = at_rest(y, ev, t0, pulls)?;
         Ok(one_key(y, ev, t0, pulls, &idle, "RIGHT")?.flatten().is_some())
+    })
+}
+
+/// Whether Up, pressed once, is an MP230's (`keytest::up_as_mp230`). None:
+/// no press seen.
+fn up_pressed(y: &mut Yp3, ev: &Sink) -> Result<Option<bool>, String> {
+    if !sl6801_triage::ladder_on(y)? {
+        ev.warn("the key ladder's ADC didn't start: the key check can't tell");
+        return Ok(None);
+    }
+    pressed(y, ev, |y, ev, t0, pulls| {
+        let idle = at_rest(y, ev, t0, pulls)?;
+        Ok(keytest::up_as_mp230(&one_key(y, ev, t0, pulls, &idle, "UP")?.flatten()))
     })
 }
 

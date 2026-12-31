@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = แฟลชของเครื่องนี้จัดวางต่างออกไป (ตารางพาร์ทิชันอยู่ที่ 0x{0}): การทำเช่นนี้จะเขียนทับบางส่วนของบูตโหลดเดอร์ และเครื่องจะเปิดไม่ติดอีก ยังไม่ได้เขียนอะไร คัดกรองอ่านเครื่องโดยไม่เขียนอะไร เพื่อรายงานบั๊ก: Rockbox ของเครื่องนี้สร้างได้ด้วยวิธีนี้
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = แพ็กเกจนี้สำหรับเครื่องที่มีตารางพาร์ทิชันอยู่ที่ 0x{0} แต่ของเครื่องนี้อยู่ที่ 0x{1}: Rockbox จะเปิดไม่ติดบนเครื่องนี้ ยังไม่ได้เขียนอะไร
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= ปุ่มขึ้นของเครื่องเล่นนี้ให้ค่าต่างจากของ YP3-A3: ข้างในอาจเป็นเครื่องเล่นรุ่นอื่น และใน Rockbox ปุ่มขึ้นอาจทำงานเป็นปุ่มลง ยังไม่ได้เขียนอะไร
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop ต้องตรวจปุ่มขึ้นของเครื่องเล่นนี้ก่อน แต่ไม่พบการกดปุ่ม ยังไม่ได้เขียนอะไร ติดตั้งอีกครั้ง แล้วกดปุ่มขึ้นหนึ่งครั้งเมื่อมีข้อความบอก
 ACCESSIBLE BUILD
 = รุ่นสำหรับผู้พิการทางสายตา
 speaks its menus (in English), black and white screen

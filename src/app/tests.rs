@@ -1123,6 +1123,37 @@ fn a_test_build_stays_with_its_model() {
     assert!(a.shown(Board::Yp3C) && a.offered(Board::Yp3C) && !a.shown(Board::Yp3V));
 }
 
+/// A YP3-A3's owner can't pick it by name (it looks like a YP3-A): whatever
+/// was picked, its flash names it, and its own test build comes, from the
+/// asset for its flash layout.
+#[test]
+fn a_yp3_a3_gets_its_own_build() {
+    let mut b = Bench::new(false);
+    let release = |id: u64, tag: &str, target: &str, only: Option<&str>| Release {
+        id,
+        tag: tag.into(),
+        date: "2026-12-31".into(),
+        prerelease: only.is_some(),
+        only: only.map(String::from),
+        assets: vec![Asset { name: format!("rockbox-{target}-{tag}.tar.xz"), url: "https://127.0.0.1:1/x".into(), size: 1, sha256: None }],
+    };
+    let a = &mut b.app;
+    a.rels = Rels::Ready(List { releases: vec![release(2, "test", "yp3mp230", Some("yp3-mp230")), release(1, "new", "yp3", None)], stale: None });
+    a.manual = false;
+    assert!(!Board::by_eye(Kind::Yp3).any(|b| b == Board::Mp230));
+    for picked in [Board::Yp3, Board::Yp3S, Board::Yp3A, Board::Yp3V] {
+        a.link_board = picked;
+        for (found, asset) in [(picked, "rockbox-yp3-new.tar.xz"), (Board::Mp230, "rockbox-yp3mp230-test.tar.xz")] {
+            a.board = Some(Ident { kind: Kind::Yp3, boards: vec![found], why: String::new() });
+            a.screen = Screen::Payload;
+            a.retarget();
+            a.auto_release();
+            assert_eq!(a.pkg.as_ref().map(|p| p.name.as_str()), Some(asset), "picked {picked:?}, found {found:?}");
+        }
+    }
+    assert!(a.offered(Board::Mp230));
+}
+
 /// The release loaded when the probe can't tell the YP3 from the YP3-C.
 fn loads_any(a: &mut App) -> String {
     a.board = Some(Ident { kind: Kind::Yp3, boards: vec![Board::Yp3, Board::Yp3C], why: String::new() });

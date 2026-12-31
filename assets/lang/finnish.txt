@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = tämän soittimen flash on jaettu eri tavalla (osiotaulu on kohdassa 0x{0}): tämä kirjoittaisi osan käynnistyslataimesta yli, eikä soitin enää käynnistyisi. Mitään ei kirjoitettu. TRIAGE lukee soittimen kirjoittamatta mitään, virheraporttia varten: näin sen oma Rockbox tehdään.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = tämä paketti on soittimille, joiden osiotaulu on kohdassa 0x{0}, ja tämän osiotaulu on kohdassa 0x{1}: Rockbox ei käynnistyisi siinä. Mitään ei kirjoitettu
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= tämän soittimen YLÖS-näppäin antaa eri lukeman kuin YP3-A3:n: sisältä se voi olla jokin toinen soitin, ja Rockboxissa YLÖS voi toimia kuin ALAS. Mitään ei kirjoitettu
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslopin on ensin tarkistettava tämän soittimen YLÖS-näppäin, eikä se nähnyt painallusta. Mitään ei kirjoitettu. Asenna uudelleen ja paina YLÖS kerran, kun sitä pyydetään
 ACCESSIBLE BUILD
 = ESTEETÖN BUILD
 speaks its menus (in English), black and white screen

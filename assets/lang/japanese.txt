@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = このプレーヤーのフラッシュは配置が異なります（パーティションテーブルは 0x{0}）：ブートローダーの一部が上書きされ、起動しなくなります。何も書き込まれていません。トリアージは何も書き込まずにプレーヤーを読み、バグ報告に使います：専用の Rockbox はそうして作られます。
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = このパッケージはパーティションテーブルが 0x{0} にあるプレーヤー用で、このプレーヤーでは 0x{1} にあります：Rockbox は起動しません。何も書き込まれていません
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= このプレーヤーの「上」キーの値が YP3-A3 のものと違います：中身が別のプレーヤーかもしれず、Rockbox で「上」が「下」として働くおそれがあります。何も書き込まれていません
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop は先にこのプレーヤーの「上」キーを確認する必要がありますが、押されたことを検出できませんでした。何も書き込まれていません。もう一度インストールし、指示が出たら「上」を一回押してください
 ACCESSIBLE BUILD
 = 音声ガイド版ビルド
 speaks its menus (in English), black and white screen

@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = flash tohto prehrávača je rozvrhnutá inak (tabuľka oddielov je na 0x{0}): tým by sa prepísala časť zavádzača a prehrávač by sa už nespustil. Nič sa nezapísalo. TRIÁŽ prečíta prehrávač bez zápisu, pre hlásenie chyby: tak vzniká jeho vlastný Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = tento balíček je pre prehrávače s tabuľkou oddielov na 0x{0}, a tento ju má na 0x{1}: Rockbox by sa na ňom nespustil. Nič sa nezapísalo
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= tlačidlo HORE tohto prehrávača dáva inú hodnotu než pri YP3-A3: vnútri to môže byť iný prehrávač a HORE môže v Rockboxe fungovať ako DOLE. Nič sa nezapísalo
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop musí najprv skontrolovať tlačidlo HORE tohto prehrávača a nezaznamenal žiadne stlačenie. Nič sa nezapísalo. Spusti inštaláciu znova a na výzvu raz stlač HORE
 ACCESSIBLE BUILD
 = PRÍSTUPNÝ BUILD
 speaks its menus (in English), black and white screen

@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = erreproduzitzaile honen flash memoria beste era batera antolatuta dago (partizio-taula 0x{0} helbidean): honek abio-kargatzailearen zati bat gainidatziko luke, eta ez litzateke berriro abiaraziko. Ez da ezer idatzi. AZTERTU-k erreproduzitzailea irakurtzen du ezer idatzi gabe, akats-txosten baterako: horrela egiten da bere Rockbox propioa.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = pakete hau partizio-taula 0x{0} helbidean duten erreproduzitzaileentzat da, eta honena 0x{1} helbidean dago: Rockbox ez litzateke bertan abiaraziko. Ez da ezer idatzi
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= erreproduzigailu honen GORA teklak ez du YP3-A3 batenak bezalako baliorik ematen: barrutik beste erreproduzigailu bat izan daiteke, eta Rockbox-en GORA teklak BEHERA bezala jokatu dezake. Ez da ezer idatzi
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop-ek erreproduzigailu honen GORA tekla egiaztatu behar du lehenik, eta ez du sakatzerik ikusi. Ez da ezer idatzi. Instalatu berriro, eta sakatu GORA behin eskatzen dizunean
 ACCESSIBLE BUILD
 = BUILD IRISGARRIA
 speaks its menus (in English), black and white screen

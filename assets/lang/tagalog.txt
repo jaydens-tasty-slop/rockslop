@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = iba ang ayos ng flash ng player na ito (nasa 0x{0} ang partition table): mapapatungan nito ang bahagi ng boot loader, at hindi na ito aandar muli. Walang naisulat. Binabasa ng TRIAGE ang player nang walang isinusulat, para sa bug report: ganoon ginagawa ang sarili nitong Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = ang package na ito ay para sa mga player na nasa 0x{0} ang partition table, at ang sa isang ito ay nasa 0x{1}: hindi aandar ang Rockbox dito. Walang naisulat
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= iba ang basa sa key na PATAAS ng player na ito kaysa sa YP3-A3: maaaring ibang player ang nasa loob, at sa Rockbox maaaring gumana ang PATAAS na parang PABABA. Walang naisulat
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= kailangan munang suriin ng rockslop ang key na PATAAS ng player na ito, at wala itong nakitang pagpindot. Walang naisulat. Mag-install ulit, at pindutin ang PATAAS nang isang beses kapag hiniling
 ACCESSIBLE BUILD
 = ACCESSIBLE NA BUILD
 speaks its menus (in English), black and white screen

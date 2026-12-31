@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = la flash d'aquest reproductor està organitzada d'una altra manera (la taula de particions és a 0x{0}): això sobreescriuria part del carregador d'arrencada i no tornaria a arrencar. No s'ha escrit res. DIAGNOSTICA'L llegeix el reproductor sense escriure res, per a un informe d'error: així es crea el seu propi Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = aquest paquet és per a reproductors amb la taula de particions a 0x{0}, i la d'aquest és a 0x{1}: Rockbox no hi arrencaria. No s'ha escrit res
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= la tecla AMUNT d'aquest reproductor dona un valor diferent del d'un YP3-A3: per dins pot ser un altre reproductor, i a Rockbox AMUNT pot fer d'AVALL. No s'ha escrit res
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop ha de comprovar primer la tecla AMUNT d'aquest reproductor, i no ha vist que es premés. No s'ha escrit res. Torna a instal·lar, i prem AMUNT una vegada quan t'ho demani
 ACCESSIBLE BUILD
 = COMPILACIÓ ACCESSIBLE
 speaks its menus (in English), black and white screen

@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = 此播放器的闪存布局不同（分区表位于 0x{0}）：这会改写部分引导程序，播放器将无法再启动。未写入任何数据。诊断它会读取播放器而不写入任何内容，用于错误报告：它自己的 Rockbox 就是这样做出来的。
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = 此软件包适用于分区表位于 0x{0} 的播放器，而此播放器的位于 0x{1}：Rockbox 将无法启动。未写入任何数据
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= 此播放器的“上”键读数与 YP3-A3 的不同：内部可能是另一种播放器，在 Rockbox 中“上”键可能会变成“下”键。未写入任何数据
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop 必须先检查此播放器的“上”键，但没有检测到按键。未写入任何数据。请重新安装，并在提示时按一次“上”键
 ACCESSIBLE BUILD
 = 语音版本
 speaks its menus (in English), black and white screen

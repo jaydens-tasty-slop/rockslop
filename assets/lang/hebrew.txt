@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = זיכרון הפלאש של הנגן הזה מחולק אחרת (טבלת המחיצות נמצאת ב-0x{0}): הפעולה תדרוס חלק ממנהל האתחול והנגן לא יעלה שוב. לא נכתב דבר. TRIAGE קורא את הנגן בלי לכתוב דבר, לדיווח באג: כך נוצר ה-Rockbox שלו.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = החבילה הזו מיועדת לנגנים שטבלת המחיצות שלהם נמצאת ב-0x{0}, ושל הנגן הזה נמצאת ב-0x{1}: Rockbox לא יעלה עליו. לא נכתב דבר
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= מקש למעלה בנגן הזה נותן ערך שונה מזה של YP3-A3: ייתכן שבפנים זה נגן אחר, וב-Rockbox המקש למעלה עלול לפעול כמו למטה. לא נכתב דבר
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= על rockslop לבדוק קודם את מקש למעלה בנגן הזה, והוא לא זיהה לחיצה עליו. לא נכתב דבר. יש להתקין שוב, וללחוץ על למעלה פעם אחת כשמתבקשים
 ACCESSIBLE BUILD
 = גרסה נגישה
 speaks its menus (in English), black and white screen

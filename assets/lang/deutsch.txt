@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = der Flash dieses Players ist anders aufgeteilt (die Partitionstabelle liegt bei 0x{0}): das würde einen Teil des Bootloaders überschreiben, und er würde nicht mehr starten. Nichts wurde geschrieben. DIAGNOSE liest den Player ohne zu schreiben, für einen Fehlerbericht: so entsteht sein eigenes Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = dieses Paket ist für Player mit der Partitionstabelle bei 0x{0}, und bei diesem liegt sie bei 0x{1}: Rockbox würde darauf nicht starten. Nichts wurde geschrieben
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= die Taste HOCH dieses Players liefert einen anderen Wert als bei einem YP3-A3: innen kann es ein anderer Player sein, und in Rockbox wirkt HOCH dann vielleicht wie RUNTER. Nichts wurde geschrieben
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop muss zuerst die Taste HOCH dieses Players prüfen und hat keinen Druck darauf gesehen. Nichts wurde geschrieben. Installiere noch einmal und drücke HOCH einmal, wenn du dazu aufgefordert wirst
 ACCESSIBLE BUILD
 = BARRIEREFREIER BUILD
 speaks its menus (in English), black and white screen

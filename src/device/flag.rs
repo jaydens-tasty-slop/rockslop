@@ -17,8 +17,8 @@
 //! has a Rockbox of its own, so there it says which package fits a player
 //! whose flash doesn't tell.
 //!
-//! The MP230, with the YP3 family's chip and another flash layout, has a
-//! Rockbox of its own and no flag (`Board::flagged`).
+//! The YP3-A3, with the YP3 family's chip and another flash layout, has a
+//! Rockbox of its own and two ids, by its stock: `yp3-mp230`, `yp3-k177`.
 
 use super::board::Board;
 use super::yp3::{self, crc32, SECTOR as SIZE, WRITABLE};
@@ -110,7 +110,15 @@ pub fn sector_of(kind: Kind, img: &[u8]) -> &[u8] {
     place(kind).and_then(|(a, b)| img.get(a as usize..b as usize)).unwrap_or(&[])
 }
 
+/// The K177: the YP3-A3 whose stock has this FIRM length (F-0353).
+const K177: (u32, &str) = (0x17_9970, "yp3-k177");
+
 impl Flag {
+    /// The model's id as Rockbox reads it.
+    pub fn id(&self) -> &'static str {
+        if self.board == Board::Mp230 && self.firm == K177.0 { K177.1 } else { self.board.id() }
+    }
+
     /// The whole sector: the record, then erased flash.
     pub fn encode(&self) -> Vec<u8> {
         let mut s = vec![0xffu8; SIZE as usize];
@@ -120,7 +128,7 @@ impl Flag {
         s[11] = 0;
         s[12..16].copy_from_slice(&self.firm.to_le_bytes());
         s[16..0x20].fill(0);
-        let id = self.board.id().as_bytes();
+        let id = self.id().as_bytes();
         s[16..16 + id.len()].copy_from_slice(id);
         let crc = crc32(&s[..0x20]);
         s[0x20..LEN].copy_from_slice(&crc.to_le_bytes());
@@ -137,7 +145,7 @@ impl Flag {
         }
         let id = &r[16..0x20];
         let id = std::str::from_utf8(&id[..id.iter().position(|&c| c == 0).unwrap_or(id.len())]).ok()?;
-        let board = Board::from_id(id).filter(|b| b.kind() == kind)?;
+        let board = if id == K177.1 { Some(Board::Mp230) } else { Board::from_id(id) }.filter(|b| b.kind() == kind)?;
         Some(Flag { board, how: How::from_byte(r[10])?, firm: word(12) })
     }
 
@@ -150,12 +158,9 @@ impl Flag {
 /// The flag of a whole-flash image that still holds: its firmware is the
 /// one it was written for.
 pub fn on(kind: Kind, img: &[u8]) -> Option<Flag> {
-    // (another layout's Rockbox reads none)
-    if kind == Kind::Yp3 && yp3::table_elsewhere(img).is_some() {
-        return None;
-    }
     match read(kind, sector_of(kind, img)) {
-        Reading::Flag(f) if f.current(table_of(kind, img)) => Some(f),
+        // (a layout of its own has flags of its own)
+        Reading::Flag(f) if f.current(table_of(kind, img)) && (kind != Kind::Yp3 || f.board.own_layout() == yp3::table_elsewhere(img).is_some()) => Some(f),
         _ => None,
     }
 }
@@ -177,7 +182,7 @@ pub fn describe(sector: &[u8], table: &[u8]) -> String {
         Reading::Other => "none (the sector holds other data, not a flag)".into(),
         Reading::Flag(f) => {
             let state = if f.current(table) { "valid" } else { "stale: the firmware changed since" };
-            format!("{} ({}, FIRM 0x{:x}, {state})", f.board.id(), f.how.text(), f.firm)
+            format!("{} ({}, FIRM 0x{:x}, {state})", f.id(), f.how.text(), f.firm)
         }
     }
 }
@@ -233,10 +238,10 @@ pub enum Question {
 /// isn't the flag's model (but where the flag is a known build's: the
 /// firmware itself says that one). A model nobody can tell by eye (the
 /// YP3-A2) is what its flash says, whatever was picked or flagged: the
-/// pick, or an older rockslop's flag, is only its look. So is the MP230,
-/// which has no flag.
+/// pick, or an older rockslop's flag, is only its look. So is the
+/// YP3-A3.
 pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) -> (Option<(Board, How)>, Question) {
-    if matches!(boards, [b] if b.by_flash() || b.kind() == Kind::Yp3 && !b.flagged()) {
+    if matches!(boards, [b] if b.by_flash() || b.own_layout()) {
         // (its stock says YP3-M800, but its owner set it to the YP3-B27 for
         // its colours: the panel is what counts)
         let set = had.filter(|f| boards == [Board::Yp3M800] && f.board == Board::Yp3B27);
@@ -262,7 +267,7 @@ pub fn start(boards: &[Board], had: Option<Flag>, pick: Option<(Board, How)>) ->
 /// own detection is left to it. Only the build's own model is ever
 /// recorded as known: that is what lets Rockbox charge at its current.
 pub fn choose(boards: &[Board], pick: Option<(Board, How)>, firm: u32) -> Option<Flag> {
-    let family = |b: &Board| b.flagged();
+    let family = |b: &Board| b.kind() == Kind::Yp3;
     let pick = pick.filter(|(b, _)| family(b));
     match (boards, pick) {
         ([b], None) if family(b) => Some(Flag { board: *b, how: How::Known, firm }),

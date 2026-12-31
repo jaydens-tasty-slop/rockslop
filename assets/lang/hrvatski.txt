@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = flash ovog uređaja drukčije je raspoređen (particijska tablica je na 0x{0}): ovo bi prebrisalo dio pokretačkog programa i uređaj se više ne bi pokrenuo. Ništa nije zapisano. TRIAGE čita uređaj bez pisanja, za prijavu greške: tako nastaje njegov vlastiti Rockbox.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = ovaj je paket za uređaje s particijskom tablicom na 0x{0}, a ovaj je ima na 0x{1}: Rockbox se na njemu ne bi pokrenuo. Ništa nije zapisano
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= tipka GORE ovog playera daje drukčiju vrijednost od one na YP3-A3: iznutra to može biti drugi player, a u Rockboxu GORE može raditi kao DOLJE. Ništa nije zapisano
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop prvo mora provjeriti tipku GORE ovog playera, a nije vidio nijedan pritisak. Ništa nije zapisano. Instaliraj ponovno i pritisni GORE jednom kad se to zatraži
 ACCESSIBLE BUILD
 = PRISTUPAČNI BUILD
 speaks its menus (in English), black and white screen

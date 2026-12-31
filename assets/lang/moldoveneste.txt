@@ -1381,6 +1381,10 @@ this player's flash is laid out differently (its partition table is at 0x{0}): t
 = memoria flash a acestui player este organizată altfel (tabela de partiții este la 0x{0}): s-ar suprascrie o parte din bootloader și playerul nu ar mai porni. Nu s-a scris nimic. DIAGNOSTICHEAZĂ citește aparatul fără să scrie nimic, pentru un raport de bug: așa se face Rockbox-ul lui.
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written
 = acest pachet este pentru playere cu tabela de partiții la 0x{0}, iar a acestuia este la 0x{1}: Rockbox nu ar porni pe el. Nu s-a scris nimic
+this player's Up key reads at another level than a YP3-A3's: it may be another player inside, and in Rockbox Up may act as Down. Nothing was written
+= tasta SUS a acestui player dă altă valoare decât cea a unui YP3-A3: în interior poate fi alt player, iar în Rockbox SUS poate funcționa ca JOS. Nu s-a scris nimic
+rockslop has to check this player's Up key first, and saw no press of it. Nothing was written. Install again, and press Up once when asked
+= rockslop trebuie să verifice mai întâi tasta SUS a acestui player și nu a văzut nicio apăsare. Nu s-a scris nimic. Instalează din nou și apasă SUS o dată când ți se cere
 ACCESSIBLE BUILD
 = BUILD ACCESIBIL
 speaks its menus (in English), black and white screen
