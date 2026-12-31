@@ -306,12 +306,14 @@ its `OPEN` list is what can still lose a boot region, with
   goes for the M800 once a normal release lists it. Its photos show only the
   front and back: which key on the right edge is Power, and where the card and
   the jack are, is a guess in its picture until its owner sends the sides.
-  The B27 waits for its owner's kit: then its
-  boot region, its stock, the quiz.
+  The B27 is known by the partition table of the one player read (issue
+  68's, with somebody else's Rockbox on it) or by its stock's set-up. One
+  with another table and no stock left is refused as unknown (E158): FLASH
+  ANYWAY with a package that knows it writes its flag. No unit with stock on
+  it has been read, so its stock isn't listed in `KNOWN`.
 - Touch keys have been seen on one real player, a YP3-M800, in download mode:
   all seven, Menu and Back too (its triage kit). On a real YP3-S, which has
-  none, triage says "no answer" and puts the bus back (12/29). No YP3-B27
-  has been read yet.
+  none, triage says "no answer" and puts the bus back (12/29).
 - Triage leaves the key ladder's ADC clock on (gate bit 20) and GPIO3.0
   analog: put them back too.
 - The key test and the screen question have only run in simulation, or with

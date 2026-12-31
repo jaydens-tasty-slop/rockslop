@@ -624,7 +624,7 @@ mod tests {
             // (the MP230's stock is told by its own checksum)
             match backup::KNOWN.iter().find(|k| k.0 == *board) {
                 Some(known) => drop(stands.insert(window_hash(&s), known.2.to_string())),
-                None => assert_eq!(*board, Board::Mp230, "each board has a known stock build"),
+                None => assert!([Board::Mp230, Board::Yp3B27].contains(board), "{board:?}: each board has a known stock build"),
             }
             out.push(s);
         }
@@ -881,6 +881,25 @@ mod tests {
         assert!(p.writes.iter().all(|w| w.0 >= 0x12000 && w.1 <= 0x18000 || w.0 >= flag::SECTOR && w.1 <= flag::END), "{:x?}", p.writes);
         assert_eq!(&p.flash[flag::SECTOR as usize + 16..][..9], b"yp3-k177\0");
         assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| (f.board, f.how, f.id())), Some((Board::Mp230, How::Known, "yp3-k177")));
+        // its test build is offered through the release list, with stock on
+        // it and with Rockbox and the flag yp3-k177
+        for f in [&s.flash, &p.flash] {
+            let (r, _, events) = run_by(Real::new(), Player::new(Kind::Yp3, "5-1", f.clone()), Cmd::Probe(Kind::Yp3), false, &data, &stands);
+            let id = events.into_iter().filter_map(|e| if let Event::Board(i) = e { Some(i) } else { None }).last().unwrap();
+            assert_eq!((r, &id.boards[..]), (Ok(()), &[Board::Mp230][..]));
+            let list = |only: Option<&str>, target: &str| crate::releases::Release {
+                id: 1,
+                tag: "x".into(),
+                date: String::new(),
+                prerelease: only.is_some(),
+                only: only.map(String::from),
+                assets: vec![crate::releases::Asset { name: format!("rockbox-{target}-x.tar.xz"), url: String::new(), size: 1, sha256: None }],
+            };
+            let l = crate::releases::List { releases: vec![list(None, "yp3"), list(Some("yp3-mp230"), "yp3mp230")], stale: None };
+            let b = id.boards[0];
+            let (_, a) = l.pick(b.target(), Some(b), crate::releases::Flavour::Standard, None).unwrap();
+            assert_eq!(a.name, "rockbox-yp3mp230-x.tar.xz");
+        }
         // an update asks nothing; the flag alone is written and cleared too
         let (r, q, ..) = install(&p.flash, false, &[]);
         assert!(r == Ok(()) && q.writes.is_empty(), "{r:?}");
@@ -2760,7 +2779,9 @@ mod tests {
     /// whatever was picked, on a table rockslop has seen or not; gets no
     /// ordinary package, forced or not; has its flag before it starts, again
     /// if it is damaged or gone; and goes back to stock, every byte. A B27
-    /// is refused as an unknown player; forced, never flagged as an M800.
+    /// is known by its partition table or its stock, gets only its own
+    /// package, and is never flagged as an M800; one told only by what its
+    /// stock left is refused as an unknown player until forced.
     #[test]
     fn a_yp3_m800_and_a_yp3_b27() {
         use flag::How::{Cli, Gui, Known};
@@ -2772,7 +2793,7 @@ mod tests {
             std::fs::create_dir_all(&d).unwrap();
             packages_for(Kind::Yp3, &all, &d, ids).remove(0).1
         };
-        let (plain, its) = (of("plain", "yp3,yp3-s,yp3-a,yp3-v,yp3-c,yp3-a2"), of("its", "yp3-m800"));
+        let (plain, its, b27s) = (of("plain", "yp3,yp3-s,yp3-a,yp3-v,yp3-c,yp3-a2"), of("its", "yp3-m800"), of("b27s", "yp3-b27"));
         let m800 = all.iter().find(|s| s.name.starts_with("YP3-M800")).unwrap().flash.clone();
         // the device record of the one seen, which may be a B27's too
         let (m8, b27, t24ms) = ([0x150u32, 0x490, 0xd00, 0xf00, 0xfe0], [0x150u32, 0x490, 0xd00, 0xf50, 0xfe0], [0x150u32, 0x790, 0xd00, 0xf00, 0xff0]);
@@ -2850,23 +2871,46 @@ mod tests {
         let b = stock(&b27, 150_000);
         for pick in picks {
             for package in [&plain, &its] {
-                let (r, _) = go(&b, package, pick, false, "b27");
-                assert!(r.as_ref().is_err_and(|e| e.starts_with("E158") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
+                for any in [false, true] {
+                    let (r, _) = go(&b, package, pick, any, "b27");
+                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E159") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
+                }
             }
-            let (r, mut on) = go(&b, &its, pick, true, "b27");
+            let (r, mut on) = go(&b, &b27s, pick, false, "b27");
             assert_eq!((r, flag(&on).map(|f| f.0)), (Ok(()), Some(Yp3B27)), "{pick:?}");
             on[0x1FB000..0x1FC000].fill(0xff);
             // (Rockbox is over the key table, and has the M800's card pads in
             // a table of its own)
             on[0x60000..0x61000].fill(0);
             words(&mut on, 0xb9074, &[0x32598, 0x3359b, 0x33d9b, 0x3459b, 0x34d9b, 0x32d90]);
-            let (r, _) = go(&on, &its, pick, false, "b27");
-            assert!(r.as_ref().is_err_and(|e| e.starts_with("E158") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
-            assert_eq!(flag(&go(&on, &its, pick, true, "b27").1).map(|f| f.0), Some(Yp3B27));
+            for package in [&its, &b27s] {
+                let (r, _) = go(&on, package, pick, false, "b27");
+                assert!(r.as_ref().is_err_and(|e| e.starts_with("E158") && e.contains("YP3-B27")), "{pick:?}: {r:?}");
+                assert_eq!(flag(&go(&on, package, pick, true, "b27").1).map(|f| f.0), Some(Yp3B27));
+            }
+            // the table seen on one, somebody else's Rockbox over its stock:
+            // no switch and no question, and back to what was on it
+            let of_b27 = all.iter().find(|s| s.name.starts_with("YP3-B27")).unwrap();
+            let mut other = of_b27.flash.clone();
+            lay(&mut other, 0x60000, b"Rockbox somebody else built");
+            for package in [&plain, &its] {
+                assert!(go(&other, package, pick, true, "theirs").0.is_err_and(|e| e.starts_with("E159") && e.contains("YP3-B27")));
+            }
+            let (r, on) = go(&other, &b27s, pick, false, "theirs");
+            assert_eq!((r, flag(&on)), (Ok(()), Some((Yp3B27, Known, flag::firm_len(&other[0xD000..]).unwrap()))), "{pick:?}");
+            assert_eq!(go(&on, &b27s, pick, false, "theirs"), (Ok(()), on.clone()));
+            let image = dir.join("theirs.img");
+            keep(&image, &other);
+            let c = Cmd::Restore { kind: Kind::Yp3, image, force: false, unsummed: true };
+            let (r, back) = run(Player::new(Kind::Yp3, "5-1", on), c, false, &dir.join("theirs"), &stands);
+            assert!(r == Ok(()) && back.flash == other, "{pick:?}: {r:?}");
         }
         // a Rockbox that doesn't know it: what was named, but no M800
+        let mut over = b.clone();
+        over[0x60000..0x61000].fill(0);
+        lay(&mut over, 0x60000, b"Rockbox");
         for (pick, is) in [(None, None), (Some((Yp3M800, Cli)), None), (Some((Board::Yp3S, Cli)), Some(Board::Yp3S))] {
-            assert_eq!(flag(&go(&b, &plain, pick, true, "b27").1).map(|f| f.0), is);
+            assert_eq!(flag(&go(&over, &plain, pick, true, "b27").1).map(|f| f.0), is);
         }
         // Rockbox over an M800's key table, no flag: told by what is left;
         // the touch key pads alone say B27, neither says nothing
@@ -3028,6 +3072,42 @@ mod tests {
         on(&p.flash);
         if let Some(out) = v.get(3) {
             std::fs::write(out, &p.flash).unwrap();
+        }
+    }
+
+    /// A real package's install cut short at several writes, on a real
+    /// flash: the boot loader and table untouched, the install repeated, and
+    /// stock put back over the half one.
+    /// `ROCKSLOP_CUT=MODEL,FLASH.bin,PACKAGE.tar.xz`
+    #[test]
+    #[ignore]
+    fn a_real_install_cut_short() {
+        let var = std::env::var("ROCKSLOP_CUT").expect("ROCKSLOP_CUT=MODEL,FLASH.bin,PACKAGE.tar.xz");
+        let v: Vec<&str> = var.split(',').collect();
+        let (board, was) = (Board::from_id(v[0]).unwrap(), std::fs::read(v[1]).unwrap());
+        let (kind, dir, none) = (board.kind(), scratch("real-cut"), Rc::new(HashMap::new()));
+        let stock = dir.join("stock.img");
+        keep(&stock, &was);
+        // (someone there, for a K177's Up)
+        let go = |flash: &[u8], cut: Option<usize>| {
+            let p = Player { cut, ..Player::new(kind, "5-1", flash.to_vec()) };
+            p.ladder.store(0xfe6, std::sync::atomic::Ordering::Relaxed);
+            let c = Cmd::Flash { kind, package: v[2].into(), any_board: false, model: Some(board), pick: None, ask: Some(How::Cli), lang: None };
+            let (r, p, ..) = run_asked(p, c, vec![], &[("UP", 0x7fe)], false, &dir.join("data"), &none);
+            (r, p.flash, p.writes.len())
+        };
+        let (r, whole, n) = go(&was, None);
+        assert!(r.is_ok() || r == Err("no card on the bench".into()), "{r:?}");
+        let low = crate::device::yp3::lowest(&was) as usize;
+        for cut in [0, 1, 2, n / 4, n / 2, n - 2, n - 1] {
+            let (r, half, _) = go(&was, Some(cut));
+            assert!(r.is_err() && half[..low] == was[..low] && half[0x1fc000..] == was[0x1fc000..], "{cut}: {r:?}");
+            let (r, again, _) = go(&half, None);
+            assert!(again == whole, "again, after {cut}: {r:?}");
+            let c = Cmd::Restore { kind, image: stock.clone(), force: false, unsummed: true };
+            let (r, p) = run(Player::new(kind, "5-1", half), c, false, &dir.join("data"), &none);
+            assert!(r == Ok(()) && p.flash == was, "back, after {cut}: {r:?}");
+            println!("cut after {cut} of {n} writes: the repeat ends as a whole install does, and stock goes back over the half one, every byte");
         }
     }
 

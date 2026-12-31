@@ -53,8 +53,8 @@ pub enum Board {
     /// box: one player of each has been seen
     Yp3M800,
     /// the same with its own panel set-up (sold as the AiMoonsa B27;
-    /// F-0333 to F-0335, rockbox issue 68). Nobody has sent its flash yet:
-    /// known by its stock's set-up, never offered, and only a flag's model
+    /// F-0333 to F-0335, rockbox issue 68): known by its flash, never picked
+    /// by eye (it looks like the YP3-M800)
     Yp3B27,
     /// the YP3-A's hardware, as far as its stock tells, behind a boot loader
     /// and partition table of its own (F-0298 to F-0303; rockbox issue 42):
@@ -550,6 +550,14 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
         _ if stock && new_loader(kind, img) && set_up(img).fits() == Some(Board::Yp3T24ms) => {
             Ident { kind, boards: vec![Board::Yp3T24ms], why: "a stock version rockslop hasn't seen, set up for the YP3-T24MS".into() }
         }
+        // (its table names it, unless another model's stock was put on it; its
+        // own stock isn't on `KNOWN`)
+        Boot::Is(Board::Yp3B27) if !stock || set_up(img).fits().is_none() => {
+            Ident { kind, boards: vec![Board::Yp3B27], why: format!("{what}, the YP3-B27's boot loader and partition table") }
+        }
+        _ if new_loader(kind, img) && set_up(img).other() == Some(Board::Yp3B27) => {
+            Ident { kind, boards: vec![Board::Yp3B27], why: "a stock version rockslop hasn't seen, set up for the YP3-B27".into() }
+        }
         // (its device record may be the YP3-B27's too: it names neither)
         _ if new_loader(kind, img) && m800(img) => {
             let why = if stock { "a stock version rockslop hasn't seen, set up for the YP3-M800".into() } else { format!("{what}, over a YP3-M800's stock") };
@@ -657,8 +665,8 @@ const SET_UPS: [(Board, u32, Limits, bool); 9] = [
     (Board::Yp3M800, 150, limits([0x150, 0x490, 0xd00, 0xf00, 0xfe0]), false),
 ];
 
-/// The same for a board known only by its stock: no build is for it, and no
-/// player of it has been read yet (the YP3-B27, F-0333 to F-0335).
+/// The same for a board whose stock was only seen in its maker's update file
+/// (the YP3-B27, F-0333 to F-0335): the one player read had Rockbox on it.
 const OTHERS: [(Board, u32, Limits, bool); 1] = [(Board::Yp3B27, 150, limits([0x150, 0x490, 0xd00, 0xf50, 0xfe0]), false)];
 
 pub fn set_up(img: &[u8]) -> SetUp {
@@ -792,7 +800,7 @@ pub fn new_version(kind: Kind, img: &[u8]) -> bool {
     new_loader(kind, img)
         && signs(img).is_none()
         && super::yp3::entries(img).iter().any(|e| &e.0 == b"FIRM" && e.1 == kind.geometry().writable.0)
-        && (m800(img) || !b27(kind, img) && !no_ones(img) && record_known(img))
+        && (m800(img) || set_up(img).other() == Some(Board::Yp3B27) || !b27(kind, img) && !no_ones(img) && record_known(img))
 }
 
 /// The partition table (up to FIRM's length, 0x1b0d88) of the YP3-CPR: a
@@ -892,7 +900,7 @@ fn looks_like(kind: Kind, img: &[u8]) -> String {
         Kind::Yp3 => from_settings(kind, flag_unit(kind, img)),
     };
     if b27(kind, img) {
-        return format!(" (it is set up as a {}, a board that has no Rockbox yet)", Board::Yp3B27.name());
+        return format!(" (it is set up as a {})", Board::Yp3B27.name());
     }
     match hint.boards.as_slice() {
         [] => format!(" ({})", hint.why),

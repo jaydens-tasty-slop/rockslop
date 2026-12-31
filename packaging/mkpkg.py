@@ -68,7 +68,7 @@ HERE = Path(__file__).resolve().parent
 FORMAT = 2  # 2: TS17 Rockbox at 0x15000, no stub
 FORMAT_LAYOUT = 4  # 4: a layout= (3 is not in this rockslop: it refuses it)
 # the boards of each target (rockslop's device::board), for --boards
-BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-t28m", "yp3-t24m"), "yp3mp230": ("yp3-mp230",), "ts17": ("ts17",), "ts28": ("ts28",),
+BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-b27", "yp3-t28m", "yp3-t24m"), "yp3mp230": ("yp3-mp230",), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
 YP3_IMAGE = 2 * 1024 * 1024
 YP3_FIRM = 0xE000                   # release firmware, then the XIP codecs
@@ -96,6 +96,7 @@ YP3_BOOT = [
 BOOT_OF = {
     "yp3-v": [(0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"), YP3_BOOT[1]],
 }
+BOOT_OF["yp3-b27"] = BOOT_OF["yp3-v"]  # the same boot loader (F-0333)
 # The MP230's layout: its boot loader is longer, its table at 0x11000 and FIRM
 # at 0x12000 (clean-room facts F-0298..F-0300, F-0343). Its image has other
 # load and entry words in FIRM's header, and MANIFEST says layout=.

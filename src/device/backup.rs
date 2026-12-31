@@ -585,6 +585,12 @@ pub(super) const BOOTS: &[(Board, &[(u32, u32, &str)])] = &[
     (Board::Yp4, &[(0x0, 0x10000, "4711cbd2906865965017aa9523102140c8eeb40a522fdbf9a4cbc6b2f10d9068")]),
     (Board::M7, &[(0x0, 0xC000, "f8b706e0d89ad2c4be973d1cab8ca3b6efb1c07fae8f871c543da4d77478d816")]),
     (Board::D30, &[(0x0, 0x10000, "ff7dcb6868054b492096a4c6f459ba802f1f63dfb4e0ffd454f79f915e500c09")]),
+    // FIRM length 0x1c9aa0, stock yp3_2.0.46_251112 (F-0333; rockbox issue
+    // 68's flash has the same boot loader and table)
+    (Board::Yp3B27, &[
+        (0x0, 0xD000, "9cf1022ab7c08a02905d31ff729fe4df8cdab5e2c34be2dae2383d23af05afd9"),
+        (0xD000, 0xD01C, "9bb71ebde23eb733a6f341199d58dd2f17ba90ef57bcd9a890ed97f6d1efeafa"),
+    ]),
     // its loader's payload, and its table with stock's FIRM length and CRC
     // (F-0343; `boot` checks the header's words too, but for the unit's own)
     (Board::Mp230, &[

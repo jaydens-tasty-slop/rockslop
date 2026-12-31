@@ -1382,7 +1382,7 @@ impl Real {
         // forced on a YP3-B27, a Rockbox that knows the YP3-M800 knows it
         // too: its own flag, for its own panel
         let knows_b27 = pkg.boards().iter().filter_map(|p| board::Board::from_id(p)).any(|b| [board::Board::Yp3M800, board::Board::Yp3B27].contains(&b));
-        let as_b27 = any_board && knows_b27 && board::b27(kind, &cur);
+        let as_b27 = any_board && knows_b27 && told.is_empty() && board::b27(kind, &cur);
         let asking = if as_b27 { flag::Question::None } else { asking };
         if as_b27 {
             pick = Some((board::Board::Yp3B27, picked.map_or(flag::How::Cli, |p| p.1)));
