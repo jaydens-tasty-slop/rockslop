@@ -1138,6 +1138,10 @@ impl Real {
                     ask_model(ev, flag::Question::Picked, Some((b, how)), &known, &models, how, false, &mut |t| match t {
                         KeyTest::Models(models) => key_test(y, models, ev),
                         KeyTest::Check(b) => key_check(y, b, ev),
+                        KeyTest::Awake => {
+                            y.awake();
+                            Ok(None)
+                        }
                     })?
                 } else {
                     Some((b, how))
@@ -1341,6 +1345,10 @@ impl Real {
             ask_model(ev, asking, pick, &told, &models, how, new, &mut |t| match t {
                 KeyTest::Models(models) => key_test(y, models, ev),
                 KeyTest::Check(b) => key_check(y, b, ev),
+                KeyTest::Awake => {
+                    y.awake();
+                    Ok(None)
+                }
             })
         };
         let early = new && id.boards.len() != 1;
@@ -1916,7 +1924,8 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
     let pulls = sl6801_triage::pulls(y)?;
     let t0 = Instant::now();
     let mut front = None;
-    let r = capture(y, ev, t0, ladder, &pulls, loader, &mut front);
+    let (mut rest, mut steps) = (Vec::new(), Vec::new());
+    let r = capture(y, ev, t0, ladder, &pulls, loader, &mut front, &mut rest, &mut steps);
     // the pulls as found, whatever happened
     let back = sl6801_triage::pulls_back(y, &pulls);
     ev.send(Event::Keys(None));
@@ -1926,14 +1935,20 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
         a.fact("TOUCH KEYS", line);
         a.add("touch-keys.txt", format!("# Touch keys: register 0x31 of a chip at I2C 0x2C (GPIO1.11, GPIO1.13), two bytes a reading; nothing was set up in it\n{all}").into_bytes(), "what the front's touch keys say");
     }
-    let Some((rest, steps)) = r? else {
+    // one that stopped half-way: what it got to is worth keeping
+    let stopped = r.as_ref().err().filter(|_| !steps.is_empty()).cloned();
+    if let Some(e) = &stopped {
+        ev.warn(format!("key test: {e}"));
+        a.todo(&format!("keys: the key test stopped after {} ({e})", steps.last().map_or("", |s| &s.key)));
+    } else if !r? {
         back?;
         ev.warn("key test: not started, so left out");
         a.fact("KEY LEVELS", "not measured: the key test wasn't started");
         a.todo("keys: the key test wasn't started");
         return Ok(());
-    };
-    back?;
+    } else {
+        back?;
+    }
     let (csv, sum, fact, named) = sl6801_triage::report(&rest, &steps, ladder, pulls.mask);
     ev.probe("KEYS", fact.clone(), None);
     a.fact("KEYS", fact);
@@ -1945,12 +1960,14 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
     // (rockslop knows no model with touch keys)
     let touch = steps.iter().any(|s| s.got == KeyGot::Touch);
     let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") }).filter(|_| !touch);
-    a.fact("KEY LEVELS", sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name)));
-    if matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
+    let levels = sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name));
+    a.fact("KEY LEVELS", if stopped.is_some() { format!("{levels} (the key test stopped there)") } else { levels });
+    if stopped.is_none() && matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
         a.fact("CARD DETECT", sl6801_triage::card_detect(y).map_or_else(|e| format!("not read: {e}"), sl6801_triage::card_detect_says));
     }
     // the model flag another model's than the keys: the owner picked wrong
-    if let (Some(k), flag::Reading::Flag(f)) = (looks, flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?)) {
+    let set = if stopped.is_none() { flag::read(Kind::Yp3, &y.read_sector(flag::SECTOR)?) } else { flag::Reading::Other };
+    if let (Some(k), flag::Reading::Flag(f)) = (looks, set) {
         if f.board != k {
             let s = format!("Rockbox is set to the {}, but the keys are a {}'s: rockslop-cli board-flag set {}", f.board.name(), k.name(), k.id());
             ev.warn(s.clone());
@@ -2106,14 +2123,17 @@ type Samples = Vec<sl6801_triage::Sample>;
 
 /// Wait for one of the user's answers `to` a step of the key capture. None:
 /// they want no key test, or nobody is there.
-fn answer(ev: &Sink, step: KeyStep, to: &[KeyInput]) -> Option<KeyInput> {
+fn answer(y: &mut Yp3, ev: &Sink, step: KeyStep, to: &[KeyInput]) -> Option<KeyInput> {
     ev.send(Event::Keys(Some(step)));
     let waiting = Instant::now();
     while waiting.elapsed() <= Duration::from_secs(KEYS_WAIT as u64) {
         match key_input() {
             Some(KeyInput::NoMore) => return None,
             Some(k) if to.contains(&k) => return Some(k),
-            _ => std::thread::sleep(Duration::from_millis(50)),
+            _ => {
+                y.awake();
+                std::thread::sleep(Duration::from_millis(50));
+            }
         }
     }
     None
@@ -2122,13 +2142,14 @@ fn answer(ev: &Sink, step: KeyStep, to: &[KeyInput]) -> Option<KeyInput> {
 /// The key capture: whether the front keys click, the user's START, the
 /// keys at rest, each of `KEY_ASK` in turn (touch keys left out: a chip
 /// reads them, no pad; if one answers, `chip`, it is asked), then keys not
-/// listed until the user says there are no more. None: never started.
-fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls, loader: bool, chip: &mut Option<Result<touchtest::Keys, String>>) -> Result<Option<(Samples, Vec<sl6801_triage::Step>)>, String> {
-    let Some(front) = answer(ev, KeyStep::Front, &[KeyInput::Click, KeyInput::Touch]) else { return Ok(None) };
-    if answer(ev, KeyStep::Wait, &[KeyInput::Start]).is_none() {
-        return Ok(None);
+/// listed until the user says there are no more. False: never started. What
+/// it got to before an error stays in `rest` and `steps`.
+fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_triage::Pulls, loader: bool, chip: &mut Option<Result<touchtest::Keys, String>>, rest: &mut Samples, steps: &mut Vec<sl6801_triage::Step>) -> Result<bool, String> {
+    let Some(front) = answer(y, ev, KeyStep::Front, &[KeyInput::Click, KeyInput::Touch]) else { return Ok(false) };
+    if answer(y, ev, KeyStep::Wait, &[KeyInput::Start]).is_none() {
+        return Ok(false);
     }
-    let (mut rest, r0, mut said) = (Vec::new(), Instant::now(), u32::MAX);
+    let (r0, mut said) = (Instant::now(), u32::MAX);
     while r0.elapsed() < Duration::from_secs(KEYS_REST as u64) {
         let left = KEYS_REST - r0.elapsed().as_secs() as u32;
         if left != said {
@@ -2137,8 +2158,7 @@ fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_tri
         }
         rest.push(sl6801_triage::sample(y, t0, ladder, pulls)?);
     }
-    let idle = sl6801_triage::idle(&rest);
-    let mut steps = Vec::new();
+    let idle = sl6801_triage::idle(rest);
     if front == KeyInput::Touch && loader {
         let mut said = (usize::MAX, 0);
         let step = |k, left| {
@@ -2180,7 +2200,7 @@ fn capture(y: &mut Yp3, ev: &Sink, t0: Instant, ladder: bool, pulls: &sl6801_tri
         ev.send(Event::KeyGot(got));
         steps.push(sl6801_triage::Step { key: format!("other {}", n + 1), got, samples });
     }
-    Ok(Some((rest, steps)))
+    Ok(true)
 }
 
 /// How asking for one key ended.
