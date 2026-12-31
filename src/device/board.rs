@@ -210,7 +210,7 @@ impl Board {
             Board::Yp3T24ms => "YP3-T24MS",
             Board::Yp3M800 => "YP3-M800",
             Board::Yp3B27 => "YP3-B27",
-            Board::Mp230 => "MP230",
+            Board::Mp230 => "YP3-A3",
             Board::Ts17 => "TS17",
             Board::Ts28 => "TS28",
             Board::Yp4 => "YP4",
@@ -337,6 +337,8 @@ impl Board {
     }
 
     pub fn from_id(id: &str) -> Option<Board> {
+        // (what people read is YP3-A3)
+        let id = if id == "yp3-a3" { "yp3-mp230" } else { id };
         Board::ALL.into_iter().find(|b| b.id() == id)
     }
 
@@ -539,7 +541,7 @@ pub fn from_image(kind: Kind, img: &[u8]) -> Ident {
     match backup::boot(kind, img) {
         // (its flash layout names it, whatever its firmware is, and only
         // the image for that layout can go on it)
-        Boot::Is(Board::Mp230) => Ident { kind, boards: vec![Board::Mp230], why: format!("{what}, the MP230's boot loader and {} partition table", if backup::is_k177(img) { "the K177's" } else { "its" }) },
+        Boot::Is(Board::Mp230) => Ident { kind, boards: vec![Board::Mp230], why: format!("its own firmware is the {}; {what}, told by its boot loader and partition table", if backup::is_k177(img) { "K177" } else { "MP230" }) },
         // (its look, its keys and its owner would all say YP3-A)
         _ if stock && new_loader(kind, img) && signs(img) == Some(true) => {
             Ident { kind, boards: vec![Board::Yp3A2], why: "a stock version rockslop hasn't seen, set up for the YP3-A2".into() }
@@ -810,7 +812,7 @@ pub fn cpr_table(kind: Kind, img: &[u8]) -> bool {
 pub fn up_elsewhere() -> String {
     err!(
         E312,
-        "TRIAGE IT read this player's Up key at another level than an MP230's or a K177's: it may be another player inside, and Up may not work in Rockbox. Nothing was written"
+        "TRIAGE IT read this player's Up key at another level than a YP3-A3's: it may be another player inside, and Up may not work in Rockbox. Nothing was written"
     )
 }
 

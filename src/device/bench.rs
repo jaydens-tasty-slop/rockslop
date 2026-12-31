@@ -610,7 +610,7 @@ mod tests {
                 Board::D30 => sl6806(&name, seed, b"HLKJ", 0xf000, 0x10000, 0x2c0000),
                 Board::P20 => p20(&name, seed),
                 // (the second row is the K177's)
-                Board::Mp230 => mp230(&name, seed, if out.iter().any(|s| s.name.starts_with("MP230")) { 0x179970 } else { 0x16f050 }),
+                Board::Mp230 => mp230(&name, seed, if out.iter().any(|s| s.name.starts_with("YP3-A3")) { 0x179970 } else { 0x16f050 }),
                 Board::M7 => sl6806(&name, seed, b"HLKJ", 0xb000, 0xc000, 0x286000),
                 _ => sl6801(&name, seed, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x17_0000 + 0x1000 * i as u32)),
             };
@@ -706,7 +706,7 @@ mod tests {
     /// An MP230's package, with these lines of its MANIFEST or words of its
     /// image otherwise.
     fn mp230_package(shapes: &[Shape], dir: &Path, name: &str, but: &[(&str, &str)]) -> PathBuf {
-        let s = shapes.iter().find(|s| s.name.starts_with("MP230")).unwrap();
+        let s = shapes.iter().find(|s| s.name.starts_with("YP3-A3")).unwrap();
         let mut data = noise(501, 0x6000);
         let entry = if but.iter().any(|b| b.0 == "image") { [0x80_4c00, 0x80_4c01] } else { [0x80_4c40, 0x80_4c41] };
         words(&mut data, 0, &[0x30, 0]);
@@ -733,7 +733,7 @@ mod tests {
     fn an_mp230() {
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("mp230"));
-        let s = all.iter().find(|s| s.name.starts_with("MP230")).unwrap();
+        let s = all.iter().find(|s| s.name.starts_with("YP3-A3")).unwrap();
         let a = all.iter().find(|s| s.name.starts_with("YP3-A (")).unwrap();
         let own = mp230_package(&all, &dir, "own", &[]);
         let theirs = packages(Kind::Yp3, &all, &dir).remove(0).1;
@@ -842,7 +842,7 @@ mod tests {
     fn a_k177() {
         let (all, stands) = shapes();
         let (stands, dir) = (Rc::new(stands), scratch("k177"));
-        let mut s = all.iter().filter(|s| s.name.starts_with("MP230") && !s.name.contains("Rockbox")).nth(1).unwrap().clone();
+        let mut s = all.iter().filter(|s| s.name.starts_with("YP3-A3") && !s.name.contains("Rockbox")).nth(1).unwrap().clone();
         lay(&mut s.flash, 0x2cea0, b"\0K177_yp3_1.6.23\0");
         let crc = crate::device::sl6806::crc16(&s.flash[0x12000..0x12000 + 0x179970]).to_le_bytes();
         // (its text in, its checksum again: the row's hash goes with it)
@@ -868,13 +868,13 @@ mod tests {
         assert!(list.len() == 1 && list[0].contains("K177_yp3_1.6.23"), "{list:?}");
         let on = p.flash;
         let why = there(&data, &stands, || super::super::board::from_image(Kind::Yp3, &on).why);
-        assert!(why.contains("the K177's"), "with Rockbox on it too: {why}");
+        assert!(why.contains("is the K177"), "with Rockbox on it too: {why}");
         let back = Cmd::Restore { kind: Kind::Yp3, image: kept[0].clone(), force: false, unsummed: false };
         let (r, p) = run(Player::new(Kind::Yp3, "5-1", on.clone()), back, false, &data, &stands);
         assert!(r == Ok(()) && p.flash == s.flash, "{r:?}");
         // the MP230's stock, forced: nothing but its own goes back
         let image = dir.join("mp230.img");
-        keep(&image, &all.iter().find(|s| s.name.starts_with("MP230")).unwrap().flash);
+        keep(&image, &all.iter().find(|s| s.name.starts_with("YP3-A3")).unwrap().flash);
         for off in [false, true] {
             let (r, p) = job(&s, Cmd::Restore { kind: Kind::Yp3, image: image.clone(), force: true, unsummed: false }, off, &data, &stands);
             assert!(r.as_ref().is_err_and(|e| e.starts_with("E306")) && p.writes.is_empty(), "{r:?}");
@@ -2405,6 +2405,70 @@ mod tests {
         let (r, p) = set(&s, &dir.join("a file"));
         assert!(r.as_ref().is_err_and(|e| e.starts_with("E410")), "{r:?}");
         assert!(p.writes.is_empty());
+    }
+
+    /// The language slot goes on behind a whole image, on every SL6801 player:
+    /// over stock and over Rockbox, and where the install is cut short, its
+    /// sectors are touched only once all of ours are there. A package with a
+    /// slot and no image writes nothing. Where stock's own partition reaches
+    /// into the slot (the YP3-T24MS, F-0350) it stays as it is; and only the
+    /// whole backup brings stock back.
+    #[test]
+    fn the_language_only_behind_our_image() {
+        use crate::langslot::tests::lng;
+        let (mut all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("slot-last"));
+        let long = sl6801("stock reaching into the slot", 1000, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x1d_e1d8));
+        all.retain(|s| s.kind == Kind::Yp3 && s.name.contains("(table row"));
+        assert!(all.len() > 20, "{}", all.len());
+        all.push(long);
+        let lang = lng(0, &[(0, "Ja")], 1);
+        let slot = 0x1E_3000..0x1F_3000;
+        for s in &all {
+            let mp230 = s.name.starts_with("YP3-A3");
+            let (at, layout, entry) = if mp230 { (0x12000u32, "format=3\nlayout=0x11000\n", 0x80_4c40) } else { (0xE000, "format=2\n", 0x80_4c00) };
+            let mut image = noise(502, 0x6000);
+            words(&mut image, 0, &[0x30, 0]);
+            words(&mut image, 0x10, &[entry, entry + 1]);
+            lay(&mut image, 0x40, b"Rockbox");
+            let ids = Board::of(Kind::Yp3).map(|b| b.id()).collect::<Vec<_>>().join(",");
+            let m = format!("{layout}target=yp3\nboards={}\nversion=bench\nlang_ids=0x1\nlang_slot=0x1e3000,0x10000,0xde3000\n", if mp230 { "yp3-mp230" } else { &ids });
+            let (whole, bare) = (dir.join("whole.tar.xz"), dir.join("bare.tar.xz"));
+            let seg = format!("flash/0x{at:08x}.bin");
+            let card = ("card/.rockbox/langs/deutsch.lng", &lang[..]);
+            std::fs::write(&whole, package_of(&m, &[(&seg, &image), card])).unwrap();
+            std::fs::write(&bare, package_of(&m, &[card])).unwrap();
+            let data = dir.join("data");
+            // (a stock version nobody has seen: the user says which model)
+            let pick = s.name.starts_with("stock reaching").then_some(Board::Yp3S);
+            let install = |p: &Path| Cmd::Flash { kind: Kind::Yp3, package: p.into(), any_board: true, model: pick, pick: pick.map(|b| (b, flag::How::Cli)), ask: None, lang: Some("deutsch".into()) };
+            for brakes_off in [false, true] {
+                let (r, p) = job(s, install(&bare), brakes_off, &data, &stands);
+                assert!(r.is_err() && p.writes.is_empty() && p.flash == s.flash, "{}: {r:?}", s.name);
+            }
+            let end = at as usize + image.len();
+            let ours = |f: &[u8]| f[at as usize..end] == image[..];
+            let (r, p) = job(s, install(&whole), false, &data, &stands);
+            assert!(ours(&p.flash), "{}: {r:?}", s.name);
+            let first = p.writes.iter().position(|w| slot.contains(&w.0));
+            if s.name.starts_with("stock reaching") {
+                assert!(first.is_none() && p.flash[0x1E_3000..0x1F_3000] == s.flash[0x1E_3000..0x1F_3000]);
+                continue;
+            }
+            let first = first.unwrap_or_else(|| panic!("{}: no language", s.name));
+            assert!(p.writes[first..].iter().all(|w| w.0 >= slot.start), "{}: {:x?}", s.name, p.writes);
+            // cut around its first write: the slot is stock's, or ours is all there
+            for cut in [1, first - 1, first, first + 1, p.writes.len() - 1] {
+                let (_, q) = job_cut(s, install(&whole), Some(cut), &data, &stands);
+                assert!(ours(&q.flash) || q.flash[0x1E_3000..0x1F_3000] == s.flash[0x1E_3000..0x1F_3000], "{}: cut at {cut}", s.name);
+            }
+            // back to stock takes the slot with it
+            let image = dir.join("stock.bin");
+            std::fs::write(&image, &s.flash).unwrap();
+            let c = Cmd::Restore { kind: Kind::Yp3, image, force: false, unsummed: true };
+            let (r, q) = run(Player::new(Kind::Yp3, "5-1", p.flash), c, false, &data, &stands);
+            assert!(r.is_ok() && q.flash == s.flash, "{}: {r:?}", s.name);
+        }
     }
 
     /// An update keeps the player's language, built anew for the release's

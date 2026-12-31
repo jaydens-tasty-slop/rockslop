@@ -208,7 +208,7 @@ pub static YP3_T24MS: Leaf = board(
     ],
 );
 /// Not in the quiz: nothing to see tells it from a YP3-A, only its flash.
-pub static MP230: Leaf = board(Board::Mp230, "yp3-mp230", "MP230", &["a round click wheel and a centre key, and no other keys"]);
+pub static MP230: Leaf = board(Board::Mp230, "yp3-mp230", "YP3-A3", &["a round click wheel and a centre key, and no other keys"]);
 pub static YP3_V: Leaf = board(
     Board::Yp3V,
     "yp3-v",

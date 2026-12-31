@@ -608,8 +608,8 @@ this player's flash at 0x{0} is not what the package was built for; nothing was 
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written
 # the same of an install; the last sentence is the one under THIS IS A BAD IDEA
 this player's flash is laid out differently (its partition table is at 0x{0}): this would overwrite part of its boot loader, and it would not start again. Nothing was written. TRIAGE IT reads the player without writing anything, for a bug report: that's how its own Rockbox gets made.
-# E312, an MP230 or K177 by its flash whose Up key reads as no such player's; TRIAGE IT is a button
-TRIAGE IT read this player's Up key at another level than an MP230's or a K177's: it may be another player inside, and Up may not work in Rockbox. Nothing was written
+# E312, a YP3-A3 (stock MP230 or K177) by its flash whose Up key reads as no such player's; TRIAGE IT is a button
+TRIAGE IT read this player's Up key at another level than a YP3-A3's: it may be another player inside, and Up may not work in Rockbox. Nothing was written
 # E309, a player with touch keys Rockbox can't read; TRIAGE IT and RETURN TO STOCK are buttons
 this is a YP3-CPR: Rockbox can't read its front touch keys yet, so you couldn't use the menus. TRIAGE IT helps to get them working. If Rockbox is on it already, RETURN TO STOCK. Nothing was written
 this package is for players with their partition table at 0x{0}, and this one's is at 0x{1}: Rockbox would not start on it. Nothing was written

@@ -2029,7 +2029,7 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
     if let Some(as_theirs) = keytest::up_as_mp230(&press("up")).filter(|_| yp3::mp230_header(&head)) {
         crate::newstock::set_up_elsewhere(&head, !as_theirs);
         if !as_theirs {
-            a.fact("UP KEY", "not where an MP230's or a K177's is (0x6a0 to 0x82f)");
+            a.fact("UP KEY", "not where a YP3-A3's is (0x6a0 to 0x82f)");
         }
     }
     // the model flag another model's than the keys: the owner picked wrong

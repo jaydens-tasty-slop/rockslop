@@ -176,7 +176,7 @@ player's port; nothing real may be on it):
   addresses or stock bytes.
 
 ## New stock builds from users (2026-12-22)
-- MP230 (rockbox issue 42): partition table at 0x11000, FIRM at 0x12000. Takes
+- YP3-A3, the name people read for the MP230 and K177 (rockbox issue 42): partition table at 0x11000, FIRM at 0x12000. Takes
   only a package with `layout=0x11000`, writes from 0x12000 up, no model flag.
   Run on the simulated player and in Shamrock alone, no real one. Known by its
   boot loader's payload, header words and whole table line (F-0343): one
@@ -186,7 +186,7 @@ player's port; nothing real may be on it):
   switched off, and a photo for its picture (the YP3-A's now). `port_issue`
   and the "(No Rockbox for it yet.)" in README.md go with its first release;
   mkpkg.py makes the package: `yp3mp230 --bin flash.bin --card card`.
-- K177 (rockbox issue 71's dump, K177_yp3_1.6.23): the MP230's board and boot
+- YP3-A3 with stock K177 (rockbox issue 71's dump, K177_yp3_1.6.23): the MP230's board and boot
   loader with a table row of its own; takes the MP230's package. The backup's
   version line tells the two apart, as both call themselves MP230. The player
   of rockbox issue 44 says K177 too, but its Up key reads 0x9e2, in the MP230's

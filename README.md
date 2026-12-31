@@ -310,7 +310,7 @@ on the card: a YP4, M7 or D30 speaks its menus once the card is filled.
 | YP3 | unplug it and power it off (hold the centre key; it won't power off on USB). Then hold **Down** (bottom of the wheel) while connecting USB, and let go once it is found. Or hold Down and tap **RESET**. |
 | YP3-V, YP3-M800, YP3-T28M, YP3-T24M | unplug it and power it off (hold **Power**, on the side). Then hold **Vol+** while connecting USB, and let go once it is found. |
 | YP3-T24MS | unplug it and slide the ON/OFF switch off. Then hold **Vol+** while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
-| MP230 | unplug it and switch it off. Then hold **Right** on the round pad while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
+| YP3-A3 (its own firmware says MP230) | unplug it and switch it off. Then hold **Right** on the round pad while connecting USB, and let go once it is found. (No Rockbox for it yet.) |
 | YP3-C | unplug it and power it off (hold the centre key). Then hold **M** (the lowest key on the side) while connecting USB, and let go once it is found. |
 | YP3-S | unplug it and slide the power switch off. Then hold **Left** on the round pad while connecting USB, and let go once it is found. |
 | YP3-A | the same, holding **Right**. |

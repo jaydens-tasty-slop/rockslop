@@ -1733,7 +1733,7 @@ fn feel(b: Board) -> &'static str {
         Board::Yp3M800 | Board::Yp3B27 => "a flat front whose keys don't click, and a slot for a strap in a corner of the case",
         Board::Yp3T28m => "a smooth front, all touchscreen, 2.8 inches or 71 millimeters from corner to corner, and three keys on the right edge",
         Board::Yp3T24m => "the same with a smaller screen, 2.4 inches or 61 millimeters from corner to corner, and a metal case",
-        Board::Mp230 => "a round pad; its own firmware's version screen says MP230",
+        Board::Mp230 => "like the YP3-A; its own firmware's version screen says MP230",
         Board::Yp3T24ms => "a touchscreen, 2.4 inches or 61 millimeters from corner to corner, and a slide switch on the bottom edge",
         _ => "",
     }
