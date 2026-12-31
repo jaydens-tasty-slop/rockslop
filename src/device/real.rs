@@ -1462,7 +1462,17 @@ impl Real {
             [b] => Some(b.id()),
             _ => None,
         };
-        for e in &pkg.expect_of(one, &cur) {
+        // (one it can't name by its firmware, as after an install cut short
+        // early, with FLASH ANYWAY: the model picked, if the boot loader and
+        // the table are that model's)
+        let of_pick = pick.map(|(m, _)| m).filter(|m| {
+            any_board && id.boards.is_empty() && match backup::boot(kind, &cur) {
+                backup::Boot::Is(b) => b == *m,
+                backup::Boot::Shared(bs) => bs.contains(m),
+                _ => false,
+            }
+        });
+        for e in &pkg.expect_of(one.or(of_pick.map(|m| m.id())), &cur) {
             let (a, b) = (e.offset as usize, e.offset as usize + e.size as usize);
             if b <= cur.len() && sha256(&cur[a..b]) == e.sha256 {
                 ev.probe("BOOTLOADER", format!("sha256 {}..{} KNOWN", &hex(&e.sha256)[..4], &hex(&e.sha256)[60..]), Some(true));

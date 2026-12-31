@@ -1664,6 +1664,73 @@ mod tests {
         }
     }
 
+    /// A first install cut short early can leave a player rockslop can't
+    /// name; FLASH ANYWAY goes by the pins of the model picked, so also on
+    /// one whose boot loader is its own (the YP3-V). Only where the boot
+    /// loader and the table are that model's, and only inside its FIRM.
+    #[test]
+    fn a_cut_first_install_goes_on() {
+        let (all, stands) = shapes();
+        let (stands, dir) = (Rc::new(stands), scratch("cut-first"));
+        // what tells Rockbox comes last, as in a real image it comes late
+        let mut data = noise(620, 0x5000);
+        words(&mut data, 0, &[0x0100_1000, 0]);
+        lay(&mut data, 0x4040, b"Rockbox");
+        let like = |n: &str| all.iter().find(|s| s.name.starts_with(n)).unwrap();
+        let pins = |key: &str, s: &Shape| [(0usize, 0xD000usize), (0xD000, 0xD018)].map(|(a, b)| format!("{key}={a:#x} {:#x} {}\n", b - a, hex(&sha256(&s.flash[a..b])))).concat();
+        let m = format!(
+            "format=2\ntarget=yp3\nboards=yp3,yp3-v\nversion=bench\nlang_ids=0x1\nlang_slot=0x1e3000,0x10000,0xde3000\n{}{}",
+            pins("expect", like("YP3 ")),
+            pins("expect.yp3-v", like("YP3-V"))
+        );
+        let package = dir.join("late.tar.xz");
+        std::fs::write(&package, package_of(&m, &[("flash/0x0000e000.bin", &data)])).unwrap();
+        for (name, board) in [("YP3 ", Board::Yp3), ("YP3-V", Board::Yp3V)] {
+            let stock = like(name);
+            let install = |any_board: bool| Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board, model: Some(board), pick: Some((board, flag::How::Gui)), ask: None, lang: None };
+            let whole = job(stock, install(false), false, &dir, &stands);
+            assert_eq!(whole.0, Ok(()), "{name}");
+            let mut anyway = Vec::new();
+            for cut in 1..whole.1.writes.len() {
+                let (r, p) = job_cut(stock, install(false), Some(cut), &dir, &stands);
+                assert!(r.is_err(), "{name}, cut at {cut}");
+                let half = Shape { flash: p.flash, ..stock.clone() };
+                let (mut r, mut p) = job(&half, install(false), false, &dir, &stands);
+                if r.as_ref().is_err_and(|e| e.starts_with("E158")) {
+                    assert!(p.writes.is_empty(), "{name}, cut at {cut}");
+                    anyway.push(cut);
+                    (r, p) = job(&half, install(true), false, &dir, &stands);
+                    let inside = |p: &Player, f: &[u8]| {
+                        let end = 0xE000 + u32::from_le_bytes(f[0xD018..0xD01C].try_into().unwrap());
+                        p.writes.iter().all(|&(a, b)| a >= 0xE000 && b <= end || a >= flag::SECTOR && b <= flag::END)
+                    };
+                    assert!(inside(&p, &stock.flash), "{name}, cut at {cut}: {:x?}", p.writes);
+                    // another boot loader: never. Another table: a new stock
+                    // version, as before, inside the FIRM it gives
+                    let changed = |at: usize| {
+                        let mut other = half.clone();
+                        other.flash[at] ^= 0x10;
+                        let (r, p) = job(&other, install(true), false, &dir, &stands);
+                        (r, inside(&p, &other.flash), p.writes.len())
+                    };
+                    let (r, _, wrote) = changed(0x100);
+                    assert!(r.as_ref().is_err_and(|e| e.starts_with("E301")) && wrote == 0, "{name}: {r:?}");
+                    assert!(changed(0xD018).1, "{name}, cut at {cut}");
+                    // another model picked, with the YP3-V's boot loader
+                    if board == Board::Yp3V {
+                        let c = Cmd::Flash { kind: Kind::Yp3, package: package.clone(), any_board: true, model: Some(Board::Yp3S), pick: Some((Board::Yp3S, flag::How::Gui)), ask: None, lang: None };
+                        let (r, p) = job(&half, c, false, &dir, &stands);
+                        assert!(r.as_ref().is_err_and(|e| e.starts_with("E301")) && p.writes.is_empty(), "{r:?}");
+                    }
+                }
+                assert_eq!(r, Ok(()), "{name}, cut at {cut}, FLASH ANYWAY after {anyway:?}");
+                assert_eq!(flag::on(Kind::Yp3, &p.flash).map(|f| f.board), Some(board), "{name}, cut at {cut}");
+                assert!(p.flash[..0x1FB000] == whole.1.flash[..0x1FB000], "{name}, cut at {cut}");
+            }
+            assert!(!anyway.is_empty(), "{name}: never unknown");
+        }
+    }
+
     /// WRONG MODEL? PICK ANOTHER writes no flag of a model that runs
     /// another Rockbox: not the YP3's on a YP3-T28M, nor the other way
     /// round. A player whose flash names none takes any, as before.
