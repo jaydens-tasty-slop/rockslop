@@ -647,7 +647,7 @@ mod tests {
             sl6801("table at 0x11000", 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x170000)),
             // rockbox issue 71's: the MP230's boot loader and FIRM length,
             // stock of its own
-            sl6801(MP230S_LOADER, 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x178000)),
+            sl6801(MP230S_LOADER, 1, b"HLKJ", 0x11000, 0x11000, (0x12000, 0x178568)),
             sl6801("table at 0x9000", 2, b"HLKJ", 0x9000, 0x9000, (0xA000, 0x170000)),
             sl6801("unknown build", 3, b"HLKJ", 0xD000, 0xD000, (0xE000, 0x171800)),
             sl6801("known boot loader, FIRM at 0x10000", 1000, b"HLKJ", 0xD000, 0xD000, (0x10000, 0x170000)),
@@ -713,7 +713,7 @@ mod tests {
         words(&mut data, 0x10, &entry);
         lay(&mut data, 0x40, b"Rockbox");
         let mut m = String::new();
-        for (k, v) in [("format", "3"), ("target", "yp3"), ("layout", "0x11000"), ("boards", "yp3-mp230"), ("version", "bench"), ("lang_ids", "0x1"), ("lang_slot", "0x1e3000,0x10000,0xde3000")] {
+        for (k, v) in [("format", "4"), ("target", "yp3"), ("layout", "0x11000"), ("boards", "yp3-mp230"), ("version", "bench"), ("lang_ids", "0x1"), ("lang_slot", "0x1e3000,0x10000,0xde3000")] {
             let v = but.iter().find(|b| b.0 == k).map_or(v, |b| b.1);
             m += &if v.is_empty() { String::new() } else { format!("{k}={v}\n") };
         }
@@ -856,7 +856,7 @@ mod tests {
         let data = dir.join("data");
         std::fs::create_dir_all(&data).unwrap();
         let install = |flash: &[u8], any_board| {
-            let c = Cmd::Flash { kind: Kind::Yp3, package: own.clone(), any_board, model: Some(Board::Mp230), pick: None, ask: Some(How::Gui), lang: None, voice: None };
+            let c = Cmd::Flash { kind: Kind::Yp3, package: own.clone(), any_board, model: Some(Board::Mp230), pick: None, ask: Some(How::Gui), lang: None };
             run_asked(Player::new(Kind::Yp3, "5-1", flash.to_vec()), c, vec![], &[], false, &data, &stands)
         };
         let (r, p, asked, _) = install(&s.flash, false);
@@ -2426,7 +2426,7 @@ mod tests {
         let slot = 0x1E_3000..0x1F_3000;
         for s in &all {
             let mp230 = s.name.starts_with("YP3-A3");
-            let (at, layout, entry) = if mp230 { (0x12000u32, "format=3\nlayout=0x11000\n", 0x80_4c40) } else { (0xE000, "format=2\n", 0x80_4c00) };
+            let (at, layout, entry) = if mp230 { (0x12000u32, "format=4\nlayout=0x11000\n", 0x80_4c40) } else { (0xE000, "format=2\n", 0x80_4c00) };
             let mut image = noise(502, 0x6000);
             words(&mut image, 0, &[0x30, 0]);
             words(&mut image, 0x10, &[entry, entry + 1]);

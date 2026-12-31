@@ -33,8 +33,9 @@
 //! package, at 0x14000; those TS17 packages are refused. YP3 packages are
 //! the same in both.
 //!
-//! Format 3: a `voice/` folder with the voice file, or a `layout=`. Either
-//! would go wrong in a rockslop that ignored it; other packages stay at 2.
+//! Format 4: a `layout=`. It would go wrong in a rockslop that ignored it;
+//! other packages stay at 2. Format 3 (a `voice/` folder, a YP4-family
+//! package with its model flag elsewhere) isn't read here: refused.
 
 use crate::err;
 use sha2::{Digest, Sha256};
@@ -44,8 +45,10 @@ use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
 
 /// The newest package format this flasher reads, and the oldest.
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 4;
 pub const OLDEST_FORMAT: u32 = 1;
+/// One in between that a later rockslop reads.
+const NOT_READ: u32 = 3;
 /// The oldest format a TS17 package can be.
 const OLDEST_TS17: u32 = 2;
 
@@ -258,8 +261,8 @@ fn parse_manifest(text: &str) -> Result<(Vec<(String, String)>, Vec<Seg>, Own), 
         }
     }
     let format = match get(&meta, "format").map(|f| f.parse::<u32>()) {
-        Some(Ok(f)) if (OLDEST_FORMAT..=FORMAT).contains(&f) => f,
-        Some(Ok(f)) if f > FORMAT => {
+        Some(Ok(f)) if (OLDEST_FORMAT..=FORMAT).contains(&f) && f != NOT_READ => f,
+        Some(Ok(f)) if f > FORMAT || f == NOT_READ => {
             return Err(err!(E113, "this package (format {f}) needs a newer rockslop than {}: update rockslop", crate::VERSION))
         }
         Some(Ok(f)) => return Err(err!(E116, "this package (format {f}) is too old for rockslop {}: get a newer release", crate::VERSION)),
@@ -611,6 +614,7 @@ pub(crate) mod tests {
     fn format_versions() {
         let m = |f: &str| parse_manifest(&format!("format={f}\ntarget=yp3\nversion=x\n"));
         assert!(m(&FORMAT.to_string()).is_ok());
+        assert!(m("3").unwrap_err().starts_with("E113"));
         let newer = m(&(FORMAT + 1).to_string()).unwrap_err();
         assert!(newer.starts_with("E113") && newer.contains("update rockslop"), "{newer}");
         if OLDEST_FORMAT > 0 {
@@ -673,7 +677,7 @@ pub(crate) mod tests {
     #[test]
     fn mkpkg_writes_this_format() {
         let py = include_str!("../packaging/mkpkg.py");
-        assert!(py.contains(&format!("\nFORMAT = {FORMAT} ")), "packaging/mkpkg.py's FORMAT is not {FORMAT}");
+        assert!(py.contains(&format!("\nFORMAT_LAYOUT = {FORMAT} ")), "packaging/mkpkg.py's newest format is not {FORMAT}");
     }
 
     /// A package's archive: MANIFEST, SHA256SUMS, then `bulk` bytes of

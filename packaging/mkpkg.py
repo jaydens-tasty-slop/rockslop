@@ -66,7 +66,7 @@ HERE = Path(__file__).resolve().parent
 # when a flasher that ignored a change would do the wrong thing.
 # rockslop refuses formats it doesn't read
 FORMAT = 2  # 2: TS17 Rockbox at 0x15000, no stub
-FORMAT_NEW = 3  # 3: a layout=; the others stay readable for older rockslop
+FORMAT_LAYOUT = 4  # 4: a layout= (3 is not in this rockslop: it refuses it)
 # the boards of each target (rockslop's device::board), for --boards
 BOARDS = {"yp3": ("yp3", "yp3-s", "yp3-a", "yp3-v", "yp3-c", "yp3-a2", "yp3-m800", "yp3-t28m", "yp3-t24m"), "yp3mp230": ("yp3-mp230",), "ts17": ("ts17",), "ts28": ("ts28",),
           "yp4": ("yp4",), "m7": ("m7",), "d30": ("d30",)}
@@ -385,7 +385,7 @@ def main():
     mp230 = target == "yp3mp230"
     # (the MP230's names its family, as the YP3-T28M's: the asset's name says
     # which build)
-    manifest = [f"format={FORMAT_NEW if mp230 else FORMAT}", f"target={'yp3' if mp230 else target}", f"version={a.version}", f"built={built}"]
+    manifest = [f"format={FORMAT_LAYOUT if mp230 else FORMAT}", f"target={'yp3' if mp230 else target}", f"version={a.version}", f"built={built}"]
     if mp230:
         manifest.append(f"layout={MP230_TABLE:#x}")
     if a.title:

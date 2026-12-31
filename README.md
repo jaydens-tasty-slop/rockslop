@@ -617,7 +617,7 @@ Microsoft's OpenGL compatibility pack from the Microsoft Store.
 A package is a plain `.tar.xz`:
 
 ```
-MANIFEST              format=2 (3: with a layout=), target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
+MANIFEST              format=2 (4: with a layout=), target=yp3|ts17|ts28|yp4|m7|d30, version, built, title,
                       boards=yp3,yp3-s,yp3-a  (the models it runs on),
                       flavour=accessible  (the YP3 family's build that speaks),
                       reset=wps,sbs,...  (config.cfg settings dropped on a
