@@ -202,6 +202,7 @@ impl Yp3 {
     fn twice<'a>(&mut self, cdb: &[u8], cdb_len: u8, data: impl Fn() -> Data<'a>, timeout: Duration) -> Result<Vec<u8>, String> {
         match self.bot.exec(cdb, cdb_len, data(), timeout) {
             Err(e) if e.starts_with("E224") => {
+                crate::log::line("USB", &format!("{e}: once more"));
                 super::pause(Duration::from_millis(300));
                 self.bot.exec(cdb, cdb_len, data(), timeout)
             }
