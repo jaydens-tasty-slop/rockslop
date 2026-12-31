@@ -2022,14 +2022,19 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
     let looks = keytest::looks_like(&keytest::Keys { idle: idle.at.ladder, right: press("right"), left: press("left"), up: press("up"), down: press("down"), vol_up: press("vol+"), vol_down: press("vol-") }).filter(|_| !touch);
     let levels = sl6801_triage::key_levels(&idle, &steps, ladder, looks.map(board::Board::name));
     a.fact("KEY LEVELS", if stopped.is_some() { format!("{levels} (the key test stopped there)") } else { levels });
+    // (kept before the player is asked anything more: it may not answer)
+    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each key rockslop asked for and what it changed");
+    a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
     if stopped.is_none() && matches!(looks, Some(board::Board::Yp3S | board::Board::Yp3A | board::Board::Yp3A2)) {
         a.fact("CARD DETECT", sl6801_triage::card_detect(y).map_or_else(|e| format!("not read: {e}"), sl6801_triage::card_detect_says));
     }
-    let head = y.read_sector(0)?;
-    if let Some(as_theirs) = keytest::up_as_mp230(&press("up")).filter(|_| yp3::mp230_header(&head)) {
-        crate::newstock::set_up_elsewhere(&head, !as_theirs);
-        if !as_theirs {
-            a.fact("UP KEY", "not where a YP3-A3's is (0x6a0 to 0x82f)");
+    if let Some(as_theirs) = keytest::up_as_mp230(&press("up")).filter(|_| stopped.is_none()) {
+        let head = y.read_sector(0)?;
+        if yp3::mp230_header(&head) {
+            crate::newstock::set_up_elsewhere(&head, !as_theirs);
+            if !as_theirs {
+                a.fact("UP KEY", "not where a YP3-A3's is (0x6a0 to 0x82f)");
+            }
         }
     }
     // the model flag another model's than the keys: the owner picked wrong
@@ -2041,8 +2046,6 @@ fn keys(y: &mut Yp3, a: &mut triage::Archive, loader: bool, ev: &Sink) -> Result
             a.fact("MODEL", s);
         }
     }
-    a.add("keys.txt", sum.into_bytes(), "the key capture: the keys at rest, then each key rockslop asked for and what it changed");
-    a.add("keys.csv", csv.into_bytes(), "every sample of the key capture: pads pulled up and down, ladder, PMU");
     Ok(())
 }
 
