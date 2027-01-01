@@ -2991,7 +2991,8 @@ mod tests {
         // the last ones: the YP3-B27's; the YP3's but for one limit; the
         // YP3-S's with the YP3's charge
         let b27 = [0x150u32, 0x490, 0xd00, 0xf50, 0xfe0];
-        let sets: [(u32, &[u32], bool, bool); 6] = [
+        let sets: [(u32, &[u32], bool, bool); 7] = [
+            (300_000, &[0x50, 0x250, 0x410, 0x6a0, 0x860, 0x900, 0xb10, 0xb30, 0xea0, 0xf00], false, false),
             (150_000, &YP3_KEYS, true, false),
             (200_000, &yp3s, false, false),
             (300_000, &yp3a, false, false),
@@ -3118,25 +3119,34 @@ mod tests {
         let stock = dir.join("stock.img");
         keep(&stock, &was);
         // (someone there, for a K177's Up)
-        let go = |flash: &[u8], cut: Option<usize>| {
+        let go = |flash: &[u8], cut: Option<usize>, any_board: bool| {
             let p = Player { cut, ..Player::new(kind, "5-1", flash.to_vec()) };
             p.ladder.store(0xfe6, std::sync::atomic::Ordering::Relaxed);
-            let c = Cmd::Flash { kind, package: v[2].into(), any_board: false, model: Some(board), pick: None, ask: Some(How::Cli), lang: None };
+            let c = Cmd::Flash { kind, package: v[2].into(), any_board, model: Some(board), pick: any_board.then_some((board, How::Cli)), ask: Some(How::Cli), lang: None };
             let (r, p, ..) = run_asked(p, c, vec![], &[("UP", 0x7fe)], false, &dir.join("data"), &none);
             (r, p.flash, p.writes.len())
         };
-        let (r, whole, n) = go(&was, None);
+        let (r, whole, n) = go(&was, None, false);
         assert!(r.is_ok() || r == Err("no card on the bench".into()), "{r:?}");
         let low = crate::device::yp3::lowest(&was) as usize;
         for cut in [0, 1, 2, n / 4, n / 2, n - 2, n - 1] {
-            let (r, half, _) = go(&was, Some(cut));
+            let (r, half, _) = go(&was, Some(cut), false);
             assert!(r.is_err() && half[..low] == was[..low] && half[0x1fc000..] == was[0x1fc000..], "{cut}: {r:?}");
-            let (r, again, _) = go(&half, None);
+            let (mut r, mut again, _) = go(&half, None, false);
+            // (a first install cut short early leaves a player it can't
+            // name: FLASH ANYWAY, with the model said)
+            let anyway = r.as_ref().is_err_and(|e| e.starts_with("E158"));
+            if anyway {
+                assert!(again == half, "{cut}: E158 writes nothing");
+                (r, again, _) = go(&half, None, true);
+                // (its flag says who named it)
+                again[0x1fb000..0x1fc000].copy_from_slice(&whole[0x1fb000..0x1fc000]);
+            }
             assert!(again == whole, "again, after {cut}: {r:?}");
             let c = Cmd::Restore { kind, image: stock.clone(), force: false, unsummed: true };
             let (r, p) = run(Player::new(kind, "5-1", half), c, false, &dir.join("data"), &none);
             assert!(r == Ok(()) && p.flash == was, "back, after {cut}: {r:?}");
-            println!("cut after {cut} of {n} writes: the repeat ends as a whole install does, and stock goes back over the half one, every byte");
+            println!("cut after {cut} of {n} writes: the repeat{} ends as a whole install does, and stock goes back over the half one, every byte", if anyway { " (FLASH ANYWAY)" } else { "" });
         }
     }
 

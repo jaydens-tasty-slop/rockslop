@@ -296,10 +296,11 @@ pub fn choose_yp4(boards: &[Board], named: &[Board], had: Option<Flag>, pick: Op
     }
 }
 
-/// Stock lengths of YP3-As that Rockbox releases before 2027 don't know:
+/// Stock lengths of YP3-As that older Rockbox releases don't know (0x1b9a88:
+/// not even 8e6f7061fd-261228, which takes one without a flag for a YP3):
 /// on a known build's word those would charge at our own YP3-A's current,
 /// and a flag outlives the package it came with.
-const LATER: [u32; 2] = [0x1b1b28, 0x1b1d40];
+const LATER: [u32; 3] = [0x1b1b28, 0x1b1d40, 0x1b9a88];
 
 /// The flag as recorded: a known build only where the flash itself names
 /// that model alone (`named`: the unit's own identification, never a faked

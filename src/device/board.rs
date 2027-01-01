@@ -653,10 +653,12 @@ const fn limits<const N: usize>(of: [u32; N]) -> Limits {
 
 /// Each model's set-up in its own stock: charge setting, key table, panel
 /// reset on GPIO1.4. All the limits count: four boards start with 0x150.
-const SET_UPS: [(Board, u32, Limits, bool); 9] = [
+const SET_UPS: [(Board, u32, Limits, bool); 10] = [
     (Board::Yp3, 150, limits([0x5c0, 0xc90, 0xd00, 0xf50, 0xff0]), false),
     (Board::Yp3S, 200, limits([0x150, 0x250, 0x5a0, 0x850, 0xb90, 0xfe0]), false),
     (Board::Yp3A, 300, limits([0x50, 0x250, 0x410, 0x6a0, 0x860, 0x900, 0xb10, 0xf00]), false),
+    // (a later build of its stock, with more rows: rockbox issue 75)
+    (Board::Yp3A, 300, limits([0x50, 0x250, 0x410, 0x6a0, 0x860, 0x900, 0xb10, 0xb30, 0xea0, 0xf00]), false),
     (Board::Yp3A2, 200, limits([0x200, 0x5a0, 0xa50, 0xd00, 0xfe0]), true),
     (Board::Yp3V, 150, limits([0x590, 0x690, 0x900, 0xc90, 0xf00]), false),
     (Board::Yp3C, 150, limits([0x250, 0x380, 0x700, 0x900, 0xb90, 0xd90, 0xff0]), false),
